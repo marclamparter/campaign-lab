@@ -1,0 +1,145 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "07-copy",
+  "agent": "copywriter",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T20:10:00+01:00",
+  "status": "complete",
+  "headline": "Hook test: \"Decks from your design system\" (A) vs \"Decks on brand from the start\" (B); one CTA, Book a team demo.",
+  "report": "runs/example-claude-design/07-copy.md",
+  "evidence": "runs/example-claude-design/07-copy.evidence.json",
+  "inputs": ["06-strategy", "06b-seo", "05-brand", "04-market", "03-ads", "02-content"],
+  "summary": [
+    "Outcome sold: decks and one-pagers that look like your brand without waiting for a designer; A angle built from your design system (P6), B angle on brand from the first version (P3).",
+    "A and B differ only in RSA H1 and D1 (pinned), LinkedIn intro, post paragraph 1 and the landing headline; both hooks 29 characters, same form.",
+    "Google RSAs for 3 Claude Design ad groups (Figma in keywords only), LinkedIn UK Lead Gen Form with UK GDPR consent, landing page, 2 company-page posts, SEO titles, metas and H1s.",
+    "Earlier-run fails avoided: no 'sales material', no 'uploads', no admin lock, no usage allowance, no customer proof; posts share paragraphs 2-3 verbatim.",
+    "Demo, form and sales contact step are new assets to create; no length, scope or response time; landing meta from 06b-seo trimmed for demo scope."
+  ],
+  "key_findings": [
+    {"id": "07-F1", "text": "The product page's output term is 'first version, on brand'; hook B and every B line use it.", "label": "observed"},
+    {"id": "07-F2", "text": "Design systems are imported from GitHub, design files or a local codebase so Claude builds with real components; hook A rests on this.", "label": "observed"},
+    {"id": "07-F3", "text": "Refine by comment, text or sliders, share by private link, export to PDF, PPTX, Google Slides or HTML, hand off to Claude Code.", "label": "observed"},
+    {"id": "07-F4", "text": "Claude Design comes with every Claude plan, Free included, and counts toward the same usage limits.", "label": "observed"},
+    {"id": "07-F5", "text": "PMs frame Claude Design as a way to get visuals without a designer (buyer language).", "label": "inferred"},
+    {"id": "07-F6", "text": "The team demo, form and contact step are new assets to create; privacy URL is an assumption.", "label": "assumption"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "07-D1", "decision": "Hooks A 'Decks from your design system' and B 'Decks on brand from the start', both 29 characters, both opening with 'Decks'.", "why": "Strategy §11 angles with the same form and length, so only the angle differs; outcome stays decks and one-pagers on brand.", "based_on": ["06-D3", "P6", "P3"], "alternatives": ["One brand for your whole team (earlier run, needs admin lock P19)"]},
+    {"id": "07-D2", "decision": "Pin H1 and D1 per variant; all other RSA headlines and descriptions shared, including one line leaning to each angle.", "why": "One variable while the rest rotates; balanced shared lines avoid biasing the test.", "based_on": ["06-strategy §11"], "alternatives": ["separate ad groups per variant"]},
+    {"id": "07-D3", "decision": "Use product-page quotes word for word for capability lines (P6, P16, P17, P7, P4, P15) and drop 'mockup', 'uploads', 'sales material' and the admin lock.", "why": "Standing checkpoint-3 rule and the earlier verifier fails R2-05, R2-08, R2-04.", "based_on": ["S5", "P19"], "alternatives": []},
+    {"id": "07-D4", "decision": "Landing meta rewritten from 06b-seo to drop 'on your team's own design system'.", "why": "It promised what the demo shows; the demo is a new asset with no scope promised.", "based_on": ["06-D5"], "alternatives": ["keep 06b-seo wording"]},
+    {"id": "07-D5", "decision": "No competitor in ad text; Canva left out of the send-to list in copy; Figma only in keywords and the vs-Figma SEO title, meta and H1.", "why": "Checkpoint rulings; Canva and Figma are in the competitor segment.", "based_on": ["06-strategy competitor_segment"], "alternatives": []}
+  ],
+  "data": {
+    "language": "en",
+    "second_language": null,
+    "spelling": "US for Google and landing; UK for LinkedIn (no word differs)",
+    "test_variable": "hook",
+    "hypothesis": "On US Google Claude Design ad groups, A (built from your design system) gets a lower cost per qualified demo request than B (on brand from the start); tie-break lead-to-MQL share; mirrored on LinkedIn UK from 2027-02-15. B wins if lower. Likely directional only at about 4,260 US clicks.",
+    "variants": [
+      {"id": "A", "angle": "built from your own design system", "fields": {"rsa_h1": "Decks from your design system", "rsa_d1": "Import from GitHub or design files so Claude builds with your real components.", "li_intro": "Decks from your design system. Import from GitHub or design files so Claude Design builds with your real components.", "landing_headline": "Decks from your design system", "cta": "Book a team demo"}, "fields_second": null, "char_counts": {"rsa_h1": 29, "rsa_d1": 78, "li_intro": 116, "landing_headline": 29, "post_p1": 139}},
+      {"id": "B", "angle": "on brand from the first version", "fields": {"rsa_h1": "Decks on brand from the start", "rsa_d1": "Describe a deck or a one-pager and Claude builds a first version, on brand.", "li_intro": "Decks on brand from the start. Describe a deck or a one-pager and Claude Design builds a first version, on brand.", "landing_headline": "Decks on brand from the start", "cta": "Book a team demo"}, "fields_second": null, "char_counts": {"rsa_h1": 29, "rsa_d1": 75, "li_intro": 113, "landing_headline": 29, "post_p1": 130}}
+    ],
+    "landing": {"headline": "A: Decks from your design system / B: Decks on brand from the start", "offer": "A live team demo of Claude Design, run by Anthropic's sales team (new asset, to create)", "cta": "Book a team demo", "form_fields": ["Work email", "Role", "Company size", "Country", "Team size for Claude Design"]},
+    "claims": [
+      {"text": "Describe a visual and Claude builds a first version, on brand", "where": "B.rsa_h1, B.rsa_d1, B.li_intro, post B, landing", "source": "P3"},
+      {"text": "Decks and one-pagers as outputs", "where": "hooks, B.rsa_d1, landing, posts, metas", "source": "P7; S3; S5 (07v-F9)"},
+      {"text": "Import from GitHub, design files or your local codebase so Claude can build with your real components", "where": "A.rsa_h1, A.rsa_d1, A.li_intro, post A, landing, H5", "source": "P6"},
+      {"text": "Comment on any element, edit text directly, or use the adjustment sliders", "where": "H7, landing, posts", "source": "P16"},
+      {"text": "Every artifact gets a link, private by default until you're ready", "where": "H8, landing, posts", "source": "P17"},
+      {"text": "Export to PDF, PPTX, Google Slides, HTML; send to Miro, Wix, Vercel, Netlify; hand off to Claude Code", "where": "H9-H11, D3, landing, posts", "source": "P7"},
+      {"text": "Comes with every Claude plan, Free included", "where": "H3, H4, H14, D4, landing, posts, pricing meta", "source": "P4"},
+      {"text": "Counts toward the same usage limits as the rest of Claude", "where": "landing proof, usage meta", "source": "P15"},
+      {"text": "Partner quote (Chief of Software, Vercel)", "where": "landing proof", "source": "P13"},
+      {"text": "Live team demo by Anthropic's sales team; sales will contact you", "where": "H2, H12, D2, LinkedIn, form, landing", "source": "to create (06-D5)"},
+      {"text": "PMs need a visual before a designer is free", "where": "landing sub and problem", "source": "S4 (buyer language, inferred)"},
+      {"text": "Privacy Policy link and rights", "where": "consent lines", "source": "S6 (assumption)"}
+    ],
+    "needs": ["[NEED: sales confirms demo offer, contact step and UK demo staffing]", "[NEED: final landing URL on claude.com]", "[NEED: legal review of consent and lawful basis (UK GDPR); US privacy and UK/US advertising law MISSING]", "[NEED: source for every Figma statement on the vs-Figma page]", "[NEED: re-check P3, P6, P7, P16, P17 wording on the live page before launch]", "To create: team-demo landing page, form, contact step, live demo"],
+    "round": 1,
+    "hook_why": {"text": "PMs want on-brand visuals without waiting for a designer, and no competitor ad sells decks from the buyer's own design system; A tests 'built from your design system', B 'on brand from the first version', the strategy's two angles in the same form.", "based_on": ["06-D3", "06-F5", "04-F10", "P6", "P3"]},
+    "cta_why": {"text": "A demo request is the MQL event in the approved plan, and the form records role, company size, country and team size so sales can qualify it.", "based_on": ["06-D2", "06-D5"]},
+    "copy": {"format": "Google responsive search ads (US) + LinkedIn single-image Lead Gen Form ad (UK) + landing page + company-page posts + SEO", "lead": "A", "pieces": [
+      {"id": "A", "name": "Variant A (hook: built from your design system)", "group": "ads", "fields": [
+        {"label": "Headline", "main": "Decks from your design system", "second": null},
+        {"label": "RSA description 1 (pinned)", "main": "Import from GitHub or design files so Claude builds with your real components.", "second": null},
+        {"label": "LinkedIn intro text (UK)", "main": "Decks from your design system. Import from GitHub or design files so Claude Design builds with your real components.", "second": null},
+        {"label": "Landing headline", "main": "Decks from your design system", "second": null},
+        {"label": "CTA", "main": "Book a team demo", "second": null}]},
+      {"id": "B", "name": "Variant B (hook: on brand from the start)", "group": "ads", "fields": [
+        {"label": "Headline", "main": "Decks on brand from the start", "second": null},
+        {"label": "RSA description 1 (pinned)", "main": "Describe a deck or a one-pager and Claude builds a first version, on brand.", "second": null},
+        {"label": "LinkedIn intro text (UK)", "main": "Decks on brand from the start. Describe a deck or a one-pager and Claude Design builds a first version, on brand.", "second": null},
+        {"label": "Landing headline", "main": "Decks on brand from the start", "second": null},
+        {"label": "CTA", "main": "Book a team demo", "second": null}]},
+      {"id": "rsa-shared", "name": "Google RSA shared assets (all ad groups, US)", "group": "ads", "fields": [
+        {"label": "Keywords: pricing and teams", "main": "Claude Design pricing\nClaude Design team plan\nClaude Design for teams\nis Claude Design free", "second": null},
+        {"label": "Keywords: comparison (Figma in keywords only)", "main": "Claude Design vs Figma\nClaude Design vs Figma Make\nClaude Design alternatives", "second": null},
+        {"label": "Keywords: core", "main": "Claude Design", "second": null},
+        {"label": "Negative keywords", "main": "login\nclaude.ai/design\nclosed\nartifacts\nhelp", "second": null},
+        {"label": "Headlines (H2-H13 shared; H14 pricing group only)", "main": "Book a team demo\nClaude Design for teams\nIncluded in every Claude plan\nUse your real components\nStart by describing a visual\nComment on any element\nLinks private by default\nExport to PPTX or PDF\nExport to Google Slides\nHand off to Claude Code\nSee Claude Design live\nClaude Design by Anthropic\nClaude Design plans for teams", "second": null},
+        {"label": "Descriptions (D2-D4)", "main": "Book a live team demo of Claude Design with Anthropic's sales team.\nExport to PDF, PPTX or Google Slides, or hand off to Claude Code.\nClaude Design comes with every Claude plan, Free included.", "second": null},
+        {"label": "Paths", "main": "/claude-design\n/team-demo", "second": null},
+        {"label": "Final URL", "main": "[NEED: team-demo landing page on claude.com]; never claude.ai/design", "second": null}]},
+      {"id": "linkedin-form", "name": "LinkedIn UK Lead Gen Form ad (shared parts)", "group": "ads", "fields": [
+        {"label": "Headline", "main": "Book a team demo of Claude Design", "second": null},
+        {"label": "Description", "main": "A live demo of Claude Design for your team, run by Anthropic's sales team.", "second": null},
+        {"label": "CTA button", "main": "Request Demo", "second": null},
+        {"label": "Form headline", "main": "Book a team demo of Claude Design", "second": null},
+        {"label": "Form details (contact step: to create)", "main": "Tell us about your team, and Anthropic's sales team will contact you to arrange a live demo of Claude Design.", "second": null},
+        {"label": "Form fields", "main": "Work email\nJob title\nCompany name\nCompany size\nCountry/region\nHow many people on your team would use Claude Design? (2-5, 6-20, 21-50, 51-150, 151+)", "second": null},
+        {"label": "Privacy policy link (assumption)", "main": "https://www.anthropic.com/legal/privacy", "second": null},
+        {"label": "Consent text (UK GDPR)", "main": "Anthropic will use the details you submit to arrange your demo and contact you about it. Read our Privacy Policy to see how we process your data and how to use your rights, including withdrawing consent.", "second": null},
+        {"label": "Optional checkbox (unticked)", "main": "Send me occasional emails about Claude products. I can unsubscribe at any time.", "second": null},
+        {"label": "Thank-you message (no button)", "main": "Thanks. Anthropic's sales team will contact you to arrange your Claude Design demo.", "second": null}]},
+      {"id": "landing", "name": "Landing page: Book a team demo (to create)", "group": "ads", "fields": [
+        {"label": "Headline", "main": "A: Decks from your design system\nB: Decks on brand from the start", "second": null},
+        {"label": "Subheadline", "main": "Make decks and one-pagers that look like the rest of your brand, without waiting for a designer. Describe a visual and Claude builds a first version, on brand.", "second": null},
+        {"label": "Problem", "main": "Product managers often need a visual before a designer is free, and it still has to look like your brand.", "second": null},
+        {"label": "Outcome sections", "main": "Start from your real components. Import from GitHub, design files, or your local codebase so Claude can build with your real components. (Help link: Set up your design system in Claude Design)\nDescribe what you need. Describe a deck, a one-pager or another visual, and Claude builds a first version, on brand.\nRefine it your way. Comment on any element, edit text directly, or use the adjustment sliders Claude creates to tune spacing and color.\nShare when you're ready. Every artifact gets a link, private by default until you're ready.\nTake it to the next tool. Export to PDF, PPTX, Google Slides or standalone HTML, send it to Miro, Wix, Vercel or Netlify, or hand off to Claude Code.", "second": null},
+        {"label": "Proof", "main": "Claude Design comes with every Claude plan, Free included. It counts toward the same usage limits as the rest of Claude.\n\"Designers and developers can take a first concept all the way to a polished, on-brand interface.\" Chief of Software, Vercel (partner)", "second": null},
+        {"label": "Offer (to create)", "main": "A live team demo of Claude Design, run by Anthropic's sales team.", "second": null},
+        {"label": "After the form (to create)", "main": "Anthropic's sales team will contact you to arrange the demo.", "second": null},
+        {"label": "Form fields", "main": "Work email\nRole (Product manager, Designer, Engineer, Founder or executive, Marketing, Sales, Other)\nCompany size (1-9, 10-49, 50-199, 200-500, 501+)\nCountry\nTeam size for Claude Design (2-5, 6-20, 21-50, 51-150, 151+)", "second": null},
+        {"label": "Consent line", "main": "Anthropic uses the details you submit to arrange your demo and follow up about it. Read our Privacy Policy (https://www.anthropic.com/legal/privacy, assumption) to see how we process your data and how to use your rights. Optional, unticked: Send me occasional emails about Claude products. I can unsubscribe at any time.", "second": null},
+        {"label": "CTA", "main": "Book a team demo", "second": null},
+        {"label": "CTA options", "main": "Book my team demo\nRequest a team demo", "second": null},
+        {"label": "Final section", "main": "See your next deck start on brand. [Book a team demo]", "second": null}]},
+      {"id": "post-A", "name": "Company-page post A (draft)", "group": "ads", "fields": [
+        {"label": "Post text (only paragraph 1 differs from B)", "main": "Decks from your design system. Import from GitHub, design files or your local codebase, and Claude Design builds with your real components.\n\nComment on any element, edit text directly, or use the adjustment sliders Claude creates to tune spacing and color. Every artifact gets a link, private by default until you're ready. When it's done, export to PDF, PPTX or Google Slides, or hand off to Claude Code.\n\nClaude Design comes with every Claude plan, Free included. Product teams can book a team demo here: [LINK: team-demo landing page]", "second": null}]},
+      {"id": "post-B", "name": "Company-page post B (draft)", "group": "ads", "fields": [
+        {"label": "Post text (only paragraph 1 differs from A)", "main": "Decks on brand from the start. Describe a deck, a one-pager or another visual, and Claude Design builds a first version, on brand.\n\nComment on any element, edit text directly, or use the adjustment sliders Claude creates to tune spacing and color. Every artifact gets a link, private by default until you're ready. When it's done, export to PDF, PPTX or Google Slides, or hand off to Claude Code.\n\nClaude Design comes with every Claude plan, Free included. Product teams can book a team demo here: [LINK: team-demo landing page]", "second": null}]},
+      {"id": "seo-keywords", "name": "Keywords", "group": "seo", "fields": [
+        {"label": "Keywords", "main": "Claude Design pricing\nClaude Design team plan\nis Claude Design free\nClaude Design usage limit\nClaude Design weekly limit\nClaude Design vs Figma\nClaude Design vs Figma Make\nAI pitch deck generator\nAI presentation maker for product managers\non-brand AI presentation\nClaude Design\nClaude Design for teams", "second": null}]},
+      {"id": "seo-titles", "name": "Page titles", "group": "seo", "fields": [
+        {"label": "Page titles", "main": "Pricing: Claude Design pricing: plans and what's included\nUsage limits: Claude Design usage limits: how they work\nvs Figma: Claude Design vs Figma: how they differ for teams\nPitch decks: AI pitch deck generator: on-brand decks with Claude\nLanding: Book a Claude Design Team Demo | Anthropic", "second": null}]},
+      {"id": "seo-metas", "name": "Meta descriptions", "group": "seo", "fields": [
+        {"label": "Meta descriptions", "main": "Pricing: Claude Design comes with every plan, Free included. See what each plan costs and how a team of 2 to 150 seats can get started.\nUsage limits: Claude Design counts toward the same usage limits as the rest of Claude. See how limits apply on Free, Pro and Team plans.\nvs Figma: Compare Claude Design and Figma for product teams: starting from a prompt, using your own design system, and handing off to code.\nPitch decks: Describe a deck and Claude Design builds a first version on brand, from your own components. Refine it, share it, export to PPTX or Google Slides.\nLanding: Decks and one-pagers on your own brand with Claude Design. Book a live team demo with Anthropic's sales team.", "second": null}]},
+      {"id": "seo-h1", "name": "H1 headings", "group": "seo", "fields": [
+        {"label": "H1", "main": "Pricing: Claude Design pricing for every plan\nUsage limits: How Claude Design usage limits work\nvs Figma: Claude Design vs Figma for product teams\nPitch decks: On-brand pitch decks from your own components\nLanding: variant headline (A or B)", "second": null}]}
+    ]}
+  },
+  "gaps": [
+    "To create: team-demo landing page, form, sales contact step and the live demo; no length, scope or response time in copy.",
+    "[NEED: final landing URL]; [NEED: sales confirms offer and UK demo staffing].",
+    "[NEED: legal review] UK GDPR consent and lawful basis; US privacy and UK/US advertising law MISSING in inputs §5; Figma sources for the vs-Figma page.",
+    "Assumption: privacy URL https://www.anthropic.com/legal/privacy.",
+    "'Decks' rests on P7 exports and the earlier verifier's page read, not a brand-file quote; brand auditor could add an output-type proof point.",
+    "Banked hook 'From rough idea to working prototype' considered and not used ('prototype' not on the product page)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Claude Design product page", "url": "https://claude.com/product/claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "Claude pricing", "url": "https://claude.com/pricing", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "Get started with Claude Design (help center)", "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "Hacker News thread on Claude Design (mirror)", "url": "https://hn.nuxt.dev/item/47832366", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "Earlier run verifier (07-verify)", "url": null, "internal": true, "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "Anthropic Privacy Policy", "url": "https://www.anthropic.com/legal/privacy", "published": "2026-09-10", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "Strategy (06-strategy)", "url": "runs/example-claude-design/06-strategy.md", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "SEO step (06b-seo)", "url": "runs/example-claude-design/06b-seo.json", "published": "2026-11-28", "accessed": "2026-11-28"}
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "campaign-lab/evidence@2",
+ "step": "10-recommendation",
+ "run": "runs/example-claude-design",
+ "findings": [
+  {
+   "id": "10-F1",
+   "text": "Option C paid part (Google US + LinkedIn UK, €22,500, main simulation): cost per MQL €165/341/804 (P10/P50/P90), 12/65/135 MQLs; passes the €300–450 ceiling at P50 on media; 65% of runs under €450.",
+   "label": "simulated",
+   "evidence": [],
+   "upstream": [
+    "08s-F1",
+    "09-F1"
+   ],
+   "section": "What it is expected to deliver"
+  },
+  {
+   "id": "10-F2",
+   "text": "By channel, from a separate per-channel run (not used for the page figures): Google US €365 per MQL, LinkedIn UK €321, if the day-30 gate releases it.",
+   "label": "simulated",
+   "evidence": [],
+   "upstream": [
+    "08s-F2"
+   ],
+   "section": "What it is expected to deliver"
+  },
+  {
+   "id": "10-F3",
+   "text": "Organic 12 months: 8.8 h/week, €27,428 time, SEO visits 33/104/325, all visits 131/286/616, MQLs 0/2/6; downside (AI-answer click loss) SEO visits 9/38/137. Judged on leading indicators.",
+   "label": "simulated",
+   "evidence": [],
+   "upstream": [
+    "08s-F4",
+    "09-F1"
+   ],
+   "section": "What it is expected to deliver"
+  },
+  {
+   "id": "10-F4",
+   "text": "Combined total-cost cost per MQL for C is €376/770/2,786 (16.8% under €450); reported, not used to fail C (user at checkpoint 4).",
+   "label": "simulated",
+   "evidence": [],
+   "upstream": [
+    "08s-F3"
+   ],
+   "section": "What it is expected to deliver"
+  },
+  {
+   "id": "10-F5",
+   "text": "Paid click-to-lead (swing −€2,125), CPC (+€1,847) and lead-to-MQL (−€592) move the result most.",
+   "label": "simulated",
+   "evidence": [],
+   "upstream": [
+    "08s-F5"
+   ],
+   "section": "Risks and assumptions"
+  },
+  {
+   "id": "10-F6",
+   "text": "The hook A/B test cannot be called within the campaign: 10,298 clicks per variant needed, about 1,937 expected.",
+   "label": "simulated",
+   "evidence": [],
+   "upstream": [
+    "08s-F6",
+    "09-F1"
+   ],
+   "section": "Why this option"
+  },
+  {
+   "id": "10-F7",
+   "text": "Break-even: deal value and gross margin MISSING; C's campaign cost (total basis) €51,111 P50 / €55,452 P90. With the Team plan at ~$480–1,500 a year, the ceiling pays off only if demos convert to larger deals.",
+   "label": "assumption",
+   "evidence": [],
+   "upstream": [
+    "08s-F3",
+    "08m-F6"
+   ],
+   "section": "What it is expected to deliver"
+  }
+ ]
+}

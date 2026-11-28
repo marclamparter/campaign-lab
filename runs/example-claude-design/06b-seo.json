@@ -1,0 +1,112 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06b-seo",
+  "agent": "seo",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T19:00:00+01:00",
+  "status": "complete",
+  "headline": "12 keywords for 5 pages (volumes MISSING), titles and metas within limits, 6 backlink targets; sponsored articles dropped.",
+  "report": "runs/example-claude-design/06b-seo.md",
+  "evidence": "runs/example-claude-design/06b-seo.evidence.json",
+  "inputs": ["02-content", "04-market", "06-strategy"],
+  "connections": [{"source": "Search Console, GA4, Ahrefs", "status": "not connected: public research only"}],
+  "summary": [
+    "12 target keywords, intent-tagged, for pricing, usage-limits, vs-Figma, pitch-deck and paid demo landing pages; demand MISSING for all, difficulty inferred.",
+    "Titles 41-51 and metas 123-145 characters; claims only from brand proof IDs; no price in titles; Figma only in the vs-Figma page; no second language.",
+    "6 backlink targets, US first then UK: Mind the Product, Product School, Zapier, Product Hunt, Design Week, Creative Bloq; both product sites reject promotional articles.",
+    "Sponsored articles dropped from the organic side: rejected in strategy, bought placements are not earned links, no line in the paid budget.",
+    "Rankings conservative: vs Figma top 10 at best in 12 months; pitch-deck page without a forecast; the earlier weekly-allowance claim is dropped as stale."
+  ],
+  "key_findings": [
+    {"id": "06b-F1", "text": "Vendors that sell competing tools (UXPin, MindStudio, Magic Patterns, Builder.io) own the Claude Design vs Figma and vs Figma Make results.", "label": "proxy"},
+    {"id": "06b-F2", "text": "Reviewers mostly frame Claude Design and Figma as complementary, so a factual, non-put-down comparison matches the field.", "label": "proxy"},
+    {"id": "06b-F3", "text": "AI pitch deck generator results are vendor roundups (Hebbia, presentations.ai, Prezi); none sells on-brand decks from your own design system.", "label": "proxy"},
+    {"id": "06b-F4", "text": "Usage limits: Claude Design counts toward the same limits as the rest of Claude (P15); the earlier separate weekly allowance claim is stale.", "label": "observed"},
+    {"id": "06b-F5", "text": "Mind the Product rejects promotional articles, excludes content marketers, and has its first guest-post slot in January 2027 with about 4 weeks of review.", "label": "observed"},
+    {"id": "06b-F6", "text": "Product School takes 1,200-2,000 word original articles by email, rejects merely self-promotional content, and asks whether links are promoted.", "label": "observed"},
+    {"id": "06b-F7", "text": "Design Week takes story pitches by email; the title closed in 2023 and relaunched, so the contact needs a check (snippet only).", "label": "proxy"},
+    {"id": "06b-F8", "text": "Third-party Product Hunt pages for Claude Design already exist, so the link route is claiming or confirming an official listing.", "label": "proxy"},
+    {"id": "06b-F9", "text": "Search volume, difficulty and current positions are MISSING for all keywords; difficulty is inferred from who owns the results.", "label": "inferred"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "06b-D1", "decision": "Order work by intent: pricing, usage limits, vs Figma, then pitch decks; the first two go live in January for the paid ad groups.", "why": "Playbook §6a: intent beats volume, and no volumes exist; 06-strategy uses these pages as landing pages from February.", "based_on": ["06b-F9"], "alternatives": ["order by volume (not available)"]},
+    {"id": "06b-D2", "decision": "No price and no usage figures in titles or metas; Figma only in the vs-Figma title; landing page is paid and gets no organic target.", "why": "P11 needs a re-check, usage figures were not readable, and the checkpoint 2 and 3 notes allow Figma only in the SEO article title.", "based_on": ["06b-F4"], "alternatives": ["price in meta"]},
+    {"id": "06b-D3", "decision": "Treat strategy ranking targets (3, 3, 6, 10) as upper bounds: vs Figma top 10 at best, pitch-deck page without a forecast.", "why": "Vendor pages own both terms and new pages rarely jump to the top 3 (playbook §6a); AI answers cut clicks by 34.5-84%.", "based_on": ["06b-F1", "06b-F3"], "alternatives": ["use the strategy targets as stated"]},
+    {"id": "06b-D4", "decision": "Drop sponsored articles from the organic and backlink side; use earned routes only.", "why": "Strategy rejected them (designer audiences, no per-article reach), bought placements are not earned links, and the paid budget has no line for them.", "based_on": ["06b-F5", "06b-F6"], "alternatives": ["Smashing sponsored article at €5,000", "UX Design Weekly at $500 per issue"]}
+  ],
+  "data": {
+    "reused": ["06b-seo.json of earlier internal run: keywords pricing, usage limit, team plan, for teams, vs Figma, Claude Design; landing and vs-Figma titles and metas; no-price rule", "dropped: design-system article, alternatives, weekly-allowance claim, Smashing, UX Design Weekly, DesignRush, LogRocket, UXPilot"],
+    "keywords": [
+      {"keyword": "Claude Design pricing", "intent": "price", "page": "pricing", "demand": "MISSING", "source": "S6"},
+      {"keyword": "Claude Design team plan", "intent": "price", "page": "pricing", "demand": "MISSING", "source": "S6"},
+      {"keyword": "is Claude Design free", "intent": "price", "page": "pricing", "demand": "MISSING", "source": "S18"},
+      {"keyword": "Claude Design usage limit", "intent": "informational", "page": "usage-limits", "demand": "MISSING", "source": "S6"},
+      {"keyword": "Claude Design weekly limit", "intent": "informational", "page": "usage-limits", "demand": "MISSING", "source": "S6"},
+      {"keyword": "Claude Design vs Figma", "intent": "solution", "page": "vs-figma", "demand": "MISSING", "source": "S1"},
+      {"keyword": "Claude Design vs Figma Make", "intent": "solution", "page": "vs-figma", "demand": "MISSING", "source": "S2"},
+      {"keyword": "AI pitch deck generator", "intent": "solution", "page": "pitch-decks", "demand": "MISSING", "source": "S4"},
+      {"keyword": "AI presentation maker for product managers", "intent": "solution", "page": "pitch-decks", "demand": "MISSING", "source": "S5"},
+      {"keyword": "on-brand AI presentation", "intent": "solution", "page": "pitch-decks", "demand": "MISSING", "source": "S19"},
+      {"keyword": "Claude Design", "intent": "product", "page": "product page (existing)", "demand": "MISSING", "source": "S7"},
+      {"keyword": "Claude Design for teams", "intent": "product", "page": "landing (paid) and product page", "demand": "MISSING", "source": "S7"}
+    ],
+    "page_titles": [
+      {"page": "pricing", "main": "Claude Design pricing: plans and what's included", "second": null, "chars": 48},
+      {"page": "usage-limits", "main": "Claude Design usage limits: how they work", "second": null, "chars": 41},
+      {"page": "vs-figma", "main": "Claude Design vs Figma: how they differ for teams", "second": null, "chars": 49},
+      {"page": "pitch-decks", "main": "AI pitch deck generator: on-brand decks with Claude", "second": null, "chars": 51},
+      {"page": "landing", "main": "Book a Claude Design Team Demo | Anthropic", "second": null, "chars": 42}
+    ],
+    "meta_descriptions": [
+      {"page": "pricing", "main": "Claude Design comes with every plan, Free included. See what each plan costs and how a team of 2 to 150 seats can get started.", "second": null, "chars": 126},
+      {"page": "usage-limits", "main": "Claude Design counts toward the same usage limits as the rest of Claude. See how limits apply on Free, Pro and Team plans.", "second": null, "chars": 123},
+      {"page": "vs-figma", "main": "Compare Claude Design and Figma for product teams: starting from a prompt, using your own design system, and handing off to code.", "second": null, "chars": 129},
+      {"page": "pitch-decks", "main": "Describe a deck and Claude Design builds a first version on brand, from your own components. Refine it, share it, export to PPTX or Google Slides.", "second": null, "chars": 145},
+      {"page": "landing", "main": "See Claude Design on your team's own design system. Book a live demo: describe a screen, get a first version, hand off to Claude Code.", "second": null, "chars": 134}
+    ],
+    "backlinks": [
+      {"site": "Mind the Product", "why": "Product-management community; practitioner articles 1,000-1,500 words; first guest slot January 2027; rejects promotional pieces", "how": "guest post", "source": "S8"},
+      {"site": "Product School blog", "why": "Product-manager audience; 1,200-2,000 word original articles; link promotion must be declared", "how": "guest post", "source": "S9"},
+      {"site": "Zapier blog (Claude Design guide)", "why": "Already ranks for the Claude Design search; software buyers; guide needs current facts", "how": "PR", "source": "S12"},
+      {"site": "Product Hunt", "why": "Third-party Claude Design listings exist; buyers compare tools there; link type unverified", "how": "listing", "source": "S11"},
+      {"site": "Design Week (UK)", "why": "UK design trade title that takes launches by email; contact to re-check after its relaunch", "how": "PR", "source": "S10"},
+      {"site": "Creative Bloq", "why": "Design and creative news with an AI tools section; pitch route not verified", "how": "PR", "source": "S13"}
+    ],
+    "sponsored_articles": {"decision": "dropped from the organic and backlink side", "why": "rejected in 06-strategy (designer audiences, no per-article reach); bought placements are not earned links; no line in the paid budget", "considered": ["Smashing Magazine €5,000", "UX Design Weekly $500 per issue"], "sources": ["S14", "S15"]}
+  },
+  "gaps": [
+    "MISSING: search volume, difficulty and current positions for all keywords (no tool connected).",
+    "MISSING: URLs and slugs of the five pages; whether existing claude.com pages already rank for product and pricing terms.",
+    "MISSING: usage-limit figures; the help-center usage and pricing article returned 404.",
+    "MISSING: authority data for every backlink target; acceptance of Zapier, Creative Bloq and Design Week routes; current Design Week contact.",
+    "[NEED: legal] review of the vs-Figma page and the demo form.",
+    "[NEED: decision] practitioner author role for Mind the Product and Product School (no personal profiles in the plan).",
+    "MISSING: SERPs of the target terms were not opened; search result lists only."
+  ],
+  "sources": [
+    {"id": "S1", "title": "UXPin: Claude Design vs Figma vs UXPin", "url": "https://www.uxpin.com/studio/ai/claude-design-vs-figma-vs-uxpin/", "published": "2026-04-28", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "Magic Patterns: Claude Design vs Figma Make", "url": "https://www.magicpatterns.com/blog/claude-design-vs-figma-make", "published": "2026-04-20", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "MindStudio: claude design vs figma comparison", "url": "https://www.mindstudio.ai/blog/claude-design-vs-figma-comparison", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "Hebbia: 10 Best AI Pitch Deck Generators in 2026", "url": "https://www.hebbia.com/resources/ai-pitch-deck-generators", "published": "2026", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "Prezi: Best AI Presentation Tools for Product Managers (2026)", "url": "https://prezi.com/blog/best-ai-presentation-tools-product-management-2026/", "published": "2026", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "Get started with Claude Design (help center)", "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "Claude Design product page", "url": "https://claude.com/product/claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "Mind the Product: write for us", "url": "https://www.mindtheproduct.com/write-for-mind-the-product/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "Product School: write for the blog", "url": "https://productschool.com/write-for-the-blog", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "Design Week submission guidelines (search snippet, unverified)", "url": "https://designweek.co.uk/submission-guidelines", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "Product Hunt: Claude Design reviews", "url": "https://www.producthunt.com/products/claude-design/reviews", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "Zapier: Claude Design guide", "url": "https://zapier.com/blog/claude-design/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S13", "title": "Creative Bloq: AI tools tag", "url": "https://www.creativebloq.com/tag/ai-tools/page/3", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S14", "title": "Smashing Magazine advertise", "url": "https://smashingmagazine.com/advertise", "published": "2026-10", "accessed": "2026-11-28"},
+    {"id": "S15", "title": "UX Design Weekly sponsorship", "url": "https://uxdesignweekly.com/?p=270", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S16", "title": "First Page Sage: Google CTR by ranking position", "url": "https://firstpagesage.com/seo-blog/reports/google-click-through-rates-ctrs-by-ranking-position/", "published": "2026-09-22", "accessed": "2026-11-28"},
+    {"id": "S17", "title": "Ahrefs: AI Overviews reduce clicks", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-28"},
+    {"id": "S18", "title": "Anthropic brand file", "url": "companies/anthropic/brand.md", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S19", "title": "Strategy: 06-strategy.md", "url": "runs/example-claude-design/06-strategy.md", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S20", "title": "Earlier SEO step: 06b-seo.json", "url": null, "internal": true, "published": "2026-11-28", "accessed": "2026-11-28"}
+  ]
+}

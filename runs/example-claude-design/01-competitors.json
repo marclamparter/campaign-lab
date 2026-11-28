@@ -1,0 +1,113 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "01-competitors",
+  "agent": "competitor-scout",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T14:00:00+01:00",
+  "status": "partial",
+  "headline": "7 competitors in 2 segments for US then UK; Figma and Lovable lead; paid is proxy only, social not measured.",
+  "report": "runs/example-claude-design/01-competitors.md",
+  "evidence": "runs/example-claude-design/01-competitors.evidence.json",
+  "inputs": [],
+  "connections": [{"source": "HubSpot", "status": "not connected"}, {"source": "Meta", "status": "excluded as a channel"}],
+  "summary": [
+    "7 competitors in 2 segments: design platforms (Figma, Canva, Adobe) and AI prompt-to-app/UI builders (Lovable, Google Stitch, v0, Bolt).",
+    "Added Adobe and Bolt with own evidence; Stitch moved to rank 2 after Google's own post confirmed it.",
+    "Cross-check is TechTarget (2026-04-27), analyst-quoted trade media; it is not a market ranking.",
+    "Paid proxies only: Figma 382 and Canva 391 LinkedIn ads, long-running Google search ads (undated tracker); 81-85% carry no offer.",
+    "UK: Figma's largest European market and Lovable's third-largest by paying users.",
+    "Not measured: LinkedIn organic, X, YouTube, Reddit (blocked), Hugging Face, first-hand ad libraries."
+  ],
+  "key_findings": [
+    {"id": "01-F1", "text": "Figma is the named incumbent for designers, engineers and PMs; the UK is its largest European market by weekly active users.", "label": "observed"},
+    {"id": "01-F2", "text": "Figma and Canva run large LinkedIn ad sets (382 and 391 ads) and long-lived Google search ads; the tracker snapshot is undated, a proxy.", "label": "proxy"},
+    {"id": "01-F3", "text": "Adobe Express AI Assistant (beta) targets marketing and creative teams with brand kit and Brand Check, and works with Claude through a connector.", "label": "observed"},
+    {"id": "01-F4", "text": "Lovable raised $400M at $13.3B (2026-08-12); the UK is its third-largest market by paying users; London office opened 2026-10-29.", "label": "observed"},
+    {"id": "01-F5", "text": "Google Stitch is the closest product overlap: design canvas, design system from a URL, MCP server and SDK; stitch-skills repo has 13.8k stars.", "label": "observed"},
+    {"id": "01-F6", "text": "Bolt Slides (2026-07-16) turns a deck prompt into a live app, overlapping Claude Design's slides job.", "label": "observed"},
+    {"id": "01-F7", "text": "81-85% of Figma's and Canva's LinkedIn ads carry no offer; brand ads dominate.", "label": "proxy"},
+    {"id": "01-F8", "text": "Anthropic's GitHub org (102k followers) is far larger than any competitor's; brand governance is contested by Adobe and Canva.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "figma_linkedin_ads": {"value": 382, "unit": "ads", "source": "S13", "type": "proxy"},
+    "canva_linkedin_ads": {"value": 391, "unit": "ads", "source": "S14", "type": "proxy"},
+    "canva_longest_google_search_ad": {"value": 51, "unit": "months", "source": "S14", "type": "proxy"},
+    "lovable_valuation": {"value": 13.3, "unit": "USD billion", "source": "S10", "type": "observed"},
+    "stitch_skills_stars": {"value": 13830, "unit": "stars", "source": "S20", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "01-D1", "decision": "Keep the two inputs-file segments: design platforms and AI prompt-to-app/UI builders.", "why": "Each competitor in them has own evidence for the same buyer job; no third segment met the same-buyer test within caps.", "based_on": ["01-F1", "01-F5", "S1"], "alternatives": ["add an AI slides segment (Gamma)"]},
+    {"id": "01-D2", "decision": "Add Adobe and Bolt; move Google Stitch to rank 2.", "why": "Adobe: own evidence of the same marketing buyer and named in the overview. Bolt: Bolt Slides overlaps the slides job. Stitch: Google's own post confirms close overlap.", "based_on": ["01-F3", "01-F6", "01-F5"], "alternatives": ["keep earlier run order"]},
+    {"id": "01-D3", "decision": "Use TechTarget (2026-04-27) as the overview source.", "why": "Independent trade media with an analyst quote; no formal market ranking was found.", "based_on": ["S1"], "alternatives": ["vendor comparison blogs"]}
+  ],
+  "data": {
+    "segments": [
+      {"product": "claude-design", "segment": "Design and visual-collaboration platforms", "description": "Established design suites that added prompt-based AI creation", "label": "inputs file", "competitors": ["Figma", "Canva", "Adobe"]},
+      {"product": "claude-design", "segment": "AI-native prompt-to-app/UI builders", "description": "Tools that turn a prompt into a prototype, UI, deck or live app", "label": "inputs file", "competitors": ["Lovable", "Google Stitch", "v0", "Bolt"]}
+    ],
+    "competitors": [
+      {"rank": 1, "name": "Figma", "url": "https://www.figma.com/make/", "competes_with": "claude-design", "segment": "Design and visual-collaboration platforms", "why_same_buyer": "Designers, engineers and PMs wanting prompt-to-prototype; named incumbent in trade press; UK is its largest European market.", "markets": ["US", "UK"], "main_channels": ["Paid", "Owned", "Community"], "peso": {"paid": "yes", "earned": "yes: launch coverage 2026-04; UK expansion 2026-09-29", "shared": ["LinkedIn (ads only)"], "owned": ["website", "blog", "resource library"]}, "community": {"github": "github.com/figma: 3.2k followers, 199 repos; mcp-server-guide 2,242 stars, updated 2026-11-27", "huggingface": "not searched"}, "positioning": "\"Create anything. Keep the control.\"", "sources": ["S1", "S5", "S12", "S13", "S17"]},
+      {"rank": 2, "name": "Canva", "url": "https://www.canva.com/", "competes_with": "claude-design", "segment": "Design and visual-collaboration platforms", "why_same_buyer": "Marketers and non-designers making slides and one-pagers; also Claude Design's export partner; Canva AI 2.0 preview April 2026.", "markets": ["US", "UK"], "main_channels": ["Paid", "Earned"], "peso": {"paid": "yes", "earned": "yes: AI 2.0 April 2026 (snippet); eWeek 2026-04-20", "shared": ["LinkedIn (ads only)"], "owned": ["website", "newsroom (403)"]}, "community": {"github": "github.com/Canva: 2.7k followers, 44 repos; none AI-related in visible 10", "huggingface": "not searched"}, "positioning": "\"Now we become an AI platform with design tools.\"", "sources": ["S4", "S9", "S14", "S21"]},
+      {"rank": 3, "name": "Adobe", "url": "https://www.adobe.com/express/", "competes_with": "claude-design", "segment": "Design and visual-collaboration platforms", "why_same_buyer": "Marketing and creative teams wanting on-brand content from a prompt; Express AI Assistant works with Claude through a connector.", "markets": ["US"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "yes: shares fell about 2% on Claude Design news; MAX 2026 coverage", "shared": ["not measured"], "owned": ["Express blog 2026-11-10"]}, "community": {"github": "github.com/adobe: about 3.5k followers, 1,129 repos; no Express or AI repo in visible 10", "huggingface": "not searched"}, "positioning": "\"go from prompt to polished design with AI Assistant (beta)\"", "sources": ["S1", "S8", "S22"]},
+      {"rank": 1, "name": "Lovable", "url": "https://lovable.dev/", "competes_with": "claude-design", "segment": "AI-native prompt-to-app/UI builders", "why_same_buyer": "Non-technical founders and PMs shipping from a prompt; UK is its third-largest market by paying users.", "markets": ["US", "UK"], "main_channels": ["Earned", "Owned"], "peso": {"paid": "unknown", "earned": "yes: $400M round 2026-08-12; London office 2026-10-29", "shared": ["not measured"], "owned": ["website (blocked on fetch)"]}, "community": {"github": "github.com/lovablelabs: 1.1k followers, 16 repos; mcp repo 14 stars", "huggingface": "not searched"}, "positioning": "Prompt to deployed app for non-technical builders.", "sources": ["S3", "S10", "S11", "S18"]},
+      {"rank": 2, "name": "Google Stitch", "url": "https://stitch.withgoogle.com/", "competes_with": "claude-design", "segment": "AI-native prompt-to-app/UI builders", "why_same_buyer": "Closest product overlap: design canvas, design system extracted from a URL, for designers and non-designers.", "markets": ["US"], "main_channels": ["Owned", "Earned", "Community"], "peso": {"paid": "unknown", "earned": "yes: March 2026 update coverage", "shared": ["not measured"], "owned": ["Google blog 2026-03-18"]}, "community": {"github": "github.com/google-labs-code: 7 repos; stitch-skills 13,830 stars, updated 2026-11-28", "huggingface": "not searched"}, "positioning": "\"an AI-native software design canvas\"", "sources": ["S7", "S20"]},
+      {"rank": 3, "name": "v0", "url": "https://v0.app/", "competes_with": "claude-design", "segment": "AI-native prompt-to-app/UI builders", "why_same_buyer": "PMs, designers, engineers and marketers building UI from a prompt; stronger with developers.", "markets": ["US"], "main_channels": ["Owned", "Community"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["v0.app"]}, "community": {"github": "github.com/vercel: 32.4k followers, 246 repos; no v0 repo visible; ai 28,266 stars", "huggingface": "not searched"}, "positioning": "\"helps anyone create real code and full-stack apps and agents\"", "sources": ["S6", "S15", "S19"]},
+      {"rank": 4, "name": "Bolt", "url": "https://bolt.new/", "competes_with": "claude-design", "segment": "AI-native prompt-to-app/UI builders", "why_same_buyer": "Bolt Slides turns a deck prompt into a live shareable app, overlapping Claude Design's slides job.", "markets": ["US"], "main_channels": ["Owned", "Community"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["blog 2026-07-16"]}, "community": {"github": "github.com/stackblitz: about 4k followers, 52 repos; bolt.new 16.6k stars", "huggingface": "not searched"}, "positioning": "\"apps that happen to be a deck\"", "sources": ["S23", "S24"]}
+    ],
+    "brand_note": "OpenAI and Google compete with Anthropic as whole companies: TechTarget lists frontier models from OpenAI and others next to Adobe Firefly, and Google is on the shortlist through Stitch. Figma, Adobe and Canva are also Anthropic partners (Fast Company snippet). No multi-product rival found in this step.",
+    "cross_check": {"source": "TechTarget, As Claude Design debuts, Adobe users and buyers shrug (trade media, Constellation Research analyst quoted; not a market ranking)", "url": "https://www.techtarget.com/searchcustomerexperience/news/366642473/As-Claude-Design-debuts-Adobe-users-and-buyers-shrug", "date": "2026-04-27", "names": [
+      {"name": "Adobe", "decision": "keep", "reason": "Own evidence: Express AI Assistant beta with brand kit and Brand Check; same marketing buyer.", "added": true},
+      {"name": "Figma", "decision": "keep", "reason": "Named in the article; own evidence from Figma pages.", "added": false},
+      {"name": "OpenAI, Meta, X frontier models", "decision": "skip", "reason": "Brand-level rivals, not a design product for this buyer.", "added": false},
+      {"name": "Squarespace, GeoCities", "decision": "skip", "reason": "Historical analogies only in the article.", "added": false}
+    ]},
+    "also_seen": ["Gamma", "Wix", "Replit", "Magic Patterns", "UXPin", "Framer", "Miro"],
+    "gaps_openings": [
+      "Few competitor LinkedIn ads carry an offer: 81% (Figma) and 85% (Canva) have none (proxy, undated tracker).",
+      "Google search around design is crowded and long-lived: Canva 109 search ads (longest 51 months), Figma 43 (longest 18 months); ad text MISSING.",
+      "Brand governance is contested: Adobe Brand Check (beta) and Canva brand intelligence (snippet).",
+      "Developer reach favours Anthropic: 102k GitHub followers vs 1.1k to 32k; Stitch skills repo is the closest rival asset.",
+      "UK demand is real: Figma's largest European market; Lovable's third-largest by paying users."
+    ],
+    "markets": ["US", "UK"],
+    "reused": ["Figma, Canva, Lovable, v0 names and positioning lines", "sources S2 to S5"]
+  },
+  "gaps": [
+    "MISSING: LinkedIn organic cadence, X and YouTube for every competitor; the Chrome LinkedIn session redirected to Anthropic's own page, nothing used.",
+    "MISSING: Reddit not measured (blocked for agents); links for a manual read in the report.",
+    "MISSING: first-hand ad-library checks; paid rests on one undated tracker; Adobe and Lovable tracker pages returned 404.",
+    "MISSING: Hugging Face for all competitors (not searched).",
+    "MISSING: independent market ranking of AI design tools; Fast Company and Canva newsroom returned 403 (snippet only)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "TechTarget: As Claude Design debuts, Adobe users and buyers shrug", "url": "https://www.techtarget.com/searchcustomerexperience/news/366642473/As-Claude-Design-debuts-Adobe-users-and-buyers-shrug", "published": "2026-04-27", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "VentureBeat: Anthropic just launched Claude Design", "url": "https://venturebeat.com/technology/anthropic-just-launched-claude-design-an-ai-tool-that-turns-prompts-into-prototypes-and-challenges-figma", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "DEV Community: Claude Design vs v0 vs Lovable", "url": "https://dev.to/techsifted/claude-design-vs-v0-vs-lovable-ai-which-ai-design-tool-wins-in-2026-39cf", "published": "2026-05-01", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "eWeek: Canva AI platform, Claude Design", "url": "https://www.eweek.com/news/canva-ai-platform-anthropic-claude-design-neuron/", "published": "2026-04-20", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "Figma Make", "url": "https://www.figma.com/make/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "v0", "url": "https://v0.app/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "Google blog: Introducing vibe design with Stitch", "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/", "published": "2026-03-18", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "Adobe Express blog: takeaways from Adobe MAX 2026", "url": "https://www.adobe.com/express/learn/blog/takeaways-adobe-max-2026", "published": "2026-11-10", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "Canva newsroom: Introducing Canva AI 2.0 (search snippet, fetch 403)", "url": "https://canva.com/newsroom/news/canva-create-2026-ai", "published": "2026-04-16", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "SiliconANGLE: Lovable doubles valuation to $13.3B", "url": "https://siliconangle.com/2026/08/12/vibe-coding-startup-lovable-doubles-valuation-13-3b-400m-raise/", "published": "2026-08-12", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "The Next Web: Lovable opens its first London office", "url": "https://thenextweb.com/news/lovable-opens-its-first-london-office", "published": "2026-10-29", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "Figma blog: London office expansion", "url": "https://www.figma.com/blog/london-office-expansion/", "published": "2026-09-29", "accessed": "2026-11-28"},
+    {"id": "S13", "title": "Understory: Figma B2B ad library", "url": "https://www.understoryagency.com/b2b-ad-libraries/figma", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S14", "title": "Understory: Canva B2B ad library", "url": "https://www.understoryagency.com/b2b-ad-libraries/canva", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S15", "title": "Understory: Vercel B2B ad library (company level, not v0)", "url": "https://www.understoryagency.com/b2b-ad-libraries/vercel", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S16", "title": "Understory: Lovable ad library page (404, not used)", "url": "https://www.understoryagency.com/b2b-ad-libraries/lovable", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S17", "title": "GitHub: figma", "url": "https://github.com/figma", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S18", "title": "GitHub: lovablelabs", "url": "https://github.com/lovablelabs", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S19", "title": "GitHub: vercel", "url": "https://github.com/vercel", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S20", "title": "GitHub: google-labs-code", "url": "https://github.com/google-labs-code", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S21", "title": "GitHub: Canva", "url": "https://github.com/Canva", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S22", "title": "GitHub: adobe", "url": "https://github.com/adobe", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S23", "title": "GitHub: stackblitz", "url": "https://github.com/stackblitz", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S24", "title": "Bolt blog: Introducing Bolt Slides", "url": "https://bolt.new/blog/introducing-bolt-slides", "published": "2026-07-16", "accessed": "2026-11-28"},
+    {"id": "S25", "title": "Fast Company: design enters its frenemies era (search snippet, fetch 403)", "url": "https://www.fastcompany.com/91538439/design-enters-its-frenemies-era", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S26", "title": "GitHub: anthropics", "url": "https://github.com/anthropics", "published": "undated", "accessed": "2026-11-28"}
+  ]
+}

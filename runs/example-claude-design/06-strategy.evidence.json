@@ -1,0 +1,33 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06-strategy",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T17:30:00+01:00",
+  "findings": [
+    {"id": "06-F1", "text": "Own-brand Google search (Claude Design terms) simulated at €128/328/857 per MQL (P10/P50/P90), 23.2% under €200, in the earlier run.", "label": "simulated",
+     "evidence": [{"source": "S9", "quote": "Google Claude Design terms ... 128 / 328 / 857 | 23.2%", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "Proposed ceiling cost per MQL"},
+    {"id": "06-F2", "text": "Bottom-up non-brand US cost per MQL: Google $500–972, LinkedIn $508–911; about €460–894 and €467–838 at the earlier run's assumed 0.92 rate (no sourced FX).", "label": "inferred",
+     "evidence": [{"source": "S1", "quote": "CPL $180-350 (vendor aggregate, Apr 2026)", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S2", "quote": "CPL $193 on Lead Gen Forms and $346 on landing pages", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S3", "quote": "PPC 36%, LinkedIn 38%", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["04-F1", "04-F2", "04-F3", "04-F5"], "section": "Proposed ceiling cost per MQL"},
+    {"id": "06-F3", "text": "A 2–5 seat Team plan lists at about $480–1,500 a year (standard seat $20 annual, $25 monthly).", "label": "inferred",
+     "evidence": [{"source": "S8", "quote": "Team standard seat \"$20\" annual, \"$25\" monthly", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["05-brand P11"], "section": "Proposed ceiling cost per MQL"},
+    {"id": "06-F4", "text": "LinkedIn UK builds to about €288 per MQL (CPL €75 ÷ 26%) from EU rows in the earlier run; UK SaaS benchmarks are MISSING in this run.", "label": "inferred",
+     "evidence": [{"source": "S10", "quote": "LinkedIn UK builds to about EUR 288 per MQL (CPL 75 / 26%)", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["04-market gaps"], "section": "Proposed ceiling cost per MQL"},
+    {"id": "06-F5", "text": "No competitor ad or content sells on-brand output from the buyer's own design system to non-designers; vs-Figma and alternatives pages are owned by third-party vendors, no Anthropic page found.", "label": "inferred",
+     "evidence": [{"source": "S12", "quote": "Claude Design vs Figma vs UXPin", "quote_by": "vendor", "snippet_unverified": true}],
+     "upstream": ["03-F6", "02-F8", "02-F1", "03-F2", "01-F7"], "section": "8. The gap"},
+    {"id": "06-F6", "text": "Standalone claude.ai/design closes 2026-12-14, before the 2027-01-15 launch; Design stays in chat, Claude Code and Artifacts.", "label": "observed",
+     "evidence": [{"source": "S7", "quote": "stays open until December 14, 2026", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["05-F4"], "section": "Summary"},
+    {"id": "06-F7", "text": "The earlier recommendation uses Google (Claude Design and category terms) and LinkedIn UK, PMs at 2–150 person software companies, 14 days from 2027-01-15, Book a team demo.", "label": "observed",
+     "evidence": [{"source": "S11", "quote": "Google Search (Claude Design terms, category terms) + LinkedIn Lead Gen Forms UK", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "7. Timing"},
+    {"id": "06-F8", "text": "The plan needs about 1.2–2.0% click-to-lead (CPC €3.17 ÷ CPL €162–270); vendor demo-form median is 1–3%.", "label": "inferred",
+     "evidence": [{"source": "S4", "quote": "Visitor-to-demo median 1-3%", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["06-F1"], "section": "9. Success criteria"}
+  ],
+  "decisions": ["06-D1", "06-D2", "06-D3", "06-D4", "06-D5", "06-D6", "06-D7", "06-D8", "06-D9"]
+}

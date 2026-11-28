@@ -1,0 +1,139 @@
+{
+  "name": "anthropic claude-design run2: mixed, options A (test), B (base), C (strategy-organic, chosen)",
+  "goal": "growth",
+  "mode": "mixed",
+  "currency": "EUR",
+  "ceiling": {"cost_per_mql": 450, "cpl": 270},
+  "hourly_rate": {"low": 60, "high": 60, "source": "companies/anthropic/inputs.md §8 (given by the user at checkpoint 2)", "type": "observed"},
+  "capacity_hours_per_week": 10,
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+  "assumptions": {
+    "click_to_lead": {"low": 0.01, "high": 0.03, "source": "S4 08-media-plan.json (SaaS Hero demo-form median, visitor to demo)", "us_based": true},
+    "lead_to_mql": {"low": 0.30, "high": 0.50, "source": "S3 08-media-plan.json (SEO 41% via Prospeo/First Page Sage); range around it is an assumption", "type": "assumption"},
+    "returning_share": {"low": 0.15, "high": 0.30, "source": "assumption, no source (leading indicator only)", "type": "assumption"}
+  },
+  "options": [
+    {
+      "id": "test", "kind": "mixed",
+      "label": "A: Google US only + page-only organic 6 months",
+      "paid": {
+        "channel": "Google Search US, Claude Design terms", "buying": "cpc", "budget": 13500, "days": 59,
+        "assumptions": {
+          "cpc": {"low": 2.03, "high": 5.01, "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING; US non-brand $8.50-14.00 is far higher)", "type": "assumption"},
+          "ctr": {"low": 0.02, "high": 0.06, "source": "assumption: own-brand CTR MISSING; in CPC buying it only sets impressions and fatigue, not cost per MQL", "type": "assumption"},
+          "click_to_lead": {"low": 0.01, "high": 0.03, "source": "S4 08-media-plan.json (US B2B SaaS demo form, vendor median)", "type": "assumption"},
+          "lead_to_mql": {"low": 0.36, "high": 0.60, "source": "S3 08-media-plan.json (low: PPC 36%); high is an assumption", "type": "assumption"}
+        },
+        "saturation": {"daily_spend": 229, "elasticity": 0.7, "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)"},
+        "fatigue": {"basis": "days", "half_life": 90, "floor": 0.9, "source": "assumption: search fatigues slowly"},
+        "ab": {"variable": "hook", "metric": "click_to_lead", "split": 0.5, "mde": 0.3, "confidence": 0.95,
+               "lift_b": {"low": 0.9, "high": 1.3, "source": "assumption"}},
+        "stop_rules": [
+          {"id": "zero-mql", "metric": "mql", "op": "<", "threshold": 1, "after_day": 7, "for_days": 1, "action": "pause"},
+          {"id": "trim-450", "metric": "cost_per_mql", "op": ">", "threshold": 450, "after_day": 21, "for_days": 14, "action": "flag"},
+          {"id": "pause-600", "metric": "cost_per_mql", "op": ">", "threshold": 600, "after_day": 30, "for_days": 1, "action": "pause"},
+          {"id": "cpl-270", "metric": "cpl", "op": ">", "threshold": 270, "after_day": 14, "for_days": 5, "action": "flag"},
+          {"id": "max-cpc-6", "metric": "cpc", "op": ">", "threshold": 6, "after_day": 7, "for_days": 5, "action": "flag"}
+        ],
+        "team": {"hours_per_week": {"low": 3, "high": 5, "source": "06-strategy.json assumption (marketing team, separate from the 10 organic h/week)", "type": "assumption"}}
+      },
+      "organic": {
+        "channel": "linkedin-organic (company page)", "months": 6,
+        "other_hours_per_week": {"low": 0.5, "high": 1, "source": "assumption: replies and engagement"},
+        "accounts": [
+          {"id": "company-page", "type": "company_page", "posts_per_week": 2,
+           "hours_per_post": {"low": 1, "high": 1.5, "source": "assumption, no source (08-media-plan.json)"},
+           "impressions_per_post": {"low": 150, "high": 659, "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption"},
+           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: MISSING in research"}}
+        ]
+      }
+    },
+    {
+      "id": "base", "kind": "mixed",
+      "label": "B: Google US + LinkedIn UK (gated) + page-only organic 6 months",
+      "paid": {
+        "channel": "Google Search US + LinkedIn Lead Gen UK (blended approximation)", "buying": "cpc", "budget": 22500, "days": 70,
+        "assumptions": {
+          "cpc": {"low": 2.53, "high": 6.40, "source": "derived blend (budget / clicks) of Google 2.03-5.01 on EUR 13,500 and LinkedIn UK 4-11 on EUR 9,000; approximation of the two-channel plan", "type": "assumption"},
+          "ctr": {"low": 0.01, "high": 0.05, "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only", "type": "assumption"},
+          "click_to_lead": {"low": 0.015, "high": 0.047, "source": "derived blend of Google 1-3% (S4) and LinkedIn Lead Gen Forms 3-10% (S2, S7) weighted by clicks; approximation", "type": "assumption", "us_based": true},
+          "lead_to_mql": {"low": 0.33, "high": 0.56, "source": "derived blend of Google 36-60% (S3) and LinkedIn 30-50% (S3) weighted by leads; approximation", "type": "assumption"}
+        },
+        "saturation": {"daily_spend": 321, "elasticity": 0.7, "source": "assumption: average planned pace (22,500 / 70 days); real peak is EUR 460 a day"},
+        "fatigue": {"basis": "days", "half_life": 45, "floor": 0.8, "source": "assumption: blend of slow search and faster LinkedIn fatigue"},
+        "stop_rules": [
+          {"id": "zero-mql", "metric": "mql", "op": "<", "threshold": 1, "after_day": 7, "for_days": 1, "action": "pause"},
+          {"id": "trim-450", "metric": "cost_per_mql", "op": ">", "threshold": 450, "after_day": 21, "for_days": 14, "action": "flag"},
+          {"id": "pause-600", "metric": "cost_per_mql", "op": ">", "threshold": 600, "after_day": 30, "for_days": 1, "action": "pause"},
+          {"id": "cpl-270", "metric": "cpl", "op": ">", "threshold": 270, "after_day": 14, "for_days": 5, "action": "flag"}
+        ],
+        "team": {"hours_per_week": {"low": 3, "high": 5, "source": "08-media-plan.json team_hours_per_week (assumption)", "type": "assumption"}}
+      },
+      "organic": {
+        "channel": "linkedin-organic (company page)", "months": 6,
+        "other_hours_per_week": {"low": 0.5, "high": 1, "source": "assumption: replies and engagement"},
+        "accounts": [
+          {"id": "company-page", "type": "company_page", "posts_per_week": 2,
+           "hours_per_post": {"low": 1, "high": 1.5, "source": "assumption, no source (08-media-plan.json)"},
+           "impressions_per_post": {"low": 150, "high": 659, "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption"},
+           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: MISSING in research"}}
+        ]
+      }
+    },
+    {
+      "id": "strategy-organic", "kind": "mixed",
+      "label": "C: option B paid + approved 12-month organic (page + 2 articles a month)",
+      "paid": {
+        "channel": "Google Search US + LinkedIn Lead Gen UK (blended approximation)", "buying": "cpc", "budget": 22500, "days": 70,
+        "assumptions": {
+          "cpc": {"low": 2.53, "high": 6.40, "source": "derived blend (budget / clicks) of Google 2.03-5.01 on EUR 13,500 and LinkedIn UK 4-11 on EUR 9,000; approximation of the two-channel plan", "type": "assumption"},
+          "ctr": {"low": 0.01, "high": 0.05, "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only", "type": "assumption"},
+          "click_to_lead": {"low": 0.015, "high": 0.047, "source": "derived blend of Google 1-3% (S4) and LinkedIn Lead Gen Forms 3-10% (S2, S7) weighted by clicks; approximation", "type": "assumption", "us_based": true},
+          "lead_to_mql": {"low": 0.33, "high": 0.56, "source": "derived blend of Google 36-60% (S3) and LinkedIn 30-50% (S3) weighted by leads; approximation", "type": "assumption"}
+        },
+        "saturation": {"daily_spend": 321, "elasticity": 0.7, "source": "assumption: average planned pace (22,500 / 70 days); real peak is EUR 460 a day"},
+        "fatigue": {"basis": "days", "half_life": 45, "floor": 0.8, "source": "assumption: blend of slow search and faster LinkedIn fatigue"},
+        "stop_rules": [
+          {"id": "zero-mql", "metric": "mql", "op": "<", "threshold": 1, "after_day": 7, "for_days": 1, "action": "pause"},
+          {"id": "trim-450", "metric": "cost_per_mql", "op": ">", "threshold": 450, "after_day": 21, "for_days": 14, "action": "flag"},
+          {"id": "pause-600", "metric": "cost_per_mql", "op": ">", "threshold": 600, "after_day": 30, "for_days": 1, "action": "pause"},
+          {"id": "cpl-270", "metric": "cpl", "op": ">", "threshold": 270, "after_day": 14, "for_days": 5, "action": "flag"}
+        ],
+        "team": {"hours_per_week": {"low": 3, "high": 5, "source": "08-media-plan.json team_hours_per_week (assumption)", "type": "assumption"}}
+      },
+      "organic": {
+        "channel": "seo + linkedin-organic (company page)", "months": 12,
+        "other_hours_per_week": {"low": 1.5, "high": 2, "source": "assumption: replies, backlink outreach, indexing checks, to reach the approved 8-10 h/week"},
+        "accounts": [
+          {"id": "company-page", "type": "company_page", "posts_per_week": 2,
+           "hours_per_post": {"low": 1, "high": 1.5, "source": "assumption, no source (08-media-plan.json)"},
+           "impressions_per_post": {"low": 150, "high": 659, "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption"},
+           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: MISSING in research"}}
+        ],
+        "seo": {
+          "articles_per_month": 2,
+          "hours_per_article": {"low": 8, "high": 12, "source": "assumption, no source (08-media-plan.json)"},
+          "ramp": {"mid_month": {"low": 7, "high": 9, "source": "08-media-plan.json ramp_mid_month (assumption); new pages, vendor-owned results"}, "steepness": 0.6},
+          "ctr_by_position": {
+            "3": {"low": 0.008, "high": 0.058, "source": "04-market.json organic.ctr_by_position (S18 First Page Sage, US-weighted; low = AI answer present, high = none)"},
+            "10": {"low": 0.001, "high": 0.005, "source": "04-market.json organic.ctr_by_position (S18 First Page Sage, US-weighted; low = AI answer present, high = none)"}
+          },
+          "keywords": [
+            {"term": "Claude Design pricing", "intent": "price", "position_now": null, "position_target": 3,
+             "volume": {"low": 200, "high": 1000, "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range", "type": "proxy"},
+             "click_to_lead": {"low": 0.02, "high": 0.05, "source": "assumption: price intent converts better than the 1-3% median; no source"}},
+            {"term": "Claude Design usage limit", "intent": "informational", "position_now": null, "position_target": 3,
+             "volume": {"low": 200, "high": 1000, "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range", "type": "proxy"},
+             "click_to_lead": {"low": 0.002, "high": 0.01, "source": "assumption: informational, mostly existing users; no source"}},
+            {"term": "Claude Design vs Figma", "intent": "solution", "position_now": null, "position_target": 10,
+             "volume": {"low": 300, "high": 1500, "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range", "type": "proxy"}}
+          ]
+        },
+        "downside": {
+          "seo_click_loss": {"low": 0.345, "high": 0.84, "source": "04-market.json organic.click_loss (S5 Ahrefs AI Overviews, S18 First Page Sage): clicks lost to AI answers"},
+          "source": "S5, S18"
+        }
+      }
+    }
+  ]
+}

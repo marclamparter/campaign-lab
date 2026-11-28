@@ -1,0 +1,166 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "09-monitor",
+  "agent": "monitor",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T23:59:00+01:00",
+  "status": "partial",
+  "headline": "C paid part: €341 per MQL typical (P10 €165, P90 €804); 65% of runs under the €450 ceiling. Organic judged on leading indicators.",
+  "report": "runs/example-claude-design/09-monitor.md",
+  "evidence": "runs/example-claude-design/09-monitor.evidence.json",
+  "inputs": ["08-simulation", "08-media-plan", "06-strategy"],
+  "summary": [
+    "Paid part of C, main run (strategy-organic parts.paid, one simulation): €341 per MQL typical (€165–€804), 65 MQL (12–135) on €22,500; P50 under the €450 ceiling, and 65% of runs are under it.",
+    "Day by day, same simulation (daily file): cost per MQL €321 at day 7, €333 at the day-30 gate, €341 at day 70 (P10–P90 €165–€804 at day 70).",
+    "Whole-mix day-by-day file not produced: the script refuses channel parts of different lengths (59 and 39 days); played out per channel instead.",
+    "Day-30 gate (2027-02-13): pause above €600 per MQL fires in 24% of paid runs (P10 path day 30); the US-only gate count is in the Google channel section.",
+    "LinkedIn UK CTR multiplier falls below 0.85 on its day 18 (2027-03-04) in every run: new creative. Google shows no fatigue band in 59 days.",
+    "A/B hook test not callable: needs 10,298 clicks per variant, about 1,937 expected (711–3,250).",
+    "Organic C (leading indicators, not MQLs): 104 SEO visits (33–325) and 286 visits (131–616) in 12 months; organic MQL 2 (0–6), reported only.",
+    "Combined €770 per MQL (€376–€2,786) on total cost, reported and not used to fail C; break-even MISSING."
+  ],
+  "key_findings": [
+    {"id": "09-F1", "text": "C paid part, main run (strategy-organic parts.paid): €341 per MQL typical (€165–€804); 65 MQL (12–135) on €22,500; 65% of runs under €450.", "label": "simulated"},
+    {"id": "09-F2", "text": "C blended paid part day by day (P50): €321 per MQL at day 7, €333 at day 30, €341 at day 70; 65 MQL by day 70.", "label": "simulated"},
+    {"id": "09-F3", "text": "Day-30 gate: pause above €600 per MQL fires in 24% of paid runs, on day 30 in the P10 path; the US-only day-29 count is in the Google channel section.", "label": "simulated"},
+    {"id": "09-F4", "text": "LinkedIn UK CTR multiplier crosses 0.85 on its day 18 (2027-03-04) in every run; Google does not cross a band in 59 days.", "label": "simulated"},
+    {"id": "09-F5", "text": "A/B hook test cannot be called: needs 10,298 clicks per variant, about 1,937 expected (711–3,250).", "label": "simulated"},
+    {"id": "09-F6", "text": "Organic C at 12 months: 104 SEO visits (33–325), 286 visits (131–616), organic MQL 2 (0–6); leading indicators, not MQLs.", "label": "simulated"},
+    {"id": "09-F7", "text": "Combined C €770 per MQL (€376–€2,786), 17% of runs under €450; reported, not used to fail C.", "label": "simulated"},
+    {"id": "09-F8", "text": "Whole-mix day-by-day play-out refused by the script: the two channel parts have different lengths.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "c_paid_whole_mix_cost_per_mql": {"low": 181, "high": 567, "unit": "EUR (P10-P90, P50 313) separate per-channel run, not the headline", "source": "S7", "type": "simulated"},
+    "c_blended_cost_per_mql_day70": {"low": 165, "high": 804, "unit": "EUR (P10-P90, P50 341)", "source": "S2", "type": "simulated"},
+    "c_mql_day70": {"low": 12, "high": 135, "unit": "MQL (P10-P90, P50 65)", "source": "S2", "type": "simulated"},
+    "linkedin_fatigue_day": {"value": 18, "unit": "LinkedIn day (2027-03-04)", "source": "S4", "type": "simulated"},
+    "ab_clicks_needed_per_variant": {"value": 10298, "unit": "clicks", "source": "S1", "type": "simulated"},
+    "c_organic_visits_12m": {"low": 131, "high": 616, "unit": "visits (P10-P90, P50 286)", "source": "S1", "type": "simulated"},
+    "c_combined_cost_per_mql": {"low": 376, "high": 2786, "unit": "EUR (P10-P90, P50 770)", "source": "S1", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "09-D1", "decision": "Judge C on the paid part of the main run (€341 per MQL typical); organic on leading indicators; combined figure reported only.", "why": "The user's rule at checkpoint 4; C is not failed on the combined figure.", "based_on": ["09-F1", "09-F7"], "alternatives": ["Fail C on combined total cost"]},
+    {"id": "09-D2", "decision": "Play the paid part day by day per channel and in the blended run; the whole-mix daily file is a gap.", "why": "The script refuses parts of different lengths; the monitor will not compute a whole-mix sum itself.", "based_on": ["09-F8"], "alternatives": ["Sum the parts by hand (not allowed)"]},
+    {"id": "09-D3", "decision": "Label the UK release gate and the LinkedIn frequency rule as approximations or not modelled.", "why": "The simulator has no gate or frequency input; the day-30 pause stands in for the gate.", "based_on": ["09-F3"], "alternatives": []}
+  ],
+  "data": {
+    "mode": "mixed",
+    "headline_basis": "main run's paid part (raw/08-sim-output.json, option strategy-organic, parts.paid; same model as raw/09-daily-strategy-organic.json); the separate per-channel run (raw/08-sim-output-paid.json) is not in the headline",
+    "options": [
+      {
+        "id": "strategy-organic",
+        "chosen": true,
+        "daily_file": "raw/09-daily-strategy-organic.json",
+        "other_daily_files": ["raw/09-daily-base-paid-google-us.json", "raw/09-daily-base-paid-linkedin-uk.json"],
+        "ab": {"winner": "none", "day_called": null, "reason": "Not enough data by day 70: 10,298 clicks per variant needed, about 1,937 expected at P50 (711–3,250). C's input has no A/B block; the hook test is read from option A on the same Google terms. Metric is click-to-lead (approximation of cost per demo request)."},
+        "fatigue": [
+          {"day": 18, "signal": "LinkedIn UK CTR multiplier 0.85 on its day 18 (2027-03-04), same in every run (half-life 25, floor 0.6)", "action": "New LinkedIn creative before the next flight; frequency rule (above 4 per member in 7 days) not modelled"},
+          {"day": 59, "signal": "Google CTR multiplier 0.964 on day 59; no warn band reached", "action": "None; re-check CTR in week 7 and before any scale"},
+          {"day": 70, "signal": "Blended model CTR multiplier 0.869 on day 70; no warn band reached", "action": "Use the LinkedIn figure, not the blended one"}
+        ],
+        "stop_rules": [
+          {"rule": "No MQL after day 7: pause the part", "label": "No MQL after day 7 (pause the part)", "approximation": "cumulative MQL check", "share_triggered": 0.0166, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Fires in about 2% of runs, always on day 7; not in any logged path."},
+          {"rule": "Cost per MQL above €450 for 14 days from day 21: cut the daily budget by 30%", "label": "Cost per MQL above €450 for 14 days from day 21 (cut budget 30%)", "approximation": "script flags only; the 30% cut is manual", "share_triggered": 0.1304, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger day across triggered runs P10 34, P50 36, P90 60; not logged on any of the three paths."},
+          {"rule": "Cost per MQL above €600 from day 30: pause the part", "label": "Cost per MQL above €600 from day 30 (pause the part)", "approximation": null, "share_triggered": 0.2376, "triggered_day": {"p10": 30, "p50": null, "p90": null}, "note": "Trigger day across triggered runs P10 30, P50 30, P90 42. Fires on the P10 path on day 30 (cost per MQL €804, €9,643 spent)."},
+          {"rule": "Cost per lead above €270 for 5 days from day 14: review lead quality", "label": "Cost per lead above €270 for 5 days from day 14 (review lead quality)", "approximation": null, "share_triggered": 0.1582, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Flag; trigger day across triggered runs P10 18, P50 18, P90 25; not logged on the three paths."},
+          {"rule": "UK release gate on day 30: US at least 15 MQL and at most €450 per MQL before LinkedIn UK is released", "label": "UK release gate on day 30 (US at least 15 MQL, at most €450 per MQL)", "approximation": "not in the simulator; the day-30 pause stands in for it", "share_triggered": null, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Expected US MQL at day 29: 19 (7–41)."},
+          {"rule": "LinkedIn frequency above 4 per member in 7 days: new creative", "label": "LinkedIn frequency above 4 per member in 7 days (new creative)", "approximation": "not modelled (no audience size in the input)", "share_triggered": null, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not modelled."}
+        ],
+        "actions": [
+          {"day": 4, "action": "2027-01-18 MLK Day: no decision; no stop rule applies before day 7"},
+          {"day": 7, "action": "2027-01-21: check Google day-7 triggers (CTR below 2.2% switch hook; CPC above €5.07 narrow keywords; leads below 4 check tracking). Expected P50 16 leads, 7 MQL"},
+          {"day": 14, "action": "2027-01-28: leads below 8 or MQL below 3 means check tracking, form and offer. Expected P50 31 leads, 14 MQL"},
+          {"day": 21, "action": "2027-02-04: from here, if cost per MQL above €450 for 14 days, cut the daily budget by 30% (manual)"},
+          {"day": 30, "action": "2027-02-13 gate: release LinkedIn UK only if US has at least 15 MQL and at most €450 per MQL; pause the part above €600 per MQL. Expected P50 29 MQL (12–61), €333 per MQL"},
+          {"day": 32, "action": "2027-02-15: LinkedIn UK starts if released"},
+          {"day": 59, "action": "2027-03-14: Google ends; read its cost per MQL against €450 (P50 €346, €165–€763)"},
+          {"day": 70, "action": "2027-03-25: LinkedIn ends; paid total about 65 MQL at €341 per MQL (€313 per channel run); scale only after Sales confirms lead quality"},
+          {"day": 90, "action": "Month 3 (2027-04-14): visits below 14 (P10) means check posting cadence and which accounts carry reach; check pricing and usage-limit pages are indexed"},
+          {"day": 180, "action": "Month 6 (2027-07-14): SEO visits below about 1 (P10) means check indexing and titles before adding pages"},
+          {"day": 270, "action": "Month 9 (2027-10-14): no demo request from any page means move article hours to company-page posts"},
+          {"day": 365, "action": "Month 12 (2028-01-14): compare organic cost per MQL (P50 about €10,458) with €300–€450; keep, cut or re-plan"}
+        ],
+        "organic_leading_indicators_12m": {"impressions": {"p10": 15203, "p50": 31934, "p90": 67461}, "seo_visits": {"p10": 33, "p50": 104, "p90": 325}, "visits": {"p10": 131, "p50": 286, "p90": 616}, "returning_visitors": {"p10": 26, "p50": 62, "p90": 145}, "note": "leading indicators, not MQLs"},
+        "organic_monthly_p50": [
+          {"month": 1, "seo_ramp": 0.007, "seo_visits": "0 (0–1)", "cum_cost": 2286, "cum_mql": "0", "cum_cost_per_mql": "none (89% of runs no MQL)"},
+          {"month": 2, "seo_ramp": 0.019, "seo_visits": "0 (0–2)", "cum_cost": 4571, "cum_mql": "0", "cum_cost_per_mql": "none"},
+          {"month": 6, "seo_ramp": 0.23, "seo_visits": "5 (1–18)", "cum_cost": 13714, "cum_mql": "1 (0–2)", "cum_cost_per_mql": "12311 (4172–15073)"},
+          {"month": 9, "seo_ramp": 0.65, "seo_visits": "15 (4–46)", "cum_cost": 20571, "cum_mql": "1 (0–4)", "cum_cost_per_mql": "10534 (4351–21902)"},
+          {"month": 12, "seo_ramp": 0.92, "seo_visits": "21 (6–64)", "cum_cost": 27428, "cum_mql": "2 (0–6)", "cum_cost_per_mql": "10458 (4038–28252)"}
+        ],
+        "downside": {"label": "AI-answer click loss 34.5%–84% on SEO clicks, paid unchanged", "seo_visits_12m": {"p10": 9, "p50": 38, "p90": 137}, "mql_12m": {"p10": 0, "p50": 1, "p90": 5}, "combined_cost_per_mql": {"p10": 378, "p50": 777, "p90": 2923}, "prob_under_450": 0.1644}
+      },
+      {
+        "id": "base",
+        "chosen": false,
+        "daily_file": "raw/09-daily-base.json",
+        "ab": {"winner": "none", "day_called": null, "reason": "No A/B block in option B's input; the hook test is in option A."},
+        "fatigue": [{"day": 18, "signal": "LinkedIn part warns on day 18 (same paid inputs as C)", "action": "New LinkedIn creative"}],
+        "stop_rules": [
+          {"rule": "No MQL after day 7: pause the part", "label": "No MQL after day 7 (pause the part)", "approximation": "cumulative MQL check", "share_triggered": 0.0166, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Same paid inputs as C; path log not read."},
+          {"rule": "Cost per MQL above €450 for 14 days from day 21: cut budget 30%", "label": "Cost per MQL above €450 for 14 days from day 21 (cut budget 30%)", "approximation": "script flags only", "share_triggered": 0.1304, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Path log not read."},
+          {"rule": "Cost per MQL above €600 from day 30: pause the part", "label": "Cost per MQL above €600 from day 30 (pause the part)", "approximation": null, "share_triggered": 0.2376, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Path log not read; trigger day across triggered runs P10 30, P50 30, P90 42."}
+        ],
+        "actions": [
+          {"day": 7, "action": "Check the day-7 triggers on the Google and LinkedIn parts"},
+          {"day": 21, "action": "From day 21: cut the daily budget 30% if cost per MQL above €450 for 14 days"},
+          {"day": 30, "action": "Pause the blended paid part if cost per MQL above €600 (about 24% of runs)"}
+        ],
+        "path_ends": {"p10": {"mql": 12, "cost_per_mql": 804}, "p50": {"mql": 64, "cost_per_mql": 352}, "p90": {"mql": 134, "cost_per_mql": 168}},
+        "combined_cost_per_mql": {"p10": 221, "p50": 457, "p90": 1306}
+      },
+      {
+        "id": "test",
+        "chosen": false,
+        "daily_file": "raw/09-daily-test.json",
+        "ab": {"winner": "none", "day_called": null, "reason": "Not enough data by day 59: 10,298 clicks per variant needed, about 1,937 expected (711–3,250). Metric click-to-lead (approximation)."},
+        "fatigue": [{"day": 59, "signal": "Google CTR multiplier 0.964 on day 59; no band reached", "action": "None"}],
+        "stop_rules": [
+          {"rule": "No MQL after day 7: pause the part", "label": "No MQL after day 7 (pause the part)", "approximation": "cumulative MQL check", "share_triggered": 0.0408, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger day 7 across triggered runs; path log not read."},
+          {"rule": "Cost per MQL above €450 for 14 days from day 21: cut budget 30%", "label": "Cost per MQL above €450 for 14 days from day 21 (cut budget 30%)", "approximation": "script flags only", "share_triggered": 0.1156, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger day across triggered runs P10 34, P50 35, P90 51; path log not read."},
+          {"rule": "Cost per MQL above €600 from day 30: pause the part", "label": "Cost per MQL above €600 from day 30 (pause the part)", "approximation": null, "share_triggered": 0.229, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger day across triggered runs P10 30, P50 30, P90 42; path log not read."},
+          {"rule": "Cost per lead above €270 for 5 days from day 14: review lead quality", "label": "Cost per lead above €270 for 5 days from day 14 (review lead quality)", "approximation": null, "share_triggered": 0.2006, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger day across triggered runs P10 18, P50 18, P90 26; path log not read."},
+          {"rule": "Google max CPC €6 for 5 days from day 7: review keywords", "label": "Google max CPC €6 for 5 days from day 7 (review keywords)", "approximation": null, "share_triggered": 0.0384, "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger day across triggered runs P10 11, P50 11, P90 21.9; path log not read."}
+        ],
+        "actions": [
+          {"day": 7, "action": "Check Google day-7 triggers (CTR, CPC, leads, tracking)"},
+          {"day": 21, "action": "From day 21: cut the daily budget 30% if cost per MQL above €450 for 14 days"},
+          {"day": 30, "action": "Pause if cost per MQL above €600 (about 23% of runs)"}
+        ],
+        "path_ends": {"p10": {"mql": 7, "cost_per_mql": 981}, "p50": {"mql": 38, "cost_per_mql": 355}, "p90": {"mql": 81, "cost_per_mql": 167}},
+        "combined_cost_per_mql": {"p10": 251, "p50": 520, "p90": 1550}
+      }
+    ],
+    "channel_split_daily": {
+      "google_us": {"daily_file": "raw/09-daily-base-paid-google-us.json", "days": 59, "path_ends": {"p10": {"mql": 7, "cost_per_mql": 981}, "p50": {"mql": 36, "cost_per_mql": 375}, "p90": {"mql": 76, "cost_per_mql": 178}}},
+      "linkedin_uk": {"daily_file": "raw/09-daily-base-paid-linkedin-uk.json", "days": 39, "calendar_offset_days": 31, "fatigue_warn_day": 18, "stop_rule_events": {"p10": ["cpl-270 flag day 18", "fatigue warn day 18", "pause-600 day 30"], "p50": ["fatigue warn day 18"], "p90": "none logged through day 13 (later days not read)"}, "path_ends": {"p10": {"mql": 8, "cost_per_mql": 865}, "p50": {"mql": 28, "cost_per_mql": 321}, "p90": {"mql": 60, "cost_per_mql": 150}}}
+    },
+    "whole_mix_daily": {"status": "not produced", "reason": "scripts/simulate.py refuses a channel mix whose parts run different days (59 and 39)"},
+    "proposed_lessons": [
+      "A channel mix whose parts run different lengths cannot be played out day by day. Proposed: simulate.py takes a start day per part so the monitor plays the calendar as planned and writes the whole-mix daily file the dashboard reads.",
+      "A staged launch gate (LinkedIn UK released on day 30 only if the US part passes) needs a simulator rule, or the monitor must label the gate as an approximation every time.",
+      "Read fatigue per channel: the blended block never reaches the 0.85 warn band, while LinkedIn alone warns on day 18."
+    ]
+  },
+  "gaps": [
+    "MISSING: whole-mix day-by-day file (script refuses parts of different lengths); per-channel files used.",
+    "Approximation: each part starts on day 1 in the script; LinkedIn UK calendar day = script day + 31; the day-30 gate is not modelled; US holidays (01-18, 02-15) not modelled.",
+    "Not read in full: A and B path event logs; C's organic month 3, 9 and 12 triggers from the simulator organic block (summary figures used).",
+    "MISSING: deal value and gross margin (inputs §9); break-even not computed.",
+    "MISSING: keyword volumes, organic tools cost, company-page click rate, US own-brand CPC; organic absolute numbers low confidence.",
+    "Not modelled: LinkedIn frequency rule; creative refresh after fatigue; paid and organic synergy (a claim, not modelled)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "08-sim-output.json (simulated: options A, B, C; organic C; A/B callable false)", "url": "runs/example-claude-design/raw/08-sim-output.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "09-daily-strategy-organic.json (simulated, daily, blended paid part of C)", "url": "runs/example-claude-design/raw/09-daily-strategy-organic.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "09-daily-base-paid-google-us.json (simulated, daily, Google US part)", "url": "runs/example-claude-design/raw/09-daily-base-paid-google-us.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "09-daily-base-paid-linkedin-uk.json (simulated, daily, LinkedIn UK part)", "url": "runs/example-claude-design/raw/09-daily-base-paid-linkedin-uk.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "09-daily-test.json (simulated, daily, option A paid part)", "url": "runs/example-claude-design/raw/09-daily-test.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "09-daily-base.json (simulated, daily, option B paid part)", "url": "runs/example-claude-design/raw/09-daily-base.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "08-sim-output-paid.json (simulated, paid-only channel mix; whole-mix paid summary)", "url": "runs/example-claude-design/raw/08-sim-output-paid.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "08-simulation.md (simulator report: organic monthly table, day-29 MQL expectation, A/B sample size)", "url": "runs/example-claude-design/08-simulation.md", "published": "2026-11-28", "accessed": "2026-11-28"}
+  ]
+}

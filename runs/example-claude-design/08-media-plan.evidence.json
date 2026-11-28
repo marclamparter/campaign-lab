@@ -1,0 +1,20 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-media-plan",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T23:50:00+01:00",
+  "findings": [
+    {"id": "08m-F1", "text": "Google US Claude Design terms bottom-up: €3.20 ÷ (2% × 48%) = €333 per MQL typical (€113–€1,392); 40 MQLs from €13,500.", "label": "inferred", "evidence": [], "upstream": ["06-F1", "06-F8", "04-F3"], "section": "Cost ranges"},
+    {"id": "08m-F2", "text": "LinkedIn UK Lead Gen Forms bottom-up: €7 ÷ (5.9% × 38%) = €312 per MQL typical (€80–€1,222); UK CPC MISSING; €401 at €9, €455 at €10.2.", "label": "inferred", "evidence": [], "upstream": ["04-F2", "04-F3", "06-F4"], "section": "Cost ranges"},
+    {"id": "08m-F3", "text": "Vendor top-down cost per MQL is 47–52% below bottom-up typical on both channels; flagged as assumption gaps.", "label": "inferred", "evidence": [], "upstream": ["04-F5"], "section": "Cost ranges"},
+    {"id": "08m-F4", "text": "Option B paid media €22,500 for about 69 MQLs is €326 per MQL; €352–€370 with paid hours; €414–€460 with 6 months of page-only organic.", "label": "inferred", "evidence": [], "upstream": ["06-D9", "06-D6"], "section": "Budget options"},
+    {"id": "08m-F5", "text": "Organic alone fails the ceiling: option C costs €24,960–€31,200 for about 6 MQLs (2–15), about €4,700 per MQL; the earlier simulation gave P50 €5,020.", "label": "inferred", "evidence": [], "upstream": ["06-D8", "06b-D3"], "section": "Budget options"},
+    {"id": "08m-F6", "text": "At €24,900 paid cost and 100% margin, 19–57 Team-plan deals are needed; deal value and margin are MISSING.", "label": "inferred", "evidence": [], "upstream": ["06-F3"], "section": "Ceiling"},
+    {"id": "08m-F7", "text": "LinkedIn minimum $10/day and $100 lifetime; Google advises judging over 30 conversions and about 30 days.", "label": "observed", "evidence": [
+      {"source": "S10", "quote": "", "quote_by": "vendor", "snippet_unverified": true},
+      {"source": "S11", "quote": "", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Platform rules"},
+    {"id": "08m-F8", "text": "Sponsored articles dropped: Smashing €5,000 has no per-article reach; UX Design Weekly $500 has no open rate; designer audiences.", "label": "inferred", "evidence": [], "upstream": ["04-F6", "06-D4", "06b-D4"], "section": "Comparison"},
+    {"id": "08m-F9", "text": "Segment Design and visual-collaboration platforms is crowded on LinkedIn UK and Google non-brand.", "label": "proxy", "evidence": [], "upstream": ["03-F4", "01-F2"], "section": "Segment check"}
+  ],
+  "decisions": ["08m-D1", "08m-D2", "08m-D3", "08m-D4", "08m-D5"]
+}

@@ -1,0 +1,5157 @@
+{
+ "meta": {
+  "script": "scripts/simulate.py",
+  "version": "1.4",
+  "runs": 5000,
+  "seed": 42,
+  "input": "runs/example-claude-design/raw/08-sim-input.json",
+  "goal": "growth",
+  "generated": "2026-11-28",
+  "currency": "EUR",
+  "channel_mode": "mixed",
+  "label": "simulated",
+  "notes": [
+   "Ranges are P10/P50/P90 over the simulated runs, not forecasts.",
+   "Growth is measured up to the MQL: cost per MQL is the main metric.",
+   "Every assumption is listed with its source and stays an assumption until confirmed.",
+   "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+   "Break-even view: Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them."
+  ],
+  "mode": "summary"
+ },
+ "ceiling": {
+  "cost_per_mql": 450,
+  "cpl": 270
+ },
+ "comparison": [
+  {
+   "metric": "total_cost",
+   "test": {
+    "p10": 13480,
+    "p50": 20072,
+    "p90": 21361
+   },
+   "base": {
+    "p10": 16820,
+    "p50": 29474,
+    "p90": 30834
+   },
+   "strategy-organic": {
+    "p10": 39001,
+    "p50": 51111,
+    "p90": 55452
+   }
+  },
+  {
+   "metric": "leads",
+   "test": {
+    "p10": 20.0,
+    "p50": 82.0,
+    "p90": 163
+   },
+   "base": {
+    "p10": 33.0,
+    "p50": 148,
+    "p90": 293
+   },
+   "strategy-organic": {
+    "p10": 37.0,
+    "p50": 154,
+    "p90": 298
+   }
+  },
+  {
+   "metric": "cpl",
+   "test": {
+    "p10": 125,
+    "p50": 250,
+    "p90": 704,
+    "undefined_share": 0.001
+   },
+   "base": {
+    "p10": 102,
+    "p50": 201,
+    "p90": 529,
+    "undefined_share": 0.0002
+   },
+   "strategy-organic": {
+    "p10": 174,
+    "p50": 340,
+    "p90": 1091
+   }
+  },
+  {
+   "metric": "mql",
+   "test": {
+    "p10": 8.0,
+    "p50": 39.0,
+    "p90": 81.0
+   },
+   "base": {
+    "p10": 13.0,
+    "p50": 65.0,
+    "p90": 135
+   },
+   "strategy-organic": {
+    "p10": 14.0,
+    "p50": 68.0,
+    "p90": 138
+   }
+  },
+  {
+   "metric": "cost_per_mql_total",
+   "test": {
+    "p10": 251,
+    "p50": 520,
+    "p90": 1550,
+    "undefined_share": 0.024
+   },
+   "base": {
+    "p10": 221,
+    "p50": 457,
+    "p90": 1306,
+    "undefined_share": 0.0072
+   },
+   "strategy-organic": {
+    "p10": 376,
+    "p50": 770,
+    "p90": 2786,
+    "undefined_share": 0.0042
+   }
+  }
+ ],
+ "options": [
+  {
+   "id": "test",
+   "kind": "mixed",
+   "label": "A: Google US only + page-only organic 6 months",
+   "channel": "",
+   "main_metric": "cost_per_mql",
+   "horizon": {
+    "paid_days": 59,
+    "organic_months": 6
+   },
+   "note": "Combined = paid part + organic part, added up per run, on the total-cost basis. No synergy is modelled. The paid part runs its days; the organic part its months.",
+   "results": {
+    "spend": {
+     "p10": 6864,
+     "p50": 13500,
+     "p90": 13500
+    },
+    "total_cost": {
+     "p10": 13480,
+     "p50": 20072,
+     "p90": 21361
+    },
+    "visits": {
+     "p10": 1505,
+     "p50": 3991,
+     "p90": 6591
+    },
+    "leads": {
+     "p10": 20.0,
+     "p50": 82.0,
+     "p90": 163
+    },
+    "cpl": {
+     "p10": 125,
+     "p50": 250,
+     "p90": 704,
+     "undefined_share": 0.001
+    },
+    "mql": {
+     "p10": 8.0,
+     "p50": 39.0,
+     "p90": 81.0
+    },
+    "cost_per_mql": {
+     "p10": 251,
+     "p50": 520,
+     "p90": 1550,
+     "undefined_share": 0.024
+    },
+    "cost_per_mql_total": {
+     "p10": 251,
+     "p50": 520,
+     "p90": 1550,
+     "undefined_share": 0.024
+    }
+   },
+   "shares": {
+    "organic_share_of_mql_p50": 0.0,
+    "organic_share_of_cost_p50": 0.2543
+   },
+   "parts": {
+    "paid": {
+     "id": "test/paid",
+     "kind": "paid",
+     "label": "",
+     "channel": "Google Search US, Claude Design terms",
+     "buying": "cpc",
+     "budget": 13500,
+     "days": 59,
+     "daily_budget": 229,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 6864,
+       "p50": 13500,
+       "p90": 13500
+      },
+      "impressions": {
+       "p10": 33569,
+       "p50": 99096,
+       "p90": 221828
+      },
+      "clicks": {
+       "p10": 1414,
+       "p50": 3883,
+       "p90": 6504
+      },
+      "ctr": {
+       "p10": 0.0215,
+       "p50": 0.0379,
+       "p90": 0.06053
+      },
+      "cpc": {
+       "p10": 2.06,
+       "p50": 3.24,
+       "p90": 5.1
+      },
+      "cpm": {
+       "p10": 58.45,
+       "p50": 121,
+       "p90": 236
+      },
+      "leads": {
+       "p10": 17.9,
+       "p50": 80.0,
+       "p90": 161
+      },
+      "cpl": {
+       "p10": 83.33,
+       "p50": 167,
+       "p90": 381,
+       "undefined_share": 0.004
+      },
+      "mql": {
+       "p10": 7.0,
+       "p50": 38.0,
+       "p90": 81.0
+      },
+      "cost_per_mql": {
+       "p10": 165,
+       "p50": 346,
+       "p90": 763,
+       "undefined_share": 0.0408
+      },
+      "team_hours": {
+       "p10": 25.19,
+       "p50": 32.46,
+       "p90": 41.87
+      },
+      "team_cost": {
+       "p10": 1511,
+       "p50": 1948,
+       "p90": 2512
+      },
+      "total_cost": {
+       "p10": 8689,
+       "p50": 15278,
+       "p90": 15914
+      },
+      "cost_per_mql_total": {
+       "p10": 189,
+       "p50": 394,
+       "p90": 1001,
+       "undefined_share": 0.0408
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 450,
+       "p50": 355,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.6336
+      },
+      "cpl": {
+       "ceiling": 270,
+       "p50": 167,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.7832
+      }
+     },
+     "stop_rules": [
+      {
+       "id": "zero-mql",
+       "rule": "mql < 1 for 1 day(s) from day 7",
+       "action": "pause",
+       "share_triggered": 0.0408,
+       "trigger_day": {
+        "p10": 7.0,
+        "p50": 7.0,
+        "p90": 7.0
+       }
+      },
+      {
+       "id": "trim-450",
+       "rule": "cost_per_mql > 450 for 14 day(s) from day 21",
+       "action": "flag",
+       "share_triggered": 0.1156,
+       "trigger_day": {
+        "p10": 34.0,
+        "p50": 35.0,
+        "p90": 51.0
+       }
+      },
+      {
+       "id": "pause-600",
+       "rule": "cost_per_mql > 600 for 1 day(s) from day 30",
+       "action": "pause",
+       "share_triggered": 0.229,
+       "trigger_day": {
+        "p10": 30.0,
+        "p50": 30.0,
+        "p90": 42.0
+       }
+      },
+      {
+       "id": "cpl-270",
+       "rule": "cpl > 270 for 5 day(s) from day 14",
+       "action": "flag",
+       "share_triggered": 0.2006,
+       "trigger_day": {
+        "p10": 18.0,
+        "p50": 18.0,
+        "p90": 26.0
+       }
+      },
+      {
+       "id": "max-cpc-6",
+       "rule": "cpc > 6 for 5 day(s) from day 7",
+       "action": "flag",
+       "share_triggered": 0.0384,
+       "trigger_day": {
+        "p10": 11.0,
+        "p50": 11.0,
+        "p90": 21.9
+       }
+      }
+     ],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 90,
+      "floor": 0.9,
+      "source": "assumption: search fatigues slowly",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0,
+        "day": null
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.964,
+       "p50": 0.964,
+       "p90": 0.964
+      }
+     },
+     "ab": {
+      "variable": "hook",
+      "metric": "click_to_lead",
+      "split": 0.5,
+      "baseline_rate_p50": 0.01905,
+      "mde_relative": 0.3,
+      "confidence": 0.95,
+      "power": 0.8,
+      "needed_per_variant": 10298,
+      "trials_per_variant": {
+       "p10": 711,
+       "p50": 1937,
+       "p90": 3250
+      },
+      "unit": "clicks",
+      "share_sample_reached": 0.0,
+      "share_winner_called": 0.0,
+      "share_called_correctly": null,
+      "day_called": null,
+      "callable": false,
+      "rule": "Winner only when each variant has 10298 clicks, 30+ successes and 7+ days; two looks at most (sample reached, last day), each at alpha/2."
+     },
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.635,
+        "swing_p50": -494,
+        "p50_at_low": 686,
+        "p50_at_high": 193,
+        "effect": "cost_per_mql P50 moves by -494 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "cpc",
+        "spearman": 0.562,
+        "swing_p50": 430,
+        "p50_at_low": 186,
+        "p50_at_high": 616,
+        "effect": "cost_per_mql P50 moves by 430 between the low and high decile of cpc"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.289,
+        "swing_p50": -234,
+        "p50_at_low": 482,
+        "p50_at_high": 248,
+        "effect": "cost_per_mql P50 moves by -234 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "ab_lift_B",
+        "spearman": -0.114,
+        "swing_p50": -86.88,
+        "p50_at_low": 380,
+        "p50_at_high": 293,
+        "effect": "cost_per_mql P50 moves by -86.88 between the low and high decile of ab_lift_B"
+       },
+       {
+        "assumption": "team.hours_per_week",
+        "spearman": 0.047,
+        "swing_p50": 30.8,
+        "p50_at_low": 329,
+        "p50_at_high": 360,
+        "effect": "cost_per_mql P50 moves by 30.8 between the low and high decile of team.hours_per_week"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.011,
+        "swing_p50": -17.76,
+        "p50_at_low": 355,
+        "p50_at_high": 338,
+        "effect": "cost_per_mql P50 moves by -17.76 between the low and high decile of ctr"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02167,
+        "p50": 0.03846,
+        "p90": 0.06132
+       },
+       "if": "ctr < 0.02167 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.01,
+        "p50": 3.19,
+        "p90": 5.07
+       },
+       "if": "cpc > 5.07 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 4.0,
+        "p50": 10.0,
+        "p90": 20.0
+       },
+       "if": "leads < 4.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 80.08,
+        "p50": 160,
+        "p90": 400,
+        "undefined_share": 0.004
+       },
+       "if": "cpl > 400 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 1.0,
+        "p50": 5.0,
+        "p90": 10.0
+       },
+       "if": "mql < 1.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 146,
+        "p50": 320,
+        "p90": 801,
+        "undefined_share": 0.0408
+       },
+       "if": "cost_per_mql > 801 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02168,
+        "p50": 0.03836,
+        "p90": 0.06109
+       },
+       "if": "ctr < 0.02168 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.02,
+        "p50": 3.2,
+        "p90": 5.06
+       },
+       "if": "cpc > 5.06 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 8.0,
+        "p50": 19.0,
+        "p90": 40.0
+       },
+       "if": "leads < 8.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 80.08,
+        "p50": 160,
+        "p90": 400,
+        "undefined_share": 0.004
+       },
+       "if": "cpl > 400 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 3.0,
+        "p50": 9.0,
+        "p90": 20.0
+       },
+       "if": "mql < 3.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 160,
+        "p50": 356,
+        "p90": 801,
+        "undefined_share": 0.0408
+       },
+       "if": "cost_per_mql > 801 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 29,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02159,
+        "p50": 0.03824,
+        "p90": 0.06079
+       },
+       "if": "ctr < 0.02159 by day 29",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 29,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.04,
+        "p50": 3.21,
+        "p90": 5.08
+       },
+       "if": "cpc > 5.08 by day 29",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 29,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 17.0,
+        "p50": 40.0,
+        "p90": 82.0
+       },
+       "if": "leads < 17.0 by day 29",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 29,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 80.92,
+        "p50": 166,
+        "p90": 369,
+        "undefined_share": 0.004
+       },
+       "if": "cpl > 369 by day 29",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 29,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 7.0,
+        "p50": 19.0,
+        "p90": 41.0
+       },
+       "if": "mql < 7.0 by day 29",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 29,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 162,
+        "p50": 349,
+        "p90": 737,
+        "undefined_share": 0.0408
+       },
+       "if": "cost_per_mql > 737 by day 29",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 59,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0215,
+        "p50": 0.0379,
+        "p90": 0.06053
+       },
+       "if": "ctr < 0.0215 by day 59",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 59,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.06,
+        "p50": 3.24,
+        "p90": 5.1
+       },
+       "if": "cpc > 5.1 by day 59",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 59,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 17.9,
+        "p50": 80.0,
+        "p90": 161
+       },
+       "if": "leads < 17.9 by day 59",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 59,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 83.33,
+        "p50": 167,
+        "p90": 381,
+        "undefined_share": 0.004
+       },
+       "if": "cpl > 381 by day 59",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 59,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 7.0,
+        "p50": 38.0,
+        "p90": 81.0
+       },
+       "if": "mql < 7.0 by day 59",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 59,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 165,
+        "p50": 346,
+        "p90": 763,
+        "undefined_share": 0.0408
+       },
+       "if": "cost_per_mql > 763 by day 59",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 8.0,
+        "p50": 19.0,
+        "p90": 40.0
+       },
+       "if": "leads > 40.0 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "click_to_lead",
+       "low": 0.01,
+       "high": 0.03,
+       "dist": "beta",
+       "source": "S4 08-media-plan.json (US B2B SaaS demo form, vendor median)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "lead_to_mql",
+       "low": 0.36,
+       "high": 0.6,
+       "dist": "beta",
+       "source": "S3 08-media-plan.json (low: PPC 36%); high is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "cpc",
+       "low": 2.03,
+       "high": 5.01,
+       "dist": "lognormal",
+       "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING; US non-brand $8.50-14.00 is far higher)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.02,
+       "high": 0.06,
+       "dist": "beta",
+       "source": "assumption: own-brand CTR MISSING; in CPC buying it only sets impressions and fatigue, not cost per MQL",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "ab_lift_B",
+       "low": 0.9,
+       "high": 1.3,
+       "dist": "lognormal",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 229,
+        "elasticity": 0.7,
+        "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)"
+       },
+       "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 90,
+        "floor": 0.9,
+        "source": "assumption: search fatigues slowly"
+       },
+       "source": "assumption: search fatigues slowly",
+       "type": "assumption"
+      }
+     ],
+     "warnings": []
+    },
+    "organic": {
+     "id": "test/organic",
+     "kind": "organic",
+     "label": "",
+     "channel": "linkedin-organic (company page)",
+     "months": 6,
+     "main_metric": "cost_per_mql",
+     "note": "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+     "results": {
+      "hours": {
+       "p10": 69.05,
+       "p50": 82.52,
+       "p90": 98.57
+      },
+      "hours_per_week": {
+       "p10": 2.66,
+       "p50": 3.17,
+       "p90": 3.79
+      },
+      "time_cost": {
+       "p10": 4143,
+       "p50": 4951,
+       "p90": 5914
+      },
+      "tools_production_cost": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "total_cost": {
+       "p10": 4143,
+       "p50": 4951,
+       "p90": 5914
+      },
+      "impressions": {
+       "p10": 7814,
+       "p50": 16400,
+       "p90": 34037
+      },
+      "social_clicks": {
+       "p10": 27.0,
+       "p50": 73.0,
+       "p90": 186
+      },
+      "seo_visits": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "visits": {
+       "p10": 27.0,
+       "p50": 73.0,
+       "p90": 186
+      },
+      "leads": {
+       "p10": 0.0,
+       "p50": 1.0,
+       "p90": 5.0
+      },
+      "cpl": {
+       "p10": 909,
+       "p50": 2409,
+       "p90": 5342,
+       "undefined_share": 0.3002
+      },
+      "mql": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 2.0
+      },
+      "cost_per_mql": {
+       "p10": 1576,
+       "p50": 4245,
+       "p90": 5607,
+       "undefined_share": 0.5594
+      },
+      "cost_per_mql_total": {
+       "p10": 1576,
+       "p50": 4245,
+       "p90": 5607,
+       "undefined_share": 0.5594
+      }
+     },
+     "leading_indicators": {
+      "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+      "impressions": {
+       "p10": 7814,
+       "p50": 16400,
+       "p90": 34037
+      },
+      "visits": {
+       "p10": 27.0,
+       "p50": 73.0,
+       "p90": 186
+      },
+      "returning_visitors": {
+       "p10": 5.0,
+       "p50": 16.0,
+       "p90": 44.0
+      }
+     },
+     "per_month": [
+      {
+       "month": 1,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 691,
+        "p50": 825,
+        "p90": 986
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 467,
+        "p50": 803,
+        "p90": 981,
+        "undefined_share": 0.8908
+       }
+      },
+      {
+       "month": 2,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 1381,
+        "p50": 1650,
+        "p90": 1971
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 811,
+        "p50": 1579,
+        "p90": 1931,
+        "undefined_share": 0.796
+       }
+      },
+      {
+       "month": 3,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 2072,
+        "p50": 2476,
+        "p90": 2957
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1086,
+        "p50": 2314,
+        "p90": 2876,
+        "undefined_share": 0.7192
+       }
+      },
+      {
+       "month": 4,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 2762,
+        "p50": 3301,
+        "p90": 3943
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1282,
+        "p50": 2984,
+        "p90": 3811,
+        "undefined_share": 0.6594
+       }
+      },
+      {
+       "month": 5,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 3453,
+        "p50": 4126,
+        "p90": 4929
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1411,
+        "p50": 3645,
+        "p90": 4723,
+        "undefined_share": 0.607
+       }
+      },
+      {
+       "month": 6,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 4143,
+        "p50": 4951,
+        "p90": 5914
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1576,
+        "p50": 4245,
+        "p90": 5607,
+        "undefined_share": 0.5594
+       }
+      }
+     ],
+     "hours": {
+      "per_week": {
+       "p10": 2.66,
+       "p50": 3.17,
+       "p90": 3.79
+      },
+      "capacity_per_week": 10,
+      "share_over_capacity": 0.0
+     },
+     "accounts_by_type": {
+      "company_page": [
+       "company-page"
+      ]
+     },
+     "keywords": [],
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 450,
+       "p50": null,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.0002
+      },
+      "cpl": {
+       "ceiling": 270,
+       "p50": 4404,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.001
+      }
+     },
+     "downside": {
+      "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
+      "source": "MISSING",
+      "results": {
+       "total_cost": {
+        "p10": 4143,
+        "p50": 4951,
+        "p90": 5914
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0
+       },
+       "visits": {
+        "p10": 27.0,
+        "p50": 73.0,
+        "p90": 186
+       },
+       "leads": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 5.0
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cost_per_mql": {
+        "p10": 1576,
+        "p50": 4245,
+        "p90": 5607,
+        "undefined_share": 0.5594
+       }
+      },
+      "ceiling_check": {
+       "cost_per_mql": {
+        "ceiling": 450,
+        "p50": null,
+        "passes_p50": false,
+        "prob_under_ceiling": 0.0002
+       },
+       "cpl": {
+        "ceiling": 270,
+        "p50": 4404,
+        "passes_p50": false,
+        "prob_under_ceiling": 0.001
+       }
+      }
+     },
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "company-page.hours_per_post",
+        "spearman": 0.344,
+        "swing_p50": 1962,
+        "p50_at_low": 3704,
+        "p50_at_high": 5666,
+        "effect": "cost_per_mql P50 moves by 1962 between the low and high decile of company-page.hours_per_post"
+       },
+       {
+        "assumption": "company-page.impressions_per_post",
+        "spearman": -0.28,
+        "swing_p50": -2545,
+        "p50_at_low": 4763,
+        "p50_at_high": 2218,
+        "effect": "cost_per_mql P50 moves by -2545 between the low and high decile of company-page.impressions_per_post"
+       },
+       {
+        "assumption": "company-page.click_rate",
+        "spearman": -0.211,
+        "swing_p50": -2041,
+        "p50_at_low": 4774,
+        "p50_at_high": 2733,
+        "effect": "cost_per_mql P50 moves by -2041 between the low and high decile of company-page.click_rate"
+       },
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.179,
+        "swing_p50": -1845,
+        "p50_at_low": 4555,
+        "p50_at_high": 2710,
+        "effect": "cost_per_mql P50 moves by -1845 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "other_hours_per_week",
+        "spearman": 0.158,
+        "swing_p50": 1066,
+        "p50_at_low": 3628,
+        "p50_at_high": 4694,
+        "effect": "cost_per_mql P50 moves by 1066 between the low and high decile of other_hours_per_week"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.106,
+        "swing_p50": -1383,
+        "p50_at_low": 4397,
+        "p50_at_high": 3014,
+        "effect": "cost_per_mql P50 moves by -1383 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "returning_share",
+        "spearman": -0.025,
+        "swing_p50": -392,
+        "p50_at_low": 4541,
+        "p50_at_high": 4148,
+        "effect": "cost_per_mql P50 moves by -392 between the low and high decile of returning_share"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "month": 3,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 13.0,
+        "p50": 36.0,
+        "p90": 94.0
+       },
+       "if": "visits < 13.0 by month 3",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by month 3",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 1086,
+        "p50": 2314,
+        "p90": 2876,
+        "undefined_share": 0.7192
+       },
+       "if": "cost_per_mql > 2876 by month 3",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 27.0,
+        "p50": 73.0,
+        "p90": 186
+       },
+       "if": "visits < 27.0 by month 6",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "if": "mql < 0.0 by month 6",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 1576,
+        "p50": 4245,
+        "p90": 5607,
+        "undefined_share": 0.5594
+       },
+       "if": "cost_per_mql > 5607 by month 6",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "hourly_rate",
+       "low": 60.0,
+       "high": 60.0,
+       "dist": "lognormal",
+       "source": "companies/anthropic/inputs.md §8 (given by the user at checkpoint 2)",
+       "type": "observed",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.01,
+       "high": 0.03,
+       "dist": "beta",
+       "source": "S4 08-media-plan.json (SaaS Hero demo-form median, visitor to demo)",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "lead_to_mql",
+       "low": 0.3,
+       "high": 0.5,
+       "dist": "beta",
+       "source": "S3 08-media-plan.json (SEO 41% via Prospeo/First Page Sage); range around it is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "returning_share",
+       "low": 0.15,
+       "high": 0.3,
+       "dist": "beta",
+       "source": "assumption, no source (leading indicator only)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "other_hours_per_week",
+       "low": 0.5,
+       "high": 1.0,
+       "dist": "lognormal",
+       "source": "assumption: replies and engagement",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "company-page.hours_per_post",
+       "low": 1.0,
+       "high": 1.5,
+       "dist": "lognormal",
+       "source": "assumption, no source (08-media-plan.json)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "company-page.impressions_per_post",
+       "low": 150.0,
+       "high": 659.0,
+       "dist": "lognormal",
+       "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "company-page.click_rate",
+       "low": 0.002,
+       "high": 0.008,
+       "dist": "beta",
+       "source": "assumption: MISSING in research",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      }
+     ],
+     "warnings": [
+      "click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+      "no tools or production cost: organic cost counts time only.",
+      "no downside.social_reach_loss: the downside scenario keeps social reach unchanged."
+     ],
+     "month_under_ceiling": {
+      "ceiling": 450,
+      "share_ever_under": 0.0102,
+      "month": {
+       "p10": 1.0,
+       "p50": 1.0,
+       "p90": 1.0
+      }
+     }
+    }
+   },
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 450,
+     "p50": 529,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.3996
+    },
+    "cpl": {
+     "ceiling": 270,
+     "p50": 250,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.5494
+    }
+   },
+   "downside": {
+    "label": "downside: organic part in its downside scenario, paid part unchanged",
+    "results": {
+     "spend": {
+      "p10": 6864,
+      "p50": 13500,
+      "p90": 13500
+     },
+     "total_cost": {
+      "p10": 13480,
+      "p50": 20072,
+      "p90": 21361
+     },
+     "visits": {
+      "p10": 1505,
+      "p50": 3991,
+      "p90": 6591
+     },
+     "leads": {
+      "p10": 20.0,
+      "p50": 82.0,
+      "p90": 163
+     },
+     "cpl": {
+      "p10": 125,
+      "p50": 250,
+      "p90": 704,
+      "undefined_share": 0.001
+     },
+     "mql": {
+      "p10": 8.0,
+      "p50": 39.0,
+      "p90": 81.0
+     },
+     "cost_per_mql": {
+      "p10": 251,
+      "p50": 520,
+      "p90": 1550,
+      "undefined_share": 0.024
+     },
+     "cost_per_mql_total": {
+      "p10": 251,
+      "p50": 520,
+      "p90": 1550,
+      "undefined_share": 0.024
+     }
+    },
+    "ceiling_check": {
+     "cost_per_mql": {
+      "ceiling": 450,
+      "p50": 529,
+      "passes_p50": false,
+      "prob_under_ceiling": 0.3996
+     },
+     "cpl": {
+      "ceiling": 270,
+      "p50": 250,
+      "passes_p50": true,
+      "prob_under_ceiling": 0.5494
+     }
+    }
+   },
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": [
+     {
+      "assumption": "paid.click_to_lead",
+      "spearman": -0.64,
+      "swing_p50": -1097,
+      "p50_at_low": 1383,
+      "p50_at_high": 287,
+      "effect": "cost_per_mql P50 moves by -1097 between the low and high decile of paid.click_to_lead"
+     },
+     {
+      "assumption": "paid.cpc",
+      "spearman": 0.559,
+      "swing_p50": 821,
+      "p50_at_low": 282,
+      "p50_at_high": 1103,
+      "effect": "cost_per_mql P50 moves by 821 between the low and high decile of paid.cpc"
+     },
+     {
+      "assumption": "paid.lead_to_mql",
+      "spearman": -0.294,
+      "swing_p50": -373,
+      "p50_at_low": 751,
+      "p50_at_high": 378,
+      "effect": "cost_per_mql P50 moves by -373 between the low and high decile of paid.lead_to_mql"
+     },
+     {
+      "assumption": "paid.ab_lift_B",
+      "spearman": -0.115,
+      "swing_p50": -152,
+      "p50_at_low": 585,
+      "p50_at_high": 434,
+      "effect": "cost_per_mql P50 moves by -152 between the low and high decile of paid.ab_lift_B"
+     },
+     {
+      "assumption": "paid.team.hours_per_week",
+      "spearman": 0.074,
+      "swing_p50": 81.61,
+      "p50_at_low": 474,
+      "p50_at_high": 556,
+      "effect": "cost_per_mql P50 moves by 81.61 between the low and high decile of paid.team.hours_per_week"
+     },
+     {
+      "assumption": "organic.other_hours_per_week",
+      "spearman": 0.032,
+      "swing_p50": 10.24,
+      "p50_at_low": 512,
+      "p50_at_high": 523,
+      "effect": "cost_per_mql P50 moves by 10.24 between the low and high decile of organic.other_hours_per_week"
+     },
+     {
+      "assumption": "organic.company-page.hours_per_post",
+      "spearman": 0.022,
+      "swing_p50": 5.87,
+      "p50_at_low": 503,
+      "p50_at_high": 509,
+      "effect": "cost_per_mql P50 moves by 5.87 between the low and high decile of organic.company-page.hours_per_post"
+     },
+     {
+      "assumption": "organic.returning_share",
+      "spearman": -0.013,
+      "swing_p50": 0.8321,
+      "p50_at_low": 518,
+      "p50_at_high": 519,
+      "effect": "cost_per_mql P50 moves by 0.8321 between the low and high decile of organic.returning_share"
+     },
+     {
+      "assumption": "paid.ctr",
+      "spearman": -0.008,
+      "swing_p50": -6.54,
+      "p50_at_low": 521,
+      "p50_at_high": 514,
+      "effect": "cost_per_mql P50 moves by -6.54 between the low and high decile of paid.ctr"
+     },
+     {
+      "assumption": "organic.click_to_lead",
+      "spearman": -0.006,
+      "swing_p50": -1.08,
+      "p50_at_low": 496,
+      "p50_at_high": 495,
+      "effect": "cost_per_mql P50 moves by -1.08 between the low and high decile of organic.click_to_lead"
+     },
+     {
+      "assumption": "organic.lead_to_mql",
+      "spearman": 0.005,
+      "swing_p50": 2.77,
+      "p50_at_low": 503,
+      "p50_at_high": 506,
+      "effect": "cost_per_mql P50 moves by 2.77 between the low and high decile of organic.lead_to_mql"
+     },
+     {
+      "assumption": "organic.company-page.click_rate",
+      "spearman": -0.005,
+      "swing_p50": -1.23,
+      "p50_at_low": 525,
+      "p50_at_high": 524,
+      "effect": "cost_per_mql P50 moves by -1.23 between the low and high decile of organic.company-page.click_rate"
+     },
+     {
+      "assumption": "organic.company-page.impressions_per_post",
+      "spearman": -0.002,
+      "swing_p50": -22.83,
+      "p50_at_low": 524,
+      "p50_at_high": 501,
+      "effect": "cost_per_mql P50 moves by -22.83 between the low and high decile of organic.company-page.impressions_per_post"
+     }
+    ]
+   },
+   "warnings": [
+    "organic: click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+    "organic: no tools or production cost: organic cost counts time only.",
+    "organic: no downside.social_reach_loss: the downside scenario keeps social reach unchanged.",
+    "combined = paid + organic added up; no synergy between them is modelled (vendor claims of synergy are claims, not facts)."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 20072,
+     "p90": 21361
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  },
+  {
+   "id": "base",
+   "kind": "mixed",
+   "label": "B: Google US + LinkedIn UK (gated) + page-only organic 6 months",
+   "channel": "",
+   "main_metric": "cost_per_mql",
+   "horizon": {
+    "paid_days": 70,
+    "organic_months": 6
+   },
+   "note": "Combined = paid part + organic part, added up per run, on the total-cost basis. No synergy is modelled. The paid part runs its days; the organic part its months.",
+   "results": {
+    "spend": {
+     "p10": 9643,
+     "p50": 22500,
+     "p90": 22500
+    },
+    "total_cost": {
+     "p10": 16820,
+     "p50": 29474,
+     "p90": 30834
+    },
+    "visits": {
+     "p10": 1751,
+     "p50": 4905,
+     "p90": 8311
+    },
+    "leads": {
+     "p10": 33.0,
+     "p50": 148,
+     "p90": 293
+    },
+    "cpl": {
+     "p10": 102,
+     "p50": 201,
+     "p90": 529,
+     "undefined_share": 0.0002
+    },
+    "mql": {
+     "p10": 13.0,
+     "p50": 65.0,
+     "p90": 135
+    },
+    "cost_per_mql": {
+     "p10": 221,
+     "p50": 457,
+     "p90": 1306,
+     "undefined_share": 0.0072
+    },
+    "cost_per_mql_total": {
+     "p10": 221,
+     "p50": 457,
+     "p90": 1306,
+     "undefined_share": 0.0072
+    }
+   },
+   "shares": {
+    "organic_share_of_mql_p50": 0.0,
+    "organic_share_of_cost_p50": 0.1748
+   },
+   "parts": {
+    "paid": {
+     "id": "base/paid",
+     "kind": "paid",
+     "label": "",
+     "channel": "Google Search US + LinkedIn Lead Gen UK (blended approximation)",
+     "buying": "cpc",
+     "budget": 22500,
+     "days": 70,
+     "daily_budget": 321,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 9643,
+       "p50": 22500,
+       "p90": 22500
+      },
+      "impressions": {
+       "p10": 56954,
+       "p50": 180821,
+       "p90": 481040
+      },
+      "clicks": {
+       "p10": 1658,
+       "p50": 4792,
+       "p90": 8215
+      },
+      "ctr": {
+       "p10": 0.01178,
+       "p50": 0.02551,
+       "p90": 0.04712
+      },
+      "cpc": {
+       "p10": 2.72,
+       "p50": 4.37,
+       "p90": 6.76
+      },
+      "cpm": {
+       "p10": 44.05,
+       "p50": 109,
+       "p90": 237
+      },
+      "leads": {
+       "p10": 30.0,
+       "p50": 145,
+       "p90": 292
+      },
+      "cpl": {
+       "p10": 77.05,
+       "p50": 153,
+       "p90": 321,
+       "undefined_share": 0.0002
+      },
+      "mql": {
+       "p10": 12.0,
+       "p50": 64.0,
+       "p90": 134
+      },
+      "cost_per_mql": {
+       "p10": 168,
+       "p50": 346,
+       "p90": 742,
+       "undefined_share": 0.0134
+      },
+      "team_hours": {
+       "p10": 30.17,
+       "p50": 38.7,
+       "p90": 49.62
+      },
+      "team_cost": {
+       "p10": 1810,
+       "p50": 2322,
+       "p90": 2977
+      },
+      "total_cost": {
+       "p10": 11905,
+       "p50": 24627,
+       "p90": 25397
+      },
+      "cost_per_mql_total": {
+       "p10": 185,
+       "p50": 384,
+       "p90": 953,
+       "undefined_share": 0.0134
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 450,
+       "p50": 352,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.6504
+      },
+      "cpl": {
+       "ceiling": 270,
+       "p50": 153,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.8444
+      }
+     },
+     "stop_rules": [
+      {
+       "id": "zero-mql",
+       "rule": "mql < 1 for 1 day(s) from day 7",
+       "action": "pause",
+       "share_triggered": 0.0134,
+       "trigger_day": {
+        "p10": 7.0,
+        "p50": 7.0,
+        "p90": 7.0
+       }
+      },
+      {
+       "id": "trim-450",
+       "rule": "cost_per_mql > 450 for 14 day(s) from day 21",
+       "action": "flag",
+       "share_triggered": 0.1262,
+       "trigger_day": {
+        "p10": 34.0,
+        "p50": 34.0,
+        "p90": 57.0
+       }
+      },
+      {
+       "id": "pause-600",
+       "rule": "cost_per_mql > 600 for 1 day(s) from day 30",
+       "action": "pause",
+       "share_triggered": 0.2426,
+       "trigger_day": {
+        "p10": 30.0,
+        "p50": 30.0,
+        "p90": 43.0
+       }
+      },
+      {
+       "id": "cpl-270",
+       "rule": "cpl > 270 for 5 day(s) from day 14",
+       "action": "flag",
+       "share_triggered": 0.1542,
+       "trigger_day": {
+        "p10": 18.0,
+        "p50": 18.0,
+        "p90": 25.0
+       }
+      }
+     ],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 45,
+      "floor": 0.8,
+      "source": "assumption: blend of slow search and faster LinkedIn fatigue",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0,
+        "day": null
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.8691,
+       "p50": 0.8691,
+       "p90": 0.8691
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.653,
+        "swing_p50": -563,
+        "p50_at_low": 742,
+        "p50_at_high": 179,
+        "effect": "cost_per_mql P50 moves by -563 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "cpc",
+        "spearman": 0.583,
+        "swing_p50": 420,
+        "p50_at_low": 188,
+        "p50_at_high": 608,
+        "effect": "cost_per_mql P50 moves by 420 between the low and high decile of cpc"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.344,
+        "swing_p50": -270,
+        "p50_at_low": 517,
+        "p50_at_high": 247,
+        "effect": "cost_per_mql P50 moves by -270 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.007,
+        "swing_p50": 0.0,
+        "p50_at_low": 357,
+        "p50_at_high": 357,
+        "effect": "cost_per_mql P50 moves by 0.0 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "team.hours_per_week",
+        "spearman": -0.007,
+        "swing_p50": -15.74,
+        "p50_at_low": 352,
+        "p50_at_high": 336,
+        "effect": "cost_per_mql P50 moves by -15.74 between the low and high decile of team.hours_per_week"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01241,
+        "p50": 0.02705,
+        "p90": 0.05009
+       },
+       "if": "ctr < 0.01241 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.54,
+        "p50": 4.11,
+        "p90": 6.48
+       },
+       "if": "cpc > 6.48 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 6.0,
+        "p50": 16.0,
+        "p90": 32.0
+       },
+       "if": "leads < 6.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 70.31,
+        "p50": 141,
+        "p90": 375,
+        "undefined_share": 0.0002
+       },
+       "if": "cpl > 375 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 2.0,
+        "p50": 7.0,
+        "p90": 15.0
+       },
+       "if": "mql < 2.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 150,
+        "p50": 321,
+        "p90": 1125,
+        "undefined_share": 0.0134
+       },
+       "if": "cost_per_mql > 1125 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01234,
+        "p50": 0.02683,
+        "p90": 0.04945
+       },
+       "if": "ctr < 0.01234 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.57,
+        "p50": 4.15,
+        "p90": 6.51
+       },
+       "if": "cpc > 6.51 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 14.0,
+        "p50": 31.0,
+        "p90": 63.0
+       },
+       "if": "leads < 14.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 71.43,
+        "p50": 145,
+        "p90": 321,
+        "undefined_share": 0.0002
+       },
+       "if": "cpl > 321 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 5.0,
+        "p50": 13.0,
+        "p90": 30.0
+       },
+       "if": "mql < 5.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 150,
+        "p50": 321,
+        "p90": 750,
+        "undefined_share": 0.0134
+       },
+       "if": "cost_per_mql > 750 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01205,
+        "p50": 0.02625,
+        "p90": 0.04827
+       },
+       "if": "ctr < 0.01205 by day 35",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.63,
+        "p50": 4.25,
+        "p90": 6.65
+       },
+       "if": "cpc > 6.65 by day 35",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 30.0,
+        "p50": 76.0,
+        "p90": 151
+       },
+       "if": "leads < 30.0 by day 35",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 74.5,
+        "p50": 148,
+        "p90": 321,
+        "undefined_share": 0.0002
+       },
+       "if": "cpl > 321 by day 35",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 12.0,
+        "p50": 33.0,
+        "p90": 70.0
+       },
+       "if": "mql < 12.0 by day 35",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 161,
+        "p50": 341,
+        "p90": 742,
+        "undefined_share": 0.0134
+       },
+       "if": "cost_per_mql > 742 by day 35",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01178,
+        "p50": 0.02551,
+        "p90": 0.04712
+       },
+       "if": "ctr < 0.01178 by day 70",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.72,
+        "p50": 4.37,
+        "p90": 6.76
+       },
+       "if": "cpc > 6.76 by day 70",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 30.0,
+        "p50": 145,
+        "p90": 292
+       },
+       "if": "leads < 30.0 by day 70",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 77.05,
+        "p50": 153,
+        "p90": 321,
+        "undefined_share": 0.0002
+       },
+       "if": "cpl > 321 by day 70",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 12.0,
+        "p50": 64.0,
+        "p90": 134
+       },
+       "if": "mql < 12.0 by day 70",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 168,
+        "p50": 346,
+        "p90": 742,
+        "undefined_share": 0.0134
+       },
+       "if": "cost_per_mql > 742 by day 70",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 14.0,
+        "p50": 31.0,
+        "p90": 63.0
+       },
+       "if": "leads > 63.0 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "click_to_lead",
+       "low": 0.015,
+       "high": 0.047,
+       "dist": "beta",
+       "source": "derived blend of Google 1-3% (S4) and LinkedIn Lead Gen Forms 3-10% (S2, S7) weighted by clicks; approximation",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "lead_to_mql",
+       "low": 0.33,
+       "high": 0.56,
+       "dist": "beta",
+       "source": "derived blend of Google 36-60% (S3) and LinkedIn 30-50% (S3) weighted by leads; approximation",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "cpc",
+       "low": 2.53,
+       "high": 6.4,
+       "dist": "lognormal",
+       "source": "derived blend (budget / clicks) of Google 2.03-5.01 on EUR 13,500 and LinkedIn UK 4-11 on EUR 9,000; approximation of the two-channel plan",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.01,
+       "high": 0.05,
+       "dist": "beta",
+       "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 321,
+        "elasticity": 0.7,
+        "source": "assumption: average planned pace (22,500 / 70 days); real peak is EUR 460 a day"
+       },
+       "source": "assumption: average planned pace (22,500 / 70 days); real peak is EUR 460 a day",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 45,
+        "floor": 0.8,
+        "source": "assumption: blend of slow search and faster LinkedIn fatigue"
+       },
+       "source": "assumption: blend of slow search and faster LinkedIn fatigue",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "click_to_lead: US-based benchmark with no local-market adjustment (market_factor)."
+     ]
+    },
+    "organic": {
+     "id": "base/organic",
+     "kind": "organic",
+     "label": "",
+     "channel": "linkedin-organic (company page)",
+     "months": 6,
+     "main_metric": "cost_per_mql",
+     "note": "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+     "results": {
+      "hours": {
+       "p10": 69.12,
+       "p50": 82.51,
+       "p90": 98.68
+      },
+      "hours_per_week": {
+       "p10": 2.66,
+       "p50": 3.17,
+       "p90": 3.8
+      },
+      "time_cost": {
+       "p10": 4147,
+       "p50": 4951,
+       "p90": 5921
+      },
+      "tools_production_cost": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "total_cost": {
+       "p10": 4147,
+       "p50": 4951,
+       "p90": 5921
+      },
+      "impressions": {
+       "p10": 7999,
+       "p50": 16463,
+       "p90": 34053
+      },
+      "social_clicks": {
+       "p10": 27.0,
+       "p50": 76.0,
+       "p90": 192
+      },
+      "seo_visits": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "visits": {
+       "p10": 27.0,
+       "p50": 76.0,
+       "p90": 192
+      },
+      "leads": {
+       "p10": 0.0,
+       "p50": 1.0,
+       "p90": 5.0
+      },
+      "cpl": {
+       "p10": 877,
+       "p50": 2431,
+       "p90": 5409,
+       "undefined_share": 0.2828
+      },
+      "mql": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 2.0
+      },
+      "cost_per_mql": {
+       "p10": 1519,
+       "p50": 4349,
+       "p90": 5623,
+       "undefined_share": 0.5416
+      },
+      "cost_per_mql_total": {
+       "p10": 1519,
+       "p50": 4349,
+       "p90": 5623,
+       "undefined_share": 0.5416
+      }
+     },
+     "leading_indicators": {
+      "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+      "impressions": {
+       "p10": 7999,
+       "p50": 16463,
+       "p90": 34053
+      },
+      "visits": {
+       "p10": 27.0,
+       "p50": 76.0,
+       "p90": 192
+      },
+      "returning_visitors": {
+       "p10": 5.0,
+       "p50": 16.0,
+       "p90": 46.0
+      }
+     },
+     "per_month": [
+      {
+       "month": 1,
+       "visits": {
+        "p10": 4.0,
+        "p50": 13.0,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 691,
+        "p50": 825,
+        "p90": 987
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 451,
+        "p50": 799,
+        "p90": 974,
+        "undefined_share": 0.879
+       }
+      },
+      {
+       "month": 2,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 1382,
+        "p50": 1650,
+        "p90": 1974
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 802,
+        "p50": 1589,
+        "p90": 1934,
+        "undefined_share": 0.7878
+       }
+      },
+      {
+       "month": 3,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 2074,
+        "p50": 2475,
+        "p90": 2961
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1085,
+        "p50": 2329,
+        "p90": 2850,
+        "undefined_share": 0.7106
+       }
+      },
+      {
+       "month": 4,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 2765,
+        "p50": 3301,
+        "p90": 3947
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1258,
+        "p50": 3037,
+        "p90": 3805,
+        "undefined_share": 0.6468
+       }
+      },
+      {
+       "month": 5,
+       "visits": {
+        "p10": 4.0,
+        "p50": 13.0,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 3456,
+        "p50": 4126,
+        "p90": 4934
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1397,
+        "p50": 3693,
+        "p90": 4728,
+        "undefined_share": 0.5888
+       }
+      },
+      {
+       "month": 6,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.5,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 4147,
+        "p50": 4951,
+        "p90": 5921
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1519,
+        "p50": 4349,
+        "p90": 5623,
+        "undefined_share": 0.5416
+       }
+      }
+     ],
+     "hours": {
+      "per_week": {
+       "p10": 2.66,
+       "p50": 3.17,
+       "p90": 3.8
+      },
+      "capacity_per_week": 10,
+      "share_over_capacity": 0.0
+     },
+     "accounts_by_type": {
+      "company_page": [
+       "company-page"
+      ]
+     },
+     "keywords": [],
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 450,
+       "p50": null,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.0006
+      },
+      "cpl": {
+       "ceiling": 270,
+       "p50": 4361,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.0024
+      }
+     },
+     "downside": {
+      "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
+      "source": "MISSING",
+      "results": {
+       "total_cost": {
+        "p10": 4147,
+        "p50": 4951,
+        "p90": 5921
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0
+       },
+       "visits": {
+        "p10": 27.0,
+        "p50": 76.0,
+        "p90": 192
+       },
+       "leads": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 5.0
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cost_per_mql": {
+        "p10": 1519,
+        "p50": 4349,
+        "p90": 5623,
+        "undefined_share": 0.5416
+       }
+      },
+      "ceiling_check": {
+       "cost_per_mql": {
+        "ceiling": 450,
+        "p50": null,
+        "passes_p50": false,
+        "prob_under_ceiling": 0.0006
+       },
+       "cpl": {
+        "ceiling": 270,
+        "p50": 4361,
+        "passes_p50": false,
+        "prob_under_ceiling": 0.0024
+       }
+      }
+     },
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "company-page.hours_per_post",
+        "spearman": 0.401,
+        "swing_p50": 2126,
+        "p50_at_low": 3706,
+        "p50_at_high": 5832,
+        "effect": "cost_per_mql P50 moves by 2126 between the low and high decile of company-page.hours_per_post"
+       },
+       {
+        "assumption": "company-page.impressions_per_post",
+        "spearman": -0.256,
+        "swing_p50": -2467,
+        "p50_at_low": 4954,
+        "p50_at_high": 2487,
+        "effect": "cost_per_mql P50 moves by -2467 between the low and high decile of company-page.impressions_per_post"
+       },
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.219,
+        "swing_p50": -2129,
+        "p50_at_low": 4710,
+        "p50_at_high": 2581,
+        "effect": "cost_per_mql P50 moves by -2129 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "company-page.click_rate",
+        "spearman": -0.215,
+        "swing_p50": -2092,
+        "p50_at_low": 4797,
+        "p50_at_high": 2705,
+        "effect": "cost_per_mql P50 moves by -2092 between the low and high decile of company-page.click_rate"
+       },
+       {
+        "assumption": "other_hours_per_week",
+        "spearman": 0.17,
+        "swing_p50": 1109,
+        "p50_at_low": 3994,
+        "p50_at_high": 5103,
+        "effect": "cost_per_mql P50 moves by 1109 between the low and high decile of other_hours_per_week"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.106,
+        "swing_p50": -1257,
+        "p50_at_low": 4617,
+        "p50_at_high": 3360,
+        "effect": "cost_per_mql P50 moves by -1257 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "returning_share",
+        "spearman": 0.022,
+        "swing_p50": 248,
+        "p50_at_low": 4289,
+        "p50_at_high": 4536,
+        "effect": "cost_per_mql P50 moves by 248 between the low and high decile of returning_share"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "month": 3,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 14.0,
+        "p50": 38.0,
+        "p90": 97.0
+       },
+       "if": "visits < 14.0 by month 3",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by month 3",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 1085,
+        "p50": 2329,
+        "p90": 2850,
+        "undefined_share": 0.7106
+       },
+       "if": "cost_per_mql > 2850 by month 3",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 27.0,
+        "p50": 76.0,
+        "p90": 192
+       },
+       "if": "visits < 27.0 by month 6",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "if": "mql < 0.0 by month 6",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 1519,
+        "p50": 4349,
+        "p90": 5623,
+        "undefined_share": 0.5416
+       },
+       "if": "cost_per_mql > 5623 by month 6",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "hourly_rate",
+       "low": 60.0,
+       "high": 60.0,
+       "dist": "lognormal",
+       "source": "companies/anthropic/inputs.md §8 (given by the user at checkpoint 2)",
+       "type": "observed",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.01,
+       "high": 0.03,
+       "dist": "beta",
+       "source": "S4 08-media-plan.json (SaaS Hero demo-form median, visitor to demo)",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "lead_to_mql",
+       "low": 0.3,
+       "high": 0.5,
+       "dist": "beta",
+       "source": "S3 08-media-plan.json (SEO 41% via Prospeo/First Page Sage); range around it is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "returning_share",
+       "low": 0.15,
+       "high": 0.3,
+       "dist": "beta",
+       "source": "assumption, no source (leading indicator only)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "other_hours_per_week",
+       "low": 0.5,
+       "high": 1.0,
+       "dist": "lognormal",
+       "source": "assumption: replies and engagement",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "company-page.hours_per_post",
+       "low": 1.0,
+       "high": 1.5,
+       "dist": "lognormal",
+       "source": "assumption, no source (08-media-plan.json)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "company-page.impressions_per_post",
+       "low": 150.0,
+       "high": 659.0,
+       "dist": "lognormal",
+       "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "company-page.click_rate",
+       "low": 0.002,
+       "high": 0.008,
+       "dist": "beta",
+       "source": "assumption: MISSING in research",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      }
+     ],
+     "warnings": [
+      "click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+      "no tools or production cost: organic cost counts time only.",
+      "no downside.social_reach_loss: the downside scenario keeps social reach unchanged."
+     ],
+     "month_under_ceiling": {
+      "ceiling": 450,
+      "share_ever_under": 0.0128,
+      "month": {
+       "p10": 1.0,
+       "p50": 1.0,
+       "p90": 1.0
+      }
+     }
+    }
+   },
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 450,
+     "p50": 459,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.4862
+    },
+    "cpl": {
+     "ceiling": 270,
+     "p50": 202,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.679
+    }
+   },
+   "downside": {
+    "label": "downside: organic part in its downside scenario, paid part unchanged",
+    "results": {
+     "spend": {
+      "p10": 9643,
+      "p50": 22500,
+      "p90": 22500
+     },
+     "total_cost": {
+      "p10": 16820,
+      "p50": 29474,
+      "p90": 30834
+     },
+     "visits": {
+      "p10": 1751,
+      "p50": 4905,
+      "p90": 8311
+     },
+     "leads": {
+      "p10": 33.0,
+      "p50": 148,
+      "p90": 293
+     },
+     "cpl": {
+      "p10": 102,
+      "p50": 201,
+      "p90": 529,
+      "undefined_share": 0.0002
+     },
+     "mql": {
+      "p10": 13.0,
+      "p50": 65.0,
+      "p90": 135
+     },
+     "cost_per_mql": {
+      "p10": 221,
+      "p50": 457,
+      "p90": 1306,
+      "undefined_share": 0.0072
+     },
+     "cost_per_mql_total": {
+      "p10": 221,
+      "p50": 457,
+      "p90": 1306,
+      "undefined_share": 0.0072
+     }
+    },
+    "ceiling_check": {
+     "cost_per_mql": {
+      "ceiling": 450,
+      "p50": 459,
+      "passes_p50": false,
+      "prob_under_ceiling": 0.4862
+     },
+     "cpl": {
+      "ceiling": 270,
+      "p50": 202,
+      "passes_p50": true,
+      "prob_under_ceiling": 0.679
+     }
+    }
+   },
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": [
+     {
+      "assumption": "paid.click_to_lead",
+      "spearman": -0.653,
+      "swing_p50": -993,
+      "p50_at_low": 1228,
+      "p50_at_high": 235,
+      "effect": "cost_per_mql P50 moves by -993 between the low and high decile of paid.click_to_lead"
+     },
+     {
+      "assumption": "paid.cpc",
+      "spearman": 0.582,
+      "swing_p50": 754,
+      "p50_at_low": 246,
+      "p50_at_high": 1000,
+      "effect": "cost_per_mql P50 moves by 754 between the low and high decile of paid.cpc"
+     },
+     {
+      "assumption": "paid.lead_to_mql",
+      "spearman": -0.344,
+      "swing_p50": -364,
+      "p50_at_low": 690,
+      "p50_at_high": 326,
+      "effect": "cost_per_mql P50 moves by -364 between the low and high decile of paid.lead_to_mql"
+     },
+     {
+      "assumption": "organic.returning_share",
+      "spearman": 0.026,
+      "swing_p50": 53.5,
+      "p50_at_low": 442,
+      "p50_at_high": 496,
+      "effect": "cost_per_mql P50 moves by 53.5 between the low and high decile of organic.returning_share"
+     },
+     {
+      "assumption": "organic.company-page.hours_per_post",
+      "spearman": 0.024,
+      "swing_p50": 27.48,
+      "p50_at_low": 434,
+      "p50_at_high": 462,
+      "effect": "cost_per_mql P50 moves by 27.48 between the low and high decile of organic.company-page.hours_per_post"
+     },
+     {
+      "assumption": "paid.team.hours_per_week",
+      "spearman": 0.02,
+      "swing_p50": 1.66,
+      "p50_at_low": 449,
+      "p50_at_high": 451,
+      "effect": "cost_per_mql P50 moves by 1.66 between the low and high decile of paid.team.hours_per_week"
+     },
+     {
+      "assumption": "organic.click_to_lead",
+      "spearman": 0.007,
+      "swing_p50": 0.5786,
+      "p50_at_low": 455,
+      "p50_at_high": 455,
+      "effect": "cost_per_mql P50 moves by 0.5786 between the low and high decile of organic.click_to_lead"
+     },
+     {
+      "assumption": "paid.ctr",
+      "spearman": -0.005,
+      "swing_p50": 0.3271,
+      "p50_at_low": 469,
+      "p50_at_high": 469,
+      "effect": "cost_per_mql P50 moves by 0.3271 between the low and high decile of paid.ctr"
+     },
+     {
+      "assumption": "organic.other_hours_per_week",
+      "spearman": 0.004,
+      "swing_p50": -1.41,
+      "p50_at_low": 468,
+      "p50_at_high": 466,
+      "effect": "cost_per_mql P50 moves by -1.41 between the low and high decile of organic.other_hours_per_week"
+     },
+     {
+      "assumption": "organic.company-page.impressions_per_post",
+      "spearman": 0.004,
+      "swing_p50": 8.66,
+      "p50_at_low": 458,
+      "p50_at_high": 466,
+      "effect": "cost_per_mql P50 moves by 8.66 between the low and high decile of organic.company-page.impressions_per_post"
+     },
+     {
+      "assumption": "organic.company-page.click_rate",
+      "spearman": -0.004,
+      "swing_p50": -4.86,
+      "p50_at_low": 443,
+      "p50_at_high": 438,
+      "effect": "cost_per_mql P50 moves by -4.86 between the low and high decile of organic.company-page.click_rate"
+     },
+     {
+      "assumption": "organic.lead_to_mql",
+      "spearman": -0.0,
+      "swing_p50": -23.01,
+      "p50_at_low": 492,
+      "p50_at_high": 469,
+      "effect": "cost_per_mql P50 moves by -23.01 between the low and high decile of organic.lead_to_mql"
+     }
+    ]
+   },
+   "warnings": [
+    "paid: click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+    "organic: click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+    "organic: no tools or production cost: organic cost counts time only.",
+    "organic: no downside.social_reach_loss: the downside scenario keeps social reach unchanged.",
+    "combined = paid + organic added up; no synergy between them is modelled (vendor claims of synergy are claims, not facts)."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 29474,
+     "p90": 30834
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  },
+  {
+   "id": "strategy-organic",
+   "kind": "mixed",
+   "label": "C: option B paid + approved 12-month organic (page + 2 articles a month)",
+   "channel": "",
+   "main_metric": "cost_per_mql",
+   "horizon": {
+    "paid_days": 70,
+    "organic_months": 12
+   },
+   "note": "Combined = paid part + organic part, added up per run, on the total-cost basis. No synergy is modelled. The paid part runs its days; the organic part its months.",
+   "results": {
+    "spend": {
+     "p10": 9643,
+     "p50": 22500,
+     "p90": 22500
+    },
+    "total_cost": {
+     "p10": 39001,
+     "p50": 51111,
+     "p90": 55452
+    },
+    "visits": {
+     "p10": 1938,
+     "p50": 5178,
+     "p90": 8553
+    },
+    "leads": {
+     "p10": 37.0,
+     "p50": 154,
+     "p90": 298
+    },
+    "cpl": {
+     "p10": 174,
+     "p50": 340,
+     "p90": 1091
+    },
+    "mql": {
+     "p10": 14.0,
+     "p50": 68.0,
+     "p90": 138
+    },
+    "cost_per_mql": {
+     "p10": 376,
+     "p50": 770,
+     "p90": 2786,
+     "undefined_share": 0.0042
+    },
+    "cost_per_mql_total": {
+     "p10": 376,
+     "p50": 770,
+     "p90": 2786,
+     "undefined_share": 0.0042
+    }
+   },
+   "shares": {
+    "organic_share_of_mql_p50": 0.03297,
+    "organic_share_of_cost_p50": 0.5349
+   },
+   "parts": {
+    "paid": {
+     "id": "strategy-organic/paid",
+     "kind": "paid",
+     "label": "",
+     "channel": "Google Search US + LinkedIn Lead Gen UK (blended approximation)",
+     "buying": "cpc",
+     "budget": 22500,
+     "days": 70,
+     "daily_budget": 321,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 9643,
+       "p50": 22500,
+       "p90": 22500
+      },
+      "impressions": {
+       "p10": 53364,
+       "p50": 180652,
+       "p90": 482260
+      },
+      "clicks": {
+       "p10": 1627,
+       "p50": 4860,
+       "p90": 8197
+      },
+      "ctr": {
+       "p10": 0.01187,
+       "p50": 0.02554,
+       "p90": 0.04725
+      },
+      "cpc": {
+       "p10": 2.72,
+       "p50": 4.34,
+       "p90": 6.9
+      },
+      "cpm": {
+       "p10": 44.73,
+       "p50": 109,
+       "p90": 244
+      },
+      "leads": {
+       "p10": 31.0,
+       "p50": 147,
+       "p90": 290
+      },
+      "cpl": {
+       "p10": 77.59,
+       "p50": 152,
+       "p90": 321,
+       "undefined_share": 0.001
+      },
+      "mql": {
+       "p10": 12.0,
+       "p50": 65.0,
+       "p90": 135
+      },
+      "cost_per_mql": {
+       "p10": 165,
+       "p50": 341,
+       "p90": 804,
+       "undefined_share": 0.0166
+      },
+      "team_hours": {
+       "p10": 30.05,
+       "p50": 38.84,
+       "p90": 49.99
+      },
+      "team_cost": {
+       "p10": 1803,
+       "p50": 2330,
+       "p90": 3000
+      },
+      "total_cost": {
+       "p10": 11906,
+       "p50": 24634,
+       "p90": 25406
+      },
+      "cost_per_mql_total": {
+       "p10": 183,
+       "p50": 378,
+       "p90": 967,
+       "undefined_share": 0.0166
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 450,
+       "p50": 346,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.6508
+      },
+      "cpl": {
+       "ceiling": 270,
+       "p50": 152,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.8376
+      }
+     },
+     "stop_rules": [
+      {
+       "id": "zero-mql",
+       "rule": "mql < 1 for 1 day(s) from day 7",
+       "action": "pause",
+       "share_triggered": 0.0166,
+       "trigger_day": {
+        "p10": 7.0,
+        "p50": 7.0,
+        "p90": 7.0
+       }
+      },
+      {
+       "id": "trim-450",
+       "rule": "cost_per_mql > 450 for 14 day(s) from day 21",
+       "action": "flag",
+       "share_triggered": 0.1304,
+       "trigger_day": {
+        "p10": 34.0,
+        "p50": 36.0,
+        "p90": 59.8
+       }
+      },
+      {
+       "id": "pause-600",
+       "rule": "cost_per_mql > 600 for 1 day(s) from day 30",
+       "action": "pause",
+       "share_triggered": 0.2376,
+       "trigger_day": {
+        "p10": 30.0,
+        "p50": 30.0,
+        "p90": 42.0
+       }
+      },
+      {
+       "id": "cpl-270",
+       "rule": "cpl > 270 for 5 day(s) from day 14",
+       "action": "flag",
+       "share_triggered": 0.1582,
+       "trigger_day": {
+        "p10": 18.0,
+        "p50": 18.0,
+        "p90": 25.0
+       }
+      }
+     ],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 45,
+      "floor": 0.8,
+      "source": "assumption: blend of slow search and faster LinkedIn fatigue",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0,
+        "day": null
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.8691,
+       "p50": 0.8691,
+       "p90": 0.8691
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.656,
+        "swing_p50": -507,
+        "p50_at_low": 689,
+        "p50_at_high": 182,
+        "effect": "cost_per_mql P50 moves by -507 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "cpc",
+        "spearman": 0.583,
+        "swing_p50": 434,
+        "p50_at_low": 178,
+        "p50_at_high": 612,
+        "effect": "cost_per_mql P50 moves by 434 between the low and high decile of cpc"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.324,
+        "swing_p50": -253,
+        "p50_at_low": 511,
+        "p50_at_high": 259,
+        "effect": "cost_per_mql P50 moves by -253 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "team.hours_per_week",
+        "spearman": -0.015,
+        "swing_p50": -5.09,
+        "p50_at_low": 341,
+        "p50_at_high": 336,
+        "effect": "cost_per_mql P50 moves by -5.09 between the low and high decile of team.hours_per_week"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.008,
+        "swing_p50": 0.0,
+        "p50_at_low": 341,
+        "p50_at_high": 341,
+        "effect": "cost_per_mql P50 moves by 0.0 between the low and high decile of ctr"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01261,
+        "p50": 0.02729,
+        "p90": 0.04995
+       },
+       "if": "ctr < 0.01261 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.54,
+        "p50": 4.08,
+        "p90": 6.62
+       },
+       "if": "cpc > 6.62 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 6.0,
+        "p50": 16.0,
+        "p90": 33.0
+       },
+       "if": "leads < 6.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 68.18,
+        "p50": 141,
+        "p90": 375,
+        "undefined_share": 0.001
+       },
+       "if": "cpl > 375 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 2.0,
+        "p50": 7.0,
+        "p90": 15.0
+       },
+       "if": "mql < 2.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 150,
+        "p50": 321,
+        "p90": 1125,
+        "undefined_share": 0.0166
+       },
+       "if": "cost_per_mql > 1125 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0125,
+        "p50": 0.02701,
+        "p90": 0.04942
+       },
+       "if": "ctr < 0.0125 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.56,
+        "p50": 4.11,
+        "p90": 6.65
+       },
+       "if": "cpc > 6.65 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 14.0,
+        "p50": 31.0,
+        "p90": 63.0
+       },
+       "if": "leads < 14.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 71.43,
+        "p50": 145,
+        "p90": 321,
+        "undefined_share": 0.001
+       },
+       "if": "cpl > 321 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 5.0,
+        "p50": 14.0,
+        "p90": 29.0
+       },
+       "if": "mql < 5.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 150,
+        "p50": 321,
+        "p90": 900,
+        "undefined_share": 0.0166
+       },
+       "if": "cost_per_mql > 900 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01218,
+        "p50": 0.02638,
+        "p90": 0.04825
+       },
+       "if": "ctr < 0.01218 by day 35",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.63,
+        "p50": 4.22,
+        "p90": 6.75
+       },
+       "if": "cpc > 6.75 by day 35",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 31.0,
+        "p50": 77.0,
+        "p90": 151
+       },
+       "if": "leads < 31.0 by day 35",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 74.5,
+        "p50": 146,
+        "p90": 321,
+        "undefined_share": 0.001
+       },
+       "if": "cpl > 321 by day 35",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 12.0,
+        "p50": 34.0,
+        "p90": 71.0
+       },
+       "if": "mql < 12.0 by day 35",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 35,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 158,
+        "p50": 331,
+        "p90": 804,
+        "undefined_share": 0.0166
+       },
+       "if": "cost_per_mql > 804 by day 35",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.01187,
+        "p50": 0.02554,
+        "p90": 0.04725
+       },
+       "if": "ctr < 0.01187 by day 70",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.72,
+        "p50": 4.34,
+        "p90": 6.9
+       },
+       "if": "cpc > 6.9 by day 70",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 31.0,
+        "p50": 147,
+        "p90": 290
+       },
+       "if": "leads < 31.0 by day 70",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 77.59,
+        "p50": 152,
+        "p90": 321,
+        "undefined_share": 0.001
+       },
+       "if": "cpl > 321 by day 70",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 12.0,
+        "p50": 65.0,
+        "p90": 135
+       },
+       "if": "mql < 12.0 by day 70",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 70,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 165,
+        "p50": 341,
+        "p90": 804,
+        "undefined_share": 0.0166
+       },
+       "if": "cost_per_mql > 804 by day 70",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 14.0,
+        "p50": 31.0,
+        "p90": 63.0
+       },
+       "if": "leads > 63.0 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "click_to_lead",
+       "low": 0.015,
+       "high": 0.047,
+       "dist": "beta",
+       "source": "derived blend of Google 1-3% (S4) and LinkedIn Lead Gen Forms 3-10% (S2, S7) weighted by clicks; approximation",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "lead_to_mql",
+       "low": 0.33,
+       "high": 0.56,
+       "dist": "beta",
+       "source": "derived blend of Google 36-60% (S3) and LinkedIn 30-50% (S3) weighted by leads; approximation",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "cpc",
+       "low": 2.53,
+       "high": 6.4,
+       "dist": "lognormal",
+       "source": "derived blend (budget / clicks) of Google 2.03-5.01 on EUR 13,500 and LinkedIn UK 4-11 on EUR 9,000; approximation of the two-channel plan",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.01,
+       "high": 0.05,
+       "dist": "beta",
+       "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 321,
+        "elasticity": 0.7,
+        "source": "assumption: average planned pace (22,500 / 70 days); real peak is EUR 460 a day"
+       },
+       "source": "assumption: average planned pace (22,500 / 70 days); real peak is EUR 460 a day",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 45,
+        "floor": 0.8,
+        "source": "assumption: blend of slow search and faster LinkedIn fatigue"
+       },
+       "source": "assumption: blend of slow search and faster LinkedIn fatigue",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "click_to_lead: US-based benchmark with no local-market adjustment (market_factor)."
+     ]
+    },
+    "organic": {
+     "id": "strategy-organic/organic",
+     "kind": "organic",
+     "label": "",
+     "channel": "seo + linkedin-organic (company page)",
+     "months": 12,
+     "main_metric": "cost_per_mql",
+     "note": "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+     "results": {
+      "hours": {
+       "p10": 403,
+       "p50": 457,
+       "p90": 517
+      },
+      "hours_per_week": {
+       "p10": 7.75,
+       "p50": 8.79,
+       "p90": 9.95
+      },
+      "time_cost": {
+       "p10": 24176,
+       "p50": 27428,
+       "p90": 31042
+      },
+      "tools_production_cost": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "total_cost": {
+       "p10": 24176,
+       "p50": 27428,
+       "p90": 31042
+      },
+      "impressions": {
+       "p10": 15203,
+       "p50": 31934,
+       "p90": 67461
+      },
+      "social_clicks": {
+       "p10": 52.0,
+       "p50": 145,
+       "p90": 377
+      },
+      "seo_visits": {
+       "p10": 33.0,
+       "p50": 104,
+       "p90": 325
+      },
+      "visits": {
+       "p10": 131,
+       "p50": 286,
+       "p90": 616
+      },
+      "leads": {
+       "p10": 1.0,
+       "p50": 5.0,
+       "p90": 14.0
+      },
+      "cpl": {
+       "p10": 1925,
+       "p50": 4906,
+       "p90": 14572,
+       "undefined_share": 0.03
+      },
+      "mql": {
+       "p10": 0.0,
+       "p50": 2.0,
+       "p90": 6.0
+      },
+      "cost_per_mql": {
+       "p10": 4038,
+       "p50": 10458,
+       "p90": 28252,
+       "undefined_share": 0.1722
+      },
+      "cost_per_mql_total": {
+       "p10": 4038,
+       "p50": 10458,
+       "p90": 28252,
+       "undefined_share": 0.1722
+      }
+     },
+     "leading_indicators": {
+      "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+      "impressions": {
+       "p10": 15203,
+       "p50": 31934,
+       "p90": 67461
+      },
+      "visits": {
+       "p10": 131,
+       "p50": 286,
+       "p90": 616
+      },
+      "returning_visitors": {
+       "p10": 26.0,
+       "p50": 62.0,
+       "p90": 145
+      }
+     },
+     "per_month": [
+      {
+       "month": 1,
+       "visits": {
+        "p10": 4.0,
+        "p50": 12.0,
+        "p90": 32.0
+       },
+       "cum_cost": {
+        "p10": 2015,
+        "p50": 2286,
+        "p90": 2587
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "seo_ramp_p50": 0.006851,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 1193,
+        "p50": 2236,
+        "p90": 2597,
+        "undefined_share": 0.8882
+       }
+      },
+      {
+       "month": 2,
+       "visits": {
+        "p10": 4.0,
+        "p50": 13.0,
+        "p90": 33.0
+       },
+       "cum_cost": {
+        "p10": 4029,
+        "p50": 4571,
+        "p90": 5174
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "seo_ramp_p50": 0.01909,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 2190,
+        "p50": 4398,
+        "p90": 5139,
+        "undefined_share": 0.7866
+       }
+      },
+      {
+       "month": 3,
+       "visits": {
+        "p10": 5.0,
+        "p50": 14.0,
+        "p90": 34.0
+       },
+       "cum_cost": {
+        "p10": 6044,
+        "p50": 6857,
+        "p90": 7760
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 4.0
+       },
+       "seo_ramp_p50": 0.04065,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 2947,
+        "p50": 6517,
+        "p90": 7649,
+        "undefined_share": 0.7084
+       }
+      },
+      {
+       "month": 4,
+       "visits": {
+        "p10": 5.0,
+        "p50": 15.0,
+        "p90": 36.0
+       },
+       "cum_cost": {
+        "p10": 8059,
+        "p50": 9143,
+        "p90": 10347
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 7.0
+       },
+       "seo_ramp_p50": 0.07757,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 3404,
+        "p50": 8593,
+        "p90": 10189,
+        "undefined_share": 0.6282
+       }
+      },
+      {
+       "month": 5,
+       "visits": {
+        "p10": 7.0,
+        "p50": 17.0,
+        "p90": 39.0
+       },
+       "cum_cost": {
+        "p10": 10073,
+        "p50": 11428,
+        "p90": 12934
+       },
+       "seo_visits": {
+        "p10": 0.0,
+        "p50": 3.0,
+        "p90": 11.0
+       },
+       "seo_ramp_p50": 0.138,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 3791,
+        "p50": 10559,
+        "p90": 12687,
+        "undefined_share": 0.5526
+       }
+      },
+      {
+       "month": 6,
+       "visits": {
+        "p10": 8.0,
+        "p50": 20.0,
+        "p90": 44.0
+       },
+       "cum_cost": {
+        "p10": 12088,
+        "p50": 13714,
+        "p90": 15521
+       },
+       "seo_visits": {
+        "p10": 1.0,
+        "p50": 5.0,
+        "p90": 18.0
+       },
+       "seo_ramp_p50": 0.23,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 2.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4172,
+        "p50": 12311,
+        "p90": 15073,
+        "undefined_share": 0.48
+       }
+      },
+      {
+       "month": 7,
+       "visits": {
+        "p10": 9.0,
+        "p50": 23.0,
+        "p90": 51.0
+       },
+       "cum_cost": {
+        "p10": 14103,
+        "p50": 16000,
+        "p90": 18108
+       },
+       "seo_visits": {
+        "p10": 2.0,
+        "p50": 8.0,
+        "p90": 26.0
+       },
+       "seo_ramp_p50": 0.3553,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 3.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4443,
+        "p50": 13262,
+        "p90": 17415,
+        "undefined_share": 0.4148
+       }
+      },
+      {
+       "month": 8,
+       "visits": {
+        "p10": 12.0,
+        "p50": 27.0,
+        "p90": 60.0
+       },
+       "cum_cost": {
+        "p10": 16117,
+        "p50": 18285,
+        "p90": 20694
+       },
+       "seo_visits": {
+        "p10": 3.0,
+        "p50": 11.0,
+        "p90": 37.0
+       },
+       "seo_ramp_p50": 0.5028,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 3.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4402,
+        "p50": 9996,
+        "p90": 19710,
+        "undefined_share": 0.3546
+       }
+      },
+      {
+       "month": 9,
+       "visits": {
+        "p10": 13.0,
+        "p50": 31.0,
+        "p90": 69.0
+       },
+       "cum_cost": {
+        "p10": 18132,
+        "p50": 20571,
+        "p90": 23281
+       },
+       "seo_visits": {
+        "p10": 4.0,
+        "p50": 15.0,
+        "p90": 46.0
+       },
+       "seo_ramp_p50": 0.649,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 4.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4351,
+        "p50": 10534,
+        "p90": 21902,
+        "undefined_share": 0.2994
+       }
+      },
+      {
+       "month": 10,
+       "visits": {
+        "p10": 14.0,
+        "p50": 33.0,
+        "p90": 76.0
+       },
+       "cum_cost": {
+        "p10": 20147,
+        "p50": 22857,
+        "p90": 25868
+       },
+       "seo_visits": {
+        "p10": 5.0,
+        "p50": 17.0,
+        "p90": 54.0
+       },
+       "seo_ramp_p50": 0.7715,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 5.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4221,
+        "p50": 11090,
+        "p90": 24115,
+        "undefined_share": 0.2514
+       }
+      },
+      {
+       "month": 11,
+       "visits": {
+        "p10": 15.0,
+        "p50": 36.0,
+        "p90": 81.0
+       },
+       "cum_cost": {
+        "p10": 22161,
+        "p50": 25142,
+        "p90": 28455
+       },
+       "seo_visits": {
+        "p10": 6.0,
+        "p50": 19.0,
+        "p90": 60.0
+       },
+       "seo_ramp_p50": 0.8603,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 6.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4062,
+        "p50": 11443,
+        "p90": 26287,
+        "undefined_share": 0.2062
+       }
+      },
+      {
+       "month": 12,
+       "visits": {
+        "p10": 16.0,
+        "p50": 37.0,
+        "p90": 86.0
+       },
+       "cum_cost": {
+        "p10": 24176,
+        "p50": 27428,
+        "p90": 31042
+       },
+       "seo_visits": {
+        "p10": 6.0,
+        "p50": 21.0,
+        "p90": 64.0
+       },
+       "seo_ramp_p50": 0.9182,
+       "mql": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "cum_mql": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 6.0
+       },
+       "cum_cost_per_mql": {
+        "p10": 4038,
+        "p50": 10458,
+        "p90": 28252,
+        "undefined_share": 0.1722
+       }
+      }
+     ],
+     "hours": {
+      "per_week": {
+       "p10": 7.75,
+       "p50": 8.79,
+       "p90": 9.95
+      },
+      "capacity_per_week": 10,
+      "share_over_capacity": 0.092
+     },
+     "accounts_by_type": {
+      "company_page": [
+       "company-page"
+      ]
+     },
+     "keywords": [
+      {
+       "term": "Claude Design pricing",
+       "intent": "price",
+       "position_now": null,
+       "position_target": 3,
+       "visits_per_month_at_full_ramp": {
+        "p10": 2.73,
+        "p50": 9.56,
+        "p90": 34.02
+       },
+       "visits_total": {
+        "p10": 11.0,
+        "p50": 43.0,
+        "p90": 158
+       },
+       "share_of_seo_visits_p50": 0.4444
+      },
+      {
+       "term": "Claude Design usage limit",
+       "intent": "informational",
+       "position_now": null,
+       "position_target": 3,
+       "visits_per_month_at_full_ramp": {
+        "p10": 2.71,
+        "p50": 9.6,
+        "p90": 34.67
+       },
+       "visits_total": {
+        "p10": 12.0,
+        "p50": 43.0,
+        "p90": 157
+       },
+       "share_of_seo_visits_p50": 0.4565
+      },
+      {
+       "term": "Claude Design vs Figma",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 10,
+       "visits_per_month_at_full_ramp": {
+        "p10": 0.4731,
+        "p50": 1.5,
+        "p90": 4.96
+       },
+       "visits_total": {
+        "p10": 1.0,
+        "p50": 7.0,
+        "p90": 23.0
+       },
+       "share_of_seo_visits_p50": 0.06522
+      }
+     ],
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 450,
+       "p50": 13340,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.0
+      },
+      "cpl": {
+       "ceiling": 270,
+       "p50": 5048,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.0
+      }
+     },
+     "downside": {
+      "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
+      "source": "S5, S18",
+      "results": {
+       "total_cost": {
+        "p10": 24176,
+        "p50": 27428,
+        "p90": 31042
+       },
+       "seo_visits": {
+        "p10": 9.0,
+        "p50": 38.0,
+        "p90": 137
+       },
+       "visits": {
+        "p10": 90.0,
+        "p50": 207,
+        "p90": 463
+       },
+       "leads": {
+        "p10": 1.0,
+        "p50": 4.0,
+        "p90": 11.0
+       },
+       "mql": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 5.0
+       },
+       "cost_per_mql": {
+        "p10": 5157,
+        "p50": 13379,
+        "p90": 29040,
+        "undefined_share": 0.252
+       }
+      },
+      "ceiling_check": {
+       "cost_per_mql": {
+        "ceiling": 450,
+        "p50": 23227,
+        "passes_p50": false,
+        "prob_under_ceiling": 0.0
+       },
+       "cpl": {
+        "ceiling": 270,
+        "p50": 7151,
+        "passes_p50": false,
+        "prob_under_ceiling": 0.0
+       }
+      }
+     },
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "company-page.impressions_per_post",
+        "spearman": -0.283,
+        "swing_p50": -7556,
+        "p50_at_low": 14080,
+        "p50_at_high": 6524,
+        "effect": "cost_per_mql P50 moves by -7556 between the low and high decile of company-page.impressions_per_post"
+       },
+       {
+        "assumption": "seo.ctr_level",
+        "spearman": -0.272,
+        "swing_p50": -7309,
+        "p50_at_low": 13755,
+        "p50_at_high": 6446,
+        "effect": "cost_per_mql P50 moves by -7309 between the low and high decile of seo.ctr_level"
+       },
+       {
+        "assumption": "company-page.click_rate",
+        "spearman": -0.223,
+        "swing_p50": -6979,
+        "p50_at_low": 14219,
+        "p50_at_high": 7240,
+        "effect": "cost_per_mql P50 moves by -6979 between the low and high decile of company-page.click_rate"
+       },
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.19,
+        "swing_p50": -5426,
+        "p50_at_low": 13340,
+        "p50_at_high": 7913,
+        "effect": "cost_per_mql P50 moves by -5426 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "seo.volume[Claude Design pricing]",
+        "spearman": -0.189,
+        "swing_p50": -6299,
+        "p50_at_low": 13280,
+        "p50_at_high": 6981,
+        "effect": "cost_per_mql P50 moves by -6299 between the low and high decile of seo.volume[Claude Design pricing]"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.174,
+        "swing_p50": -6457,
+        "p50_at_low": 13822,
+        "p50_at_high": 7365,
+        "effect": "cost_per_mql P50 moves by -6457 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "seo.hours_per_article",
+        "spearman": 0.149,
+        "swing_p50": 2234,
+        "p50_at_low": 8625,
+        "p50_at_high": 10859,
+        "effect": "cost_per_mql P50 moves by 2234 between the low and high decile of seo.hours_per_article"
+       },
+       {
+        "assumption": "seo.click_to_lead[Claude Design pricing]",
+        "spearman": -0.093,
+        "swing_p50": -3363,
+        "p50_at_low": 12516,
+        "p50_at_high": 9153,
+        "effect": "cost_per_mql P50 moves by -3363 between the low and high decile of seo.click_to_lead[Claude Design pricing]"
+       },
+       {
+        "assumption": "company-page.hours_per_post",
+        "spearman": 0.086,
+        "swing_p50": 1201,
+        "p50_at_low": 11338,
+        "p50_at_high": 12539,
+        "effect": "cost_per_mql P50 moves by 1201 between the low and high decile of company-page.hours_per_post"
+       },
+       {
+        "assumption": "seo.ramp_mid_month",
+        "spearman": 0.068,
+        "swing_p50": 1010,
+        "p50_at_low": 9291,
+        "p50_at_high": 10301,
+        "effect": "cost_per_mql P50 moves by 1010 between the low and high decile of seo.ramp_mid_month"
+       },
+       {
+        "assumption": "other_hours_per_week",
+        "spearman": 0.053,
+        "swing_p50": 2240,
+        "p50_at_low": 9389,
+        "p50_at_high": 11629,
+        "effect": "cost_per_mql P50 moves by 2240 between the low and high decile of other_hours_per_week"
+       },
+       {
+        "assumption": "returning_share",
+        "spearman": -0.033,
+        "swing_p50": -973,
+        "p50_at_low": 10446,
+        "p50_at_high": 9473,
+        "effect": "cost_per_mql P50 moves by -973 between the low and high decile of returning_share"
+       },
+       {
+        "assumption": "seo.volume[Claude Design vs Figma]",
+        "spearman": -0.016,
+        "swing_p50": -321,
+        "p50_at_low": 10273,
+        "p50_at_high": 9952,
+        "effect": "cost_per_mql P50 moves by -321 between the low and high decile of seo.volume[Claude Design vs Figma]"
+       },
+       {
+        "assumption": "seo.volume[Claude Design usage limit]",
+        "spearman": -0.012,
+        "swing_p50": -852,
+        "p50_at_low": 10719,
+        "p50_at_high": 9867,
+        "effect": "cost_per_mql P50 moves by -852 between the low and high decile of seo.volume[Claude Design usage limit]"
+       },
+       {
+        "assumption": "seo.click_to_lead[Claude Design usage limit]",
+        "spearman": -0.009,
+        "swing_p50": -584,
+        "p50_at_low": 10304,
+        "p50_at_high": 9720,
+        "effect": "cost_per_mql P50 moves by -584 between the low and high decile of seo.click_to_lead[Claude Design usage limit]"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "month": 3,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 15.0,
+        "p50": 39.0,
+        "p90": 98.0
+       },
+       "if": "visits < 15.0 by month 3",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative seo_visits",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 6.0
+       },
+       "if": "seo_visits < 0.0 by month 3",
+       "then": "Below P10: rankings are slower than planned. Check indexing and the target positions; don't add pages before the first ones move."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by month 3",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 3,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 2947,
+        "p50": 6517,
+        "p90": 7649,
+        "undefined_share": 0.7084
+       },
+       "if": "cost_per_mql > 7649 by month 3",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 39.0,
+        "p50": 92.0,
+        "p90": 211
+       },
+       "if": "visits < 39.0 by month 6",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative seo_visits",
+       "expected": {
+        "p10": 3.0,
+        "p50": 11.0,
+        "p90": 40.0
+       },
+       "if": "seo_visits < 3.0 by month 6",
+       "then": "Below P10: rankings are slower than planned. Check indexing and the target positions; don't add pages before the first ones move."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 2.0
+       },
+       "if": "mql < 0.0 by month 6",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 6,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 4172,
+        "p50": 12311,
+        "p90": 15073,
+        "undefined_share": 0.48
+       },
+       "if": "cost_per_mql > 15073 by month 6",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      },
+      {
+       "month": 9,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 79.0,
+        "p50": 176,
+        "p90": 380
+       },
+       "if": "visits < 79.0 by month 9",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 9,
+       "metric": "cumulative seo_visits",
+       "expected": {
+        "p10": 13.0,
+        "p50": 46.0,
+        "p90": 147
+       },
+       "if": "seo_visits < 13.0 by month 9",
+       "then": "Below P10: rankings are slower than planned. Check indexing and the target positions; don't add pages before the first ones move."
+      },
+      {
+       "month": 9,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 4.0
+       },
+       "if": "mql < 0.0 by month 9",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 9,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 4351,
+        "p50": 10534,
+        "p90": 21902,
+        "undefined_share": 0.2994
+       },
+       "if": "cost_per_mql > 21902 by month 9",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      },
+      {
+       "month": 12,
+       "metric": "cumulative visits",
+       "expected": {
+        "p10": 131,
+        "p50": 286,
+        "p90": 616
+       },
+       "if": "visits < 131 by month 12",
+       "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+      },
+      {
+       "month": 12,
+       "metric": "cumulative seo_visits",
+       "expected": {
+        "p10": 33.0,
+        "p50": 104,
+        "p90": 325
+       },
+       "if": "seo_visits < 33.0 by month 12",
+       "then": "Below P10: rankings are slower than planned. Check indexing and the target positions; don't add pages before the first ones move."
+      },
+      {
+       "month": 12,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 6.0
+       },
+       "if": "mql < 0.0 by month 12",
+       "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+      },
+      {
+       "month": 12,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 4038,
+        "p50": 10458,
+        "p90": 28252,
+        "undefined_share": 0.1722
+       },
+       "if": "cost_per_mql > 28252 by month 12",
+       "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "hourly_rate",
+       "low": 60.0,
+       "high": 60.0,
+       "dist": "lognormal",
+       "source": "companies/anthropic/inputs.md §8 (given by the user at checkpoint 2)",
+       "type": "observed",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.01,
+       "high": 0.03,
+       "dist": "beta",
+       "source": "S4 08-media-plan.json (SaaS Hero demo-form median, visitor to demo)",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "lead_to_mql",
+       "low": 0.3,
+       "high": 0.5,
+       "dist": "beta",
+       "source": "S3 08-media-plan.json (SEO 41% via Prospeo/First Page Sage); range around it is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "returning_share",
+       "low": 0.15,
+       "high": 0.3,
+       "dist": "beta",
+       "source": "assumption, no source (leading indicator only)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "other_hours_per_week",
+       "low": 1.5,
+       "high": 2.0,
+       "dist": "lognormal",
+       "source": "assumption: replies, backlink outreach, indexing checks, to reach the approved 8-10 h/week",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "company-page.hours_per_post",
+       "low": 1.0,
+       "high": 1.5,
+       "dist": "lognormal",
+       "source": "assumption, no source (08-media-plan.json)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "company-page.impressions_per_post",
+       "low": 150.0,
+       "high": 659.0,
+       "dist": "lognormal",
+       "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "company-page.click_rate",
+       "low": 0.002,
+       "high": 0.008,
+       "dist": "beta",
+       "source": "assumption: MISSING in research",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "account_type": "company_page"
+      },
+      {
+       "name": "seo.ramp_mid_month",
+       "low": 7.0,
+       "high": 9.0,
+       "dist": "lognormal",
+       "source": "08-media-plan.json ramp_mid_month (assumption); new pages, vendor-owned results",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "seo.ctr_pos_3",
+       "low": 0.008,
+       "high": 0.058,
+       "dist": "lognormal",
+       "source": "04-market.json organic.ctr_by_position (S18 First Page Sage, US-weighted; low = AI answer present, high = none)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "seo.ctr_pos_10",
+       "low": 0.001,
+       "high": 0.005,
+       "dist": "lognormal",
+       "source": "04-market.json organic.ctr_by_position (S18 First Page Sage, US-weighted; low = AI answer present, high = none)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "seo.hours_per_article",
+       "low": 8.0,
+       "high": 12.0,
+       "dist": "lognormal",
+       "source": "assumption, no source (08-media-plan.json)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "seo.volume[Claude Design pricing]",
+       "low": 200.0,
+       "high": 1000.0,
+       "dist": "lognormal",
+       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
+       "type": "proxy",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "intent": "price"
+      },
+      {
+       "name": "seo.click_to_lead[Claude Design pricing]",
+       "low": 0.02,
+       "high": 0.05,
+       "dist": "beta",
+       "source": "assumption: price intent converts better than the 1-3% median; no source",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "seo.volume[Claude Design usage limit]",
+       "low": 200.0,
+       "high": 1000.0,
+       "dist": "lognormal",
+       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
+       "type": "proxy",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "intent": "informational"
+      },
+      {
+       "name": "seo.click_to_lead[Claude Design usage limit]",
+       "low": 0.002,
+       "high": 0.01,
+       "dist": "beta",
+       "source": "assumption: informational, mostly existing users; no source",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0
+      },
+      {
+       "name": "seo.volume[Claude Design vs Figma]",
+       "low": 300.0,
+       "high": 1500.0,
+       "dist": "lognormal",
+       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
+       "type": "proxy",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "intent": "solution"
+      },
+      {
+       "name": "downside.seo_click_loss",
+       "low": 0.345,
+       "high": 0.84,
+       "dist": "beta",
+       "source": "04-market.json organic.click_loss (S5 Ahrefs AI Overviews, S18 First Page Sage): clicks lost to AI answers",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0,
+       "dach_factor": 1.0,
+       "scenario": "downside"
+      }
+     ],
+     "warnings": [
+      "click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+      "no tools or production cost: organic cost counts time only.",
+      "keyword 'Claude Design pricing': a new page into position 3 is ambitious; plan for 5-10 first.",
+      "keyword 'Claude Design usage limit': a new page into position 3 is ambitious; plan for 5-10 first.",
+      "no downside.social_reach_loss: the downside scenario keeps social reach unchanged."
+     ],
+     "month_under_ceiling": {
+      "ceiling": 450,
+      "share_ever_under": 0.0,
+      "month": null
+     }
+    }
+   },
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 450,
+     "p50": 772,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.168
+    },
+    "cpl": {
+     "ceiling": 270,
+     "p50": 340,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.3382
+    }
+   },
+   "downside": {
+    "label": "downside: organic part in its downside scenario, paid part unchanged",
+    "results": {
+     "spend": {
+      "p10": 9643,
+      "p50": 22500,
+      "p90": 22500
+     },
+     "total_cost": {
+      "p10": 39001,
+      "p50": 51111,
+      "p90": 55452
+     },
+     "visits": {
+      "p10": 1874,
+      "p50": 5099,
+      "p90": 8463
+     },
+     "leads": {
+      "p10": 35.0,
+      "p50": 152,
+      "p90": 295
+     },
+     "cpl": {
+      "p10": 175,
+      "p50": 345,
+      "p90": 1133
+     },
+     "mql": {
+      "p10": 13.0,
+      "p50": 67.0,
+      "p90": 137
+     },
+     "cost_per_mql": {
+      "p10": 378,
+      "p50": 777,
+      "p90": 2923,
+      "undefined_share": 0.0036
+     },
+     "cost_per_mql_total": {
+      "p10": 378,
+      "p50": 777,
+      "p90": 2923,
+      "undefined_share": 0.0036
+     }
+    },
+    "ceiling_check": {
+     "cost_per_mql": {
+      "ceiling": 450,
+      "p50": 779,
+      "passes_p50": false,
+      "prob_under_ceiling": 0.1644
+     },
+     "cpl": {
+      "ceiling": 270,
+      "p50": 345,
+      "passes_p50": false,
+      "prob_under_ceiling": 0.3322
+     }
+    }
+   },
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": [
+     {
+      "assumption": "paid.click_to_lead",
+      "spearman": -0.656,
+      "swing_p50": -2125,
+      "p50_at_low": 2538,
+      "p50_at_high": 413,
+      "effect": "cost_per_mql P50 moves by -2125 between the low and high decile of paid.click_to_lead"
+     },
+     {
+      "assumption": "paid.cpc",
+      "spearman": 0.584,
+      "swing_p50": 1847,
+      "p50_at_low": 409,
+      "p50_at_high": 2256,
+      "effect": "cost_per_mql P50 moves by 1847 between the low and high decile of paid.cpc"
+     },
+     {
+      "assumption": "paid.lead_to_mql",
+      "spearman": -0.325,
+      "swing_p50": -592,
+      "p50_at_low": 1186,
+      "p50_at_high": 594,
+      "effect": "cost_per_mql P50 moves by -592 between the low and high decile of paid.lead_to_mql"
+     },
+     {
+      "assumption": "organic.seo.hours_per_article",
+      "spearman": 0.083,
+      "swing_p50": 195,
+      "p50_at_low": 655,
+      "p50_at_high": 851,
+      "effect": "cost_per_mql P50 moves by 195 between the low and high decile of organic.seo.hours_per_article"
+     },
+     {
+      "assumption": "organic.company-page.hours_per_post",
+      "spearman": 0.044,
+      "swing_p50": 47.32,
+      "p50_at_low": 747,
+      "p50_at_high": 795,
+      "effect": "cost_per_mql P50 moves by 47.32 between the low and high decile of organic.company-page.hours_per_post"
+     },
+     {
+      "assumption": "organic.click_to_lead",
+      "spearman": -0.04,
+      "swing_p50": -81.17,
+      "p50_at_low": 826,
+      "p50_at_high": 745,
+      "effect": "cost_per_mql P50 moves by -81.17 between the low and high decile of organic.click_to_lead"
+     },
+     {
+      "assumption": "organic.seo.ctr_level",
+      "spearman": -0.033,
+      "swing_p50": -117,
+      "p50_at_low": 814,
+      "p50_at_high": 698,
+      "effect": "cost_per_mql P50 moves by -117 between the low and high decile of organic.seo.ctr_level"
+     },
+     {
+      "assumption": "organic.seo.ramp_mid_month",
+      "spearman": 0.028,
+      "swing_p50": 49.92,
+      "p50_at_low": 768,
+      "p50_at_high": 818,
+      "effect": "cost_per_mql P50 moves by 49.92 between the low and high decile of organic.seo.ramp_mid_month"
+     },
+     {
+      "assumption": "organic.returning_share",
+      "spearman": -0.024,
+      "swing_p50": 1.37,
+      "p50_at_low": 771,
+      "p50_at_high": 772,
+      "effect": "cost_per_mql P50 moves by 1.37 between the low and high decile of organic.returning_share"
+     },
+     {
+      "assumption": "organic.company-page.click_rate",
+      "spearman": -0.023,
+      "swing_p50": -19.48,
+      "p50_at_low": 751,
+      "p50_at_high": 732,
+      "effect": "cost_per_mql P50 moves by -19.48 between the low and high decile of organic.company-page.click_rate"
+     },
+     {
+      "assumption": "organic.company-page.impressions_per_post",
+      "spearman": -0.014,
+      "swing_p50": -57.3,
+      "p50_at_low": 760,
+      "p50_at_high": 703,
+      "effect": "cost_per_mql P50 moves by -57.3 between the low and high decile of organic.company-page.impressions_per_post"
+     },
+     {
+      "assumption": "organic.seo.click_to_lead[Claude Design pricing]",
+      "spearman": -0.012,
+      "swing_p50": -40.17,
+      "p50_at_low": 766,
+      "p50_at_high": 726,
+      "effect": "cost_per_mql P50 moves by -40.17 between the low and high decile of organic.seo.click_to_lead[Claude Design pricing]"
+     },
+     {
+      "assumption": "organic.seo.click_to_lead[Claude Design usage limit]",
+      "spearman": -0.012,
+      "swing_p50": 24.52,
+      "p50_at_low": 761,
+      "p50_at_high": 785,
+      "effect": "cost_per_mql P50 moves by 24.52 between the low and high decile of organic.seo.click_to_lead[Claude Design usage limit]"
+     },
+     {
+      "assumption": "organic.other_hours_per_week",
+      "spearman": 0.011,
+      "swing_p50": 22.28,
+      "p50_at_low": 779,
+      "p50_at_high": 801,
+      "effect": "cost_per_mql P50 moves by 22.28 between the low and high decile of organic.other_hours_per_week"
+     },
+     {
+      "assumption": "paid.ctr",
+      "spearman": 0.01,
+      "swing_p50": 20.24,
+      "p50_at_low": 763,
+      "p50_at_high": 783,
+      "effect": "cost_per_mql P50 moves by 20.24 between the low and high decile of paid.ctr"
+     },
+     {
+      "assumption": "organic.seo.volume[Claude Design pricing]",
+      "spearman": -0.01,
+      "swing_p50": -51.46,
+      "p50_at_low": 794,
+      "p50_at_high": 742,
+      "effect": "cost_per_mql P50 moves by -51.46 between the low and high decile of organic.seo.volume[Claude Design pricing]"
+     },
+     {
+      "assumption": "organic.seo.volume[Claude Design vs Figma]",
+      "spearman": 0.009,
+      "swing_p50": 11.74,
+      "p50_at_low": 756,
+      "p50_at_high": 768,
+      "effect": "cost_per_mql P50 moves by 11.74 between the low and high decile of organic.seo.volume[Claude Design vs Figma]"
+     },
+     {
+      "assumption": "organic.lead_to_mql",
+      "spearman": -0.008,
+      "swing_p50": -40.53,
+      "p50_at_low": 788,
+      "p50_at_high": 747,
+      "effect": "cost_per_mql P50 moves by -40.53 between the low and high decile of organic.lead_to_mql"
+     },
+     {
+      "assumption": "organic.seo.volume[Claude Design usage limit]",
+      "spearman": -0.005,
+      "swing_p50": -27.16,
+      "p50_at_low": 786,
+      "p50_at_high": 759,
+      "effect": "cost_per_mql P50 moves by -27.16 between the low and high decile of organic.seo.volume[Claude Design usage limit]"
+     },
+     {
+      "assumption": "paid.team.hours_per_week",
+      "spearman": 0.0,
+      "swing_p50": -5.9,
+      "p50_at_low": 767,
+      "p50_at_high": 762,
+      "effect": "cost_per_mql P50 moves by -5.9 between the low and high decile of paid.team.hours_per_week"
+     }
+    ]
+   },
+   "warnings": [
+    "paid: click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+    "organic: click_to_lead: US-based benchmark with no local-market adjustment (market_factor).",
+    "organic: no tools or production cost: organic cost counts time only.",
+    "organic: keyword 'Claude Design pricing': a new page into position 3 is ambitious; plan for 5-10 first.",
+    "organic: keyword 'Claude Design usage limit': a new page into position 3 is ambitious; plan for 5-10 first.",
+    "organic: no downside.social_reach_loss: the downside scenario keeps social reach unchanged.",
+    "combined = paid + organic added up; no synergy between them is modelled (vendor claims of synergy are claims, not facts)."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 51111,
+     "p90": 55452
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  }
+ ]
+}

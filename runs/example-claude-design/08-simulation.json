@@ -1,0 +1,125 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "08-simulation",
+  "agent": "simulator",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T23:59:00+01:00",
+  "status": "complete",
+  "headline": "Option C paid part simulates at €341 per MQL (€165–€804), 65% of runs under €450; with 12-month organic €770, reported only.",
+  "report": "runs/example-claude-design/08-simulation.md",
+  "evidence": "runs/example-claude-design/08-simulation.evidence.json",
+  "inputs": ["06-strategy", "06b-seo", "04-market", "08-media-plan"],
+  "connections": [{"source": "HubSpot", "status": "not connected: public research"}, {"source": "Google Ads / LinkedIn Campaign Manager", "status": "not connected: public research"}, {"source": "Meta", "status": "excluded as a channel"}],
+  "summary": [
+    "Option C paid part (Google US + LinkedIn UK, €22,500, 70 days): €341 per MQL (€165–€804) in the main run; P50 is under the €450 ceiling, 65% of runs are under it.",
+    "Option C paid part: 65 MQLs (12–135), 147 leads (31–290), CPC €4.34 (€2.72–€6.90), if the day-30 gate releases LinkedIn UK.",
+    "Combined with 12 months of organic (€27,428 of time): €770 per MQL (€376–€2,786), 16.8% of runs under €450; reported, not used to fail C, as the user asked.",
+    "Organic C leading indicators: 104 SEO visits (33–325) and 286 visits (131–616) in 12 months, SEO near zero until month 5; with the AI-answer click loss 38 SEO visits (9–137).",
+    "Break-even stays MISSING (deal value and margin); the hook A/B test cannot be called (needs 10,298 clicks per variant, about 1,900 expected)."
+  ],
+  "key_findings": [
+    {"id": "08s-F1", "text": "Option C paid part: €341 per MQL typical (P10 €165, P90 €804); 65% of runs under the €450 ceiling.", "label": "simulated"},
+    {"id": "08s-F2", "text": "Option C paid part: 65 MQLs (12–135) from 147 leads (31–290) on €22,500; CPC €4.34 (€2.72–€6.90).", "label": "simulated"},
+    {"id": "08s-F3", "text": "Combined total-cost cost per MQL: A €520, B €457, C €770; only B is near €450, C has 16.8% of runs under it.", "label": "simulated"},
+    {"id": "08s-F4", "text": "Organic C: 8.8 h/week, €27,428 time cost, 2 MQLs (0–6), SEO visits 104 (33–325); downside SEO visits 38 (9–137).", "label": "simulated"},
+    {"id": "08s-F5", "text": "Click-to-lead, CPC and lead-to-MQL are the three drivers; click-to-lead alone swings combined cost per MQL by about €2,100 for C.", "label": "simulated"},
+    {"id": "08s-F6", "text": "The hook A/B test cannot be called: 10,298 clicks per variant needed, about 1,937 per variant expected.", "label": "simulated"}
+  ],
+  "key_numbers": {
+    "c_paid_cost_per_mql_media": {"low": 165, "high": 804, "unit": "EUR (P10-P90, P50 341)", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "c_combined_cost_per_mql": {"low": 376, "high": 2786, "unit": "EUR (P10-P90, P50 770)", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "c_organic_mql_12_months": {"low": 0, "high": 6, "unit": "MQL (P50 2)", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "c_prob_combined_under_ceiling": {"value": 0.168, "unit": "share of runs", "source": "raw/08-sim-output.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "08s-D1", "decision": "Judge option C on the paid media basis (and with paid hours); show the combined figure but do not fail C on it.", "why": "The user's rule at checkpoint 4: organic is judged on leading indicators.", "based_on": ["08s-F1", "08s-F3"], "alternatives": ["fail C on the combined total cost"]},
+    {"id": "08s-D2", "decision": "Run a second paid-only input with Google and LinkedIn UK as a channel mix, and a blended single paid block in the mixed input (labelled approximation).", "why": "A mixed option takes one paid block; the mix run gives per-channel and blended figures.", "based_on": ["08s-F2"], "alternatives": ["Google only in the mixed option"]}
+  ],
+  "data": {
+    "runs": 5000,
+    "input": "raw/08-sim-input.json",
+    "output": "raw/08-sim-output.json",
+    "extra_inputs": ["raw/08-sim-input-paid.json"],
+    "extra_outputs": ["raw/08-sim-output-paid.json"],
+    "ceiling": {"metric": "cost_per_mql", "value": 450, "low": 300, "high": 450, "currency": "EUR", "status": "assumption", "source": "companies/anthropic/inputs.md", "note": "script ceiling is the high end 450; combined check is on the total-cost basis"},
+    "options": [
+      {"id": "test", "label": "A: Google US only + page-only organic 6 months", "channel": "Google Search US + LinkedIn company page", "chosen": false, "kind": "mixed", "months": 6,
+       "budget": 13500, "days": 59, "can_stop": true,
+       "results": {"leads": {"p10": 20, "p50": 82, "p90": 163}, "cpl": {"p10": 125, "p50": 250, "p90": 704}, "mql": {"p10": 8, "p50": 39, "p90": 81}, "cost_per_mql": {"p10": 251, "p50": 520, "p90": 1550}, "reach": {}, "spend": {"p10": 6864, "p50": 13500, "p90": 13500}, "total_cost": {"p10": 13480, "p50": 20072, "p90": 21361}, "hours_per_week": {"p10": 2.66, "p50": 3.17, "p90": 3.79}, "visits": {"p10": 1505, "p50": 3991, "p90": 6591}},
+       "prob_under_ceiling": 0.3996, "passes_ceiling_p50": false,
+       "variants": [{"label": "downside: no SEO, no sourced downside, equal to base", "results": {"cost_per_mql": {"p10": 251, "p50": 520, "p90": 1550}}, "prob_under_ceiling": 0.3996}],
+       "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "total_cost", "campaign_cost": {"p50": 20072, "p90": 21361}, "deal_value": "MISSING", "gross_margin": "MISSING", "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING", "source": "companies/anthropic/inputs.md §9"},
+       "parts": {"paid": {"results": {"spend": {"p10": 6864, "p50": 13500, "p90": 13500}, "leads": {"p10": 17.9, "p50": 80, "p90": 161}, "mql": {"p10": 7, "p50": 38, "p90": 81}, "cpc": {"p10": 2.06, "p50": 3.24, "p90": 5.1}, "cost_per_mql": {"p10": 165, "p50": 346, "p90": 763}, "cost_per_mql_total": {"p10": 189, "p50": 394, "p90": 1001}}, "prob_under_ceiling": 0.6336}, "organic": {"results": {"total_cost": {"p10": 4143, "p50": 4951, "p90": 5914}, "mql": {"p10": 0, "p50": 0, "p90": 2}, "cost_per_mql": {"p10": 1576, "p50": 4245, "p90": 5607}}, "prob_under_ceiling": 0.0002}},
+       "organic": {"hours": {"per_week": {"p10": 2.66, "p50": 3.17, "p90": 3.79}, "capacity_per_week": 10, "share_over_capacity": 0.0}, "month_under_ceiling": {"share_ever_under": 0.0102, "month": {"p10": 1, "p50": 1, "p90": 1}}, "leading_indicators": {"impressions": {"p10": 7814, "p50": 16400, "p90": 34037}, "visits": {"p10": 27, "p50": 73, "p90": 186}, "returning_visitors": {"p10": 5, "p50": 16, "p90": 44}}, "keywords": []}},
+      {"id": "base", "label": "B: Google US + LinkedIn UK (gated) + page-only organic 6 months", "channel": "Google Search US + LinkedIn Lead Gen UK + LinkedIn company page", "chosen": false, "kind": "mixed", "months": 6,
+       "budget": 22500, "days": 70, "can_stop": true,
+       "results": {"leads": {"p10": 33, "p50": 148, "p90": 293}, "cpl": {"p10": 102, "p50": 201, "p90": 529}, "mql": {"p10": 13, "p50": 65, "p90": 135}, "cost_per_mql": {"p10": 221, "p50": 457, "p90": 1306}, "reach": {}, "spend": {"p10": 9643, "p50": 22500, "p90": 22500}, "total_cost": {"p10": 16820, "p50": 29474, "p90": 30834}, "visits": {"p10": 1751, "p50": 4905, "p90": 8311}},
+       "prob_under_ceiling": null, "passes_ceiling_p50": false,
+       "variants": [{"label": "downside: no SEO, no sourced downside, equal to base", "results": {"cost_per_mql": {"p10": 221, "p50": 457, "p90": 1306}}, "prob_under_ceiling": null}],
+       "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "total_cost", "campaign_cost": {"p50": 29474, "p90": 30834}, "deal_value": "MISSING", "gross_margin": "MISSING", "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING", "source": "companies/anthropic/inputs.md §9"},
+       "parts": {"paid": {"results": {"spend": {"p10": 9643, "p50": 22500, "p90": 22500}, "leads": {"p10": 30, "p50": 145, "p90": 292}, "mql": {"p10": 12, "p50": 64, "p90": 134}, "cpc": {"p10": 2.72, "p50": 4.37, "p90": 6.76}, "cost_per_mql": {"p10": 168, "p50": 346, "p90": 742}, "cost_per_mql_total": {"p10": 185, "p50": 384, "p90": 953}}, "prob_under_ceiling": 0.6504, "per_channel_run": {"google_us": {"cost_per_mql": {"p10": 175, "p50": 365, "p90": 763}, "mql": {"p10": 7, "p50": 36, "p90": 76}, "prob_under_ceiling": 0.5976}, "linkedin_uk": {"cost_per_mql": {"p10": 150, "p50": 321, "p90": 769}, "mql": {"p10": 8, "p50": 28, "p90": 60}, "prob_under_ceiling": 0.695}, "blended": {"cost_per_mql": {"p10": 181, "p50": 313, "p90": 567}, "mql": {"p10": 29, "p50": 67, "p90": 119}, "cpl": {"p10": 83, "p50": 136, "p90": 233}}}}, "organic": {"results": {"total_cost": {"p10": 4143, "p50": 4951, "p90": 5914}, "mql": {"p10": 0, "p50": 0, "p90": 2}, "cost_per_mql": {"p10": 1519, "p50": 4349, "p90": 5623}}, "prob_under_ceiling": 0.0006}},
+       "organic": {"hours": {"capacity_per_week": 10}, "month_under_ceiling": null, "leading_indicators": {"visits": {"p10": 27, "p50": 73, "p90": 186}}, "keywords": []}},
+      {"id": "strategy-organic", "label": "C: option B paid + approved 12-month organic (page + 2 articles a month)", "channel": "Google Search US + LinkedIn Lead Gen UK + SEO + LinkedIn company page", "chosen": true, "kind": "mixed", "months": 12,
+       "budget": 22500, "days": 70, "can_stop": true,
+       "results": {"leads": {"p10": 37, "p50": 154, "p90": 298}, "cpl": {"p10": 174, "p50": 340, "p90": 1091}, "mql": {"p10": 14, "p50": 68, "p90": 138}, "cost_per_mql": {"p10": 376, "p50": 770, "p90": 2786}, "reach": {}, "spend": {"p10": 9643, "p50": 22500, "p90": 22500}, "total_cost": {"p10": 39001, "p50": 51111, "p90": 55452}, "hours_per_week": {"p10": 7.75, "p50": 8.79, "p90": 9.95}, "visits": {"p10": 1874, "p50": 5099, "p90": 8463}},
+       "prob_under_ceiling": 0.168, "passes_ceiling_p50": false,
+       "variants": [{"label": "downside: AI-answer click loss 34.5%-84% on SEO clicks, paid unchanged", "results": {"leads": {"p10": 35, "p50": 152, "p90": 295}, "mql": {"p10": 13, "p50": 67, "p90": 137}, "cost_per_mql": {"p10": 378, "p50": 777, "p90": 2923}}, "prob_under_ceiling": 0.1644}],
+       "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "total_cost", "campaign_cost": {"p50": 51111, "p90": 55452}, "deal_value": "MISSING", "gross_margin": "MISSING", "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING", "source": "companies/anthropic/inputs.md §9"},
+       "parts": {"paid": {"results": {"spend": {"p10": 9643, "p50": 22500, "p90": 22500}, "leads": {"p10": 31, "p50": 147, "p90": 290}, "mql": {"p10": 12, "p50": 65, "p90": 135}, "cpc": {"p10": 2.72, "p50": 4.34, "p90": 6.9}, "cost_per_mql": {"p10": 165, "p50": 341, "p90": 804}}, "prob_under_ceiling": 0.6508}, "organic": {"results": {"total_cost": {"p10": 24176, "p50": 27428, "p90": 31042}, "visits": {"p10": 131, "p50": 286, "p90": 616}, "seo_visits": {"p10": 33, "p50": 104, "p90": 325}, "mql": {"p10": 0, "p50": 2, "p90": 6}, "cost_per_mql": {"p10": 4038, "p50": 10458, "p90": 28252}, "hours_per_week": {"p10": 7.75, "p50": 8.79, "p90": 9.95}}, "prob_under_ceiling": 0.0}},
+       "organic": {"hours": {"per_week": {"p10": 7.75, "p50": 8.79, "p90": 9.95}, "capacity_per_week": 10, "share_over_capacity": 0.092}, "month_under_ceiling": {"month": null, "share_ever_under": 0.0, "note": "not under 450 in 12 months at P50; 0% of runs at month 12"}, "leading_indicators": {"impressions": {"p10": 15203, "p50": 31934, "p90": 67461}, "visits": {"p10": 131, "p50": 286, "p90": 616}, "seo_visits": {"p10": 33, "p50": 104, "p90": 325}, "returning_visitors": {"p10": 26, "p50": 62, "p90": 145}, "note": "leading indicators, not MQLs"}, "keywords": [{"term": "Claude Design pricing", "intent": "price", "position_now": null, "position_target": 3}, {"term": "Claude Design usage limit", "intent": "informational", "position_now": null, "position_target": 3}, {"term": "Claude Design vs Figma", "intent": "solution", "position_now": null, "position_target": 10}]}}
+    ],
+    "gap_vs_media_plan": [
+      {"option": "strategy-organic", "media_plan": 6, "simulated": 2, "why": "Organic MQLs over 12 months: the media plan carried 6 (2-15) from the earlier run; this run's placeholder keyword volumes and sourced CTRs give 2 (0-6). Organic cost per MQL €10,458 versus the plan's €4,680."},
+      {"option": "strategy-organic", "media_plan": 706, "simulated": 770, "why": "Combined cost per MQL typical is within 25% of the plan (€586-€799); noted because organic MQLs are lower."}
+    ],
+    "sensitivity": [
+      {"option": "strategy-organic", "assumption": "paid.click_to_lead", "metric": "cost_per_mql", "spearman": -0.656, "swing_p50": -2125, "p50_at_low": 2538, "p50_at_high": 413, "unit": "EUR"},
+      {"option": "strategy-organic", "assumption": "paid.cpc", "metric": "cost_per_mql", "spearman": 0.584, "swing_p50": 1847, "p50_at_low": 409, "p50_at_high": 2256, "unit": "EUR"},
+      {"option": "strategy-organic", "assumption": "paid.lead_to_mql", "metric": "cost_per_mql", "spearman": -0.325, "swing_p50": -592, "p50_at_low": 1186, "p50_at_high": 594, "unit": "EUR"},
+      {"option": "test", "assumption": "paid.click_to_lead", "metric": "cost_per_mql", "spearman": -0.64, "swing_p50": -1097, "p50_at_low": 1383, "p50_at_high": 287, "unit": "EUR"},
+      {"option": "test", "assumption": "paid.cpc", "metric": "cost_per_mql", "spearman": 0.559, "swing_p50": 821, "p50_at_low": 282, "p50_at_high": 1103, "unit": "EUR"},
+      {"option": "test", "assumption": "paid.lead_to_mql", "metric": "cost_per_mql", "spearman": -0.294, "swing_p50": -373, "p50_at_low": 751, "p50_at_high": 378, "unit": "EUR"},
+      {"option": "base", "assumption": "paid.click_to_lead", "metric": "cost_per_mql (paid part)", "spearman": -0.653, "swing_p50": -563, "p50_at_low": 742, "p50_at_high": 179, "unit": "EUR"}
+    ],
+    "breakeven": [],
+    "ab_callable": {"answer": false, "needed_per_variant": 10298, "expected_per_variant": {"p10": 711, "p50": 1937, "p90": 3250}, "unit": "clicks", "metric": "click_to_lead", "mde": 0.3},
+    "triggers": [
+      {"if": "Day 7: cumulative CTR below 2.2% (Google)", "then": "Weaker hook: switch to the stronger variant or a new hook"},
+      {"if": "Day 7: CPC above €5.07, or leads below 4", "then": "Narrow keywords and check relevance; check tracking and landing page before touching budget"},
+      {"if": "From day 7: 0 MQL", "then": "Pause the part (fires in about 4% of Google runs)"},
+      {"if": "Day 21 on: cost per MQL above €450 for 14 days", "then": "Cut the daily budget by 30% (manual; the script only flags it)"},
+      {"if": "Day 30: cost per MQL above €600, or US under 15 MQLs or above €450", "then": "Pause the part; do not release the UK budget"},
+      {"if": "LinkedIn UK: CTR multiplier under 0.85 (about day 18) or frequency above 4 in 7 days", "then": "New creative"},
+      {"if": "Organic month 6: SEO visits below about 1, or month 9 no page with a demo request", "then": "Check indexing and titles before adding pages; move article hours to company-page posts"}
+    ],
+    "assumptions_ref": "08-simulation.md, section Assumptions",
+    "more_in_md": true
+  },
+  "gaps": [
+    "Approximation: B and C use one blended paid block in the combined model; per-channel detail is in a separate paid-only run; the day-30 gate is not modelled.",
+    "Approximation: stop rules limited to pause or flag on cumulative values; 30% trims are flags; no run without stop rules.",
+    "MISSING: deal value and gross margin (inputs §9); break-even shows the formula only.",
+    "MISSING: keyword volumes (placeholder ranges used), organic tools cost, company-page click rate, UK LinkedIn data, US own-brand CPC.",
+    "Not read out for this report: option B combined ceiling probability and sensitivity, and option C paid cost with team hours; in raw/08-sim-output.json."
+  ],
+  "sources": [
+    {"id": "S1", "title": "08-media-plan.json", "url": "runs/example-claude-design/08-media-plan.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "06-strategy.json", "url": "runs/example-claude-design/06-strategy.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "06b-seo.json", "url": "runs/example-claude-design/06b-seo.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "04-market.json", "url": "runs/example-claude-design/04-market.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "Anthropic inputs file", "url": "companies/anthropic/inputs.md", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "Simulation output (combined)", "url": "runs/example-claude-design/raw/08-sim-output.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "Simulation output (paid per channel)", "url": "runs/example-claude-design/raw/08-sim-output-paid.json", "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "SaaS Hero: B2B SaaS demo conversion benchmarks", "url": "https://www.saashero.net/uncategorized/b2b-saas-demo-conversion-benchmarks/", "published": "2026-03-10", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "Prospeo: Lead to MQL conversion rate 2026", "url": "https://prospeo.io/s/lead-to-mql-conversion-rate", "published": "2026 (no date on page)", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "First Page Sage: Google CTR by ranking position", "url": "https://firstpagesage.com/seo-blog/reports/google-click-through-rates-ctrs-by-ranking-position/", "published": "2026-09-22", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "Ahrefs: AI Overviews reduce clicks by 58%", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "AuthoredUp: how to use LinkedIn for business", "url": "https://authoredup.com/blog/how-to-use-linkedin-for-business", "published": "2026-09-08", "accessed": "2026-11-28"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-simulation",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T23:59:00+01:00",
+  "findings": [
+    {"id": "08s-F1", "text": "Option C paid part: €341 per MQL typical (P10 €165, P90 €804); 65% of runs under the €450 ceiling.", "label": "simulated", "evidence": [{"source": "S6", "quote": "strategy-organic parts.paid cost_per_mql p10 165, p50 341, p90 804", "quote_by": "none", "snippet_unverified": false}], "upstream": ["08m-F4"], "section": "Summary"},
+    {"id": "08s-F2", "text": "Option C paid part: 65 MQLs (12–135) from 147 leads (31–290) on €22,500; CPC €4.34 (€2.72–€6.90).", "label": "simulated", "evidence": [{"source": "S6", "quote": "strategy-organic parts.paid mql p50 65; leads p50 147; cpc p50 4.34", "quote_by": "none", "snippet_unverified": false}], "upstream": ["08m-F1", "08m-F2"], "section": "Funnel per option"},
+    {"id": "08s-F3", "text": "Combined total-cost cost per MQL: A €520, B €457, C €770; C has 16.8% of runs under €450.", "label": "simulated", "evidence": [{"source": "S6", "quote": "cost_per_mql_total P50 520 / 457 / 770; prob_under_ceiling 0.168 (C)", "quote_by": "none", "snippet_unverified": false}], "upstream": ["08m-D5"], "section": "Ceiling check"},
+    {"id": "08s-F4", "text": "Organic C: 8.8 h/week, €27,428 time cost, 2 MQLs (0–6), SEO visits 104 (33–325); downside SEO visits 38 (9–137).", "label": "simulated", "evidence": [{"source": "S6", "quote": "strategy-organic/organic results and downside", "quote_by": "none", "snippet_unverified": false}], "upstream": ["06-D8", "06b-F9"], "section": "Funnel per option"},
+    {"id": "08s-F5", "text": "Click-to-lead, CPC and lead-to-MQL are the top three drivers; click-to-lead swings C's combined cost per MQL by about €2,100.", "label": "simulated", "evidence": [{"source": "S6", "quote": "paid.click_to_lead spearman -0.656, swing_p50 -2125", "quote_by": "none", "snippet_unverified": false}], "upstream": ["06-F8"], "section": "Sensitivity"},
+    {"id": "08s-F6", "text": "The hook A/B test cannot be called: 10,298 clicks per variant needed, about 1,937 per variant expected.", "label": "simulated", "evidence": [{"source": "S6", "quote": "needed_per_variant 10298; trials_per_variant p50 1937; callable false", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "A/B sample size"}
+  ],
+  "decisions": ["08s-D1", "08s-D2"]
+}

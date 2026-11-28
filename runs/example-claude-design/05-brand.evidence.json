@@ -1,0 +1,30 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "05-brand",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T14:00:00+01:00",
+  "findings": [
+    {"id": "05-F1", "text": "Mission: responsible development and maintenance of advanced AI for the long-term benefit of humanity.", "label": "observed",
+     "evidence": [{"source": "S2", "quote": "Our mission is the responsible development and maintenance of advanced AI", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Positioning"},
+    {"id": "05-F2", "text": "Claude Design comes with every plan, Free included; Enterprise on by default except HIPAA and ZDR orgs.", "label": "observed",
+     "evidence": [{"source": "S4", "quote": "come with every plan, Free included.", "quote_by": "vendor", "snippet_unverified": false},
+                  {"source": "S9", "quote": "it's on by default", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claude Design"},
+    {"id": "05-F3", "text": "Customer outcome proof dates from 2026-04-17 and is vendor-quoted; partner quotes on the product page are undated.", "label": "observed",
+     "evidence": [{"source": "S3", "quote": "only required 2 prompts in Claude Design.", "quote_by": "vendor", "snippet_unverified": false},
+                  {"source": "S4", "quote": "a concept can land on that canvas early", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Proof points"},
+    {"id": "05-F4", "text": "Standalone claude.ai/design stays open until December 14, 2026.", "label": "observed",
+     "evidence": [{"source": "S4", "quote": "stays open until December 14, 2026", "quote_by": "vendor", "snippet_unverified": false},
+                  {"source": "S9", "quote": "closes December 14, 2026", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Proof points"},
+    {"id": "05-F5", "text": "No Claude Design item in the newsroom since April; newest items are IPO and model launches.", "label": "observed",
+     "evidence": [{"source": "S6", "quote": "Anthropic announces closing of initial public offering", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Strategic focus"},
+    {"id": "05-F6", "text": "Competitor line drawn from the earlier run's list (Figma, Canva; Lovable, v0, Google Stitch); Canva, Miro, Wix, Vercel are also integration partners.", "label": "inferred",
+     "evidence": [{"source": "S9", "quote": "Send to other tools, including Canva, Miro, Wix, Vercel, Netlify, and others", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["01-competitors (earlier run)"], "section": "Claude Design"},
+    {"id": "05-F7", "text": "X last post Nov 23; LinkedIn showcase page 4.3M followers; YouTube and Reddit not measured.", "label": "observed",
+     "evidence": [{"source": "S11", "quote": "Zero data retention (ZDR) with Enterprise Frontier Safeguards (EFS) is now in public beta", "quote_by": "vendor", "snippet_unverified": false},
+                  {"source": "S12", "quote": "4.3M followers", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Channel presence"},
+    {"id": "05-F8", "text": "Design usage counts toward normal plan limits; no free trial listed outside sales-assisted Enterprise.", "label": "observed",
+     "evidence": [{"source": "S9", "quote": "counts toward the same usage limits as the rest of Claude.", "quote_by": "vendor", "snippet_unverified": false},
+                  {"source": "S5", "quote": "Trials", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claude Design"}
+  ],
+  "decisions": ["05-D1", "05-D2", "05-D3"]
+}

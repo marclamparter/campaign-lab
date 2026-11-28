@@ -1,0 +1,552 @@
+{
+ "schema": "campaign-lab/state@2",
+ "run": "runs/example-claude-design",
+ "name": "example-claude-design",
+ "started": "2026-11-28",
+ "updated": "2026-11-28",
+ "company": "anthropic",
+ "product": "claude-design",
+ "company_reason": "chosen by the user",
+ "status": "complete",
+ "waiting_at": null,
+ "setup": {
+  "campaign_type": "lead_gen",
+  "goal": "growth",
+  "metrics": [
+   {
+    "name": "leads",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per lead",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "MQLs",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per MQL",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "CPC",
+    "group": "engagement",
+    "simulated": true,
+    "suggested": false
+   },
+   {
+    "name": "conversion rate",
+    "group": "leads",
+    "simulated": true,
+    "suggested": false
+   }
+  ],
+  "timeframe": {
+   "launch": "2027-01-15",
+   "duration_days": "research"
+  },
+  "holidays": [
+   {
+    "market": "US",
+    "dates": "2027-01-18",
+    "name": "Martin Luther King Jr. Day",
+    "source": "https://www.wied.uscourts.gov/court-holidays-2027",
+    "checked": "2026-11-28"
+   },
+   {
+    "market": "US",
+    "dates": "2027-02-15",
+    "name": "Washington's Birthday (Presidents' Day)",
+    "source": "https://www.wied.uscourts.gov/court-holidays-2027",
+    "checked": "2026-11-28"
+   },
+   {
+    "market": "UK",
+    "dates": "2027-03-26 and 2027-03-29",
+    "name": "Good Friday and Easter Monday (England and Wales; Scotland has no Easter Monday)",
+    "source": "https://www.officeholidays.com/countries/united-kingdom/2027 (search result; gov.uk not read)",
+    "checked": "2026-11-28"
+   }
+  ],
+  "budget": {
+   "total": "research",
+   "max_cost": {
+    "per": "mql",
+    "value": "research"
+   }
+  },
+  "region": {
+   "choice": "region",
+   "value": "US first, then UK",
+   "note": "holidays: US and UK, not Germany"
+  },
+  "website_note": null,
+  "at": "2026-11-28T12:00:00+01:00",
+  "custom": []
+ },
+ "mode": "mixed",
+ "mode_reason": "chosen by the user at Setup",
+ "effort": "full",
+ "effort_reason": "chosen by the user at Setup; second run for anthropic, earlier run today (quick, partial research)",
+ "focus": "Claude Design lead gen, US first then UK, mixed paid and organic",
+ "reused": {
+  "watch": null,
+  "run": "earlier internal run"
+ },
+ "steps": {
+  "setup": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-28",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "01-competitors": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "7 competitors in 2 segments; Reddit, LinkedIn organic, X, YouTube not measured; paid data missing for 5 of 7",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "04-market": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "search volumes and Google Trends MISSING; Reddit not measured; UK CPC/CPL weak",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "05-brand": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-28",
+   "note": "vs_competitors written from the earlier run's competitor list (run2 list not ready); YouTube, Reddit not measured; no 05-brand.md (brand.md is the report); 199 s; checkpoint 1: narrow re-run to update the competitor line to all 7 competitors; competitor line now covers all 7 (from 01-competitors.json only)",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "02-content": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "LinkedIn volume, X, YouTube, Reddit not measured; Canva score low because blog/newsroom 403",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "03-ads": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-28",
+   "note": "retry (narrow): UK/US split for Figma, Canva, Lovable (Google) and Figma LinkedIn UK; run length, 30-day new ads, Google ad text MISSING (not shown in libraries)",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "inputs-merge": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-28",
+   "note": "§6 +17 offers, §7 +2 rows, 2 updated; industry unchanged; Products table has no Category column (user's 'What it is' already says AI design tool), category not written",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-1": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-28",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "06-strategy": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-28",
+   "note": "narrow fixes after checkpoint 3: message_why, 06-D3, Problem line and data.message restated; mockups removed",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-2": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-28",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "06b-seo": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "search volumes and positions MISSING; sponsored articles dropped with reasons; guest posts need a practitioner author role",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "07-copy": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-28",
+   "note": "round 3: checkpoint 3 edits applied",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "07-verify": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-28",
+   "note": "round 3 post-checkpoint check: 0 fail, 7 unknown; verdict ready",
+   "output": "complete",
+   "verdict": "ready",
+   "stale": null
+  },
+  "checkpoint-3": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-28",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "08-media-plan": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "no searches (platform rules checked <30 days); LinkedIn UK CPC and USD/EUR rate are assumptions",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-4": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-28",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "08-simulation": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-28",
+   "note": "mixed run + paid-only channel-mix run, 5,000 each; keyword volumes placeholder (MISSING); combined model has one paid block (gate approximated); user: one simulation per page, restate on the main run's paid part",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "09-monitor": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-28",
+   "note": "whole-mix daily file not produced (parts differ in days); UK gate approximated by day-30 pause; US holidays not modelled; user: one simulation per page, restate on the main run's paid part",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "10-recommendation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "wrap-up": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-28",
+   "note": "5 lessons + experiment + wrap-up in learnings.md; 7 ideas appended; no webhook outputs; dashboard run 7 'Mixed C' added (overlap test passed on retry after a Chrome timeout on run 3)",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  }
+ },
+ "verify_rounds": 2,
+ "elapsed": {
+  "machine_seconds": 3800,
+  "limit_seconds": 3600
+ },
+ "checkpoints": {
+  "1": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-28T19:40:00+01:00",
+     "summary": [
+      "Full run; reused earlier run 2026-11-28 as baseline; all five steps partial",
+      "01: 7 competitors in 2 segments (Figma, Canva, Adobe; Lovable, Stitch, v0, Bolt); UK is Figma's largest EU market, Lovable's #3",
+      "02: Figma 14.0, Lovable 13.7, Adobe 10.3 (MAX spike); gap: no competitor content on on-brand decks for non-designers, no numeric proof",
+      "03: no competitor ad sells on-brand output from your own design system; Canva ~20K US / ~5K UK Google ads, Lovable ~2K each, Figma ~600/~400; run length and ad text MISSING",
+      "04: bottom-up US cost per MQL Google $500-972, LinkedIn $508-911, far above €100-200 target (assumption); search volumes and Trends MISSING",
+      "05: standalone claude.ai/design closes 2026-12-14 before launch; proof mixed (one dated vendor-quoted customer outcome); 17 offers, no trial or Design webinar",
+      "Merge: §6 +17 offers, §7 +2 rows (2 updated)"
+     ],
+     "files": [
+      "01-competitors.md",
+      "02-content.md",
+      "03-ads.md",
+      "04-market.md",
+      "companies/anthropic/brand.md",
+      "companies/anthropic/inputs.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve research",
+       "recommended": true
+      },
+      {
+       "id": "approve_with_corrections",
+       "label": "Approve with corrections"
+      },
+      {
+       "id": "redo",
+       "label": "Redo a step"
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "approve_with_corrections",
+      "decision": "Approve with corrections",
+      "rating": 4,
+      "notes": "1. Product focus: Claude Design (given at Setup), not MISSING. 2. Target cost per MQL: research decides (Setup choice); drop the old €100-200 from the earlier run; strategist proposes a ceiling from the research (own-brand search vs bottom-up) and says why. 3. Brand: update the competitor comparison line to all 7 (incl. Adobe and Bolt). Rest approved.",
+      "at": "2026-11-28T19:50:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  },
+  "2": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-28T20:05:00+01:00",
+     "summary": [
+      "Growth; PMs at US software companies (10-500 staff) first, then UK; hook on-brand decks and one-pagers from your own design system; CTA Book a team demo (new form)",
+      "Phase 1 Google Search US Claude Design terms €13,500, 2027-01-15 to 03-14; phase 2 LinkedIn Lead Gen UK €9,000, 02-15 to 03-25, gated on day 30",
+      "Organic 8-10 h/week for 12 months (€24,960-31,200 time): pricing, usage limits, vs Figma, pitch-deck pages, 2 company-page posts/week",
+      "Proposed ceiling €300-450 per MQL (assumption); budget_flag small: false",
+      "Replaces the earlier €18,000 recommendation (same accounts, keywords, audience, date)"
+     ],
+     "files": [
+      "06-strategy.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve strategy",
+       "recommended": true
+      },
+      {
+       "id": "approve_with_changes",
+       "label": "Approve with changes"
+      },
+      {
+       "id": "rework",
+       "label": "Rework strategy"
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "rating": 4,
+      "notes": "1. Sponsored articles: state if considered and why kept or dropped (mixed run). 2. Ceiling €300-450 OK for a first test, but flag in the recommendation: with Team plan at ~$480-1,500/yr it only pays off if demos convert to larger deals (deal value MISSING). 3. Yes, this plan replaces this morning's €18,000 one. 4. Assumptions: sales can handle the demo volume; company page only, no personal profiles.",
+      "at": "2026-11-28T20:15:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  },
+  "3": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-28T20:55:00+01:00",
+     "summary": [
+      "Remaining fail: story text (hook_why, 07-F5, and 06-strategy message_why) frames PMs as wanting visuals without a designer; source is one HN comment; ad/landing/post text clean",
+      "Test variable hook; A 'Decks from your design system' vs B 'Decks on brand from the start'; metric cost per qualified demo request; likely directional only",
+      "Landing: Book a team demo (to create); CTA Book a team demo / Request Demo",
+      "Verifier round 2: claims 21 pass / 1 fail / 6 unknown; spot-checks 5/5 pass",
+      "Unknowns: Decks as output, demo offer to create, consent coverage, unsubscribe, Figma statements on vs-Figma page, UK/US ad law, partner quote as proof"
+     ],
+     "files": [
+      "07-copy.md",
+      "07-verify.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve copy"
+      },
+      {
+       "id": "approve_with_edits",
+       "label": "Approve with edits",
+       "recommended": true
+      },
+      {
+       "id": "rework_strategy",
+       "label": "Rework strategy"
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "approve_with_edits",
+      "decision": "Approve with edits",
+      "rating": 4,
+      "notes": "1. Apply the verifier's fix to 07-F5 and the strategy's message why (one commenter compares..., not a general claim); check the front page no longer shows the old line. 2. Decks: keep; backed by the PPTX export claim. 3. Vercel quote: label as partner quote, not customer proof. 4. Demo offer: to create. Consent text, unsubscribe, UK/US ad law: assumptions, flag for legal review. 5. vs-Figma page: source every Figma statement before writing. 6. Guest posts: byline 'Claude Design product team, Anthropic'; role to be named by Anthropic. Not a personal-profile post.",
+      "at": "2026-11-28T21:00:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  },
+  "4": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-28T21:25:00+01:00",
+     "summary": [
+      "Bottom-up cost per MQL: Google US €333 (€113-1,392), LinkedIn UK €312 (€80-1,222); vendor top-down €175 / €150 as cross-check (+90% / +108%)",
+      "Ceiling €300-450 (assumption): both channels pass at typical, not at the high end",
+      "A Google only + page organic €13,500, ~40 MQLs, combined €475-550 fails; B €22,500, ~69 MQLs, combined €414-460 passes (top over €450); C B + 12-month organic, combined €586-799 fails",
+      "Organic fails the ceiling alone (~€4,700/MQL in C); judged on leading indicators",
+      "Scale 3 months: €71,550 both pass / €35,630 Google only / €41,400 hold; month-2 money gated on deal value and demo-to-deal data",
+      "Sponsored articles considered, dropped; break-even B needs 19-57 Team deals (28-83% of MQLs)"
+     ],
+     "files": [
+      "08-media-plan.md"
+     ],
+     "proposed": [
+      {
+       "id": "base",
+       "label": "Option B: €22,500, 70 days",
+       "total": 22500,
+       "days": 70,
+       "recommended": true
+      },
+      {
+       "id": "test",
+       "label": "Option A: €13,500, 59 days",
+       "total": 13500,
+       "days": 59
+      },
+      {
+       "id": "strategy-organic",
+       "label": "Option C: €22,500 + 12-month organic",
+       "total": 22500,
+       "days": 70
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "strategy-organic",
+      "decision": "Option C: €22,500 paid + 12-month organic",
+      "rating": 4,
+      "notes": "Option C: B's paid plan (€22,500, Google US + LinkedIn UK gated) plus the approved 12-month SEO and company-page organic. Judge paid on the paid basis (~€326/MQL media), organic separately on leading indicators (indexing, rankings, traffic). Don't fail C on the combined figure. Scale budget as proposed.",
+      "at": "2026-11-28T21:30:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  }
+ },
+ "inputs_merge": {
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "company_from": "state.json",
+  "inputs": "companies/anthropic/inputs.md",
+  "date": "2026-11-28",
+  "dry_run": false,
+  "notes": [
+   "05-brand.json not complete: no offers marked 'not found'"
+  ],
+  "section_6": {
+   "added": 17,
+   "updated": 0,
+   "not_found": 0,
+   "kept_confirmed": 0,
+   "skipped": 0
+  },
+  "section_7": {
+   "added": 2,
+   "updated": 2,
+   "kept_confirmed": 0,
+   "skipped": 0
+  },
+  "changed": true
+ },
+ "budget_choice": {
+  "option": "strategy-organic",
+  "total": 22500,
+  "daily": 460,
+  "days": 70,
+  "currency": "EUR",
+  "at": "2026-11-28T21:30:00+01:00"
+ },
+ "dashboard": {
+  "url": null,
+  "published": null,
+  "manifest_hash": null,
+  "short_name": "Example run · Claude Design"
+ },
+ "inbox": {
+  "last_read": null,
+  "open": 0,
+  "in_progress": 0,
+  "answered": 0,
+  "applied": 0
+ },
+ "example": true
+}

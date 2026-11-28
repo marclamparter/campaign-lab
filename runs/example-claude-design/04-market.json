@@ -1,0 +1,163 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "04-market",
+  "agent": "market-researcher",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T14:00:00+01:00",
+  "status": "partial",
+  "headline": "Bottom-up US cost per MQL is about $500-$970 (derived) against a €100-200 target; vendor ranges of $80-300 are far lower.",
+  "report": "runs/example-claude-design/04-market.md",
+  "evidence": "runs/example-claude-design/04-market.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Bottom-up (CPC / landing-page conversion, or CPL, divided by lead-to-MQL 36-38%) puts US cost per MQL at about $500-$972 for Google non-brand and $508-$911 for LinkedIn: several times the €100-200 target.",
+    "Demo-form conversion is 1-3% median visitor-to-demo (vendor); the earlier $80-300 US vendor range stays as a top-down cross-check only.",
+    "Only two priced placements: Smashing article EUR 5,000 (reused) and UX Design Weekly $500 per issue (35,000+ subscribers); per-article reach and opens are not published.",
+    "Search volumes, Google Trends, Reddit and UK B2B SaaS benchmarks are MISSING; buyer language comes from HN and review text, labelled by speaker.",
+    "AI answers cut organic clicks: position 1 CTR 3.6% with an AI answer vs 22.6% without (First Page Sage, Sep 2026, US-weighted vendor panel)."
+  ],
+  "key_findings": [
+    {"id": "04-F1", "text": "US SaaS Google non-brand search: CPC $8.50-14.00, landing-page conversion 2.5-4.0%, CPL $180-350 (vendor aggregate, Apr 2026).", "label": "observed"},
+    {"id": "04-F2", "text": "LinkedIn B2B SaaS: median CPC $11.04; CPL $193 on Lead Gen Forms and $346 on landing pages; click-to-lead 5.9%.", "label": "observed"},
+    {"id": "04-F3", "text": "Lead-to-MQL: PPC 36%, LinkedIn 38%, SEO 41% (First Page Sage via Prospeo).", "label": "observed"},
+    {"id": "04-F5", "text": "Derived US cost per MQL: Google $500-972, LinkedIn $508-911; both several times the €100-200 target (no FX rate sourced, not converted).", "label": "inferred"},
+    {"id": "04-F6", "text": "UX Design Weekly sells a sponsored link for $500 to 35,000+ subscribers; Smashing article EUR 5,000; Hack Design 400,000+ subscribers at a 20% open rate, price not listed.", "label": "observed"},
+    {"id": "04-F7", "text": "Organic CTR position 1: 3.6% with an AI answer vs 22.6% without; AI answers on 81.6% of US queries (vendor panel, 2026).", "label": "observed"},
+    {"id": "04-F10", "text": "Buyers split: non-designers see it as a Figma alternative; designers call the output boring or useless for their workflow.", "label": "observed"},
+    {"id": "04-F11", "text": "Usage limits are the loudest objection in reviews (May 2026); Anthropic's Nov 2026 pages list Design on the Free plan, so the older no-free-tier claim is dated.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "google_cost_per_mql_us_derived": {"low": 500, "high": 972, "unit": "USD", "source": "S9", "type": "inferred"},
+    "linkedin_cost_per_mql_us_derived": {"low": 508, "high": 911, "unit": "USD", "source": "S10", "type": "inferred"},
+    "lead_to_mql_ppc": {"value": 0.36, "unit": "fraction", "source": "S11", "type": "observed"},
+    "visitor_to_demo_median": {"low": 0.01, "high": 0.03, "unit": "fraction", "source": "S13", "type": "observed"},
+    "uxdw_sponsor_list_cpm": {"value": 14.29, "unit": "USD per 1,000 subscribers", "source": "S14", "type": "inferred"}
+  },
+  "decisions": [
+    {"id": "04-D1", "decision": "Show cost per MQL bottom-up (CPL / lead-to-MQL) as the main figure and keep vendor top-down ranges as a cross-check.", "why": "Learnings 2026-11-28: top-down ranges hid the click-to-lead rate and understated cost.", "based_on": ["04-F1", "04-F3", "04-F5"], "alternatives": ["vendor ranges only"]},
+    {"id": "04-D2", "decision": "Do not give search volumes or trend directions; mark them MISSING.", "why": "No source with volumes was reachable and Google Trends was not readable; autocomplete and comparison-page dates are only proxies.", "based_on": ["04-F14"], "alternatives": []}
+  ],
+  "data": {
+    "connections": [{"source": "Meta", "status": "excluded"}, {"source": "Google Ads / GA4 / HubSpot / SEO tool", "status": "not connected: public research"}],
+    "reused": ["run1 S1, S2, S3, S4, S6, S7, S12, S9 (sources); Smashing prices; run1 US reported cost per MQL rows; CTR Ahrefs table"],
+    "demand": [
+      {"term": "Claude Design", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING: Trends not readable; launched 2026-04-17, comparison pages cluster Apr-May 2026", "type": "proxy", "sources": ["S1", "S24"]},
+      {"term": "Claude Design vs Figma", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING volume; at least 5 vendor comparison pages dated Apr 2026", "type": "proxy", "sources": ["S24"]},
+      {"term": "Claude Design alternatives", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING volume; vendor lists dated Apr 23 and May 19, 2026", "type": "proxy", "sources": ["S24"]},
+      {"term": "Claude Design usage limits", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING volume; recurring theme in reviews", "type": "proxy", "sources": ["S6", "S17"]},
+      {"term": "AI pitch deck generator", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING; use case named by Anthropic", "type": "proxy", "sources": ["S1"]}
+    ],
+    "buyer_language": [
+      {"role": "practitioner (HN commenter)", "quote": "Kinda impressive, but also design output is pretty boring.", "theme": "output quality (buyer)", "sources": ["S16"]},
+      {"role": "practitioner (HN commenter)", "quote": "It's simply useless for designers, their workflow is very different from software devs.", "theme": "designer fit (buyer)", "sources": ["S16"]},
+      {"role": "product manager / founder framing (HN commenter)", "quote": "Me and my product manager using Claude Design vs. A designer using Figma.", "theme": "replace the designer (buyer)", "sources": ["S16"]},
+      {"role": "designer (Reddit, via review site)", "quote": "container soup", "theme": "same-looking output (buyer, second-hand)", "sources": ["S17"]},
+      {"role": "customer team (vendor-published)", "quote": "what used to take a week of back-and-forth now happens in a single conversation", "theme": "speed (vendor-quoted)", "sources": ["S17"]}
+    ],
+    "channels": [
+      {"channel": "Google Search", "relevance": "high", "why": "Comparison and alternatives queries; own-brand terms; US non-brand CPC $8.50-14.00", "sources": ["S9", "S24"]},
+      {"channel": "LinkedIn", "relevance": "high", "why": "PMs, founders, marketers; US median CPC $11.04", "sources": ["S10"]},
+      {"channel": "Online trade media (design/UX newsletters)", "relevance": "medium", "why": "UX Design Weekly 35,000+, Hack Design 400,000+, Smashing", "sources": ["S4", "S14", "S15"]},
+      {"channel": "Hacker News / dev.to (earned, community)", "relevance": "medium", "why": "Where comparisons and objections were written", "sources": ["S16", "S24"]},
+      {"channel": "Reddit", "relevance": "not measured", "why": "Blocked for agents; links saved in the md", "sources": []}
+    ],
+    "trade_media": [
+      {"outlet": "Smashing Magazine", "formats": ["sponsored article", "newsletter placement"], "price": {"sponsored_article_eur": 5000, "newsletter_eur": 1500}, "opens": null, "effective_cpm": null, "sources": ["S4"]},
+      {"outlet": "UX Design Weekly", "formats": ["sponsored link + image in one weekly email"], "price": {"per_issue_usd": 500}, "opens": null, "effective_cpm": null, "list_cpm_per_subscriber_usd": 14.29, "sources": ["S14"]},
+      {"outlet": "Hack Design", "formats": ["featured newsletter placement", "website visibility"], "price": null, "opens": "20% average open rate on 400,000+ subscribers (site-stated, about 80,000 opens, derived)", "effective_cpm": null, "sources": ["S15"]},
+      {"outlet": "Creative Bloq", "formats": ["advertising"], "price": null, "opens": null, "effective_cpm": null, "sources": []}
+    ],
+    "sponsored_articles": [
+      {"site": "smashingmagazine.com", "price": 5000, "currency": "EUR", "reach": 514000, "reach_basis": "monthly page views of the whole site, not per article (reused from run 1)", "sources": ["S4"]}
+    ],
+    "calendar": [
+      {"date": "2026-12-14", "event": "Standalone claude.ai/design ends (per Anthropic page, brand P8): before the launch", "sources": []},
+      {"date": "2027-01-15", "event": "Campaign start (Fri)", "sources": []},
+      {"date": "2027-01-18", "event": "US Martin Luther King Jr. Day", "sources": ["S23"]},
+      {"date": "2027-02-15", "event": "US Presidents' Day", "sources": []},
+      {"date": "2027-03-15", "event": "SXSW Austin, March 15-21 (snippet, unverified)", "sources": ["S22"]},
+      {"date": "2027-03-26", "event": "UK Good Friday; Easter Monday 2027-03-29", "sources": []},
+      {"date": "2027-05-25", "event": "Figma Config, San Francisco, May 25-27 (snippet, unverified): competitor announcement window", "sources": ["S21"]}
+    ],
+    "benchmarks_updated": ["Google Search B2B SaaS (US)", "LinkedIn B2B SaaS (US)", "Funnel rates B2B SaaS", "Demo form conversion", "Design newsletters", "Organic CTR by position", "LinkedIn reach per post"],
+    "cost_per_mql": [
+      {"channel": "Google Ads", "low": 500, "high": 972, "currency": "USD", "region": "US", "basis": "derived", "cpl": {"low": 180, "high": 350}, "lead_to_mql": {"low": 0.36, "high": 0.36}, "date": "2026-04-01", "sources": ["S9", "S11"]},
+      {"channel": "LinkedIn Ads", "low": 508, "high": 911, "currency": "USD", "region": "US", "basis": "derived", "cpl": {"low": 193, "high": 346}, "lead_to_mql": {"low": 0.38, "high": 0.38}, "date": "2026-11-13", "sources": ["S10", "S11"]},
+      {"channel": "Google Ads", "low": 80, "high": 300, "currency": "USD", "region": "US", "basis": "reported", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "undated", "sources": ["S8"]},
+      {"channel": "LinkedIn Ads", "low": 250, "high": 1500, "currency": "USD", "region": "US", "basis": "reported", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "undated", "sources": ["S8"]}
+    ],
+    "demand_gaps": [
+      "Vendors (UXPin, Magic Patterns, Anima, uxpilot) own the 'alternatives' and 'vs' comparison pages; no Anthropic-owned comparison page found",
+      "Usage-limit and 'make output not look the same' questions have review-site answers, not vendor answers",
+      "Non-designer team use case (PM, founder, sales building on-brand decks) is thinly covered in neutral sources"
+    ],
+    "organic": {
+      "keywords": [
+        {"term": "Claude Design", "lang": "en", "country": "US", "intent": "product", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S1"]},
+        {"term": "Claude Design pricing", "lang": "en", "country": "US", "intent": "price", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "Claude Design vs Figma", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S24"]},
+        {"term": "Claude Design alternatives", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S24"]},
+        {"term": "Claude Design usage limit", "lang": "en", "country": "US", "intent": "informational", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "moderate", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S6", "S17"]},
+        {"term": "AI pitch deck generator", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S1"]}
+      ],
+      "ctr_by_position": {
+        "1": {"low": 0.036, "high": 0.226}, "2": {"low": 0.014, "high": 0.102}, "3": {"low": 0.008, "high": 0.058},
+        "4": {"low": 0.005, "high": 0.037}, "5": {"low": 0.003, "high": 0.025}, "6": {"low": 0.003, "high": 0.018},
+        "7": {"low": 0.002, "high": 0.013}, "8": {"low": 0.002, "high": 0.009}, "9": {"low": 0.001, "high": 0.007}, "10": {"low": 0.001, "high": 0.005},
+        "region": "US-weighted, desktop+mobile, Mar-Aug 2026, vendor panel; low = AI answer present, high = no AI answer",
+        "sources": ["S18"]
+      },
+      "click_loss": {"low": 0.345, "high": 0.84, "basis": "study", "sources": ["S5", "S18"]},
+      "reach_per_post": [
+        {"account_type": "company_page", "low": null, "high": 659, "unit": "impressions (median)", "region": "not stated (vendor data, Jul 2025-Jun 2026)", "sources": ["S19"]},
+        {"account_type": "personal", "low": null, "high": 1006, "unit": "impressions (median)", "region": "not stated (vendor data, Jul 2025-Jun 2026)", "sources": ["S19"]}
+      ],
+      "competitor_organic": [
+        {"competitor": "UXPin, Magic Patterns, Anima, uxpilot, MindStudio (comparison pages seen)", "top10_keywords": ["Claude Design vs Figma", "Claude Design alternatives"], "posts_per_month": {"blog": null, "company_page": null}, "personal_posting": "not measured", "type": "proxy", "sources": ["S24"]},
+        {"competitor": "Figma, Canva", "top10_keywords": [], "posts_per_month": {"blog": null, "company_page": null}, "personal_posting": "not measured", "type": "proxy", "sources": []}
+      ],
+      "claims": [
+        {"claim": "Ranking #1 is worth 84% less on a page with an AI answer than without", "by": "vendor (First Page Sage, own panel)", "sources": ["S18"]}
+      ]
+    }
+  },
+  "gaps": [
+    "MISSING: search volumes for every keyword (no keyword-tool export or connected SEO tool)",
+    "MISSING: Google Trends (not readable); manual check link saved in the md",
+    "MISSING: Reddit (blocked for agents); subreddit links saved in the md",
+    "MISSING: UK B2B SaaS Google and LinkedIn CPC and CPL (only a weak non-SaaS UK figure)",
+    "MISSING: demo-form click-to-lead for Anthropic (public vendor ranges only)",
+    "MISSING: per-article reach, open rates, Creative Bloq and Sidebar prices",
+    "MISSING: company's current position per keyword; Figma and Canva organic presence (paywalled tools)",
+    "MISSING: UK and US conference dates beyond SXSW and Config (snippets only)"
+  ],
+  "sources": [
+    {"id": "S1", "title": "Introducing Claude Design by Anthropic Labs", "url": "https://www.anthropic.com/news/claude-design-anthropic-labs", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "TechCrunch: Anthropic launches Claude Design", "url": "https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "Searchlab: Google Ads vs LinkedIn Ads (2026)", "url": "https://searchlab.nl/en/compare/google-ads-vs-linkedin-ads", "published": "2026-03-17", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "Smashing Magazine advertise", "url": "https://smashingmagazine.com/advertise", "published": "2026-10", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "Ahrefs: AI Overviews reduce clicks by 58%", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "PCWorld: I tried Claude Design for half an hour", "url": "https://www.pcworld.com/article/3117811/i-tried-claude-design-for-half-an-hour-im-already-locked-out-for-a-week.html", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "DesignRush: What Claude Design does and where it stops", "url": "https://www.designrush.com/agency/design-agencies/trends/what-claude-design-actually-does-and-where-it-stops", "published": "2026", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "Toolradar: CPL benchmarks B2B SaaS", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "GrowthSpree: SaaS Google Ads Benchmarks 2026", "url": "https://www.growthspreeofficial.com/blogs/saas-google-ads-benchmarks-2026-cpc-cpl-ctr-conversion-rate-by-vertical", "published": "2026-04-01", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "SaaS Hero: 2026 LinkedIn Ads CPA benchmarks (cites ZenABM, Metadata, HockeyStack)", "url": "https://www.saashero.net/strategy/2026-linkedin-ads-cpa-benchmarks/", "published": "2026-11-13", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "Prospeo: Lead to MQL conversion rate 2026 (cites First Page Sage)", "url": "https://prospeo.io/s/lead-to-mql-conversion-rate", "published": "2026 (no date on page)", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "RevenueHero: demo form conversion benchmarks for B2B SaaS", "url": "https://www.revenuehero.io/blog/demo-form-conversion-benchmarks-for-b2b-saas", "published": "2026-04-08", "accessed": "2026-11-28"},
+    {"id": "S13", "title": "SaaS Hero: B2B SaaS demo conversion benchmarks (cites Naoma 2026)", "url": "https://www.saashero.net/uncategorized/b2b-saas-demo-conversion-benchmarks/", "published": "2026-03-10 (updated 2026-10-29; page dates inconsistent)", "accessed": "2026-11-28"},
+    {"id": "S14", "title": "UX Design Weekly: sponsorship", "url": "https://uxdesignweekly.com/?p=270", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S15", "title": "Hack Design: sponsorship", "url": "https://www.hackdesign.org/sponsorship/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S16", "title": "Hacker News thread on Claude Design (mirror)", "url": "https://hn.nuxt.dev/item/47832366", "published": "undated (about April 2026, relative date on page)", "accessed": "2026-11-28"},
+    {"id": "S17", "title": "eesel AI: Claude Design review 2026", "url": "https://www.eesel.ai/blog/claude-design-review-2026", "published": "2026-05-08 (last edited)", "accessed": "2026-11-28"},
+    {"id": "S18", "title": "First Page Sage: Google CTR by ranking position", "url": "https://firstpagesage.com/seo-blog/reports/google-click-through-rates-ctrs-by-ranking-position/", "published": "2026-09-22", "accessed": "2026-11-28"},
+    {"id": "S19", "title": "AuthoredUp: how to use LinkedIn for business", "url": "https://authoredup.com/blog/how-to-use-linkedin-for-business", "published": "2026-09-08 (updated)", "accessed": "2026-11-28"},
+    {"id": "S20", "title": "Whitehat SEO: what is pay per click advertising (UK)", "url": "https://whitehat-seo.co.uk/blog/what-is-pay-per-click-advertising", "published": "2026-05-21 (updated)", "accessed": "2026-11-28"},
+    {"id": "S21", "title": "Figma Config FAQ (search snippet, unverified)", "url": "https://config.figma.com/faq", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S22", "title": "SXSW 2027 dates (search snippet, unverified)", "url": "https://sxsw.com/tag/sxsw-2027/", "published": "2026", "accessed": "2026-11-28"},
+    {"id": "S23", "title": "Public holidays January 2027", "url": "https://www.officeholidays.com/calendars/2027/01", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S24", "title": "Claude Design comparison and alternatives pages (UXPin, Magic Patterns, uxpilot; search results, titles and dates only)", "url": "https://www.uxpin.com/studio/ai/claude-design-vs-figma-vs-uxpin/", "published": "2026-04-28", "accessed": "2026-11-28"}
+  ]
+}

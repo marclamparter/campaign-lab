@@ -1,0 +1,67 @@
+{
+  "name": "sample-organic (test fixture: illustrative numbers, not research results)",
+  "goal": "growth",
+  "mode": "organic",
+  "currency": "EUR",
+  "ceiling": {"cost_per_mql": 500},
+  "hourly_rate": {"low": 60, "high": 90, "source": "test fixture - illustrative", "type": "assumption"},
+  "capacity_hours_per_week": 8,
+  "assumptions": {
+    "click_to_lead": {"low": 0.01, "high": 0.03, "source": "test fixture - illustrative"},
+    "lead_to_mql": {"low": 0.30, "high": 0.50, "source": "test fixture - illustrative"},
+    "returning_share": {"low": 0.15, "high": 0.30, "source": "test fixture - illustrative"}
+  },
+  "options": [
+    {
+      "id": "seo-linkedin-12m",
+      "kind": "organic",
+      "label": "SEO plus LinkedIn company page and one founder profile, 12 months",
+      "channel": "seo+linkedin",
+      "months": 12,
+      "costs": {
+        "tools_per_month": {"low": 80, "high": 150, "source": "test fixture - illustrative"},
+        "production_per_month": {"low": 100, "high": 300, "source": "test fixture - illustrative"}
+      },
+      "other_hours_per_week": {"low": 0.5, "high": 1.5, "source": "test fixture - engagement and replies"},
+      "accounts": [
+        {"id": "company-page", "type": "company_page", "posts_per_week": 2,
+         "hours_per_post": {"low": 1, "high": 2, "source": "test fixture - illustrative"},
+         "impressions_per_post": {"low": 300, "high": 1200, "source": "test fixture - illustrative"},
+         "click_rate": {"low": 0.003, "high": 0.01, "source": "test fixture - illustrative"},
+         "engagement_rate": {"low": 0.01, "high": 0.03, "source": "test fixture - illustrative"}},
+        {"id": "founder", "type": "personal", "role": "founder", "posts_per_week": 1,
+         "hours_per_post": {"low": 0.75, "high": 1.5, "source": "test fixture - illustrative"},
+         "impressions_per_post": {"low": 1000, "high": 5000, "source": "test fixture - illustrative"},
+         "click_rate": {"low": 0.002, "high": 0.008, "source": "test fixture - illustrative"},
+         "engagement_rate": {"low": 0.02, "high": 0.05, "source": "test fixture - illustrative"}}
+      ],
+      "seo": {
+        "articles_per_month": 2,
+        "hours_per_article": {"low": 4, "high": 8, "source": "test fixture - illustrative"},
+        "ramp": {"mid_month": {"low": 6, "high": 9, "source": "test fixture - illustrative"}},
+        "ctr_by_position": {
+          "3": {"low": 0.08, "high": 0.12, "source": "test fixture - illustrative"},
+          "4": {"low": 0.05, "high": 0.09, "source": "test fixture - illustrative"},
+          "6": {"low": 0.03, "high": 0.06, "source": "test fixture - illustrative"},
+          "8": {"low": 0.015, "high": 0.035, "source": "test fixture - illustrative"},
+          "10": {"low": 0.01, "high": 0.025, "source": "test fixture - illustrative"}
+        },
+        "keywords": [
+          {"term": "industrieroboter kaufen", "intent": "product", "position_now": 8, "position_target": 4,
+           "volume": {"low": 300, "high": 900, "source": "test fixture - illustrative", "type": "proxy"},
+           "click_to_lead": {"low": 0.02, "high": 0.05, "source": "test fixture - high intent"}},
+          {"term": "industrieroboter preis", "intent": "price", "position_now": 10, "position_target": 6,
+           "volume": {"low": 200, "high": 600, "source": "test fixture - illustrative", "type": "proxy"}},
+          {"term": "was ist ein cobot", "intent": "informational", "position_now": null, "position_target": 8,
+           "volume": {"low": 500, "high": 1500, "source": "test fixture - illustrative", "type": "proxy"},
+           "click_to_lead": {"low": 0.002, "high": 0.008, "source": "test fixture - low intent"}}
+        ]
+      },
+      "downside": {
+        "seo_click_loss": {"low": 0.15, "high": 0.40, "source": "test fixture - illustrative (AI answers)"},
+        "social_reach_loss": {"low": 0.10, "high": 0.30, "source": "test fixture - illustrative (feed change)"},
+        "source": "test fixture - illustrative"
+      }
+    }
+  ]
+}

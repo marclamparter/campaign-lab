@@ -1,0 +1,238 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "10-recommendation",
+ "agent": "campaign-lab",
+ "run": "runs/example-claude-design",
+ "company": "anthropic",
+ "product": "claude-design",
+ "mode": "mixed",
+ "written": "2026-11-28T21:55:00+01:00",
+ "status": "complete",
+ "headline": "Option C: €22,500 paid over 70 days (Google US, then LinkedIn UK if gated) plus 12-month organic; paid €341 per MQL at P50.",
+ "report": "runs/example-claude-design/10-recommendation.md",
+ "evidence": "runs/example-claude-design/10-recommendation.evidence.json",
+ "inputs": [
+  "06-strategy",
+  "07-copy",
+  "08-media-plan",
+  "08-simulation",
+  "09-monitor"
+ ],
+ "summary": [
+  "Option C: €22,500 paid (Google US 59 days, LinkedIn UK 39 days gated) + 12-month organic; paid €165/341/804 per MQL, 12/65/135 MQLs.",
+  "Paid passes the €300–450 ceiling at P50 (65% of runs under €450); organic judged on visits, indexing and rankings (2 MQLs at P50 in 12 months).",
+  "Pays off only if demos convert to deals larger than a small Team plan; deal value MISSING."
+ ],
+ "key_findings": [
+  {
+   "id": "10-F1",
+   "text": "Option C paid part (Google US + LinkedIn UK, €22,500, main simulation): cost per MQL €165/341/804 (P10/P50/P90), 12/65/135 MQLs; passes the €300–450 ceiling at P50 on media; 65% of runs under €450.",
+   "label": "simulated"
+  },
+  {
+   "id": "10-F2",
+   "text": "By channel, from a separate per-channel run (not used for the page figures): Google US €365 per MQL, LinkedIn UK €321, if the day-30 gate releases it.",
+   "label": "simulated"
+  },
+  {
+   "id": "10-F3",
+   "text": "Organic 12 months: 8.8 h/week, €27,428 time, SEO visits 33/104/325, all visits 131/286/616, MQLs 0/2/6; downside (AI-answer click loss) SEO visits 9/38/137. Judged on leading indicators.",
+   "label": "simulated"
+  },
+  {
+   "id": "10-F4",
+   "text": "Combined total-cost cost per MQL for C is €376/770/2,786 (16.8% under €450); reported, not used to fail C (user at checkpoint 4).",
+   "label": "simulated"
+  },
+  {
+   "id": "10-F5",
+   "text": "Paid click-to-lead (swing −€2,125), CPC (+€1,847) and lead-to-MQL (−€592) move the result most.",
+   "label": "simulated"
+  },
+  {
+   "id": "10-F6",
+   "text": "The hook A/B test cannot be called within the campaign: 10,298 clicks per variant needed, about 1,937 expected.",
+   "label": "simulated"
+  },
+  {
+   "id": "10-F7",
+   "text": "Break-even: deal value and gross margin MISSING; C's campaign cost (total basis) €51,111 P50 / €55,452 P90. With the Team plan at ~$480–1,500 a year, the ceiling pays off only if demos convert to larger deals.",
+   "label": "assumption"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "10-D1",
+   "decision": "Recommend option C (chosen at checkpoint 4) as a gated test: Google US first, LinkedIn UK released only if US has ≥15 MQLs at ≤€450 per MQL on 2027-02-13.",
+   "why": "Paid passes the ceiling at P50 on both channels; the gate limits UK spend to a proven funnel.",
+   "based_on": [
+    "10-F1",
+    "10-F2"
+   ]
+  },
+  {
+   "id": "10-D2",
+   "decision": "Judge organic on leading indicators (indexing, rankings, traffic) at months 3, 6, 9 and 12, not on MQLs.",
+   "why": "User at checkpoint 4; organic simulates at ~2 MQLs in 12 months, keyword volumes MISSING.",
+   "based_on": [
+    "10-F3",
+    "10-F4"
+   ]
+  },
+  {
+   "id": "10-D3",
+   "decision": "Hold the 3-month scale budget (€71,550 both pass / €35,630 Google only / €41,400 hold) behind its gates, and month-2 money until a deal value and demo-to-deal data exist.",
+   "why": "Scale caps rest on MISSING search volume and UK audience size; payback depends on deal size.",
+   "based_on": [
+    "10-F7"
+   ]
+  }
+ ],
+ "sources": [],
+ "data": {
+  "goal": "growth",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "option": "strategy-organic",
+  "channel": "Google Search US (Claude Design terms) + LinkedIn Lead Gen Forms UK (gated); organic SEO pages and LinkedIn company page",
+  "audience": "Product managers at US (first) and UK software companies, 10–500 employees, teams of 2–150 seats",
+  "offer": "Book a team demo (live team demo by sales; new form, to create)",
+  "budget": {
+   "total": 22500,
+   "daily": 460,
+   "days": 70,
+   "currency": "EUR"
+  },
+  "expected": {
+   "mqls": {
+    "p10": 12,
+    "p50": 65,
+    "p90": 135
+   },
+   "cost_per_mql": {
+    "p10": 165,
+    "p50": 341,
+    "p90": 804
+   },
+   "basis": "paid part of option C in the main simulation (08-simulation.json parts.paid), media only; combined with organic total cost €376/770/2,786 (reported, not used to fail C); organic MQLs 0/2/6"
+  },
+  "target_cost_per_mql": {
+   "low": 300,
+   "high": 450,
+   "status": "assumption"
+  },
+  "passes_ceiling": true,
+  "deal_breakeven": {
+   "status": "missing",
+   "missing_inputs": [
+    "deal_value",
+    "gross_margin"
+   ],
+   "cost_basis": "total_cost",
+   "campaign_cost": {
+    "p50": 51111,
+    "p90": 55452
+   },
+   "deal_value": "MISSING",
+   "gross_margin": "MISSING",
+   "deals_to_break_even": "MISSING",
+   "deal_value_for_one_deal": "MISSING",
+   "source": "companies/anthropic/inputs.md §9"
+  },
+  "top_sensitivities": [
+   "paid click-to-lead (swing −€2,125)",
+   "paid CPC (+€1,847)",
+   "paid lead-to-MQL (−€592)"
+  ],
+  "stop_rules": [
+   "€1,350 spent with 0 MQL: pause the ad group or ad set",
+   "from day 21 with ≥10 MQLs: trailing 14-day cost per MQL > €450 → daily budget −30%",
+   "from day 30: > €600 per MQL → pause the part",
+   "UK release gate on 2027-02-13: US ≥15 MQLs and ≤€450 per MQL",
+   "after 30 demo requests: CPL > €270 or under 36% qualify → lead-quality review",
+   "max CPC €6 on Google; never move money to non-brand",
+   "LinkedIn: frequency > 4 in 7 days or CTR −30% (about day 18) → new creative",
+   "budget steps ≤30%; no scale without re-plan"
+  ],
+  "to_confirm": [
+   "MQL definition and who accepts the MQL",
+   "ceiling €300–450 per MQL",
+   "deal value and gross margin (payback depends on deals larger than a small Team plan)",
+   "demo form, contact step and sales capacity (about 50–114 US requests plus UK)",
+   "search volume for Claude Design terms and UK LinkedIn audience size",
+   "consent text, lawful basis, unsubscribe and UK/US advertising law (legal review)",
+   "sources for every Figma statement on the vs-Figma page",
+   "guest-post author role (byline 'Claude Design product team, Anthropic')",
+   "final landing URL and visuals",
+   "re-check product-page quotes word for word before launch"
+  ],
+  "checkpoints": {
+   "1": {
+    "decision": "Approve with corrections",
+    "rating": 4,
+    "showings": 1
+   },
+   "2": {
+    "decision": "Approve with changes",
+    "rating": 4,
+    "showings": 1
+   },
+   "3": {
+    "decision": "Approve with edits",
+    "rating": 4,
+    "showings": 1
+   },
+   "4": {
+    "decision": "Option C: €22,500 paid + 12-month organic",
+    "rating": 4,
+    "showings": 1
+   }
+  },
+  "story": {
+   "research": {
+    "findings": [
+     {
+      "text": "No competitor ad sells on-brand output from the buyer's own codebase or design system to non-designers.",
+      "based_on": [
+       "03-F6"
+      ]
+     },
+     {
+      "text": "No competitor content covers on-brand decks and one-pagers for non-designers.",
+      "based_on": [
+       "02-F8"
+      ]
+     },
+     {
+      "text": "Bottom-up US cost per MQL on non-brand search and LinkedIn is $500–972 and $508–911, so the campaign stays on own Claude Design terms.",
+      "based_on": [
+       "04-F5"
+      ]
+     }
+    ],
+    "partial": "All five research steps were partial: Reddit, competitors' LinkedIn volume, X and YouTube not measured; search volumes, Google Trends, ad run length and Google ad text missing."
+   },
+   "copy": {
+    "recommend": {
+     "for_option": "strategy-organic",
+     "piece": "variant A",
+     "languages": {
+      "main": "en",
+      "second": null
+     },
+     "main": {
+      "headline": "Decks from your design system",
+      "body": "Import from GitHub or design files so Claude builds with your real components.",
+      "cta": "Book a team demo"
+     },
+     "second": null
+    },
+    "based_on": [
+     "07-F1",
+     "10-D1"
+    ]
+   }
+  }
+ }
+}

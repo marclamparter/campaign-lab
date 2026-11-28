@@ -1,0 +1,503 @@
+<meta name="dash-one-writer">
+<!-- Campaign Lab dashboard page template. files/index.html of a Claude Dashboards "Data" artifact;
+     helpers files/markdown.js, files/app.js.
+     Front page: the briefing (dashboard/mockups/c-briefing-v2.html). The lab (the story and behind the
+     scenes) sits one click behind it. One-writer form (type reference one-writer.md): fixed words live
+     here; scripts fill only data-draw elements and otherwise only listen and set hidden / class /
+     aria-* / open. Views are sections switched with hidden. Colours, fonts and space use the type's
+     tokens; the v2 look is the fallback where a token is not set (local preview). -->
+<style>
+  /* ---------------------------------------------------------------- shared */
+  .cl-page { font-family: var(--cl-sans); color: var(--cl-ink); }
+  .cl-page [hidden] { display: none !important; }
+  .cl-muted { color: var(--cl-muted); }
+  .cl-small { font-size: var(--cds-font-size-caption, 12.5px); }
+  .cl-missing { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 0 5px; border: 1px dashed var(--color-warn, #A3611A); color: var(--color-warn, #A3611A); border-radius: 3px; }
+  .cl-none { color: var(--cl-muted); font-style: italic; }
+  .cl-derived { font-size: 11.5px; color: var(--cl-muted); font-style: italic; }
+
+  /* ---------------------------------------------------------------- the lab (same tokens and v2 fallback as the front page) */
+  .cl-lab { background: var(--cl-bg); color: var(--cl-ink); font-family: var(--cl-sans); font-size: var(--cds-font-size-body, 14px); line-height: 1.5; padding: 34px 44px 56px; min-height: 100vh; box-sizing: border-box; }
+  .cl-lab h1 { font-family: var(--cl-serif); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; margin: 0 0 6px; }
+  .cl-lab h2 { font-family: var(--cl-serif); font-weight: 500; font-size: 23px; line-height: 1.2; margin: 30px 0 10px; }
+  .cl-lab h3 { font-size: 13.5px; font-weight: 600; margin: 24px 0 8px; }
+  .cl-lab h4, .cl-lab h5, .cl-lab h6 { font-size: 13.5px; font-weight: 600; margin: 14px 0 4px; }
+  .cl-lab p { margin: 4px 0; }
+  .cl-lab ul { padding-left: 18px; margin: 4px 0; }
+  .cl-lab li + li { margin-top: 2px; }
+  .cl-lab > .cl-muted { margin: 0 0 18px; font-size: 12.5px; }
+  .cl-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+  #cl-subnav { padding: 10px 0 14px; border-bottom: 1px solid var(--cl-line); margin-bottom: 6px; }
+  .cl-btn { font: inherit; font-size: 13px; font-weight: 500; padding: 6px 13px; border: 1.5px solid var(--cl-line); border-radius: 8px; background: var(--cl-panel); color: var(--cl-ink); cursor: pointer; }
+  .cl-btn:hover { border-color: var(--cl-accent); color: var(--cl-accent); }
+  .cl-btn:focus-visible { outline: 2px solid var(--cl-accent); outline-offset: 2px; }
+  .cl-btn[aria-current="page"] { background: var(--cl-accent); border-color: var(--cl-accent); color: var(--cl-panel); font-weight: 600; }
+  #back-overview { border-color: var(--cl-accent); color: var(--cl-accent); font-weight: 600; margin-right: 8px; }
+  #cl-subnav .cl-btn { font-size: 12.5px; padding: 4px 11px; border-width: 1px; }
+  #cl-subnav label { margin-left: auto; color: var(--cl-muted); }
+  .cl-lab select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--cl-line); border-radius: 6px; background: var(--cl-panel); color: var(--cl-ink); }
+  .cl-lab input[type="checkbox"] { accent-color: var(--cl-accent); }
+  .cl-card, .cl-story-card { background: var(--cl-panel); border: 1px solid var(--cl-line); border-radius: 12px; padding: 22px 26px; margin: 14px 0; }
+  .cl-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 6px; }
+  .cl-card-head strong { font-family: var(--cl-serif); font-weight: 500; font-size: 18px; }
+  .cl-card > p { max-width: 90ch; }
+  .cl-badge { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 999px; background: var(--cl-band); color: var(--cl-accent); font-weight: 500; }
+  .cl-checkpoint { margin: 4px 0 4px 18px; padding: 8px 14px; border-left: 3px solid var(--cl-accent); background: var(--cl-rail); border-radius: 0 8px 8px 0; font-size: 13px; }
+  .cl-checkpoint .cl-btn { font-size: 12px; padding: 2px 9px; margin-left: 6px; }
+  .cl-card > .cl-btn { margin-top: 10px; }
+  .cl-parts { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+  .cl-table-wrap, .cl-md-table { overflow-x: auto; background: var(--cl-panel); border: 1px solid var(--cl-line); border-radius: 10px; margin: 8px 0; }
+  .cl-lab table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .cl-lab th { text-align: left; font-size: 12px; font-weight: 600; color: var(--cl-muted); padding: 9px 12px; border-bottom: 1px solid var(--cl-line); white-space: nowrap; background: var(--cl-rail); }
+  .cl-lab td { padding: 8px 12px; border-bottom: 1px solid var(--cl-grid); text-align: left; vertical-align: top; }
+  .cl-lab tr:last-child td { border-bottom: 0; }
+  .cl-lab td.cl-num, .cl-lab th.cl-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cl-stamp { background: var(--cl-band); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; max-width: 110ch; }
+  .cl-stamp strong { font-weight: 600; }
+  .cl-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; font-size: 13px; color: var(--cl-muted); }
+  .cl-md { background: var(--cl-panel); border: 1px solid var(--cl-line); border-radius: 12px; padding: 18px 26px; margin-top: 8px; overflow-wrap: anywhere; line-height: 1.6; }
+  .cl-md > * { max-width: 95ch; }
+  /* markdown.js shifts headings two levels down: # is h3, ## is h4, ### is h5. */
+  .cl-md h3, .cl-md h4 { font-family: var(--cl-serif); font-weight: 500; }
+  .cl-md h3 { font-size: 26px; margin: 6px 0 10px; }
+  .cl-md h4 { font-size: 20px; margin: 24px 0 6px; }
+  .cl-md h5 { font-size: 14px; font-weight: 600; margin: 18px 0 4px; }
+  .cl-md pre { overflow-x: auto; padding: 10px; background: var(--cl-rail); border-radius: 8px; }
+  .cl-md code { font-size: 12.5px; }
+  .cl-md blockquote { margin: 8px 0; padding: 2px 12px; border-left: 3px solid var(--cl-soft); color: var(--cl-muted); }
+  .cl-md hr { border: 0; border-top: 1px solid var(--cl-line); }
+  .cl-md .cl-md-table { max-width: none; }
+  .cl-md td, .cl-md th { overflow-wrap: normal; }
+  .cl-md-nolink { text-decoration: underline dotted; }
+  .cl-lab a { color: var(--cl-accent); }
+  .cl-kv { display: grid; grid-template-columns: minmax(130px, max-content) 1fr; gap: 5px 16px; margin: 8px 0; }
+  .cl-kv dt { color: var(--cl-muted); font-size: 13px; }
+  .cl-kv dd { margin: 0; }
+  .cl-story { display: grid; gap: 4px; max-width: 1100px; }
+  .cl-story-card h2 { margin: 0 0 6px; font-size: 24px; }
+  .cl-story-card .cl-label { font-size: 12.5px; color: var(--cl-muted); margin: 14px 0 3px; }
+  .cl-story-card p, .cl-story-card ul { margin: 2px 0; max-width: 92ch; }
+  .cl-story-card details { margin-top: 10px; }
+  .cl-rec { font-family: var(--cl-serif); font-size: 20px; line-height: 1.3; }
+  .cl-rec .cl-small, .cl-rec .cl-missing { font-family: var(--cl-sans); }
+  .cl-copyhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0 8px; }
+  .cl-copyhead .cl-label { margin: 0; }
+  .cl-links { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--cl-line); font-size: 12.5px; }
+  .cl-link { all: unset; cursor: pointer; color: var(--cl-accent); border-bottom: 1px dotted var(--cl-accent); }
+  .cl-link:focus-visible { outline: 2px solid var(--cl-accent); }
+  .cl-how { margin-top: 8px; font-size: 12px; color: var(--cl-muted); }
+  .cl-how summary, .cl-story-card details > summary { cursor: pointer; color: var(--cl-muted); font-size: 12.5px; }
+  .cl-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin: 12px 0; border-top: 1px solid var(--cl-line); border-bottom: 1px solid var(--cl-line); padding: 14px 0; }
+  .cl-figure { padding: 0 18px; display: flex; flex-direction: column; gap: 4px; }
+  .cl-figure:first-child { padding-left: 0; }
+  .cl-figure + .cl-figure { border-left: 1px solid var(--cl-line); }
+  .cl-figure strong { display: block; font-family: var(--cl-serif); font-weight: 400; font-size: 24px; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+
+  /* ---------------------------------------------------------------- front page (briefing, v2) */
+  .cl-page { container-type: inline-size;
+    --cl-ink: var(--color-fg, #1C2B26); --cl-muted: var(--color-fg-muted, #66766F);
+    --cl-bg: var(--color-bg, #FAFBF9); --cl-panel: var(--color-panel, #FFFFFF);
+    --cl-line: var(--color-border-line, #DDE3DC); --cl-grid: var(--cds-chart-grid, #E6EBE5);
+    --cl-green: #2E6B57; --cl-accent: color-mix(in srgb, var(--cl-green) 72%, var(--cl-ink));
+    --cl-soft: color-mix(in srgb, var(--cl-accent) 24%, transparent);
+    --cl-band: color-mix(in srgb, var(--cl-accent) 9%, transparent);
+    --cl-bar: color-mix(in srgb, var(--cl-ink) 16%, transparent);
+    --cl-rail: color-mix(in srgb, var(--cl-green) 6%, var(--cl-bg));
+    --cl-serif: var(--font-anthropic-serif, Newsreader, Georgia, serif);
+    --cl-sans: var(--font-anthropic-sans, "Instrument Sans", system-ui, sans-serif); }
+  .cl-front { display: grid; grid-template-columns: 340px minmax(0, 1fr); background: linear-gradient(to right, var(--cl-rail) 0 340px, transparent 340px), var(--cl-bg); color: var(--cl-ink); font-family: var(--cl-sans); font-size: var(--cds-font-size-body, 14px); }
+  .cl-front [hidden] { display: none !important; }
+  .cl-ev { all: unset; cursor: pointer; color: var(--cl-muted); font-size: 11.5px; border-bottom: 1px dotted var(--cl-line); align-self: flex-start; }
+  .cl-ev:hover, .cl-ev:focus-visible { color: var(--cl-accent); border-bottom-color: var(--cl-accent); }
+  .cl-rail { background: var(--cl-rail); padding: 26px 18px 20px 22px; display: flex; flex-direction: column; position: sticky; top: 0; max-height: 100vh; overflow: auto; align-self: start; }
+  .cl-who { font-size: 13px; color: var(--cl-muted); margin: 0 0 14px 4px; line-height: 1.5; }
+  .cl-who b { color: var(--cl-ink); font-weight: 600; font-size: 14px; display: block; }
+  .cl-step { all: unset; cursor: pointer; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 9px 10px 10px 4px; border-radius: 8px; position: relative; }
+  .cl-step:hover, .cl-step.sel { background: color-mix(in srgb, var(--cl-accent) 8%, transparent); }
+  .cl-step:focus-visible { outline: 2px solid var(--cl-accent); }
+  .cl-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--cl-accent); background: var(--cl-rail); margin: 4px 0 0 4px; position: relative; z-index: 1; }
+  .cl-step.cp .cl-dot { background: var(--cl-accent); }
+  .cl-step:not(:last-of-type)::after { content: ""; position: absolute; left: 12px; top: 22px; bottom: -10px; width: 2px; background: var(--cl-line); }
+  .cl-step-body { min-width: 0; display: block; }
+  .cl-step-name { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 3px; }
+  .cl-ln { display: block; font-size: 12.5px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-ln i { font-style: normal; color: var(--cl-muted); display: inline-block; width: 58px; }
+  .cl-ln.cl-dec { color: var(--cl-muted); }
+  .cl-ln.cl-dec b { color: var(--cl-accent); font-weight: 600; }
+  .cl-legend { margin-top: auto; font-size: 12px; color: var(--cl-muted); display: flex; gap: 16px; padding: 14px 0 0 6px; }
+  .cl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .cl-legend i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--cl-accent); }
+  .cl-legend i.f { background: var(--cl-accent); }
+  .cl-main { padding: 34px 48px 30px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .cl-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: start; }
+  .cl-head > :not(.cl-open) { grid-column: 1; }
+  .cl-open { grid-column: 2; grid-row: 1 / span 2; font: inherit; font-size: 13px; font-weight: 600; color: var(--cl-accent); background: transparent; border: 1.5px solid var(--cl-accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .cl-open:hover, .cl-open:focus-visible { background: var(--cl-band); }
+  .cl-app { font-size: 13px; font-weight: 600; color: var(--cl-accent); margin: 0; }
+  .cl-front .cl-h1 { font-family: var(--cl-serif); font-weight: 400; font-size: 40px; line-height: 1.1; margin: 4px 0 8px; letter-spacing: -.01em; }
+  .cl-front .cl-h1 .cl-dim { color: var(--cl-muted); }
+  .cl-decides { margin: 0; font-size: 15px; line-height: 1.45; max-width: 70ch; }
+  .cl-scope { margin: 8px 0 0; font-size: 12.5px; color: var(--cl-muted); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .cl-scope b { color: var(--cl-ink); font-weight: 500; }
+  .cl-kpis { display: flex; flex-direction: column; gap: 18px; border-top: 1px solid var(--cl-line); border-bottom: 1px solid var(--cl-line); padding: 18px 0; }
+  .cl-row { display: grid; }
+  .cl-row.what { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .cl-row.nums { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); row-gap: 16px; }
+  .cl-fig { padding: 0 22px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .cl-fig:first-child { padding-left: 0; }
+  .cl-fig + .cl-fig { border-left: 1px solid var(--cl-line); }
+  .cl-fig .k { font-size: 12.5px; color: var(--cl-muted); }
+  .cl-fig .t { font-size: 14px; line-height: 1.4; }
+  .cl-fig .v { font-family: var(--cl-serif); font-weight: 400; font-size: clamp(28px, 2.4vw, 36px); line-height: 1.05; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+  .cl-fig .v small { font-family: var(--cl-sans); font-size: 13px; color: var(--cl-muted); }
+  .cl-fig .v.accent { color: var(--cl-accent); }
+  .cl-fig .s { font-size: 12.5px; color: var(--cl-muted); line-height: 1.35; }
+  .cl-fig .flag { font-size: 12px; color: var(--cl-accent); font-weight: 600; }
+  .cl-rb { display: block; width: 100%; height: 22px; margin: 2px 0; }
+  .cl-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px 44px; }
+  .cl-charts > div { display: flex; flex-direction: column; min-width: 0; }
+  .cl-front h2 { font-family: var(--cl-serif); font-weight: 500; font-size: 19px; margin: 0; }
+  .cl-sub { margin: 3px 0 12px; color: var(--cl-muted); font-size: 12.5px; }
+  .cl-chart { min-width: 0; min-height: 120px; position: relative; }
+  .cl-chart svg { max-width: 100%; display: block; overflow: visible; }
+  .cl-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover, var(--cl-panel)); border: 1px solid var(--cds-border, var(--cl-line)); box-shadow: var(--cds-shadow-popover, 0 4px 14px rgba(0,0,0,.12)); border-radius: 6px; padding: 4px 8px; font-size: 12px; color: var(--cl-ink); white-space: nowrap; z-index: 2; }
+  .cl-confirm { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--cl-line); padding-top: 20px; }
+  .cl-confirm > div { display: flex; flex-direction: column; }
+  .cl-confirm ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+  .cl-confirm li { break-inside: avoid; display: grid; grid-template-columns: 18px 1fr; gap: 8px; margin-bottom: 9px; font-size: 13px; line-height: 1.4; }
+  .cl-confirm li::before { content: ""; width: 11px; height: 11px; border: 1.5px solid var(--cl-accent); border-radius: 2px; margin-top: 3px; }
+  .cl-verdict { background: var(--cl-rail); border-radius: 12px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .cl-verdict .k { font-size: 12.5px; color: var(--cl-muted); margin: 0; }
+  .cl-verdict .big { font-family: var(--cl-serif); font-weight: 400; font-size: 28px; line-height: 1.2; margin: 0; max-width: 44ch; }
+  .cl-verdict .line { margin: 0; font-size: 13.5px; line-height: 1.45; max-width: 90ch; }
+  .cl-verdict .line b { font-weight: 600; }
+  .cl-faq { border: 1px solid var(--cl-line); border-radius: 10px; padding: 0 18px; font-size: 13px; }
+  .cl-faq > summary { cursor: pointer; padding: 11px 0; font-weight: 600; color: var(--cl-accent); }
+  .cl-faq > summary:focus-visible { outline: 2px solid var(--cl-accent); outline-offset: 2px; }
+  .cl-faq[open] { padding-bottom: 14px; }
+  .cl-faq h3 { font-size: 13.5px; font-weight: 600; margin: 14px 0 4px; }
+  .cl-faq ul { margin: 0; padding-left: 18px; line-height: 1.45; display: flex; flex-direction: column; gap: 3px; max-width: 100ch; }
+  .cl-foot { font-size: 12px; color: var(--cl-muted); margin: 0; }
+  .cl-feet { display: flex; flex-direction: column; gap: 4px; }
+  .cl-miss { font-size: 12.5px; color: var(--cl-muted); }
+  .cl-miss b { color: var(--cl-ink); font-weight: 600; letter-spacing: .02em; }
+  .cl-dlg { border: 0; border-radius: 14px; padding: 32px 38px 30px; width: min(760px, calc(100% - 32px)); max-height: calc(100vh - 48px); background: var(--cl-panel); color: var(--cl-ink); font-family: var(--cl-sans); font-size: 14px; box-shadow: 0 24px 60px rgba(28,43,38,.18); }
+  .cl-dlg::backdrop { background: rgba(28,43,38,.28); }
+  .cl-dlg [hidden] { display: none !important; }
+  .cl-close { all: unset; cursor: pointer; position: absolute; top: 16px; right: 22px; font-size: 22px; color: var(--cl-muted); }
+  .cl-close:focus-visible { outline: 2px solid var(--cl-accent); }
+  .cl-dlg .d-title { font-family: var(--cl-serif); font-weight: 500; font-size: 28px; margin: 0 0 16px; }
+  .d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-bottom: 1px solid var(--cl-line); padding-bottom: 18px; }
+  .d-label { font-size: 12.5px; color: var(--cl-muted); margin: 0 0 3px; }
+  .d-value { margin: 0; line-height: 1.45; }
+  .d-chart { margin: 20px 0 6px; }
+  .d-chart .cl-chart { min-height: 64px; }
+  .d-chart h3, .d-copyhead h3 { font-size: 13.5px; font-weight: 600; margin: 0 0 2px; }
+  .d-list { margin: 16px 0 4px; padding-left: 18px; line-height: 1.5; color: var(--cl-muted); display: flex; flex-direction: column; gap: 3px; }
+  .d-notes p { margin: 8px 0 0; }
+  .d-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--cl-line); padding-top: 14px; margin-top: 16px; }
+  .d-link { all: unset; cursor: pointer; color: var(--cl-accent); font-weight: 600; border-bottom: 1.5px solid var(--cl-soft); }
+  .d-link:focus-visible { outline: 2px solid var(--cl-accent); }
+  .d-src { font-size: 12px; color: var(--cl-muted); }
+  .d-lang { display: inline-flex; border: 1px solid var(--cl-line); border-radius: 6px; overflow: hidden; }
+  .d-lang button { all: unset; cursor: pointer; padding: 3px 9px; font-size: 12px; font-weight: 600; color: var(--cl-muted); }
+  .d-lang button[aria-pressed="true"] { background: var(--cl-accent); color: var(--cl-panel); }
+  .d-lang button:focus-visible { outline: 2px solid var(--cl-accent); outline-offset: -2px; }
+  .d-copyhead { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; }
+  .d-ad { border: 1px solid var(--cl-line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .d-ad .tag { font-size: 12px; color: var(--cl-muted); }
+  .d-ad .hl { font-family: var(--cl-serif); font-size: 19px; margin: 2px 0 6px; }
+  .d-ad .body { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+  .d-ad .cta { display: inline-block; font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--cl-accent); color: var(--cl-accent); border-radius: 6px; padding: 3px 10px; }
+  @container (max-width: 960px) {
+    .cl-front { grid-template-columns: 1fr; background: var(--cl-bg); }
+    .cl-rail { position: static; max-height: none; }
+    .cl-main { padding: 24px 16px; }
+    .cl-fig { padding: 0 12px 0 0; } .cl-fig + .cl-fig { border-left: 0; }
+    .cl-confirm { grid-template-columns: 1fr; } .cl-confirm ul { columns: 1; }
+    .cl-front .cl-h1 { font-size: 32px; }
+    .cl-head { grid-template-columns: 1fr; } .cl-open { grid-column: 1; grid-row: auto; justify-self: start; }
+    .cl-lab { padding: 24px 16px 40px; }
+    .cl-card, .cl-story-card, .cl-md { padding: 16px 16px; }
+    .cl-figure { padding: 0 12px 0 0; } .cl-figure + .cl-figure { border-left: 0; }
+    #cl-subnav label { margin-left: 0; }
+  }
+  @media (max-width: 640px) { .d-grid { grid-template-columns: 1fr; } .cl-dlg { padding: 24px 18px; } }
+  @media print { .cl-rail { position: static; max-height: none; } .cl-open, .cl-ev { display: none; } }
+</style>
+<div class="cl-page" id="cl-page">
+  <div class="cl-front" id="front">
+    <nav class="cl-rail" id="rail" aria-label="How the run got here">
+      <p class="cl-who"><b>The run, step by step</b>Click a step for its detail</p>
+      <button type="button" class="cl-step" id="rail-competitors" data-step="competitors">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Competitors</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=competitors">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=competitors">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=competitors">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-market" data-step="market">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Market research</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=market">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=market">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=market">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-brand" data-step="brand">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Brand audit</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=brand">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=brand">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=brand">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-messaging" data-step="messaging">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Messaging</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=messaging">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=messaging">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=messaging">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-copy" data-step="copy">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Copy</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=copy">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=copy">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=copy">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-channel" data-step="channel">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Channel</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=channel">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=channel">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=channel">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-budget" data-step="budget">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Budget</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=budget">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=budget">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=budget">—</span></span>
+        </span>
+      </button>
+      <button type="button" class="cl-step" id="rail-final" data-step="final">
+        <span class="cl-dot"></span>
+        <span class="cl-step-body"><span class="cl-step-name">Final recommendation</span>
+          <span class="cl-ln"><i>Found</i><span data-draw="rail-found" data-source="rail" data-field="found" data-where="key=final">—</span></span>
+          <span class="cl-ln"><i>Suggest</i><span data-draw="rail-suggest" data-source="rail" data-field="suggest" data-where="key=final">—</span></span>
+          <span class="cl-ln cl-dec"><i>Decided</i><span data-draw="rail-decided" data-source="rail" data-where="key=final">—</span></span>
+        </span>
+      </button>
+      <div class="cl-legend"><span><i class="f"></i>Your checkpoint</span><span><i></i>Automatic</span></div>
+    </nav>
+
+    <main class="cl-main">
+      <header class="cl-head" id="front-head">
+        <p class="cl-app">Campaign Lab</p>
+        <button type="button" class="cl-open" data-view="story" id="open-lab">Open the lab</button>
+        <h1 class="cl-h1"><span data-draw="fv" data-source="front" data-row="0" data-field="company_name">—</span> <span class="cl-dim">· <span data-draw="fv" data-source="front" data-row="0" data-field="product_name">—</span></span></h1>
+        <p class="cl-decides">Decides which <span data-draw="fv" data-source="front" data-row="0" data-field="goal">—</span> campaign to run next: for which audience, on which channel, with which offer, at what budget and for how long, and what it should deliver.</p>
+        <p class="cl-scope">
+          <span>Mode <b><span data-draw="fv" data-source="front" data-row="0" data-field="mode">—</span></b></span>
+          <span><span data-draw="fv" data-source="front" data-row="0" data-field="runs" data-fmt="int">—</span> simulated runs, not a forecast</span>
+          <span>Assumptions: <span data-draw="fv" data-source="front" data-row="0" data-field="assumptions" data-fmt="join">—</span></span>
+          <span>Run <span data-draw="fv" data-source="front" data-row="0" data-field="started" data-fmt="date">—</span> to <span data-draw="fv" data-source="front" data-row="0" data-field="updated" data-fmt="date">—</span>, <span data-draw="fv" data-source="front" data-row="0" data-field="status">—</span></span>
+        </p>
+      </header>
+
+      <section class="cl-kpis" id="kpis" aria-label="The campaign in figures">
+        <div class="cl-row what">
+          <div class="cl-fig" id="kpi-option"><span class="k">Option and channel</span><span class="t"><span data-draw="fv" data-source="front" data-row="0" data-field="option">—</span>: <span data-draw="fv" data-source="front" data-row="0" data-field="channel">—</span></span><button type="button" class="cl-ev" data-lab="10-recommendation">06-strategy, 10-recommendation</button></div>
+          <div class="cl-fig" id="kpi-audience"><span class="k">Audience</span><span class="t"><span data-draw="fv" data-source="front" data-row="0" data-field="audience">—</span></span><button type="button" class="cl-ev" data-lab="06-strategy">06-strategy</button></div>
+          <div class="cl-fig" id="kpi-offer"><span class="k">Offer</span><span class="t"><span data-draw="fv" data-source="front" data-row="0" data-field="offer">—</span></span><button type="button" class="cl-ev" data-lab="05-brand">05-brand, 06-strategy</button></div>
+        </div>
+        <div class="cl-row nums">
+          <div class="cl-fig" id="kpi-budget"><span class="k">Budget and duration</span><span class="v"><span data-draw="fv" data-source="front" data-row="0" data-field="budget_total" data-fmt="money">—</span></span><span class="s"><span data-draw="fv" data-source="front" data-row="0" data-field="days" data-fmt="int">—</span> days, about <span data-draw="fv" data-source="front" data-row="0" data-field="budget_daily" data-fmt="money">—</span> a day</span><button type="button" class="cl-ev" data-lab="08-media-plan">Checkpoint 4, 08-media-plan</button></div>
+          <div class="cl-fig" id="kpi-mql"><span class="k">MQLs, P50</span><span class="v"><span data-draw="fv" data-source="front" data-row="0" data-field="mql_p50" data-fmt="int">—</span> <small><span data-draw="fv" data-source="front" data-row="0" data-field="mql_p10" data-fmt="int">—</span>–<span data-draw="fv" data-source="front" data-row="0" data-field="mql_p90" data-fmt="int">—</span></small></span><svg class="cl-rb" data-draw="rb-mql" data-source="front" role="img" aria-label="MQL range P10 to P90 against the floor"></svg><span class="flag" data-floor="below" hidden>Below the <span data-draw="fv" data-source="front" data-row="0" data-field="mql_floor" data-fmt="int">—</span>-MQL floor: learning test, not proof</span><span class="s" data-floor="above" hidden>At or above the <span data-draw="fv" data-source="front" data-row="0" data-field="mql_floor" data-fmt="int">—</span>-MQL floor</span><button type="button" class="cl-ev" data-lab="08-simulation">08-simulation</button></div>
+          <div class="cl-fig" id="kpi-cpm"><span class="k">Cost per MQL, P50</span><span class="v accent"><span data-draw="fv" data-source="front" data-row="0" data-field="cost_per_mql_p50" data-fmt="money">—</span> <small><span data-draw="fv" data-source="front" data-row="0" data-field="cost_per_mql_p10" data-fmt="money">—</span>–<span data-draw="fv" data-source="front" data-row="0" data-field="cost_per_mql_p90" data-fmt="money">—</span></small></span><svg class="cl-rb" data-draw="rb-cpm" data-source="front" role="img" aria-label="Cost per MQL range P10 to P90 against the target"></svg><span class="s">target <span data-draw="fv" data-source="front" data-row="0" data-field="target_low" data-fmt="money">—</span>–<span data-draw="fv" data-source="front" data-row="0" data-field="target_high" data-fmt="money">—</span> (<span data-draw="fv" data-source="front" data-row="0" data-field="target_status">—</span>)</span><button type="button" class="cl-ev" data-lab="08-simulation">08-simulation</button></div>
+          <div class="cl-fig" id="kpi-chance"><span class="k">Chance under the ceiling</span><span class="v"><span data-draw="fv" data-source="front" data-row="0" data-field="prob_under_ceiling_pct" data-fmt="int">—</span>%</span><span class="s">of runs at or below <span data-draw="fv" data-source="front" data-row="0" data-field="ceiling_value" data-fmt="money">—</span> per MQL</span><button type="button" class="cl-ev" data-lab="08-simulation">08-simulation</button></div>
+        </div>
+      </section>
+
+      <section class="cl-charts" aria-label="Charts">
+        <div id="chart-range"><h2>Cost per MQL by option</h2><p class="cl-sub">P10 to P90 with P50; the shaded band is the <span data-draw="fv" data-source="front" data-row="0" data-field="target_low" data-fmt="money">—</span>–<span data-draw="fv" data-source="front" data-row="0" data-field="target_high" data-fmt="money">—</span> target</p><div class="cl-chart" data-draw="chart-options" data-source="sim_options front"></div><button type="button" class="cl-ev" data-lab="08-simulation">08-simulation</button></div>
+        <div id="chart-sens"><h2>What would change the answer</h2><p class="cl-sub">Swing in P50 cost per MQL, top 3 assumptions</p><div class="cl-chart" data-draw="chart-sens" data-source="front_sens"></div><button type="button" class="cl-ev" data-lab="08-simulation">08-simulation, sensitivity</button></div>
+      </section>
+
+      <section class="cl-confirm" id="confirm">
+        <div><h2>Confirm before spending</h2><p class="cl-sub">Nothing is booked until these are settled. <span data-draw="fv" data-source="front" data-row="0" data-field="confirm_more" data-fmt="int">—</span> more are in the lab.</p><button type="button" class="cl-ev" data-lab="10-recommendation">10-recommendation</button></div>
+        <ul data-draw="confirm-list" data-source="front"></ul>
+      </section>
+
+      <section class="cl-verdict" id="verdict">
+        <p class="k">Final recommendation</p>
+        <p class="big"><span data-draw="fv" data-source="front" data-row="0" data-field="verdict">—</span></p>
+        <p class="line"><b>Only if</b> <span data-draw="fv" data-source="front" data-row="0" data-field="conditions" data-fmt="join">—</span>.</p>
+        <p class="line"><b>Break-even (<span data-draw="fv" data-source="front" data-row="0" data-field="breakeven_label">—</span>):</b> <span data-draw="fv" data-source="front" data-row="0" data-field="breakeven">—</span></p>
+        <p class="line" data-fallback="some"><b>Fallback:</b> <span data-draw="fv" data-source="front" data-row="0" data-field="fallback">—</span>, <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_budget" data-fmt="money">—</span> over <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_days" data-fmt="int">—</span> days (P50 <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_cost_per_mql_p50" data-fmt="money">—</span> per MQL, <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_prob_pct" data-fmt="int">—</span>% under the ceiling).</p>
+        <p class="line" data-fallback="none" hidden><b>Fallback:</b> none named at the budget choice.</p>
+        <p class="line" data-partial="some"><b>Research was partial</b> in <span data-draw="fv" data-source="front" data-row="0" data-field="partial_count" data-fmt="int">—</span> of <span data-draw="fv" data-source="front" data-row="0" data-field="research_count" data-fmt="int">—</span> research steps: <span data-draw="fv" data-source="front" data-row="0" data-field="partial">—</span>.</p>
+        <p class="line" data-partial="none" hidden><b>Research:</b> every research step complete.</p>
+        <button type="button" class="cl-ev" data-lab="10-recommendation">10-recommendation, 09-monitor, state.json</button>
+      </section>
+
+      <details class="cl-faq" id="faq">
+        <summary>Questions about this recommendation</summary>
+        <p class="cl-sub">Every answer is built from this run's files; hover a line to see which. MISSING where the run lacks it.</p>
+        <div data-draw="faq-list" data-source="faq"></div>
+      </details>
+
+      <div class="cl-feet">
+      <p class="cl-foot" data-schema="old"><span data-draw="fv" data-source="front" data-row="0" data-field="schema_note">—</span>.</p>
+      <p class="cl-foot">Open messages from the inbox: <span data-draw="fv" data-source="front" data-row="0" data-field="messages_open" data-fmt="int">—</span>.</p>
+      </div>
+    </main>
+
+    <dialog class="cl-dlg" id="step-dialog" aria-labelledby="d-title">
+      <button type="button" class="cl-close" id="d-close" aria-label="Close">×</button>
+      <h2 class="d-title" id="d-title">
+      <span data-step="competitors" hidden>Competitors</span>
+      <span data-step="market" hidden>Market research</span>
+      <span data-step="brand" hidden>Brand audit</span>
+      <span data-step="messaging" hidden>Messaging</span>
+      <span data-step="copy" hidden>Copy</span>
+      <span data-step="channel" hidden>Channel</span>
+      <span data-step="budget" hidden>Budget</span>
+      <span data-step="final" hidden>Final recommendation</span>
+      </h2>
+      <div class="d-grid">
+        <div><p class="d-label">Found</p><p class="d-value" data-draw="d-found" data-mark="found">—</p></div>
+        <div><p class="d-label">Suggested</p><p class="d-value" data-draw="d-suggest" data-mark="suggest">—</p></div>
+        <div><p class="d-label">Decided</p><p class="d-value" data-draw="d-decided" data-mark="decision">—</p></div>
+      </div>
+      <div class="d-chart" data-chart="competitors" hidden><h3>Activity score, last 90 days</h3><p class="cl-sub">Proxy from public channels only; channels the research could not reach are not measured</p><div class="cl-chart" data-draw="d-chart-competitors" data-source="competitors"></div></div>
+      <div class="d-chart" data-chart="market" hidden><h3>Cost per MQL by channel</h3><p class="cl-sub">Ranges from market research; each row says its region and whether it was reported or derived</p><div class="cl-chart" data-draw="d-chart-market" data-source="market_cpm"></div></div>
+      <div class="d-chart" data-chart="options" hidden><h3>Cost per MQL by option</h3><p class="cl-sub">Simulated P10 to P90 with P50</p><div class="cl-chart" data-draw="d-chart-options" data-source="sim_options front"></div></div>
+      <div class="d-chart" data-chart="floor" hidden><h3>MQLs against the playbook floor</h3><p class="cl-sub">A test needs about <span data-draw="fv" data-source="front" data-row="0" data-field="mql_floor" data-fmt="int">—</span> MQLs to be judged; below that it is a learning test</p><div class="cl-chart" data-draw="d-chart-floor" data-source="front"></div></div>
+      <div class="d-chart" data-chart="sweep" hidden><h3>If the lead-to-MQL rate differs</h3><p class="cl-sub">Simulated P50 cost per MQL for the chosen option at other rates</p><div class="cl-chart" data-draw="d-chart-sweep" data-source="sim_sweep sim_breakeven front"></div></div>
+      <div class="d-chart" data-chart="product" hidden><h3>Product positioning: <span data-draw="fv" data-source="front" data-row="0" data-field="product_name">—</span></h3>
+        <div class="d-grid">
+          <div><p class="d-label">Positioning</p><p class="d-value" data-draw="d-product" data-field="positioning">—</p></div>
+          <div><p class="d-label">USP</p><p class="d-value" data-draw="d-product" data-field="usp">—</p></div>
+          <div><p class="d-label">Proof strength</p><p class="d-value" data-draw="d-product" data-field="proof_strength">—</p></div>
+        </div></div>
+      <div data-chart="copy" hidden>
+        <div class="d-copyhead"><h3>Ad variants</h3><div class="d-lang" role="group" aria-label="Copy language" data-draw="d-lang"></div></div>
+        <div data-draw="d-ads" data-source="rail"></div>
+      </div>
+      <ul class="d-list" data-draw="d-detail" data-source="rail"></ul>
+      <div class="d-notes" data-draw="d-notes" data-source="rail"></div>
+      <div class="d-foot"><button type="button" class="d-link" id="d-open-lab">Open in the lab</button><span class="d-src">Evidence: <span data-draw="d-files" data-source="rail">—</span></span></div>
+    </dialog>
+  </div>
+
+  <div class="cl-lab" id="lab" hidden>
+    <h1 id="cl-title">Campaign Lab · the lab · <span data-draw="run-name">—</span></h1>
+    <p id="cl-run-line" class="cl-muted cl-small" data-draw="run-line">—</p>
+    <nav class="cl-nav" id="cl-nav" aria-label="Views">
+      <button type="button" class="cl-btn" data-view="front" id="back-overview">Back to overview</button>
+      <button type="button" class="cl-btn" data-view="story" data-group="story" aria-current="page">The story</button>
+      <button type="button" class="cl-btn" data-view="overview" data-group="behind">Behind the scenes</button>
+    </nav>
+    <nav class="cl-nav" id="cl-subnav" aria-label="Behind the scenes" hidden>
+      <button type="button" class="cl-btn" data-view="overview">Steps and statuses</button>
+      <button type="button" class="cl-btn" data-view="steps">Step reports</button>
+      <button type="button" class="cl-btn" data-view="checkpoints">Checkpoints</button>
+      <button type="button" class="cl-btn" data-view="simulation">Simulation</button>
+      <button type="button" class="cl-btn" data-view="evidence">Evidence</button>
+      <button type="button" class="cl-btn" data-view="competitors">Competitor activity</button>
+      <button type="button" class="cl-btn" data-view="build">Build check</button>
+      <label class="cl-small"><input type="checkbox" id="derived-toggle"> how this was worked out</label>
+    </nav>
+
+    <section id="story" class="cl-view" hidden>
+      <div id="story-cards" class="cl-story" data-draw="story-cards">—</div>
+    </section>
+
+    <section id="overview" class="cl-view" hidden>
+      <h2>Steps and statuses</h2>
+      <div id="run-facts" data-draw="run-facts">—</div>
+      <p id="schema-note" class="cl-stamp" data-draw="schema-note">—</p>
+      <h3>Steps in workflow order</h3>
+      <div id="cards" data-draw="cards">—</div>
+    </section>
+
+    <section id="steps" class="cl-view" hidden>
+      <h2>Step reports</h2>
+      <div class="cl-filters"><label for="step-select">Step</label>
+        <select id="step-select" class="dash-select" data-draw="step-select" aria-label="Step"></select></div>
+      <div id="step-head" data-draw="step-head">—</div>
+      <div id="step-brand" data-draw="step-brand"></div>
+      <h3>Summary</h3>
+      <div id="step-summary" data-draw="step-summary">—</div>
+      <h3>Key numbers</h3>
+      <div id="step-numbers" data-draw="step-numbers">—</div>
+      <h3>Key findings</h3>
+      <div id="step-findings" data-draw="step-findings">—</div>
+      <h3>Decisions and why</h3>
+      <div id="step-decisions" data-draw="step-decisions">—</div>
+      <h3>Gaps</h3>
+      <div id="step-gaps" data-draw="step-gaps">—</div>
+      <h3>Full report</h3>
+      <div id="step-report" data-draw="step-report">—</div>
+    </section>
+
+    <section id="evidence" class="cl-view" hidden>
+      <h2>Evidence</h2>
+      <div class="cl-filters">
+        <label for="ev-step">Step</label>
+        <select id="ev-step" class="dash-select" data-draw="ev-step" aria-label="Step"></select>
+        <label for="ev-label">Label</label>
+        <select id="ev-label" class="dash-select" data-draw="ev-label" aria-label="Label"></select>
+        <label><input type="checkbox" id="ev-undated"> undated sources only</label>
+      </div>
+      <h3>Findings and their sources</h3>
+      <div id="evidence-table" data-draw="evidence-table">—</div>
+      <h3>Sources</h3>
+      <div id="sources-table" data-draw="sources-table">—</div>
+    </section>
+
+    <section id="checkpoints" class="cl-view" hidden>
+      <h2>Checkpoints</h2>
+      <div id="checkpoint-list" data-draw="checkpoint-list">—</div>
+    </section>
+
+    <section id="competitors" class="cl-view" hidden>
+      <h2>Competitor activity</h2>
+      <p class="cl-stamp"><strong>Proxy, not performance.</strong> Competitors' reach, clicks and cost per lead are not public. These rows are activity scores from public posts and press (volume × quality + trend, 02-content); channels the research could not reach say "not measured".</p>
+      <div id="competitor-table" data-draw="competitor-table">—</div>
+    </section>
+
+    <section id="build" class="cl-view" hidden>
+      <h2>Build check</h2>
+      <div id="build-check" data-draw="build-check">—</div>
+    </section>
+
+    <section id="simulation" class="cl-view" hidden>
+      <h2>Simulation</h2>
+      <p class="cl-stamp"><strong>Simulated, not a forecast.</strong> Outputs of scripts/simulate.py; ranges are P10 / P50 / P90 over the simulated runs. The target cost per MQL is an assumption unless marked confirmed.</p>
+      <div id="sim-meta" data-draw="sim-meta">—</div>
+      <h3>Options</h3>
+      <div id="sim-options" data-draw="sim-options">—</div>
+      <h3>Sensitivity: what moves cost per MQL</h3>
+      <div id="sim-sensitivity" data-draw="sim-sensitivity">—</div>
+      <h3>Break-even lead-to-MQL rate</h3>
+      <div id="sim-breakeven" data-draw="sim-breakeven">—</div>
+      <h3>Sweep: P50 cost per MQL by lead-to-MQL rate</h3>
+      <div id="sim-sweep" data-draw="sim-sweep">—</div>
+      <h3>Trigger points</h3>
+      <div id="sim-triggers" data-draw="sim-triggers">—</div>
+      <h3>Downside run (P10)</h3>
+      <div id="sim-downside" data-draw="sim-downside">—</div>
+      <h3>A/B test callable</h3>
+      <div id="sim-ab" data-draw="sim-ab">—</div>
+    </section>
+  </div>
+</div>
+<script src="markdown.js"></script>
+<script src="app.js"></script>

@@ -1,0 +1,38 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-copy",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T20:10:00+01:00",
+  "findings": [
+    {"id": "07-F1", "text": "The product page's output term is 'first version, on brand'; hook B and every B line use it.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "Describe a visual and Claude builds a first version, on brand.", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["P3"], "section": "Variant B"},
+    {"id": "07-F2", "text": "Design systems are imported from GitHub, design files or a local codebase so Claude builds with real components; hook A rests on this.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "Import from GitHub, design files, or your local codebase", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["P6"], "section": "Variant A"},
+    {"id": "07-F3", "text": "Refine by comment, text or sliders; share by private link; export to PDF, PPTX, Google Slides or HTML; send to Miro, Wix, Vercel, Netlify; hand off to Claude Code.", "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Comment on any element, edit text directly", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Every artifact gets a link, private by default until you're ready.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Send to other tools, including Canva, Miro, Wix, Vercel, Netlify", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["P16", "P17", "P7"], "section": "Landing page"},
+    {"id": "07-F4", "text": "Claude Design comes with every Claude plan, Free included, and counts toward the same usage limits.", "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "come with every plan, Free included.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S3", "quote": "counts toward the same usage limits as the rest of Claude.", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["P4", "P15"], "section": "Landing page"},
+    {"id": "07-F5", "text": "PMs frame Claude Design as a way to get visuals without a designer (buyer language).", "label": "inferred",
+     "evidence": [{"source": "S4", "quote": "Me and my product manager using Claude Design vs. A designer using Figma.", "quote_by": "buyer", "snippet_unverified": false}],
+     "upstream": ["04-F10"], "section": "Landing page"},
+    {"id": "07-F6", "text": "The team demo, form and contact step are new assets to create; privacy URL is an assumption.", "label": "assumption",
+     "evidence": [{"source": "S6", "quote": "right to withdraw consent (earlier run verifier read)", "quote_by": "vendor", "snippet_unverified": true}],
+     "upstream": ["06-D5", "07v-F8"], "section": "Gaps"},
+    {"id": "07-F7", "text": "Decks and one-pagers as outputs: one-pagers quoted on the help center; decks via PPTX and Google Slides exports and the earlier verifier's page read.", "label": "observed",
+     "evidence": [{"source": "S3", "quote": "interactive prototypes, one-pagers, and other visual work", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S5", "quote": "The product page supports websites, decks and a one-pager", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["P7", "07v-F9"], "section": "Claim map"},
+    {"id": "07-F8", "text": "Partner quote (Chief of Software, Vercel) on going from first concept to on-brand interface; partner-quoted, undated.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "take a first concept all the way to a polished, on-brand interface", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["P13"], "section": "Landing page"}
+  ],
+  "decisions": ["07-D1", "07-D2", "07-D3", "07-D4", "07-D5"]
+}

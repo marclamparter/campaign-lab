@@ -1,0 +1,60 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T14:00:00+01:00",
+  "findings": [
+    {"id": "01-F1", "text": "Figma is the named incumbent for designers, engineers and PMs; the UK is its largest European market by weekly active users.", "label": "observed",
+     "evidence": [
+       {"source": "S5", "quote": "Create anything. Keep the control.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S12", "quote": "The UK ranks number one in Europe for Figma weekly active users.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F2", "text": "Figma runs 382 LinkedIn ads from 73 creatives and 43 Google search ads (longest 18 months); Canva runs 391 LinkedIn ads from 150 creatives and 114 Google ads (longest 51 months). Undated tracker snapshot, proxy for activity.", "label": "proxy",
+     "evidence": [
+       {"source": "S13", "quote": "LinkedIn shares no performance data for US ads.", "quote_by": "analyst", "snippet_unverified": false},
+       {"source": "S14", "quote": "Learn why Tracksuit love Canva + LLMs", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "PESO per competitor"},
+    {"id": "01-F3", "text": "Adobe Express AI Assistant (beta) targets marketing and creative teams with brand kit and Brand Check, and works with Claude through a connector.", "label": "observed",
+     "evidence": [
+       {"source": "S8", "quote": "Every output remains fully editable.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S8", "quote": "Now available directly on Adobe Express Home.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F4", "text": "Lovable raised $400M at $13.3B on 2026-08-12; the UK is its third-largest market by paying users; London office opened with about 70 staff.", "label": "observed",
+     "evidence": [
+       {"source": "S10", "quote": "one of the most generational companies of the AI era", "quote_by": "buyer", "snippet_unverified": false},
+       {"source": "S11", "quote": "The UK is its third-largest market by paying users.", "quote_by": "editorial", "snippet_unverified": false}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F5", "text": "Google Stitch is an AI-native design canvas that extracts a design system from a URL and offers an MCP server and SDK; the stitch-skills repo has 13,830 stars.", "label": "observed",
+     "evidence": [
+       {"source": "S7", "quote": "an AI-native software design canvas", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S20", "quote": "stitch-skills 13,830 stars, updated Nov 28, 2026", "quote_by": "none", "snippet_unverified": false}
+     ], "upstream": [], "section": "Community/developer presence"},
+    {"id": "01-F6", "text": "Bolt Slides (2026-07-16) turns a deck prompt into a live shareable app; bolt.new has 16.6k GitHub stars.", "label": "observed",
+     "evidence": [
+       {"source": "S24", "quote": "apps that happen to be a deck", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S23", "quote": "bolt.new 16.6k stars", "quote_by": "none", "snippet_unverified": false}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F7", "text": "81% of Figma's and 85% of Canva's LinkedIn ads carry no offer; Vercel's demo ads are 3% (company level).", "label": "proxy",
+     "evidence": [
+       {"source": "S13", "quote": "Mostly brand ads with no offer (81%)", "quote_by": "analyst", "snippet_unverified": false},
+       {"source": "S14", "quote": "No offer (brand) 85% (127)", "quote_by": "analyst", "snippet_unverified": false},
+       {"source": "S15", "quote": "Demo 3% (2)", "quote_by": "analyst", "snippet_unverified": false}
+     ], "upstream": [], "section": "Gaps and openings"},
+    {"id": "01-F8", "text": "Anthropic's GitHub org has 102k followers against 1.1k to 32.4k for competitors; Adobe and Canva position brand governance too (Brand Check beta; brand intelligence, snippet).", "label": "inferred",
+     "evidence": [
+       {"source": "S26", "quote": "Followers 102k; Public repositories 118", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S17", "quote": "Followers 3.2k", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S8", "quote": "Brand Check (beta) finds and fixes brand inconsistencies in one click.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Gaps and openings"},
+    {"id": "01-F9", "text": "Cross-check: TechTarget names Adobe and Figma against Claude Design and quotes one analyst on enterprise hesitation; frontier models from OpenAI and others appear as brand-level rivals.", "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "larger enterprises will likely give pause", "quote_by": "analyst", "snippet_unverified": false}
+     ], "upstream": [], "section": "Method check"},
+    {"id": "01-F10", "text": "Figma and Adobe are also Anthropic partners, and Canva is partner and competitor.", "label": "observed",
+     "evidence": [
+       {"source": "S25", "quote": "Figma and Adobe ... long-standing partners with Anthropic", "quote_by": "editorial", "snippet_unverified": true},
+       {"source": "S4", "quote": "Now we become an AI platform with design tools.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Brand-level note"}
+  ],
+  "decisions": ["01-D1", "01-D2", "01-D3"]
+}

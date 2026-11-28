@@ -1,0 +1,1 @@
+- [A/B hooks and wording preferences](feedback_ab_hooks_and_wording.md) — same hook form for A/B, "free" only with a cited company source, native second-market version

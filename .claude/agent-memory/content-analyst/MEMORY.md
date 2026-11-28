@@ -1,0 +1,1 @@
+- [Fetch quirks](reference_fetch_quirks.md) — which blogs fetch, Canva 403, adoption flag syntax, shared Chrome tab clash

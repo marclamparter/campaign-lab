@@ -1,0 +1,182 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06-strategy",
+  "agent": "strategist",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T17:30:00+01:00",
+  "status": "complete",
+  "headline": "Ceiling €300–450 per MQL; €22,500 test: Google own-brand US 59 days, then LinkedIn UK by gate; CTA Book a team demo.",
+  "report": "runs/example-claude-design/06-strategy.md",
+  "evidence": "runs/example-claude-design/06-strategy.evidence.json",
+  "inputs": ["01-competitors", "02-content", "03-ads", "04-market", "05-brand"],
+  "connections": [{"source": "HubSpot", "status": "not connected: public research"}, {"source": "Meta", "status": "excluded as a channel"}],
+  "summary": [
+    "Proposed ceiling €300–450 per MQL: own-brand search P50 €328 (earlier run, simulated) vs non-brand bottom-up ≈ €460–894 Google, €467–838 LinkedIn US.",
+    "Product managers at US then UK software companies (10–500 employees); on-brand decks and one-pagers from your own design system; Book a team demo.",
+    "Paid €22,500: Google Search US Claude Design terms €13,500 (2027-01-15 to 03-14), LinkedIn Lead Gen UK €9,000 (02-15 to 03-25) released by a day-30 gate.",
+    "Organic 12 months, 8–10 h/week (€24,960–31,200 of time): pricing, usage-limit and vs-Figma pages plus 2 company-page posts a week.",
+    "Overlaps fully with the earlier €18,000 recommendation (same accounts, keywords, audience, launch); approve one."
+  ],
+  "key_findings": [
+    {"id": "06-F1", "text": "Own-brand Google search (Claude Design terms) simulated at €128/328/857 per MQL (P10/P50/P90) in the earlier run.", "label": "simulated"},
+    {"id": "06-F2", "text": "Bottom-up non-brand US: Google $500–972, LinkedIn $508–911 per MQL, about €460–894 and €467–838 at an assumed 0.92 rate.", "label": "inferred"},
+    {"id": "06-F3", "text": "A 2–5 seat Team plan lists at about $480–1,500 a year ($20–25 per seat per month).", "label": "inferred"},
+    {"id": "06-F4", "text": "LinkedIn UK builds to about €288 per MQL from EU rows (earlier run); UK SaaS benchmarks are MISSING this run.", "label": "inferred"},
+    {"id": "06-F5", "text": "No competitor ad or content sells on-brand output from your own design system to non-designers; vs-Figma and alternatives results are owned by third-party vendors.", "label": "inferred"},
+    {"id": "06-F6", "text": "Standalone claude.ai/design closes 2026-12-14, before the 2027-01-15 launch.", "label": "observed"},
+    {"id": "06-F7", "text": "The earlier recommendation uses the same Google and LinkedIn accounts, Claude Design terms, PM audience, CTA and launch date.", "label": "observed"},
+    {"id": "06-F8", "text": "The plan needs 1.2–2.0% click-to-lead; vendor demo-form median is 1–3%.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "ceiling_per_mql": {"low": 300, "high": 450, "unit": "EUR", "source": "06-D1", "type": "assumption"},
+    "own_brand_cost_per_mql_p50": {"value": 328, "unit": "EUR", "source": "S9", "type": "simulated"},
+    "google_nonbrand_cost_per_mql_us": {"low": 500, "high": 972, "unit": "USD", "source": "S1", "type": "inferred"},
+    "linkedin_cost_per_mql_us": {"low": 508, "high": 911, "unit": "USD", "source": "S2", "type": "inferred"},
+    "paid_media_test_budget": {"value": 22500, "unit": "EUR", "source": "06-D9", "type": "assumption"},
+    "implied_max_cpl": {"low": 162, "high": 270, "unit": "EUR", "source": "S3", "type": "inferred"},
+    "organic_time_cost_12m": {"low": 24960, "high": 31200, "unit": "EUR", "source": "companies/anthropic/inputs.md §8", "type": "inferred"},
+    "paid_days": {"value": 70, "unit": "days", "source": "06-D6", "type": "assumption"}
+  },
+  "decisions": [
+    {"id": "06-D1", "decision": "Propose a ceiling of €300–450 per MQL (assumption).", "why": "Own-brand passes at P50 €328, so a test can pass; €450 sits just under the low end of non-brand bottom-up (≈ €460), so non-brand must beat its best case; plan prices of $480–1,500 a year argue against going higher.", "based_on": ["06-F1", "06-F2", "06-F3"], "alternatives": ["€100–200 (blocks every channel at P50)", "€900 (admits non-brand, above a small team's first-year list price)"]},
+    {"id": "06-D2", "decision": "Growth, demand capture; MQL = demo request from the target profile.", "why": "Setup type lead gen; own-brand queries and UK PM feeds capture existing demand.", "based_on": ["06-F1"], "alternatives": []},
+    {"id": "06-D3", "decision": "One role: product manager at software companies, 10–500 employees, US then UK.", "why": "One HN commenter compares Claude Design for a PM with a designer using Figma (04-F10, one comment); designers dismiss the output; marketers are contested by Adobe and Canva brand tools.", "based_on": ["04-F10", "01-F3", "03-F2"], "alternatives": ["marketers", "founders"]},
+    {"id": "06-D4", "decision": "Google Search US on Claude Design terms first; LinkedIn Lead Gen UK second, released by a day-30 gate.", "why": "Both pass €450 on their best evidence; non-brand Google and LinkedIn US fail bottom-up; one channel first per playbook §6.", "based_on": ["06-F1", "06-F2", "06-F4"], "alternatives": ["Google own-brand only", "add non-brand", "add newsletters"]},
+    {"id": "06-D5", "decision": "Offer: live team demo by sales via a Design-specific form (new asset), built on the existing account-advisor and contact-sales routes.", "why": "No existing offer is Design-specific for 2–150 seats; a demo request meets MQL type (a).", "based_on": ["05-F8"], "alternatives": ["Free plan sign-up", "Get Team plan"]},
+    {"id": "06-D6", "decision": "70 paid days: US 2027-01-15 to 03-14, UK 02-15 to 03-25.", "why": "Google judges over 30 days and 30 conversions; 59 days reach 30 MQLs at the ceiling; the UK ends before Good Friday.", "based_on": ["06-F1"], "alternatives": ["14 days (earlier run)"]},
+    {"id": "06-D7", "decision": "This plan replaces the earlier €18,000 recommendation; never run both Google parts side by side.", "why": "Same accounts, keywords, audience, CTA and dates would split auctions and double-count MQLs.", "based_on": ["06-F7"], "alternatives": ["run the earlier 14 days first, then this UK phase"]},
+    {"id": "06-D8", "decision": "Organic: 2 SEO articles a month and 2 company-page posts a week, 8–10 h/week for 12 months.", "why": "Third-party vendors own vs and alternatives results and usage-limit answers; the pages also serve as paid landing pages.", "based_on": ["06-F5", "04-F11"], "alternatives": ["company page only"]},
+    {"id": "06-D9", "decision": "Paid media test €22,500 (US €13,500 + UK €9,000); budget_flag small false.", "why": "Each part is sized to its floor at the ceiling; on own-brand search, volume, not competitor spend, limits delivery.", "based_on": ["06-F1", "06-F4", "03-F4"], "alternatives": ["€13,500 US only"]}
+  ],
+  "data": {
+    "product": "claude-design",
+    "products": ["claude-design"],
+    "positioning_used": {"positioning": "Describe a visual and Claude builds a first version, on brand.", "usp": "Builds with your real components from your own codebase or design files and hands off to the tools you use, including Claude Code (inferred).", "proof_strength": "mixed", "source": "companies/anthropic/brand.md#claude-design"},
+    "goal": "growth",
+    "audience": {"industry": "Software and SaaS", "company_size": "10–500 employees; teams of 2–150 seats (2–5 seat teams count)", "countries": ["US", "GB"], "role": "Product manager"},
+    "message": "Decks and one-pagers on your own brand: describe it, Claude builds a first version from your real components; refine, share privately, export or hand off to Claude Code.",
+    "proof_points": ["P3", "P6", "P7", "P16", "P17", "P4", "P13"],
+    "channel": "Phase 1: Google Search US on Claude Design terms (pricing/teams, comparison, core term; Figma in keywords only). Phase 2: LinkedIn Lead Gen Form ads to UK product managers, released by a day-30 gate. Organic: blog SEO and LinkedIn company page.",
+    "format": "Responsive Search Ads; LinkedIn single-image Lead Gen Form ads; SEO articles; company-page document carousels and short screen videos",
+    "channels": ["Google", "LinkedIn"],
+    "formats": ["Search ads", "Lead Gen Form ads"],
+    "channel_mix": {"pick": "Google own-brand US, then LinkedIn UK (gated)", "why": "Both pass €450 on their best evidence; the gate spends the UK part only if the US proves the demo funnel.", "weighed": [
+      {"mix": "Google own-brand US only", "why_not": "Leaves the UK half of the Setup market untested; kept as the alternative."},
+      {"mix": "+ Google non-brand US", "why_not": "Bottom-up ≈ €460–894 per MQL, above €450."},
+      {"mix": "+ LinkedIn US", "why_not": "Bottom-up ≈ €467–838 per MQL, above €450."},
+      {"mix": "+ UX Design Weekly or Smashing", "why_not": "Designer lists, no published opens or per-article reach."}
+    ]},
+    "hook": "On-brand decks and one-pagers, built from your own design system.",
+    "cta": "Book a team demo",
+    "offer": "Live team demo of Claude Design by sales via a short form (role, company size, country, team size); new asset built on the existing account-advisor and contact-sales routes; landing page links the ungated design-system setup article.",
+    "timing": {"start": "2027-01-15", "days": 70, "why": "US Google 2027-01-15 to 03-14 (59 days, Google's 30-day/30-conversion window, 30 MQLs at the ceiling); UK LinkedIn 2027-02-15 to 03-25 after the 2027-02-13 gate, ending before Good Friday; no stop rule before day 7 because of MLK Day on day 4. Organic 2027-01-15 to 2028-01-14."},
+    "gap": "No design-platform ad or content sells on-brand decks and one-pagers from the buyer's own design system to non-designers; vs-Figma and alternatives search results are owned by third-party vendors, not Anthropic.",
+    "competitor_segment": {"segment": "Design and visual-collaboration platforms", "competitors": ["Figma", "Canva", "Adobe"], "based_on": ["03-F6", "03-F2", "02-F1", "02-F8", "01-F7"]},
+    "success": [
+      {"metric": "cost per MQL (decides)", "target": {"low": 300, "high": 450}},
+      {"metric": "MQLs, US Google", "target": {"low": 30, "high": 41}},
+      {"metric": "MQLs, UK LinkedIn", "target": {"low": 20, "high": 31}},
+      {"metric": "leads (demo requests), US", "target": {"low": 50, "high": 114}},
+      {"metric": "cost per lead, max (EUR)", "target": {"low": 162, "high": 270}},
+      {"metric": "CPC Google (EUR)", "target": {"low": 2, "high": 5}},
+      {"metric": "CPC LinkedIn UK (EUR)", "target": {"low": 4, "high": 5}},
+      {"metric": "conversion rate click to lead", "target": {"low": 0.012, "high": 0.03}},
+      {"metric": "demos booked share of qualified requests (not simulated yet)", "target": {"low": 0.62, "high": 0.62}}
+    ],
+    "stop_rules": [
+      {"rule": "Pause an ad group or ad set with no MQL", "threshold": "€1,350 spent (3 × €450), 0 MQLs"},
+      {"rule": "Trim a part above the ceiling", "threshold": "From day 21 with ≥10 MQLs: trailing 14-day cost per MQL > €450 → daily budget −30%"},
+      {"rule": "Pause a part far above the ceiling", "threshold": "From day 30: > €600 per MQL"},
+      {"rule": "Lead quality review", "threshold": "After 30 demo requests: CPL > €270 or under 36% qualify"},
+      {"rule": "Max CPC Google", "threshold": "€6"},
+      {"rule": "Volume cap, never move money to non-brand", "threshold": "Google spend < 50% of €229/day for 7 days in a row"},
+      {"rule": "UK release gate", "threshold": "Day 30 (2027-02-13): US ≥15 MQLs and ≤ €450 per MQL"},
+      {"rule": "LinkedIn fatigue", "threshold": "Frequency > 4 per member in 7 days or CTR −30% vs week 1 → new creative"},
+      {"rule": "Budget steps", "threshold": "≤30% per change; no scale without re-plan"}
+    ],
+    "ab_test": {"variable": "hook", "metric": "cost per qualified demo request (MQL); tie-break lead-to-MQL share; likely directional only"},
+    "target_cost_per_mql": {"low": 300, "high": 450, "currency": "EUR", "source": "runs/example-claude-design/06-strategy.md (proposed; companies/anthropic/inputs.md §2 says research decides)", "status": "assumption"},
+    "assumptions": [
+      {"name": "click_to_lead", "value": {"low": 0.01, "high": 0.03}, "source": "S4"},
+      {"name": "lead_to_mql", "value": {"low": 0.36, "high": 0.6}, "source": "S3 (low); assumption (high)"},
+      {"name": "cpc_google_eur", "value": {"low": 2.03, "high": 5.01}, "source": "S9"},
+      {"name": "linkedin_uk_cost_per_mql_eur", "value": {"low": 288, "high": 288}, "source": "S10"},
+      {"name": "usd_to_eur", "value": {"low": 0.92, "high": 0.92}, "source": "assumption (earlier run)"},
+      {"name": "paid_hours_per_week", "value": {"low": 3, "high": 5}, "source": "assumption"},
+      {"name": "claude_design_search_volume", "value": {"low": null, "high": null}, "source": "MISSING"}
+    ],
+    "budget": {"paid_media": 22500, "parts": [{"part": "Google Search US, Claude Design terms", "budget": 13500, "days": 59, "daily": 229}, {"part": "LinkedIn Lead Gen UK", "budget": 9000, "days": 39, "daily": 231}], "paid_hours_cost": {"low": 1800, "high": 3000}, "organic_time_cost": {"low": 24960, "high": 31200}, "currency": "EUR"},
+    "budget_flag": {"small": false, "why": "Each part is sized to its floor at the €450 ceiling; own-brand delivery is limited by search volume (MISSING), not competitor budgets; competitor activity is ad counts, not spend; visibility next to Figma on LinkedIn UK (242 ads in 30 days) is a noted risk.", "based_on": ["03-F4", "01-F2", "06-F1", "06-F4"]},
+    "overlap": {"run": "earlier internal run", "channels": "same Google Ads and LinkedIn accounts; same Claude Design keywords", "audience": "same PM audience, LinkedIn UK", "dates": "both launch 2027-01-15", "proposal": "this plan replaces it; if kept, run the earlier 14 days first and start this UK phase after 2027-01-28"},
+    "ideas_checked": {"used": ["Option 2: Claude Design terms + LinkedIn UK (condition now holds)", "Option 1: Google Claude Design terms only (as phase 1)"], "set_aside": ["LinkedIn LGF to US PMs", "Smashing", "Free plan sign-up", "Get Team plan", "Contact sales", "prototype hook", "matching Figma/Canva spend", "3-month scale budget", "retargeting message ads", "YouTube, X, Reddit, Display"]},
+    "alternative": "Google own-brand US only, €13,500 over 59 days: cleanest read of the demo funnel, passes at P50; pick it if UK consent, form handling or UK demo staffing cannot be ready by 2027-02-15.",
+    "message_why": {"text": "No competitor ad or content sells on-brand decks and one-pagers from the buyer's own design system to non-designers; one HN commenter compares Claude Design for a PM with a designer using Figma (04-F10, one comment).", "based_on": ["03-F6", "02-F8", "04-F10", "P3", "P6"]},
+    "channel_why": {"text": "Own-brand Google search (P50 €328) and LinkedIn UK (about €288) are the only channels under the €450 ceiling on their best evidence; US non-brand fails bottom-up.", "based_on": ["06-F1", "06-F2", "06-F4", "04-F5"]},
+    "channels_rejected": [
+      {"channel": "Google non-brand US", "why_not": "About €460–894 per MQL bottom-up, above €450.", "based_on": ["04-F1", "04-F5"]},
+      {"channel": "LinkedIn US", "why_not": "About €467–838 per MQL bottom-up, above €450.", "based_on": ["04-F2", "04-F5"]},
+      {"channel": "Design newsletters and sponsored articles", "why_not": "Designer audiences, no published opens or per-article reach.", "based_on": ["04-F6", "03-F7"]},
+      {"channel": "Meta", "why_not": "Excluded at Setup.", "based_on": ["S11"]},
+      {"channel": "YouTube, X, Reddit, Display", "why_not": "No cost-per-MQL data; Reddit not measured.", "based_on": ["04-F7"]}
+    ],
+    "organic": {
+      "months": 12,
+      "hours_per_week": {"low": 8, "high": 10},
+      "hours_available": {"low": 10, "high": 10, "source": "companies/anthropic/inputs.md §8"},
+      "accounts": [{"id": "company-page", "type": "company_page", "role": null, "posts_per_week": 2, "formats": ["document carousel", "short screen video"]}],
+      "seo": {"articles_per_month": 2, "keywords": [
+        {"term": "Claude Design pricing", "intent": "price", "position_now": null, "position_target": 3, "sources": ["04-F11"]},
+        {"term": "Claude Design usage limit", "intent": "informational", "position_now": null, "position_target": 3, "sources": ["04-F11"]},
+        {"term": "Claude Design vs Figma", "intent": "solution", "position_now": null, "position_target": 6, "sources": ["04-F10"]},
+        {"term": "AI pitch deck generator", "intent": "solution", "position_now": null, "position_target": 10, "sources": ["04-F7"]}
+      ]},
+      "review_points": [
+        {"month": 3, "check": "Pages indexed; pricing and usage-limit terms in top 10", "then": "Rework titles and internal links before new articles"},
+        {"month": 6, "check": "Organic demo requests and leading indicators vs expected range", "then": "Cut the post format with the lowest click rate"},
+        {"month": 9, "check": "At least one page brings demo requests", "then": "Else move article hours to company-page posts"},
+        {"month": 12, "check": "Organic total cost per MQL vs €300–450", "then": "Keep, cut or re-plan"}
+      ],
+      "leading_indicators": ["GSC impressions and clicks per target term", "returning visitors", "company-page engagement", "clicks to the demo page"],
+      "support": [
+        {"link": "paid -> organic", "how": "Search-terms report shows which Claude Design modifiers convert; next SEO articles target them", "label": "inferred", "based_on": ["06-D4"]},
+        {"link": "organic -> paid", "how": "Pricing, usage-limit and vs-Figma pages become landing pages for matching ad groups from February", "label": "inferred", "based_on": ["06-F5"]},
+        {"link": "organic -> paid", "how": "Company-page posts warm the UK PMs the LinkedIn phase targets", "label": "inferred", "based_on": ["05-F7"]},
+        {"link": "organic -> paid", "how": "Organic plus paid lowers cost per lead", "label": "claim", "based_on": ["playbook §6a"]}
+      ],
+      "split": {"paid_budget": 22500, "organic_hours_per_week": {"low": 8, "high": 10}}
+    }
+  },
+  "gaps": [
+    "[NEED: approval] ceiling €300–450 per MQL, assumption until Anthropic confirms",
+    "[NEED: decision] this plan replaces the earlier €18,000 recommendation; approve one",
+    "MISSING: US search volume for Claude Design terms",
+    "MISSING: sourced USD to EUR rate (0.92 assumed)",
+    "MISSING: UK B2B SaaS LinkedIn CPL and lead-to-MQL",
+    "MISSING: deal value and gross margin (inputs §9)",
+    "MISSING: SEO current positions; organic tools budget; personal-profile posting rights",
+    "MISSING: US privacy and UK/US advertising law; legal review of form and vs-Figma page",
+    "To create: Design-specific demo form; sales capacity for about 50–114 US requests plus UK"
+  ],
+  "sources": [
+    {"id": "S1", "title": "GrowthSpree: SaaS Google Ads Benchmarks 2026", "url": "https://www.growthspreeofficial.com/blogs/saas-google-ads-benchmarks-2026-cpc-cpl-ctr-conversion-rate-by-vertical", "published": "2026-04-01", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "SaaS Hero: 2026 LinkedIn Ads CPA benchmarks", "url": "https://www.saashero.net/strategy/2026-linkedin-ads-cpa-benchmarks/", "published": "2026-11-13", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "Prospeo: Lead to MQL conversion rate 2026", "url": "https://prospeo.io/s/lead-to-mql-conversion-rate", "published": "2026", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "SaaS Hero: B2B SaaS demo conversion benchmarks", "url": "https://www.saashero.net/uncategorized/b2b-saas-demo-conversion-benchmarks/", "published": "2026-03-10", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "First Page Sage: Google CTR by ranking position", "url": "https://firstpagesage.com/seo-blog/reports/google-click-through-rates-ctrs-by-ranking-position/", "published": "2026-09-22", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "Ahrefs: AI Overviews reduce clicks by 58%", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "Claude Design product page", "url": "https://claude.com/product/claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "Claude pricing", "url": "https://claude.com/pricing", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "Earlier run simulation", "url": null, "internal": true, "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "Earlier run media plan", "url": null, "internal": true, "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "Earlier run recommendation", "url": null, "internal": true, "published": "2026-11-28", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "Claude Design comparison and alternatives pages (UXPin and others)", "url": "https://www.uxpin.com/studio/ai/claude-design-vs-figma-vs-uxpin/", "published": "2026-04-28", "accessed": "2026-11-28"},
+    {"id": "S13", "title": "Hacker News thread on Claude Design (mirror)", "url": "https://hn.nuxt.dev/item/47832366", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S14", "title": "LinkedIn ad detail 1392207856 (Claude Design video)", "url": "https://www.linkedin.com/ad-library/detail/1392207856", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S15", "title": "AuthoredUp: how to use LinkedIn for business", "url": "https://authoredup.com/blog/how-to-use-linkedin-for-business", "published": "2026-09-08", "accessed": "2026-11-28"},
+    {"id": "S16", "title": "Public holidays January 2027", "url": "https://www.officeholidays.com/calendars/2027/01", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S17", "title": "Get started with Claude Design (help center)", "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design", "published": "undated", "accessed": "2026-11-28"}
+  ]
+}

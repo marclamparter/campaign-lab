@@ -1,0 +1,155 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-claude-design",
+  "written": "2026-11-28T21:30:00+01:00",
+  "findings": [
+    {"id": "07v-F1",
+     "text": "The live product page carries the brand file's P3, P6, P16 and P17 wording word for word.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Describe a visual and Claude builds a first version, on brand.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Import from GitHub, design files, or your local codebase", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Comment on any element, edit text directly", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Every artifact gets a link, private by default until you're ready.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P3", "P6", "P16", "P17"],
+     "section": "Claim trace"},
+    {"id": "07v-F2",
+     "text": "The April launch post lists pitch decks; the live product page does not say decks.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Pitch decks and presentations", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S2", "quote": "complete, on-brand deck in minutes", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Generating a deck is the easy part now.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F7"],
+     "section": "Claim trace"},
+    {"id": "07v-F3",
+     "text": "The live connector list names Miro, Wix and Vercel; it does not name Netlify.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Claude Design connects with Adobe, Canva, Gamma, Lovable, Miro, Replit, Vercel, and Wix", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P7"],
+     "section": "Claim trace"},
+    {"id": "07v-F4",
+     "text": "The one buyer comment does not say product managers need visuals before a designer is free.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S5", "quote": "Me and my product manager using Claude Design vs. A designer using Figma.", "quote_by": "buyer", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F10", "07-F5"],
+     "section": "Claim trace"},
+    {"id": "07v-F5",
+     "text": "The privacy policy gives the right to withdraw consent but has no section on form-submitted data or demo requests.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S6", "quote": "you have the right to withdraw your consent.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F6"],
+     "section": "Claim trace"},
+    {"id": "07v-F6",
+     "text": "The pricing page lists the Team plan at 2 to 150 seats and Claude Design on the Free plan.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "For teams of 2 to 150", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P4", "P11"],
+     "section": "Claim trace"},
+    {"id": "07v-F7",
+     "text": "One-pagers are named as an output on the help center; PPTX, Google Slides, PDF and HTML exports are named on the live page and help center.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S3", "quote": "one-pagers, and other visual work", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Export to PPTX, PDF, or HTML, hand off to Claude Code", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P7"],
+     "section": "Claim trace"},
+    {"id": "07v-F8",
+     "text": "Usage counts toward the same limits as the rest of Claude, per the help center.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S3", "quote": "Claude Design counts toward the same usage limits as the rest of Claude.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P15"],
+     "section": "Claim trace"},
+    {"id": "07v-F9",
+     "text": "The partner quote from Vercel is on the live page, labelled as a partner quote.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Designers and developers can take a first concept", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P13"],
+     "section": "Claim trace"},
+    {"id": "07v-F10",
+     "text": "Claude Design comes with every plan, Free included, per the live product page.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Claude Design, Claude Slides, and Claude Docs come with every plan, Free included.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["P4"],
+     "section": "Claim trace"},
+    {"id": "07v-F11",
+     "text": "No Figma statement is written or sourced in the vs-Figma SEO copy.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S13", "quote": "every Figma statement needs a source [NEED].", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06b-F2"],
+     "section": "Claim trace"},
+    {"id": "07v-F12",
+     "text": "The demo offer, sales contact step and UK staffing are to create and not confirmed by sales.",
+     "label": "assumption",
+     "evidence": [
+       {"source": "S13", "quote": "[NEED: sales confirms demo offer, contact step and UK demo staffing]", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-D5"],
+     "section": "Claim trace"},
+    {"id": "07v-F13",
+     "text": "LinkedIn B2B SaaS median CPC is $11.04; CPL is $193 on Lead Gen Forms and $346 on landing pages; click-to-lead 5.9%.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S7", "quote": "CPC (median, B2B SaaS) | $11.04", "quote_by": "editorial", "snippet_unverified": false},
+       {"source": "S7", "quote": "Lead Gen Forms $193 vs. landing pages $346", "quote_by": "editorial", "snippet_unverified": false},
+       {"source": "S7", "quote": "Click-to-lead conversion | 5.9%", "quote_by": "editorial", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F2"],
+     "section": "Research spot-check"},
+    {"id": "07v-F14",
+     "text": "UX Design Weekly sells a sponsored link for $500 to 35,000+ subscribers.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S8", "quote": "Sponsored links cost $500 per sponsorship.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S8", "quote": "Reach 35,000+ subscribers interested in User Experience Design.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F6"],
+     "section": "Research spot-check"},
+    {"id": "07v-F15",
+     "text": "Position 1 CTR is 3.6% with an AI answer and 22.6% without, dated 2026-09-22.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S9", "quote": "Ranking #1 is worth 84% less", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S9", "quote": "3.6% versus 22.6%", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F7"],
+     "section": "Research spot-check"},
+    {"id": "07v-F16",
+     "text": "Figma's UK office market ranks first in Europe by weekly active users (Q2 2026).",
+     "label": "observed",
+     "evidence": [
+       {"source": "S10", "quote": "UK ranking number one in Europe", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["01-F1"],
+     "section": "Research spot-check"},
+    {"id": "07v-F17",
+     "text": "The standalone claude.ai/design site stays open until 14 December 2026.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "stays open until December 14, 2026", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["05-F4", "06-F6"],
+     "section": "Research spot-check"}
+  ],
+  "decisions": ["07v-D1", "07v-D2", "07v-D3", "07v-D4", "07v-D5"]
+}

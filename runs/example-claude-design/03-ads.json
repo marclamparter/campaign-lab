@@ -1,0 +1,130 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "03-ads",
+  "agent": "ads-analyst",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T15:00:00+01:00",
+  "status": "partial",
+  "headline": "Adobe sells a 31% team bundle, Bolt targets non-developers; no ad sells on-brand output from your own design system.",
+  "report": "runs/example-claude-design/03-ads.md",
+  "evidence": "runs/example-claude-design/03-ads.evidence.json",
+  "inputs": ["01-competitors"],
+  "connections": [{"source": "HubSpot", "status": "not connected"}, {"source": "Meta", "status": "excluded as a channel"}],
+  "summary": [
+    "Adobe: Acrobat plus Adobe Express Premium team bundle, Save 31%, on LinkedIn; whole account 16,692 ads in 90 days (proxy).",
+    "Bolt.new: 147 LinkedIn ads for non-developers, PMs and agencies; CTAs Sign Up and Book a 1:1; about 300 Google US ads.",
+    "Lovable about 2K Google US ads (any time); v0.app and Google Stitch 0 Google US ads; no Stitch-owned LinkedIn ad.",
+    "Anthropic's own Claude Design: 22 LinkedIn matches in 90 days; one read ran 2026-04-17 to 2026-06-30, UK 50% of impressions.",
+    "Not measured: UK split, run length of competitor ads, 30-day new ads, Google ad text, Meta (excluded)."
+  ],
+  "key_findings": [
+    {"id": "03-F1", "text": "Adobe advertises a team bundle (Acrobat AI Assistant plus Adobe Express Premium) with a Save 31% offer on LinkedIn.", "label": "observed"},
+    {"id": "03-F2", "text": "Adobe Brand Intelligence is pitched to enterprise marketing as staying on brand across 36 languages; the nearest rival to Claude Design's on-brand message.", "label": "observed"},
+    {"id": "03-F3", "text": "Bolt.new runs 147 LinkedIn ads aimed at business owners, PMs and agencies, CTAs Sign Up and Book a 1:1, with four creatives repeated.", "label": "observed"},
+    {"id": "03-F4", "text": "Lovable has about 2K Google US ads and Bolt about 300; v0.app and Google Stitch have 0 (US, any time).", "label": "proxy"},
+    {"id": "03-F5", "text": "Anthropic ran 22 LinkedIn ads naming Claude Design in 90 days; the one detail page read targeted UK, France and Germany, not the US.", "label": "observed"},
+    {"id": "03-F6", "text": "No competitor ad found selling on-brand output from the buyer's own codebase or design system to non-designers.", "label": "inferred"},
+    {"id": "03-F7", "text": "No sponsored trade-media placement found for Claude Design competitors in one search.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "adobe_linkedin_account_ads_90d": {"value": 16692, "unit": "ads (name match)", "source": "S1", "type": "proxy"},
+    "adobe_express_us_keyword_ads_90d": {"value": 729, "unit": "ads (keyword Express, US)", "source": "S2", "type": "proxy"},
+    "bolt_linkedin_ads_90d": {"value": 147, "unit": "ads", "source": "S3", "type": "proxy"},
+    "bolt_google_us_ads": {"value": 300, "unit": "ads (~, any time)", "source": "S10", "type": "proxy"},
+    "lovable_google_us_ads": {"value": 2000, "unit": "ads (~, any time)", "source": "S8", "type": "proxy"},
+    "anthropic_claude_design_linkedin_ads_90d": {"value": 22, "unit": "ads (keyword match)", "source": "S6", "type": "proxy"}
+  },
+  "decisions": [
+    {"id": "03-D1", "decision": "Read Bolt as the bolt.new LinkedIn account and the bolt.new Google domain; StackBlitz returned no LinkedIn results.", "why": "The ads are paid for by StackBlitz, Inc. but the advertiser name is bolt.new.", "based_on": ["S3", "S4", "S10"], "alternatives": ["StackBlitz account name"]},
+    {"id": "03-D2", "decision": "Count Adobe Express ads with the keyword Express under the Adobe account, US.", "why": "Express has no own LinkedIn advertiser; Acrobat ads bundle Express Premium.", "based_on": ["S2"], "alternatives": ["Adobe whole account"]}
+  ],
+  "data": {
+    "competitors": [
+      {"name": "Figma", "segment": "Design and visual-collaboration platforms", "libraries": [
+        {"library": "LinkedIn", "country": "all", "checked": "2026-11-28", "status": "ads found", "active_ads": 3123, "new_last_30": null, "ads": [
+          {"format": "single image/video", "message": "Design and code, together on the canvas", "offer": "none", "cta": "learn more", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S17"]},
+          {"format": "event", "message": "Sydney Makeathon, 2 December 2026", "offer": "event", "cta": "register", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S17"]}]},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "ads found", "active_ads": 600, "new_last_30": null, "ads": []}],
+       "trade_media": []},
+      {"name": "Canva", "segment": "Design and visual-collaboration platforms", "libraries": [
+        {"library": "LinkedIn", "country": "all", "checked": "2026-11-28", "status": "ads found", "active_ads": null, "new_last_30": null, "ads": [
+          {"format": "document", "message": "Cut Through report, dropping December", "offer": "report", "cta": "learn more", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S18"]}]},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "ads found", "active_ads": 20000, "new_last_30": null, "ads": []}],
+       "trade_media": []},
+      {"name": "Adobe", "segment": "Design and visual-collaboration platforms", "libraries": [
+        {"library": "LinkedIn", "country": "US keyword set", "checked": "2026-11-28", "status": "ads found", "active_ads": 729, "new_last_30": null, "ads": [
+          {"format": "single image", "message": "Get Acrobat AI Assistant, Adobe Express Premium, PDF Spaces, and admin controls in one cost-effective plan.", "offer": "Save 31% team bundle", "cta": "unknown", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S2"]},
+          {"format": "thought-leader post", "message": "How Adobe stays on brand across 36 languages (Adobe Brand Intelligence)", "offer": "none", "cta": "unknown", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S1"]}]},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": []}],
+       "trade_media": []},
+      {"name": "Lovable", "segment": "AI-native prompt-to-app/UI builders", "libraries": [
+        {"library": "LinkedIn", "country": "all", "checked": "2026-11-28", "status": "ads found", "active_ads": 431, "new_last_30": null, "ads": [
+          {"format": "message ad", "message": "Teams at Zendesk, Workday, and adidas use Lovable", "offer": "quick walkthrough", "cta": "reply", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S19"]}]},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "ads found", "active_ads": 2000, "new_last_30": null, "ads": []}],
+       "trade_media": []},
+      {"name": "Google Stitch", "segment": "AI-native prompt-to-app/UI builders", "libraries": [
+        {"library": "LinkedIn", "country": "all", "checked": "2026-11-28", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": []},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": []}],
+       "trade_media": []},
+      {"name": "v0", "segment": "AI-native prompt-to-app/UI builders", "libraries": [
+        {"library": "LinkedIn", "country": "all", "checked": "2026-11-28", "status": "ads found", "active_ads": 227, "new_last_30": null, "ads": [
+          {"format": "single image", "message": "Secure every AI app you ship (Vercel for Enterprise)", "offer": "none", "cta": "learn more", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S20"]}]},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": []}],
+       "trade_media": []},
+      {"name": "Bolt", "segment": "AI-native prompt-to-app/UI builders", "libraries": [
+        {"library": "LinkedIn", "country": "all", "checked": "2026-11-28", "status": "ads found", "active_ads": 147, "new_last_30": null, "ads": [
+          {"format": "single image", "message": "Still stitching together CRMs, booking tools, and websites that don't fit how you work? Describe what you need and Bolt.new builds it.", "offer": "Start free", "cta": "Sign Up", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S3"]},
+          {"format": "single image/video", "message": "Take on more client work without adding headcount", "offer": "none", "cta": "unknown", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S3"]},
+          {"format": "single image", "message": "One flat rate. Unlimited tokens. Dedicated CSM.", "offer": "Book a 1:1", "cta": "Book a 1:1 with our team", "landing": "unknown", "first_seen": "unknown", "run_days": null, "sources": ["S3"]}]},
+        {"library": "Google", "country": "US", "checked": "2026-11-28", "status": "ads found", "active_ads": 300, "new_last_30": null, "ads": []}],
+       "trade_media": []}
+    ],
+    "anthropic_own": {"linkedin_claude_design_ads_90d": 22, "linkedin_account_ads_90d": 1209, "google_us_claude_com_ads": 2000, "detail_read": {"format": "video", "message": "Describe what you want, and Claude builds the first version.", "cta": "Learn more", "ran": "2026-04-17 to 2026-06-30", "impressions": "300k-500k", "countries": "UK 50%, France 28%, Germany 22%", "sources": ["S7"]}},
+    "openings": [
+      "No ad found selling on-brand output built from the buyer's own codebase or design system to non-designers; Adobe's brand message is enterprise-only.",
+      "Offers are thin: Adobe a 31% discount, Bolt Start free and Book a 1:1; none found offers a team demo for 2-5 seats.",
+      "Google Stitch and v0 show no Google US ads; Lovable, Canva and Figma hold the volume.",
+      "Anthropic's own Claude Design LinkedIn ad read targeted UK and EU, not the US."
+    ],
+    "reused": ["Figma, Canva, Lovable, Vercel LinkedIn ads and Figma, Canva Google counts from earlier internal run (03-ads.json)"]
+  },
+  "gaps": [
+    "Retry 2026-11-28 filled: Google UK counts Figma ~400, Canva ~5K, Lovable ~2K [S23-S25]; LinkedIn Figma UK last 30 days 242 [S26]. LinkedIn filter works as countries=GB.",
+    "MISSING: UK split on LinkedIn for Canva, Adobe, Lovable, Bolt and US 30-day counts; Google UK for Bolt. Manual: https://www.linkedin.com/ad-library/search?accountOwner=<name>&countries=GB&dateOption=last-30-days",
+    "MISSING: first-seen and run length for competitor ads (Google shows only Last shown; LinkedIn detail pages not opened); 30-day new ads.",
+    "MISSING: Google ad text (not extractable from the creative page; Google creative pages show only Last shown and format). Adobe Express not isolated on Google.",
+    "Meta excluded; sponsored trade media searched once, nothing found."
+  ],
+  "sources": [
+    {"id": "S1", "title": "LinkedIn Ad Library, Adobe", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Adobe&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "LinkedIn Ad Library, Adobe keyword Express US", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Adobe&keyword=Express&countries=US&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "LinkedIn Ad Library, Bolt.new", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Bolt.new&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "LinkedIn Ad Library, StackBlitz (no results)", "url": "https://www.linkedin.com/ad-library/search?accountOwner=StackBlitz&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "LinkedIn Ad Library, Anthropic", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Anthropic&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "LinkedIn Ad Library, Anthropic keyword Claude Design", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Anthropic&keyword=Claude%20Design&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "LinkedIn ad detail 1392207856 (Claude Design video)", "url": "https://www.linkedin.com/ad-library/detail/1392207856", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "Google Ads Transparency Center, lovable.dev US", "url": "https://adstransparency.google.com/?region=US&domain=lovable.dev", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "Google Ads Transparency Center, v0.app US", "url": "https://adstransparency.google.com/?region=US&domain=v0.app", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "Google Ads Transparency Center, bolt.new US", "url": "https://adstransparency.google.com/?region=US&domain=bolt.new", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "Google Ads Transparency Center, stitch.withgoogle.com US", "url": "https://adstransparency.google.com/?region=US&domain=stitch.withgoogle.com", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "Google Ads Transparency Center, claude.com US", "url": "https://adstransparency.google.com/?region=US&domain=claude.com", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S13", "title": "Google Ads Transparency Center, express.adobe.com US", "url": "https://adstransparency.google.com/?region=US&domain=express.adobe.com", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S14", "title": "LinkedIn Ad Library, keyword Google Stitch", "url": "https://www.linkedin.com/ad-library/search?keyword=Google%20Stitch&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S15", "title": "LinkedIn ad detail 1270780573 (Bolt job ad)", "url": "https://www.linkedin.com/ad-library/detail/1270780573", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S16", "title": "Web search: sponsored design-tool placements (no hits)", "url": "https://www.toools.design/newsletter/issues/figma-design-agent-ai-in-design-2026-motion-meditations-in-color-just-a-design-list", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S17", "title": "LinkedIn Ad Library, Figma (reused)", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Figma&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S18", "title": "LinkedIn Ad Library, Canva (reused)", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Canva&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S19", "title": "LinkedIn Ad Library, Lovable (reused)", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Lovable&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S20", "title": "LinkedIn Ad Library, Vercel (reused)", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Vercel&dateOption=last-90-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S21", "title": "Google Ads Transparency Center, figma.com US (reused)", "url": "https://adstransparency.google.com/?domain=figma.com&region=US", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S22", "title": "Google Ads Transparency Center, canva.com US (reused)", "url": "https://adstransparency.google.com/?domain=canva.com&region=US", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S23", "title": "Google Ads Transparency Center, figma.com UK", "url": "https://adstransparency.google.com/?region=GB&domain=figma.com", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S24", "title": "Google Ads Transparency Center, canva.com UK", "url": "https://adstransparency.google.com/?region=GB&domain=canva.com", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S25", "title": "Google Ads Transparency Center, lovable.dev UK", "url": "https://adstransparency.google.com/?region=GB&domain=lovable.dev", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S26", "title": "LinkedIn Ad Library, Figma, UK, last 30 days", "url": "https://www.linkedin.com/ad-library/search?accountOwner=Figma&countries=GB&dateOption=last-30-days", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S27", "title": "Google creative detail, Lovable UK", "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07702441284601905153?region=GB", "published": "undated", "accessed": "2026-11-28"}
+  ]
+}

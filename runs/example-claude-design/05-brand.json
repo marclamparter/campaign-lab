@@ -1,0 +1,160 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "05-brand",
+  "agent": "brand-auditor",
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "product": "claude-design",
+  "mode": "mixed",
+  "written": "2026-11-28T14:00:00+01:00",
+  "status": "partial",
+  "headline": "Claude Design is free in every plan with current feature proof; no adoption numbers, April-only customer proof, standalone site ends Dec 14.",
+  "report": "companies/anthropic/brand.md",
+  "evidence": "runs/example-claude-design/05-brand.evidence.json",
+  "inputs": [],
+  "connections": [{"source": "public research only", "status": "no connectors used"}],
+  "summary": [
+    "Anthropic positions as a safety-focused AI public benefit corporation; Claude Design is one plan feature among many products.",
+    "Claude Design: 'Describe a visual and Claude builds a first version, on brand.' Included in every plan, Free included.",
+    "Proof strength mixed: current feature claims now quoted word for word; only customer outcome is April 2026 and vendor-quoted.",
+    "Standalone claude.ai/design closes 2026-12-14, before the 2027-01-15 launch; Design stays in chat, Claude Code and Artifacts.",
+    "17 offers listed (separate rows for plans on one page); X and LinkedIn read; YouTube and Reddit not measured."
+  ],
+  "key_findings": [
+    {"id": "05-F1", "text": "Mission: responsible development and maintenance of advanced AI for the long-term benefit of humanity.", "label": "observed"},
+    {"id": "05-F2", "text": "Claude Design comes with every plan, Free included; Enterprise on by default except HIPAA and ZDR orgs.", "label": "observed"},
+    {"id": "05-F3", "text": "Customer outcome proof (2 prompts instead of 20+) dates from 2026-04-17 and is vendor-quoted; partner quotes on the product page are undated.", "label": "observed"},
+    {"id": "05-F4", "text": "Standalone claude.ai/design stays open until December 14, 2026.", "label": "observed"},
+    {"id": "05-F5", "text": "No Claude Design item in the newsroom since April; Design is not a lead story in the last 90 days.", "label": "observed"},
+    {"id": "05-F6", "text": "Competitor line filled from the earlier run's list (Figma, Canva; Lovable, v0, Google Stitch) because this run's file was not ready; Canva, Miro, Wix, Vercel are also integration partners.", "label": "inferred"},
+    {"id": "05-F7", "text": "X last post Nov 23, LinkedIn showcase 4.3M followers; YouTube and Reddit not measured.", "label": "observed"},
+    {"id": "05-F8", "text": "Design usage now counts toward normal plan limits (separate weekly allowance removed); no free trial listed outside sales-assisted Enterprise.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "linkedin_followers": {"value": 4300000, "unit": "followers", "source": "S12", "type": "observed"},
+    "github_public_repos": {"value": 118, "unit": "repos", "source": "S7", "type": "observed"},
+    "github_followers": {"value": 102000, "unit": "followers", "source": "S7", "type": "observed"},
+    "offers_found": {"value": 17, "unit": "offers", "source": "S4, S5, S9, S10", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "05-D1", "decision": "Rate Claude Design proof strength mixed.", "why": "Feature and plan claims are current and quoted from live pages, but the only customer outcome is April 2026 and vendor-quoted, and there are no adoption numbers.", "based_on": ["05-F2", "05-F3"], "alternatives": ["strong"]},
+    {"id": "05-D2", "decision": "Use the earlier run's competitor list for the competitor line, status done.", "why": "This run's 01-competitors.json did not exist when writing; the earlier run's list is dated 2026-11-28 and named in the line.", "based_on": ["05-F6"], "alternatives": ["pending"]},
+    {"id": "05-D3", "decision": "Move the admin-lock claim out of P6 into P19, unclear.", "why": "The product page text read this run does not state it word for word.", "based_on": ["05-F2"], "alternatives": ["keep in P6"]}
+  ],
+  "data": {
+    "brand_file": "companies/anthropic/brand.md",
+    "industry": {"value": "AI research and software (frontier AI models and Claude apps)", "source": "S1, S2"},
+    "positioning": "A public benefit corporation building reliable, interpretable, steerable frontier AI for the long-term benefit of humanity.",
+    "flagships": [{"product": "claude-design", "name": "Claude Design", "why": "The run's product, named at Setup; launched as an Anthropic Labs product on 2026-04-17; the only product in the Products table. Other Claude product lines exist but are not audited.", "source": "S3"}],
+    "products": [
+      {"product": "claude-design", "name": "Claude Design", "category": "AI design tool (S4, S9)",
+       "positioning": "For designers and non-designers who need visuals: \"Describe a visual and Claude builds a first version, on brand.\"",
+       "usp": "Builds with your real components from your own codebase or design files and hands off to the tools you use, including Claude Code.",
+       "usp_label": "inferred",
+       "vs_competitors": {"text": "Design and visual-collaboration platforms (Figma, Canva, Adobe): established design suites that added prompt-based AI, while Claude Design starts from a prompt and your own codebase or design files (P3, P6) and hands off to Claude Code, Canva, Miro, Wix and Vercel (P7); Figma is the named incumbent, Canva targets marketers and is an export partner, Adobe Express AI Assistant (beta) targets marketing teams with brand kit and Brand Check and connects to Claude, so position as complementary. AI-native prompt-to-app/UI builders (Lovable, Google Stitch, v0, Bolt): overlap on prompt-to-UI; Stitch is the closest product overlap, Lovable targets non-technical founders shipping apps, v0 is stronger with developers, Bolt Slides overlaps the slides job. Inferred; no claim about a competitor beyond the scout's findings.", "segment": "Design and visual-collaboration platforms; AI-native prompt-to-app/UI builders", "label": "inferred", "based_on": ["01-competitors (runs/example-claude-design, 2026-11-28): Figma, Canva, Adobe, Lovable, Google Stitch, v0, Bolt"], "status": "done"},
+       "audience": "Designers, developers, founders, product managers, marketers, account executives; individuals (Free) to Team (2-150 seats) and Enterprise.",
+       "core_messages": [
+         {"message": "Describe a visual and get an on-brand first version", "proof_points": ["P3"]},
+         {"message": "Build with your real components from GitHub, design files or your codebase", "proof_points": ["P6"]},
+         {"message": "Refine by comment, text edit or sliders", "proof_points": ["P16"]},
+         {"message": "Share by private link; export to PDF, PPTX, Google Slides, HTML; send to Canva, Miro, Wix, Vercel; hand off to Claude Code", "proof_points": ["P17", "P7"]},
+         {"message": "Included in every plan, Free included; counts toward normal usage limits", "proof_points": ["P4", "P15"]},
+         {"message": "Partners: concept to polished interface; fewer prompts to a finished page", "proof_points": ["P13", "P14", "P9"]}
+       ],
+       "proof_strength": "mixed",
+       "proof_note": "Mixed: feature and plan claims are current, but the only customer outcome is April 2026 and vendor-quoted, there are no adoption numbers, and the standalone site closes 2026-12-14.",
+       "last_checked": "2026-11-28"}
+    ],
+    "proof_points": [
+      {"id": "P1", "product": "all", "claim": "Mission", "quote": "Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.", "status": "current", "sources": ["S2"]},
+      {"id": "P2", "product": "claude-design", "claim": "Launched as a research preview", "quote": "available in research preview for Claude Pro, Max, Team, and Enterprise subscribers", "status": "dated", "sources": ["S3"]},
+      {"id": "P3", "product": "claude-design", "claim": "Describe a visual, get a first version, on brand", "quote": "Describe a visual and Claude builds a first version, on brand.", "status": "current", "sources": ["S4"]},
+      {"id": "P4", "product": "claude-design", "claim": "Included in every plan, Free included", "quote": "Claude Design, Claude Slides, and Claude Docs come with every plan, Free included.", "status": "current", "sources": ["S4", "S5"]},
+      {"id": "P5", "product": "claude-design", "claim": "Enterprise on by default except HIPAA and ZDR orgs", "quote": "Claude Design, Claude Slides, and Claude Docs are on by default", "status": "current", "sources": ["S4", "S9"]},
+      {"id": "P6", "product": "claude-design", "claim": "Builds with your real components from your code and files", "quote": "Import from GitHub, design files, or your local codebase so Claude can build with your real components.", "status": "current", "sources": ["S4"]},
+      {"id": "P7", "product": "claude-design", "claim": "Export and hand-off options", "quote": "Send to other tools, including Canva, Miro, Wix, Vercel, Netlify, and others", "status": "current", "sources": ["S4", "S9"]},
+      {"id": "P8", "product": "claude-design", "claim": "Standalone claude.ai/design closes 2026-12-14", "quote": "stays open until December 14, 2026", "status": "current", "sources": ["S4"]},
+      {"id": "P9", "product": "claude-design", "claim": "Customer (Senior Product Designer): 2 prompts instead of 20+", "quote": "Our most complex pages, which took 20+ prompts to recreate in other tools, only required 2 prompts in Claude Design.", "status": "dated", "sources": ["S3"]},
+      {"id": "P10", "product": "claude-design", "claim": "Customer (Co-Founder and CEO, Canva)", "quote": "bringing Canva to wherever ideas begin", "status": "dated", "sources": ["S3"]},
+      {"id": "P11", "product": "all", "claim": "Plan prices: Free $0; Pro $17 annual/$20 monthly; Max $100; Ultra $200; Team standard seat $20 annual/$25 monthly; Enterprise US$20/seat/month annual, 20-seat minimum plus usage", "quote": "US$20/seat/month billed annually", "status": "current", "sources": ["S5"]},
+      {"id": "P12", "product": "all", "claim": "GitHub anthropics: 118 repos, 102k followers", "quote": "Followers 102k; Public repositories 118", "status": "current", "sources": ["S7"]},
+      {"id": "P13", "product": "claude-design", "claim": "Partner (Chief of Software, Vercel)", "quote": "Designers and developers can take a first concept all the way to a polished, on-brand interface", "status": "current", "sources": ["S4"]},
+      {"id": "P14", "product": "claude-design", "claim": "Partner (Chief Product and Technology Officer, Miro)", "quote": "Connecting with Claude Design means a concept can land on that canvas early", "status": "current", "sources": ["S4"]},
+      {"id": "P15", "product": "claude-design", "claim": "Usage counts toward normal plan limits", "quote": "Claude Design counts toward the same usage limits as the rest of Claude.", "status": "current", "sources": ["S9"]},
+      {"id": "P16", "product": "claude-design", "claim": "Refine by comment, text, sliders", "quote": "Comment on any element, edit text directly, or use the adjustment sliders Claude creates to tune spacing and color.", "status": "current", "sources": ["S4"]},
+      {"id": "P17", "product": "claude-design", "claim": "Share by private link", "quote": "Every artifact gets a link, private by default until you're ready.", "status": "current", "sources": ["S4"]},
+      {"id": "P18", "product": "all", "claim": "LinkedIn showcase page reach", "quote": "4.3M followers", "status": "current", "sources": ["S12"]},
+      {"id": "P19", "product": "claude-design", "claim": "Admin lock of one design system for a team", "quote": "not re-read this run", "status": "unclear", "sources": ["S4"]}
+    ],
+    "tone": {"address": "informal (you)", "traits": ["short plain sentences, imperative CTAs", "earnest, mission-driven on company pages", "factual 'Introducing ...' headlines", "no hype superlatives, no competitor naming, no emoji seen"]},
+    "ctas": ["Try Claude", "Start designing", "Get Team plan", "Get Enterprise plan", "Chat about your plan", "Contact sales", "Import to Claude", "Download apps", "Browse marketplace", "Migrate team design systems"],
+    "audiences": ["designers", "designers and developers", "founders, product managers, marketers, account executives", "developers", "Team (2-150 seats) and Enterprise buyers", "education, nonprofits, government, financial services, healthcare"],
+    "offers": [
+      {"offer": "Claude Design on the Free plan (self-serve start)", "type": "free plan", "product": "claude-design", "link": "https://claude.ai/login?plan=free", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Pro plan ($17/month annual, includes Claude Design)", "type": "plan", "product": "claude-design", "link": "https://claude.ai/login?plan=pro", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Max plan ($100/month, includes Claude Design)", "type": "plan", "product": "claude-design", "link": "https://claude.ai/login?plan=max", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Ultra plan ($200/month, includes Claude Design)", "type": "plan", "product": "claude-design", "link": "https://claude.ai/upgrade/max?plan=max_20x", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Team plan, 2-150 seats (Get Team plan)", "type": "plan", "product": "claude-design", "link": "https://claude.ai/upgrade?initialPlanType=team", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Enterprise plan, self-serve (Get Enterprise plan)", "type": "plan", "product": "claude-design", "link": "https://claude.ai/create/enterprise", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Contact sales (Enterprise, sales-assisted, trials listed)", "type": "consultation", "product": "all", "link": "https://claude.com/contact-sales", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Chat about your plan (account advisor)", "type": "consultation", "product": "all", "link": "https://claude.ai/account-advisor", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S5"]},
+      {"offer": "Start designing (Claude Design product page CTA)", "type": "product access", "product": "claude-design", "link": "https://claude.ai/artifacts", "gated": true, "last_seen": "2026-11-28", "status": "current", "sources": ["S4"]},
+      {"offer": "Help Center: Get started with Claude Design", "type": "docs", "product": "claude-design", "link": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design", "gated": false, "last_seen": "2026-11-28", "status": "current", "sources": ["S4", "S9"]},
+      {"offer": "Help Center: Set up your design system in Claude Design", "type": "docs", "product": "claude-design", "link": "https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design", "gated": false, "last_seen": "2026-11-28", "status": "current", "sources": ["S4"]},
+      {"offer": "Help Center: Claude Design admin guide for Team and Enterprise", "type": "docs", "product": "claude-design", "link": "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans", "gated": false, "last_seen": "2026-11-28", "status": "current", "sources": ["S3"]},
+      {"offer": "Virtual Claude Workshop (Claude apps), recurring webinar", "type": "webinar", "product": "all", "link": "https://claude.com/resources/webinars/recurring-virtual-claude-workshop", "gated": null, "last_seen": "2026-11-28", "status": "current", "sources": ["S10"]},
+      {"offer": "Claude Rearview Roadmap Review: November 2026 (on demand)", "type": "webinar", "product": "all", "link": "https://claude.com/resources/webinars/claude-rearview-roadmap-review-november-2026", "gated": null, "last_seen": "2026-11-28", "status": "current", "sources": ["S10"]},
+      {"offer": "Canva connector in the marketplace", "type": "integration", "product": "claude-design", "link": "https://claude.com/marketplace/connectors/canva", "gated": false, "last_seen": "2026-11-28", "status": "current", "sources": ["S4"]},
+      {"offer": "Claude Academy tutorials", "type": "training", "product": "all", "link": "https://academy.claude.com/tutorials", "gated": null, "last_seen": "2026-11-28", "status": "current", "sources": ["S4"]},
+      {"offer": "Import to Claude (move memory from another assistant)", "type": "migration", "product": "all", "link": "https://claude.com/import-memory", "gated": null, "last_seen": "2026-11-28", "status": "current", "sources": ["S4"]}
+    ],
+    "offers_status": "partial",
+    "channels": [
+      {"channel": "Website and newsroom", "active": true, "last_post": "2026-11-20", "sources": ["S6"]},
+      {"channel": "Help center", "active": true, "last_post": "undated", "sources": ["S9"]},
+      {"channel": "Webinars", "active": true, "last_post": "next: 2026-12-03", "sources": ["S10"]},
+      {"channel": "X (@claudeai)", "active": true, "last_post": "2026-11-23", "sources": ["S11"]},
+      {"channel": "LinkedIn (Claude showcase page)", "active": true, "last_post": "about 2026-11-27 (repost, 1 day old)", "sources": ["S12"]},
+      {"channel": "GitHub (anthropics)", "active": true, "last_post": "2026-11-28", "sources": ["S7"]},
+      {"channel": "Hugging Face (anthropic)", "active": true, "last_post": "2026-10-20 (dataset; 0 public models)", "sources": ["S13"]},
+      {"channel": "YouTube", "active": null, "last_post": "not measured (no readable text)", "sources": ["S14"]},
+      {"channel": "Reddit", "active": null, "last_post": "not measured (blocked for agents)", "sources": []}
+    ],
+    "reused": ["earlier internal run (05-brand.json) (2026-11-28): sources S1, S6 (newsroom list re-read), S7, S8; competitor segments and names from earlier internal run (01-competitors.json)"],
+    "changes": [
+      "Proof quotes replaced with word-for-word quotes (P1, P3-P10).",
+      "P3 wording changed on the live page; P5 upgraded to current; P6 narrowed, admin lock moved to P19 unclear; P10 rewritten to exact quote.",
+      "New proof points P13-P19; offers grown from 6 to 17; X, LinkedIn showcase, Hugging Face and webinars measured; competitor line filled from the earlier run's list."
+    ],
+    "inconsistencies": [
+      "Enterprise default: off (S3, April) vs on except HIPAA/ZDR (S4, S9); use the later pages.",
+      "Research preview (S3) vs plain plan feature (S4, S5).",
+      "Start link: claude.com/product/design (S3) vs claude.ai/artifacts (S4) vs artifact template (S9).",
+      "Usage: draws on subscription limits with extra usage (S3) vs shared limits, separate weekly allowance removed (S9).",
+      "Standalone claude.ai/design closes 2026-12-14, before the 2027-01-15 launch."
+    ]
+  },
+  "gaps": [
+    "MISSING: YouTube activity (no readable text) and Reddit (blocked); Instagram and Threads not checked",
+    "MISSING: this run's 01-competitors.json was not ready; competitor line uses the earlier run's list (2026-11-28)",
+    "MISSING: Claude Design adoption numbers, extra-usage price, dated current customer proof",
+    "MISSING: admin lock of a design system not re-read (P19)",
+    "MISSING: 90-day posting rhythm on X and LinkedIn (only newest posts visible)"
+  ],
+  "sources": [
+    {"id": "S1", "title": "Anthropic home", "url": "https://www.anthropic.com/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S2", "title": "Anthropic company page", "url": "https://www.anthropic.com/company", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S3", "title": "Introducing Claude Design by Anthropic Labs", "url": "https://www.anthropic.com/news/claude-design-anthropic-labs", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S4", "title": "Claude Design product page", "url": "https://claude.com/product/claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S5", "title": "Claude pricing", "url": "https://claude.com/pricing", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S6", "title": "Anthropic newsroom", "url": "https://www.anthropic.com/news", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S7", "title": "GitHub anthropics", "url": "https://github.com/anthropics", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S8", "title": "TechCrunch: Anthropic launches Claude Design (snippet only, unverified)", "url": "https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/", "published": "2026-04-17", "accessed": "2026-11-28"},
+    {"id": "S9", "title": "Get started with Claude Design (help center)", "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S10", "title": "Claude webinars", "url": "https://claude.com/resources/webinars", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S11", "title": "Claude on X", "url": "https://x.com/claudeai", "published": "2026-11-23", "accessed": "2026-11-28"},
+    {"id": "S12", "title": "Claude on LinkedIn (showcase page)", "url": "https://www.linkedin.com/showcase/claude/", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S13", "title": "Anthropic on Hugging Face", "url": "https://huggingface.co/anthropic", "published": "undated", "accessed": "2026-11-28"},
+    {"id": "S14", "title": "Anthropic on YouTube", "url": "https://www.youtube.com/@anthropic-ai", "published": "undated", "accessed": "2026-11-28"}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "run": "runs/example-claude-design",
+  "company": "anthropic",
+  "company_from": "state.json",
+  "inputs": "companies/anthropic/inputs.md",
+  "date": "2026-11-28",
+  "dry_run": false,
+  "notes": [
+    "05-brand.json not complete: no offers marked 'not found'"
+  ],
+  "section_6": {
+    "added": 17,
+    "updated": 0,
+    "not_found": 0,
+    "kept_confirmed": 0,
+    "skipped": 0
+  },
+  "section_7": {
+    "added": 2,
+    "updated": 2,
+    "kept_confirmed": 0,
+    "skipped": 0
+  },
+  "changed": true
+}
