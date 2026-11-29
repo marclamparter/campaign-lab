@@ -1,0 +1,14 @@
+{
+  "name": "campaign-lab",
+  "description": "Campaign Lab: a B2B campaign simulator plugin for Claude Code.",
+  "owner": {
+    "name": "marclamparter"
+  },
+  "plugins": [
+    {
+      "name": "campaign-lab",
+      "source": "./plugins/campaign-lab",
+      "description": "B2B campaign simulator: research, strategy, copy and a Monte Carlo simulation, with four human checkpoints."
+    }
+  ]
+}

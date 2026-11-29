@@ -1,0 +1,344 @@
+/* Campaign Lab front page v7 (from dashboard/mockups/app-v7.html): key-metric grid, recommendation
+   card, "Run in Claude Code" copy button and the console (demo questions only, not connected yet; plugin mode: the console only copies /campaign-lab:run).
+   Loaded after v4.js; reads the picked run's rows through runData (v4.js, the cl_run column).
+   One-writer form: what the data decides is drawn into data-draw elements; elsewhere this file only
+   listens and sets hidden / class / disabled / value. */
+(function () {
+  function unnest(v) {
+    if (typeof v === "string" && /^[\[{]/.test(v)) { try { return JSON.parse(v); } catch (e) { return v; } }
+    return v;
+  }
+  function rows(id) {
+    var d = window.runData(id);
+    if (d.status !== "ok") return [];
+    var list = Array.isArray(d.data) ? d.data : [d.data];
+    return list.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { o[k] = unnest(r[k]); }); return o; });
+  }
+  function front() { return rows("front")[0] || {}; }
+  function lab() { return rows("lab")[0] || {}; }
+  function cap(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1); }
+  /* A metric's name as playbook §2a spells it (via the lab map), first letter capitalised. */
+  function metric(name) {
+    var all = [].concat.apply([], (lab().metric_groups || []).map(function (g) { return g.metrics || []; }));
+    var m = all.filter(function (x) { return String(x.name).toLowerCase() === name.toLowerCase(); })[0];
+    return cap(m ? m.name : name);
+  }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var eur = function (v) { return v == null ? "—" : "€" + Math.round(v).toLocaleString("en-US"); };
+  var num = function (v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); };
+
+  /* Key metrics (3 columns x 2 rows, Chance included); more than 6: a More button. */
+  dash.draw("v7-basis", function (el) {  // mixed runs: every number is paid media; one note for paid + organic
+    var o = rows("sim_options").filter(function (x) { return x.chosen && x.variant === "main"; })[0] || {};
+    el.textContent = o.basis && o.combined_cost_per_mql_p50 != null ? " · Paid media + organic: " + eur(o.combined_cost_per_mql_p50) + "/MQL" : "";
+  });
+  dash.draw("v7-metrics", function (host) {
+    var f = front(), o = rows("sim_options").filter(function (x) { return x.chosen && x.variant === "main"; })[0] || {};
+    var M = f.goal === "awareness" ? [
+      [metric("reach"), f.reach_p10, f.reach_p50, f.reach_p90, num],
+      [metric("new visitors"), f.new_visitors_p10, f.new_visitors_p50, f.new_visitors_p90, num],
+      [metric("cost per new visitor"), f.cost_per_new_visitor_p10, f.cost_per_new_visitor_p50, f.cost_per_new_visitor_p90, eur, true]
+    ] : [
+      [metric("MQLs"), f.mql_p10, f.mql_p50, f.mql_p90, num],
+      [metric("cost per MQL"), f.cost_per_mql_p10, f.cost_per_mql_p50, f.cost_per_mql_p90, eur, true],
+      [metric("leads"), o.leads_p10, o.leads_p50, o.leads_p90, num],
+      [metric("cost per lead"), o.cpl_p10, o.cpl_p50, o.cpl_p90, eur]
+    ];
+    var cells = M.map(function (m) {
+      return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v' + (m[5] ? " accent" : "") + '">' + m[4](m[2]) +
+             '</span><span class="s">' + m[4](m[1]) + '–' + m[4](m[3]) + '</span></div>';
+    });
+    cells.push(f.prob_under_ceiling_pct != null
+      ? '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v">' + f.prob_under_ceiling_pct + '%</span><span class="s">of runs ≤ ' + eur(f.ceiling_value) + ' per MQL</span></div>'
+      : '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v muted">—</span><span class="s">none for awareness</span></div>');
+    if (cells.length > 6) {
+      cells = cells.slice(0, 5).concat(cells.slice(5).map(function (c) { return c.replace('class="v6-cell"', 'class="v6-cell" data-extra'); }));
+      cells.push('<button type="button" class="v6-pill more" aria-expanded="false">More (' + (cells.length - 5) + ')</button>');
+    }
+    host.classList.remove("open");
+    host.innerHTML = cells.join("");
+    var more = host.querySelector(".more");
+    if (more) more.onclick = function () {
+      var on = host.classList.toggle("open");
+      more.setAttribute("aria-expanded", on);
+      more.textContent = on ? "Less" : "More (" + host.querySelectorAll("[data-extra]").length + ")";
+    };
+  });
+
+  /* Header: key metric (the main one, "+N more" from Setup's list, all on hover) and the budget's source note. */
+  dash.draw("v7-metric", function (inp) {
+    var f = front(), main = (lab().main_metric || {})[f.goal === "awareness" ? "awareness" : "growth"] || "", all = f.metrics || [];
+    var more = all.filter(function (m) { return String(m).toLowerCase() !== main.toLowerCase(); });
+    inp.value = main + (more.length ? " +" + more.length + " more" : "");
+    inp.title = more.length ? [main].concat(more).join(", ") : main;
+  });
+  dash.draw("v8-mix", function (el) {  // the media plan's budget split per channel and the sponsored sites it picked
+    var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "MISSING" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };
+    var split = (m.split || []).map(function (s) { return "<li><b>" + esc(s.channel) + "</b>: " + money(s.budget) + (s.share != null ? " (" + Math.round(s.share * 100) + "%)" : "") + (s.why ? " · " + esc(s.why) : "") + "</li>"; });
+    var sites = (m.sites || []).map(function (s) {
+      return "<li><b>" + esc(s.site) + "</b>: " + money(s.price, s.currency) + " per article · reach " + (s.reach == null ? "MISSING" : Math.round(s.reach).toLocaleString("en-US") + (s.reach_basis ? " " + esc(s.reach_basis) : "")) + (s.why ? " · " + esc(s.why) : "") + "</li>";
+    });
+    el.innerHTML = (split.length ? "<p>Budget split</p><ul>" + split.join("") + "</ul>" : "") + (sites.length ? "<p>Sponsored sites</p><ul>" + sites.join("") + "</ul>" : "") || "—";
+  });
+  dash.draw("v7-connected", function (inp) {  // what this run is connected to, and what fell back to public research
+    var c = (front().connected || []).join(" · "), box = inp.closest("label");
+    inp.value = c; inp.title = c; if (box) box.classList.toggle("v8-empty", !c);
+  });
+  dash.draw("v7-custom", function (inp) {  // what the user added at Setup that fits no other field; hidden when empty
+    var c = (front().custom || []).join(" · "), box = inp.closest("label");
+    inp.value = c; inp.title = c; if (box) box.classList.toggle("v8-empty", !c);
+  });
+  dash.draw("v7-region", function (inp) {  // Setup region; hidden for runs without one
+    var r = front().region || "", box = inp.closest("label");
+    inp.value = r; inp.title = r; if (box) box.classList.toggle("v8-empty", !r);
+  });
+  dash.draw("v7-region-src", function (el) { var s = front().region_source; el.textContent = s ? "(" + s + ")" : ""; });
+  dash.draw("v7-audience", function (inp) { var a = front().audience_short || front().audience || ""; inp.value = a; inp.title = a; });  // region shown in its own field  // full text on hover
+  dash.draw("v7-budget-src", function (el) {
+    var f = front(), a = f.budget_source, b = f.max_cost_source;
+    el.textContent = !a ? "" : "(" + a + (b && b !== a ? " · max: " + b : "") + ")";
+  });
+
+  /* Recommendation card: labelled parts in plain words. */
+  dash.draw("v7-parts", function (host) {
+    var f = front(), cal = rows("v3_calendar")[0] || {};
+    var about = function (v) { var p = Math.pow(10, Math.max(0, String(Math.round(v)).length - 3)); return (Math.round(v / p) * p).toLocaleString("en-US"); };
+    var plain = function (t) { return String(t || "").replace(/^Existing\s+/i, "").split(/\s+\(|,/)[0]; };
+    var aw = f.goal === "awareness";
+    // Channel and Format: only the strategist's fields (front.channels / front.formats), never guessed
+    var platform = (f.channels || []).join(" + ") || "MISSING", format = (f.formats || []).join(" + ") || "MISSING";
+    var parts = [
+      // a channel mix (e.g. LinkedIn + Sponsored articles): "more" opens the sites, prices and budget split
+      ["Channel", f.channel_mix ? "<span class=\"v7-clamp\" title=\"" + esc(platform) + "\">" + esc(platform) + "</span><button type=\"button\" class=\"v7-more\" popovertarget=\"pop-mix\">more</button>" : esc(platform)],
+      ["Format", esc(format)],
+      // a long offer stops at 3 lines (full text on hover), so the card never pushes into the timeline
+      ["Offer", "<span class=\"v7-clamp v7-clamp3\" title=\"" + esc(plain(f.offer)) + "\">" + esc(plain(f.offer)) + "</span>"],
+      ["Duration", esc(f.days) + " live days" + (cal.pause_from ? ", holiday pause" : "")],
+      ["Total budget", eur(f.budget_total)],
+      // the 3-month scale budget (media planner), only when the run has one
+      f.scale_high ? ["Scale budget", (f.scale_low !== f.scale_high ? eur(f.scale_low) + "–" : "") + eur(f.scale_high) + " over " + esc(f.scale_months || 3) + " months if the test passes"] : null,
+      ["Expected", aw ? "about " + about(f.reach_p50) + " reached, " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"
+                      : "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each"],
+      ["Confidence", aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors"
+                        : f.prob_under_ceiling_pct == null ? "–" : "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + " per MQL"]
+    ].filter(Boolean);
+    // Copy, any format: its first line (the lead piece's headline, market version first); "more" opens all of it.
+    // Then one field per other kind of copy (SEO, ...), same style: its first line and "more" for that kind.
+    var st = rows("story").filter(function (x) { return x.key === "copy"; })[0] || {}, names = lab().copy_groups || {};
+    var line = function (ld) { ld = ld || {}; return String(ld.second || ld.main || "").split("\n").join(", "); };
+    var field = function (label, text, group, quote) {
+      return [label, "<span class=\"v7-clamp\" title=\"" + esc(text) + "\">" + (quote ? "“" + esc(text) + "”" : esc(text)) + "</span>" +
+                     "<button type=\"button\" class=\"v7-more\" data-group=\"" + esc(group || "") + "\">more</button>"];
+    };
+    var copyParts = [];
+    if (line(st.lead)) copyParts.push(field(names.ads || "", line(st.lead), "", true));
+    else if (st.no_copy) copyParts.push([names.ads || "", "not part of this run"]);
+    (st.groups || []).forEach(function (g) { if (line(g.lead)) copyParts.push(field(g.label, line(g.lead), g.key, false)); });
+    parts.splice.apply(parts, [3, 0].concat(copyParts));
+    var extras = copyParts.length > 1, row2 = parts.findIndex(function (p) { return p[0] === "Duration"; });
+    // extras take a second row (Duration onwards) on the same equal columns as the first; the last two
+    // fields there (Expected, Confidence) take a second column where the first row leaves room
+    var cols = extras ? row2 : 0, rest = parts.length - row2, wide = Math.max(0, Math.min(2, cols - rest));
+    host.classList.toggle("v8-extras", extras);
+    host.style.setProperty("--v8-cols", cols || 1);
+    host.innerHTML = parts.map(function (p, i) {
+      var span = extras && i >= parts.length - wide ? " style=\"grid-column: span 2\"" : "";
+      return "<div data-k=\"" + esc(p[0]) + "\"" + (extras && i === row2 ? " class=\"v8-row2\"" : "") + span + "><dt>" + esc(p[0]) + "</dt><dd>" + p[1] + "</dd></div>";
+    }).join("");
+    host.querySelectorAll(".v7-more:not([popovertarget])").forEach(function (b) {
+      b.onclick = function () { if (window.openCopy) window.openCopy(b.getAttribute("data-group") || null); };
+    });
+  });
+
+  dash.onData(function () {
+    var f = front();
+    setTimeout(lockTicks, 0);
+  });
+
+  /* "Run in Claude Code": copy button (its three words are in the HTML) */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    function show(s) { b.querySelectorAll("[data-copy-state]").forEach(function (x) { x.hidden = x.getAttribute("data-copy-state") !== s; }); }
+    b.addEventListener("click", function () {
+      if (!navigator.clipboard) return show("fail");
+      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () { show("done"); setTimeout(function () { show("idle"); }, 1400); },
+                                                                     function () { show("fail"); });
+    });
+  });
+
+  /* Plugin mode (lab map "dashboard": mode "plugin"): the console only holds /campaign-lab:run. "Run in Claude Code",
+     the copy icon and the send arrow (or Enter) all copy it and say so; the Setup demo never opens. These listeners run
+     first (capture phase) and stop the click or submit, so the app-mode code below stays as it is. Mode "app": unchanged. */
+  var RUN = "/campaign-lab:run", plugin = false, said;
+  function note(html) { document.querySelectorAll(".co-note").forEach(function (n) { n.innerHTML = html; }); }
+  function noteText() {
+    var d = lab().dashboard || {};
+    return (d.install_url ? 'Needs the plugin: <a href="' + esc(d.install_url) + '" target="_blank" rel="noopener">Install</a> · ' : "") +
+      "During a run, Claude Code pauses at checkpoints. To change something, choose Other and type it.";
+  }
+  function copyRun(btn) {
+    function say(ok) {
+      var msg = ok ? "Copied, paste it in Claude Code" : "Select /campaign-lab:run and copy it";
+      note('<span class="co-said">' + esc(msg) + "</span>");
+      if (btn && btn.id === "open-howto") { if (!btn.__label) btn.__label = btn.textContent; btn.textContent = msg; }
+      clearTimeout(said);
+      said = setTimeout(function () {
+        note(noteText());
+        var h = document.getElementById("open-howto"); if (h && h.__label) h.textContent = h.__label;
+      }, 2200);
+    }
+    if (!navigator.clipboard) return say(false);
+    var settled = false, slow = setTimeout(function () { settled = true; say(false); }, 800);  // a blocked clipboard may never answer
+    navigator.clipboard.writeText(RUN).then(function () { if (!settled) { clearTimeout(slow); say(true); } },
+                                            function () { if (!settled) { clearTimeout(slow); say(false); } });
+  }
+  dash.draw("v7-note", function (el) {
+    plugin = ((lab().dashboard || {}).mode || "plugin") === "plugin";
+    document.querySelectorAll("#co-copy").forEach(function (b) { b.hidden = !plugin; });
+    document.querySelectorAll("#co-text").forEach(function (t) { if (plugin) { t.value = RUN; t.readOnly = true; } });
+    if (plugin) el.innerHTML = noteText();
+  });
+  document.addEventListener("click", function (e) {
+    var b = plugin && e.target.closest && e.target.closest("#open-howto, #co-copy, #co-send");
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation(); copyRun(b);
+  }, true);
+  document.addEventListener("submit", function (e) {
+    if (!plugin || !e.target.closest || !e.target.closest("#co-form")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); copyRun();
+  }, true);
+
+  /* Console: the Setup screens from the lab map in skills/run/SKILL.md, as a demo
+     (metrics per campaign type from playbook.md §2a, max-cost caps from the lab map). Nothing is sent. */
+  function typeAt() {  // "screen:question" of the campaign type question (its options are the types)
+    var S = lab().setup || [], k = null;
+    S.forEach(function (s, i) { s.forEach(function (q, j) { if ((q.options || []).some(function (o) { return o.each === "types"; })) k = k || i + ":" + j; }); });
+    return k;
+  }
+  function type() {  // the picked type; Other (or nothing) keeps the first type's lists
+    var T = lab().types || [], a = ans[typeAt()];
+    return (a && T[a.pick.indexOf(true)]) || T[0] || { name: "", suggested: [], more: [], caps: [] };
+  }
+  function screens() {
+    var f = front(), L = lab(), tp = type(), rs = L.run_sizes || {};
+    var all = (dash.data("front").data || []).map(function (r) { return r.product_name; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).slice(0, 2);
+    var vals = { company: f.company || "MISSING", company_option: f.example ? "Example: " + (f.company_name || f.company) : "Last run: " + (f.company || "MISSING"), type: tp.name, suggested: (tp.suggested || []).join(", "), groups: L.groups_text || "",
+                 revenue_note: f.breakeven_status === "confirmed" ? "" : (L.revenue_note || ""), result: tp.result || "",
+                 cap1: (tp.caps || [])[0] || "", cap2: (tp.caps || [])[1] || "", quick_runs: rs.quick || "", full_runs: rs.full || "" };
+    function fill(s) { return s == null ? s : String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in vals ? vals[k] : m; }); }
+    var each = {
+      types: function () { return (L.types || []).map(function (x) { return [x.name]; }); },
+      products: function () { return all.map(function (p) { return [p]; }); },
+      suggested: function (o) { return (tp.suggested || []).map(function (x) { return [cap(x), "", null, o.tag]; }); },
+      more: function (o) { return (tp.more || []).map(function (x) { return [cap(x)]; }); }
+    };
+    return (L.setup || []).map(function (s) {
+      return s.map(function (q) {
+        var opts = [];
+        (q.options || []).forEach(function (o) {
+          if (o.each) opts = opts.concat(each[o.each] ? each[o.each](o) : []);
+          else opts.push([fill(o.label)].concat("description" in o || "other" in o || o.tag ? [fill(o.description)] : [])
+                         .concat("other" in o || o.tag ? [o.other] : []).concat(o.tag ? [o.tag] : []));
+        });
+        return { chip: q.chip, title: fill(q.title), hint: fill(q.hint), multi: !!q.multi, opts: opts };
+      });
+    });
+  }
+  var ans = {}, at = [0, 0];  // answers by "screen:question"; the open question
+  function state() { var k = at[0] + ":" + at[1], Q = screens()[at[0]][at[1]]; if (!ans[k]) ans[k] = { pick: Q.opts.concat([0]).map(function () { return false; }), other: "" }; return ans[k]; }
+  var co = document.getElementById("co");
+  function last() { var S = screens(); return at[0] === S.length - 1 && at[1] === S[at[0]].length - 1; }
+  function nav() {
+    document.querySelectorAll("#co-back").forEach(function (b) { b.disabled = !at[0] && !at[1]; });
+    document.querySelectorAll("#co-next").forEach(function (b) { b.hidden = last(); });
+    document.querySelectorAll("#co-submit").forEach(function (b) { b.hidden = !last(); });
+  }
+  var CHECK = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.2 7.3 8 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  dash.draw("v7-console", function (el) {
+    var S = screens();
+    if (!S.length || !S[at[0]] || !S[at[0]][at[1]]) { el.textContent = "—"; return; }  // the Setup screens are still loading
+    var Q = S[at[0]][at[1]], a = state(), n = S.length;
+    var list = Q.opts.concat([["Other", Q.multi ? "Any metric by name, or a custom one" : "Type your own answer", ""]]);
+    el.innerHTML = '<div class="co-top"><span class="co-chip">' + esc(Q.chip) + '</span><span class="co-prog"><span class="co-dots">' +
+      S.map(function (_, i) { return '<i class="' + (i <= at[0] ? "on" : "") + '"></i>'; }).join("") + '</span>' + (at[0] + 1) + ' of ' + n +
+      (S[at[0]].length > 1 ? ' · question ' + (at[1] + 1) + ' of ' + S[at[0]].length : '') + '</span></div>' +
+      '<p class="co-title">Setup ' + (at[0] + 1) + '/' + n + ': ' + esc(Q.title) + '</p>' + (Q.hint ? '<p class="co-hint">' + esc(Q.hint) + '</p>' : '') +
+      '<ul class="co-opts ' + (Q.multi ? "multi" : "single") + '" role="listbox" aria-multiselectable="' + !!Q.multi + '">' +
+      list.map(function (o, i) {
+        return '<li class="co-opt" role="option" tabindex="0" data-i="' + i + '" aria-selected="' + !!a.pick[i] + '"><span class="co-n">' + (i + 1) + '.</span><span class="co-mark">' + CHECK + '</span>' +
+          '<span class="co-l">' + esc(o[0]) + (o[3] ? '<small>(' + esc(o[3]) + ')</small>' : '') + '</span>' + (o[1] ? '<span class="co-d">' + esc(o[1]) + '</span>' : '') +
+          (o[2] != null ? '<div class="co-other"><input aria-label="' + esc(o[0]) + '" placeholder="' + esc(o[2] || "Your answer") + '" value="' + esc(a.other) + '"></div>' : '') + '</li>';
+      }).join("") + '</ul>';
+    el.onclick = function (e) {
+      if (e.target.closest("input")) return; var li = e.target.closest(".co-opt"); if (!li) return;
+      pick(+li.getAttribute("data-i"));
+    };
+    el.oninput = function (e) { if (e.target.closest(".co-other")) state().other = e.target.value; };
+    nav();
+  });
+  function pick(i) {
+    var a = state(), Q = screens()[at[0]][at[1]];
+    if (Q.multi) a.pick[i] = !a.pick[i]; else a.pick = a.pick.map(function (_, j) { return j === i; });
+    dash.draw("v7-console");
+    var inp = document.querySelector('#co-q .co-opt[data-i="' + i + '"][aria-selected="true"] .co-other input'); if (inp) inp.focus();
+  }
+  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end").forEach(function (e) { e.hidden = true; }); dash.draw("v7-console"); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
+  function minimise() { co.classList.remove("open"); co.classList.add("min"); }
+  function move(d) {
+    var S = screens(), s = at[0], q = at[1] + d;
+    if (q >= S[s].length) { s++; q = 0; } else if (q < 0) { s--; q = s >= 0 ? S[s].length - 1 : 0; }
+    if (s < 0) return; at = [s, q]; dash.draw("v7-console");
+  }
+  function submit() { co.classList.remove("open", "min"); document.querySelectorAll("#co-end").forEach(function (e) { e.hidden = false; }); }
+  function on(id, fn) { document.querySelectorAll("#" + id).forEach(function (b) { b.addEventListener("click", fn); }); }
+  on("co-next", function () { move(1); }); on("co-back", function () { move(-1); }); on("co-submit", submit);
+  on("co-min", minimise); on("co-wait", open);
+  on("co-again", function () { ans = {}; at = [0, 0]; open(); });
+  on("co-run", function () { var b = document.getElementById("open-howto"); if (b) b.click(); });
+  document.querySelectorAll("#co-form").forEach(function (f) { f.addEventListener("submit", function (e) {
+    e.preventDefault(); var t = document.getElementById("co-text"); if (!t.value.trim()) return;
+    t.value = ""; ans = {}; at = [0, 0]; open();
+  }); });
+  document.addEventListener("keydown", function (e) {
+    if (!co || !co.classList.contains("open") || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+    var S = screens(); if (!S.length) return;
+    var n = parseInt(e.key, 10), Q = S[at[0]][at[1]];
+    if (n >= 1 && n <= Q.opts.length + 1) { e.preventDefault(); pick(n - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (last()) submit(); else move(1); }
+    else if (e.key === "Escape") minimise();
+  });
+  window.CO = { open: open, minimise: minimise, go: function (s, q) { at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit };  // for checks
+
+  /* Read-only page: the confirm ticks are locked (the header inputs are readonly in the HTML). */
+  function lockTicks() { document.querySelectorAll("#dlg-confirm input[type=checkbox]").forEach(function (i) { i.disabled = true; }); }
+  document.querySelectorAll("#open-confirm").forEach(function (b) { b.addEventListener("click", function () { setTimeout(lockTicks, 0); }); });
+
+  /* In a frame that grows to fit the page (claude.ai viewer), 100vh would grow with it: size to content instead. */
+  if (window.self !== window.top) document.querySelectorAll(".cl-main.v4").forEach(function (m) { m.classList.add("cl-inframe"); });
+
+  /* Charts measure their box when drawn: redraw whenever the day-by-day box changes size. */
+  var tl = document.querySelector(".v6-timeline .v3-tl"), lastH = 0, t;
+  if (tl && window.ResizeObserver) new ResizeObserver(function () {
+    if (Math.abs(tl.clientHeight - lastH) < 4) return; lastH = tl.clientHeight;
+    clearTimeout(t); t = setTimeout(function () { dispatchEvent(new Event("resize")); }, 40);
+  }).observe(tl);
+  /* Inputs are display only: a cut-off field shows its full text in a small drop-down on hover, focus or tap. */
+  function markCut() {
+    document.querySelectorAll(".v4-f").forEach(function (box) {
+      var el = box.querySelector("input, select"); if (!el) return;
+      var text = el.tagName === "SELECT" ? ((el.selectedOptions || [])[0] || {}).textContent || "" : el.value;
+      var cut = el.scrollWidth > el.clientWidth + 1, pop = box.querySelector(".v9-full");
+      box.classList.toggle("v9-cut", cut);
+      if (!cut) { if (pop) pop.remove(); box.classList.remove("v9-open"); return; }
+      if (el.title) { text = el.title; el.removeAttribute("title"); }  // one tooltip: the drop-down, not the browser's too
+      if (!pop) { pop = document.createElement("div"); pop.className = "v9-full"; pop.setAttribute("role", "tooltip"); box.appendChild(pop); }
+      pop.textContent = text;
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var box = e.target.closest && e.target.closest(".v4-f.v9-cut");
+    document.querySelectorAll(".v4-f.v9-open").forEach(function (b) { if (b !== box) b.classList.remove("v9-open"); });
+    if (box && box.querySelector("input")) box.classList.toggle("v9-open");
+  });
+  dash.onData(function () { requestAnimationFrame(function () { requestAnimationFrame(markCut); }); });
+  addEventListener("resize", function () { requestAnimationFrame(markCut); });
+})();

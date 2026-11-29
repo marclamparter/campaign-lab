@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
 import check_step  # noqa: E402
 
 GOOD = {"schema": "campaign-lab/step@2", "step": "08-simulation", "agent": "simulator", "company": "testco",

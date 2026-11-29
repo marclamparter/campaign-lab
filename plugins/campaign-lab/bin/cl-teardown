@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: competitor teardown (reverse-engineer-marketing skill)
+exec node "$(dirname "$0")/../skills/reverse-engineer-marketing/scripts/teardown.mjs" "$@"

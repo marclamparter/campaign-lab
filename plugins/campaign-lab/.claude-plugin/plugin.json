@@ -1,0 +1,17 @@
+{
+  "name": "campaign-lab",
+  "version": "1.0.0-rc.1",
+  "description": "A B2B campaign simulator: agents research a company's market, competitors and brand, propose one small digital campaign, write the copy and simulate it. Nothing is published and no money is spent.",
+  "author": {
+    "name": "Campaign Lab"
+  },
+  "homepage": "https://github.com/marclamparter/campaign-lab",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "campaign",
+    "simulation",
+    "b2b",
+    "growth"
+  ]
+}

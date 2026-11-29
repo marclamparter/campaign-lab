@@ -1,39 +1,49 @@
 # Campaign Lab
 
-**A B2B campaign simulator for Claude Code.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and the expected cost per marketing qualified lead (MQL), always as a range.
+**A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and the expected cost per marketing qualified lead (MQL), always as a range.
 
-It works for any company: each company has its own folder under `companies/`, and everything else is shared. The rules live in [CLAUDE.md](CLAUDE.md) and [playbook.md](playbook.md).
+It works for any company. The plugin holds the rules, agents and scripts; your company data and runs stay in your own project folder.
 
 > **Quick start**
 >
-> 1. Open the campaign-lab folder in Claude Code.
-> 2. Type `/campaign-lab`.
+> 1. Install the plugin (below) in a project folder.
+> 2. Type `/campaign-lab:run`. The first time, it sets up the folder for you.
 > 3. Answer the Setup screens and the 4 checkpoints. **At checkpoints, type your changes under Other.**
 
 ## Install
 
 1. Install [Claude Code](https://claude.com/claude-code) and sign in.
-2. Get this folder (clone or download it) and open it in Claude Code: `cd campaign-lab && claude`.
-3. Have Python 3 (for the simulation and dashboard scripts; standard library plus `numpy`): `python3 -m pip install numpy`.
-4. Optional: Google Chrome with the Claude in Chrome extension, so research agents can read social platforms and ad libraries (read only). Without it those channels are marked "not measured".
+2. Have Python 3.8+ with `numpy` (for the simulation): `python3 -m pip install --user numpy`.
+3. In the folder you want as your Campaign Lab project, add the marketplace and install the plugin:
 
-Check the install with `python3 -m unittest discover -s tests`.
+```bash
+claude plugin marketplace add marclamparter/campaign-lab
+```
+
+```bash
+claude plugin install campaign-lab@campaign-lab --scope project
+```
+
+4. Open Claude Code in that folder and type `/campaign-lab:run`. The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the example and `.gitignore` lines, never overwriting a file, and checks Python and numpy.
+5. Optional: Google Chrome with the Claude in Chrome extension, so research agents can read social platforms and ad libraries (read only). Without it those channels are marked "not measured".
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/campaign-lab:setup` | Sets up the current folder as a Campaign Lab project (`--no-example` leaves the example out) |
+| `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
+| `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
+
+On the dashboard, the console's copy button copies `/campaign-lab:run` to paste into Claude Code; "Run in Claude Code" opens the console.
 
 ## Try the example
 
-The project ships with one finished example run: **Anthropic, Claude Design** (US first, then UK, mixed paid and organic), in [runs/example-claude-design/](runs/example-claude-design/) with its company folder [companies/anthropic/](companies/anthropic/). Start with [10-recommendation.md](runs/example-claude-design/10-recommendation.md), or open the dashboard:
+Setup copies one finished example run into your project: **Anthropic, Claude Design** (US first, then UK, mixed paid and organic), in `runs/example-claude-design/` with its company folder `companies/anthropic/`. Start with `runs/example-claude-design/10-recommendation.md`, or type `/campaign-lab:dashboard` (it opens on "Example run · Claude Design"; your own runs are added to the Run dropdown as 1, 2, 3 …).
 
-```bash
-python3 dashboard/v7-publish/make.py
-```
+## A run
 
-then open `dashboard/v7-publish/preview.html` (it opens on "Example run · Claude Design"; your own runs are added to the Run dropdown as 1, 2, 3 …).
-
-## Run /campaign-lab
-
-Type `/campaign-lab` (optionally `company=<company> product=<product> <run-name> quick|full`). Then:
-
-1. **Setup (4 screens):** run size and company (**New company** first; the example company is offered too), campaign type, mode (paid, organic or mixed), duration and launch date, product, region and key metrics, then the budget for the first test. A new company's folder is created for you from `companies/_template/`.
+1. **Setup (4 screens):** run size and company (**New company** first; the example company is offered too), campaign type, mode (paid, organic or mixed), duration and launch date, product, region and key metrics, then the budget for the first test. A new company's folder is created for you from the plugin's template.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
 3. **Four checkpoints** (research, strategy, copy, budget). Each asks two things: your decision (**Approve**, **Redo** or **Stop**; at checkpoint 4, a budget option) and a rating from 1 to 5. **To change anything, type your changes under Other** ("Your changes (type here)"): Other means approve with your changes.
 4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard.
@@ -43,34 +53,37 @@ Type `/campaign-lab` (optionally `company=<company> product=<product> <run-name>
 | **Quick** | about 35 minutes | 2,000 | a company already run once, with research under 30 days old to reuse |
 | **Full** | about 60 minutes | 5,000 | a company's first run (always), or when the market has changed |
 
-Time counts machine time only, not time waiting for you. **Interrupted?** Type `/campaign-lab resume`; nothing finished is repeated.
+Time counts machine time only, not time waiting for you. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
 
-## Add agents and connections by prompt
+## How it works
 
-You change the lab by asking for it in Claude Code, in plain words. Campaign Lab proposes rule changes and applies them only when you say yes.
-
-- **An agent or step:** e.g. "Add an agent that checks our pricing page before the copy step." It gets a file in `.claude/agents/` with a one-line `lab:` field, its place in the lab map at the end of `.claude/skills/campaign-lab/SKILL.md`, and its own files in the write guard (`scripts/guard_write.py`). The dashboard draws the new step on the next build.
-- **A connection:** e.g. "add our HubSpot data", "send results to Slack", "stop using HubSpot", "exclude Meta". It is saved in `companies/<company>/connections.md`. Claude connectors (`/mcp`) are the default; for an API key or webhook, Campaign Lab adds an empty line to `secrets.local.env` and **you** fill in the value (never in the chat). Check with `python3 scripts/connect.py status <company>`.
-
-## How the agents work
-
-- `/campaign-lab` starts the **coordinator**, a skill that works like a project manager: it starts each agent with a four-part brief (goal, output, inputs, boundaries), keeps the run's `state.json` and runs the checkpoints.
-- Each agent **starts fresh** and hands over through files in the run folder: a readable report (`.md`) and a short JSON summary (`.json`). A write guard lets each agent write only its own files.
+- `/campaign-lab:run` starts the **coordinator**, a skill that works like a project manager: it starts each agent with a four-part brief (goal, output, inputs, boundaries), keeps the run's `state.json` and runs the checkpoints.
+- Each agent **starts fresh** and hands over through files in the run folder: a readable report (`.md`) and a short JSON summary (`.json`). The plugin's write guard (a hook that reads which agent is calling) lets each agent write only its own files.
 - **The 12 agents:** competitor scout, content analyst, ads analyst, market researcher and brand auditor (research); strategist, SEO specialist (organic and mixed runs), copywriter and verifier (decisions and copy); media planner, simulator and monitor (simulation). The coordinator writes the final recommendation.
-- **The simulation** (`scripts/simulate.py`) is plain code: rates as Beta distributions, costs as log-normal, P10 / P50 / P90 over thousands of runs, with diminishing returns, ad fatigue and stop rules.
+- **The simulation** (`cl-simulate`) is plain code: rates as Beta distributions, costs as log-normal, P10 / P50 / P90 over thousands of runs, with diminishing returns, ad fatigue and stop rules.
+- **Connections** ("add our HubSpot data", "send results to Slack", "exclude Meta") are saved in `companies/<company>/connections.md`. Claude connectors are the default; for an API key or webhook, Campaign Lab adds an empty line to `secrets.local.env` and **you** fill in the value (never in the chat). Check with `cl-connect status <company>`.
 
-## Where the outputs are
+## Where things are
 
-Everything for one run is in `runs/<date>-<company>-<name>/`: steps `01`–`09` (research, strategy, copy and check, media plan, simulation, day-by-day monitor), **`10-recommendation` (start here)**, `state.json` and `raw/` (working files). Per company: `companies/<company>/inputs.md` (business inputs, all assumptions until confirmed), `brand.md` (brand file), `ideas.md` (unused ideas) and `connections.md`. Shared: [benchmarks/channels.md](benchmarks/channels.md) and [learnings.md](learnings.md) (ratings, lessons, proposed rule changes).
+| In your project | In the plugin (read-only) |
+|---|---|
+| `companies/<company>/`: inputs, brand file, idea bank, connections | `reference/rules.md` and `reference/playbook.md`: the rules every run follows |
+| `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 12 agents, the coordinator and the copied marketing skills |
+| `learnings.md`, `benchmarks/channels.md`: grow with every run | `scripts/`, `bin/`, `hooks/`: plain code, the `cl-*` commands and the guards |
+| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the Claude Design example |
 
-Your own company folders and runs stay local: they are git-ignored and left out of packages. Only the example ships.
+Your project's `.gitignore` keeps company folders, runs, keys and the built dashboard out of git. To change the playbook for one project, put your own `playbook.md` in the project folder: it wins over the plugin's.
 
 ## Good to know
 
 - All numbers are ranges and estimates, never facts. Growth campaigns are judged on cost per MQL against a ceiling; in mixed runs the ceiling judges the paid part, and organic is judged on its own measures.
-- Keys never go in project files or git: only in `secrets.local.env` (git-ignored), read only by `scripts/connect.py`; a hook blocks every other tool from it.
+- Keys never go in project files or git: only in `secrets.local.env` (git-ignored), read only by `cl-connect`; a hook blocks every other tool from it.
 - Campaign Lab never changes its own rules: it proposes changes at the end of a run and applies them only if you ask.
 
-## Third-party skills and licence
+## Developing the plugin
 
-Several skills in `.claude/skills/` are adapted copies of [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit `5b2b400`, MIT licence, Corey Haines): `ab-testing`, `ad-creative`, `ads`, `competitor-profiling`, `content-strategy`, `copywriting`, `customer-research`, `reverse-engineer-marketing` and `social`. Each copy keeps a source line and a "Campaign Lab adaptations" block at the top of its `SKILL.md`; the upstream text below it is unchanged. The licence text is in [.claude/skills/LICENSE-marketingskills.txt](.claude/skills/LICENSE-marketingskills.txt); keep it with the copies if you share this project. The Anthropic Marketing plugin is enabled as a plugin, not copied. See [.claude/skills/SKILLS-MAP.md](.claude/skills/SKILLS-MAP.md).
+This repository is the plugin (`plugins/campaign-lab/`) and its marketplace (`.claude-plugin/marketplace.json`), with no company data. Test with `python3 -m unittest discover -s tests` (runs against a temporary project) and `claude plugin validate plugins/campaign-lab`. Try a local copy with `claude --plugin-dir <path-to-repo>/plugins/campaign-lab` in a project folder.
+
+## Licence
+
+MIT for Campaign Lab's own code and text ([LICENSE](LICENSE)). Several skills in `plugins/campaign-lab/skills/` are adapted copies of [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit `5b2b400`, MIT licence, Corey Haines): `ab-testing`, `ad-creative`, `ads`, `competitor-profiling`, `content-strategy`, `copywriting`, `customer-research`, `reverse-engineer-marketing` and `social`. They keep their own licence file, [skills/LICENSE-marketingskills.txt](plugins/campaign-lab/skills/LICENSE-marketingskills.txt), and each keeps a source line and a "Campaign Lab adaptations" block at the top of its `SKILL.md`; the upstream text below it is unchanged. The Anthropic Marketing plugin is a separate plugin, not copied. See [SKILLS-MAP.md](plugins/campaign-lab/skills/SKILLS-MAP.md).

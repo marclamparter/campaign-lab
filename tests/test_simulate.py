@@ -15,11 +15,11 @@ import sys
 import tempfile
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
+ROOT = PROJECT
 import simulate as sim  # noqa: E402
 
-FIXTURE = os.path.join(ROOT, "tests", "fixtures", "sample-growth.json")
+FIXTURE = os.path.join(FIXTURES, "sample-growth.json")
 RUNS = 1000
 
 
@@ -405,17 +405,17 @@ class Validation(Base):
 
 
 class CLIAndGuard(unittest.TestCase):
-    OUT = os.path.join(ROOT, "tests", "_out")
+    OUT = os.path.join(PROJECT, "tests", "_out")
 
     def tearDown(self):
         shutil.rmtree(self.OUT, ignore_errors=True)
 
     def cli(self, *args):
-        return subprocess.run([sys.executable, "scripts/simulate.py", *args], cwd=ROOT,
+        return subprocess.run([sys.executable, os.path.join(SCRIPTS, "simulate.py"), *args], cwd=ROOT, env=env(),
                               capture_output=True, text=True)
 
     def test_cli_writes_output(self):
-        p = self.cli("tests/fixtures/sample-growth.json", "--out", "tests/_out/s.json")
+        p = self.cli(FIXTURE, "--out", "tests/_out/s.json")
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("cost_per_mql", p.stdout)
         with open(os.path.join(self.OUT, "s.json")) as fh:
@@ -429,17 +429,17 @@ class CLIAndGuard(unittest.TestCase):
     def guard(self, agent, command):
         call = {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": ROOT}
         env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
-        return subprocess.run([sys.executable, "-I", "scripts/guard_write.py", agent], cwd=ROOT, env=env,
+        return subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "guard_write.py"), agent], cwd=ROOT, env=env,
                               input=json.dumps(call), capture_output=True, text=True).returncode
 
     def test_guard_limits_simulate_out_path(self):
-        ok = "python3 scripts/simulate.py runs/x/raw/08-sim-input.json --out runs/x/raw/08-sim-output.json"
+        ok = "cl-simulate runs/x/raw/08-sim-input.json --out runs/x/raw/08-sim-output.json"
         self.assertEqual(self.guard("simulator", ok), 0)
         self.assertEqual(self.guard("monitor", ok.replace("--out runs/x/raw/08-sim-output.json",
                                                           "--out runs/x/raw/09-daily-a.json --daily a")), 0)
         self.assertEqual(self.guard("simulator", ok.replace("08-sim-output", "../01-competitors")), 2)
         self.assertEqual(self.guard("monitor", ok), 2)  # monitor may not write 08-*
-        self.assertEqual(self.guard("simulator", "python3 scripts/simulate.py in.json"), 2)  # no --out
+        self.assertEqual(self.guard("simulator", "cl-simulate in.json"), 2)  # no --out
         self.assertEqual(self.guard("simulator", ok + " > x.txt"), 2)
 
 

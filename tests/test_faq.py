@@ -1,5 +1,5 @@
 """Tests for the front page FAQ (scripts/build_dashboard.py build_faq -> faq.json) and the gap ->
-data source table (.claude/reference/data-sources.md).
+data source table (reference/data-sources.md in the plugin).
 
 Rule under test: every answer line traces to the run's files (its `from` names them, and the
 values in it match those files), or it shows MISSING with a reason. Nothing is invented, and the
@@ -15,13 +15,12 @@ import sys
 import tempfile
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_dashboard as bd  # noqa: E402
 import test_build_dashboard as tb  # noqa: E402  (helpers only; imported as a module so its tests do not run twice)
 
-DATA_SOURCES = os.path.join(ROOT, ".claude", "reference", "data-sources.md")
+DATA_SOURCES = os.path.join(PLUGIN, "reference", "data-sources.md")
 QUESTIONS = ["why_option", "why_not_others", "why_not_channel", "why_mql", "fallback", "reliability"]
 FROM_RE = re.compile(r"^(\d\d-[a-z-]+)\.json (gaps|data\.[a-z_]+)(?:\[(\d+)\])?")
 
@@ -51,8 +50,8 @@ def assert_lines_trace(tc, rows, run_dir):
         for src in r["from"]:
             m = FROM_RE.match(src)
             if not m:
-                tc.assertRegex(src, r"^(\d\d[a-z]?-[a-z-]+(\.json)? |\d\d[a-z]?-[a-z-]+$|state\.json|CLAUDE\.md|"
-                                    r"\.claude/reference/data-sources\.md)", "%s: unknown source %r" % (r["key"], src))
+                tc.assertRegex(src, r"^(\d\d[a-z]?-[a-z-]+(\.json)? |\d\d[a-z]?-[a-z-]+$|state\.json|rules\.md|"
+                                    r"reference/data-sources\.md)", "%s: unknown source %r" % (r["key"], src))
                 if src.startswith("state.json"):
                     tc.assertTrue(os.path.exists(os.path.join(run_dir, "state.json")))
                 continue
@@ -212,8 +211,8 @@ class SyntheticFaq(unittest.TestCase):
             self.assertTrue(all(r["text"] is None for r in q[name]) or name == "fallback", name)
             self.assertTrue(any(r["text"] is None for r in q[name]), name)
         self.assertIn("channels_rejected", q["why_not_channel"][0]["missing"]["text"])
-        # The rule line is not run data: it is always there, sourced to CLAUDE.md.
-        self.assertEqual(q["why_mql"][0]["from"], ["CLAUDE.md, Purpose and Simulation rules"])
+        # The rule line is not run data: it is always there, sourced to rules.md.
+        self.assertEqual(q["why_mql"][0]["from"], ["rules.md, Purpose and Simulation rules"])
         self.assertEqual([r["text"] for r in q["reliability"]],
                          ["No MISSING or NEED gaps recorded in this run's step files."])
 

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: check one step's JSON
+exec python3 "$(dirname "$0")/../scripts/check_step.py" "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: connections: status, key lines, webhook sends
+exec python3 "$(dirname "$0")/../scripts/connect.py" "$@"

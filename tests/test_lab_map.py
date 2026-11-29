@@ -7,8 +7,9 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lab import PLUGIN  # noqa: E402
+ROOT = PLUGIN
 import lab_map  # noqa: E402
 
 DUMMY = """---
@@ -24,20 +25,17 @@ Test only.
 
 def copy_lab():
     tmp = tempfile.mkdtemp()
-    for rel in ("CLAUDE.md", "playbook.md"):
-        shutil.copy(os.path.join(ROOT, rel), tmp)
-    shutil.copytree(os.path.join(ROOT, ".claude", "agents"), os.path.join(tmp, ".claude", "agents"))
-    shutil.copytree(os.path.join(ROOT, ".claude", "reference"), os.path.join(tmp, ".claude", "reference"))
-    os.makedirs(os.path.join(tmp, ".claude", "skills", "campaign-lab"))
-    shutil.copy(os.path.join(ROOT, ".claude", "skills", "campaign-lab", "SKILL.md"),
-                os.path.join(tmp, ".claude", "skills", "campaign-lab"))
+    shutil.copytree(os.path.join(ROOT, "agents"), os.path.join(tmp, "agents"))
+    shutil.copytree(os.path.join(ROOT, "reference"), os.path.join(tmp, "reference"))
+    os.makedirs(os.path.join(tmp, "skills", "run"))
+    shutil.copy(os.path.join(ROOT, "skills", "run", "SKILL.md"), os.path.join(tmp, "skills", "run"))
     return tmp
 
 
 class LabMap(unittest.TestCase):
     def test_project(self):
         lab = lab_map.load(ROOT)
-        names = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, ".claude", "agents")) if f.endswith(".md")}
+        names = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, "agents")) if f.endswith(".md")}
         self.assertEqual({a["name"] for a in lab["agents"]}, names)
         for a in lab["agents"]:
             self.assertIn(">%s<" % a["label"], lab["arch_svg"])
@@ -49,7 +47,7 @@ class LabMap(unittest.TestCase):
     def test_new_agent_shows(self):
         tmp = copy_lab()
         try:
-            with open(os.path.join(tmp, ".claude", "agents", "dummy-checker.md"), "w") as f:
+            with open(os.path.join(tmp, "agents", "dummy-checker.md"), "w") as f:
                 f.write(DUMMY)
             lab = lab_map.load(tmp)
             keys = [r["key"] for r in lab["rail"]]
@@ -66,7 +64,7 @@ class LabMap(unittest.TestCase):
     def test_missing_lab_field_fails(self):
         tmp = copy_lab()
         try:
-            with open(os.path.join(tmp, ".claude", "agents", "dummy-checker.md"), "w") as f:
+            with open(os.path.join(tmp, "agents", "dummy-checker.md"), "w") as f:
                 f.write(DUMMY.replace(', "summary": "Checks nothing"', ""))
             with self.assertRaises(SystemExit) as e:
                 lab_map.load(tmp)

@@ -18,11 +18,10 @@ import sys
 import tempfile
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
 import build_dashboard as bd  # noqa: E402
 
-SCRIPT = os.path.join(ROOT, "scripts", "build_dashboard.py")
+SCRIPT = os.path.join(SCRIPTS, "build_dashboard.py")
 
 
 def load(out, name):
@@ -196,7 +195,6 @@ def make_run(base, mutate=None):
     return run
 
 
-EXAMPLE_RUN = os.path.join(ROOT, "runs", "example-claude-design")
 
 
 @unittest.skipUnless(os.path.isdir(EXAMPLE_RUN), "example run not present")
@@ -739,7 +737,7 @@ class BreakevenLine(unittest.TestCase):
 
 # ------------------------------------------------------------------ front page (briefing)
 
-TEMPLATE_PAGE = os.path.join(ROOT, "dashboard", "template", "index.html")
+TEMPLATE_PAGE = os.path.join(PLUGIN, "dashboard", "template", "index.html")
 
 
 def front_fields():

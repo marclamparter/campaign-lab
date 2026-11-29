@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: Monte Carlo simulation
+exec python3 "$(dirname "$0")/../scripts/simulate.py" "$@"

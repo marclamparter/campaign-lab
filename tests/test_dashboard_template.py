@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins", "campaign-lab")
 TEMPLATE = os.path.join(ROOT, "dashboard", "template")
 NODE = shutil.which("node")
 

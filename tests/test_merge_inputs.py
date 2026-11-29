@@ -11,9 +11,12 @@ import subprocess
 import sys
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
+ROOT = PROJECT
+MERGE = os.path.join(SCRIPTS, "merge_inputs.py")
 REAL_INPUTS = os.path.join(ROOT, "companies", "anthropic", "inputs.md")
-SAMPLE_INPUTS = os.path.join(ROOT, "tests", "fixtures", "inputs-sample.md")
+SAMPLE_INPUTS = os.path.join(FIXTURES, "inputs-sample.md")
 
 
 def brand_json(offers, status="complete"):
@@ -58,10 +61,10 @@ class Merge(unittest.TestCase):
             json.dump(doc, fh)
 
     def run_merge(self, *extra, date="2026-11-20", inputs=True):
-        args = [sys.executable, "-I", "scripts/merge_inputs.py", os.path.relpath(self.run, ROOT), "--date", date]
+        args = [sys.executable, "-I", MERGE, os.path.relpath(self.run, ROOT), "--date", date]
         if inputs:
             args += ["--inputs", os.path.relpath(self.inputs, ROOT)]
-        return subprocess.run(args + list(extra), cwd=ROOT, capture_output=True, text=True)
+        return subprocess.run(args + list(extra), cwd=ROOT, env=env(), capture_output=True, text=True)
 
     def merge(self, *extra, date="2026-11-20"):
         if "--company" not in extra:
@@ -240,14 +243,14 @@ class Merge(unittest.TestCase):
 
     def test_template_merges_cleanly(self):
         """A new company's inputs file (copied from the template, empty tables) takes the first merge."""
-        shutil.copy(os.path.join(ROOT, "companies", "_template", "inputs.md"), self.inputs)
+        shutil.copy(os.path.join(PLUGIN, "templates", "company", "inputs.md"), self.inputs)
         self.put("05-brand.json", brand_json([WHITEPAPER]))
         r = self.merge()
         self.assertEqual(r["section_6"]["added"], 1)
         self.assertIn("whitepaper", self.text())
 
     def test_run_folder_must_be_under_runs(self):
-        p = subprocess.run([sys.executable, "-I", "scripts/merge_inputs.py", "brand"], cwd=ROOT,
+        p = subprocess.run([sys.executable, "-I", MERGE, "brand"], cwd=ROOT, env=env(),
                            capture_output=True, text=True)
         self.assertEqual(p.returncode, 2)
 

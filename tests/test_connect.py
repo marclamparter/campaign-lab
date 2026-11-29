@@ -10,9 +10,9 @@ import tempfile
 import threading
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
-sys.path.insert(0, os.path.join(ROOT, "tests"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
+ROOT = REPO
 import connect  # noqa: E402
 import build_dashboard as bd  # noqa: E402
 import test_build_dashboard as tb  # noqa: E402
@@ -130,7 +130,7 @@ class Webhook(unittest.TestCase):
 
 class Guard(unittest.TestCase):
     def call(self, tool, **args):
-        p = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "guard_write.py"), "--secrets"],
+        p = subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "guard_write.py"), "--secrets"],
                            input=json.dumps({"tool_name": tool, "tool_input": args}), capture_output=True, text=True)
         return p.returncode
 
@@ -141,7 +141,7 @@ class Guard(unittest.TestCase):
         self.assertEqual(self.call("Edit", file_path=connect.SECRETS, old_string="a", new_string="b"), 2)
 
     def test_connect_py_and_other_files_are_fine(self):
-        self.assertEqual(self.call("Bash", command="python3 scripts/connect.py add-key X_KEY"), 0)
+        self.assertEqual(self.call("Bash", command="cl-connect add-key X_KEY"), 0)
         self.assertEqual(self.call("Read", file_path="CLAUDE.md"), 0)
         self.assertEqual(self.call("Write", file_path="notes.md", content="see " + connect.SECRETS), 0)
 

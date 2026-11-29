@@ -1,7 +1,4 @@
-# Left out of `git archive` packages (share-exclude list; .gitignore covers new files)
-companies/* export-ignore
-companies/_template -export-ignore
-companies/anthropic -export-ignore
-runs/** export-ignore
-runs/example-claude-design/** -export-ignore
+# Left out of `git archive` packages (.gitignore covers new files)
+/companies/** export-ignore
+/runs/** export-ignore
 secrets.local.env export-ignore

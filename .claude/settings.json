@@ -9,7 +9,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/guard_write.py\" --secrets"
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/plugins/campaign-lab/scripts/guard_write.py\" --secrets"
           }
         ]
       }
@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/check_step.py\" --hook",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/plugins/campaign-lab/scripts/check_step.py\" --hook",
             "statusMessage": "Checking the step file"
           }
         ]

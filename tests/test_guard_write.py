@@ -8,13 +8,16 @@ import subprocess
 import sys
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, EXAMPLE_RUN, env  # noqa: E402,F401
+ROOT = PROJECT
+GUARD = os.path.join(SCRIPTS, "guard_write.py")
 
 
 def guard(agent, tool, **tool_input):
     call = {"tool_name": tool, "tool_input": tool_input, "cwd": ROOT}
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
-    return subprocess.run([sys.executable, "-I", "scripts/guard_write.py", agent], cwd=ROOT, env=env,
+    return subprocess.run([sys.executable, "-I", GUARD, agent], cwd=ROOT, env=env,
                           input=json.dumps(call), capture_output=True, text=True).returncode
 
 
@@ -89,8 +92,8 @@ class OwnFiles(unittest.TestCase):
         self.assertEqual(write("strategist", "runs/a/b/06-strategy.md"), 2)
 
     def test_memory_folder(self):
-        self.assertEqual(write("ads-analyst", ".claude/agent-memory/ads-analyst/notes.md"), 0)
-        self.assertEqual(write("ads-analyst", ".claude/agent-memory/content-analyst/notes.md"), 2)
+        self.assertEqual(write("ads-analyst", ".claude/agent-memory/campaign-lab-ads-analyst/notes.md"), 0)
+        self.assertEqual(write("ads-analyst", ".claude/agent-memory/campaign-lab-content-analyst/notes.md"), 2)
 
     def test_unknown_agent_blocked(self):
         self.assertEqual(write("coordinator", "runs/r/state.json"), 2)
@@ -104,7 +107,7 @@ class Commands(unittest.TestCase):
                 self.assertEqual(guard(agent, "Bash", command=cmd), 2)
 
     def test_teardown_rules(self):
-        base = "node .claude/skills/reverse-engineer-marketing/scripts/teardown.mjs "
+        base = "cl-teardown "
         self.assertEqual(guard("ads-analyst", "Bash", command=base + "ads acme.com --out runs/r/raw/03-acme.json"), 0)
         self.assertEqual(guard("ads-analyst", "Bash", command=base + "sc-ads acme.com"), 2)
         self.assertEqual(guard("ads-analyst", "Bash", command=base + "ads acme.com --out runs/r/raw/02-acme.json"), 2)

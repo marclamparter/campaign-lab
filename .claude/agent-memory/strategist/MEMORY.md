@@ -1,3 +1,0 @@
-- [Cost ceiling and unclear claims](feedback_cost_ceiling_and_unclear_claims.md) — cost per MQL target is a hard channel filter; no unclear proof points or blocked-research "gaps"
-- [Scale, demo CTA, paid hours](feedback_scale_demo_cta_paid_hours.md) — large firms: budget per-channel floors, demo form CTA, paid hours apart from organic
-- [Budget cap and full read](feedback_budget_cap_and_full_read.md) — Setup budget is a max: size spend from the floor; always read 02, 03, brand, learnings first

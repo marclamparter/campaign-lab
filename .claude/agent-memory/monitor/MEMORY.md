@@ -1,1 +1,0 @@
-- [Reading daily simulator output](daily-sim-reading.md) — per-metric percentiles vs paths, where flag events sit, Bash limits in the monitor step

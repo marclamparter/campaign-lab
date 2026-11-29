@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: build the v7 dashboard for every run in this project
+exec python3 "$(dirname "$0")/../dashboard/v7-publish/make.py" "$@"
