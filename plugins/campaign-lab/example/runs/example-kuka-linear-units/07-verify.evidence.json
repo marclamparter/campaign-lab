@@ -1,0 +1,76 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-kuka-linear-units",
+  "written": "2026-11-29T23:00:00+01:00",
+  "findings": [
+    {"id": "07v-F1",
+     "text": "The copy now offers a German brochure; KUKA's live page lists only 'KUKA Linear units EN - pdf, 1,1 MB'. The German file is the user's checkpoint 3 assumption.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "KUKA Linear units EN - pdf, 1,1 MB", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S18", "quote": "German brochure assumed (checkpoint 3)", "quote_by": "user", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F3", "07v-F1"],
+     "section": "Claim trace, row 7"},
+    {"id": "07v-F2",
+     "text": "The brochure gate is not confirmed: no form fields are visible on the page, but the download target is not readable.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Download the product brochure for KUKA linear axis here:", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": ["07-F7"],
+     "section": "Claim trace, row 8"},
+    {"id": "07v-F3",
+     "text": "06 message_why, 06 channel_why and 07 hook_why attribute the core message to the brand file and state hypotheses or cite sources. Unchanged this pass.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S12", "quote": "no dated DACH-language 7th-axis selection content from any competitor", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S1", "quote": "Extend what the robot can do: more reach and axes", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["02-F13"],
+     "section": "Claim trace, rows 12 to 14 and 20 to 22"},
+    {"id": "07v-F4",
+     "text": "The landing page has one button (the brochure); the consultation is a text link. Unchanged this pass.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S7", "quote": "CTA button (only button)", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["07-D8"],
+     "section": "Rules check, one CTA per asset"},
+    {"id": "07v-F5",
+     "text": "06 data.offer now labels 'ungated' and 'in German' as checkpoint 2 and 3 assumptions; the gate and the German file are still unconfirmed.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S6", "quote": "ungated (assumption, checkpoint 2; confirm on the live page), in German (assumption, confirm with KUKA)", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-F2"],
+     "section": "Claim trace, row 18"},
+    {"id": "07v-F6",
+     "text": "Limits recounted after checkpoint 3: LinkedIn headline 53/70, H7 17/30, H10 17/30, D4 62/90; intro A 117, B 111; description 65; largest description D2 83/90; headlines max 29; H1 30/30 each.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S7", "quote": "Sehen Sie sich die KUKA Lineareinheiten an. Broschüre als PDF.", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F6"],
+     "section": "Rules check, character limits"},
+    {"id": "07v-F7",
+     "text": "06-strategy.json names no GA4 now. 06-strategy.md was not re-read in this pass; round 2 cited its lines 111, 136, 146 and 152.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S16", "quote": "GA4 'new users' on UTM-tagged campaign traffic", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-F1"],
+     "section": "Rules check, measurement basis"},
+    {"id": "07v-F8",
+     "text": "If no German brochure exists, the German ads and landing offer a PDF that is English without a label; that is a misleading offer (UWG). 'Kein Formular' carries the same risk if the brochure is gated.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S2", "quote": "KUKA Linear units EN - pdf, 1,1 MB", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S7", "quote": "07-D7: if no German version exists, round 1's English label returns (UWG, 07v-F1)", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["07v-F1", "07-D7"],
+     "section": "Rules check, no misleading claims"}
+  ],
+  "decisions": ["07v-D1", "07v-D2", "07v-D3"]
+}

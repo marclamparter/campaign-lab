@@ -1,0 +1,123 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "05-brand",
+  "agent": "brand-auditor",
+  "run": "runs/example-kuka-linear-units",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "written": "2026-11-29T12:00:00+01:00",
+  "status": "partial",
+  "headline": "KUKA periphery has current specs but no case studies or prices; proof is mixed. Copy language: German, formal Sie.",
+  "report": "companies/kuka/brand.md",
+  "evidence": "runs/example-kuka-linear-units/05-brand.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Industry: industrial robotics and automation; product category: robot add-on modules (positioners, linear units, energy supply systems).",
+    "Main DACH copy language: German, formal Sie.",
+    "Robot periphery proof strength is mixed: specs current, no customer proof, prices or availability.",
+    "Competitor line filled (inferred): 4 segments, 12 names, from 01-competitors.json.",
+    "LinkedIn, X, YouTube, Reddit not readable; no official KUKA GitHub found."
+  ],
+  "key_findings": [
+    {"id": "05-F1", "text": "KUKA describes itself as one of the world's leading suppliers of intelligent, robot-based automation solutions.", "label": "observed"},
+    {"id": "05-F2", "text": "Robot periphery = additional modules for KUKA robots: positioners, linear units, energy supply systems.", "label": "observed"},
+    {"id": "05-F3", "text": "Positioners cover 250 to 12,000 kg; one linear unit can carry up to four robots.", "label": "observed"},
+    {"id": "05-F4", "text": "German pages use formal Sie, measured B2B tone, consultative CTAs.", "label": "observed"},
+    {"id": "05-F5", "text": "Current push is accessible automation for SMEs (KOMSA AMR partnership, 22 Oct 2026); periphery has no campaign-style push.", "label": "observed"},
+    {"id": "05-F6", "text": "No customer case studies, prices or availability found on periphery pages.", "label": "observed"},
+    {"id": "05-F7", "text": "No official KUKA GitHub organisation found.", "label": "observed"},
+    {"id": "05-F8", "text": "USP for periphery is inferred: modules from the robot maker, matched to KUKA controls and KUKA.Sim.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "positioner_payload_kg": {"low": 250, "high": 12000, "unit": "kg", "source": "S6", "type": "observed"},
+    "energy_supply_payload_kg": {"low": 2, "high": 1300, "unit": "kg", "source": "S8", "type": "observed"},
+    "robots_per_linear_unit": {"value": 4, "unit": "robots (up to)", "source": "S7", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "05-D1", "decision": "Main copy language for DACH is German, formal Sie.", "why": "The de-de page uses Sie throughout and the market is Germany, Austria and Switzerland.", "based_on": ["05-F4", "S4"], "alternatives": ["English"]},
+    {"id": "05-D2", "decision": "Proof strength for robot-periphery is mixed.", "why": "Specs are on live pages but there is no customer proof, price or availability, and the efficiency claim is unsupported.", "based_on": ["05-F6"], "alternatives": []}
+  ],
+  "data": {
+    "brand_file": "companies/kuka/brand.md",
+    "industry": {"value": "Industrial robotics and automation", "source": "S2"},
+    "main_copy_language": {"value": "German (formal Sie)", "source": "S4"},
+    "positioning": "KUKA offers robot-based automation across robotics, software and service for many industries, and now pushes accessible automation for SMEs.",
+    "flagships": [],
+    "products": [
+      {
+        "product": "robot-periphery",
+        "name": "Robot periphery",
+        "category": {"value": "Robot add-on modules (positioners, linear units, energy supply systems)", "source": "S3"},
+        "positioning": "Additional modules for KUKA robots for all payload categories, for full automation and human-robot collaboration.",
+        "usp": "Modules from the robot maker, matched to KUKA control technology and KUKA.Sim, with positioners up to 12,000 kg and linear tracks up to 31 m.",
+        "usp_label": "inferred",
+        "vs_competitors": {"text": "KUKA's difference is that the modules come from the robot maker; its page names no buyer or application. Tracks and linear units: Güdel, ABB, Rollon, igus. Positioners: Yaskawa, FANUC, ABB, Cloos (FANUC and Yaskawa target arc welding explicitly). Energy supply and dress packs: igus (configurator, CAD, free samples; none observed on KUKA's page), Murrplastik, Tsubaki Kabelschlepp. End effectors and grippers: Schunk, Zimmer Group, Schmalz (no gripper sub-line found on kuka.com). Brand level: ABB, FANUC and Yaskawa compete as robot OEMs selling periphery in packages.", "segment": "Robot tracks and linear units (7th axis); Robot positioners; Robot energy supply and dress packs; End effectors and grippers", "label": "inferred", "based_on": ["01-competitors: Güdel, ABB, Rollon, igus, Yaskawa, FANUC, Cloos, Murrplastik, Tsubaki Kabelschlepp, Schunk, Zimmer Group, Schmalz, 2026-11-29"], "status": "done"},
+        "audience": "Manufacturers using KUKA robots (welding, metalworking, handling cells); system planners and production engineers (inferred); company size not stated.",
+        "core_messages": [
+          {"message": "Extend what the robot can do: more reach and axes, up to four robots on one linear unit.", "proof_points": ["P5", "P6"]},
+          {"message": "Modules for all payload classes.", "proof_points": ["P1", "P7"]},
+          {"message": "Positioners from 250 to 12,000 kg with dynamic drives and high precision.", "proof_points": ["P3", "P4"]},
+          {"message": "Service-friendly energy supply: package exchange in about 10 minutes, 30+ years of experience.", "proof_points": ["P7", "P8"]},
+          {"message": "KUKA advises on choosing the right module.", "proof_points": ["P2"]}
+        ],
+        "proof_strength": "mixed",
+        "proof_note": "Specs are current, but there are no case studies, prices or availability for periphery; don't lead with outcome claims.",
+        "last_checked": "2026-11-29"
+      }
+    ],
+    "proof_points": [
+      {"id": "P1", "product": "robot-periphery", "claim": "Modules for all payload classes, full automation and HRC", "quote": "KUKA bietet Zusatzmodule für alle Traglastklassen, für Vollautomation und Mensch-Roboter-Kollaboration.", "status": "current", "sources": ["S3", "S4"]},
+      {"id": "P2", "product": "robot-periphery", "claim": "Selection advice offered", "quote": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls für Ihren Roboter.", "status": "current", "sources": ["S4"]},
+      {"id": "P3", "product": "robot-periphery", "claim": "Positioner payloads 250 to 12,000 kg", "quote": "positioners for payloads from 250 to 12,000 kilograms", "status": "current", "sources": ["S6"]},
+      {"id": "P4", "product": "robot-periphery", "claim": "Positioner advantages: dynamic drives, precision, KUKA control, KUKA.Sim", "quote": "Highly dynamic drives with maximum torque for short cycle times", "status": "current", "sources": ["S6"]},
+      {"id": "P5", "product": "robot-periphery", "claim": "Up to four robots on one linear unit", "quote": "Up to four robots can be operated on a single linear unit.", "status": "current", "sources": ["S7"]},
+      {"id": "P6", "product": "robot-periphery", "claim": "KL 5000 up to 5 t, extendable up to 31 m", "quote": "Up to 5 t; Extendable up to 31 m", "status": "unclear", "sources": ["S7"]},
+      {"id": "P7", "product": "robot-periphery", "claim": "Energy supply covers 2 to 1,300 kg payloads", "quote": "Payload ranges from 2 kg to 1,300 kg", "status": "current", "sources": ["S8"]},
+      {"id": "P8", "product": "robot-periphery", "claim": "30+ years experience; package exchange about 10 minutes; length compensation over 0.8 m", "quote": "Package exchange in about 10 minutes", "status": "current", "sources": ["S8"]},
+      {"id": "P9", "product": "all", "claim": "Leading supplier of robot-based automation", "quote": "one of the world's leading suppliers of intelligent, robot-based automation solutions", "status": "current", "sources": ["S2"]},
+      {"id": "P10", "product": "all", "claim": "Founded 1898, HQ Augsburg, 50+ countries", "quote": "more than 50 countries", "status": "current", "sources": ["S2"]},
+      {"id": "P11", "product": "all", "claim": "About 14,500 employees", "quote": "About 14,500", "status": "unclear", "sources": ["S2"]},
+      {"id": "P12", "product": "all", "claim": "Sales EUR 3.9 billion (no year)", "quote": "EUR 3.9 billion in sales", "status": "unclear", "sources": ["S2"]},
+      {"id": "P13", "product": "all", "claim": "KUKA and KOMSA AMR partnership for SMEs, 22 Oct 2026", "quote": "Making Automation More Accessible for Small and Medium-Sized Businesses", "status": "current", "sources": ["S5"]}
+    ],
+    "tone": {"address": "formal", "traits": ["professional B2B", "direct", "measured, no hype", "technical nouns", "consultative CTAs"]},
+    "ctas": ["Kontaktieren Sie uns / Contact us", "Start the KUKA Robot Guide now!", "Discover our case studies", "Subscribe to the KUKA Newsletter", "Technical Hotline Consulting", "Save 10% on all spare parts in the KUKA Shop"],
+    "audiences": ["Automotive", "Electronics", "Battery production", "E-commerce and retail logistics", "Consumer goods", "Metal", "Healthcare", "SMEs, resellers and system integrators (KOMSA release)"],
+    "offers": [
+      {"offer": "KUKA Robot Guide (questionnaire returning case studies, videos and robots)", "type": "configurator", "product": "all", "link": "https://www.kuka.com/en-de/robot-guide", "gated": null, "last_seen": "2026-11-29", "status": "current", "sources": ["S10"]},
+      {"offer": "Linear units product brochure (PDF, 1.1 MB)", "type": "lead magnet", "product": "robot-periphery", "link": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units", "gated": null, "last_seen": "2026-11-29", "status": "current", "sources": ["S7"]},
+      {"offer": "Contact / advice on choosing the right module (form and sales phone)", "type": "consultation", "product": "robot-periphery", "link": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery", "gated": true, "last_seen": "2026-11-29", "status": "current", "sources": ["S3", "S4"]},
+      {"offer": "Technical Hotline Consulting", "type": "consultation", "product": "all", "link": "https://www.kuka.com/en-de/services", "gated": null, "last_seen": "2026-11-29", "status": "current", "sources": ["S1"]},
+      {"offer": "KUKA Newsletter", "type": "newsletter", "product": "all", "link": "https://www.kuka.com/en-de", "gated": true, "last_seen": "2026-11-29", "status": "current", "sources": ["S1", "S3"]},
+      {"offer": "Case studies database", "type": "case studies", "product": "all", "link": "https://www.kuka.com/en-de/industries/solutions-database", "gated": null, "last_seen": "2026-11-29", "status": "current", "sources": ["S1"]},
+      {"offer": "KUKA Shop: 10% off spare parts (Orange Week promotion)", "type": "promotion", "product": "all", "link": "https://my.kuka.com/s/category/komponenten/0ZG1i000000XZrnGAG?ref_domain=Kuka", "gated": null, "last_seen": "2026-11-29", "status": "current", "sources": ["S1"]},
+      {"offer": "my.KUKA customer portal", "type": "portal", "product": "all", "link": "https://www.kuka.com/en-de/services/my-kuka", "gated": true, "last_seen": "2026-11-29", "status": "current", "sources": ["S1"]}
+    ],
+    "channels": [
+      {"channel": "Website kuka.com", "active": true, "last_post": "press item 2026-10-22", "sources": ["S1", "S5"]},
+      {"channel": "Newsroom", "active": true, "last_post": "2026-10-22 (list not readable)", "sources": ["S5"]},
+      {"channel": "LinkedIn", "active": null, "last_post": "not measured", "sources": []},
+      {"channel": "X", "active": null, "last_post": "not measured", "sources": []},
+      {"channel": "YouTube", "active": null, "last_post": "not measured", "sources": []},
+      {"channel": "Reddit", "active": null, "last_post": "not measured", "sources": []},
+      {"channel": "GitHub", "active": false, "last_post": "none found (kuka-isir is a university lab)", "sources": ["S11"]}
+    ],
+    "changes": ["First KUKA audit."],
+    "inconsistencies": ["Employees: About 14,500 vs more than 15,000 on one page."]
+  },
+  "gaps": ["MISSING: social channel data (LinkedIn, X, YouTube, Reddit)", "MISSING: periphery case studies, prices, availability", "MISSING: newsroom list"],
+  "sources": [
+    {"id": "S1", "title": "KUKA en-de home", "url": "https://www.kuka.com/en-de", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S2", "title": "About KUKA", "url": "https://www.kuka.com/en-de/company/about-kuka", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S3", "title": "Robot periphery", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S4", "title": "Roboterperipherie", "url": "https://www.kuka.com/de-de/produkte-leistungen/robotersysteme/roboterperipherie", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S5", "title": "KUKA Group and KOMSA strategic partnership", "url": "https://www.kuka.com/en-de/company/press/news/2026/10/kuka-group-and-komsa-strategic-partnership-automation-for-small-and-medium-sized-companies", "published": "2026-10-22", "accessed": "2026-11-29"},
+    {"id": "S6", "title": "Positioners", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/positioners", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S7", "title": "Linear units", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S8", "title": "Robot energy supply systems", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/energy-supply-systems", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S9", "title": "LBR iisy on iiQKA.OS2 launch", "url": "https://www.kuka.com/lbr-iisy-iiqkaos2-launch", "published": "2026-07", "accessed": "2026-11-29"},
+    {"id": "S10", "title": "KUKA Robot Guide", "url": "https://www.kuka.com/en-de/robot-guide", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S11", "title": "GitHub kuka-isir (not KUKA)", "url": "https://github.com/kuka-isir", "published": "undated", "accessed": "2026-11-29"}
+  ]
+}

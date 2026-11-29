@@ -1,0 +1,150 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "03-ads",
+  "agent": "ads-analyst",
+  "run": "runs/example-kuka-linear-units",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "written": "2026-11-29T13:00:00+01:00",
+  "status": "partial",
+  "headline": "Google domain counts for DACH: grippers are the most visible; tracks and dress packs show few ads; LinkedIn and Meta unread.",
+  "report": "runs/example-kuka-linear-units/03-ads.md",
+  "evidence": "runs/example-kuka-linear-units/03-ads.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Only Google Ads Transparency Center read: domain-level counts by country (any time), a proxy for ad presence.",
+    "KUKA baseline (kuka.com): 62 ads DE, 22 AT, 0 CH; first listed advertisers are not KUKA-named accounts.",
+    "Grippers: Schunk ~300 DE / 98 AT / 15 CH; Schmalz 93 / 45; Zimmer 39 / 33.",
+    "Positioners: fanuc.eu ~300 in DE and AT; yaskawa.eu and cloos.de 0 in DE.",
+    "Tracks and dress packs: Gudel 0, Rollon 41, igus 5, Murrplastik 0, kabelschlepp.de 0 in DE; domain variants unchecked.",
+    "LinkedIn and Meta unread; ad text, first-seen, run length, formats, CTAs are manual checks."
+  ],
+  "key_findings": [
+    {"id": "03-F1", "text": "kuka.com: 62 ads in DE, 22 in AT, 0 in CH on Google ATC; the first listed advertisers are not KUKA-named.", "label": "observed"},
+    {"id": "03-F2", "text": "schunk.com: about 300 ads in DE, 98 in AT, 15 in CH; the largest gripper presence.", "label": "observed"},
+    {"id": "03-F3", "text": "fanuc.eu shows about 300 ads in both DE and AT (EU domain, so not a clean country split).", "label": "observed"},
+    {"id": "03-F4", "text": "schmalz.com 93 DE / 45 AT; zimmer-group.com 39 DE / 33 AT.", "label": "observed"},
+    {"id": "03-F5", "text": "Zero DE ads for gudel.com, yaskawa.eu, cloos.de, murrplastik.de, kabelschlepp.de; igus.com 5 DE; rollon.com 41 DE.", "label": "observed"},
+    {"id": "03-F6", "text": "LinkedIn filter was ignored (2,677,022 unfiltered ads) and Meta keyword search returned unrelated ads; neither library was read for any competitor.", "label": "observed"},
+    {"id": "03-F7", "text": "Tracks and dress packs look least advertised on Google in DACH among the checked domains, grippers most; domain variants not checked.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "kuka_google_de": {"value": 62, "unit": "ads", "source": "S1", "type": "proxy"},
+    "kuka_google_at": {"value": 22, "unit": "ads", "source": "S1", "type": "proxy"},
+    "kuka_google_ch": {"value": 0, "unit": "ads", "source": "S1", "type": "proxy"},
+    "schunk_google_de": {"value": 300, "unit": "ads (approx.)", "source": "S1", "type": "proxy"}
+  },
+  "decisions": [
+    {"id": "03-D1", "decision": "Read the Google ATC by domain and country first for all competitors; skip detail pages.", "why": "Learnings: detail pages show little to the browser and cost turns; the country split was the priority.", "based_on": ["03-F1", "S1"], "alternatives": ["Open ad detail pages for the top competitors"]},
+    {"id": "03-D2", "decision": "Record LinkedIn and Meta as unknown, not as no ads.", "why": "The URL filters did not isolate the advertiser, so absence cannot be claimed.", "based_on": ["03-F6", "S2", "S3"], "alternatives": []}
+  ],
+  "data": {
+    "competitors": [
+      {"name": "KUKA (baseline)", "segment": "baseline", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 62, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=kuka.com", "note": "ads pointing to kuka.com, any time, not date-filtered"},
+        {"library": "Google", "country": "AT", "checked": "2026-11-29", "status": "ads found", "active_ads": 22, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=AT&domain=kuka.com"},
+        {"library": "Google", "country": "CH", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=CH&domain=kuka.com"},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.linkedin.com/ad-library/search?companyName=KUKA"},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=KUKA&search_type=keyword_unordered"}
+      ], "trade_media": []},
+      {"name": "Güdel", "segment": "Robot tracks and linear units (7th axis)", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=gudel.com"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.linkedin.com/ad-library/search?companyName=G%C3%BCdel"},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=G%C3%BCdel&search_type=keyword_unordered"}
+      ], "trade_media": []},
+      {"name": "ABB", "segment": "Robot tracks and linear units (7th axis); Robot positioners", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 2000, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=abb.com", "note": "~2K, whole abb.com domain, not robotics-specific"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.linkedin.com/ad-library/search?companyName=ABB"},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=ABB&search_type=keyword_unordered"}
+      ], "trade_media": []},
+      {"name": "Rollon", "segment": "Robot tracks and linear units (7th axis)", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 41, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=rollon.com"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "igus", "segment": "Robot tracks and linear units (7th axis); Robot energy supply and dress packs", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 5, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=igus.com"},
+        {"library": "Google", "country": "AT", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "note": "unverified, page may not have finished loading"},
+        {"library": "Google", "country": "CH", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.linkedin.com/ad-library/search?companyName=igus"},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=igus&search_type=keyword_unordered"}
+      ], "trade_media": []},
+      {"name": "Yaskawa", "segment": "Robot positioners", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=yaskawa.eu", "note": "yaskawa.eu only; yaskawa.de, motoman.com not checked"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "FANUC", "segment": "Robot positioners", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 300, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=fanuc.eu", "note": "~300; EU domain"},
+        {"library": "Google", "country": "AT", "checked": "2026-11-29", "status": "ads found", "active_ads": 300, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=AT&domain=fanuc.eu", "note": "~300; same as DE, may not be a clean split"},
+        {"library": "Google", "country": "CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "Cloos", "segment": "Robot positioners", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=cloos.de"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "Murrplastik", "segment": "Robot energy supply and dress packs", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=murrplastik.de"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "Tsubaki Kabelschlepp", "segment": "Robot energy supply and dress packs", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "no ads found", "active_ads": 0, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=kabelschlepp.de", "note": "kabelschlepp.de only; other Tsubaki domains not checked"},
+        {"library": "Google", "country": "AT/CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "Schunk", "segment": "End effectors and grippers", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 300, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=schunk.com", "note": "~300"},
+        {"library": "Google", "country": "AT", "checked": "2026-11-29", "status": "ads found", "active_ads": 98, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=AT&domain=schunk.com"},
+        {"library": "Google", "country": "CH", "checked": "2026-11-29", "status": "ads found", "active_ads": 15, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=CH&domain=schunk.com"},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.linkedin.com/ad-library/search?companyName=Schunk"},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "link": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=Schunk&search_type=keyword_unordered"}
+      ], "trade_media": []},
+      {"name": "Zimmer Group", "segment": "End effectors and grippers", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 39, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=zimmer-group.com"},
+        {"library": "Google", "country": "AT", "checked": "2026-11-29", "status": "ads found", "active_ads": 33, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=AT&domain=zimmer-group.com"},
+        {"library": "Google", "country": "CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []},
+      {"name": "Schmalz", "segment": "End effectors and grippers", "libraries": [
+        {"library": "Google", "country": "DE", "checked": "2026-11-29", "status": "ads found", "active_ads": 93, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=DE&domain=schmalz.com"},
+        {"library": "Google", "country": "AT", "checked": "2026-11-29", "status": "ads found", "active_ads": 45, "new_last_30": null, "ads": [], "link": "https://adstransparency.google.com/?region=AT&domain=schmalz.com"},
+        {"library": "Google", "country": "CH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "LinkedIn", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []},
+        {"library": "Meta", "country": "DACH", "checked": "2026-11-29", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}
+      ], "trade_media": []}
+    ],
+    "openings": [
+      "Tracks and dress packs: few or no Google ads on the checked domains in DACH (inferred; domain variants unchecked).",
+      "Grippers are the most crowded on Google (Schunk, Schmalz, Zimmer).",
+      "Positioners: FANUC visible on Google; Yaskawa and Cloos showed none in DE on the checked domains."
+    ],
+    "manual_checks": ["first-seen date", "run length", "ad text", "format", "CTA", "language", "landing page", "LinkedIn per advertiser", "Meta per advertiser page", "30-day split", "sponsored trade media"],
+    "more_in_md": false
+  },
+  "gaps": [
+    "MISSING: LinkedIn Ad Library (advertiser filter not applied by URL; 2,677,022 unfiltered ads)",
+    "MISSING: Meta Ad Library per advertiser (keyword search returned unrelated ads)",
+    "MISSING: ad text, first-seen, run length, formats, CTAs, languages, landing pages (manual checks)",
+    "MISSING: AT and CH for several competitors; 30-day split; sponsored trade media",
+    "Google counts are domain-level, any time; not company-level or 90-day"
+  ],
+  "sources": [
+    {"id": "S1", "title": "Google Ads Transparency Center, domain pages by region", "url": "https://adstransparency.google.com/?region=DE&domain=kuka.com", "published": null, "accessed": "2026-11-29"},
+    {"id": "S2", "title": "LinkedIn Ad Library search", "url": "https://www.linkedin.com/ad-library/search?companyName=KUKA&countries=DE", "published": null, "accessed": "2026-11-29"},
+    {"id": "S3", "title": "Meta Ad Library, keyword KUKA, DE", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=DE&q=KUKA&search_type=keyword_unordered", "published": null, "accessed": "2026-11-29"},
+    {"id": "S4", "title": "01-competitors.json (this run)", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"}
+  ]
+}

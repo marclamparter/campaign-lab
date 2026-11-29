@@ -1,0 +1,637 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "06-strategy",
+ "agent": "strategist",
+ "run": "runs/example-kuka-linear-units",
+ "company": "kuka",
+ "product": "robot-periphery",
+ "mode": "paid",
+ "written": "2026-11-29T19:30:00+01:00",
+ "status": "complete",
+ "headline": "Awareness for KUKA linear units in DACH: LinkedIn plus Google Search, €30,000 over 56 days, ceiling €12 per new visitor.",
+ "report": "runs/example-kuka-linear-units/06-strategy.md",
+ "evidence": "runs/example-kuka-linear-units/06-strategy.evidence.json",
+ "inputs": [
+  "01-competitors",
+  "02-content",
+  "03-ads",
+  "04-market",
+  "05-brand"
+ ],
+ "connections": [
+  {
+   "source": "public research only (no ad account, web analytics or CRM)",
+   "status": "not connected"
+  }
+ ],
+ "summary": [
+  "Awareness (brand) campaign for KUKA linear units (7th axis), DACH, aimed at production and automation engineers who plan robot cells.",
+  "Gap: track rivals show few Google ads in DE (Güdel 0, igus 5, Rollon 41) and no dated German 7th-axis content; LinkedIn libraries unread.",
+  "LinkedIn single image ads about €21,500, a Google Search slice about €4,000 (added at checkpoint 2) and one Automationspraxis Sponsored Article PLUS up to €4,500; 2027-02-15 to 2027-04-11.",
+  "Ceiling €12 per new visitor (target €6–12); LinkedIn CPM €30–60, max €70; 2,500–5,000 new visitors (estimates, not simulated yet).",
+  "Risk: LinkedIn CPC and CPM benchmarks do not reconcile; bottom-up click cost €9–24 may push cost per new visitor above the ceiling."
+ ],
+ "key_findings": [
+  {
+   "id": "06-F1",
+   "text": "Tracks and linear units rivals show few Google ads in DE (gudel.com 0, igus.com 5, rollon.com 41) against about 300 for schunk.com and fanuc.eu.",
+   "label": "proxy"
+  },
+  {
+   "id": "06-F2",
+   "text": "In the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X not measured; 6 of 11 rivals unscored), no dated German-language 7th-axis selection content from any rival or KUKA; KUKA's KL 100 page has no CAD, download or configurator.",
+   "label": "observed"
+  },
+  {
+   "id": "06-F3",
+   "text": "Typed demand exists: 'linearachse roboter' autocompletes with kuka and abb; volume MISSING.",
+   "label": "proxy"
+  },
+  {
+   "id": "06-F4",
+   "text": "Positioners are contested: fanuc.eu about 300 Google ads in DE and AT and an H-frame launch on 2026-02-26.",
+   "label": "observed"
+  },
+  {
+   "id": "06-F6",
+   "text": "LinkedIn benchmarks do not reconcile: CPC €4.82 vs CPM €30–70 at CTR 0.29–0.33%, which implies €9–24 per click.",
+   "label": "inferred"
+  },
+  {
+   "id": "06-F7",
+   "text": "Automationspraxis Sponsored Article PLUS costs €3,000–4,500 plus VAT; per-article reach MISSING.",
+   "label": "proxy"
+  }
+ ],
+ "key_numbers": {
+  "budget_total": {
+   "value": 30000,
+   "unit": "EUR",
+   "source": "Setup",
+   "type": "assumption"
+  },
+  "linkedin_budget": {
+   "value": 21500,
+   "unit": "EUR",
+   "source": "06-D3",
+   "type": "inferred"
+  },
+  "google_search_budget": {
+   "value": 4000,
+   "unit": "EUR",
+   "source": "06-D3 (checkpoint 2)",
+   "type": "assumption"
+  },
+  "sponsored_article_max": {
+   "value": 4500,
+   "unit": "EUR",
+   "source": "S6",
+   "type": "proxy"
+  },
+  "ceiling_cost_per_new_visitor": {
+   "value": 12,
+   "unit": "EUR",
+   "source": "06-D6",
+   "type": "inferred"
+  },
+  "cpm_target": {
+   "low": 30,
+   "high": 60,
+   "unit": "EUR",
+   "source": "S4",
+   "type": "inferred"
+  },
+  "new_visitors_target": {
+   "low": 2500,
+   "high": 5000,
+   "unit": "visitors",
+   "source": "06-D6",
+   "type": "inferred"
+  },
+  "days": {
+   "value": 56,
+   "unit": "days",
+   "source": "06-D7",
+   "type": "inferred"
+  }
+ },
+ "decisions": [
+  {
+   "id": "06-D1",
+   "decision": "Goal awareness (brand), path to MQLs via the linear-units page, retargeting pool and the existing module-advice consultation.",
+   "why": "Setup fixed awareness; inputs §1(a) counts a consultation request as an MQL.",
+   "based_on": [
+    "S2"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "06-D2",
+   "decision": "Lead with linear units (7th axis) against Güdel, ABB, Rollon, igus; one role: production and automation engineers who plan robot cells, 50+ employees (assumption), DE/AT/CH.",
+   "why": "Fewest rival Google ads and no rival selection content, while typed demand exists; positioners are contested by FANUC and dress packs show little demand.",
+   "based_on": [
+    "06-F1",
+    "06-F2",
+    "06-F3",
+    "06-F4"
+   ],
+   "alternatives": [
+    "Positioners for arc welding"
+   ]
+  },
+  {
+   "id": "06-D3",
+   "decision": "Channel mix LinkedIn (about €21,500 incl. €1,500–2,500 test reserve) + Google Search slice (about €4,000 moved from LinkedIn at checkpoint 2, linear-unit terms, compared on cost per new visitor) + one Automationspraxis Sponsored Article PLUS (up to €4,500, only with confirmed views per article).",
+   "why": "LinkedIn targets the role and clears the floor at about €384/day; Search tests typed linear-unit demand where rivals show few ads; trade media publishes issues before the fairs (readership not measured), and the article adds editorial depth the specs-only page lacks.",
+   "based_on": [
+    "04-F11",
+    "06-F7",
+    "06-F2",
+    "06-F1",
+    "06-F3"
+   ],
+   "alternatives": [
+    "LinkedIn + Sponsored articles",
+    "LinkedIn only",
+    "Sponsored articles only",
+    "LinkedIn + Google Display/YouTube"
+   ]
+  },
+  {
+   "id": "06-D4",
+   "decision": "Message and hook on P5 (up to four robots on one linear unit), supported by P1 and P2; P6 not used.",
+   "why": "P5, P1, P2 are current; P6 is unclear; proof is mixed so no outcome claims.",
+   "based_on": [
+    "P5",
+    "P1",
+    "P2",
+    "06-F2"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "06-D5",
+   "decision": "Offer: existing linear-units brochure, ungated (assumption, checkpoint 2; confirm on the live page), in German (assumption, confirm with KUKA); CTA 'Lineareinheiten entdecken'.",
+   "why": "Existing offer for this sub-line; ungated keeps new-visitor counts clean for an awareness goal.",
+   "based_on": [
+    "S1"
+   ],
+   "alternatives": [
+    "Module-advice consultation as main CTA"
+   ]
+  },
+  {
+   "id": "06-D6",
+   "decision": "Ceiling €12 per new visitor, target €6–12; CPM target €30–60, max €70.",
+   "why": "The CPC route gives €5–8 per new visitor, the CPM route €9–24 per click; €12 sits where the cheaper end of the bottom-up range lands, and €70 is the top of the DACH CPM planning range.",
+   "based_on": [
+    "04-F11",
+    "04-F15",
+    "06-F6"
+   ],
+   "alternatives": [
+    "€8 (top of the CPC route; likely missed bottom-up)"
+   ]
+  },
+  {
+   "id": "06-D7",
+   "decision": "56 days, 2027-02-15 to 2027-04-11, light week 1 and Easter weeks, heavy weeks 2–5 and 8; article live from about 2027-03-08.",
+   "why": "Covers LogiMAT, the pre-fair MM issue and HANNOVER MESSE; holidays handled by weighting; 18 weeks to automatica is not fundable.",
+   "based_on": [
+    "04-F9",
+    "04-F16"
+   ],
+   "alternatives": [
+    "6 weeks",
+    "18 weeks"
+   ]
+  },
+  {
+   "id": "06-D8",
+   "decision": "A/B test the hook (reach P5 vs fit P1); winning metric cost per new visitor, CTR tie-break.",
+   "why": "One variable; the metric matches the ceiling.",
+   "based_on": [
+    "P5",
+    "P1"
+   ],
+   "alternatives": [
+    "Format test"
+   ]
+  }
+ ],
+ "data": {
+  "product": "robot-periphery",
+  "products": [
+   "robot-periphery"
+  ],
+  "positioning_used": {
+   "positioning": "Additional modules for KUKA robots for all payload categories, for full automation and human-robot collaboration.",
+   "usp": "Modules from the robot maker, matched to KUKA control technology and KUKA.Sim (inferred).",
+   "proof_strength": "mixed",
+   "source": "companies/kuka/brand.md#robot-periphery"
+  },
+  "goal": "awareness",
+  "audience": {
+   "industry": "Manufacturing with robot cells: metalworking and welding, machine building, automotive suppliers, handling and palletising",
+   "company_size": "50+ employees (assumption)",
+   "countries": [
+    "DE",
+    "AT",
+    "CH"
+   ],
+   "role": "Production and automation engineers / robot cell planners"
+  },
+  "message": "When the robot's reach limits the cell, a KUKA linear unit adds an axis and can operate up to four robots (P5), with modules for all payload classes (P1) and advice on choosing the right one (P2).",
+  "proof_points": [
+   "P5",
+   "P1",
+   "P2"
+  ],
+  "channel": "LinkedIn Sponsored Content (Brand awareness, CPM bidding, DACH, German) plus a Google Search slice on linear-unit terms plus one Automationspraxis Sponsored Article PLUS",
+  "format": "LinkedIn single image ads with a frequency cap of 3 per 7 days; one sponsored article with a newsletter teaser",
+  "channels": [
+   "LinkedIn",
+   "Google",
+   "Sponsored articles"
+  ],
+  "formats": [
+   "Single image ads",
+   "Search ads",
+   "Sponsored articles"
+  ],
+  "channel_mix": {
+   "pick": "LinkedIn + Google + Sponsored articles",
+   "why": "Checkpoint 2 added a Google Search slice (about €4,000 moved from LinkedIn, linear-unit terms, compared with LinkedIn on cost per new visitor). LinkedIn (about €21,500) reaches the role at about €384/day; one article (up to €4,500) only if Konradin confirms views per article.",
+   "weighed": [
+    {
+     "mix": "LinkedIn + Sponsored articles (draft before checkpoint 2)",
+     "why_not": "Checkpoint 2 asked for a Google Search slice: rivals show few Google ads in DE and 'linearachse roboter' is typed (06-F1, 06-F3)."
+    },
+    {
+     "mix": "LinkedIn only",
+     "why_not": "Leaves the pre-fair trade-media moment unused; no long-form placement for mixed proof."
+    },
+    {
+     "mix": "Sponsored articles only",
+     "why_not": "Per-article reach MISSING; RobotX-Radar newsletter about 4,259 recipients, too small for 56 days."
+    },
+    {
+     "mix": "LinkedIn + Google Display/YouTube",
+     "why_not": "Cheap DACH CPM but no industrial targeting evidence; later retargeting only."
+    }
+   ]
+  },
+  "hook": "Mehr Reichweite für Ihren KUKA-Roboter: Bis zu vier Roboter auf einer Lineareinheit.",
+  "cta": "Lineareinheiten entdecken",
+  "offer": "KUKA linear units brochure (existing PDF on the linear-units page, in German (assumption, confirm with KUKA)), ungated (assumption, checkpoint 2; confirm on the live page); module-advice consultation as the secondary MQL path",
+  "timing": {
+   "start": "2027-02-15",
+   "days": 56,
+   "why": "Covers LogiMAT 16–18 Mar, the 22 Mar MM issue and HANNOVER MESSE 5–8 Apr; week 1 and Easter weeks weighted light."
+  },
+  "gap": "Tracks and linear units rivals show few Google ads in DE and no dated German 7th-axis content, while 'linearachse roboter' is typed; LinkedIn presence unknown.",
+  "competitor_segment": {
+   "segment": "Robot tracks and linear units (7th axis)",
+   "competitors": [
+    "Güdel",
+    "ABB",
+    "Rollon",
+    "igus"
+   ],
+   "based_on": [
+    "03-F5",
+    "02-F2",
+    "04-F2",
+    "01-F3"
+   ]
+  },
+  "success": [
+   {
+    "metric": "cost per new visitor (not simulated yet)",
+    "target": {
+     "low": 6,
+     "high": 12
+    }
+   },
+   {
+    "metric": "new visitors (not simulated yet)",
+    "target": {
+     "low": 2500,
+     "high": 5000
+    }
+   },
+   {
+    "metric": "CPM LinkedIn (EUR)",
+    "target": {
+     "low": 30,
+     "high": 60
+    }
+   },
+   {
+    "metric": "impressions LinkedIn",
+    "target": {
+     "low": 307000,
+     "high": 717000
+    }
+   },
+   {
+    "metric": "reach LinkedIn members",
+    "target": {
+     "low": 40000,
+     "high": 100000
+    }
+   },
+   {
+    "metric": "frequency per member over 56 days",
+    "target": {
+     "low": 6,
+     "high": 12
+    }
+   }
+  ],
+  "stop_rules": [
+   {
+    "rule": "CPM too high",
+    "threshold": "above €70 for 7 days in a row after day 7: broaden audience before changing bid"
+   },
+   {
+    "rule": "Cost per new visitor above ceiling",
+    "threshold": "above €12 rolling 14 days from day 14: pause weaker hook, move up to 30%; both above by day 28: shift to reach and report as missed"
+   },
+   {
+    "rule": "Low CTR",
+    "threshold": "below 0.20% after 10,000 impressions per ad: replace creative"
+   },
+   {
+    "rule": "Frequency",
+    "threshold": "above 3 per member per 7 days: lower cap or broaden audience"
+   },
+   {
+    "rule": "Sponsored article booking",
+    "threshold": "book only with per-article reach; if expected cost per visit above €12, move €4,500 to LinkedIn"
+   }
+  ],
+  "ab_test": {
+   "variable": "hook",
+   "metric": "cost per new visitor (CTR tie-break)"
+  },
+  "ceiling": {
+   "metric": "cost per new visitor",
+   "value": 12,
+   "target": {
+    "low": 6,
+    "high": 12
+   },
+   "currency": "EUR",
+   "status": "assumption",
+   "source": "06-D6"
+  },
+  "cpm_target": {
+   "low": 30,
+   "high": 60,
+   "max": 70,
+   "currency": "EUR",
+   "status": "assumption",
+   "source": "04-F11"
+  },
+  "assumptions": [
+   {
+    "name": "new_visitor_share_of_clicks",
+    "value": {
+     "low": 0.6,
+     "high": 1.0
+    },
+    "source": "assumption"
+   },
+   {
+    "name": "linkedin_ctr",
+    "value": {
+     "low": 0.0029,
+     "high": 0.0033
+    },
+    "source": "S4"
+   },
+   {
+    "name": "linkedin_cpm_eur",
+    "value": {
+     "low": 30,
+     "high": 70
+    },
+    "source": "S4"
+   },
+   {
+    "name": "lead_to_mql",
+    "value": {
+     "low": 0.22,
+     "high": 0.3
+    },
+    "source": "assumption"
+   },
+   {
+    "name": "company_size",
+    "value": {
+     "low": 50,
+     "high": null
+    },
+    "source": "assumption (checkpoint 2 default: 50+ staff, engineer role)"
+   },
+   {
+    "name": "budget_net_of_vat_eur",
+    "value": {
+     "low": 30000,
+     "high": 30000
+    },
+    "source": "assumption (checkpoint 2 default)"
+   },
+   {
+    "name": "google_search_slice_eur",
+    "value": {
+     "low": 4000,
+     "high": 4000
+    },
+    "source": "assumption (checkpoint 2: moved from LinkedIn)"
+   },
+   {
+    "name": "new_visitor_tracking",
+    "value": "UTM + platform data; no web analytics tool",
+    "source": "assumption (checkpoint 2 default)"
+   },
+   {
+    "name": "brochure",
+    "value": "ungated (assumption, checkpoint 2; confirm on the live page); in German (assumption, confirm with KUKA); no CAD files",
+    "source": "assumption (checkpoint 2 default)"
+   },
+   {
+    "name": "ad_library_and_forecast",
+    "value": "no manual ad-library checks, no LinkedIn forecast",
+    "source": "assumption (checkpoint 2 default)"
+   },
+   {
+    "name": "sponsored_article",
+    "value": "book only with confirmed views per article",
+    "source": "assumption (checkpoint 2 default)"
+   }
+  ],
+  "budget_flag": {
+   "small": false,
+   "why": "About €384/day on LinkedIn clears the floor and the tracks segment shows little Google ad presence; modest for KUKA's size and would be small if rivals are active on LinkedIn (unmeasured).",
+   "based_on": [
+    "03-F5",
+    "03-F6",
+    "04-F11"
+   ]
+  },
+  "alternative": "Positioners for arc welding against Yaskawa, FANUC, ABB, Cloos (P3, P4) on LinkedIn; set aside because FANUC is the most visible rival (about 300 Google ads, H-frame launch 2026-02-26) and positioner terms show low typed demand.",
+  "message_why": {
+   "text": "The brand file's core message for the line is to extend what the robot can do, and one linear unit can operate up to four robots (P5); 'linearachse roboter' is typed with KUKA in autocomplete, and in the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X not measured; 6 of 11 rivals unscored) no rival publishes dated German 7th-axis selection content.",
+   "based_on": [
+    "P5",
+    "04-F2",
+    "02-F2"
+   ]
+  },
+  "channel_why": {
+   "text": "LinkedIn targets engineers and production managers by job title and clears its floor at about €384 a day; a small Google Search slice tests linear-unit terms on cost per new visitor. Trade media publishes issues before the fairs; readership not measured.",
+   "based_on": [
+    "04-F11",
+    "04-F7",
+    "04-F2",
+    "06-D3"
+   ]
+  },
+  "channels_rejected": [
+   {
+    "channel": "Google Display / YouTube",
+    "why_not": "Cheap DACH CPM €0.40–2.50 but not B2B-specific and CTR metric unclear; later retargeting only.",
+    "based_on": [
+     "04-F12"
+    ]
+   },
+   {
+    "channel": "Meta, Reddit, X",
+    "why_not": "No DACH industrial evidence.",
+    "based_on": [
+     "04-F11"
+    ]
+   },
+   {
+    "channel": "MM MaschinenMarkt advertorial",
+    "why_not": "Strong reach (684,891 page impressions a month) but price MISSING.",
+    "based_on": [
+     "04-F6"
+    ]
+   },
+   {
+    "channel": "SMM/MSM (CH)",
+    "why_not": "CHF 5,500–8,500, print and online split unclear, Switzerland only.",
+    "based_on": [
+     "04-F8"
+    ]
+   }
+  ],
+  "organic": null
+ },
+ "gaps": [
+  "Checkpoint 2: Google Search slice added (about €4,000 from LinkedIn, linear-unit terms, compared on cost per new visitor); open questions set to the user's defaults as assumptions below",
+  "Assumed (checkpoint 2): no manual ad-library checks or LinkedIn forecast, so the gap holds for Google only and DACH LinkedIn CPM/CPC stays unreconciled",
+  "Assumed (checkpoint 2): new visitors counted via UTM + platform data, no web analytics tool",
+  "Assumed (checkpoint 2): 50+ staff, engineer role; brochure ungated (assumption, checkpoint 2; confirm on the live page) and in German (assumption, confirm with KUKA), no CAD; €30,000 net of VAT",
+  "Assumed (checkpoint 2): sponsored article booked only with confirmed views per article; MM MaschinenMarkt advertorial price MISSING",
+  "Swiss holidays and Sportferien by canton not checked; P6 needs recheck",
+  "Idea bank has no lines yet (first KUKA run)"
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "KUKA, Linear units",
+   "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S2",
+   "title": "KUKA, Roboterperipherie (de-de)",
+   "url": "https://www.kuka.com/de-de/produkte-leistungen/robotersysteme/roboterperipherie",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S3",
+   "title": "Google Ads Transparency Center, domain pages by region",
+   "url": "https://adstransparency.google.com/?region=DE&domain=kuka.com",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S4",
+   "title": "Pettauer: European LinkedIn Advertising Benchmarks 2025-2026",
+   "url": "https://pettauer.net/de/linkedin-ads-benchmarks-europa-2025-2026/",
+   "published": "2026-01",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S5",
+   "title": "Google autocomplete, hl=de gl=de",
+   "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=de&q=roboter%20greifer",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S6",
+   "title": "Konradin Industrie: Content Marketing 2026 (snippet)",
+   "url": "https://media.industrie.de/wp-content/uploads/Content-Marketing-2026_EN_Konradin-Industrie.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S7",
+   "title": "hannover.de: HANNOVER MESSE 2027",
+   "url": "https://www.hannover.de/Wirtschaft-Wissenschaft/Messen-Kongresse/Top-Messen/Hannover-Messe-2027",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S8",
+   "title": "FANUC Europe, H-Frame positioner launch",
+   "url": "https://www.fanuc.eu/eu-en/news/launch-fanucs-h-frame-positioner-simplifies-specification-automated-arc-welding-systems",
+   "published": "2026-02-26",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S9",
+   "title": "KUKA linear unit KL 100",
+   "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units/kl-100",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S10",
+   "title": "Bravery Technology: Google Ads Kosten 2026 (DACH)",
+   "url": "https://braverytechnology.com/de/?p=2788",
+   "published": "2026-04-12",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S11",
+   "title": "About KUKA",
+   "url": "https://www.kuka.com/en-de/company/about-kuka",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S12",
+   "title": "ppc.land: LinkedIn frequency capping (snippet)",
+   "url": "https://ppc.land/linkedin-launches-frequency-capping-for-brand-awareness-campaigns/",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S13",
+   "title": "KUKA brand file (companies/kuka/brand.md)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  }
+ ]
+}

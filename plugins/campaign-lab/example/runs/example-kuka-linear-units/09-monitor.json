@@ -1,0 +1,125 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "09-monitor",
+  "agent": "monitor",
+  "run": "runs/example-kuka-linear-units",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "written": "2026-11-30T01:00:00+01:00",
+  "status": "partial",
+  "headline": "Option C reaches ceiling only at P50 (€11.8 derived per new visitor); the hook A/B call is not reached before day 28 in most runs.",
+  "report": "runs/example-kuka-linear-units/09-monitor.md",
+  "evidence": "runs/example-kuka-linear-units/09-monitor.evidence.json",
+  "inputs": ["08-simulation", "06-strategy"],
+  "summary": [
+    "Whole-mix paid play-out for C (€30,000, 56 days, 5,000 runs, seed 42): spend fixed; impressions day 56 P50 612,764 (P10 453,532 / P90 838,764).",
+    "Cost per new visitor is derived from fixed spend and simulated new visitors (end of run only): C €7.69 / €11.76 / €17.83 (P10/P50/P90).",
+    "Hook A/B (CTR only): not enough data to call by day 28 (about 11% of runs have called); winner called in about 47% of runs by day 56.",
+    "Modelled flags: LinkedIn CPC above €9.60 fires in 83% of runs from day 27 (the cap sits below the typical CPC of about €13); LinkedIn CTR below 0.2% fires in 3% of runs, median day 12.5.",
+    "Fatigue: LinkedIn CTR multiplier warns (below 0.85) at P50 day 44 (57% of runs); refresh band (below 0.70) rare (0.5%), P50 day 53."
+  ],
+  "key_findings": [
+    {"id": "09-F1", "text": "C P50 impressions 152,137 / 225,780 / 335,366 by day 28 cumulative; 453,532 / 612,764 / 838,764 at day 56.", "label": "simulated"},
+    {"id": "09-F2", "text": "A/B hook: winner called in 0% of runs by day 7, 0.1% by day 14, 11% by day 28, 47% by day 56; sample (124,558 impressions per variant) reached in 94% of runs.", "label": "simulated"},
+    {"id": "09-F3", "text": "LinkedIn CPC cap (€9.60, flag) fires in 83% of runs at day 27; P50 cumulative CPC is about €13 from day 1.", "label": "simulated"},
+    {"id": "09-F4", "text": "LinkedIn CTR multiplier falls to P50 0.84 by day 56; warn band crossed P50 day 44, refresh band P50 day 53 in the rare runs that reach it.", "label": "simulated"},
+    {"id": "09-F5", "text": "Flex (€7,000) is approximated as a LinkedIn part from day 29 for 28 days with no gate; it is not a gated release.", "label": "assumption"}
+  ],
+  "key_numbers": {
+    "c_impressions_day56": {"low": 453532, "high": 838764, "p50": 612764, "unit": "impressions", "source": "raw/09-daily-C.json", "type": "simulated"},
+    "c_cost_per_new_visitor_derived": {"low": 7.69, "high": 17.83, "p50": 11.76, "unit": "EUR", "source": "raw/08-sim-output.json (spend / new visitors, derived)", "type": "inferred"},
+    "c_linkedin_cpc_day56": {"low": 8.75, "high": 23.11, "p50": 13.98, "unit": "EUR", "source": "raw/09-daily-C-linkedin.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "09-D1", "decision": "Play out C as a whole-mix daily file plus its LinkedIn part (A/B, stop rules, fatigue) and Google part; A and B as whole-mix files.", "why": "The A/B, stop rules and fatigue sit on the parts, not on the mix.", "based_on": ["09-F1"], "alternatives": []},
+    {"id": "09-D2", "decision": "Do not call a hook winner before day 28; hold the call to the last look (day 56) unless the sample is reached earlier.", "why": "Winner called in 11% of runs by day 28 and 47% by day 56; no winner is called on too little data.", "based_on": ["09-F2"], "alternatives": []}
+  ],
+  "data": {
+    "runs": 5000,
+    "seed": 42,
+    "daily_files": {"C": "raw/09-daily-C.json", "A": "raw/09-daily-A.json", "B": "raw/09-daily-B.json", "C_linkedin": "raw/09-daily-C-linkedin.json", "C_google": "raw/09-daily-C-google.json"},
+    "options": [
+      {
+        "id": "C",
+        "daily_file": "raw/09-daily-C.json",
+        "part_files": ["raw/09-daily-C-linkedin.json", "raw/09-daily-C-google.json"],
+        "chosen": true,
+        "weekly_view": {
+          "day7": {"spend": {"p10": 2875, "p50": 2875, "p90": 2875}, "impressions": {"p10": 38067, "p50": 56468, "p90": 83770}, "clicks": {"p10": 224, "p50": 355, "p90": 573}, "linkedin_ctr_cum": {"p10": 0.002571, "p50": 0.003568, "p90": 0.004787}, "linkedin_cpc_day": {"p10": 7.86, "p50": 12.98, "p90": 22.2}, "linkedin_fatigue": {"p10": 0.9762, "p50": 0.9848, "p90": 0.9901}},
+          "day14": {"spend": {"p10": 5750, "p50": 5750, "p90": 5750}, "impressions": {"p10": 76109, "p50": 112954, "p90": 167534}, "clicks": {"p10": 452, "p50": 704, "p90": 1132}, "linkedin_ctr_cum": {"p10": 0.002554, "p50": 0.003534, "p90": 0.004716}, "linkedin_cpc_day": {"p10": 8.0, "p50": 13.09, "p90": 22.3}, "linkedin_fatigue": {"p10": 0.9452, "p50": 0.9655, "p90": 0.9778}},
+          "day28": {"spend": {"p10": 11500, "p50": 11500, "p90": 11500}, "impressions": {"p10": 152137, "p50": 225780, "p90": 335366}, "clicks": {"p10": 888, "p50": 1382, "p90": 2217}, "linkedin_ctr_cum": {"p10": 0.002513, "p50": 0.003456, "p90": 0.004603}, "linkedin_cpc_day": {"p10": 8.25, "p50": 13.37, "p90": 22.51}, "linkedin_fatigue": {"p10": 0.8801, "p50": 0.9237, "p90": 0.9514}},
+          "day56": {"spend": {"p10": 30000, "p50": 30000, "p90": 30000}, "impressions": {"p10": 453532, "p50": 612764, "p90": 838764}, "clicks": {"p10": 2248, "p50": 3220, "p90": 4823}, "linkedin_ctr_cum": {"p10": 0.002406, "p50": 0.003302, "p90": 0.004414}, "linkedin_cpc_day": {"p10": 8.75, "p50": 13.98, "p90": 23.11}, "linkedin_fatigue": {"p10": 0.7713, "p50": 0.8411, "p90": 0.8953}}
+        },
+        "end_of_run_summary": {
+          "new_visitors": {"p10": 1683, "p50": 2552, "p90": 3901},
+          "cpm": {"p10": 35.77, "p50": 48.96, "p90": 66.15},
+          "reach_linkedin_main": {"p10": 97031, "p50": 102891, "p90": 104736},
+          "frequency_linkedin_main": {"p10": 2.79, "p50": 3.99, "p90": 6.0},
+          "cost_per_new_visitor_derived": {"p10": 7.69, "p50": 11.76, "p90": 17.83, "note": "derived from fixed spend and simulated new visitors; end of run only"}
+        },
+        "ab": {"winner": "none", "day_called": null, "reason": "Not enough data to call by day 28 (about 11% of runs have called); winner called in about 47% of runs by day 56. Paths: P10 called B on day 56, P50 called B on day 41, P90 no call. Metric is CTR only; no cost-per-new-visitor call is simulated. Needs 124,558 impressions per variant; sample reached in 94% of runs."},
+        "fatigue": [
+          {"day": 44, "signal": "LinkedIn CTR multiplier below 0.85 (warn), P50 day 44 (P10 32, P90 54); reached in 57% of runs", "action": "Prepare new creative for the hook variants; do not change bids"},
+          {"day": 53, "signal": "LinkedIn CTR multiplier below 0.70 (refresh), P50 day 53; reached in 0.5% of runs", "action": "Refresh creative now or widen the audience"}
+        ],
+        "stop_rules": [
+          {"rule": "LinkedIn CTR below 0.2% for 3 days from day 10 (modelled flag)", "triggered_day": {"p10": 12, "p50": 12.5, "p90": 49}, "share_runs": 0.027, "note": "Flag only; fires in 2.7% of runs; the percentiles are trigger days across triggered runs."},
+          {"rule": "LinkedIn cost per click above €9.60 for 14 days from day 14 (modelled flag)", "triggered_day": {"p10": 27, "p50": 27, "p90": 27}, "share_runs": 0.827, "note": "Fires in 83% of runs, at day 27 in the P10, P50 and P90 paths; the typical LinkedIn CPC is about €13, so the cap sits below the typical outcome."},
+          {"rule": "LinkedIn CPM above €70 for 7 days after day 7 (manual check)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not simulated as a stop rule; P90 CPM at end is €66.15, so it is not expected to fire in the P50 or P10 paths."},
+          {"rule": "Cost per new visitor above €12, rolling 14 days from day 14 (manual check)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not simulated as a stop rule; P50 end-of-run derived figure €11.76 passes; P90 €17.83 fails."},
+          {"rule": "Frequency above 3 per member per 7 days (manual check)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not simulated; end-of-run LinkedIn frequency P50 3.99 implies the cap is exceeded across the run."}
+        ],
+        "actions": [
+          {"day": 7, "action": "Check LinkedIn CTR against 0.2% and CPC against €22 (P90 day 7); no change if within band."},
+          {"day": 14, "action": "Check cumulative cost per new visitor and frequency (manual); hold budget."},
+          {"day": 27, "action": "CPC flag fires in most runs: decide whether to keep the €9.60 cap as a flag or reset it to the typical €13; do not cut budget on the flag alone."},
+          {"day": 28, "action": "Release the €7,000 flex (approximation: LinkedIn part from day 29, no gate) only if cost per new visitor is at or under €12 (manual check)."},
+          {"day": 44, "action": "Fatigue warn (P50): prepare new hook creative; a change of budget at most 30%."},
+          {"day": 53, "action": "Refresh creative or widen audience if CTR multiplier is below 0.70."},
+          {"day": 56, "action": "Last look at the hook A/B: call a winner on CTR only if the sample is reached and the test is significant; otherwise report not enough data."}
+        ]
+      },
+      {
+        "id": "A",
+        "daily_file": "raw/09-daily-A.json",
+        "weekly_view": "Whole-mix file written; day 7/14/28 values not extracted in this repair pass. End of run: spend €25,500; new visitors 1,359 / 2,172 / 3,511; CPM €33.82 / €50.51 / €75.19; derived cost per new visitor €8.54 / €13.81 / €22.08 (P10/P50/P90), so it fails the €12 ceiling at P50. P90 CPM exceeds €70.",
+        "ab": {"winner": "none", "day_called": null, "reason": "No A/B test in option A (the hook test is on C only)."},
+        "fatigue": [],
+        "stop_rules": [],
+        "actions": [{"day": 28, "action": "Not recommended on P50 cost per new visitor; keep as a reference only."}]
+      },
+      {
+        "id": "B",
+        "daily_file": "raw/09-daily-B.json",
+        "weekly_view": "Whole-mix file written; day 7/14/28 values not extracted in this repair pass. End of run: spend €30,000; new visitors 1,506 / 2,420 / 3,836; CPM €33.33 / €49.53 / €73.97; derived cost per new visitor €7.82 / €12.40 / €19.92, so it fails the €12 ceiling at P50 by €0.40. P90 CPM exceeds €70.",
+        "ab": {"winner": "none", "day_called": null, "reason": "No A/B test in option B."},
+        "fatigue": [],
+        "stop_rules": [],
+        "actions": [{"day": 28, "action": "Not recommended on P50 cost per new visitor; keep as a reference only."}]
+      }
+    ],
+    "flex_approximation": "C flex €7,000 as a LinkedIn part from day 29 for 28 days, no gate. Labelled an approximation; the simulator has start days but not gates.",
+    "calendar_context": "Week 1 school holidays (AT, CH), Easter 26-29 March, LogiMAT 16-18 March and Hannover Messe 5-8 April are context only; the model has no calendar weighting.",
+    "break_even": "MISSING: deal value and gross margin (inputs §9)."
+  },
+  "proposed_lessons": [
+    "A LinkedIn CPC flag set below the typical CPC fires in most runs; set flag thresholds from the modelled P50 before the run, not from the benchmark alone.",
+    "A hook A/B on CTR with a cost-per-new-visitor ceiling: the test calls at day 28 in about 11% of runs, so plan a day-56 decision or a longer test."
+  ],
+  "gaps": [
+    "Reach, frequency and new visitors are end-of-run only in the simulator output; no daily values for these metrics.",
+    "Cost per new visitor by day is not simulated; only the end-of-run derived figure.",
+    "Option A and B day-level values at days 7, 14, 28 were not extracted in this repair pass; end-of-run values only.",
+    "Google part (C/google) fatigue and daily values were not read in this pass.",
+    "Flex is an approximation (no gate).",
+    "No CPM, cost-per-new-visitor or frequency stop rule is simulated; they are manual checks.",
+    "MISSING: deal value and gross margin."
+  ],
+  "sources": [
+    {"id": "S1", "title": "runs/example-kuka-linear-units/raw/09-daily-C.json (cl-simulate v1.4, daily, 5,000 runs, seed 42)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "runs/example-kuka-linear-units/raw/09-daily-C-linkedin.json", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "runs/example-kuka-linear-units/raw/08-sim-output.json", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S4", "title": "runs/example-kuka-linear-units/06-strategy.json", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"}
+  ]
+}

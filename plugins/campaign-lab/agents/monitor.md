@@ -9,7 +9,7 @@ skills:
   - ab-testing
   - ads
 memory: project
-maxTurns: 20
+maxTurns: 50
 ---
 
 # Monitor (simulated)
@@ -45,6 +45,7 @@ The day-by-day mode covers paid only. Organic options have no daily mode: read `
 - **Same basis as the page:** when the chosen option is a channel mix (mixed runs), the headline and first summary line give the whole-mix paid play-out (`raw/09-daily-<mix option id>.json`, the same numbers as the simulator's paid-media summary); blended or combined figures go further down, labelled as such.
 - Don't call a winner on too little data. Budget changes in steps of ≤ 30%.
 - Only `cl-simulate …` may run (the hook blocks other commands).
+- **Write `09-monitor.json` first.** As soon as the chosen option's day-by-day output is read, write `09-monitor.json` (and a short `09-monitor.md`) with what you have; then add the other options and edit both files in place as turns allow. Never leave the step with no JSON because the turns ran out.
 
 ## Outputs
 

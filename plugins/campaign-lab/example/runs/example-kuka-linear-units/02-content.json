@@ -1,0 +1,124 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "02-content",
+  "agent": "content-analyst",
+  "run": "runs/example-kuka-linear-units",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "written": "2026-11-29T13:00:00+01:00",
+  "status": "partial",
+  "headline": "Schunk leads on GitHub and owned news; KUKA has no dated periphery content; social not measured, 6 of 11 rivals unscored.",
+  "report": "runs/example-kuka-linear-units/02-content.md",
+  "evidence": "runs/example-kuka-linear-units/02-content.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "LinkedIn, YouTube and X not measured: Chrome read returned 'page isn't available' or no text.",
+    "Scores are lower bounds (owned, earned, GitHub only); unscored means none dated found, not zero effort.",
+    "Scored: Schunk 10.49, KUKA baseline 3.44 (company-level magazine, spike), igus 1.33, FANUC 0.32, Güdel 0.28.",
+    "KUKA periphery: no dated owned or earned piece in 90 days or 12 months; KL 100 page has no CAD, download or configurator.",
+    "Only Schunk has an active official GitHub (18 repos, updated 2026-11-29); no official Hugging Face for anyone."
+  ],
+  "key_findings": [
+    {"id": "02-F1", "text": "KUKA iiMagazine: 4 articles in 90 days, 3 in the last 30 (spike), none on periphery.", "label": "observed"},
+    {"id": "02-F2", "text": "KUKA KL 100 page has no downloads, CAD or configurator.", "label": "observed"},
+    {"id": "02-F5", "text": "Schunk GitHub: 18 repos, 7 pushed in 90 days, includes an MCP server for grippers.", "label": "observed"},
+    {"id": "02-F8", "text": "igus issued robot dress pack and cable releases on 2026-05-06 and 2026-07-30.", "label": "observed"},
+    {"id": "02-F11", "text": "FANUC launched an H-frame positioner on 2026-02-26 with a one-source welding message.", "label": "observed"},
+    {"id": "02-F13", "text": "No dated 2026 item readable for 6 competitors (Rollon, Cloos, Murrplastik, Tsubaki Kabelschlepp, Zimmer Group, Schmalz); ABB and Yaskawa scored from company-level dated releases only.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "kuka_baseline_score": {"value": 3.44, "unit": "score", "source": "S3", "type": "proxy"},
+    "schunk_score": {"value": 10.49, "unit": "score", "source": "S1", "type": "proxy"},
+    "schunk_repos_pushed_90d": {"value": 7, "unit": "repositories", "source": "S1", "type": "observed"},
+    "kuka_magazine_30d_vs_avg": {"value": 2.25, "unit": "x", "source": "S3", "type": "proxy"}
+  },
+  "decisions": [
+    {"id": "02-D1", "decision": "Leave competitors with no dated piece unscored (null) instead of 0.", "why": "The activity-score rules say a missing channel is 'none found', not zero effort; fetches and searches did not return dates.", "based_on": ["02-F13"], "alternatives": ["Score 0 for all"]},
+    {"id": "02-D2", "decision": "Count GitHub repos pushed in the window as volume for the community channel.", "why": "Commits are the visible output; stars and forks feed Response.", "based_on": ["02-F5"], "alternatives": []}
+  ],
+  "data": {
+    "competitors": [
+      {"name": "KUKA (baseline)", "segment": "baseline", "score": 3.44, "channels": [
+        {"channel": "Owned (iiMagazine, company level)", "volume_per_month": 1.33, "quality": 2.0, "quality_parts": {"depth": 3, "proof": 2, "format": 3, "relevance": 1, "response": 1}, "trend": 1, "spike": true, "top_topics": ["Physical AI", "podcast", "sustainability"], "sources": ["S3"]},
+        {"channel": "Owned (periphery pages)", "volume_per_month": 0, "quality": null, "quality_parts": null, "trend": 0, "spike": false, "top_topics": [], "sources": ["S4"]},
+        {"channel": "Earned (periphery)", "volume_per_month": 0, "quality": null, "quality_parts": null, "trend": 0, "spike": false, "top_topics": [], "sources": ["S22"]},
+        {"channel": "LinkedIn, YouTube, X", "volume_per_month": null, "quality": null, "quality_parts": null, "trend": null, "spike": false, "top_topics": [], "sources": ["S21"], "status": "not measured"}
+      ], "community": {"github": "no official org verified", "huggingface": "none official"}},
+      {"name": "Güdel", "segment": "Robot tracks and linear units (7th axis)", "score": 0.28, "channels": [
+        {"channel": "Earned", "volume_per_month": 0.083, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 2, "response": 3}, "trend": 0, "spike": false, "top_topics": ["grinding with vertical and floor motion", "cobot track"], "sources": ["S8"]},
+        {"channel": "Owned", "status": "not measured", "sources": []}
+      ], "community": {"github": "Gudel-AG: 0 public repos", "huggingface": "not checked"}},
+      {"name": "ABB", "segment": "Robot tracks and linear units (7th axis); Robot positioners", "score": 0.36, "channels": [
+        {"channel": "Owned (press, company level, 12 m window)", "volume_per_month": 0.167, "quality": 1.6, "quality_parts": {"depth": 2, "proof": 2, "format": 2, "relevance": 1, "response": 1}, "trend": 0, "spike": false, "top_topics": ["PickMaster Lite picking software", "automotive automation survey"], "sources": ["S23"]},
+        {"channel": "Earned", "status": "none dated found; no positioner or track item", "sources": ["S23"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Rollon", "segment": "Robot tracks and linear units (7th axis)", "score": null, "channels": [{"channel": "Earned", "status": "none dated found; trade items undated", "sources": ["S18"]}], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "igus", "segment": "Robot tracks and linear units (7th axis); Robot energy supply and dress packs", "score": 1.33, "channels": [
+        {"channel": "Owned", "volume_per_month": 0.33, "quality": 3.2, "quality_parts": {"depth": 4, "proof": 2, "format": 4, "relevance": 5, "response": 1}, "trend": 0, "spike": false, "top_topics": ["twisterchain 600°", "DeviceNet robot cable", "IMTS triflex"], "sources": ["S6", "S7", "S10"]},
+        {"channel": "Earned", "status": "none dated found; trade items undated", "sources": ["S7"]}
+      ], "community": {"github": "igusdev: 6 repos, not robotics", "huggingface": "not checked"}},
+      {"name": "Yaskawa", "segment": "Robot positioners", "score": 0.36, "channels": [
+        {"channel": "Owned (news releases, company level, 12 m window)", "volume_per_month": 0.167, "quality": 1.6, "quality_parts": {"depth": 2, "proof": 1, "format": 2, "relevance": 2, "response": 1}, "trend": 0, "spike": false, "top_topics": ["heavy-payload GP215L/GP400L/GP700 (2026-06-10)", "HC35 cobot (date inconsistent on page)"], "sources": ["S24"]},
+        {"channel": "Earned", "status": "none dated found; no positioner item", "sources": ["S24"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "FANUC", "segment": "Robot positioners", "score": 0.32, "channels": [
+        {"channel": "Earned", "volume_per_month": 0.083, "quality": 2.8, "quality_parts": {"depth": 4, "proof": 2, "format": 2, "relevance": 4, "response": 2}, "trend": 0, "spike": false, "top_topics": ["H-frame positioner for arc welding"], "sources": ["S5", "S16"]},
+        {"channel": "Owned", "volume_per_month": 0, "status": "1 launch in 12 months (2026-02-26), 0 in 90 days; newsroom list not readable", "sources": ["S5"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Cloos", "segment": "Robot positioners", "score": null, "channels": [{"channel": "Paid/earned", "status": "one sponsored piece 2026-04 (paid signal); none dated earned", "sources": ["S19"]}], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Murrplastik", "segment": "Robot energy supply and dress packs", "score": null, "channels": [{"channel": "all", "status": "none found 2026-11-29", "sources": ["S17"]}], "community": {"github": "org created 2026-05-14, 0 repos, ownership unverified", "huggingface": "not checked"}},
+      {"name": "Tsubaki Kabelschlepp", "segment": "Robot energy supply and dress packs", "score": null, "channels": [{"channel": "Earned", "status": "none dated found; Robotrax items undated; a LinkedIn snippet dated 2026-10-07 is company reorganisation, not content", "sources": ["S17", "S26"]}], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Schunk", "segment": "End effectors and grippers", "score": 10.49, "channels": [
+        {"channel": "Owned (news)", "volume_per_month": 1.67, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 2, "format": 3, "relevance": 3, "response": 1}, "trend": 0, "spike": false, "top_topics": ["humanoid hands", "Bosch cooperation", "vise automation"], "sources": ["S2"]},
+        {"channel": "Community (GitHub)", "volume_per_month": 2.33, "quality": 3.8, "quality_parts": {"depth": 5, "proof": 3, "format": 5, "relevance": 3, "response": 3}, "trend": 0, "spike": false, "top_topics": ["ROS 2 drivers", "MCP server", "digital twin"], "sources": ["S1"]},
+        {"channel": "Earned", "volume_per_month": 0.167, "quality": 2.2, "quality_parts": {"depth": 2, "proof": 2, "format": 2, "relevance": 2, "response": 3}, "trend": 0, "spike": false, "top_topics": ["Tactilia Robotics spin-off"], "sources": ["S9"]}
+      ], "community": {"github": "SCHUNK-SE-Co-KG: 18 repos, 7 pushed in 90 days, top 22 stars", "huggingface": "none official; third-party datasets"}},
+      {"name": "Zimmer Group", "segment": "End effectors and grippers", "score": null, "channels": [{"channel": "all", "status": "site 403; trade items undated", "sources": ["S20"]}], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Schmalz", "segment": "End effectors and grippers", "score": null, "channels": [{"channel": "Earned", "status": "none dated found; two paid advertorials on ingenieur.de (2026-05-20, 2026-07-01), a paid signal for step 3", "sources": ["S20", "S25"]}], "community": {"github": "no official org verified (name matches unrelated or unverified)", "huggingface": "not checked"}}
+    ],
+    "content_gaps": [
+      {"segment": "Robot tracks and linear units (7th axis)", "gap": "No dated DACH-language 7th-axis selection content from any competitor; KUKA KL page has no CAD, download or configurator.", "sources": ["S4", "S8"]},
+      {"segment": "Robot positioners", "gap": "Only FANUC has a dated 2026 launch; no competitor or KUKA dated content for welding-cell positioner selection.", "sources": ["S5"]},
+      {"segment": "Robot energy supply and dress packs", "gap": "igus is the only active voice (releases, configurator); no KUKA dress pack service or exchange content found.", "sources": ["S6", "S7"]},
+      {"segment": "End effectors and grippers", "gap": "Schunk leads on developer content; Zimmer and Schmalz none found; KUKA's periphery page names no grippers.", "sources": ["S1"]}
+    ],
+    "not_measured": ["LinkedIn", "YouTube", "X"],
+    "manual_check_links": ["https://www.linkedin.com/company/kuka/posts/", "https://www.youtube.com/@KUKARobotGroup/videos"]
+  },
+  "gaps": [
+    "MISSING: LinkedIn, YouTube, X for all companies (not measured; Chrome returned 'page isn't available' or no text)",
+    "MISSING: owned newsrooms for KUKA, Güdel, Schmalz, Zimmer, Yaskawa, ABB (client-side render, 403, 404 or timeout)",
+    "MISSING: dates for most DACH trade-media hits; engagement for all channels",
+    "Several facts are search snippets (S8, S9, S17-S20)"
+  ],
+  "sources": [
+    {"id": "S1", "title": "GitHub API, SCHUNK-SE-Co-KG repositories", "url": "https://api.github.com/orgs/SCHUNK-SE-Co-KG/repos?sort=pushed&per_page=20", "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S2", "title": "SCHUNK latest news", "url": "https://schunk.com/at/en/latest-news/news", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S3", "title": "KUKA iiMagazine", "url": "https://www.kuka.com/en-de/company/iimagazine", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S4", "title": "KUKA linear unit KL 100", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units/kl-100", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S5", "title": "FANUC Europe, H-Frame positioner launch", "url": "https://www.fanuc.eu/eu-en/news/launch-fanucs-h-frame-positioner-simplifies-specification-automated-arc-welding-systems", "published": "2026-02-26", "accessed": "2026-11-29"},
+    {"id": "S6", "title": "igus, self-supporting twisterchain 600°", "url": "https://press.igus.eu/maximum-freedom-of-movement-for-industrial-robots-self-supporting-twisterchain-with-a-rotation-angle-of-600/", "published": "2026-05-06", "accessed": "2026-11-29"},
+    {"id": "S7", "title": "igus search results: DeviceNet cable release 2026-07-30, IMTS 2026 triflex (snippets)", "url": "https://press.igus.eu/using-devicenet-safely-new-chainflex-bus-cable-for-±360-m-torsion-on-robots/", "published": "2026-07-30", "accessed": "2026-11-29"},
+    {"id": "S8", "title": "Business Wire, Güdel at Automate 2026 (snippet; fetch 403)", "url": "https://www.businesswire.com/news/home/20260608448835/en/Gdel-to-Showcase-Grinding-Beyond-Stationary-Robots-with-Integrated-Vertical-and-Horizontal-Motion-at-Automate-2026", "published": "2026-06-08", "accessed": "2026-11-29"},
+    {"id": "S9", "title": "produktion.de, Schunk spin-off becomes Tactilia (snippet)", "url": "https://www.produktion.de/technik/roboterhaende-schunk-spin-off-wird-zu-tactilia/2771157", "published": "2026-11-18", "accessed": "2026-11-29"},
+    {"id": "S10", "title": "igus press portal listing", "url": "https://press.igus.eu/", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S11", "title": "GitHub search, organisations matching kuka", "url": "https://api.github.com/search/users?q=kuka+type:org&per_page=10", "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S12", "title": "GitHub API, igusdev repositories", "url": "https://api.github.com/orgs/igusdev/repos?sort=pushed&per_page=8", "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S13", "title": "GitHub API, murrplastik and Gudel-AG orgs", "url": "https://api.github.com/orgs/Gudel-AG", "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S14", "title": "Hugging Face API, models matching schunk", "url": "https://huggingface.co/api/models?search=schunk&limit=5", "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S15", "title": "Hugging Face API, models matching kuka", "url": "https://huggingface.co/api/models?search=kuka&limit=8", "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S16", "title": "industryarena, FANUC H-frame positioner (from 01-competitors S22)", "url": "https://de.industryarena.com/fanuc/blog/markteinfuehrung-des-h-frame-positionierers-von-fanuc-vereinfacht-die-spezifikation--23048.html", "published": "2026-04-11", "accessed": "2026-11-29"},
+    {"id": "S17", "title": "Search results: Tsubaki Kabelschlepp Robotrax, Murrplastik (snippets)", "url": "https://www.industrial-production.de/mrk---cobots/energiefuehrung-fuer-3d-bewegungen-strecken--beugen--schuetzen.htm", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S18", "title": "Search results: Rollon seventh axis trade items (snippets)", "url": "https://www.computer-automation.de/e-mechanik-und-interfaces/siebte-achse-fuer-roboter.htm", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S19", "title": "Search results: Cloos positioner and robot systems (snippets)", "url": "https://www.industrial-production.de/umformen/all-in-one--schweisst-zusammen.htm", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S20", "title": "Search results: Zimmer Group and Schmalz gripper coverage (snippets)", "url": "https://www.computer-automation.de/robotik/end-of-arm-ecosystem-match.htm", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S21", "title": "LinkedIn and YouTube read attempts in Chrome (not readable)", "url": "https://www.linkedin.com/company/kuka/posts/", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S22", "title": "Search results: KUKA periphery news (snippets)", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery", "published": "undated", "accessed": "2026-11-29"},
+    {"id": "S23", "title": "ABB Robotics press release 2026-05-05, PickMaster Lite (search result; also 2026-03-16 automotive survey headline; fetches timed out)", "url": "https://new.abb.com/news/de/detail/135463/abb-robotics-vereinfacht-und-beschleunigt-robotergestuetzte-kommissionierung-mit-pickmaster-lite", "published": "2026-05-05", "accessed": "2026-11-29"},
+    {"id": "S24", "title": "Yaskawa news release, heavy-payload robots 2026-06-10 and HC35 (search snippets)", "url": "https://www.yaskawa-global.com/newsrelease/product/179716", "published": "2026-06-10", "accessed": "2026-11-29"},
+    {"id": "S25", "title": "ingenieur.de advertorial (Anzeige) for Schmalz, gripping and motion", "url": "https://www.ingenieur.de/advertorial/wenn-automatisierung-realitaet-wird-entscheidet-der-greifer/", "published": "2026-07-01", "accessed": "2026-11-29"},
+    {"id": "S26", "title": "Search results: Tsubaki Kabelschlepp Robotrax 2026 (snippets, LinkedIn post 2026-10-07)", "url": "https://tsubaki-kabelschlepp.com/en-gb", "published": "2026-10-07", "accessed": "2026-11-29"},
+    {"id": "S27", "title": "Search results: Rollon, Zimmer Group, Cloos 2026 (snippets, no dated 2026 item)", "url": "https://www.industrial-production.de/lineartechnik/rollon-macht-roboter-mobil.htm", "published": "undated", "accessed": "2026-11-29"}
+  ]
+}

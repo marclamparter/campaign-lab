@@ -85,14 +85,14 @@ You run in wave 1, at the same time as the competitor scout, so its file may not
    "proof_strength": "strong|mixed|weak", "proof_note": "one plain sentence", "last_checked": "2026-11-21"}],
  "proof_points": [{"id": "P1", "product": "<product slug>|all", "claim": "...", "quote": "...", "status": "current|dated|unclear", "sources": ["S1"]}],
  "tone": {"address": "formal|informal", "traits": ["..."]}, "ctas": ["..."], "audiences": ["..."],
- "offers": [{"offer": "...", "type": "lead magnet|configurator|demo|rental|...", "product": "<product slug>|all", "link": "https://...", "gated": true, "last_seen": "2026-11-20", "status": "current", "sources": ["S3"]}],
+ "offers": [{"offer": "...", "type": "lead magnet|configurator|demo|rental|...", "product": "<product slug>|all", "link": "https://...", "gated": true, "last_seen": "2026-11-20", "status": "current", "language": "en", "language_gap": "to create: German version|null", "sources": ["S3"]}],
  "channels": [{"channel": "...", "active": true, "last_post": "...", "sources": ["S2"]}],
  "changes": ["..."], "inconsistencies": ["..."]}
 ```
 
 `industry`: the company's industry in a few words, with its source. Each `products` item also has `category`: what kind of product it is (e.g. "AI design tool", "industrial robot"), from the company's own pages, with its source; it is not the industry. `products`: one item per product slug in the inputs file, in the same order; the dashboard's brand box shows `positioning`, `usp` and `proof_strength` for the campaign's product. `positioning` (top level) stays the brand-level sentence.
 
-`offers`: `link` is the direct URL (it is the merge key); `gated` is `true`, `false` or `null` if unknown; `last_seen` is the date you saw it. Don't cut this list with `more_in_md`: the merge reads only the JSON.
+`offers`: add `"language": "<language code>"` for each offer or page, and `"language_gap": "to create: <what> in <copy language>"` when it is not in the copy language of the run's markets (inputs §5, or the language you observe for them). The coordinator lists these at checkpoint 1 as **to create**; the copywriter never presents such an offer as if it were in the copy language. `link` is the direct URL (it is the merge key); `gated` is `true`, `false` or `null` if unknown; `last_seen` is the date you saw it. Don't cut this list with `more_in_md`: the merge reads only the JSON.
 
 Give each proof point a stable ID (`P1`, `P2`, …) and keep IDs across runs; the copywriter and verifier cite them.
 

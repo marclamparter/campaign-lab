@@ -6,6 +6,7 @@ Sources:
 In the plugin:
   agents/*.md                       frontmatter: name, model and the one-line `lab:` field
   skills/run/SKILL.md               the ```json lab-map block, "### Checkpoint N: name" headings
+  reference/questions.json          the Setup screens (every question the user is asked, word for word)
   reference/rules.md                "### Phase N — Name" headings
   reference/playbook.md             §2a: campaign types table and the full metric list
   reference/effort-levels.md        simulation runs and time limits per run size
@@ -128,8 +129,8 @@ def read_effort(effort):
 
 
 def read_runs(root):
-    """Schema-2 runs: the shipped example first (n "example", state.json "example": true), then the
-    user's own runs, numbered from 1 by their place among the user's runs (oldest first)."""
+    """Schema-2 runs: the shipped examples first (state.json "example": true; n "example", then "example-2" …),
+    then the user's own runs, numbered from 1 by their place among the user's runs (oldest first)."""
     examples, out, i = [], [], 0
     for path in sorted(glob.glob(os.path.join(root, "runs", "*", "state.json"))):
         try:
@@ -144,14 +145,14 @@ def read_runs(root):
             continue
         folder = os.path.relpath(os.path.dirname(path), root)
         name = (st.get("dashboard") or {}).get("short_name") or st.get("name") or folder
-        (examples if st.get("example") else out).append(
-            {"n": "example" if st.get("example") else str(i), "folder": folder, "short_name": name})
-    return examples[:1] + out
+        n = ("example" if not examples else "example-%d" % (len(examples) + 1)) if st.get("example") else str(i)
+        (examples if st.get("example") else out).append({"n": n, "folder": folder, "short_name": name})
+    return examples + out
 
 
 def default_run(runs):
     """The run the page opens on: the newest own run, else the example (never a run that isn't there)."""
-    own = [r for r in runs if r["n"] != "example"]
+    own = [r for r in runs if not str(r["n"]).startswith("example")]
     return (own or runs or [{"n": None}])[-1 if own else 0]["n"]
 
 
@@ -450,11 +451,19 @@ def load(root=ROOT, project=None):
     claude = read(root, os.path.join("reference", "rules.md"))
     agents = read_agents(root)
     block = read_block(skill)
+    try:  # the one source of question text (fix E3); the lab-map block no longer holds Setup
+        block["setup"] = json.loads(read(root, os.path.join("reference", "questions.json")))["setup"]
+    except (ValueError, KeyError) as e:
+        fail("reference/questions.json is not valid or has no setup screens (%s)" % e)
     types, groups = read_metrics(read(root, os.path.join("reference", "playbook.md")))
     runs_n, minutes = read_effort(read(root, os.path.join("reference", "effort-levels.md")))
     for t in types:
         extra = (block.get("types") or {}).get(t["name"]) or fail("lab map types has no entry for campaign type %s (playbook §2a)" % t["name"])
         t.update(extra)
+    simulated = {m["name"].lower() for g in groups for m in g["metrics"] if m["simulated"]}
+    for t in types:  # fix F1: Setup offers only metrics the simulator models
+        t["suggested"] = [x for x in t["suggested"] if x.lower() in simulated]
+        t["more"] = [x for x in t["more"] if x.lower() in simulated]
     shown = [g for g in groups if g["name"] != "Revenue"]
     revenue = next((g for g in groups if g["name"] == "Revenue"), None)
     srcs = [os.path.join(root, "reference", "rules.md")] + glob.glob(os.path.join(root, "agents", "*.md"))

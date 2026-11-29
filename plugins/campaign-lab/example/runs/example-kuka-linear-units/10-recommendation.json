@@ -1,0 +1,310 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "10-recommendation",
+ "agent": "campaign-lab",
+ "run": "runs/example-kuka-linear-units",
+ "company": "kuka",
+ "product": "robot-periphery",
+ "mode": "paid",
+ "written": "2026-11-29T18:45:00+01:00",
+ "status": "complete",
+ "headline": "Run option C: €30,000 over 56 days on LinkedIn and Google Search; about 2,552 new visitors at €11.76 each (P50), 52% under €12.",
+ "report": "runs/example-kuka-linear-units/10-recommendation.md",
+ "evidence": "runs/example-kuka-linear-units/10-recommendation.evidence.json",
+ "inputs": [
+  "06-strategy",
+  "07-copy",
+  "08-media-plan",
+  "08-simulation",
+  "09-monitor"
+ ],
+ "summary": [
+  "Option C: LinkedIn €19,000 + Google Search €4,000 + €7,000 released at day 28; €30,000 net, 56 days from 2027-02-15.",
+  "New visitors 1,683 / 2,552 / 3,901; cost per new visitor €7.69 / €11.76 / €17.83 (derived); CPM P50 €48.96.",
+  "Passes the €12 ceiling (assumption) at P50 by €0.24; drivers unmeasured for DACH.",
+  "Before launch: confirm German brochure (else restore 'Englisch', UWG), no-form download, consent text, targeting, analytics."
+ ],
+ "key_findings": [
+  {
+   "id": "10-F1",
+   "text": "Option C: new visitors 1,683 / 2,552 / 3,901 (P10/P50/P90); cost per new visitor €7.69 / €11.76 / €17.83 derived from simulated spend and new visitors; passes the €12 ceiling at P50 by €0.24.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F1",
+    "08s-F2"
+   ]
+  },
+  {
+   "id": "10-F2",
+   "text": "Option C CPM €35.77 / €48.96 / €66.15, within €30–60 at P50 and under €70 at P90; A and B exceed €70 at P90.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F3"
+   ]
+  },
+  {
+   "id": "10-F3",
+   "text": "LinkedIn reach 97,031 / 102,891 / 104,736 at frequency 2.79 / 3.99 / 6.00, capped by the assumed 105,000-member pool.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F4",
+    "09-F1"
+   ]
+  },
+  {
+   "id": "10-F4",
+   "text": "Google CPC, LinkedIn CPM and LinkedIn CTR move new visitors most; none is measured for DACH industrial.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F5",
+    "08m-F1",
+    "08m-F2"
+   ]
+  },
+  {
+   "id": "10-F5",
+   "text": "A/B hook winner not callable by day 28 (11% of runs), 47% by day 56 on CTR only; fatigue warn band at P50 day 44.",
+   "label": "simulated",
+   "upstream": [
+    "09-F2",
+    "09-F4"
+   ]
+  },
+  {
+   "id": "10-F6",
+   "text": "Break-even cannot be computed: deal value and gross margin MISSING (inputs §9).",
+   "label": "assumption",
+   "upstream": [
+    "08s-F7"
+   ]
+  },
+  {
+   "id": "10-F7",
+   "text": "The €7,000 held to day 28 is modelled as LinkedIn from day 29 with no gate: an approximation.",
+   "label": "simulated",
+   "upstream": [
+    "09-F5"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "10-D1",
+   "decision": "Recommend option C: €30,000 net, 56 days from 2027-02-15, LinkedIn €19,000 + Google Search €4,000 + €7,000 released at day 28 to the cheaper channel.",
+   "why": "Only option under €12 per new visitor at P50 (derived) and under €70 CPM at P90; the held €7,000 follows the cheaper channel.",
+   "based_on": [
+    "10-F1",
+    "10-F2",
+    "10-F7"
+   ]
+  },
+  {
+   "id": "10-D2",
+   "decision": "Scale only behind the gates (≤€12 per new visitor over 14 days, ≥1,500 UTM-counted new visitors, frequency <3 per 7 days); hold €48,000 or stepped €82,900 over 3 months.",
+   "why": "P50 passes the ceiling by only €0.24 and the main cost drivers are unmeasured for DACH.",
+   "based_on": [
+    "10-F1",
+    "10-F4"
+   ]
+  },
+  {
+   "id": "10-D3",
+   "decision": "Treat the €9.60 LinkedIn CPC cap as a warning only, not a stop rule.",
+   "why": "It fires in 83% of runs because typical CPC is about €13.",
+   "based_on": [
+    "09-F3"
+   ]
+  }
+ ],
+ "sources": [],
+ "data": {
+  "goal": "awareness",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "option": "C",
+  "channel": "LinkedIn single image (CPM) + Google Search (linear-unit terms)",
+  "audience": "Production and automation engineers planning robot cells, DACH manufacturing 50+ staff (assumption)",
+  "offer": "KUKA linear-units brochure (German version and no-form download assumed); consultation as secondary link",
+  "budget": {
+   "total": 30000,
+   "daily": 536,
+   "days": 56,
+   "currency": "EUR"
+  },
+  "expected": {
+   "new_visitors": {
+    "p10": 1683,
+    "p50": 2552,
+    "p90": 3901
+   },
+   "cost_per_new_visitor": {
+    "p10": 7.69,
+    "p50": 11.76,
+    "p90": 17.83,
+    "basis": "simulated per run (cl-simulate 1.5); chance under the €12 ceiling 52%"
+   },
+   "cpm": {
+    "p10": 35.77,
+    "p50": 48.96,
+    "p90": 66.15
+   },
+   "impressions": {
+    "p10": 453532,
+    "p50": 612764,
+    "p90": 838764
+   },
+   "reach": {
+    "p10": 97031,
+    "p50": 102891,
+    "p90": 104736,
+    "basis": "LinkedIn part"
+   },
+   "frequency": {
+    "p10": 2.79,
+    "p50": 3.99,
+    "p90": 6.0
+   }
+  },
+  "ceiling": {
+   "per": "new_visitor",
+   "value": 12,
+   "status": "assumption",
+   "prob_under_ceiling": 0.52
+  },
+  "passes_ceiling": true,
+  "deal_breakeven": [],
+  "scale_budget": {
+   "months": 3,
+   "scenarios": [
+    {
+     "id": "hold",
+     "months": [
+      16000,
+      16000,
+      16000
+     ],
+     "total": 48000
+    },
+    {
+     "id": "stepped",
+     "months": [
+      20900,
+      27000,
+      35000
+     ],
+     "total": 82900
+    },
+    {
+     "id": "minimum",
+     "months": [
+      6000,
+      6000,
+      6000
+     ],
+     "total": 18000
+    }
+   ],
+   "gates": [
+    "Blended and scaled-channel cost per new visitor <= €12 over the last 14 days",
+    "At least 1,500 new visitors counted via UTM in the test window",
+    "Frequency below 3 per member per 7 days, else widen audience first",
+    "Google scaled only while limited by budget, not volume (capacity MISSING until measured)",
+    "KUKA confirms brochure and consultation path; sales accepts request quality"
+   ],
+   "capacity": "assumption: LinkedIn reachable pool about 105,000; month 3 needs audience expansion"
+  },
+  "top_sensitivities": [
+   "Google CPC",
+   "LinkedIn CPM",
+   "LinkedIn CTR"
+  ],
+  "stop_rules": [
+   "CPM >€70 for 7 days after day 7: broaden audience",
+   "Cost per new visitor >€12 rolling 14 days from day 14: pause weaker hook, move ≤30%; both above by day 28: shift to reach",
+   "CTR <0.20% after 10,000 impressions per ad: replace creative",
+   "Frequency >3 per member per 7 days: lower cap or broaden audience",
+   "LinkedIn CPC >€9.60: warning only"
+  ],
+  "to_confirm": [
+   "German brochure exists (else restore 'Englisch', UWG)",
+   "Brochure download has no form",
+   "Post-form text",
+   "Consent line and privacy URL (GDPR legal review)",
+   "Article advertising label and views per article",
+   "LinkedIn job-title targeting and audience size",
+   "Linear-unit keyword volume and CPC",
+   "Analytics tool for UTM visitors",
+   "MQL definition, ceiling and budget"
+  ],
+  "checkpoints": {
+   "1": {
+    "decision": "Approve with changes",
+    "showings": 1
+   },
+   "2": {
+    "decision": "Approve with changes",
+    "showings": 1
+   },
+   "3": {
+    "decision": "Approve with changes",
+    "showings": 1
+   },
+   "4": {
+    "decision": "C: €30,000, 56 days",
+    "showings": 1
+   }
+  },
+  "story": {
+   "research": {
+    "findings": [
+     {
+      "text": "Robot track and linear-unit competitors run almost no Google ads in Germany (Güdel 0, igus 5, Rollon 41), while grippers and positioners are crowded.",
+      "based_on": [
+       "03-F5"
+      ]
+     },
+     {
+      "text": "KUKA has no dated periphery content in 12 months, and its linear-unit page offers no downloads, CAD or configurator.",
+      "based_on": [
+       "02-F2"
+      ]
+     },
+     {
+      "text": "Buyers search in German for 'linearachse roboter', and autocomplete names KUKA and ABB with it.",
+      "based_on": [
+       "04-F2"
+      ]
+     }
+    ],
+    "partial": "All five research steps were partial: social channels, LinkedIn and Meta ad libraries and Google Trends could not be read, and 6 of 11 competitors are unscored."
+   },
+   "copy": {
+    "recommend": {
+     "for_option": "C",
+     "piece": "variant A",
+     "languages": {
+      "main": "de",
+      "second": null
+     },
+     "main": {
+      "headline": "KUKA Lineareinheiten: Übersicht und Broschüre als PDF",
+      "body": "Mehr Reichweite für Ihren KUKA-Roboter: bis zu vier Roboter auf einer Lineareinheit. Jetzt Lineareinheiten entdecken.",
+      "cta": "Mehr erfahren"
+     },
+     "second": null
+    },
+    "based_on": [
+     "07-F1",
+     "10-D1"
+    ]
+   }
+  },
+  "cheaper_options": [
+   {
+    "option": "A",
+    "why": "A's €11.74 covers only €25,500 of its €30,000: the €4,500 article is not modelled and its visitors are not counted, so A is not like for like; the article pays only with about 20,800 confirmed views. C also keeps CPM under €70 at P90 (A €75)."
+   }
+  ]
+ }
+}

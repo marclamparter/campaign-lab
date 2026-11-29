@@ -14,6 +14,29 @@ import re
 import sys
 
 STATUSES = ("complete", "partial", "blocked")
+# Fix B8: campaign type drives the fields. An awareness run (goal "awareness": awareness and traffic types)
+# has no MQL fields and no MQL gates; lead gen and conversion runs (goal "growth") keep them.
+MQL_KEYS = {"target_cost_per_mql", "cost_per_mql", "cost_per_mql_total", "mqls", "mql", "min_mql", "max_cost_per_mql",
+            "mql_definition"}
+GATE_KEYS = {"gates", "gate", "stop_rules", "success", "success_criteria"}
+NO_MQL_STEPS = ("06-strategy", "08-media-plan", "08-simulation", "09-monitor", "10-recommendation")
+
+
+def mql_fields(node, path="data", in_gate=False):
+    """Where an awareness step still carries MQL fields: key paths, and gate or stop-rule text naming MQLs."""
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in MQL_KEYS:
+                out.append("%s.%s" % (path, k))
+            else:
+                out += mql_fields(v, "%s.%s" % (path, k), in_gate or k in GATE_KEYS)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out += mql_fields(v, "%s[%d]" % (path, i), in_gate)
+    elif in_gate and isinstance(node, str) and re.search(r"\bMQLs?\b", node):
+        out.append("%s (an MQL gate or stop rule)" % path)
+    return out
 
 
 def check(run, step, need_report=False):
@@ -35,6 +58,9 @@ def check(run, step, need_report=False):
             problems.append("FIX: %s.json needs %r as a %s." % (step, key, kind.__name__))
     if isinstance(doc.get("step"), str) and doc["step"] != step:
         problems.append("FIX: %s.json says step %r; it must be %r." % (step, doc["step"], step))
+    if isinstance(doc.get("headline"), str) and len(doc["headline"]) > 140:
+        problems.append("FIX: %s.json headline is %d characters; one sentence of at most 140, a result, not a fix log."
+                        % (step, len(doc["headline"])))
     if isinstance(doc.get("status"), str) and doc["status"] not in STATUSES:
         problems.append("FIX: %s.json status %r must be one of %s." % (step, doc["status"], ", ".join(STATUSES)))
     try:
@@ -44,6 +70,11 @@ def check(run, step, need_report=False):
     for key in ("company", "product"):
         if st.get(key) and isinstance(doc.get(key), str) and doc[key] != st[key]:
             problems.append("FIX: %s.json %s is %r; the run's is %r." % (step, key, doc[key], st[key]))
+    goal = (st.get("setup") or {}).get("goal")
+    if goal == "awareness" and step in NO_MQL_STEPS and isinstance(doc.get("data"), dict):
+        for where in mql_fields(doc["data"]):
+            problems.append("FIX: %s.json %s: an awareness run has no MQL fields or MQL gates; remove it "
+                            "(the ceiling is per new visitor or per click; say the path to MQLs in words)." % (step, where))
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:

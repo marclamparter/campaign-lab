@@ -1,0 +1,741 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "07-verify",
+ "agent": "verifier",
+ "run": "runs/example-kuka-linear-units",
+ "company": "kuka",
+ "product": "robot-periphery",
+ "mode": "paid",
+ "written": "2026-11-29T23:00:00+01:00",
+ "status": "complete",
+ "headline": "Copy ready: 21 claims pass, 0 fail, 4 unknown; the German brochure must exist, or the offer misleads under UWG.",
+ "report": "runs/example-kuka-linear-units/07-verify.md",
+ "evidence": "runs/example-kuka-linear-units/07-verify.evidence.json",
+ "inputs": [
+  "07-copy",
+  "06-strategy",
+  "05-brand",
+  "07-verify (round 2, archived raw/07-verify-r1)",
+  "checkpoint 3 notes (user)"
+ ],
+ "summary": [
+  "Post-checkpoint-3 re-check (no fetches). Only the changes since round 2 were checked; the rest of round 2 stands.",
+  "German brochure: the copy offers 'Broschüre als PDF' without a language label. S2 lists only the EN file, so the German version is a user assumption and the claim is unknown (row 7), not pass and not observed.",
+  "'(Englisch)' removed everywhere in the copy; 1,1 MB dropped. Limits recounted: LinkedIn headline 53/70, H7 17/30, H10 17/30, D4 62/90 (was 89). Largest description now D2 83/90.",
+  "Ungated is labelled as an assumption (landing field, cta_why, claim map, needs). Open items (privacy link, Konradin label, LinkedIn job-title targeting, post-form text) are listed as 'to confirm'.",
+  "06-strategy: ungated and German labelled as assumptions (row 18); JSON names no GA4; message says 'operate' (row 11). 06-strategy.md not re-read; its GA4 lines still need aligning.",
+  "UWG flag: if no German brochure exists, the German offer is misleading (UWG; Swiss UWG for CH). Fallback 07-D7: restore '(Englisch)' in five places, limits still fit. Confirm with KUKA before launch.",
+  "Verdict ready: no claim or rule fails; user assumptions are not fails."
+ ],
+ "key_findings": [
+  {
+   "id": "07v-F1",
+   "text": "The copy now offers a German brochure, but KUKA's live page lists only 'KUKA Linear units EN - pdf, 1,1 MB'. The German file is the user's checkpoint 3 assumption.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F2",
+   "text": "The brochure gate is not confirmed: no form fields are visible on the page, but the download target is not readable.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F3",
+   "text": "06 message_why, 06 channel_why and 07 hook_why attribute the core message to the brand file and state hypotheses or cite sources. Unchanged this pass.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F4",
+   "text": "The landing page has one button (the brochure); the consultation is a text link. Unchanged this pass.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F5",
+   "text": "06 data.offer now labels 'ungated' and 'in German' as checkpoint 2 and 3 assumptions; the gate and the German file are still unconfirmed.",
+   "label": "inferred"
+  },
+  {
+   "id": "07v-F6",
+   "text": "Limits recounted after checkpoint 3: LinkedIn headline 53/70, H7 17/30, H10 17/30, D4 62/90; intro A 117, B 111; description 65; largest description D2 83/90; headlines max 29; H1 30/30 each.",
+   "label": "inferred"
+  },
+  {
+   "id": "07v-F7",
+   "text": "06-strategy.json names no GA4 now. 06-strategy.md was not re-read in this pass; round 2 cited its lines 111, 136, 146 and 152.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F8",
+   "text": "If no German brochure exists, the German ads and landing offer a PDF that is English without a label; that is a misleading offer (UWG). 'Kein Formular' carries the same risk if the brochure is gated.",
+   "label": "inferred"
+  }
+ ],
+ "key_numbers": {
+  "claims_traced": {
+   "value": 25,
+   "unit": "claims",
+   "source": "S1",
+   "type": "observed"
+  },
+  "claims_pass": {
+   "value": 21,
+   "unit": "claims",
+   "source": "S1",
+   "type": "observed"
+  },
+  "claims_fail": {
+   "value": 0,
+   "unit": "claims",
+   "source": "S1",
+   "type": "observed"
+  },
+  "claims_unknown": {
+   "value": 4,
+   "unit": "claims",
+   "source": "S1",
+   "type": "observed"
+  },
+  "linkedin_headline_chars": {
+   "value": 53,
+   "unit": "characters",
+   "source": "S7",
+   "type": "inferred"
+  },
+  "google_h7_chars": {
+   "value": 17,
+   "unit": "characters",
+   "source": "S7",
+   "type": "inferred"
+  },
+  "google_h10_chars": {
+   "value": 17,
+   "unit": "characters",
+   "source": "S7",
+   "type": "inferred"
+  },
+  "google_description_d4_chars": {
+   "value": 62,
+   "unit": "characters",
+   "source": "S7",
+   "type": "inferred"
+  },
+  "google_description_max_chars": {
+   "value": 83,
+   "unit": "characters",
+   "source": "S7",
+   "type": "inferred"
+  },
+  "budget_check_eur": {
+   "value": 30000,
+   "unit": "EUR net",
+   "source": "S6",
+   "type": "inferred"
+  },
+  "floor_per_day_eur": {
+   "value": 384,
+   "unit": "EUR per day",
+   "source": "S6",
+   "type": "inferred"
+  }
+ },
+ "decisions": [
+  {
+   "id": "07v-D1",
+   "decision": "Verdict ready: no claim or rule fails. The German brochure, the gate and the open items are unknown, not rework triggers, because the user set them as assumptions.",
+   "why": "Checkpoint 3 assumptions are not fails; the rest of round 2 is unchanged.",
+   "based_on": [
+    "07v-F1",
+    "07v-F2",
+    "07v-F5"
+   ],
+   "alternatives": [
+    "rework for the unconfirmed German brochure"
+   ]
+  },
+  {
+   "id": "07v-D2",
+   "decision": "Show the German brochure as an unknown with the UWG flag, not as a pass or an observed fact.",
+   "why": "S2 lists only the English file; the claim has no verifiable source yet.",
+   "based_on": [
+    "07v-F1",
+    "07v-F8"
+   ],
+   "alternatives": [
+    "pass on the user's assumption"
+   ]
+  },
+  {
+   "id": "07v-D3",
+   "decision": "Keep the round-2 research spot-check (4 pass, 1 unknown); no fetches this pass.",
+   "why": "Only the checkpoint 3 changes were in scope; the spot-check sources are unchanged.",
+   "based_on": [
+    "07v-F3"
+   ],
+   "alternatives": []
+  }
+ ],
+ "data": {
+  "verdict": "ready",
+  "round": 2,
+  "recheck": "post-checkpoint-3",
+  "counts": {
+   "pass": 21,
+   "fail": 0,
+   "unknown": 4
+  },
+  "rules_counts": {
+   "pass": 8,
+   "fail": 0,
+   "unknown": 4
+  },
+  "spot_counts": {
+   "pass": 4,
+   "fail": 0,
+   "unknown": 1
+  },
+  "checkpoint3_changes_checked": [
+   {
+    "finding": "German brochure assumed (copy and 06)",
+    "result": "unknown",
+    "note": "Labelled assumption; S2 lists only the EN file; UWG flag; fallback 07-D7."
+   },
+   {
+    "finding": "'(Englisch)' removed in all copy fields",
+    "result": "pass",
+    "note": "No English label remains; limits recounted."
+   },
+   {
+    "finding": "Google D4 shortened (62/90)",
+    "result": "pass",
+    "note": "Recounted by hand."
+   },
+   {
+    "finding": "'1,1 MB' dropped",
+    "result": "pass",
+    "note": "No size claim remains in the copy."
+   },
+   {
+    "finding": "Ungated labelled as assumption",
+    "result": "pass",
+    "note": "Labelled in landing field, cta_why, claim map and needs; the gate itself stays unknown (row 8)."
+   },
+   {
+    "finding": "Open items listed as to confirm",
+    "result": "pass",
+    "note": "Privacy link, Konradin label, LinkedIn job titles, post-form text are in needs and gaps."
+   },
+   {
+    "finding": "06 ungated labelled, GA4 removed from JSON, 'operate'",
+    "result": "pass",
+    "note": "06-strategy.json checked; 06-strategy.md not re-read (gap)."
+   }
+  ],
+  "round1_fixes_checked": [
+   {
+    "finding": "Brochure label (fail)",
+    "result": "pass",
+    "note": "Superseded at checkpoint 3 by the German assumption (row 7)."
+   },
+   {
+    "finding": "Follow-up sentence (fail)",
+    "result": "pass",
+    "note": "Cut; neutral thank-you plus [NEED]."
+   },
+   {
+    "finding": "hook_why attribution (fail)",
+    "result": "pass",
+    "note": "Brand file wording."
+   },
+   {
+    "finding": "hook_why engineers claim (fail)",
+    "result": "pass",
+    "note": "Replaced by hypothesis."
+   },
+   {
+    "finding": "Landing two CTAs (fail)",
+    "result": "pass",
+    "note": "One button; consultation is a text link."
+   },
+   {
+    "finding": "06 message_why misattribution (fail)",
+    "result": "pass",
+    "note": "Brand file wording."
+   },
+   {
+    "finding": "06 message_why 'no rival publishes' (fail)",
+    "result": "pass",
+    "note": "Scoped to channels checked; 6 of 11 unscored confirmed."
+   },
+   {
+    "finding": "06 channel_why 'buyers read trade media' (fail)",
+    "result": "pass",
+    "note": "Replaced; readership stated as not measured."
+   },
+   {
+    "finding": "06 channel_why floor (pass)",
+    "result": "pass",
+    "note": "€21,500 ÷ 56 = €384 a day."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Bis zu vier Roboter auf einer Lineareinheit / Bis 4 Roboter je Lineareinheit",
+    "where": "A.intro; google_A H1; landing sub and benefit 1; article.teaser; newsletter",
+    "source": "P5",
+    "result": "pass",
+    "reason": "Matches P5 verbatim; unchanged.",
+    "fix": ""
+   },
+   {
+    "text": "Mehr Reichweite für Ihren KUKA-Roboter",
+    "where": "A.intro; landing.headline; article.headline",
+    "source": "brand core message; S2 'a further axis'",
+    "result": "pass",
+    "reason": "Follows from P5 and the further axis; the brand file marks it as its own grouping.",
+    "fix": ""
+   },
+   {
+    "text": "KUKA bietet Zusatzmodule für alle Traglastklassen / Module für jede Traglastklasse",
+    "where": "B.intro; google_B H1; landing sub and benefit 2",
+    "source": "P1",
+    "result": "pass",
+    "reason": "Full sentence is P1 verbatim; H1 is a paraphrase.",
+    "fix": ""
+   },
+   {
+    "text": "Zusatzmodule für KUKA-Roboter",
+    "where": "B.intro; google H5, D1; article.headline",
+    "source": "P1",
+    "result": "pass",
+    "reason": "Matches 'Additional modules for KUKA robots'.",
+    "fix": ""
+   },
+   {
+    "text": "für Vollautomation und Mensch-Roboter-Kollaboration",
+    "where": "google D3; landing benefit 2",
+    "source": "P1",
+    "result": "pass",
+    "reason": "Verbatim.",
+    "fix": ""
+   },
+   {
+    "text": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls",
+    "where": "A/B.description; google D2, H8; landing benefit 3 and consultation link; article.teaser",
+    "source": "P2",
+    "result": "pass",
+    "reason": "Verbatim on the de-de page.",
+    "fix": ""
+   },
+   {
+    "text": "Broschüre als PDF (German version assumed): LinkedIn headline, H7, H10, D4, landing offer and button",
+    "where": "A/B.headline; google H7, H10, D4; landing.offer and landing.cta",
+    "source": "User assumption, checkpoint 3 (to confirm with KUKA); S2 lists only 'KUKA Linear units EN - pdf, 1,1 MB'",
+    "result": "unknown",
+    "reason": "Changed at checkpoint 3 to an unlabelled German brochure. The German file is not on the page; the user's assumption is not a fail. If no German version exists, the offer is misleading (UWG; Swiss UWG for CH).",
+    "fix": "Confirm the German brochure with KUKA before launch. If none exists, restore '(Englisch)' in the five places (headline 64/70, H7 28/30, H10 28/30, D4 73/90, landing offer and button), as in 07-D7."
+   },
+   {
+    "text": "Die Broschüre öffnet sich direkt als PDF. Sie müssen dafür kein Formular ausfüllen.",
+    "where": "landing.after_click",
+    "source": "checkpoint 2 assumption, kept at checkpoint 3 (to confirm with KUKA); live page shows no form fields",
+    "result": "unknown",
+    "reason": "Ungated is an assumption, labelled in the landing field, cta_why, claim map and needs. The download target is not readable, so the gate is unconfirmed.",
+    "fix": "Confirm the gate with KUKA or on the live page. If gated, cut the sentence and 'kein Formular'. Not a rework trigger."
+   },
+   {
+    "text": "eine weitere Achse",
+    "where": "landing.outcome; article.teaser",
+    "source": "S2 'you add a further axis to the robot'",
+    "result": "pass",
+    "reason": "German rendering of KUKA's wording.",
+    "fix": ""
+   },
+   {
+    "text": "Baureihen KL 100, KL 250-3, KL 4000 und KL 5000",
+    "where": "landing.proof",
+    "source": "S2 model list",
+    "result": "pass",
+    "reason": "Names match the linear-units page.",
+    "fix": ""
+   },
+   {
+    "text": "06 data.message: a KUKA linear unit adds an axis and can operate up to four robots (P5), with modules for all payload classes (P1) and advice (P2)",
+    "where": "06-strategy data.message",
+    "source": "P5, P1, P2; S2 'a further axis'",
+    "result": "pass",
+    "reason": "Every part traces; 'operate' now matches P5's wording (round-2 optional fix applied).",
+    "fix": ""
+   },
+   {
+    "text": "06 data.message_why: The brand file's core message for the line is to extend what the robot can do",
+    "where": "06-strategy data.message_why",
+    "source": "brand.md core messages, Robot periphery",
+    "result": "pass",
+    "reason": "Attributed to the brand file, not KUKA.",
+    "fix": ""
+   },
+   {
+    "text": "06 data.message_why: 'linearachse roboter' is typed with KUKA in autocomplete",
+    "where": "06-strategy data.message_why",
+    "source": "S5 autocomplete (round-1 spot-check); 04-F2 proxy",
+    "result": "pass",
+    "reason": "Returned 'kuka roboter linearachse' and 'abb roboter linearachse'; proxy.",
+    "fix": ""
+   },
+   {
+    "text": "06 data.message_why: in the channels checked (...6 of 11 rivals unscored) no rival publishes dated German 7th-axis selection content",
+    "where": "06-strategy data.message_why",
+    "source": "02-content: 6 of 11 null scores",
+    "result": "pass",
+    "reason": "Scoped to channels checked; counts match 02-content.",
+    "fix": ""
+   },
+   {
+    "text": "06 data.channel_why: LinkedIn targets engineers and production managers by job title",
+    "where": "06-strategy data.channel_why",
+    "source": "04-market channels (benchmark articles)",
+    "result": "unknown",
+    "reason": "Platform targeting not checked in Campaign Manager.",
+    "fix": "Confirm the job-title options in Campaign Manager before booking. Not a rework trigger."
+   },
+   {
+    "text": "06 data.channel_why: clears its floor at about €384 a day",
+    "where": "06-strategy data.channel_why; 06-D3",
+    "source": "06 budget €21,500 ÷ 56 days; playbook §6",
+    "result": "pass",
+    "reason": "€384 a day; above the about $50 under-delivery guide.",
+    "fix": ""
+   },
+   {
+    "text": "06 data.channel_why: Trade media publishes issues before the fairs; readership not measured",
+    "where": "06-strategy data.channel_why",
+    "source": "04-market calendar (Vogel MM issues 22 Feb, 22 Mar 2027)",
+    "result": "pass",
+    "reason": "Supported for MM; readership stated as not measured.",
+    "fix": ""
+   },
+   {
+    "text": "06 data.offer: brochure ungated and in German",
+    "where": "06-strategy data.offer",
+    "source": "checkpoint 2 and 3 assumptions (learnings.md; user notes)",
+    "result": "unknown",
+    "reason": "Fix applied: both are labelled as assumptions in the field. The gate and the German file are still unconfirmed.",
+    "fix": "Confirm as in rows for the German brochure and the after-click text."
+   },
+   {
+    "text": "06 data.hook: Mehr Reichweite für Ihren KUKA-Roboter: Bis zu vier Roboter auf einer Lineareinheit",
+    "where": "06-strategy data.hook",
+    "source": "P5; brand core message",
+    "result": "pass",
+    "reason": "Same wording as the copy.",
+    "fix": ""
+   },
+   {
+    "text": "07 data.hook_why: The brand file's core message for the line is more reach and axes with linear units",
+    "where": "07-copy data.hook_why",
+    "source": "brand.md core messages",
+    "result": "pass",
+    "reason": "Attribution correct.",
+    "fix": ""
+   },
+   {
+    "text": "07 data.hook_why: P5 gives it a concrete number (up to four robots on one unit)",
+    "where": "07-copy data.hook_why",
+    "source": "P5",
+    "result": "pass",
+    "reason": "Matches P5.",
+    "fix": ""
+   },
+   {
+    "text": "07 data.hook_why: Hypothesis: A (reach, P5) brings new visitors more cheaply than B (payload classes, P1)",
+    "where": "07-copy data.hook_why",
+    "source": "07-D1; 06-D8",
+    "result": "pass",
+    "reason": "Labelled hypothesis.",
+    "fix": ""
+   },
+   {
+    "text": "07 data.cta_why: Awareness is judged on new visitors, so 'Lineareinheiten entdecken' sends people to the page",
+    "where": "07-copy data.cta_why",
+    "source": "06-D1, 06-D5",
+    "result": "pass",
+    "reason": "Matches the awareness goal and CTA.",
+    "fix": ""
+   },
+   {
+    "text": "07 data.cta_why: The page's one button is the brochure PDF (German version and ungated access are assumptions to confirm)",
+    "where": "07-copy data.cta_why",
+    "source": "assumptions labelled in the same sentence",
+    "result": "pass",
+    "reason": "English label gone; both assumptions labelled.",
+    "fix": ""
+   },
+   {
+    "text": "07 data.cta_why: the consultation stays as a text link for the MQL path",
+    "where": "07-copy data.cta_why",
+    "source": "inputs.md §1 (labelled assumption)",
+    "result": "pass",
+    "reason": "Matches inputs §1 (a) as an assumption to confirm.",
+    "fix": ""
+   }
+  ],
+  "rules": [
+   {
+    "rule": "one CTA per asset",
+    "result": "pass",
+    "note": "LinkedIn intro and preset button go to the same page; Google H9 and H10 lead to the page; landing has one button, consultation as text link."
+   },
+   {
+    "rule": "A and B differ only in test variable",
+    "result": "pass",
+    "note": "LinkedIn first intro sentence only; Google pinned H1 only; UTM content is tracking."
+   },
+   {
+    "rule": "character limits",
+    "result": "pass",
+    "note": "Recounted: LinkedIn headline 53/70, intro 117 and 111, description 65; Google H1 30/30 each; H7 17/30; H10 17/30; D4 62/90; largest description D2 83/90; headlines max 29; display path 15/15, 9/15."
+   },
+   {
+    "rule": "consent line on the form (GDPR)",
+    "result": "unknown",
+    "note": "Text present, unticked, withdrawal stated; privacy link is [PRIVACY_URL]. Needs KUKA's privacy URL and legal review."
+   },
+   {
+    "rule": "no misleading claims (UWG DE/AT, Swiss UWG)",
+    "result": "unknown",
+    "note": "UWG flag: if no German brochure exists, the German offer misleads; restore '(Englisch)' per 07-D7. 'Kein Formular' unconfirmed. Not a fail on the user's assumptions."
+   },
+   {
+    "rule": "offer as labelled (German brochure, ungated)",
+    "result": "unknown",
+    "note": "Labelled as assumptions in copy and 06; confirm with KUKA and on the live page before launch."
+   },
+   {
+    "rule": "article labelled as advertising",
+    "result": "unknown",
+    "note": "Konradin label not confirmed; article runs only with confirmed views per article."
+   },
+   {
+    "rule": "no unfair or unverifiable comparisons",
+    "result": "pass",
+    "note": "No competitor named; no 'kostenlos'; no CAD."
+   },
+   {
+    "rule": "no superlatives without proof",
+    "result": "pass",
+    "note": "'Mehr' is a comparative against the robot alone; 'bis zu vier' is a maximum."
+   },
+   {
+    "rule": "brand: formal Sie and brand terms",
+    "result": "pass",
+    "note": "Sie throughout; Zusatzmodul and Roboterperipherie match KUKA's wording."
+   },
+   {
+    "rule": "budget within €30,000 net of VAT",
+    "result": "pass",
+    "note": "LinkedIn €21,500 + Google €4,000 + article up to €4,500 = €30,000."
+   },
+   {
+    "rule": "front-page measurement basis (no GA4)",
+    "result": "pass",
+    "note": "06-strategy.json and copy name no GA4. 06-strategy.md not re-read this pass; its GA4 lines need aligning (gap)."
+   }
+  ],
+  "spot_checks": [
+   {
+    "file": "04-market",
+    "claim": "HANNOVER MESSE runs 5 to 8 April 2027 (04-F9)",
+    "source": "S8",
+    "result": "pass",
+    "note": "Kept from round 1."
+   },
+   {
+    "file": "04-market",
+    "claim": "LinkedIn EMEA CPM €29.23, CPC €4.82, CTR 0.29 to 0.33% (04-F11)",
+    "source": "S10",
+    "result": "pass",
+    "note": "Kept from round 1; ranges not comparable."
+   },
+   {
+    "file": "02-content",
+    "claim": "FANUC H-frame positioner launch 2026-02-26 (02-F11)",
+    "source": "S11",
+    "result": "pass",
+    "note": "Kept from round 1."
+   },
+   {
+    "file": "04-market",
+    "claim": "'linearachse roboter' autocompletes 'kuka' and 'abb' (04-F2, 06-F3)",
+    "source": "S5",
+    "result": "pass",
+    "note": "Kept from round 1; proxy."
+   },
+   {
+    "file": "04-market",
+    "claim": "Sponsored Article PLUS €3,000 to €4,500 plus VAT; newsletter 4,259 recipients (04-F7)",
+    "source": "S9",
+    "result": "unknown",
+    "note": "Kept from round 1: media-kit URL returned 404; confirm with Konradin before booking."
+   }
+  ],
+  "to_create": [
+   "German landing page hero and benefit copy on the existing German linear-units page (legal, not media spend).",
+   "Automationspraxis sponsored article headline, teaser and newsletter line (only if views per article are confirmed; inside the €30,000)."
+  ],
+  "measurement_note": "No front-page field names GA4. 06-strategy.md still names GA4 in round 2's lines (111, 136, 146, 152); not re-read in this pass; the strategist should align it.",
+  "fetches_used_this_round": 0,
+  "fetches_used_round_2": 1
+ },
+ "gaps": [
+  "[NEED: German version of the linear-units brochure; assumed at checkpoint 3 (user); only the EN PDF is listed on the page]",
+  "[NEED: confirm the brochure is ungated (assumption, checkpoint 2); no form fields visible; download target not readable]",
+  "[NEED: German linear-units page URL; language selector candidate not opened]",
+  "[NEED: privacy URL [PRIVACY_URL] and legal review of consent (GDPR, UWG DE/AT, Swiss UWG)]",
+  "[NEED: Konradin article label, current price list, views per article and article facts]",
+  "[NEED: LinkedIn job-title options and German preset labels, checked in Campaign Manager]",
+  "[NEED: analytics tool that reads UTMs and counts new visitors (no GA4)]",
+  "[NEED: KUKA follow-up text after the consultation form]",
+  "For the strategist: 06-strategy.json names no GA4 now; 06-strategy.md not re-read this pass; round 2 cited its lines 111, 136, 146, 152.",
+  "For the research owners: 04-market data.channels 'why' still says buyers read the trade titles; unsourced readership; not on the front page.",
+  "Not re-traced: 06 data.timing (LogiMAT from one snippet); MM calendar read for one outlet only.",
+  "MISSING: keyword search volumes (04-F4).",
+  "To confirm (checkpoint 3 open items): privacy link, Konradin article label, LinkedIn job-title targeting, KUKA's post-form text. Not fails."
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "KUKA brand file (companies/kuka/brand.md)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S2",
+   "title": "KUKA, Linear units (en-de), fetch summary (round 1 and 2)",
+   "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S3",
+   "title": "KUKA, Roboterperipherie (de-de)",
+   "url": "https://www.kuka.com/de-de/produkte-leistungen/robotersysteme/roboterperipherie",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S4",
+   "title": "KUKA, Robot periphery (en-de)",
+   "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S5",
+   "title": "Google autocomplete, hl=de gl=de",
+   "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=de&q=linearachse%20roboter",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S6",
+   "title": "06-strategy.json (runs/example-kuka-linear-units)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S7",
+   "title": "07-copy.json (runs/example-kuka-linear-units)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S8",
+   "title": "hannover.de, HANNOVER MESSE 2027",
+   "url": "https://www.hannover.de/Wirtschaft-Wissenschaft/Messen-Kongresse/Top-Messen/Hannover-Messe-2027",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S9",
+   "title": "Automationspraxis media kit (404 after redirect)",
+   "url": "https://automationspraxis.industrie.de/mediadaten",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S10",
+   "title": "Pettauer: European LinkedIn Advertising Benchmarks 2025-2026",
+   "url": "https://pettauer.net/de/linkedin-ads-benchmarks-europa-2025-2026/",
+   "published": "2026-02-01",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S11",
+   "title": "FANUC Europe, H-Frame positioner launch",
+   "url": "https://www.fanuc.eu/eu-en/news/launch-fanucs-h-frame-positioner-simplifies-specification-automated-arc-welding-systems",
+   "published": "2026-02-26",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S12",
+   "title": "02-content.json (runs/example-kuka-linear-units)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S13",
+   "title": "04-market.json (runs/example-kuka-linear-units)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S14",
+   "title": "learnings.md, checkpoint 2 notes",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S15",
+   "title": "raw/07-verify-r0.json (round 1)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S16",
+   "title": "06-strategy.md (GA4 lines, round 2; not re-read)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S17",
+   "title": "inputs.md, companies/kuka/inputs.md",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S18",
+   "title": "Checkpoint 3 notes from the user (2026-11-29): assumptions, not verified facts",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-29",
+   "accessed": "2026-11-29"
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "04-market",
+ "agent": "market-researcher",
+ "run": "runs/example-kuka-linear-units",
+ "company": "kuka",
+ "product": "robot-periphery",
+ "mode": "paid",
+ "written": "2026-11-29T18:00:00+01:00",
+ "status": "partial",
+ "headline": "DACH buyers search in German; 8 weeks from 15 Feb 2027 span LogiMAT and Hannover Messe; no DACH industrial CPM benchmark exists.",
+ "report": "runs/example-kuka-linear-units/04-market.md",
+ "evidence": "runs/example-kuka-linear-units/04-market.evidence.json",
+ "inputs": [],
+ "connections": [
+  {
+   "source": "public research only (no ad account, GA4 or SEO tool)",
+   "status": "not connected"
+  }
+ ],
+ "summary": [
+  "Buyers type German product words and English technical terms; recommend German as main copy language (proxy: autocomplete).",
+  "Germany installed 24,800 robots in 2025; 2026 expected lower, recovery from 2027 (IFR via trade press, snippet).",
+  "Proposed window 2027-02-15 to 2027-04-11 (56 days, about €536 a day) covering LogiMAT 16-18 Mar and HANNOVER MESSE 5-8 Apr; Easter dip in the middle.",
+  "LinkedIn EMEA CPM €29.23, CPC €4.82 (not DACH); Display DACH CPM €0.40-2.50; cost per new visitor has no public benchmark.",
+  "MM MaschinenMarkt: 684,891 page impressions and 24,521 newsletter subscribers per month; Automationspraxis Sponsored Article PLUS €3,000-4,500; open rates and per-article reach MISSING.",
+  "Cost per MQL only derived from US data ($280-568 LinkedIn); target cost per MQL MISSING in inputs."
+ ],
+ "key_findings": [
+  {
+   "id": "04-F1",
+   "text": "Germany installed 24,800 industrial robots in 2025 (41% of the EU); 2026 demand expected lower, rising again from 2027.",
+   "label": "proxy"
+  },
+  {
+   "id": "04-F2",
+   "text": "German product terms (Roboter Greifer, Linearachse Roboter, Roboterzelle, Cobot Greifer, Schweißpositionierer) appear in autocomplete; English for 7th axis and gripper design. Volume and trend not measured.",
+   "label": "proxy"
+  },
+  {
+   "id": "04-F5",
+   "text": "No buyer verbatims found; editorial and vendor advice says start from the application and check ISO/TS 15066 for cobot grippers.",
+   "label": "observed"
+  },
+  {
+   "id": "04-F6",
+   "text": "MM MaschinenMarkt publishes 684,891 page impressions, 582,849 visits and 24,521 newsletter subscribers per month; prices not public online.",
+   "label": "observed"
+  },
+  {
+   "id": "04-F7",
+   "text": "Automationspraxis Sponsored Article PLUS packages cost €3,000, €3,750 or €4,500 (valid from 2025-10-01); newsletter has 4,259 recipient addresses; open rate MISSING.",
+   "label": "proxy"
+  },
+  {
+   "id": "04-F9",
+   "text": "HANNOVER MESSE runs 5-8 Apr 2027, LogiMAT 16-18 Mar, automatica 22-25 Jun 2027; MM 5/27 theme includes end effectors.",
+   "label": "observed"
+  },
+  {
+   "id": "04-F11",
+   "text": "LinkedIn awareness benchmarks: EMEA CPM €29.23, CPC €4.82, CTR 0.29-0.33%; Western Europe broad B2B CPM $50-80 with DACH reported dearest.",
+   "label": "proxy"
+  },
+  {
+   "id": "04-F15",
+   "text": "No public cost per new visitor benchmark; floor is CPC divided by new-visitor share (share MISSING).",
+   "label": "inferred"
+  }
+ ],
+ "key_numbers": {
+  "linkedin_cpm_emea": {
+   "value": 29.23,
+   "unit": "EUR",
+   "source": "S1",
+   "type": "proxy"
+  },
+  "linkedin_cpc_emea": {
+   "value": 4.82,
+   "unit": "EUR",
+   "source": "S1",
+   "type": "proxy"
+  },
+  "display_cpm_dach": {
+   "low": 0.4,
+   "high": 2.5,
+   "unit": "EUR",
+   "source": "S4",
+   "type": "proxy"
+  },
+  "campaign_days": {
+   "value": 56,
+   "unit": "days",
+   "source": "04-D1",
+   "type": "inferred"
+  },
+  "avg_daily_budget": {
+   "value": 536,
+   "unit": "EUR per day",
+   "source": "04-D1",
+   "type": "inferred"
+  },
+  "mm_newsletter_subscribers": {
+   "value": 24521,
+   "unit": "subscribers",
+   "source": "S8",
+   "type": "observed"
+  }
+ },
+ "decisions": [
+  {
+   "id": "04-D1",
+   "decision": "Propose an 8-week window, 2027-02-15 to 2027-04-11, weighted to weeks 2-5 and week 8.",
+   "why": "It covers LogiMAT, the 22 Mar MM issue and HANNOVER MESSE (5-8 Apr) and gives 8 weekly frequency periods; Easter and Semesterferien dips are handled by weighting.",
+   "based_on": [
+    "04-F9",
+    "S9",
+    "S10",
+    "S28"
+   ],
+   "alternatives": [
+    "6 weeks to 28 Mar (misses the fair)",
+    "18 weeks to automatica (not fundable at €30,000)"
+   ]
+  },
+  {
+   "id": "04-D2",
+   "decision": "Report German as the main search and reading language, English for technical keywords, German-speaking Switzerland only.",
+   "why": "Autocomplete in German returns the product terms; niche terms return English suggestions; all trade media found are German-language.",
+   "based_on": [
+    "04-F2"
+   ],
+   "alternatives": [
+    "English main with German market version"
+   ]
+  },
+  {
+   "id": "04-D3",
+   "decision": "Treat LinkedIn EMEA benchmarks as the DACH planning proxy, flagged as not DACH, and show cost per new visitor as CPC divided by an assumed new-visitor share.",
+   "why": "No DACH industrial benchmark exists in the sources found; a floor is better than an invented figure.",
+   "based_on": [
+    "04-F11",
+    "04-F15"
+   ],
+   "alternatives": []
+  }
+ ],
+ "data": {
+  "demand": [
+   {
+    "term": "roboter greifer",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete: arten, wechselsystem, elektrisch, hersteller, kaufen; volume MISSING",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "cobot greifer",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete: schunk, zimmer, schmalz; same list for CH",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "linearachse roboter",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete names kuka and abb",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "roboter siebte achse",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "one suggestion",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "schweißpositionierer",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete: gebraucht, rotation",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "roboterzelle",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete: kaufen, hersteller, kuka, gebraucht",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "cobot zubehör",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "one suggestion",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "robot 7th axis",
+    "lang": "en",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete: rail, track, slide, fanuc, abb",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "robot linear axis",
+    "lang": "en",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "autocomplete: universal robot linear axis",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   },
+   {
+    "term": "roboter dresspack / roboter positionierer / robot positioner",
+    "lang": "de",
+    "country": "DE",
+    "trend": "not measured",
+    "index_note": "no or one suggestion: low typed demand",
+    "type": "proxy",
+    "sources": [
+     "S6"
+    ]
+   }
+  ],
+  "buyer_language": [
+   {
+    "role": "engineer (vendor advice, not a buyer)",
+    "quote": "mit der Anwendung beginnen: Form, Gewicht, Material, Zykluszeit",
+    "theme": "application first",
+    "sources": [
+     "S25",
+     "S26"
+    ]
+   },
+   {
+    "role": "engineer, safety (editorial)",
+    "quote": "ISO/TS 15066; Schließkraft von Klemmgreifern überwachen",
+    "theme": "cobot gripper safety",
+    "sources": [
+     "S26"
+    ]
+   },
+   {
+    "role": "management (survey)",
+    "quote": "Arbeits- und Fachkräftemangel 50 Prozent; 67 Prozent sehen Automatisierung als Mittel",
+    "theme": "labour shortage trigger",
+    "sources": [
+     "S27"
+    ]
+   }
+  ],
+  "channels": [
+   {
+    "channel": "LinkedIn",
+    "relevance": "high",
+    "why": "Job-title targeting of engineers, production managers and purchasing; highest CPM",
+    "sources": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   {
+    "channel": "Online trade media",
+    "relevance": "high",
+    "why": "Trade titles serving the segment (Automationspraxis, MM MaschinenMarkt, VDI-Z); buyer readership not measured (unsourced; media-kit figures only); pre-fair issues",
+    "sources": [
+     "S8",
+     "S14",
+     "S9"
+    ]
+   },
+   {
+    "channel": "Google Search",
+    "relevance": "medium",
+    "why": "Captures existing demand; low-volume terms; weak for awareness",
+    "sources": [
+     "S6",
+     "S4"
+    ]
+   },
+   {
+    "channel": "Google Display / YouTube",
+    "relevance": "medium",
+    "why": "Cheap CPM DACH, no industrial data",
+    "sources": [
+     "S4"
+    ]
+   },
+   {
+    "channel": "Meta, Reddit, X",
+    "relevance": "low",
+    "why": "No DACH industrial evidence",
+    "sources": [
+     "S3"
+    ]
+   }
+  ],
+  "trade_media": [
+   {
+    "outlet": "MM MaschinenMarkt (Vogel)",
+    "formats": [
+     "banner",
+     "advertorial",
+     "newsletter",
+     "dossier",
+     "webinar"
+    ],
+    "price": null,
+    "opens": null,
+    "effective_cpm": null,
+    "sources": [
+     "S8"
+    ]
+   },
+   {
+    "outlet": "Automationspraxis (Konradin)",
+    "formats": [
+     "Sponsored Article PLUS",
+     "newsletter RobotX-Radar",
+     "websession"
+    ],
+    "price": 935,
+    "opens": null,
+    "effective_cpm": null,
+    "sources": [
+     "S14",
+     "S15",
+     "S18"
+    ]
+   },
+   {
+    "outlet": "Industrieanzeiger Industrie-Insights (Konradin)",
+    "formats": [
+     "newsletter"
+    ],
+    "price": 1150,
+    "opens": null,
+    "effective_cpm": null,
+    "sources": [
+     "S30"
+    ]
+   },
+   {
+    "outlet": "VDI-Z newsletter",
+    "formats": [
+     "banner"
+    ],
+    "price": 730,
+    "opens": null,
+    "effective_cpm": null,
+    "sources": [
+     "S19"
+    ]
+   },
+   {
+    "outlet": "messtec drives Automation (Wiley)",
+    "formats": [
+     "newsletter"
+    ],
+    "price": null,
+    "opens": null,
+    "effective_cpm": null,
+    "sources": [
+     "S22"
+    ]
+   },
+   {
+    "outlet": "at - aktuelle Technik (Vogel, CH)",
+    "formats": [
+     "online",
+     "newsletter"
+    ],
+    "price": null,
+    "opens": null,
+    "effective_cpm": null,
+    "sources": [
+     "S21"
+    ]
+   }
+  ],
+  "sponsored_articles": [
+   {
+    "site": "automationspraxis.de (Konradin)",
+    "price": 3000,
+    "price_high": 4500,
+    "currency": "EUR",
+    "reach": 4259,
+    "reach_basis": "newsletter recipients",
+    "note": "price tiers 3,000/3,750/4,500 plus VAT, title mapping unclear; per-article reach MISSING; reach is the newsletter list",
+    "sources": [
+     "S14",
+     "S15"
+    ]
+   },
+   {
+    "site": "maschinenmarkt.vogel.de (MM)",
+    "price": null,
+    "currency": "EUR",
+    "reach": 684891,
+    "reach_basis": "page views",
+    "note": "site-level page impressions per month; advertorial price in a PDF price list: MISSING",
+    "sources": [
+     "S8"
+    ]
+   },
+   {
+    "site": "SMM/MSM (Vogel CH)",
+    "price": 5500,
+    "price_high": 8500,
+    "currency": "CHF",
+    "reach": null,
+    "reach_basis": "page views",
+    "note": "company profile 2,000 to 4,500 characters; print and online split unclear",
+    "sources": [
+     "S23"
+    ]
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2027-01-27/28",
+    "event": "all about automation, Berlin",
+    "sources": [
+     "S12"
+    ]
+   },
+   {
+    "date": "2027-02-15",
+    "event": "Launch; AT Semesterferien 15-20 Feb, CH Sportferien to about 22 Feb",
+    "sources": []
+   },
+   {
+    "date": "2027-02-22",
+    "event": "MM MaschinenMarkt issue 1-2/27",
+    "sources": [
+     "S9"
+    ]
+   },
+   {
+    "date": "2027-03-16/18",
+    "event": "LogiMAT, Stuttgart",
+    "sources": [
+     "S9",
+     "S12"
+    ]
+   },
+   {
+    "date": "2027-03-22",
+    "event": "MM issue 3/27 (AI), pre-HANNOVER MESSE",
+    "sources": [
+     "S9"
+    ]
+   },
+   {
+    "date": "2027-03-22/04-02",
+    "event": "DE Easter school holidays; AT 20-29 Mar",
+    "sources": []
+   },
+   {
+    "date": "2027-03-26 and 29",
+    "event": "Good Friday, Easter Monday",
+    "sources": [
+     "S24"
+    ]
+   },
+   {
+    "date": "2027-04-05/08",
+    "event": "HANNOVER MESSE",
+    "sources": [
+     "S10"
+    ]
+   },
+   {
+    "date": "2027-05-03",
+    "event": "MM issue 5/27 incl. end effectors",
+    "sources": [
+     "S9"
+    ]
+   },
+   {
+    "date": "2027-06-22/25",
+    "event": "automatica, Munich",
+    "sources": [
+     "S11"
+    ]
+   },
+   {
+    "date": "2027-11-23/25",
+    "event": "SPS 2027 (provisional)",
+    "sources": [
+     "S13"
+    ]
+   }
+  ],
+  "proposed_window": {
+   "start": "2027-02-15",
+   "end": "2027-04-11",
+   "days": 56,
+   "basis": "inferred",
+   "weights": "light week 1, heavy weeks 2-5 and 8, light during Easter 22 Mar-2 Apr"
+  },
+  "language": {
+   "search": [
+    "de",
+    "en for technical terms"
+   ],
+   "read": [
+    "de"
+   ],
+   "basis": "proxy",
+   "note": "Romandy and Ticino not covered"
+  },
+  "benchmarks_updated": [
+   "LinkedIn CPM/CTR/CPC EMEA",
+   "Google Display CPM DACH",
+   "Google Search CPC DACH non-industrial",
+   "LinkedIn frequency",
+   "Online trade media DACH",
+   "Derived cost per MQL"
+  ],
+  "cost_per_mql": [
+   {
+    "channel": "LinkedIn",
+    "low": 280,
+    "high": 568,
+    "currency": "USD",
+    "region": "US",
+    "basis": "derived",
+    "cpl": {
+     "low": 84,
+     "high": 125
+    },
+    "lead_to_mql": {
+     "low": 0.22,
+     "high": 0.3
+    },
+    "date": "2026-07-31",
+    "sources": [
+     "S30",
+     "S36"
+    ]
+   },
+   {
+    "channel": "Google Search",
+    "low": 297,
+    "high": 331,
+    "currency": "USD",
+    "region": "US",
+    "basis": "derived",
+    "cpl": {
+     "low": 86,
+     "high": 86
+    },
+    "lead_to_mql": {
+     "low": 0.26,
+     "high": 0.29
+    },
+    "date": "2026-07-31",
+    "sources": [
+     "S30",
+     "S36"
+    ]
+   },
+   {
+    "channel": "All channels, industrial",
+    "low": 1148,
+    "high": 1281,
+    "currency": "USD",
+    "region": "US",
+    "basis": "derived",
+    "cpl": {
+     "low": 333,
+     "high": 333
+    },
+    "lead_to_mql": {
+     "low": 0.26,
+     "high": 0.29
+    },
+    "date": "2025-09-10",
+    "sources": [
+     "S5",
+     "S36"
+    ]
+   },
+   {
+    "channel": "Meta",
+    "low": 400,
+    "high": 553,
+    "currency": "USD",
+    "region": "US",
+    "basis": "derived",
+    "cpl": {
+     "low": 120,
+     "high": 166
+    },
+    "lead_to_mql": {
+     "low": 0.3,
+     "high": 0.3
+    },
+    "date": "2026",
+    "sources": [
+     "S30",
+     "S36"
+    ]
+   },
+   {
+    "channel": "Trade-media lead products",
+    "low": 208,
+    "high": 368,
+    "currency": "EUR",
+    "region": "DACH",
+    "basis": "derived",
+    "cpl": {
+     "low": 50,
+     "high": 70
+    },
+    "lead_to_mql": {
+     "low": 0.19,
+     "high": 0.24
+    },
+    "date": "2024-10-01",
+    "sources": [
+     "S30",
+     "S36"
+    ]
+   }
+  ],
+  "demand_gaps": [
+   "Dress pack and positioner terms show almost no typed demand; German trade terms untested",
+   "Commercial-intent gripper queries (wechselsystem, elektrisch, kaufen) are thinly covered against hobby intent",
+   "MM end-effector issue (3 May 2027) falls after the window",
+   "Romandy and Ticino media and search coverage MISSING"
+  ],
+  "organic": null
+ },
+ "gaps": [
+  "MISSING: Google Trends index and seasonality (page unreadable to the browser tool); absolute search volumes",
+  "MISSING: readable prices, open rates and per-article reach in Konradin, Vogel, VDI, Wiley kits (PDFs not readable); Austrian media; MM price list",
+  "MISSING: buyer verbatims from forums or Reddit; purchasing-role language",
+  "MISSING: DACH industrial CPC and LinkedIn CPM; cost per new visitor benchmark",
+  "MISSING: target cost per MQL in inputs (research decides); Swiss cantonal holiday detail and Sportferien 2027 by canton",
+  "companies/kuka/brand.md is an empty template at the time of writing"
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Pettauer: European LinkedIn Advertising Benchmarks 2025-2026",
+   "url": "https://pettauer.net/de/linkedin-ads-benchmarks-europa-2025-2026/",
+   "published": "2026-01",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S2",
+   "title": "The Smarketers / Metadata LinkedIn benchmarks (search summary)",
+   "url": "https://thesmarketers.com/?p=49122",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S3",
+   "title": "Refine Labs: B2B paid awareness benchmarks Q1 2026",
+   "url": "https://www.refinelabs.com/article/b2b-paid-awareness-benchmarks-q1-2026",
+   "published": "2026-04-01",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S4",
+   "title": "Bravery Technology: Google Ads Kosten 2026, CPC nach Branche (DACH)",
+   "url": "https://braverytechnology.com/de/?p=2788",
+   "published": "2026-04-12",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S5",
+   "title": "WebFX: Manufacturing marketing benchmarks",
+   "url": "https://www.webfx.com/blog/manufacturing/manufacturing-marketing-benchmarks/",
+   "published": "2025-09-10",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S6",
+   "title": "Google autocomplete queries, hl=de/en, gl=de/ch, logged out",
+   "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=de&q=roboter%20greifer",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S7",
+   "title": "computer-automation.de: World Robotics 2026, 41 Prozent aller Industrieroboter in der EU in Deutschland installiert",
+   "url": "https://www.computer-automation.de/robotik/world-robotics-2026-report-41-prozent-aller-industrie-roboter-in-der-eu-deutschland-installiert.htm?thema=markt",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S8",
+   "title": "Vogel B2B Marketing: MM MaschinenMarkt media page",
+   "url": "https://en.b2bmarketing.vogel.de/pages/mm-maschinenmarkt",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S9",
+   "title": "Vogel: Editorial calendar 2027 MM MaschinenMarkt",
+   "url": "https://en.b2bmarketing.vogel.de/pages/themenplan-2027-mm-maschinenmarkt",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S10",
+   "title": "hannover.de: HANNOVER MESSE 2027",
+   "url": "https://www.hannover.de/Wirtschaft-Wissenschaft/Messen-Kongresse/Top-Messen/Hannover-Messe-2027",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S11",
+   "title": "computer-automation.de: automatica 2027, 22-25 June (search snippet)",
+   "url": "https://www.computer-automation.de/AUTOMATICA_id_127923__app_510-823247__dId_185350_.htm",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S12",
+   "title": "ifm trade fair dates: LogiMAT, all about automation (search snippet)",
+   "url": "https://www.ifm.com/de/de/shared/unternehmen/messetermine",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S13",
+   "title": "messen.de: SPS Nürnberg (2027 dates provisional, search snippet)",
+   "url": "https://www.messen.de/de/8585/nuernberg/sps/info",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S14",
+   "title": "Konradin Industrie: Content Marketing 2026 EN (search snippet; PDF unreadable)",
+   "url": "https://media.industrie.de/wp-content/uploads/Content-Marketing-2026_EN_Konradin-Industrie.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S15",
+   "title": "Automationspraxis media kit, HANNOVER MESSE 2026 (search snippet; PDF unreadable)",
+   "url": "https://www.hannovermesse.de/apollo/hannover_messe_2026/obs/Binary/A1518626/ap_2026-mediaen-1-1.pdf",
+   "published": "2026-02-27",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S16",
+   "title": "Automationspraxis Crossmediapakete automatica 2025 (search snippet)",
+   "url": "https://media.industrie.de/wp-content/uploads/Automationspraxis_Crossmediapakete_automatica_2025-1.pdf",
+   "published": "2025-01-30",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S17",
+   "title": "Automationspraxis Websession 2026 (search snippet)",
+   "url": "https://media.industrie.de/wp-content/uploads/AP_Websession_2026.pdf",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S18",
+   "title": "Konradin Industrie: Newsletter 2025/2026 (search snippet)",
+   "url": "https://media.industrie.de/wp-content/uploads/Newsletter-2026_Konradin-Industrie.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S19",
+   "title": "VDI Verlag: Banner im Newsletter 2026 (search snippet)",
+   "url": "https://mediadaten.vdi-verlag.de/wp-content/uploads/Banner-im-Newsletter-2026-1.pdf",
+   "published": "2025-08",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S20",
+   "title": "Vogel: Digital Manufacturing Sonderheft Robotik media kit (search snippet)",
+   "url": "https://p7f.vogel.de/wcms/65/b2/65b247c13fd1b/digital-manufacturing-sh-robotik-mediakit.pdf",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S21",
+   "title": "Vogel: at - aktuelle Technik Mediadaten 2026 (search snippet)",
+   "url": "https://p7f.vogel.de/wcms/65/96/659695a728bc3/at-mediadaten-2026-dt.pdf",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S22",
+   "title": "Wiley: messtec drives Automation media kit (search snippet)",
+   "url": "https://corporatesolutions.wiley.com/assets/media-kits/de/messtecdrivesautomation-de.pdf",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S23",
+   "title": "Vogel: SMM/MSM Mediadaten 2026 (search snippet)",
+   "url": "https://p7f.vogel.de/wcms/65/3b/653b49d5b1f62/msm-mediadaten-2026-euro.pdf",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S24",
+   "title": "ferienwiki: Feiertage 2027 Schweiz",
+   "url": "https://www.ferienwiki.de/feiertage/2027/ch",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S25",
+   "title": "Festo: Wie Sie den richtigen Roboter-Greifer auswählen (search summary)",
+   "url": "https://www.festo.com/ch/de/e/blog/in-practice/wie-sie-den-richtigen-roboter-greifer-auswahlen-id_4159813",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S26",
+   "title": "industrial-production.de: Greiferauswahl, wer greift wann was am besten (search summary)",
+   "url": "https://www.industrial-production.de/mrk---cobots/greiferauswahl---wer-greift-wann-was-am-besten-.htm",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S27",
+   "title": "cio.de: Fachkräftemangel trifft Mittelstand mehr als teure Energie (search snippet)",
+   "url": "https://www.cio.de/article/3697069/fachkraeftemangel-trifft-mittelstand-mehr-als-teure-energie.html",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S28",
+   "title": "ppc.land: LinkedIn launches frequency capping for brand awareness campaigns (search snippet)",
+   "url": "https://ppc.land/linkedin-launches-frequency-capping-for-brand-awareness-campaigns/",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S29",
+   "title": "Single Grain: LinkedIn ABM frequency capping (agency claim, snippet)",
+   "url": "https://singlegrain.com/abm/linkedin-abm-frequency-capping-avoiding-ad-fatigue",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S30",
+   "title": "earlier internal run: benchmarks/channels.md rows (Webtonic, LOCALiQ, Konradin, Vogel, Metadata)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-20 to 2026-11-23",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S31",
+   "title": "Tech Briefs: Finding welding relief with low cost automation (7th axis, editorial)",
+   "url": "https://www.techbriefs.com/component/content/article/45901-finding-welding-relief-with-low-cost-automation",
+   "published": "undated",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S33",
+   "title": "Konradin Industrie: Highlights 2026 (search snippet)",
+   "url": "https://media.industrie.de/wp-content/uploads/Highlights-2026_Konradin-Industrie.pdf",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S34",
+   "title": "Straits Research: Robot end effector market (global, vendor report snippet)",
+   "url": "https://straitsresearch.com/de/report/robot-end-effector-market",
+   "published": "2026",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S36",
+   "title": "earlier internal run: benchmarks/channels.md funnel rates (First Page Sage 2025-08-01, Webtonic)",
+   "url": null,
+   "internal": true,
+   "published": "2025-08-01",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "more_in_md": true
+}

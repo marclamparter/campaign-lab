@@ -1,0 +1,16 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "03-ads",
+  "run": "runs/example-kuka-linear-units",
+  "written": "2026-11-29T13:00:00+01:00",
+  "findings": [
+    {"id": "03-F1", "text": "kuka.com: 62 ads in DE, 22 in AT, 0 in CH on Google ATC; first listed advertisers are not KUKA-named.", "label": "observed", "evidence": [{"source": "S1", "quote": "62 ads", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F2", "text": "schunk.com about 300 ads DE, 98 AT, 15 CH.", "label": "observed", "evidence": [{"source": "S1", "quote": "~300 ads", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F3", "text": "fanuc.eu about 300 ads in DE and in AT.", "label": "observed", "evidence": [{"source": "S1", "quote": "~300 ads", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F4", "text": "schmalz.com 93 DE / 45 AT; zimmer-group.com 39 DE / 33 AT.", "label": "observed", "evidence": [{"source": "S1", "quote": "93 ads", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F5", "text": "0 ads in DE for gudel.com, yaskawa.eu, cloos.de, murrplastik.de, kabelschlepp.de; igus.com 5; rollon.com 41.", "label": "observed", "evidence": [{"source": "S1", "quote": "0 ads", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F6", "text": "LinkedIn URL filter returned 2,677,022 unfiltered ads; Meta keyword search for KUKA returned ~150 unrelated results; neither read per competitor.", "label": "observed", "evidence": [{"source": "S2", "quote": "2,677,022 ads match your search criteria", "quote_by": "none", "snippet_unverified": false}, {"source": "S3", "quote": "~150 results", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Gaps"},
+    {"id": "03-F7", "text": "Tracks and dress packs least advertised on Google in DACH among checked domains; grippers most.", "label": "inferred", "evidence": [], "upstream": ["03-F2", "03-F4", "03-F5"], "section": "Openings"}
+  ],
+  "decisions": ["03-D1", "03-D2"]
+}

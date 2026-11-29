@@ -66,7 +66,7 @@ class ConsoleModes(unittest.TestCase):
     def test_plugin_mode_note_has_install(self):
         r = self.probe("plugin", "")
         self.assertEqual(r["note"], "Needs the plugin: Install · During a run, Claude Code pauses at checkpoints. "
-                                    "To change something, choose Other and type it.")
+                                    "Reply Approve or type your changes.")
 
     def test_app_mode_unchanged(self):
         r = self.probe("app", SUBMIT)

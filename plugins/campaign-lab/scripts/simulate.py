@@ -43,6 +43,8 @@ Model, per run (vectorised over runs):
     cost with the low ones.
   - Awareness: reach = audience * (1 - exp(-impressions / audience)),
     frequency = impressions / reach, new visitors = clicks x new-visitor share.
+    Cost per new visitor = spend / new visitors per run; a ceiling key "cost_per_new_visitor"
+    gives its P50 and prob_under_ceiling.
 
 Channel mix: a paid option with "mix" (a list of paid parts, each with its own id, channel, budget, days
 and assumptions, e.g. LinkedIn + sponsored articles) runs each part with its own budget and adds the parts
@@ -100,7 +102,7 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("simulate.py needs numpy. Install it with: python3 -m pip install --user numpy")
 
-VERSION = "1.4"
+VERSION = "1.5"
 MIN_RUNS = 1000
 DEFAULT_RUNS = 2000
 DEFAULT_SEED = 42
@@ -708,6 +710,7 @@ def simulate_option(opt, goal, runs, seed):
     if goal == "awareness":
         nv = S.get("new_visitor_share")
         tot["new_visitors"] = rng.binomial(cum["clicks"].astype(np.int64), nv) if nv is not None else cum["clicks"]
+        tot["cost_per_new_visitor"] = div(cum["spend"], tot["new_visitors"])  # per run, so P50 and the ceiling chance are real
     if "click_to_lead" in S:
         tot["leads"] = cum["leads"]
         tot["cpl"] = div(cum["spend"], cum["leads"])
@@ -1089,7 +1092,7 @@ def assumptions_table(opt):
 
 
 ORDER = ["spend", "impressions", "clicks", "ctr", "cpc", "cpm", "reach", "frequency", "new_visitors",
-         "leads", "cpl", "mql", "cost_per_mql", "team_hours", "team_cost", "total_cost", "cost_per_mql_total"]
+         "cost_per_new_visitor", "leads", "cpl", "mql", "cost_per_mql", "team_hours", "team_cost", "total_cost", "cost_per_mql_total"]
 ORG_ORDER = ["hours", "hours_per_week", "time_cost", "tools_production_cost", "total_cost", "impressions",
              "social_clicks", "seo_visits", "visits", "leads", "cpl", "mql", "cost_per_mql", "cost_per_mql_total"]
 LEADING = ["impressions", "engagements", "visits", "returning_visitors"]
@@ -1266,6 +1269,8 @@ def combine_paid(goal, sims, ids):
     tot["cpm"] = div(tot["spend"] * 1000, tot["impressions"])
     if "leads" in tot:
         tot["cpl"] = div(tot["spend"], tot["leads"])
+    if "new_visitors" in tot:
+        tot["cost_per_new_visitor"] = div(tot["spend"], tot["new_visitors"])
     if goal == "growth":
         tot["cost_per_mql"] = div(tot["spend"], tot["mql"])
         if "total_cost" in tot:
@@ -1274,7 +1279,7 @@ def combine_paid(goal, sims, ids):
     return {"S": S, "tot": tot}
 
 
-RATIO_KEYS = ("ctr", "cpc", "cpm", "cpl", "cost_per_mql", "cost_per_mql_total", "frequency", "reach")
+RATIO_KEYS = ("ctr", "cpc", "cpm", "cpl", "cost_per_new_visitor", "cost_per_mql", "cost_per_mql_total", "frequency", "reach")
 
 
 def apply_gates(parts, sims):
@@ -1394,6 +1399,16 @@ def comparison(goal, summaries, pipeline=False, mode="paid"):
     return rows
 
 
+def new_visitors_by_day(sim):
+    """Cumulative new visitors per run and day: clicks so far x the run's new-visitor share (its expected
+    value; the summary draws the final count Binomially, so day N is within rounding of it). None when
+    the option has no new-visitor share (growth runs)."""
+    share = sim["S"].get("new_visitor_share")
+    if share is None:
+        return None
+    return np.round(sim["rec"]["clicks"] * np.asarray(share, dtype=float).reshape(-1, 1))
+
+
 def daily_report(opt, cfg, sim):
     rec = sim["rec"]
     runs, days = rec["spend"].shape
@@ -1402,9 +1417,12 @@ def daily_report(opt, cfg, sim):
     has_mql = "lead_to_mql" in sim["S"]
     ctr = div(rec["clicks"], rec["impr"])
     cpc = div(rec["spend"], rec["clicks"])
+    nvd = new_visitors_by_day(sim)
     per_day = []
     for d in range(days):
         row = {"day": d + 1}
+        if nvd is not None:
+            row["new_visitors"] = pct(nvd[:, d])
         for k, arr in (("spend", rec["spend"]), ("impressions", rec["impr"]), ("clicks", rec["clicks"]),
                        ("leads", rec["leads"]), ("mql", rec["mql"]), ("ctr", ctr), ("cpc", cpc), ("cpl", cpl),
                        ("cost_per_mql", cpm_ql), ("fatigue", rec["fatigue"])):
@@ -1482,6 +1500,10 @@ def daily_report_mix(opt, sims):
         return np.pad(arr, ((0, 0), (before, days - before - arr.shape[1])), mode="edge") * \
             (np.arange(days) >= before)[None, :]
     rec = {k: sum(on_calendar(p, s["rec"][k]) for p, s in zip(opt["mix"], sims)) for k in keys}
+    nvs = [new_visitors_by_day(s) for s in sims]
+    if all(v is not None for v in nvs):  # awareness mix: new visitors added up over the parts
+        rec["new_visitors"] = sum(on_calendar(p, v) for p, v in zip(opt["mix"], nvs))
+        keys = keys + ["new_visitors"]
     days = rec["spend"].shape[1]
     names = {"impr": "impressions"}
     per_day = []

@@ -66,11 +66,12 @@ The brief names the mode. Read playbook §6a and section 8 of the inputs file (h
 
 - One audience, one message, one goal. Brand or demand: say which one.
 - Every choice cites research (`01-…` to `05-…` source IDs). Estimates are labelled as estimates. No invented numbers.
-- No live accounts, no spend. Never ask the user; open questions go under Gaps for the coordinator.
+- No live accounts, no spend. Never ask the user, and leave no open question for a checkpoint: **agents decide, users confirm.** For each open question (tracking, VAT, forecasts, manual checks, audience size, gating…) pick a sensible default, label it an assumption, use it, and list it in `data.to_confirm` as `{"item": "...", "default": "...", "why": "..."}`. The coordinator shows the list at the end of the run and on the dashboard.
+- **Campaign type drives the fields.** In an awareness run (goal `awareness`) write no `target_cost_per_mql`, `cost_per_mql`, `mqls` or MQL gate: the ceiling is per new visitor (or per click) with a CPM target; describe the path to MQLs in words only.
 
 ## Outputs
 
-`<run>/06-strategy.md`: Summary (the campaign in 5 lines), the 12 sections above (in mixed mode for each part, plus How they support each other), Alternative considered, Gaps / open questions for checkpoint 2, Sources.
+`<run>/06-strategy.md`: Summary (the campaign in 5 lines), the 12 sections above (in mixed mode for each part, plus How they support each other), Alternative considered, Gaps, To confirm (the defaults you set, with why), Sources.
 
 `<run>/06-strategy.json`, `data`:
 

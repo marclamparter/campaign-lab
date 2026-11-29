@@ -1849,6 +1849,18 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         else:
             f[k] = None
             missing(f, k, "06-strategy.json has no data.%s (a list of one or more names)" % k)
+    # Fix D3: the card and labels follow the chosen option's own data: keep only the strategist's channels
+    # (and their formats, same place in the list) that the chosen simulated option runs.
+    sim_chosen = next((o for o in data("08-simulation").get("options") or [] if o.get("chosen")), None) or {}
+    och = str(sim_chosen.get("channel") or "")
+    if f.get("channels") and och:
+        keep = [i for i, c in enumerate(f["channels"]) if re.search(r"\b%s\b" % re.escape(c.split()[0]), och, re.I)]
+        if keep and len(keep) < len(f["channels"]):
+            fm = f.get("formats") or []
+            f["channels"] = [f["channels"][i] for i in keep]
+            f["formats"] = [fm[i] for i in keep if i < len(fm)] or None
+            derived(f, "channels", "06-strategy.json data.channels that the chosen option runs (08-simulation.json "
+                                   "options[chosen].channel: %s)" % och)
     # Where the budget and the max cost came from (header "Budget" note): Setup (state.json setup.budget),
     # the budget choice at checkpoint 4, or the inputs file (the simulation's ceiling source).
     sb = ((st.get("setup") or {}).get("budget") or {})
@@ -1920,9 +1932,14 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     if f["channel_mix"] is None:
         absent(f, "channel_mix", "one channel: no budget split or sponsored sites in 08-media-plan.json")
     floor = (data("08-media-plan").get("floor") or {}).get("min_conversions")
-    f["mql_floor"] = floor
-    if floor is None:
-        missing(f, "mql_floor", "08-media-plan.json has no data.floor.min_conversions")
+    if f.get("goal") == "awareness":  # fix D1: an awareness page has no MQL floor
+        floor = None
+        f["mql_floor"] = None
+        absent(f, "mql_floor", "awareness run: no MQL floor")
+    else:
+        f["mql_floor"] = floor
+        if floor is None:
+            missing(f, "mql_floor", "08-media-plan.json has no data.floor.min_conversions")
     # 3-month scale budget (media planner, playbook §6): released only if the test passes its gates.
     totals = [s.get("total") for s in (mp.get("scale_budget") or {}).get("scenarios") or []
               if isinstance(s, dict) and isinstance(s.get("total"), (int, float))]
@@ -1956,13 +1973,18 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 if t.get(q) is None:
                     missing(f, "%s_%s" % (m, q), "no expected %s in 10-recommendation.json" % m)
         spend = f["budget_total"]
+        simc = triple(((next((o for o in data("08-simulation").get("options") or [] if o.get("chosen")), None) or {})
+                       .get("results") or {}).get("cost_per_new_visitor")) or {}
         for q, qv in (("p10", "p90"), ("p50", "p50"), ("p90", "p10")):
             nv = f.get("new_visitors_" + qv)
-            f["cost_per_new_visitor_" + q] = int(round(spend / nv)) if spend and nv else None
+            if simc.get(q) is not None:  # cl-simulate 1.5: simulated per run (fix B9)
+                f["cost_per_new_visitor_" + q] = round(float(simc[q]), 2)
+            else:
+                f["cost_per_new_visitor_" + q] = round(spend / nv, 2) if spend and nv else None
             if f["cost_per_new_visitor_" + q] is None:
                 missing(f, "cost_per_new_visitor_" + q, "no budget or new visitors")
-        derived(f, "cost_per_new_visitor", "budget (10-recommendation.json) / expected new visitors; "
-                                           "P10 cost from P90 visitors")
+        derived(f, "cost_per_new_visitor", "08-simulation.json results.cost_per_new_visitor of the chosen option "
+                                           "(simulated), else budget / expected new visitors")
     # Lead-to-MQL rate where the chosen option's P50 cost per MQL crosses the ceiling, interpolated
     # between the two sweep points either side of it (08-simulation.json data.lead_to_mql_sweep).
     f["lead_to_mql_breakeven"] = None
@@ -2101,8 +2123,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
             r["rating"], r["decision"] = rating, dec
             if dec is None:
                 missing(r, "decision", "no answer at checkpoint %s in state.json" % spec["checkpoint"])
-            if rating is None:
-                missing(r, "rating", "no rating at checkpoint %s in state.json" % spec["checkpoint"])
+            if rating is None:  # since skill 1.5 checkpoints take no rating; the run has one optional rating
+                absent(r, "rating", "checkpoints are not rated; the run's one rating is in state.json rating")
         else:
             r["decided_by"] = "Automatic"
             r["rating"] = None
@@ -2285,6 +2307,15 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                      and not INTERNAL_NOTE.search(x)]
             if lines:
                 suggest, how_s = lines[0], "%s; first summary line of %s.json instead" % (why_s, step_file)
+        if f.get("goal") == "awareness":  # fix D7: an awareness page names no MQL; use the step's next line that doesn't
+            d = docs.get(step_file) or {}
+            alt = [x for x in [d.get("headline")] + list(d.get("summary") or []) + [k.get("text") for k in d.get("key_findings") or []
+                   if isinstance(k, dict)] if isinstance(x, str) and x and not MQL_WORD.search(x) and not INTERNAL_NOTE.search(x)]
+            if isinstance(found, str) and MQL_WORD.search(found):
+                found, how_f = (alt[0] if alt else None), "%s.json: first line without MQL (awareness run)" % step_file
+            if isinstance(suggest, str) and MQL_WORD.search(suggest):
+                rest = [x for x in alt if x != found]
+                suggest, how_s = (rest[0] if rest else None), "%s.json: next line without MQL (awareness run)" % step_file
         r["found"] = plain_line(found, sim_options) if isinstance(found, str) else found  # text only; a structured value stays as it is
         r["suggest"] = plain_line(suggest, sim_options) if isinstance(suggest, str) else suggest
         if found:
@@ -2413,12 +2444,14 @@ def build_front_v3(b, docs, f, rail, story, sim_options, front_sens):
         return ((docs.get(key) or {}).get("data")) or {}
     aw = f.get("goal") == "awareness"
     opts = []
+    raw_ceil = {r.get("id"): r.get("ceiling_check") or {}
+                for r in ((b.load_json(os.path.join("raw", "08-sim-output.json")) or {}).get("options") or []) if isinstance(r, dict)}
     for o in data("08-simulation").get("options") or []:
         res = o.get("results") or {}
         if aw:
             nv, sp = res.get("new_visitors") or {}, (res.get("spend") or {}).get("p50")
-            c = {q: int(round(sp / nv[p])) if sp and nv.get(p) else None
-                 for q, p in (("p10", "p90"), ("p50", "p50"), ("p90", "p10"))}
+            c = res.get("cost_per_new_visitor") or {q: round(sp / nv[p], 2) if sp and nv.get(p) else None
+                                                    for q, p in (("p10", "p90"), ("p50", "p50"), ("p90", "p10"))}
         else:
             c = res.get("cost_per_mql") or {}
         base = next((r for r in sim_options if r.get("option") == o.get("id") and r.get("variant") == "main"
@@ -2433,10 +2466,31 @@ def build_front_v3(b, docs, f, rail, story, sim_options, front_sens):
                "p10": c.get("p10"), "p50": c.get("p50"), "p90": c.get("p90"),
                "under_pct": int(round(100 * o["prob_under_ceiling"])) if o.get("prob_under_ceiling") is not None else None,
                "can_stop": o.get("can_stop"), "days": o.get("days"), "budget": o.get("budget")}
+        if row["under_pct"] is None:  # fix D9: the chance comes from cl-simulate's own ceiling check
+            cc = raw_ceil.get(o.get("id")) or {}
+            pu = (cc.get("cost_per_new_visitor" if aw else "cost_per_mql") or {}).get("prob_under_ceiling")
+            if pu is not None:
+                row["under_pct"] = int(round(100 * pu))
+                derived(row, "under_pct", "raw/08-sim-output.json options[%s].ceiling_check" % o.get("id"))
+            else:
+                b.error("08-simulation", "option %s has no chance under the ceiling (08-simulation.json prob_under_ceiling "
+                                        "or raw/08-sim-output.json ceiling_check): the options chart would show '· –'" % o.get("id"))
         if aw:
             row["new_visitors_p50"] = (res.get("new_visitors") or {}).get("p50")
             row["reach_p50"] = (res.get("reach") or {}).get("p50")
         opts.append(row)
+    # Fix D10: an option cheaper than the pick at P50 needs the recommendation's reason, or the build fails.
+    pick = next((r for r in opts if r["chosen"]), None)
+    whys = {str(x.get("option")): x.get("why") for x in data("10-recommendation").get("cheaper_options") or []
+            if isinstance(x, dict) and x.get("why")}
+    for r in opts:
+        if pick and r is not pick and r.get("p50") is not None and pick.get("p50") is not None and r["p50"] < pick["p50"]:
+            if not whys.get(str(r["key"])):
+                b.error("10-recommendation", "option %s (P50 %s) is cheaper than the pick %s (P50 %s): add "
+                        "data.cheaper_options [{\"option\": \"%s\", \"why\": \"...\"}] saying why the pick still wins"
+                        % (r["key"], r["p50"], pick["key"], pick["p50"], r["key"]))
+            else:
+                r["why_not_picked"] = whys[str(r["key"])]
     shorts = [r["short"] for r in opts]
     for r in opts:  # two options with the same name: add the budget
         if shorts.count(r["short"]) > 1 and r["budget"] is not None:
@@ -2459,8 +2513,10 @@ def build_front_v3(b, docs, f, rail, story, sim_options, front_sens):
         row = {"key": str(p["day"]), "day": p["day"]}
         for q in ("p10", "p50", "p90"):
             row["spend_" + q] = (p.get("spend") or {}).get(q)
-            if "mql" in p:
+            if "mql" in p and not aw:  # fix D1: an awareness page draws no MQL panel
                 row["mql_" + q] = p["mql"].get(q)
+            if aw and "new_visitors" in p:  # fix D8: awareness draws new visitors where lead gen draws MQLs
+                row["new_visitors_" + q] = p["new_visitors"].get(q)
         days.append(row)
     if not days:
         b.warn("09-monitor", "no raw/09-daily-<chosen option>.json: the day-by-day chart is empty")
@@ -2544,6 +2600,9 @@ def read_data_sources(b):
         rows.append({"gap": cells[0], "sources": cells[2], "status": cells[3],
                      "re": re.compile("|".join(r"\b" + re.escape(w) for w in words), re.I)})
     return rows
+
+
+MQL_WORD = re.compile(r"\bMQLs?\b")
 
 
 def short(text, n=110):

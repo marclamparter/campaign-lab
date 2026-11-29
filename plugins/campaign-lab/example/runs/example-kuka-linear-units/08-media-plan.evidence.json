@@ -1,0 +1,18 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-media-plan",
+  "run": "runs/example-kuka-linear-units",
+  "written": "2026-11-29T23:00:00+01:00",
+  "findings": [
+    {"id": "08m-F1", "text": "LinkedIn bottom-up cost per new visitor is €6.7 / €18.2 / €46.7.", "label": "inferred", "evidence": [{"source": "S4", "quote": "CPM €29.23, CPC €4.82, CTR 0.29-0.33% (EMEA)", "quote_by": "analyst", "snippet_unverified": false}], "upstream": ["04-F11", "06-F6", "06-D6"], "section": "Cost ranges"},
+    {"id": "08m-F2", "text": "Google Search bottom-up cost per new visitor is €1.6 / €4.4 / €11.7; capacity unknown.", "label": "inferred", "evidence": [{"source": "S7", "quote": "Automotive €1.20-5.00; Software/SaaS €2.50-9.00", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["04-F2"], "section": "Cost ranges"},
+    {"id": "08m-F3", "text": "Blended cost per new visitor at typical: A €14.3, B €12.8, C €12.3.", "label": "inferred", "evidence": [], "upstream": ["08m-F1", "08m-F2", "06-D6"], "section": "Budget options"},
+    {"id": "08m-F4", "text": "LinkedIn minimum $10 per day, $100 lifetime; awareness guidance $80-150 per day for 4+ weeks.", "label": "proxy", "evidence": [{"source": "S1", "quote": "The minimum daily budget amount required to start on LinkedIn is $10", "quote_by": "vendor", "snippet_unverified": true}, {"source": "S2", "quote": "daily budget of about $80-$150 and a run of at least four weeks", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Platform rules"},
+    {"id": "08m-F5", "text": "Google Smart Bidding calibration can take about 50 conversion events; not applicable to Manual CPC.", "label": "proxy", "evidence": [{"source": "S3", "quote": "The learning period doesn't apply to Manual CPC", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Platform rules"},
+    {"id": "08m-F6", "text": "Article break-even is about 20,800 views at 2% click-out and 0.9 new share; newsletter-only effective CPM €2,650-4,230.", "label": "inferred", "evidence": [{"source": "S9", "quote": "€3,000, €3,750 or €4,500 packages", "quote_by": "vendor", "snippet_unverified": true}, {"source": "S10", "quote": "4,259 addresses", "quote_by": "vendor", "snippet_unverified": true}], "upstream": ["04-F7", "06-F7"], "section": "Comparison"},
+    {"id": "08m-F7", "text": "Target-segment LinkedIn audience size is unpublished; DACH total reported 22.5-27 million, conflicting.", "label": "proxy", "evidence": [{"source": "S11", "quote": "rund 22,5 Millionen Nutzer ... insgesamt 27 Millionen Mitglieder", "quote_by": "analyst", "snippet_unverified": true}], "upstream": [], "section": "Assumptions"},
+    {"id": "08m-F8", "text": "Tracks and linear-units segment is light on Google DE ads; LinkedIn not measured.", "label": "proxy", "evidence": [], "upstream": ["06-F1"], "section": "Segment check"},
+    {"id": "08m-F9", "text": "LinkedIn bottom-up €18.2 vs vendor-derived €6.0 per new visitor.", "label": "inferred", "evidence": [], "upstream": ["06-F6", "04-F15"], "section": "Gaps"}
+  ],
+  "decisions": ["08m-D1", "08m-D2", "08m-D3", "08m-D4"]
+}

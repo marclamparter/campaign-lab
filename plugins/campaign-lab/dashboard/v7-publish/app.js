@@ -1020,7 +1020,7 @@ function runData(id) {
   });
   drawing("run-options", ["lab"], function (D, node) {
     var runs = labRow(D).runs || [], r = curRun();
-    node.replaceChildren.apply(node, runs.map(function (x) { return el("option", { value: x.n, text: x.n === "example" ? x.short_name : x.n + " · " + x.short_name }); }));
+    node.replaceChildren.apply(node, runs.map(function (x) { return el("option", { value: x.n, text: String(x.n).indexOf("example") === 0 ? x.short_name : x.n + " · " + x.short_name }); }));
     node.value = r;
   });
 

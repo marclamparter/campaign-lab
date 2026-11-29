@@ -1,0 +1,763 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "08-media-plan",
+ "agent": "media-planner",
+ "run": "runs/example-kuka-linear-units",
+ "company": "kuka",
+ "product": "robot-periphery",
+ "mode": "paid",
+ "written": "2026-11-29T23:00:00+01:00",
+ "status": "complete",
+ "headline": "No option meets the €12 per new visitor ceiling at typical: €12.3–14.3 bottom-up, LinkedIn €18.2; Option C is closest.",
+ "report": "runs/example-kuka-linear-units/08-media-plan.md",
+ "evidence": "runs/example-kuka-linear-units/08-media-plan.evidence.json",
+ "inputs": [
+  "06-strategy",
+  "04-market",
+  "07-copy"
+ ],
+ "connections": [
+  {
+   "source": "public research only (no ad account)",
+   "status": "not connected"
+  }
+ ],
+ "summary": [
+  "Bottom-up cost per new visitor: LinkedIn €6.7 / €18.2 / €46.7 (favourable / typical / unfavourable), Google Search €1.6 / €4.4 / €11.7.",
+  "Blended at typical: A €14.3, B €12.8, C €12.3 against the €12 ceiling; none passes at typical, all pass favourable and fail unfavourable.",
+  "Pick: Option C (LinkedIn €19,000, Google €4,000, €7,000 flex gated at day 28, no article); article only with confirmed views of about 20,800 or more.",
+  "Floor met: LinkedIn €339–464 per day, Google €71 per day; LinkedIn guidance $80–150 per day, minimum $10.",
+  "Assumption gap: LinkedIn bottom-up €18.2 vs vendor-derived €6.0; judged on bottom-up. Scale budget €48,000 / €82,900 / €18,000 over 3 months with gates."
+ ],
+ "key_findings": [
+  {
+   "id": "08m-F1",
+   "text": "LinkedIn bottom-up cost per new visitor is €6.7 / €18.2 / €46.7 (CPM €30/48/70, CTR 0.45/0.33/0.25%, new share 1.0/0.8/0.6).",
+   "label": "inferred"
+  },
+  {
+   "id": "08m-F2",
+   "text": "Google Search bottom-up cost per new visitor is €1.6 / €4.4 / €11.7; spend capacity on linear-unit terms is unknown (volume MISSING).",
+   "label": "inferred"
+  },
+  {
+   "id": "08m-F3",
+   "text": "Blended cost per new visitor at typical: A €14.3, B €12.8, C €12.3; none passes €12 at typical.",
+   "label": "inferred"
+  },
+  {
+   "id": "08m-F4",
+   "text": "LinkedIn minimum is $10 per day and $100 lifetime; awareness guidance is $80–150 per day for at least 4 weeks (search summary).",
+   "label": "proxy"
+  },
+  {
+   "id": "08m-F5",
+   "text": "Google Smart Bidding learning can take about 50 conversion events; not applicable to manual CPC (search summary).",
+   "label": "proxy"
+  },
+  {
+   "id": "08m-F6",
+   "text": "The article needs about 20,800 views at 2% click-out to reach €12 per new visitor; newsletter-only effective CPM about €2,650–4,230.",
+   "label": "inferred"
+  },
+  {
+   "id": "08m-F7",
+   "text": "LinkedIn audience size for the target segment is not published; planning range 80,000–300,000, DACH total reported 22.5–27 million with conflicting figures.",
+   "label": "proxy"
+  },
+  {
+   "id": "08m-F8",
+   "text": "Tracks and linear-units segment is light on Google DE ads (Güdel 0, igus 5, Rollon 41); LinkedIn not measured.",
+   "label": "proxy"
+  },
+  {
+   "id": "08m-F9",
+   "text": "LinkedIn bottom-up €18.2 vs vendor-derived €6.0 per new visitor differ by about 3x.",
+   "label": "inferred"
+  }
+ ],
+ "key_numbers": {
+  "linkedin_cost_per_new_visitor": {
+   "low": 6.7,
+   "typical": 18.2,
+   "high": 46.7,
+   "unit": "EUR",
+   "source": "08m-F1",
+   "type": "inferred"
+  },
+  "google_cost_per_new_visitor": {
+   "low": 1.6,
+   "typical": 4.4,
+   "high": 11.7,
+   "unit": "EUR",
+   "source": "08m-F2",
+   "type": "inferred"
+  },
+  "option_a_cost_per_new_visitor_typical": {
+   "value": 14.3,
+   "unit": "EUR",
+   "source": "08m-F3",
+   "type": "inferred"
+  },
+  "option_b_cost_per_new_visitor_typical": {
+   "value": 12.8,
+   "unit": "EUR",
+   "source": "08m-F3",
+   "type": "inferred"
+  },
+  "option_c_cost_per_new_visitor_typical": {
+   "value": 12.3,
+   "unit": "EUR",
+   "source": "08m-F3",
+   "type": "inferred"
+  },
+  "max_cpc_for_ceiling": {
+   "value": 9.6,
+   "unit": "EUR",
+   "source": "ceiling 12 x share 0.8",
+   "type": "inferred"
+  },
+  "article_breakeven_views": {
+   "value": 20800,
+   "unit": "views",
+   "source": "08m-F6",
+   "type": "inferred"
+  }
+ },
+ "decisions": [
+  {
+   "id": "08m-D1",
+   "decision": "Recommend Option C: LinkedIn €19,000, Google €4,000, €7,000 flex released at day 28, no article.",
+   "why": "Lowest typical cost per new visitor (€12.3) and highest upside; tests Google's unknown capacity before committing money to the dearer LinkedIn.",
+   "based_on": [
+    "08m-F1",
+    "08m-F2",
+    "08m-F3"
+   ],
+   "alternatives": [
+    "Option B",
+    "Option A"
+   ]
+  },
+  {
+   "id": "08m-D2",
+   "decision": "Judge options on the bottom-up funnel, with vendor CPC as a labelled cross-check only.",
+   "why": "Learning from the earlier run: top-down vendor figures hid the real driver; here the vendor CPC is 3x below the CPM/CTR route.",
+   "based_on": [
+    "08m-F9"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "08m-D3",
+   "decision": "Book the Automationspraxis article only if confirmed views reach about 20,800; otherwise move €4,500 to LinkedIn.",
+   "why": "Below that its cost per new visitor exceeds €12 and its effective CPM is about 50 to 90 times LinkedIn's.",
+   "based_on": [
+    "08m-F6"
+   ],
+   "alternatives": [
+    "Book at checkpoint 2 default"
+   ]
+  },
+  {
+   "id": "08m-D4",
+   "decision": "Scale in steps of at most 30% per month, released by cost-per-new-visitor, volume, frequency and sales gates.",
+   "why": "Playbook §6 allocation rule; LinkedIn pool saturates near €35,000 per month.",
+   "based_on": [
+    "08m-F7"
+   ],
+   "alternatives": []
+  }
+ ],
+ "data": {
+  "channel": "LinkedIn + Google Search (+ Automationspraxis article only if views confirmed)",
+  "channel_split": [
+   {
+    "option": "A",
+    "channel": "LinkedIn",
+    "budget": 21500,
+    "share": 0.717,
+    "why": "Reaches the role by job title."
+   },
+   {
+    "option": "A",
+    "channel": "Google Search",
+    "budget": 4000,
+    "share": 0.133,
+    "why": "Typed linear-unit demand, few rival ads."
+   },
+   {
+    "option": "A",
+    "channel": "Sponsored article",
+    "budget": 4500,
+    "share": 0.15,
+    "why": "Only with confirmed views; visitors not counted (views MISSING)."
+   },
+   {
+    "option": "B",
+    "channel": "LinkedIn",
+    "budget": 26000,
+    "share": 0.867,
+    "why": "Article money moved to LinkedIn."
+   },
+   {
+    "option": "B",
+    "channel": "Google Search",
+    "budget": 4000,
+    "share": 0.133,
+    "why": "Same slice."
+   },
+   {
+    "option": "C",
+    "channel": "LinkedIn",
+    "budget": 19000,
+    "share": 0.633,
+    "why": "Committed; flex defaults here."
+   },
+   {
+    "option": "C",
+    "channel": "Google Search",
+    "budget": 4000,
+    "share": 0.133,
+    "why": "Committed start."
+   },
+   {
+    "option": "C",
+    "channel": "Flex",
+    "budget": 7000,
+    "share": 0.233,
+    "why": "Released day 28 to Google up to capacity if cost per new visitor <= 12, else LinkedIn."
+   }
+  ],
+  "sponsored_sites": [
+   {
+    "site": "automationspraxis.de (Konradin)",
+    "price": 4500,
+    "price_low": 3000,
+    "currency": "EUR",
+    "reach": null,
+    "reach_basis": "views per article MISSING; newsletter 4,259 recipients",
+    "why": "Trade-media presence before fairs; only if views are confirmed.",
+    "sources": [
+     "S9",
+     "S10"
+    ]
+   }
+  ],
+  "costs": {
+   "linkedin": {
+    "cpm": {
+     "low": 30,
+     "typical": 48,
+     "high": 70,
+     "currency": "EUR",
+     "region": "EMEA proxy, not DACH",
+     "sources": [
+      "S4",
+      "S5"
+     ]
+    },
+    "ctr": {
+     "low": 0.0025,
+     "typical": 0.0033,
+     "high": 0.0045,
+     "region": "EMEA proxy",
+     "sources": [
+      "S4",
+      "S6"
+     ]
+    },
+    "cpc": {
+     "low": 6.7,
+     "typical": 14.5,
+     "high": 28.0,
+     "currency": "EUR",
+     "region": "derived",
+     "sources": [
+      "S4"
+     ]
+    },
+    "new_visitor_share": {
+     "low": 0.6,
+     "typical": 0.8,
+     "high": 1.0,
+     "sources": [
+      "assumption"
+     ]
+    },
+    "cost_per_new_visitor": {
+     "low": 6.7,
+     "typical": 18.2,
+     "high": 46.7,
+     "currency": "EUR",
+     "sources": [
+      "derived"
+     ]
+    }
+   },
+   "google_search": {
+    "cpc": {
+     "low": 1.5,
+     "typical": 3.5,
+     "high": 7.0,
+     "currency": "EUR",
+     "region": "DACH proxy, not industrial",
+     "sources": [
+      "S7",
+      "S8"
+     ]
+    },
+    "ctr": {
+     "low": 0.025,
+     "typical": 0.04,
+     "high": 0.06,
+     "sources": [
+      "assumption"
+     ]
+    },
+    "new_visitor_share": {
+     "low": 0.6,
+     "typical": 0.8,
+     "high": 0.95,
+     "sources": [
+      "assumption"
+     ]
+    },
+    "spend_capacity_56d": {
+     "low": 2000,
+     "typical": 4500,
+     "high": 8000,
+     "currency": "EUR",
+     "sources": [
+      "assumption"
+     ]
+    },
+    "cost_per_new_visitor": {
+     "low": 1.6,
+     "typical": 4.4,
+     "high": 11.7,
+     "currency": "EUR",
+     "sources": [
+      "derived"
+     ]
+    }
+   },
+   "lead_to_mql": {
+    "low": 0.22,
+    "high": 0.3,
+    "sources": [
+     "assumption"
+    ],
+    "note": "information only"
+   }
+  },
+  "ceiling": {
+   "metric": "cost per new visitor",
+   "target": {
+    "low": 6,
+    "high": 12
+   },
+   "max": 12,
+   "currency": "EUR",
+   "source": "06-strategy D6, checkpoint 2",
+   "status": "assumption",
+   "cpm_target": {
+    "low": 30,
+    "high": 60,
+    "max": 70
+   },
+   "implied_max_cpc": 9.6,
+   "expected_p50": {
+    "A": 14.3,
+    "B": 12.8,
+    "C": 12.3,
+    "linkedin": 18.2,
+    "google": 4.4
+   },
+   "passes": false,
+   "pipeline_check": null
+  },
+  "floor": {
+   "min_conversions": 30,
+   "platform_min_daily": {
+    "linkedin_usd": 10,
+    "linkedin_playbook_usd": 50,
+    "linkedin_recommended_usd": [
+     80,
+     150
+    ]
+   },
+   "test_budget": {
+    "low": 30000,
+    "high": 30000
+   },
+   "met": true
+  },
+  "options": [
+   {
+    "id": "A",
+    "label": "Approved mix, article gated",
+    "total": 30000,
+    "daily": 536,
+    "days": 56,
+    "linkedin": 21500,
+    "google": 4000,
+    "article": 4500,
+    "flex": 0,
+    "ab_share": 0.08,
+    "reaches_floor": true,
+    "cost_per_new_visitor": {
+     "low": 5.2,
+     "typical": 14.3,
+     "high": 44.4
+    },
+    "new_visitors": {
+     "low": 675,
+     "typical": 2097,
+     "high": 5758
+    },
+    "passes_ceiling_typical": false,
+    "stop_rules": [
+     "CPM above €70 for 7 days after day 7",
+     "cost per new visitor above €12 rolling 14 days from day 14",
+     "CTR below 0.20% after 10,000 impressions per ad",
+     "frequency above 3 per 7 days",
+     "article only with confirmed views"
+    ],
+    "team_hours_per_week": null,
+    "organic": null
+   },
+   {
+    "id": "B",
+    "label": "No article",
+    "total": 30000,
+    "daily": 536,
+    "days": 56,
+    "linkedin": 26000,
+    "google": 4000,
+    "article": 0,
+    "flex": 0,
+    "ab_share": 0.08,
+    "reaches_floor": true,
+    "cost_per_new_visitor": {
+     "low": 4.7,
+     "typical": 12.8,
+     "high": 38.9
+    },
+    "new_visitors": {
+     "low": 771,
+     "typical": 2344,
+     "high": 6433
+    },
+    "passes_ceiling_typical": false,
+    "stop_rules": [
+     "same as A"
+    ],
+    "team_hours_per_week": null,
+    "organic": null
+   },
+   {
+    "id": "C",
+    "label": "Search-weighted, flex gated (pick)",
+    "total": 30000,
+    "daily": 536,
+    "days": 56,
+    "linkedin": 19000,
+    "google": 4000,
+    "article": 0,
+    "flex": 7000,
+    "flex_release_day": 29,
+    "ab_share": 0.08,
+    "reaches_floor": true,
+    "cost_per_new_visitor": {
+     "low": 3.8,
+     "typical": 12.3,
+     "high": 38.9
+    },
+    "new_visitors": {
+     "low": 771,
+     "typical": 2431,
+     "high": 7883
+    },
+    "passes_ceiling_typical": false,
+    "stop_rules": [
+     "same as A",
+     "flex to Google only while cost per new visitor <= €12 and Google is budget-limited; else LinkedIn",
+     "Google max CPC €6"
+    ],
+    "team_hours_per_week": null,
+    "organic": null
+   }
+  ],
+  "recommended_option": "C",
+  "reach_model": {
+   "formula": "reach = E * (1 - exp(-impressions / E)); E = audience * reachable_share; frequency = impressions / reach",
+   "linkedin_audience_size": {
+    "low": 80000,
+    "typical": 150000,
+    "high": 300000,
+    "source": "assumption; DACH LinkedIn total reported 22.5-27 million (S11, conflicting); segment size and Campaign Manager count MISSING"
+   },
+   "reachable_share": {
+    "low": 0.5,
+    "typical": 0.7,
+    "high": 0.85,
+    "source": "assumption"
+   },
+   "frequency_cap": "3 per member per 7 days",
+   "linkedin_impressions_typical": {
+    "A": 447917,
+    "B": 541667,
+    "C": 531250
+   }
+  },
+  "scale_budget": {
+   "months": 3,
+   "scenarios": [
+    {
+     "id": "hold",
+     "months": [
+      16000,
+      16000,
+      16000
+     ],
+     "total": 48000
+    },
+    {
+     "id": "stepped",
+     "months": [
+      20900,
+      27000,
+      35000
+     ],
+     "total": 82900
+    },
+    {
+     "id": "minimum",
+     "months": [
+      6000,
+      6000,
+      6000
+     ],
+     "total": 18000
+    }
+   ],
+   "gates": [
+    "Blended and scaled-channel cost per new visitor <= €12 over the last 14 days",
+    "At least 1,500 new visitors counted via UTM in the test window",
+    "Frequency below 3 per member per 7 days, else widen audience first",
+    "Google scaled only while limited by budget, not volume (capacity MISSING until measured)",
+    "KUKA confirms brochure and consultation path; sales accepts request quality"
+   ],
+   "capacity": "assumption: LinkedIn reachable pool about 105,000; month 3 needs audience expansion"
+  },
+  "assumption_gaps": [
+   {
+    "channel": "LinkedIn",
+    "bottom_up": 18.2,
+    "top_down": 6.0,
+    "why": "Top-down is EMEA CPC €4.82 ÷ 0.8 new share (mixed B2B, not DACH); bottom-up is DACH-leaning CPM €48 ÷ CTR 0.33%. Judged on bottom-up."
+   }
+  ],
+  "segment_check": {
+   "segment": "Robot tracks and linear units",
+   "google_de": "light (Güdel 0, igus 5, Rollon 41 ads)",
+   "linkedin": "not measured",
+   "sources": [
+    "06-F1"
+   ]
+  },
+  "assumptions": [
+   {
+    "name": "linkedin_cpm_eur",
+    "value": {
+     "low": 30,
+     "typical": 48,
+     "high": 70
+    },
+    "source": "S4, S5"
+   },
+   {
+    "name": "linkedin_ctr",
+    "value": {
+     "low": 0.0025,
+     "typical": 0.0033,
+     "high": 0.0045
+    },
+    "source": "S4, S6"
+   },
+   {
+    "name": "linkedin_new_visitor_share",
+    "value": {
+     "low": 0.6,
+     "typical": 0.8,
+     "high": 1.0
+    },
+    "source": "assumption (UTM + platform data, no GA4)"
+   },
+   {
+    "name": "google_cpc_eur",
+    "value": {
+     "low": 1.5,
+     "typical": 3.5,
+     "high": 7.0
+    },
+    "source": "S7, S8"
+   },
+   {
+    "name": "google_ctr",
+    "value": {
+     "low": 0.025,
+     "typical": 0.04,
+     "high": 0.06
+    },
+    "source": "assumption"
+   },
+   {
+    "name": "google_new_visitor_share",
+    "value": {
+     "low": 0.6,
+     "typical": 0.8,
+     "high": 0.95
+    },
+    "source": "assumption"
+   },
+   {
+    "name": "google_spend_capacity_eur",
+    "value": {
+     "low": 2000,
+     "typical": 4500,
+     "high": 8000
+    },
+    "source": "assumption"
+   },
+   {
+    "name": "linkedin_audience_size",
+    "value": {
+     "low": 80000,
+     "typical": 150000,
+     "high": 300000
+    },
+    "source": "assumption; S11"
+   },
+   {
+    "name": "reachable_share",
+    "value": {
+     "low": 0.5,
+     "typical": 0.7,
+     "high": 0.85
+    },
+    "source": "assumption"
+   },
+   {
+    "name": "article_views",
+    "value": "MISSING",
+    "source": "Konradin to confirm"
+   },
+   {
+    "name": "article_clickout",
+    "value": {
+     "low": 0.01,
+     "typical": 0.02,
+     "high": 0.03
+    },
+    "source": "assumption"
+   }
+  ]
+ },
+ "gaps": [
+  "MISSING: DACH industrial LinkedIn CPM/CTR/CPC; LinkedIn audience count; Google keyword volume, CPC and CTR for linear-unit terms",
+  "MISSING: article views per article and newsletter open rate; visitor-to-consultation rate",
+  "Platform rules read from search summaries, not opened pages",
+  "No option meets the ceiling at typical; levers: lower CPM, higher CTR, more Google capacity, or a higher ceiling"
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "LinkedIn Help: Set a budget, schedule, and bid for your ad set",
+   "url": "https://www.linkedin.com/help/linkedin/answer/1393",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S2",
+   "title": "LinkedIn: Grow brand awareness",
+   "url": "https://business.linkedin.com/marketing-solutions/cx/24/09/customer-success-hub/grow-brand-awareness",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S3",
+   "title": "Google Ads Help: Duration of the learning period",
+   "url": "https://support.google.com/google-ads/answer/13020501",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S4",
+   "title": "Pettauer: European LinkedIn Advertising Benchmarks 2025-2026",
+   "url": "https://pettauer.net/de/linkedin-ads-benchmarks-europa-2025-2026/",
+   "published": "2026-01",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S5",
+   "title": "earlier internal run: benchmarks/channels.md LinkedIn rows (Webtonic, Smarketers)",
+   "url": null,
+   "internal": true,
+   "published": "2026-07-31",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S6",
+   "title": "Refine Labs: B2B paid awareness benchmarks Q1 2026",
+   "url": "https://www.refinelabs.com/article/b2b-paid-awareness-benchmarks-q1-2026",
+   "published": "2026-04-01",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S7",
+   "title": "Bravery Technology: Google Ads Kosten 2026 (DACH)",
+   "url": "https://braverytechnology.com/de/?p=2788",
+   "published": "2026-04-12",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S8",
+   "title": "earlier internal run: benchmarks/channels.md Google Search CPC rows",
+   "url": null,
+   "internal": true,
+   "published": "2025-09-10",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S9",
+   "title": "Konradin Industrie: Content Marketing 2026 (snippet)",
+   "url": "https://media.industrie.de/wp-content/uploads/Content-Marketing-2026_EN_Konradin-Industrie.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S10",
+   "title": "Automationspraxis media kit, HANNOVER MESSE 2026 (snippet)",
+   "url": "https://www.hannovermesse.de/apollo/hannover_messe_2026/obs/Binary/A1518626/ap_2026-mediaen-1-1.pdf",
+   "published": "2026-02-27",
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S11",
+   "title": "Statista: LinkedIn Mitglieder in der DACH-Region (search summary)",
+   "url": "https://de.statista.com/statistik/daten/studie/628657/umfrage/linkedin-mitglieder-in-der-dach-region",
+   "published": null,
+   "accessed": "2026-11-29"
+  },
+  {
+   "id": "S12",
+   "title": "earlier internal run: BASIC thinking newsletter open rates (benchmarks/channels.md)",
+   "url": null,
+   "internal": true,
+   "published": null,
+   "accessed": "2026-11-29"
+  }
+ ]
+}

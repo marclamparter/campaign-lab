@@ -43,7 +43,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     return list.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { o[k] = unnest(r[k]); }); return o; });
   }
   function front() { return rows("front")[0] || {}; }
-  function money(v) { return "€" + Math.round(v).toLocaleString("en-US"); }
+  function money(v) { return Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); }
   function kmoney(v) { return v >= 1000 ? "€" + (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k" : "€" + v; }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fitName(name, val, L, full) {  // shorten a label with "…" until it ends 8px before the value; full text on hover
@@ -97,14 +97,18 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var x = function (i) { return L + (w - L - R) * i / span; };
     var last = days[days.length - 1];
     var sMax = Math.max(last.spend_p90, f.budget_total || 0) * 1.04;
-    var hasM = last.mql_p50 != null, hasP = !!cal.pause_from;  // awareness runs have no MQLs; some runs have no pause
+    // fix D8: the lower panel is MQLs for growth runs, new visitors for awareness runs
+    var mk = last.mql_p50 != null ? "mql" : last.new_visitors_p50 != null ? "new_visitors" : null;
+    var mName = mk === "mql" ? window.labMetric("MQLs") : window.labMetric("new visitors"), mUnit = mk === "mql" ? " MQLs" : " new visitors";
+    var hasM = mk != null, hasP = !!cal.pause_from;  // some runs have no pause
     if (!hasM) sBot = mBot;  // v6: no MQL panel, spend uses the full height
-    var mMax = Math.ceil(Math.max(hasM ? last.mql_p90 : 0, f.mql_floor || 0) * 1.08 / 10) * 10 || 10;
+    var mMax = Math.ceil(Math.max(hasM ? last[mk + "_p90"] : 0, mk === "mql" ? f.mql_floor || 0 : 0) * 1.08 / 10) * 10 || 10;
     var ys = function (v) { return sBot - (sBot - sTop) * v / sMax; };
     var ym = function (v) { return mBot - (mBot - mTop) * v / mMax; };
 
     // points: (calendar position at the end of each live day, value); flat over the pause
-    var pts = [{ i: 0, r: { spend_p10: 0, spend_p50: 0, spend_p90: 0, mql_p10: 0, mql_p50: 0, mql_p90: 0 } }];
+    var zero = { spend_p10: 0, spend_p50: 0, spend_p90: 0 }; if (hasM) { zero[mk + "_p10"] = 0; zero[mk + "_p50"] = 0; zero[mk + "_p90"] = 0; }
+    var pts = [{ i: 0, r: zero }];
     days.forEach(function (r) {
       if (r.day === cal.phase1_days + 1) pts.push({ i: restartIdx, r: pts[pts.length - 1].r });
       pts.push({ i: idxOf(r.day) + 1, r: r });
@@ -114,7 +118,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
       return line(hi, sy) + pts.slice().reverse().map(function (p) { return "L" + x(p.i).toFixed(1) + "," + sy(p.r[lo]).toFixed(1); }).join("") + "Z";
     }
 
-    var s = svgIn(host, w, hgt, "Campaign timeline " + date(start) + " to " + date(end) + ": money spent" + (hasM ? " and MQLs" : "") + ", cumulative, P10 to P90 with P50");
+    var s = svgIn(host, w, hgt, "Campaign timeline " + date(start) + " to " + date(end) + ": money spent" + (hasM ? " and" + mUnit : "") + ", cumulative, P10 to P90 with P50");
     // pause band
     if (hasP) add(s, "rect", { x: x(pauseIdx), y: sTop - 8, width: x(restartIdx) - x(pauseIdx), height: mBot - sTop + 8, fill: C.grid, opacity: .55 });
     if (hasP) add(s, "text", { x: (x(pauseIdx) + x(restartIdx)) / 2, y: mTop + 6, "text-anchor": "middle", fill: C.muted, "font-size": 10.5 }, narrow ? "Pause" : "Holiday pause, no spend");
@@ -128,17 +132,17 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
       add(s, "text", { x: L - 6, y: ym(v) + 3.5, "text-anchor": "end", fill: C.muted, "font-size": 10 }, String(v));
     });
     add(s, "text", { x: 0, y: sTop - 8, fill: C.ink, "font-size": 11, "font-weight": 600 }, "Spent");
-    if (hasM) add(s, "text", { x: 0, y: mTop - 8, fill: C.ink, "font-size": 11, "font-weight": 600 }, window.labMetric("MQLs"));
+    if (hasM) add(s, "text", { x: 0, y: mTop - 8, fill: C.ink, "font-size": 11, "font-weight": 600 }, mName);
     // floor line
-    if (f.mql_floor) {
+    if (f.mql_floor && mk === "mql") {
       add(s, "line", { x1: L, x2: w - R, y1: ym(f.mql_floor), y2: ym(f.mql_floor), stroke: C.ink, "stroke-width": 1, "stroke-dasharray": "3 3" });
       add(s, "text", { x: L + 4, y: ym(f.mql_floor) - 4, fill: C.ink, "font-size": 10.5 }, f.mql_floor + "-MQL floor");
     }
     // bands and P50 lines
     add(s, "path", { d: area("spend_p10", "spend_p90", ys), fill: C.soft, opacity: .7 });
     add(s, "path", { d: line("spend_p50", ys), fill: "none", stroke: C.acc, "stroke-width": 2 });
-    if (hasM) add(s, "path", { d: area("mql_p10", "mql_p90", ym), fill: C.soft, opacity: .7 });
-    if (hasM) add(s, "path", { d: line("mql_p50", ym), fill: "none", stroke: C.acc, "stroke-width": 2 });
+    if (hasM) add(s, "path", { d: area(mk + "_p10", mk + "_p90", ym), fill: C.soft, opacity: .7 });
+    if (hasM) add(s, "path", { d: line(mk + "_p50", ym), fill: "none", stroke: C.acc, "stroke-width": 2 });
     // markers
     (cal.markers || []).forEach(function (m, n) {
       var mx = x(idxOf(m.day) + 1);
@@ -152,9 +156,10 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var far = function (a, b) { return Math.abs(a - b) >= 12; };  // a range label that would sit on the P50 label is left out
     if (!narrow && far(ys(last.spend_p10), ys(last.spend_p50))) add(s, "text", { x: ex, y: ys(last.spend_p10) + 4, fill: C.muted, "font-size": 10.5 }, "P10 " + money(last.spend_p10));
     if (hasM) {
-    add(s, "text", { x: ex, y: ym(last.mql_p50) + 4, fill: C.ink, "font-size": 12.5, "font-weight": 600 }, last.mql_p50 + (narrow ? "" : " MQLs"));
-    if (far(ym(last.mql_p90), ym(last.mql_p50))) add(s, "text", { x: ex, y: ym(last.mql_p90) + 4, fill: C.muted, "font-size": 10.5 }, "P90 " + last.mql_p90);
-    if (far(ym(last.mql_p10), ym(last.mql_p50))) add(s, "text", { x: ex, y: ym(last.mql_p10) + 4, fill: C.muted, "font-size": 10.5 }, "P10 " + last.mql_p10);
+    var p10 = last[mk + "_p10"], p50 = last[mk + "_p50"], p90 = last[mk + "_p90"], n0 = function (v) { return Math.round(v).toLocaleString("en-US"); };
+    add(s, "text", { x: ex, y: ym(p50) + 4, fill: C.ink, "font-size": 12.5, "font-weight": 600 }, n0(p50) + (narrow ? "" : mk === "mql" ? " MQLs" : " visitors"));
+    if (far(ym(p90), ym(p50))) add(s, "text", { x: ex, y: ym(p90) + 4, fill: C.muted, "font-size": 10.5 }, "P90 " + n0(p90));
+    if (far(ym(p10), ym(p50))) add(s, "text", { x: ex, y: ym(p10) + 4, fill: C.muted, "font-size": 10.5 }, "P10 " + n0(p10));
     }
     // x axis: dates
     var tickIdx = narrow ? [0, 14, 28, 42] : [0, 7, 14, 21, 28, 35, 42, 49];
@@ -174,7 +179,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
       var i = Math.max(0, Math.min(span - 1, Math.floor((px - L) / ((w - L - R) / span))));
       var d = new Date(+start + i * DAY), r = byIdx[i], t = tipBox(host);
       if (!r) { t.textContent = date(d) + ": holiday pause, no spend"; }
-      else t.textContent = date(d) + " (live day " + r.day + "): spent " + money(r.spend_p50) + (hasM ? " · MQLs " + r.mql_p50 + " (" + r.mql_p10 + "–" + r.mql_p90 + ")" : "");
+      else t.textContent = date(d) + " (live day " + r.day + "): spent " + money(r.spend_p50) + (hasM ? " · " + mName + " " + r[mk + "_p50"] + " (" + r[mk + "_p10"] + "–" + r[mk + "_p90"] + ")" : "");
       t.hidden = false; guide.setAttribute("x1", x(i + 1)); guide.setAttribute("x2", x(i + 1)); guide.setAttribute("opacity", .6);
       placeTip(host, t, x(i + 1), 0);
     });
@@ -242,8 +247,9 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     }
     d.forEach(function (o, n) {
       var yl = top + n * rh + 11, yb = yl + 12, on = o.chosen === true;
-      add(s, "text", { x: L, y: yl, fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": on ? 600 : 400, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, o.short + (on ? " ✓" : ""));
-      add(s, "text", { x: R, y: yl, "text-anchor": "end", fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": 600, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, money(o.p50) + " · " + o.new_visitors_p50 + " visitors");
+      var name = add(s, "text", { x: L, y: yl, fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": on ? 600 : 400, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, o.short + (on ? " ✓" : ""));
+      var val = add(s, "text", { x: R, y: yl, "text-anchor": "end", fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": 600, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, money(o.p50) + " · " + (o.under_pct == null ? "–" : o.under_pct + "%"));
+      fitName(name, val, L, o.short + (on ? " ✓" : ""));  // fix D4: one line, "…" before the value, full name on hover
       add(s, "rect", { x: x(o.p10), y: yb - 2, width: Math.max(2, x(o.p90) - x(o.p10)), height: 4, rx: 2, fill: on ? C.soft : C.bar });
       var c = add(s, "circle", { cx: x(o.p50), cy: yb, r: 5, fill: on ? C.acc : C.muted, stroke: C.panel, "stroke-width": 2 });
       hoverTip(host, c, o.label + ": cost per new visitor P10 " + money(o.p10) + ", P50 " + money(o.p50) + ", P90 " + money(o.p90) + "; " + o.new_visitors_p50 + " new visitors (P50)");
@@ -324,7 +330,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     return list.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { var v = r[k]; if (typeof v === "string" && /^[\[{]/.test(v)) { try { v = JSON.parse(v); } catch (e) {} } o[k] = v; }); return o; });
   }
   function front() { return rows("front")[0] || {}; }
-  function money(v) { return "€" + Math.round(v).toLocaleString("en-US"); }
+  function money(v) { return Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); }
   function d(s) { var p = s.split("-"); return (+p[2]) + " " + MONTHS[+p[1] - 1]; }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 

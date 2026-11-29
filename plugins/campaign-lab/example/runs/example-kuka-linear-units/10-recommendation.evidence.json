@@ -1,0 +1,82 @@
+{
+ "schema": "campaign-lab/evidence@2",
+ "step": "10-recommendation",
+ "run": "runs/example-kuka-linear-units",
+ "findings": [
+  {
+   "id": "10-F1",
+   "text": "Option C: new visitors 1,683 / 2,552 / 3,901 (P10/P50/P90); cost per new visitor €7.69 / €11.76 / €17.83 derived from simulated spend and new visitors; passes the €12 ceiling at P50 by €0.24.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F1",
+    "08s-F2"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  },
+  {
+   "id": "10-F2",
+   "text": "Option C CPM €35.77 / €48.96 / €66.15, within €30–60 at P50 and under €70 at P90; A and B exceed €70 at P90.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F3"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  },
+  {
+   "id": "10-F3",
+   "text": "LinkedIn reach 97,031 / 102,891 / 104,736 at frequency 2.79 / 3.99 / 6.00, capped by the assumed 105,000-member pool.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F4",
+    "09-F1"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  },
+  {
+   "id": "10-F4",
+   "text": "Google CPC, LinkedIn CPM and LinkedIn CTR move new visitors most; none is measured for DACH industrial.",
+   "label": "simulated",
+   "upstream": [
+    "08s-F5",
+    "08m-F1",
+    "08m-F2"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  },
+  {
+   "id": "10-F5",
+   "text": "A/B hook winner not callable by day 28 (11% of runs), 47% by day 56 on CTR only; fatigue warn band at P50 day 44.",
+   "label": "simulated",
+   "upstream": [
+    "09-F2",
+    "09-F4"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  },
+  {
+   "id": "10-F6",
+   "text": "Break-even cannot be computed: deal value and gross margin MISSING (inputs §9).",
+   "label": "assumption",
+   "upstream": [
+    "08s-F7"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  },
+  {
+   "id": "10-F7",
+   "text": "The €7,000 held to day 28 is modelled as LinkedIn from day 29 with no gate: an approximation.",
+   "label": "simulated",
+   "upstream": [
+    "09-F5"
+   ],
+   "evidence": [],
+   "section": "Expected / risks"
+  }
+ ]
+}

@@ -26,7 +26,7 @@ Worked example: Anthropic, product Claude Design, US first, then UK, copy in Eng
 - **Channel mode:** every run is `paid` (default), `organic` or `mixed`, chosen at Setup (or "let research decide": the strategist picks it at checkpoint 2) and recorded in `state.json` and every step's JSON. Organic and mixed runs follow the organic channel rules in `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md` §6a (cost is time, 6–12 month forecasts, downside scenario); mixed runs plan paid and organic together and show each separately and combined.
 - **Dashboard:** each run is published as a private dashboard (only after the user says yes). A local inbox page lets the user approve, disagree, ask or request changes; stage 2 makes it live.
     - **Run dropdown:** every new run is added automatically to the Run dropdown of the v7 dashboard (`dashboard/v7-publish/`): at wrap-up the coordinator runs `cl-dashboard`, which builds every schema-2 run (`cl-build`), labels it `<n> · <short name>` and runs the overlap test. Picking a run fills the front page and every step pop-up with that run's data (there is no separate lab view). The page's layout, styles and text stay as they are.
-- **Human in the loop:** Setup (checkpoint 0) at the start, then four checkpoints (research, strategy, copy, budget). Everything else runs on its own.
+- **Human in the loop:** Setup (checkpoint 0) at the start, then four checkpoints (research, strategy, copy, budget), each Approve or the user's changes, and one optional rating at the end. Everything else runs on its own; open questions become defaults listed as "to confirm".
 - **Self-improving:** lessons go to `learnings.md`; changes to rules are proposed, never applied automatically.
 - **Copy and data first:** visuals are placeholders until branding is defined.
 - **Out of scope for now:** launching ads or spending money, final visuals, physical trade fairs and events, live CRM or HubSpot integration.
@@ -80,7 +80,7 @@ Project (the working folder, set up by `/campaign-lab:run` on first use, or `/ca
 
 ### Setup (checkpoint 0)
 
-Before any research, four screens: (1) run size (quick ~35 min, 2,000 simulation runs; full ~60 min, 5,000; Other: another number of runs; a company's first run is always full and not asked) and company (the last run's company, or a new one: name and website asked right away; others typed by name); (2) campaign type (lead gen, awareness, traffic, conversion or custom, all equal), mode (paid, organic, mixed or let research decide), duration and launch date (fixed, as soon as possible, or "based on research": the strategist picks from research and says why); (3) product, region and key metrics (suggested for the type, which the user can change; see `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md` §2a, metrics `cl-simulate` can't model are marked "not simulated yet"), then the holidays of the Setup region are checked; (4) budget: total budget and max cost per main result, which replace the inputs file's test budget and target ("let research decide": this run's research decides, never a value carried over from an earlier run). Setup writes the product, region and budget answers into the inputs file. Recorded in `state.json` → `setup`; the strategist plans within it. It is not one of the four checkpoints and is not rated.
+Before any research, five short screens, asked word for word from `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`: (1) run size (quick ~35 min, 2,000 simulation runs; full ~60 min, 5,000; a company's first run is always full and not asked) and company; (2) campaign type (lead gen, awareness, traffic, conversion or custom), mode, duration and launch date; (3) product and region (based on research, international, or the user's own words); (4) key metrics, pre-filled from the campaign type and simulated only; (5) total budget and max cost per main result (and connections, once per company). Holidays of the region are checked after screen 3. Setup writes the product, region and budget answers into the inputs file and is recorded in `state.json` → `setup`; the strategist plans within it. It is not one of the four checkpoints. Nothing else is asked during a run (see v1 fixes, B7).
 
 ### Phase 1 — Research (two waves, no questions asked)
 
@@ -174,7 +174,7 @@ Reuse existing skills where they fit: Anthropic's Marketing plugin and vetted co
 ## Self-learning
 
 - Read `learnings.md` before every run. It is shared across companies: a lesson that holds for only one company names it in its title (e.g. "anthropic: …"), and agents apply it only to that company's runs.
-- At each checkpoint, record the user's rating (1–5) and notes.
+- At each checkpoint, record the user's decision and notes; at the end of a run, one optional rating (1–5).
 - At the end of a run, write new lessons: what happened, why, what should have happened, and the general rule. **Append only**, never rewrite the file.
 - Changes to `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, agent files or skills are **proposed, never applied automatically**. Show the change and wait for approval.
 
@@ -256,3 +256,40 @@ Applied by the `/campaign-lab:run` coordinator.
     - **Full run:** target 60 minutes, two verifier rounds (always run). A company's first run is always full.
 
     The target is never a cut-off: no step stops before it has read its inputs, and quick caps only limit extra research. Elapsed time is kept in `state.json` → `elapsed` and shown at every checkpoint. See `${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`.
+
+## v1 fixes (2026-11-29)
+
+From the first KUKA run. Each fix has a test in `tests/test_v1_fixes.py` (or the test named) that fails if it comes back.
+
+- **B1. Install at user scope.** The README installs the plugin once with `--scope user`, then: make a folder, open Claude Code there, type `/campaign-lab:run`. Why: a project-scope install has to be repeated in every folder.
+- **B2. Plain words never start a run.** "campaign lab" typed without the slash loads `skills/about`, which points to `/campaign-lab:run` and starts nothing; the coordinator stays `disable-model-invocation: true`. Why: a run is long and asks questions; it starts only when the user types the command.
+- **B3. No leftover instructions in questions.** No question says how to use Other ("Your changes (type here): use Other." is gone). Why: the question tool adds Other itself; the line was noise on every screen.
+- **B4. Region: Based on research / International / Other.** No Country or Region option with a follow-up. Why: the user's own words in Other carry the countries; two extra options and a second question added nothing.
+- **B5. Metrics: one screen, pre-filled.** "Use these (recommended)" with the type's metrics, plus Other; the two tick screens are gone. Why: the suggested metrics are right for most runs; ticking eight boxes was the slowest part of Setup.
+- **B6. Checkpoints: Approve + Other only, one optional rating at the end.** Why: Redo and Stop are things the user can type; a rating at every checkpoint was asked four times and often skipped.
+- **B7. Agents decide, users confirm.** Open questions (tracking, VAT, forecasts, manual checks, gating) are never asked mid-run: the agent picks a default, labels it an assumption and lists it in `to_confirm`, shown at the end and on the dashboard. Why: mid-run questions stopped the run for things research or a sensible default can settle.
+- **B8. Campaign type drives the fields.** Awareness and traffic runs use inputs §2b (max cost per new visitor or click, CPM, reach, frequency); they have no MQL fields, MQL gates or §7 merge. `cl-check-step` fails an awareness step that has them. Why: the KUKA awareness run carried MQL targets and cost-per-MQL rows it never used, and the user had to remove them at checkpoint 1.
+- **B9. Cost per new visitor is simulated.** `cl-simulate` 1.5 gives P10/P50/P90 per run and, with a `cost_per_new_visitor` ceiling, the chance under it. Why: it was the awareness run's main target and could only be derived. Test: `tests/test_simulate.py` (`test_awareness_cost_per_new_visitor_is_simulated`).
+- **B10. Files match what was approved.** The monitor writes `09-monitor.json` first; after an approve-with-changes that changes a step file's content, that agent updates its file in a narrow pass before the next step. Why: the monitor ran out of turns with no file, and the strategy file stayed out of date until the verifier flagged it.
+- **C. Two examples.** KUKA (awareness, DACH) ships next to Claude Design (lead gen); the Run dropdown shows "Example · Claude Design (lead gen)" and "Example · KUKA (awareness)". Why: one example showed only the lead-gen shape.
+- **E3. One source for question text.** Setup, checkpoint and rating questions live in `reference/questions.json`; the coordinator asks them word for word and the dashboard draws Setup from it. Why: question text kept drifting between the skill, the lab map and the page.
+- **F1. Only simulated metrics are offered.** A metric marked "not simulated yet" is never in the recommended list; it is offered once the simulator models it. Why: offering a metric the run cannot estimate promised a number that never came.
+- **F2. Asset language is flagged.** The brand auditor marks every offer or page not in the copy language as "to create" (`language_gap`); checkpoint 1 lists them. Why: the KUKA copy offered an English-only brochure to German buyers until the verifier caught it.
+- **F3. The monitor gets research-sized turns on full runs** (50, as the research agents). Why: three options and two channel parts did not fit in 20 turns.
+- **Headline limit is checked in code.** `cl-check-step` fails a headline over 140 characters (output-format.md). Why: five KUKA headlines were over the limit and only the dashboard build warned.
+
+## Dashboard fixes (2026-11-29)
+
+From the first look at the KUKA example's page. The builder (`scripts/build_dashboard.py`) and the page (`dashboard/v7-publish/`) are fixed, never the run files. Tests: `tests/test_dashboard_fixes.py`; the build check runs in `dashboard/v7-publish/overlap.py` after every `cl-dashboard`.
+
+- **D1. The page follows the campaign type.** An awareness page shows reach, new visitors and cost per new visitor; it has no MQL panel in the day-by-day chart, no MQL floor, and its ceiling reads "per new visitor". Why: the KUKA page drew a 30-MQL floor and "0 MQLs" for a campaign with no MQL goal.
+- **D2. Awareness shows the simulated chance under the ceiling** (cl-simulate's `prob_under_ceiling`, KUKA C 52%), in the key metrics and the Confidence field. Why: the page said "none for awareness" although the simulation has it.
+- **D3. Labels and the Recommendation card come from the chosen option.** Channel and format keep only the strategist's channels that the chosen simulated option runs (`08-simulation.json` options[chosen].channel). Why: option C showed "Sponsored articles", which only option A has.
+- **D4. Option labels are one line.** A long name ends in "…" before its value, full name on hover; labels never overlap. The overlap check also runs at 1456×835 and fails when option-chart labels overlap. Why: the KUKA labels ran into each other in a laptop window.
+- **D5. Money under €20 keeps one decimal** (€11.8, not €12). Why: at €12 a €11.76 result looked like it sat on the ceiling instead of under it.
+- **D6. Plugin-mode footer:** "During a run, Claude Code pauses at checkpoints. Reply Approve or type your changes." Why: the old footer still said "choose Other and type it" after checkpoints became Approve + your changes (B6).
+- **D7. Build check: an awareness page never shows "MQL".** The check reads the page's visible text for every awareness run and fails the build on "MQL"; the rail picks a step's first line without MQL on an awareness run. Why: one stray MQL line made the KUKA page read like a lead-gen run.
+- **D8. The awareness day-by-day chart shows new visitors** where lead gen shows MQLs. `cl-simulate --daily` writes cumulative new visitors per day (clicks × the run's new-visitor share; day N matches the summary), and the builder passes them to the chart. Why: the KUKA chart showed spend only, so the awareness result never appeared over time.
+- **D9. Every option row shows its chance under the ceiling, never "· –".** The builder takes it from `08-simulation.json`, else from `raw/08-sim-output.json` ceiling_check; with neither, the build fails. Why: an option the agent left without `prob_under_ceiling` showed a dash although cl-simulate had the number.
+- **D10. A cheaper option needs a reason.** If another option's P50 main result is lower than the pick's, `10-recommendation.json` → `data.cheaper_options` says why the pick still wins (and so does "Why this option"), or the build fails. Why: KUKA option A was €0.02 cheaper at P50 than the pick, and the page did not say why C still won.
+- **D11. No layout shift after load.** Charts get their final size from CSS (the day-by-day chart is a fixed 200px, no longer "fill the free height"), and the page stays hidden (`page-loading`) until its fonts are in and every chart has drawn once, then shows in one frame. The build check fails on any layout shift or size change after the page shows, at every size it tests. Why: the page drew the chart at 277px, then shrank it to 200px as the cards filled in, so the page stretched and jumped back on every load.

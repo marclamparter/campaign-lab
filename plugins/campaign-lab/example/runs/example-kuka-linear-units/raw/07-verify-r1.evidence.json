@@ -1,0 +1,66 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-kuka-linear-units",
+  "written": "2026-11-29T22:00:00+01:00",
+  "findings": [
+    {"id": "07v-F1",
+     "text": "Every brochure offer in the copy is labelled English; KUKA's live page lists only 'KUKA Linear units EN - pdf, 1,1 MB'.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "KUKA Linear units EN - pdf, 1,1 MB", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": ["07-F3", "07v-F1"],
+     "section": "Claim trace, rows 7 and 8"},
+    {"id": "07v-F2",
+     "text": "The brochure gate is not confirmed: no form fields are visible on the page, but the download target is not readable.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Download the product brochure for KUKA linear axis here:", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": ["07-F7"],
+     "section": "Claim trace, row 8"},
+    {"id": "07v-F3",
+     "text": "06 message_why, 06 channel_why and 07 hook_why now attribute the core message to the brand file and state hypotheses or cite sources; the 6 of 11 unscored count matches 02-content.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S12", "quote": "no dated DACH-language 7th-axis selection content from any competitor", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S1", "quote": "Extend what the robot can do: more reach and axes", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["02-F13"],
+     "section": "Claim trace, rows 12 to 14 and 20 to 22"},
+    {"id": "07v-F4",
+     "text": "The landing page has one button (the brochure); the consultation is a text link, as agreed in round 1.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S7", "quote": "CTA button (only button)", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["07-D8"],
+     "section": "Rules check, one CTA per asset"},
+    {"id": "07v-F5",
+     "text": "06 data.offer states 'ungated' as fact; the source is a checkpoint 2 assumption.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S14", "quote": "brochure ungated, no CAD assumed", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-F2"],
+     "section": "Claim trace, row 18"},
+    {"id": "07v-F6",
+     "text": "All copy limits recounted by hand: LinkedIn headline 64, intro 117 and 111, description 65; Google H1 30/30, descriptions max 89 (D4), headlines max 29.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S7", "quote": "Google Search RSA (about €4,000)", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F6"],
+     "section": "Rules check, character limits"},
+    {"id": "07v-F7",
+     "text": "06-strategy.md still names GA4 as the measuring tool (lines 111, 136, 146, 152); no front-page JSON field does.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S16", "quote": "GA4 'new users' on UTM-tagged campaign traffic", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-F1"],
+     "section": "Rules check, measurement basis"}
+  ],
+  "decisions": ["07v-D1", "07v-D2", "07v-D3"]
+}

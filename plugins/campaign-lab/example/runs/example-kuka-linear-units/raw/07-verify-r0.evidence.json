@@ -1,0 +1,92 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-kuka-linear-units",
+  "written": "2026-11-29T21:00:00+01:00",
+  "findings": [
+    {"id": "07v-F1",
+     "text": "The only linear-units brochure listed by KUKA is English; German copy labels it 'Broschüre als PDF'.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "KUKA Linear units EN - pdf, 1,1 MB", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F1"],
+     "section": "Claim trace, rows 8 and 9"},
+    {"id": "07v-F2",
+     "text": "P1, P2 and P5 quotes match KUKA's live pages verbatim; P6 (5 t, 31 m) also matches the linear-units page.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Up to four robots can be operated on a single linear unit.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S3", "quote": "Additional modules for KUKA robots", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S4", "quote": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls für Ihren Roboter.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S4", "quote": "KUKA bietet Zusatzmodule für alle Traglastklassen, für Vollautomation und Mensch-Roboter-Kollaboration.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S2", "quote": "Can be extended up to 31 meters.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["05-F3"],
+     "section": "Claim trace"},
+    {"id": "07v-F3",
+     "text": "'KUKA's own core message' is the brand auditor's grouping, not a KUKA quote; it appears in 06 message_why and 07 hook_why.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S1", "quote": "Extend what the robot can do: more reach and axes", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-D4"],
+     "section": "Claim trace, rows 15 and 18"},
+    {"id": "07v-F4",
+     "text": "The landing page has a main download CTA and a secondary consultation CTA.",
+     "label": "observed",
+     "evidence": [],
+     "upstream": ["07-copy landing.Main CTA", "07-copy landing.Secondary CTA"],
+     "section": "Rules check"},
+    {"id": "07v-F5",
+     "text": "The Automationspraxis media-kit URL returned 404; the Sponsored Article PLUS price is unconfirmed.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S9", "quote": "The server returned HTTP 404 Not Found.", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F7"],
+     "section": "Research spot-check"},
+    {"id": "07v-F6",
+     "text": "Spot-check: HANNOVER MESSE dates 5 to 8 April 2027 confirmed on the organiser's page.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S8", "quote": "05.04.2027 bis 08.04.2027 ab 09:00 bis 18:00 Uhr", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F9"],
+     "section": "Research spot-check"},
+    {"id": "07v-F7",
+     "text": "Spot-check: LinkedIn EMEA CPM €29.23, CPC €4.82 and CTR 0.29 to 0.33% match the benchmark graphic; the source says the ranges are not comparable.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S10", "quote": "Für die Spannen nennt die Grafik weder eine gemeinsame Messperiode noch eine einheitliche Berechnung.", "quote_by": "editorial", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F11"],
+     "section": "Research spot-check"},
+    {"id": "07v-F8",
+     "text": "Spot-check: FANUC H-frame positioner launch dated 26.02.2026.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S11", "quote": "posted 26.02.2026", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["02-F11"],
+     "section": "Research spot-check"},
+    {"id": "07v-F9",
+     "text": "Spot-check: autocomplete for 'linearachse roboter' includes 'kuka' and 'abb'.",
+     "label": "proxy",
+     "evidence": [
+       {"source": "S5", "quote": "kuka roboter linearachse", "quote_by": "buyer", "snippet_unverified": false},
+       {"source": "S5", "quote": "abb roboter linearachse", "quote_by": "buyer", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F2", "06-F3"],
+     "section": "Research spot-check"},
+    {"id": "07v-F10",
+     "text": "The KUKA linear-units page names the models KL 100, KL 250-3, KL 4000 and KL 5000 and says 'a further axis', not '7th axis'.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "you add a further axis to the robot", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07-F4"],
+     "section": "Claim trace, rows 11 and 12"}
+  ],
+  "decisions": ["07v-D1", "07v-D2"]
+}

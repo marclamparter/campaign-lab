@@ -1,0 +1,59 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "run": "runs/example-kuka-linear-units",
+  "written": "2026-11-29T12:00:00+01:00",
+  "findings": [
+    {"id": "01-F1", "text": "KUKA's periphery pages show positioners, linear units, and energy supply systems; end effectors appear on the parent page; safety and cell components are not named.", "label": "observed", "evidence": [
+      {"source": "S1", "quote": "Broad portfolio of standardized and customer-specific positioners", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S2", "quote": "from linear units to end effectors", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Summary"},
+    {"id": "01-F2", "text": "FMI (updated 2026-09-25) names Güdel, KUKA, ABB, FANUC and Yaskawa Motoman as track suppliers; inclusion is not a share ranking.", "label": "observed", "evidence": [
+      {"source": "S4", "quote": "Complete-system differentiation comes from engineering, guarding and controls integration.", "quote_by": "analyst", "snippet_unverified": false}
+    ], "upstream": [], "section": "Method check"},
+    {"id": "01-F3", "text": "Güdel is a dedicated track maker headquartered in Langenthal, Switzerland, with a German subsidiary.", "label": "observed", "evidence": [
+      {"source": "S7", "quote": "Automation solutions at the highest level", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S12", "quote": "Cobomover, a seventh-axis linear track for collaborative robots", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F4", "text": "ABB sells the IRT 710 track motion and IRBP positioners; DACH presence not checked.", "label": "observed", "evidence": [
+      {"source": "S15", "quote": "IRT 710 Track Motion", "quote_by": "vendor", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F5", "text": "Rollon's 7th-axis actuator was recommended for KUKA QuanteK 150 in a 2018 US news item; no DACH entity evidenced.", "label": "observed", "evidence": [
+      {"source": "S14", "quote": "News and events", "quote_by": "vendor", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F6", "text": "igus sells triflex R dress packs with a configurator, CAD library and free samples; KUKA is named only among cobot brands.", "label": "observed", "evidence": [
+      {"source": "S6", "quote": "a multi-axis cable carrier designed for a variety of robotic applications", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F7", "text": "Murrplastik sells R-Tec Box energy-package guides; Tsubaki Kabelschlepp Robotrax is tied to KUKA robots in a trade article.", "label": "observed", "evidence": [
+      {"source": "S16", "quote": "R-Tec Box", "quote_by": "editorial", "snippet_unverified": true},
+      {"source": "S17", "quote": "Robotrax energy guides", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F8", "text": "FANUC sells 1-axis and 2-axis positioners up to 9,000 kg on an Austrian German-language page.", "label": "observed", "evidence": [
+      {"source": "S9", "quote": "Die Kraft, mehr zu tun", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F9", "text": "Yaskawa Motoman sells positioners, tracks and arc-welding cells; Yaskawa Europe has a German-language welding brochure (2017).", "label": "observed", "evidence": [
+      {"source": "S10", "quote": "Built to Perform", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S20", "quote": "Applikationsbroschuere Schweißanlagen&Systeme D 09.2017", "quote_by": "vendor", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F10", "text": "Cloos sells the Qirox all-in-one welding system combining robot, positioner and power source.", "label": "observed", "evidence": [
+      {"source": "S18", "quote": "all in one schweisst zusammen", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F11", "text": "Schunk's GitHub organisation has 18 repositories; most recent update 2026-11-29 (SVH ROS driver, 22 stars); an MCP server for grippers updated 2026-11-17.", "label": "observed", "evidence": [
+      {"source": "S11", "quote": "schunk_mechatronic_gripper_mcp_server", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Community and developer presence"},
+    {"id": "01-F12", "text": "Schmalz sells vacuum grippers and cobot grippers to companies; Zimmer and Schmalz co-developed the MATCH end-of-arm ecosystem.", "label": "observed", "evidence": [
+      {"source": "S8", "quote": "Schmalz – Beyond Gravity", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S19", "quote": "Kooperation von Zimmer und Schmalz", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F13", "text": "MarketsandMarkets (March 2023) names Schunk, Schmalz, Zimmer Group, Tünkers and Destaco as key end-effector players.", "label": "observed", "evidence": [
+      {"source": "S5", "quote": "Published Date: March 2023", "quote_by": "analyst", "snippet_unverified": false}
+    ], "upstream": [], "section": "Method check"},
+    {"id": "01-F14", "text": "ABB, FANUC and Yaskawa compete with KUKA as a whole: robot OEMs selling periphery as part of robot and controller packages.", "label": "inferred", "evidence": [
+      {"source": "S4", "quote": "offer track or external-axis capability as part of broader robot and controller packages", "quote_by": "analyst", "snippet_unverified": false}
+    ], "upstream": [], "section": "Brand-level note"},
+    {"id": "01-F15", "text": "KUKA's energy supply page claims a 10-minute package exchange; no configurator or sample was observed on the page.", "label": "observed", "evidence": [
+      {"source": "S3", "quote": "The best connections for successful robotics.", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Gaps and openings"}
+  ],
+  "decisions": ["01-D1", "01-D2", "01-D3"]
+}

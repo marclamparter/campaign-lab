@@ -1,0 +1,149 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "07-copy",
+  "agent": "copywriter",
+  "run": "runs/example-kuka-linear-units",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "written": "2026-11-29T20:15:00+01:00",
+  "status": "complete",
+  "headline": "German copy for KUKA linear units: hook test reach (P5) vs fit (P1) on LinkedIn and Google, all fields within limits.",
+  "report": "runs/example-kuka-linear-units/07-copy.md",
+  "evidence": "runs/example-kuka-linear-units/07-copy.evidence.json",
+  "inputs": ["06-strategy", "04-market", "03-ads", "05-brand"],
+  "summary": [
+    "A/B on the hook only, same sentence form: A 'Mehr Reichweite … bis zu vier Roboter auf einer Lineareinheit' (P5), B 'Die passende Erweiterung … Zusatzmodule für alle Traglastklassen' (P1).",
+    "LinkedIn single image: intro 117/120, headline 53, description 65 characters; same image, headline, CTA and page for A and B.",
+    "Google RSA on linear-unit terms (~€4,000): pinned H1 A/B (30/30 characters), 9 shared angle-neutral headlines, 4 descriptions (60–83).",
+    "Landing page leads with P5, then P1 and P2; ungated brochure PDF as main CTA, module-advice consultation as secondary (MQL path).",
+    "Automationspraxis headline and teaser drafted, only if views per article are confirmed; UTM scheme given (no GA4).",
+    "Left out: CAD, 'kostenlos', competitor names, P6, '7. Achse' in ad text, outcome claims."
+  ],
+  "key_findings": [
+    {"id": "07-F1", "text": "Hook A rests on P5: up to four robots on one linear unit (current).", "label": "observed"},
+    {"id": "07-F2", "text": "Hook B rests on P1 at module level: Zusatzmodule für alle Traglastklassen (current); not stated per linear unit.", "label": "observed"},
+    {"id": "07-F3", "text": "The brochure is listed only as 'KUKA Linear units EN - pdf, 1,1 MB'; a German version is unknown.", "label": "observed"},
+    {"id": "07-F4", "text": "KUKA's pages say only 'a further axis', never '7th axis'; the term goes in keywords, not ad text.", "label": "observed"},
+    {"id": "07-F5", "text": "Buyers type 'linearachse roboter' (autocomplete names kuka and abb) and 'robot 7th axis'.", "label": "proxy"},
+    {"id": "07-F6", "text": "All LinkedIn fields are within recommended limits; all RSA headlines ≤30 and descriptions ≤90 characters.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "linkedin_intro_chars_a": {"value": 117, "unit": "characters", "source": "07-F6", "type": "inferred"},
+    "linkedin_intro_chars_b": {"value": 120, "unit": "characters", "source": "07-F6", "type": "inferred"},
+    "rsa_headlines_per_ad": {"value": 10, "unit": "headlines", "source": "07-F6", "type": "inferred"},
+    "rsa_descriptions_per_ad": {"value": 4, "unit": "descriptions", "source": "07-F6", "type": "inferred"}
+  },
+  "decisions": [
+    {"id": "07-D1", "decision": "Test the hook only: LinkedIn intro sentence 1 and Google pinned H1 differ; both hooks use the form '<Nutzen> für Ihren KUKA-Roboter: <Beleg>.'", "why": "06-D8 sets the hook as the variable; same sentence form keeps the test fair (user preference from checkpoint 3, 2026-11-20).", "based_on": ["06-D8", "P5", "P1"], "alternatives": ["Headline also varies"]},
+    {"id": "07-D2", "decision": "Shared RSA headlines and descriptions are angle-neutral (keyword, offer, CTA, P2); no reach or payload claim outside H1.", "why": "Otherwise Google mixes both angles into every ad and the pinned H1 test is blurred.", "based_on": ["06-D8"], "alternatives": []},
+    {"id": "07-D3", "decision": "Main CTA 'Lineareinheiten entdecken' to the page; LinkedIn preset button 'Mehr erfahren'.", "why": "Awareness counts new visitors on the page; LinkedIn only allows preset labels.", "based_on": ["06-D5", "06-D1"], "alternatives": ["Herunterladen (direct PDF)"]},
+    {"id": "07-D4", "decision": "Landing page leads with P5, then P1 and P2; the same page for A and B.", "why": "P5 is the strategy's lead message (06-D4); a shared page keeps the click-level test clean.", "based_on": ["06-D4", "P5", "P1", "P2"], "alternatives": ["Neutral headline"]},
+    {"id": "07-D5", "decision": "Keep CAD, 'kostenlos', competitor names, P6 and '7. Achse' out of ad text.", "why": "Checkpoint 2 (no CAD); no source says free; UWG/Swiss UWG; P6 unclear; KUKA says 'a further axis'.", "based_on": ["07-F4", "P6"], "alternatives": []},
+    {"id": "07-D6", "decision": "UTM scheme with utm_content per hook variant and utm_term={keyword} on Google.", "why": "No GA4; cost per new visitor per variant must come from tagged sessions plus platform spend.", "based_on": ["06-D8"], "alternatives": []}
+  ],
+  "data": {
+    "language": "de",
+    "second_language": null,
+    "test_variable": "hook",
+    "hypothesis": "Among DACH production and automation engineers, A (reach, P5) gets a lower cost per new visitor than B (fit, P1) on LinkedIn and on Google Search, each judged within its channel; CTR breaks ties.",
+    "variants": [
+      {"id": "A", "fields": {"intro": "Mehr Reichweite für Ihren KUKA-Roboter: bis zu vier Roboter auf einer Lineareinheit. Jetzt Lineareinheiten entdecken.", "headline": "KUKA Lineareinheiten: Übersicht und Broschüre als PDF", "description": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls.", "cta": "Mehr erfahren", "google_h1": "Bis 4 Roboter je Lineareinheit"}, "fields_second": null, "char_counts": {"intro": 117, "headline": 53, "description": 65, "google_h1": 30}},
+      {"id": "B", "fields": {"intro": "Die passende Erweiterung für Ihren KUKA-Roboter: Zusatzmodule für alle Traglastklassen. Jetzt Lineareinheiten entdecken.", "headline": "KUKA Lineareinheiten: Übersicht und Broschüre als PDF", "description": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls.", "cta": "Mehr erfahren", "google_h1": "Module für jede Traglastklasse"}, "fields_second": null, "char_counts": {"intro": 120, "headline": 53, "description": 65, "google_h1": 30}}
+    ],
+    "landing": {"headline": "Mehr Reichweite für Ihren KUKA-Roboter", "offer": "Broschüre Lineareinheiten, PDF, 1,1 MB, ungated", "cta": "Broschüre als PDF laden", "secondary_cta": "Beratung anfragen", "form_fields": ["Name", "Unternehmen", "Geschäftliche E-Mail", "Land", "Ihre Anfrage (optional)"]},
+    "claims": [
+      {"text": "Bis zu vier Roboter auf einer Lineareinheit", "where": "A.intro, google_A.H1, landing.sub, landing.benefit1, article.teaser", "source": "P5"},
+      {"text": "Mehr Reichweite", "where": "A.intro, landing.headline, article.headline", "source": "P5"},
+      {"text": "Zusatzmodule für alle Traglastklassen", "where": "B.intro, google_B.H1, landing.sub, landing.benefit2", "source": "P1"},
+      {"text": "passende Erweiterung für Ihren KUKA-Roboter", "where": "B.intro", "source": "P1"},
+      {"text": "für Vollautomation und Mensch-Roboter-Kollaboration", "where": "google.D3, landing.benefit2", "source": "P1"},
+      {"text": "Zusatzmodule / Lineareinheiten für KUKA-Roboter", "where": "google.H3, google.H5, google.D1", "source": "P1"},
+      {"text": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls", "where": "A/B.description, google.D2, google.H8, landing.benefit3, landing.secondary_cta", "source": "P2"},
+      {"text": "Broschüre als PDF (1,1 MB)", "where": "A/B.headline, google.H7, google.H10, google.D4, landing.offer", "source": "S2"},
+      {"text": "weitere Achse", "where": "landing.outcome, article.teaser", "source": "S2"},
+      {"text": "Baureihen KL 100, KL 250-3, KL 4000, KL 5000", "where": "landing.proof", "source": "S2"},
+      {"text": "Broschüre ohne Formular", "where": "landing.after_click", "source": "assumption (checkpoint 2)"}
+    ],
+    "needs": [
+      "[NEED: German version of the linear-units brochure; only EN listed]",
+      "[NEED: German linear-units page URL for final URLs and UTMs]",
+      "[NEED: KUKA sets the brochure ungated (checkpoint 2)]",
+      "[NEED: analytics tool that reads UTMs and counts new visitors (no GA4)]",
+      "[NEED: German LinkedIn CTA preset labels]",
+      "[NEED: legal review of consent line, privacy URL, article label]",
+      "[NEED: article body facts from KUKA; Konradin views per article; image spec]",
+      "[NEED: KUKA follow-up text after the consultation form]",
+      "[NEED: image rights for VISUAL 1–3]",
+      "to create: hero and benefit copy on the existing German linear-units page"
+    ],
+    "round": 1,
+    "utm": {"campaign": "kuka_lineareinheiten_awareness_dach_2027", "linkedin": "utm_source=linkedin&utm_medium=paid_social&utm_content=hook_a_reichweite|hook_b_traglast", "google": "utm_source=google&utm_medium=cpc&utm_content=hook_a_reichweite|hook_b_traglast&utm_term={keyword}", "article": "utm_source=automationspraxis&utm_medium=sponsored_article|newsletter&utm_content=artikel|newsletter_teaser"},
+    "hook_why": {"text": "Engineers who plan robot cells meet the robot's reach first, and KUKA's own line message is more reach with linear units, with a concrete number in P5; B tests whether fit across payload classes (P1) brings new visitors more cheaply.", "based_on": ["06-D4", "06-D8", "P5", "P1"]},
+    "cta_why": {"text": "Awareness is judged on new visitors, so the CTA 'Lineareinheiten entdecken' sends people to the page rather than a form; the ungated brochure gives them a reason to stay and the consultation is the MQL path.", "based_on": ["06-D5", "06-D1", "P2"]},
+    "copy": {
+      "format": "LinkedIn single image ad + Google Search RSA + landing page + sponsored article",
+      "lead": "A",
+      "pieces": [
+        {"id": "A", "name": "LinkedIn variant A (reach)", "fields": [
+          {"label": "Headline", "main": "KUKA Lineareinheiten: Übersicht und Broschüre als PDF", "second": null},
+          {"label": "Intro text", "main": "Mehr Reichweite für Ihren KUKA-Roboter: bis zu vier Roboter auf einer Lineareinheit. Jetzt Lineareinheiten entdecken.", "second": null},
+          {"label": "Description", "main": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls.", "second": null},
+          {"label": "CTA button", "main": "Mehr erfahren", "second": null}]},
+        {"id": "B", "name": "LinkedIn variant B (fit)", "fields": [
+          {"label": "Headline", "main": "KUKA Lineareinheiten: Übersicht und Broschüre als PDF", "second": null},
+          {"label": "Intro text", "main": "Die passende Erweiterung für Ihren KUKA-Roboter: Zusatzmodule für alle Traglastklassen. Jetzt Lineareinheiten entdecken.", "second": null},
+          {"label": "Description", "main": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls.", "second": null},
+          {"label": "CTA button", "main": "Mehr erfahren", "second": null}]},
+        {"id": "google_A", "name": "Google RSA A: pinned headline 1", "fields": [
+          {"label": "Headline 1 (pinned)", "main": "Bis 4 Roboter je Lineareinheit", "second": null}]},
+        {"id": "google_B", "name": "Google RSA B: pinned headline 1", "fields": [
+          {"label": "Headline 1 (pinned)", "main": "Module für jede Traglastklasse", "second": null}]},
+        {"id": "google_shared", "name": "Google RSA: shared headlines and descriptions", "fields": [
+          {"label": "Headlines", "main": "KUKA Lineareinheiten\nLinearachse für KUKA-Roboter\nRoboter-Verfahrachse von KUKA\nZusatzmodule für KUKA-Roboter\nLineareinheiten im Überblick\nBroschüre als PDF\nBeratung zur Modulauswahl\nLineareinheiten entdecken\nJetzt Broschüre ansehen", "second": null},
+          {"label": "Descriptions", "main": "KUKA Lineareinheiten als Zusatzmodul für Ihren KUKA-Roboter.\nWir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls für Ihren Roboter.\nZusatzmodule für Vollautomation und Mensch-Roboter-Kollaboration. Jetzt entdecken.\nSehen Sie sich die KUKA Lineareinheiten an und laden Sie die Broschüre als PDF.", "second": null},
+          {"label": "Display path", "main": "Lineareinheiten\nBroschüre", "second": null}]},
+        {"id": "keywords", "name": "Google keywords (phrase match)", "fields": [
+          {"label": "Keywords", "main": "linearachse roboter\nroboter linearachse\n7. achse roboter\nroboter siebte achse\nroboter verfahrachse\nlineareinheit roboter\nkuka lineareinheit\nkuka linearachse\nrobot 7th axis", "second": null},
+          {"label": "Negative keywords", "main": "gebraucht\nselber bauen\ndiy\n3d drucker\ncnc fräse\nschrittmotor\narduino\njob\nstellenangebot\nausbildung", "second": null}]},
+        {"id": "landing", "name": "Landing page (German linear-units page)", "fields": [
+          {"label": "Headline", "main": "Mehr Reichweite für Ihren KUKA-Roboter", "second": null},
+          {"label": "Subheadline", "main": "Bis zu vier Roboter lassen sich auf einer einzigen Lineareinheit betreiben. Dazu bietet KUKA Zusatzmodule für alle Traglastklassen.", "second": null},
+          {"label": "Problem", "main": "Ihre Roboterzelle braucht mehr Arbeitsweg, als der Roboter allein abdeckt?", "second": null},
+          {"label": "Outcome", "main": "Eine KUKA Lineareinheit ergänzt Ihren Roboter um eine weitere Achse.", "second": null},
+          {"label": "Benefits", "main": "Bis zu vier Roboter auf einer Lineareinheit\nZusatzmodule für alle Traglastklassen, für Vollautomation und Mensch-Roboter-Kollaboration\nBeratung bei der Auswahl des richtigen Zusatzmoduls für Ihren Roboter", "second": null},
+          {"label": "Proof", "main": "Baureihen KL 100, KL 250-3, KL 4000 und KL 5000", "second": null},
+          {"label": "Main CTA", "main": "Broschüre als PDF laden", "second": null},
+          {"label": "After the click", "main": "Die Broschüre öffnet sich direkt als PDF. Sie müssen dafür kein Formular ausfüllen.", "second": null},
+          {"label": "Secondary CTA", "main": "Wir beraten Sie gerne bei der Auswahl des richtigen Zusatzmoduls für Ihren Roboter.\nBeratung anfragen", "second": null},
+          {"label": "After the form", "main": "Nach dem Absenden meldet sich KUKA zu Ihrer Anfrage.", "second": null},
+          {"label": "Form fields", "main": "Name\nUnternehmen\nGeschäftliche E-Mail\nLand\nIhre Anfrage (optional)", "second": null},
+          {"label": "Consent", "main": "Ich bin einverstanden, dass KUKA meine Angaben zur Bearbeitung meiner Anfrage verarbeitet. Die Einwilligung kann ich jederzeit widerrufen. Details in der Datenschutzerklärung.", "second": null}]},
+        {"id": "article", "name": "Automationspraxis sponsored article (only if views per article confirmed)", "fields": [
+          {"label": "Headline", "main": "Mehr Reichweite in der Roboterzelle: So wählen Sie die passende Lineareinheit", "second": null},
+          {"label": "Teaser", "main": "Begrenzt die Reichweite des Roboters Ihre Zelle, kann eine Lineareinheit eine weitere Achse ergänzen. Bis zu vier Roboter lassen sich auf einer KUKA Lineareinheit betreiben. Der Beitrag zeigt, welche Fragen Sie vor der Auswahl klären sollten.", "second": null},
+          {"label": "Newsletter teaser", "main": "Lineareinheit für die Roboterzelle: Worauf es bei der Auswahl ankommt", "second": null}]},
+        {"id": "cta", "name": "CTA buttons", "fields": [
+          {"label": "Main CTA", "main": "Lineareinheiten entdecken", "second": null},
+          {"label": "Options", "main": "Lineareinheiten ansehen\nZu den Lineareinheiten", "second": null}]}
+      ]
+    }
+  },
+  "gaps": [
+    "[NEED: German brochure version; German linear-units URL; brochure ungated by KUKA]",
+    "[NEED: analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
+    "[NEED: legal review of consent, privacy URL, article label; article body facts; Konradin views and image spec; photo rights]",
+    "MISSING: keyword search volumes (04-F4)",
+    "Brand quotes read via a summarising fetch: re-check P1, P2, P5 on live pages",
+    "Idea bank empty (first KUKA run); no banked hooks considered"
+  ],
+  "sources": [
+    {"id": "S1", "title": "KUKA brand file (companies/kuka/brand.md)", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"},
+    {"id": "S2", "title": "KUKA, Linear units", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/linear-units", "published": null, "accessed": "2026-11-29"},
+    {"id": "S3", "title": "KUKA, Robot periphery (en-de)", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery", "published": null, "accessed": "2026-11-29"},
+    {"id": "S4", "title": "KUKA, Roboterperipherie (de-de)", "url": "https://www.kuka.com/de-de/produkte-leistungen/robotersysteme/roboterperipherie", "published": null, "accessed": "2026-11-29"},
+    {"id": "S5", "title": "Google autocomplete, hl=de gl=de", "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=de&q=roboter%20greifer", "published": null, "accessed": "2026-11-29"},
+    {"id": "S6", "title": "Konradin Industrie: Content Marketing 2026 (snippet)", "url": "https://media.industrie.de/wp-content/uploads/Content-Marketing-2026_EN_Konradin-Industrie.pdf", "published": "2026-03-31", "accessed": "2026-11-29"},
+    {"id": "S7", "title": "KUKA inputs file (companies/kuka/inputs.md)", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"}
+  ]
+}

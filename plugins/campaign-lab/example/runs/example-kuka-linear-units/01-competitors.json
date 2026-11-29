@@ -1,0 +1,128 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "01-competitors",
+  "agent": "competitor-scout",
+  "run": "runs/example-kuka-linear-units",
+  "company": "kuka",
+  "product": "robot-periphery",
+  "mode": "paid",
+  "written": "2026-11-29T12:00:00+01:00",
+  "status": "partial",
+  "headline": "4 segments, 14 shortlist entries (11 companies) for KUKA Robot periphery in DACH; social and ads not measured.",
+  "report": "runs/example-kuka-linear-units/01-competitors.md",
+  "evidence": "runs/example-kuka-linear-units/01-competitors.evidence.json",
+  "inputs": [],
+  "summary": [
+    "KUKA's line on kuka.com: positioners, linear units, energy supply systems; end effectors named on the parent page only.",
+    "Four proposed segments: tracks and linear units, positioners, energy supply and dress packs, end effectors and grippers.",
+    "Cross-check: Future Market Insights (updated 2026-09-25) for tracks; MarketsandMarkets (March 2023) for grippers; none for positioners or dress packs.",
+    "Brand level: ABB, FANUC and Yaskawa compete with KUKA as robot OEMs that also sell periphery.",
+    "Only Schunk shows visible developer activity (GitHub, updated 2026-11-29).",
+    "Not measured: social channels and ads; many competitor pages blocked fetches, so some facts are snippets."
+  ],
+  "key_findings": [
+    {"id": "01-F1", "text": "KUKA's periphery pages show positioners, linear units, and energy supply systems; end effectors appear on the parent page; safety and cell components are not named.", "label": "observed"},
+    {"id": "01-F2", "text": "FMI (updated 2026-09-25) names Güdel, KUKA, ABB, FANUC and Yaskawa Motoman as track suppliers.", "label": "observed"},
+    {"id": "01-F3", "text": "Güdel is a Swiss dedicated track maker with a German subsidiary and a cobot track.", "label": "observed"},
+    {"id": "01-F6", "text": "igus sells triflex R dress packs with configurator, CAD library and free samples.", "label": "observed"},
+    {"id": "01-F8", "text": "FANUC sells 500 to 9,000 kg positioners on an Austrian German-language page.", "label": "observed"},
+    {"id": "01-F11", "text": "Schunk's GitHub organisation has 18 repositories, updated through 2026-11-29, including an MCP server for grippers.", "label": "observed"},
+    {"id": "01-F14", "text": "ABB, FANUC and Yaskawa compete with KUKA as a whole: robot OEMs selling periphery as part of packages.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "segments": {"value": 4, "unit": "segments", "source": "S1", "type": "inferred"},
+    "shortlist_entries": {"value": 14, "unit": "entries", "source": "S1", "type": "inferred"},
+    "schunk_github_repos": {"value": 18, "unit": "repositories", "source": "S11", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "01-D1", "decision": "Propose four segments, one per KUKA periphery sub-line; leave out 3D stereo cameras (ruled out of scope by the user), safety and cell components.", "why": "The four match what kuka.com shows; cameras are out of scope and safety and cell components are not named.", "based_on": ["01-F1", "S1", "S2"], "alternatives": ["One segment per application (welding, palletising)"]},
+    {"id": "01-D2", "decision": "List ABB and igus in two segments each, as separate entries.", "why": "Both sell in two sub-lines with different buyers and different evidence.", "based_on": ["01-F3", "01-F6", "S6", "S15"], "alternatives": []},
+    {"id": "01-D3", "decision": "Use FMI as the cross-check source, plus MarketsandMarkets for grippers only.", "why": "FMI is recent but covers tracks only; a second dated analyst source was needed for grippers.", "based_on": ["01-F2", "S4", "S5"], "alternatives": []}
+  ],
+  "data": {
+    "segments": [
+      {"product": "robot-periphery", "segment": "Robot tracks and linear units (7th axis)", "description": "Floor, overhead or wall tracks that add an axis to a robot", "label": "inferred", "competitors": ["Güdel", "ABB", "Rollon", "igus"]},
+      {"product": "robot-periphery", "segment": "Robot positioners", "description": "Servo positioners that move the workpiece, synchronised with the robot, mainly for arc welding", "label": "inferred", "competitors": ["Yaskawa", "FANUC", "ABB", "Cloos"]},
+      {"product": "robot-periphery", "segment": "Robot energy supply and dress packs", "description": "Cable and hose packages that carry power, media and data to the tool", "label": "inferred", "competitors": ["igus", "Murrplastik", "Tsubaki Kabelschlepp"]},
+      {"product": "robot-periphery", "segment": "End effectors and grippers", "description": "Grippers and vacuum tools on the robot flange", "label": "inferred", "competitors": ["Schunk", "Zimmer Group", "Schmalz"]}
+    ],
+    "competitors": [
+      {"rank": 1, "name": "Güdel", "url": "https://gudel.com", "competes_with": "robot-periphery", "segment": "Robot tracks and linear units (7th axis)", "why_same_buyer": "Dedicated track maker for every robot brand, same integrator buyer; Swiss HQ and German subsidiary.", "markets": ["CH", "DE"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "2025 Cobomover trade coverage (snippet, unverified)", "shared": ["not measured"], "owned": ["website", "product news", "DE microsite"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Automation solutions at the highest level", "sources": ["S7", "S12", "S24"]},
+      {"rank": 2, "name": "ABB", "url": "https://new.abb.com/products/robotics", "competes_with": "robot-periphery", "segment": "Robot tracks and linear units (7th axis)", "why_same_buyer": "Robot OEM selling a track (IRT 710) for its own robots as KUKA does; DACH presence not checked.", "markets": [], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["product pages", "PDF library"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Modular track motion for different market needs (snippet)", "sources": ["S4", "S15"]},
+      {"rank": 3, "name": "Rollon", "url": "https://www.rollon.com", "competes_with": "robot-periphery", "segment": "Robot tracks and linear units (7th axis)", "why_same_buyer": "Sells a 7th-axis system; named for KUKA QuanteK 150 in a 2018 US item; no DACH entity evidenced.", "markets": [], "main_channels": ["Earned", "Owned"], "peso": {"paid": "unknown", "earned": "German trade-press articles, undated (snippet)", "shared": ["not measured"], "owned": ["blog", "product pages"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "High-load linear actuator systems for robots (snippet)", "sources": ["S13", "S14"]},
+      {"rank": 4, "name": "igus", "url": "https://www.igus.com", "competes_with": "robot-periphery", "segment": "Robot tracks and linear units (7th axis)", "why_same_buyer": "Sells a 7th axis with e-chain and cables for UR cobots; weaker fit for heavy KUKA robots.", "markets": ["DE"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["configurators", "CAD library"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "7th axis from one source (snippet)", "sources": ["S13"]},
+      {"rank": 1, "name": "Yaskawa", "url": "https://www.motoman.com/en-us/products/peripherals/positioners", "competes_with": "robot-periphery", "segment": "Robot positioners", "why_same_buyer": "Full positioner range plus tracks and arc-welding cells; German-language brochure from Yaskawa Europe (2017).", "markets": ["DE"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["product pages", "brochures"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Built to Perform", "sources": ["S10", "S20"]},
+      {"rank": 2, "name": "FANUC", "url": "https://www.FANUC.eu/at/de/roboter/zubeh%c3%b6r/bewegung/positionierer", "competes_with": "robot-periphery", "segment": "Robot positioners", "why_same_buyer": "Austrian German-language page sells 500 to 9,000 kg positioners for welding; Europe H-frame launch 2026-02-26 (corrected; 2026-04-11 is a later pickup article).", "markets": ["AT"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "H-frame launch 2026-02-26 (corrected; pickup article 2026-04-11, snippet, unverified)", "shared": ["not measured"], "owned": ["country pages"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Die Kraft, mehr zu tun", "sources": ["S9", "S22"]},
+      {"rank": 3, "name": "ABB", "url": "https://new.abb.com/products/robotics", "competes_with": "robot-periphery", "segment": "Robot positioners", "why_same_buyer": "OEM IRBP positioners coordinated with the robot, 250 to 750 kg for the R-type; DACH presence not checked.", "markets": [], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["product pages", "PDF library"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Positioners fully coordinated with the robot (snippet)", "sources": ["S15"]},
+      {"rank": 4, "name": "Cloos", "url": "https://www.cloos.de", "competes_with": "robot-periphery", "segment": "Robot positioners", "why_same_buyer": "German welding-systems maker (Haiger) selling robot, positioner and power source as one system.", "markets": ["DE"], "main_channels": ["Earned"], "peso": {"paid": "unknown", "earned": "Qirox trade article, undated (snippet)", "shared": ["not measured"], "owned": ["not checked"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "All-in-one welding system (snippet)", "sources": ["S18"]},
+      {"rank": 1, "name": "igus", "url": "https://www.igus.com/robot-dress-pack", "competes_with": "robot-periphery", "segment": "Robot energy supply and dress packs", "why_same_buyer": "Sells triflex R dress packs to the same automation teams, with configurator, CAD and free samples.", "markets": ["DE"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not measured"], "owned": ["configurator", "CAD library", "free samples", "catalog 2025"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "multi-axis cable carrier designed for a variety of robotic applications", "sources": ["S6"]},
+      {"rank": 2, "name": "Murrplastik", "url": "https://www.murrplastik.de", "competes_with": "robot-periphery", "segment": "Robot energy supply and dress packs", "why_same_buyer": "German maker of energy-package guides for axis 3 to 6; no KUKA-specific claim.", "markets": ["DE"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "R-Tec Box news, undated (snippet)", "shared": ["not measured"], "owned": ["dresspack configurator (snippet)"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Length-compensating energy supply for robots (snippet)", "sources": ["S16"]},
+      {"rank": 3, "name": "Tsubaki Kabelschlepp", "url": "https://www.kabelschlepp.de", "competes_with": "robot-periphery", "segment": "Robot energy supply and dress packs", "why_same_buyer": "Trade article ties Robotrax energy guides to KUKA industrial robots.", "markets": ["DE"], "main_channels": ["Earned"], "peso": {"paid": "unknown", "earned": "Robotrax trade article, undated (snippet)", "shared": ["not measured"], "owned": ["not checked"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Maximum freedom of movement for robots (snippet)", "sources": ["S17"]},
+      {"rank": 1, "name": "Schunk", "url": "https://schunk.com", "competes_with": "robot-periphery", "segment": "End effectors and grippers", "why_same_buyer": "Gripper maker with ROS2 drivers for robots and cobots, same cell designer.", "markets": ["DE"], "main_channels": ["Owned", "Community"], "peso": {"paid": "unknown", "earned": "ROS strategy item, undated (snippet)", "shared": ["not measured"], "owned": ["website", "GitHub"]}, "community": {"github": "SCHUNK-SE-Co-KG: 18 repos, 22 followers, updated 2026-11-29", "huggingface": "not checked"}, "positioning": "Gripping, workholding and automation; open-source push", "sources": ["S5", "S11", "S21"]},
+      {"rank": 2, "name": "Zimmer Group", "url": "https://www.zimmer-group.com", "competes_with": "robot-periphery", "segment": "End effectors and grippers", "why_same_buyer": "Gripper maker; co-developed the MATCH end-of-arm ecosystem with Schmalz.", "markets": ["DE"], "main_channels": ["Earned"], "peso": {"paid": "unknown", "earned": "gripper sizes and MATCH coverage, undated (snippet)", "shared": ["not measured"], "owned": ["site fetch blocked"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Modular end-of-arm ecosystem (snippet)", "sources": ["S5", "S19"]},
+      {"rank": 3, "name": "Schmalz", "url": "https://www.schmalz.com", "competes_with": "robot-periphery", "segment": "End effectors and grippers", "why_same_buyer": "Vacuum end-of-arm tools and cobot grippers sold to manufacturing companies only.", "markets": ["DE"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "cobot gripper and MATCH coverage, undated (snippet)", "shared": ["not measured"], "owned": ["product pages", "success stories"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Schmalz – Beyond Gravity", "sources": ["S5", "S8", "S19"]}
+    ],
+    "brand_note": "ABB, FANUC and Yaskawa compete with KUKA as a whole: robot OEMs that sell tracks and positioners as part of robot and controller packages (FMI, FANUC and Yaskawa pages). Güdel is both a KUKA track partner (title only) and a rival in tracks.",
+    "cross_check": {
+      "source": "Future Market Insights, Industrial Robot Linear Track Systems Market, key players (tracks only); MarketsandMarkets Robot End Effector Companies, March 2023 (grippers)",
+      "url": "https://www.futuremarketinsights.com/reports/industrial-robot-linear-track-systems-market/companies",
+      "date": "2026-09-25",
+      "names": [
+        {"name": "Güdel", "decision": "keep", "reason": "Own evidence: Swiss HQ, German subsidiary, track range", "added": false},
+        {"name": "ABB", "decision": "keep", "reason": "Own evidence: IRT 710 and IRBP pages", "added": false},
+        {"name": "FANUC", "decision": "keep", "reason": "Positioners only; own evidence is an Austrian positioner page", "added": false},
+        {"name": "Yaskawa Motoman", "decision": "keep", "reason": "Positioners; own evidence is the Motoman positioner page", "added": false},
+        {"name": "Comau", "decision": "skip", "reason": "No own evidence of a DACH offer in this line", "added": false},
+        {"name": "Rollon", "decision": "keep", "reason": "Own evidence: trade press and a KUKA mention", "added": false},
+        {"name": "igus", "decision": "keep", "reason": "Own evidence: dress packs page", "added": false},
+        {"name": "Thomson Industries", "decision": "skip", "reason": "Component supplier to track builders, no DACH evidence", "added": false},
+        {"name": "Kawasaki Robotics", "decision": "skip", "reason": "Tracks inside integrated cells, no own evidence", "added": false},
+        {"name": "Schunk", "decision": "keep", "reason": "From MarketsandMarkets; own evidence: GitHub", "added": false},
+        {"name": "Schmalz", "decision": "keep", "reason": "From MarketsandMarkets; own evidence: homepage", "added": false},
+        {"name": "Zimmer Group", "decision": "keep", "reason": "From MarketsandMarkets; own evidence: trade coverage (snippet)", "added": false},
+        {"name": "Tünkers", "decision": "skip", "reason": "No own evidence of the same buyer in DACH", "added": false},
+        {"name": "Destaco", "decision": "skip", "reason": "No own evidence of the same buyer in DACH", "added": false}
+      ]
+    },
+    "also_seen": ["ABB hose packages", "Festo", "OnRobot", "Robotiq", "Fronius", "Pemamek", "Promotech", "Comau", "Kawasaki Robotics", "Thomson Industries"],
+    "gaps_openings": [
+      "Tracks: Güdel pitches a cobot track; KUKA's periphery page names no buyer or application.",
+      "Dress packs: igus offers configurator, CAD and free samples; none observed on KUKA's energy supply page.",
+      "Positioners: FANUC and Yaskawa target arc welding explicitly; KUKA's page names no welding audience.",
+      "Grippers: only Schunk shows visible developer activity."
+    ]
+  },
+  "gaps": [
+    "MISSING: shared-channel activity for every competitor (not measured)",
+    "MISSING: ad evidence (step 3)",
+    "MISSING: independent overview for positioners and dress packs",
+    "MISSING: DACH presence for ABB, Rollon, Tsubaki Kabelschlepp; igus HQ inferred",
+    "Several fetches blocked (403, 404, 410, timeout); some facts are search snippets, unverified",
+    "MISSING: KUKA safety and cell components and gripper sub-pages not found on kuka.com"
+  ],
+  "sources": [
+    {"id": "S1", "title": "KUKA, Robot periphery", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery", "published": null, "accessed": "2026-11-29"},
+    {"id": "S2", "title": "KUKA, Robot systems", "url": "https://www.kuka.com/en-de/products/robot-systems", "published": null, "accessed": "2026-11-29"},
+    {"id": "S3", "title": "KUKA, Energy supply systems", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery/energy-supply-systems", "published": null, "accessed": "2026-11-29"},
+    {"id": "S4", "title": "Future Market Insights, Industrial Robot Linear Track Systems, key players", "url": "https://www.futuremarketinsights.com/reports/industrial-robot-linear-track-systems-market/companies", "published": "2026-09-25", "accessed": "2026-11-29"},
+    {"id": "S5", "title": "MarketsandMarkets, Robot End Effector Companies", "url": "https://www.marketsandmarkets.com/ResearchInsight/robot-end-effector-market.asp", "published": "2023-03", "accessed": "2026-11-29"},
+    {"id": "S6", "title": "igus, Robot dress pack", "url": "https://www.igus.com/robot-dress-pack", "published": null, "accessed": "2026-11-29"},
+    {"id": "S7", "title": "Güdel, Güdel Group", "url": "https://gudel.com/about-guedel/gudel-group", "published": null, "accessed": "2026-11-29"},
+    {"id": "S8", "title": "Schmalz, homepage", "url": "https://www.schmalz.com/en/", "published": null, "accessed": "2026-11-29"},
+    {"id": "S9", "title": "FANUC Austria, Positionierer", "url": "https://www.FANUC.eu/at/de/roboter/zubeh%c3%b6r/bewegung/positionierer", "published": null, "accessed": "2026-11-29"},
+    {"id": "S10", "title": "Yaskawa Motoman, Positioners", "url": "https://www.motoman.com/en-us/products/peripherals/positioners", "published": null, "accessed": "2026-11-29"},
+    {"id": "S11", "title": "SCHUNK SE & Co. KG on GitHub", "url": "https://github.com/SCHUNK-SE-Co-KG", "published": null, "accessed": "2026-11-29"},
+    {"id": "S12", "title": "control.com, Güdel 7th-axis track for cobots (snippet)", "url": "https://control.com/news/on-track-at-automate-2025-guedel-rolls-out-7th-axis-linear-track-for-cobots/", "published": "2025", "accessed": "2026-11-29"},
+    {"id": "S13", "title": "computer-automation.de, Siebte Achse für Roboter (snippet)", "url": "https://www.computer-automation.de/e-mechanik-und-interfaces/siebte-achse-fuer-roboter.htm", "published": null, "accessed": "2026-11-29"},
+    {"id": "S14", "title": "Rollon US, News and events (snippet)", "url": "https://rollon.com/usa/en/?p=14230", "published": "2018", "accessed": "2026-11-29"},
+    {"id": "S15", "title": "ABB, IRT 710 track motion (snippet)", "url": "https://www.abb.com/gb/en/areas/robotics/products/equipment/track-motion-positioners/irt-710", "published": null, "accessed": "2026-11-29"},
+    {"id": "S16", "title": "automate.org, Murrplastik R-Tec Box (snippet)", "url": "https://www.automate.org/robotics/news/r-tec-box", "published": null, "accessed": "2026-11-29"},
+    {"id": "S17", "title": "industrial-production.de, Robotrax (snippet)", "url": "https://www.industrial-production.de/mrk---cobots/robotertechnik---energiefuehrung-robotrax---energie-fuer--dreidimensionale-bewegungen.htm", "published": null, "accessed": "2026-11-29"},
+    {"id": "S18", "title": "industrial-production.de, Cloos all-in-one (snippet)", "url": "https://www.industrial-production.de/umformen/all-in-one--schweisst-zusammen.htm", "published": null, "accessed": "2026-11-29"},
+    {"id": "S19", "title": "computer-automation.de, Zimmer and Schmalz MATCH (snippet)", "url": "https://www.computer-automation.de/robotik/end-of-arm-ecosystem-match.htm", "published": null, "accessed": "2026-11-29"},
+    {"id": "S20", "title": "Yaskawa Europe, welding brochure (snippet)", "url": "https://www.yaskawa.de/Global%20Assets/Downloads/Brochures_Catalogues/Robotics/Applications/Applikationsbroschuere_Schwei%C3%9Fanlagen%26Systeme_D_09.2017.pdf", "published": "2017-09", "accessed": "2026-11-29"},
+    {"id": "S21", "title": "Hannover Messe, Schunk's ROS strategy (snippet)", "url": "https://www.hannovermesse.de/en/news/news-articles/schunk-s-ros-strategy", "published": null, "accessed": "2026-11-29"},
+    {"id": "S22", "title": "industryarena, FANUC H-frame positioner pickup article (FANUC launch 2026-02-26, corrected) (snippet)", "url": "https://de.industryarena.com/fanuc/blog/markteinfuehrung-des-h-frame-positionierers-von-fanuc-vereinfacht-die-spezifikation--23048.html", "published": "2026-04-11", "accessed": "2026-11-29"},
+    {"id": "S24", "title": "automate.org, Güdel support for KUKA agilus (title only)", "url": "https://www.automate.org/robotics/news/gudel-announces-trackmotion-support-for-new-kuka-agilus-robot/anc", "published": null, "accessed": "2026-11-29"}
+  ]
+}

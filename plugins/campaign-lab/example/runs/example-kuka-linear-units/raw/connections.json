@@ -1,0 +1,11 @@
+{
+ "company": "kuka",
+ "checked": "2026-11-29T15:20:37+01:00",
+ "asked": true,
+ "channels": {
+  "include": [],
+  "exclude": []
+ },
+ "sources": [],
+ "outputs": []
+}

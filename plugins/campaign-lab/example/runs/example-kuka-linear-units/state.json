@@ -1,0 +1,556 @@
+{
+ "schema": "campaign-lab/state@2",
+ "run": "runs/example-kuka-linear-units",
+ "name": "example-kuka-linear-units",
+ "started": "2026-11-29",
+ "updated": "2026-11-29",
+ "company": "kuka",
+ "product": "robot-periphery",
+ "company_reason": "new company from template",
+ "status": "complete",
+ "waiting_at": null,
+ "setup": {
+  "campaign_type": "awareness",
+  "goal": "awareness",
+  "metrics": [
+   {
+    "name": "reach",
+    "group": "reach",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "frequency",
+    "group": "reach",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "new visitors",
+    "group": "engagement",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per new visitor",
+    "group": "engagement",
+    "simulated": false,
+    "suggested": true
+   },
+   {
+    "name": "CPM",
+    "group": "reach",
+    "simulated": true,
+    "suggested": false
+   },
+   {
+    "name": "impressions",
+    "group": "reach",
+    "simulated": true,
+    "suggested": false
+   }
+  ],
+  "timeframe": {
+   "launch": "2027-02-15",
+   "duration_days": "research"
+  },
+  "holidays": [
+   {
+    "market": "Germany",
+    "dates": "2027-03-26 and 2027-03-29",
+    "name": "Good Friday and Easter Monday (national)",
+    "source": "https://www.bundesbank.de/resource/blob/764518/3629a4cd43381209f860d4e5a190fede/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf",
+    "checked": "2026-11-29"
+   },
+   {
+    "market": "Germany",
+    "dates": "about 2027-03-22 to 2027-04-02 (varies by state)",
+    "name": "Easter school holidays",
+    "source": "https://www.iamexpat.de/education/primary-secondary-education/school-holiday-dates-germany",
+    "checked": "2026-11-29"
+   },
+   {
+    "market": "Germany",
+    "dates": "2027-02-08 to 2027-02-10",
+    "name": "Carnival (not a public holiday; Rhineland and Bavaria slow down)",
+    "source": "https://calendarific.com/holidays/2027/DE",
+    "checked": "2026-11-29"
+   },
+   {
+    "market": "Austria",
+    "dates": "2027-02-15 to 2027-02-20",
+    "name": "Semesterferien in Upper Austria, Salzburg, Styria, Tyrol, Vorarlberg",
+    "source": "https://www.vol.at/here-the-semester-break-2027-is-rescheduled/9900305",
+    "checked": "2026-11-29"
+   },
+   {
+    "market": "Austria",
+    "dates": "2027-03-20 to 2027-03-29",
+    "name": "Easter school holidays; Easter Monday 2027-03-29 public holiday",
+    "source": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/schulen/Seite.1100114",
+    "checked": "2026-11-29"
+   },
+   {
+    "market": "Switzerland",
+    "dates": "about 2027-01-30 to 2027-02-22 (varies by canton)",
+    "name": "Sportferien (school ski holidays)",
+    "source": "https://www.ferienwiki.de/ferientermine/2027/ch/sportferien",
+    "checked": "2026-11-29"
+   },
+   {
+    "market": "Switzerland",
+    "dates": "not checked",
+    "name": "Public holidays 2027 (Easter by canton): not checked, search returned no source",
+    "source": null,
+    "checked": "2026-11-29"
+   }
+  ],
+  "budget": {
+   "total": 30000,
+   "max_cost": {
+    "per": "new_visitor",
+    "value": "research"
+   }
+  },
+  "region": {
+   "choice": "region",
+   "value": "DACH",
+   "note": null
+  },
+  "website_note": null,
+  "at": "2026-11-29T15:30:00+01:00"
+ },
+ "mode": "paid",
+ "mode_reason": "Paid (picked by the user at Setup)",
+ "effort": "full",
+ "effort_reason": "first run for KUKA (always full); the user also picked Full run",
+ "focus": "Robot periphery, awareness, DACH",
+ "reused": {
+  "watch": null,
+  "run": null
+ },
+ "steps": {
+  "setup": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "01-competitors": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "14 entries in 4 inferred segments; social not measured; many fetches 403/404; no overview for positioners or dress packs; 404 s; checkpoint-1 narrow fix applied and checked",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "04-market": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "no Google Trends or search volumes; trade-media prices from snippets; benchmarks not DACH industrial; proposes 8 weeks 2027-02-15 to 04-11; 444 s; checkpoint-3 narrow fix",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "05-brand": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "competitor line pending (step 1 not ready); LinkedIn, YouTube, X, newsroom not measured; 172 s; narrow competitor-line pass started; competitor line filled (narrow pass, 19 s); checkpoint-1 narrow fix applied and checked",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "02-content": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-29",
+   "note": "pass 1 partial at turn limit (352 s): social not measured, 8 of 11 unscored; narrow retry started; retry scored ABB and Yaskawa (216 s); 6 of 11 still unscored",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "03-ads": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "Google Transparency counts only (DE/AT/CH, proxy); LinkedIn and Meta unknown; no ad detail; over fetch cap (~45 browser reads); 221 s",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "inputs-merge": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-29",
+   "note": "§6 +8 offers, §7 +5 cost rows; industry and category written",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-1": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-29",
+   "note": "",
+   "output": "accepted",
+   "verdict": null,
+   "stale": null
+  },
+  "06-strategy": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "274 s; narrow fix of message_why, channel_why after verifier round 1; file now matches checkpoint 2 (Google slice, assumptions); GA4 mentions in md §9/§11/Risks remain; checkpoint-3 narrow fix",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-2": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-29",
+   "note": "",
+   "output": "accepted",
+   "verdict": null,
+   "stale": null
+  },
+  "06b-seo": {
+   "status": "skipped",
+   "attempts": 0,
+   "finished": null,
+   "note": "paid run",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "07-copy": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-29",
+   "note": "checkpoint 3 edits: German brochure assumed, shorter D4",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "07-verify": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-29",
+   "note": "post-checkpoint-3 re-check: 21 pass, 0 fail, 4 unknown; UWG risk if no German brochure (fallback: restore Englisch)",
+   "output": "complete",
+   "verdict": "ready",
+   "stale": null
+  },
+  "checkpoint-3": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-29",
+   "note": "",
+   "output": "accepted",
+   "verdict": null,
+   "stale": null
+  },
+  "08-media-plan": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "no option passes €12 at typical bottom-up; C pick (€12.3); LinkedIn bottom-up €18.2 vs vendor €6.0; 237 s",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-4": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-29",
+   "note": "",
+   "output": "accepted",
+   "verdict": null,
+   "stale": null
+  },
+  "08-simulation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "5,000 runs; C passes €12 at P50 by €0.24 (cost per new visitor derived); flex gate not modelled (approximation); audience range not run",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "09-monitor": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-29",
+   "note": "hit 20-turn limit before writing files; FIX repair pass wrote them; A/B day-level values not extracted",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "10-recommendation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-29",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "wrap-up": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-29",
+   "note": "lessons 4, ideas 10, rule changes proposed 4 (not applied); no outputs in connections.md; cl-dashboard built preview.html locally",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  }
+ },
+ "verify_rounds": 1,
+ "elapsed": {
+  "machine_seconds": 3580,
+  "limit_seconds": 3600
+ },
+ "checkpoints": {
+  "1": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-29T16:10:00+01:00",
+     "summary": [
+      "Full run, nothing reused; all five research steps partial; machine time 18 of 60 min",
+      "01: 11 companies in 4 inferred segments (tracks, positioners, dress packs, grippers); social not measured",
+      "02: Schunk leads (10.49, GitHub); KUKA has no dated periphery content; 6 of 11 unscored",
+      "03: Google ad counts only; grippers crowded, tracks and dress packs nearly empty; LinkedIn/Meta unread",
+      "04: German-language demand; proposed 8 weeks 15 Feb to 11 Apr 2027 (LogiMAT, Hannover Messe); no DACH CPM or cost-per-new-visitor benchmark",
+      "05: periphery = positioners, linear units, energy supply; proof mixed (specs, no case studies); German, formal Sie",
+      "Merge: +8 offers (section 6), +5 cost-per-MQL rows (section 7, mostly US)"
+     ],
+     "files": [
+      "01-competitors.md",
+      "02-content.md",
+      "03-ads.md",
+      "04-market.md",
+      "05-brand.md",
+      "companies/kuka/inputs.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve research",
+       "recommended": true
+      },
+      {
+       "id": "redo",
+       "label": "Redo a step"
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "rating": 4,
+      "notes": "1. Awareness run: no MQL target; target = cost per new visitor and CPM, ceiling from research; 5 cost-per-MQL rows in section 7 marked not used. 2. Conflicts: use step 2's FANUC date (2026-02-26), drop 3D stereo cameras, fix step 5's stale competitor line. 3. Copy language German, formal Sie. 4. Law: GDPR, UWG (DE/AT), Swiss UWG.",
+      "at": "2026-11-29T16:20:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  },
+  "2": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-29T16:40:00+01:00",
+     "summary": [
+      "Awareness: LinkedIn single image (~€25,500 incl. test reserve) + one Automationspraxis sponsored article (≤€4,500)",
+      "Audience: production/automation engineers planning robot cells, DACH manufacturing 50+ staff (assumption)",
+      "Message: linear units, up to four robots on one unit (P5); hook A reach vs B fit",
+      "Offer: ungated linear-units brochure; consultation secondary",
+      "56 days, 2027-02-15 to 04-11; ceiling €12 per new visitor, CPM €30–60 (max €70)",
+      "Budget flag: not small; modest for KUKA's size"
+     ],
+     "files": [
+      "06-strategy.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve strategy",
+       "recommended": true
+      },
+      {
+       "id": "redo",
+       "label": "Redo strategy"
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "rating": 4,
+      "notes": "1. Add a Google Search slice (~€4,000, from LinkedIn) on linear-unit terms; compare both on cost per new visitor. 2. Defaults, marked as assumptions: no manual ad-library checks, no LinkedIn forecast; no GA4: measure new visitors via UTM + platform data, say so in the plan; company size 50+, engineer role accepted; brochure stays ungated, CAD files not assumed; €30,000 is net of VAT; article only if views per article are confirmed, else to LinkedIn. 3. The simulator must simulate cost per new visitor, CPM and reach; don't leave them as not simulated.",
+      "at": "2026-11-29T16:50:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  },
+  "3": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-29T17:30:00+01:00",
+     "summary": [
+      "Test variable: hook (A reach vs B payload classes); winner on cost per new visitor, CTR tie-break",
+      "LinkedIn A/B, Google RSA A/B, landing page with one button (English brochure), article teaser",
+      "Verifier round 2: ready; 22 pass, 0 fail, 3 unknown claims; 8 pass, 3 unknown rules; spot-check 4 pass, 1 unknown",
+      "Unknowns: brochure gate, LinkedIn job-title targeting, privacy URL, article advertising label"
+     ],
+     "files": [
+      "07-copy.md",
+      "07-verify.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve copy",
+       "recommended": true
+      },
+      {
+       "id": "redo",
+       "label": "Redo copy"
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "rating": 4,
+      "notes": "1. Assume a German brochure exists (assumption, to confirm with KUKA); remove \"(Englisch)\" and \"Englische Broschüre\" everywhere. 2. Small fixes: label ungated as an assumption, remove GA4 mentions from 06-strategy, mark trade-media readership as unsourced, use the shorter Google D4. 3. Open items (privacy link, ad label, LinkedIn targeting, post-form text) listed as to confirm; don't stop for them.",
+      "at": "2026-11-29T17:40:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  },
+  "4": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-29T18:10:00+01:00",
+     "summary": [
+      "No option passes the €12 ceiling at the typical bottom-up figure; C closest (€12.3)",
+      "LinkedIn bottom-up €18.2 vs vendor-derived €6.0 per new visitor (3x gap); Google Search €4.4",
+      "All options €30,000, 56 days, €536/day, floor met",
+      "Scale: hold €48,000 / stepped €82,900 / minimum €18,000 over 3 months, behind gates"
+     ],
+     "files": [
+      "08-media-plan.md"
+     ],
+     "proposed": [
+      {
+       "id": "C",
+       "label": "C: Search-weighted, €7,000 held to day 28",
+       "recommended": true,
+       "total": 30000,
+       "days": 56
+      },
+      {
+       "id": "B",
+       "label": "B: No article",
+       "total": 30000,
+       "days": 56
+      },
+      {
+       "id": "A",
+       "label": "A: Approved mix, article gated",
+       "total": 30000,
+       "days": 56
+      },
+      {
+       "id": "stop",
+       "label": "Stop the run"
+      }
+     ],
+     "answer": {
+      "option": "C",
+      "decision": "C: €30,000, 56 days",
+      "rating": 4,
+      "notes": "none; cost per new visitor reported as derived from simulated spend and new visitors (default stated, not overridden)",
+      "at": "2026-11-29T18:15:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true
+    }
+   ]
+  }
+ },
+ "inputs_merge": {
+  "section_6": {
+   "added": 8
+  },
+  "section_7": {
+   "added": 5
+  },
+  "notes": [
+   "05-brand.json not complete: no offers marked 'not found'"
+  ],
+  "date": "2026-11-29"
+ },
+ "budget_choice": {
+  "option": "C",
+  "total": 30000,
+  "daily": 536,
+  "days": 56,
+  "currency": "EUR",
+  "at": "2026-11-29T18:15:00+01:00"
+ },
+ "dashboard": {
+  "url": null,
+  "published": null,
+  "manifest_hash": null,
+  "short_name": "Example · KUKA (awareness)"
+ },
+ "inbox": {
+  "last_read": null,
+  "open": 0,
+  "in_progress": 0,
+  "answered": 0,
+  "applied": 0
+ },
+ "example": true,
+ "rating": {
+  "value": null,
+  "at": null
+ }
+}

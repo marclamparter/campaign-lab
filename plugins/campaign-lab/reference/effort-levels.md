@@ -24,7 +24,7 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 | verifier | – / 15 / 20 | – / 10 / 20 | Claim trace in full; research spot-check 3 claims instead of 5 |
 | media planner | 10 / 15 / 25 | 4 / 6 / 25 | Platform rules re-checked only if last check is over 30 days old |
 | simulator | – / – / 20 | – / – / 20 | 2 options instead of 3 |
-| monitor | – / – / 20 | – / – / 20 | Same job |
+| monitor | – / – / 50 | – / – / 20 | Same job; writes its JSON first |
 
 ## Simulation runs
 

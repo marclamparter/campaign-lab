@@ -37,8 +37,10 @@ Other types (product launch, nurture, retention, event promotion, custom) take t
 
 Full metric list (`*` = not simulated yet: `cl-simulate` cannot model it; it is tracked as a target and reported as "not simulated yet", never given an estimated number):
 
+Setup offers only simulated metrics: a `*` metric is never in the recommended list (Setup screen 4), and is offered only once `cl-simulate` models it. Cost per new visitor is simulated per run since cl-simulate 1.5.
+
 - **Reach:** impressions, reach, frequency, CPM, video view rate*.
-- **Engagement:** CTR, CPC, engagement rate (organic accounts only; paid: not simulated yet), time on site*, new visitors, cost per new visitor*.
+- **Engagement:** CTR, CPC, engagement rate (organic accounts only; paid: not simulated yet), time on site*, new visitors, cost per new visitor.
 - **Leads:** leads, conversion rate (click to lead), cost per lead, MQLs, cost per MQL, demos / meetings booked*.
 - **Revenue** (only when the inputs file has confirmed deal values): pipeline (the optional pipeline view), ROAS*, CAC*.
 

@@ -1,0 +1,2995 @@
+{
+ "meta": {
+  "script": "scripts/simulate.py",
+  "version": "1.5",
+  "runs": 5000,
+  "seed": 42,
+  "input": "runs/example-kuka-linear-units/raw/08-sim-input.json",
+  "goal": "awareness",
+  "generated": "2026-11-29",
+  "currency": "EUR",
+  "channel_mode": "paid",
+  "label": "simulated",
+  "notes": [
+   "Ranges are P10/P50/P90 over the simulated runs, not forecasts.",
+   "Every assumption is listed with its source and stays an assumption until confirmed.",
+   "Break-even view: Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them."
+  ],
+  "mode": "summary"
+ },
+ "ceiling": {
+  "cost_per_new_visitor": 12
+ },
+ "comparison": [
+  {
+   "metric": "spend",
+   "C": {
+    "p10": 30000,
+    "p50": 30000,
+    "p90": 30000
+   },
+   "A": {
+    "p10": 25500,
+    "p50": 25500,
+    "p90": 25500
+   },
+   "B": {
+    "p10": 30000,
+    "p50": 30000,
+    "p90": 30000
+   }
+  },
+  {
+   "metric": "impressions",
+   "C": {
+    "p10": 453532,
+    "p50": 612764,
+    "p90": 838764
+   },
+   "A": {
+    "p10": 339159,
+    "p50": 504863,
+    "p90": 754043
+   },
+   "B": {
+    "p10": 405594,
+    "p50": 605719,
+    "p90": 900160
+   }
+  },
+  {
+   "metric": "clicks",
+   "C": {
+    "p10": 2248,
+    "p50": 3220,
+    "p90": 4823
+   },
+   "A": {
+    "p10": 1795,
+    "p50": 2796,
+    "p90": 4347
+   },
+   "B": {
+    "p10": 2014,
+    "p50": 3064,
+    "p90": 4733
+   }
+  },
+  {
+   "metric": "new_visitors",
+   "C": {
+    "p10": 1683,
+    "p50": 2552,
+    "p90": 3901
+   },
+   "A": {
+    "p10": 1359,
+    "p50": 2172,
+    "p90": 3511
+   },
+   "B": {
+    "p10": 1506,
+    "p50": 2420,
+    "p90": 3836
+   }
+  },
+  {
+   "metric": "cpm",
+   "C": {
+    "p10": 35.77,
+    "p50": 48.96,
+    "p90": 66.15
+   },
+   "A": {
+    "p10": 33.82,
+    "p50": 50.51,
+    "p90": 75.19
+   },
+   "B": {
+    "p10": 33.33,
+    "p50": 49.53,
+    "p90": 73.97
+   }
+  }
+ ],
+ "options": [
+  {
+   "id": "C",
+   "kind": "paid",
+   "label": "Search-weighted, flex gated (pick)",
+   "channel": "LinkedIn + Google Search",
+   "buying": "mix",
+   "budget": 30000.0,
+   "days": 56,
+   "daily_budget": 536,
+   "main_metric": "new_visitors",
+   "results": {
+    "spend": {
+     "p10": 30000,
+     "p50": 30000,
+     "p90": 30000
+    },
+    "impressions": {
+     "p10": 453532,
+     "p50": 612764,
+     "p90": 838764
+    },
+    "clicks": {
+     "p10": 2248,
+     "p50": 3220,
+     "p90": 4823
+    },
+    "ctr": {
+     "p10": 0.003861,
+     "p50": 0.005203,
+     "p90": 0.007425
+    },
+    "cpc": {
+     "p10": 6.22,
+     "p50": 9.32,
+     "p90": 13.35
+    },
+    "cpm": {
+     "p10": 35.77,
+     "p50": 48.96,
+     "p90": 66.15
+    },
+    "new_visitors": {
+     "p10": 1683,
+     "p50": 2552,
+     "p90": 3901
+    },
+    "cost_per_new_visitor": {
+     "p10": 7.69,
+     "p50": 11.76,
+     "p90": 17.83
+    }
+   },
+   "note": "Channel mix: each channel runs with its own budget and assumptions; results are added up per run. No synergy between channels is modelled.",
+   "mix": [
+    {
+     "id": "C/linkedin",
+     "kind": "paid",
+     "label": "",
+     "channel": "linkedin",
+     "buying": "cpm",
+     "budget": 19000,
+     "days": 56,
+     "daily_budget": 339,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 19000,
+       "p50": 19000,
+       "p90": 19000
+      },
+      "impressions": {
+       "p10": 270732,
+       "p50": 410311,
+       "p90": 628487
+      },
+      "clicks": {
+       "p10": 822,
+       "p50": 1359,
+       "p90": 2170
+      },
+      "ctr": {
+       "p10": 0.002406,
+       "p50": 0.003302,
+       "p90": 0.004414
+      },
+      "cpc": {
+       "p10": 8.75,
+       "p50": 13.98,
+       "p90": 23.11
+      },
+      "cpm": {
+       "p10": 30.23,
+       "p50": 46.31,
+       "p90": 70.18
+      },
+      "reach": {
+       "p10": 97031,
+       "p50": 102891,
+       "p90": 104736
+      },
+      "frequency": {
+       "p10": 2.79,
+       "p50": 3.99,
+       "p90": 6.0
+      },
+      "new_visitors": {
+       "p10": 589,
+       "p50": 1073,
+       "p90": 1852
+      },
+      "cost_per_new_visitor": {
+       "p10": 10.26,
+       "p50": 17.71,
+       "p90": 32.26
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 17.71,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.1818
+      }
+     },
+     "stop_rules": [
+      {
+       "id": "low-ctr",
+       "rule": "ctr < 0.002 for 3 day(s) from day 10",
+       "action": "flag",
+       "share_triggered": 0.0272,
+       "trigger_day": {
+        "p10": 12.0,
+        "p50": 12.5,
+        "p90": 49.0
+       }
+      },
+      {
+       "id": "cpc-cap",
+       "rule": "cpc > 9.6 for 14 day(s) from day 14",
+       "action": "flag",
+       "share_triggered": 0.827,
+       "trigger_day": {
+        "p10": 27.0,
+        "p50": 27.0,
+        "p90": 27.0
+       }
+      }
+     ],
+     "fatigue": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.57,
+        "day": {
+         "p10": 32.0,
+         "p50": 44.0,
+         "p90": 54.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0046,
+        "day": {
+         "p10": 44.0,
+         "p50": 53.0,
+         "p90": 56.0
+        }
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.7713,
+       "p50": 0.8411,
+       "p90": 0.8953
+      }
+     },
+     "ab": {
+      "variable": "hook",
+      "metric": "ctr",
+      "split": 0.5,
+      "baseline_rate_p50": 0.003453,
+      "mde_relative": 0.2,
+      "confidence": 0.95,
+      "power": 0.8,
+      "needed_per_variant": 124558,
+      "trials_per_variant": {
+       "p10": 135295,
+       "p50": 205162,
+       "p90": 313994
+      },
+      "unit": "impressions",
+      "share_sample_reached": 0.936,
+      "share_winner_called": 0.4662,
+      "share_called_correctly": 0.9966,
+      "day_called": {
+       "p10": 23.0,
+       "p50": 37.0,
+       "p90": 56.0
+      },
+      "callable": true,
+      "rule": "Winner only when each variant has 124558 impressions, 30+ successes and 7+ days; two looks at most (sample reached, last day), each at alpha/2."
+     },
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpm",
+        "spearman": -0.661,
+        "swing_p50": -1184,
+        "p50_at_low": 1830,
+        "p50_at_high": 646,
+        "effect": "new_visitors P50 moves by -1184 between the low and high decile of cpm"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.482,
+        "swing_p50": 872,
+        "p50_at_low": 702,
+        "p50_at_high": 1574,
+        "effect": "new_visitors P50 moves by 872 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.459,
+        "swing_p50": 747,
+        "p50_at_low": 611,
+        "p50_at_high": 1358,
+        "effect": "new_visitors P50 moves by 747 between the low and high decile of new_visitor_share"
+       },
+       {
+        "assumption": "ab_lift_B",
+        "spearman": 0.16,
+        "swing_p50": 338,
+        "p50_at_low": 908,
+        "p50_at_high": 1246,
+        "effect": "new_visitors P50 moves by 338 between the low and high decile of ab_lift_B"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002571,
+        "p50": 0.003568,
+        "p90": 0.004787
+       },
+       "if": "ctr < 0.002571 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 7.86,
+        "p50": 12.98,
+        "p90": 22.2
+       },
+       "if": "cpc > 22.2 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002554,
+        "p50": 0.003534,
+        "p90": 0.004716
+       },
+       "if": "ctr < 0.002554 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.0,
+        "p50": 13.09,
+        "p90": 22.3
+       },
+       "if": "cpc > 22.3 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002513,
+        "p50": 0.003456,
+        "p90": 0.004603
+       },
+       "if": "ctr < 0.002513 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.25,
+        "p50": 13.37,
+        "p90": 22.51
+       },
+       "if": "cpc > 22.51 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002406,
+        "p50": 0.003302,
+        "p90": 0.004414
+       },
+       "if": "ctr < 0.002406 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.75,
+        "p50": 13.98,
+        "p90": 23.11
+       },
+       "if": "cpc > 23.11 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpm",
+       "low": 30.0,
+       "high": 70.0,
+       "dist": "lognormal",
+       "source": "S4, S5 08-media-plan.json (EMEA proxy, not DACH)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.0025,
+       "high": 0.0045,
+       "dist": "beta",
+       "source": "S4, S6 08-media-plan.json (EMEA proxy)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 1.0,
+       "dist": "beta",
+       "source": "assumption (UTM + platform data)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ab_lift_B",
+       "low": 0.9,
+       "high": 1.3,
+       "dist": "lognormal",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 1150,
+        "elasticity": 0.6,
+        "source": "assumption; 08-media-plan scale_budget: pool saturates near EUR 35,000 per month"
+       },
+       "source": "assumption; 08-media-plan scale_budget: pool saturates near EUR 35,000 per month",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "frequency",
+        "half_life": 4,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.6333,
+     "start_day": 1
+    },
+    {
+     "id": "C/google",
+     "kind": "paid",
+     "label": "",
+     "channel": "google_search",
+     "buying": "cpc",
+     "budget": 4000,
+     "days": 56,
+     "daily_budget": 71.43,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 4000,
+       "p50": 4000,
+       "p90": 4000
+      },
+      "impressions": {
+       "p10": 12712,
+       "p50": 30647,
+       "p90": 74598
+      },
+      "clicks": {
+       "p10": 549,
+       "p50": 1198,
+       "p90": 2611
+      },
+      "ctr": {
+       "p10": 0.02523,
+       "p50": 0.03969,
+       "p90": 0.05865
+      },
+      "cpc": {
+       "p10": 1.53,
+       "p50": 3.34,
+       "p90": 7.29
+      },
+      "cpm": {
+       "p10": 53.62,
+       "p50": 131,
+       "p90": 315
+      },
+      "reach": {
+       "p10": 12551,
+       "p50": 29727,
+       "p90": 69300
+      },
+      "frequency": {
+       "p10": 1.01,
+       "p50": 1.03,
+       "p90": 1.08
+      },
+      "new_visitors": {
+       "p10": 396,
+       "p50": 908,
+       "p90": 2035
+      },
+      "cost_per_new_visitor": {
+       "p10": 1.97,
+       "p50": 4.41,
+       "p90": 10.1
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 4.41,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.9398
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 40,
+      "floor": 0.9,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0,
+        "day": null
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.9386,
+       "p50": 0.9386,
+       "p90": 0.9386
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpc",
+        "spearman": -0.944,
+        "swing_p50": -2176,
+        "p50_at_low": 2520,
+        "p50_at_high": 344,
+        "effect": "new_visitors P50 moves by -2176 between the low and high decile of cpc"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.278,
+        "swing_p50": 548,
+        "p50_at_low": 608,
+        "p50_at_high": 1157,
+        "effect": "new_visitors P50 moves by 548 between the low and high decile of new_visitor_share"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.012,
+        "swing_p50": 29.0,
+        "p50_at_low": 914,
+        "p50_at_high": 944,
+        "effect": "new_visitors P50 moves by 29.0 between the low and high decile of ctr"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0256,
+        "p50": 0.04082,
+        "p90": 0.06134
+       },
+       "if": "ctr < 0.0256 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.49,
+        "p50": 3.25,
+        "p90": 7.14
+       },
+       "if": "cpc > 7.14 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02569,
+        "p50": 0.04071,
+        "p90": 0.0605
+       },
+       "if": "ctr < 0.02569 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.49,
+        "p50": 3.26,
+        "p90": 7.19
+       },
+       "if": "cpc > 7.19 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02563,
+        "p50": 0.04027,
+        "p90": 0.06003
+       },
+       "if": "ctr < 0.02563 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.51,
+        "p50": 3.28,
+        "p90": 7.12
+       },
+       "if": "cpc > 7.12 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02523,
+        "p50": 0.03969,
+        "p90": 0.05865
+       },
+       "if": "ctr < 0.02523 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.53,
+        "p50": 3.34,
+        "p90": 7.29
+       },
+       "if": "cpc > 7.29 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpc",
+       "low": 1.5,
+       "high": 7.0,
+       "dist": "lognormal",
+       "source": "S7, S8 08-media-plan.json (DACH proxy, not industrial)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.025,
+       "high": 0.06,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 0.95,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 80,
+        "elasticity": 0.5,
+        "source": "assumption; 08-media-plan google spend_capacity_56d EUR 2,000-8,000, typical 4,500"
+       },
+       "source": "assumption; 08-media-plan google spend_capacity_56d EUR 2,000-8,000, typical 4,500",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 40,
+        "floor": 0.9,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.1333,
+     "start_day": 1
+    },
+    {
+     "id": "C/flex",
+     "kind": "paid",
+     "label": "",
+     "channel": "linkedin",
+     "buying": "cpm",
+     "budget": 7000,
+     "days": 28,
+     "daily_budget": 250,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 7000,
+       "p50": 7000,
+       "p90": 7000
+      },
+      "impressions": {
+       "p10": 99359,
+       "p50": 152400,
+       "p90": 233830
+      },
+      "clicks": {
+       "p10": 303,
+       "p50": 505,
+       "p90": 827
+      },
+      "ctr": {
+       "p10": 0.00243,
+       "p50": 0.003314,
+       "p90": 0.004364
+      },
+      "cpc": {
+       "p10": 8.46,
+       "p50": 13.86,
+       "p90": 23.1
+      },
+      "cpm": {
+       "p10": 29.94,
+       "p50": 45.93,
+       "p90": 70.45
+      },
+      "reach": {
+       "p10": 64241,
+       "p50": 80405,
+       "p90": 93675
+      },
+      "frequency": {
+       "p10": 1.55,
+       "p50": 1.9,
+       "p90": 2.5
+      },
+      "new_visitors": {
+       "p10": 216,
+       "p50": 398,
+       "p90": 689
+      },
+      "cost_per_new_visitor": {
+       "p10": 10.16,
+       "p50": 17.61,
+       "p90": 32.41
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 17.61,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.1914
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0014,
+        "day": {
+         "p10": 23.8,
+         "p50": 27.0,
+         "p90": 28.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.9121,
+       "p50": 0.9447,
+       "p90": 0.9652
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpm",
+        "spearman": -0.693,
+        "swing_p50": -466,
+        "p50_at_low": 702,
+        "p50_at_high": 237,
+        "effect": "new_visitors P50 moves by -466 between the low and high decile of cpm"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.467,
+        "swing_p50": 333,
+        "p50_at_low": 269,
+        "p50_at_high": 602,
+        "effect": "new_visitors P50 moves by 333 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.449,
+        "swing_p50": 285,
+        "p50_at_low": 230,
+        "p50_at_high": 514,
+        "effect": "new_visitors P50 moves by 285 between the low and high decile of new_visitor_share"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002433,
+        "p50": 0.003401,
+        "p90": 0.004526
+       },
+       "if": "ctr < 0.002433 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.14,
+        "p50": 13.57,
+        "p90": 23.03
+       },
+       "if": "cpc > 23.03 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002445,
+        "p50": 0.00338,
+        "p90": 0.004448
+       },
+       "if": "ctr < 0.002445 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.27,
+        "p50": 13.67,
+        "p90": 23.03
+       },
+       "if": "cpc > 23.03 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.00243,
+        "p50": 0.003314,
+        "p90": 0.004364
+       },
+       "if": "ctr < 0.00243 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.46,
+        "p50": 13.86,
+        "p90": 23.1
+       },
+       "if": "cpc > 23.1 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpm",
+       "low": 30.0,
+       "high": 70.0,
+       "dist": "lognormal",
+       "source": "S4, S5 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.0025,
+       "high": 0.0045,
+       "dist": "beta",
+       "source": "S4, S6 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 1.0,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 1150,
+        "elasticity": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "frequency",
+        "half_life": 4,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.2333,
+     "start_day": 29
+    }
+   ],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_new_visitor": {
+     "ceiling": 12,
+     "p50": 11.76,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.5244
+    }
+   },
+   "stop_rules": [],
+   "fatigue": null,
+   "ab": null,
+   "sensitivity": {
+    "target": "new_visitors",
+    "ranked": [
+     {
+      "assumption": "google.cpc",
+      "spearman": -0.692,
+      "swing_p50": -2274,
+      "p50_at_low": 4100,
+      "p50_at_high": 1826,
+      "effect": "new_visitors P50 moves by -2274 between the low and high decile of google.cpc"
+     },
+     {
+      "assumption": "linkedin.cpm",
+      "spearman": -0.391,
+      "swing_p50": -1302,
+      "p50_at_low": 3360,
+      "p50_at_high": 2058,
+      "effect": "new_visitors P50 moves by -1302 between the low and high decile of linkedin.cpm"
+     },
+     {
+      "assumption": "linkedin.ctr",
+      "spearman": 0.289,
+      "swing_p50": 876,
+      "p50_at_low": 2110,
+      "p50_at_high": 2986,
+      "effect": "new_visitors P50 moves by 876 between the low and high decile of linkedin.ctr"
+     },
+     {
+      "assumption": "linkedin.new_visitor_share",
+      "spearman": 0.276,
+      "swing_p50": 884,
+      "p50_at_low": 1968,
+      "p50_at_high": 2852,
+      "effect": "new_visitors P50 moves by 884 between the low and high decile of linkedin.new_visitor_share"
+     },
+     {
+      "assumption": "google.new_visitor_share",
+      "spearman": 0.19,
+      "swing_p50": 506,
+      "p50_at_low": 2242,
+      "p50_at_high": 2748,
+      "effect": "new_visitors P50 moves by 506 between the low and high decile of google.new_visitor_share"
+     },
+     {
+      "assumption": "flex.cpm",
+      "spearman": -0.147,
+      "swing_p50": -425,
+      "p50_at_low": 2806,
+      "p50_at_high": 2381,
+      "effect": "new_visitors P50 moves by -425 between the low and high decile of flex.cpm"
+     },
+     {
+      "assumption": "flex.ctr",
+      "spearman": 0.12,
+      "swing_p50": 368,
+      "p50_at_low": 2398,
+      "p50_at_high": 2767,
+      "effect": "new_visitors P50 moves by 368 between the low and high decile of flex.ctr"
+     },
+     {
+      "assumption": "flex.new_visitor_share",
+      "spearman": 0.086,
+      "swing_p50": 296,
+      "p50_at_low": 2362,
+      "p50_at_high": 2657,
+      "effect": "new_visitors P50 moves by 296 between the low and high decile of flex.new_visitor_share"
+     },
+     {
+      "assumption": "linkedin.ab_lift_B",
+      "spearman": 0.083,
+      "swing_p50": 322,
+      "p50_at_low": 2422,
+      "p50_at_high": 2744,
+      "effect": "new_visitors P50 moves by 322 between the low and high decile of linkedin.ab_lift_B"
+     },
+     {
+      "assumption": "google.ctr",
+      "spearman": 0.012,
+      "swing_p50": -46.0,
+      "p50_at_low": 2632,
+      "p50_at_high": 2586,
+      "effect": "new_visitors P50 moves by -46.0 between the low and high decile of google.ctr"
+     }
+    ]
+   },
+   "triggers": [],
+   "assumptions": [
+    {
+     "name": "cpm",
+     "low": 30.0,
+     "high": 70.0,
+     "dist": "lognormal",
+     "source": "S4, S5 08-media-plan.json (EMEA proxy, not DACH)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/linkedin"
+    },
+    {
+     "name": "ctr",
+     "low": 0.0025,
+     "high": 0.0045,
+     "dist": "beta",
+     "source": "S4, S6 08-media-plan.json (EMEA proxy)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/linkedin"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 1.0,
+     "dist": "beta",
+     "source": "assumption (UTM + platform data)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/linkedin"
+    },
+    {
+     "name": "ab_lift_B",
+     "low": 0.9,
+     "high": 1.3,
+     "dist": "lognormal",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/linkedin"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 1150,
+      "elasticity": 0.6,
+      "source": "assumption; 08-media-plan scale_budget: pool saturates near EUR 35,000 per month"
+     },
+     "source": "assumption; 08-media-plan scale_budget: pool saturates near EUR 35,000 per month",
+     "type": "assumption",
+     "part": "C/linkedin"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "C/linkedin"
+    },
+    {
+     "name": "cpc",
+     "low": 1.5,
+     "high": 7.0,
+     "dist": "lognormal",
+     "source": "S7, S8 08-media-plan.json (DACH proxy, not industrial)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/google"
+    },
+    {
+     "name": "ctr",
+     "low": 0.025,
+     "high": 0.06,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/google"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 0.95,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/google"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 80,
+      "elasticity": 0.5,
+      "source": "assumption; 08-media-plan google spend_capacity_56d EUR 2,000-8,000, typical 4,500"
+     },
+     "source": "assumption; 08-media-plan google spend_capacity_56d EUR 2,000-8,000, typical 4,500",
+     "type": "assumption",
+     "part": "C/google"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 40,
+      "floor": 0.9,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "C/google"
+    },
+    {
+     "name": "cpm",
+     "low": 30.0,
+     "high": 70.0,
+     "dist": "lognormal",
+     "source": "S4, S5 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/flex"
+    },
+    {
+     "name": "ctr",
+     "low": 0.0025,
+     "high": 0.0045,
+     "dist": "beta",
+     "source": "S4, S6 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/flex"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 1.0,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "C/flex"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 1150,
+      "elasticity": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "C/flex"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "C/flex"
+    }
+   ],
+   "warnings": [
+    "combined = the channels added up per run; no synergy between them is modelled."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "spend",
+    "campaign_cost": {
+     "p50": 30000,
+     "p90": 30000
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  },
+  {
+   "id": "A",
+   "kind": "paid",
+   "label": "Approved mix, article gated",
+   "channel": "LinkedIn + Google Search",
+   "buying": "mix",
+   "budget": 25500.0,
+   "days": 56,
+   "daily_budget": 455,
+   "main_metric": "new_visitors",
+   "results": {
+    "spend": {
+     "p10": 25500,
+     "p50": 25500,
+     "p90": 25500
+    },
+    "impressions": {
+     "p10": 339159,
+     "p50": 504863,
+     "p90": 754043
+    },
+    "clicks": {
+     "p10": 1795,
+     "p50": 2796,
+     "p90": 4347
+    },
+    "ctr": {
+     "p10": 0.003823,
+     "p50": 0.005448,
+     "p90": 0.008281
+    },
+    "cpc": {
+     "p10": 5.87,
+     "p50": 9.12,
+     "p90": 14.21
+    },
+    "cpm": {
+     "p10": 33.82,
+     "p50": 50.51,
+     "p90": 75.19
+    },
+    "new_visitors": {
+     "p10": 1359,
+     "p50": 2172,
+     "p90": 3511
+    },
+    "cost_per_new_visitor": {
+     "p10": 7.26,
+     "p50": 11.74,
+     "p90": 18.76
+    }
+   },
+   "note": "Channel mix: each channel runs with its own budget and assumptions; results are added up per run. No synergy between channels is modelled.",
+   "mix": [
+    {
+     "id": "A/linkedin",
+     "kind": "paid",
+     "label": "",
+     "channel": "linkedin",
+     "buying": "cpm",
+     "budget": 21500,
+     "days": 56,
+     "daily_budget": 384,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 21500,
+       "p50": 21500,
+       "p90": 21500
+      },
+      "impressions": {
+       "p10": 304804,
+       "p50": 465338,
+       "p90": 714442
+      },
+      "clicks": {
+       "p10": 895,
+       "p50": 1462,
+       "p90": 2339
+      },
+      "ctr": {
+       "p10": 0.002326,
+       "p50": 0.003142,
+       "p90": 0.004116
+      },
+      "cpc": {
+       "p10": 9.19,
+       "p50": 14.7,
+       "p90": 24.03
+      },
+      "cpm": {
+       "p10": 30.09,
+       "p50": 46.2,
+       "p90": 70.54
+      },
+      "reach": {
+       "p10": 99239,
+       "p50": 103751,
+       "p90": 104884
+      },
+      "frequency": {
+       "p10": 3.07,
+       "p50": 4.49,
+       "p90": 6.81
+      },
+      "new_visitors": {
+       "p10": 636,
+       "p50": 1152,
+       "p90": 1944
+      },
+      "cost_per_new_visitor": {
+       "p10": 11.06,
+       "p50": 18.66,
+       "p90": 33.81
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 18.66,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.1402
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.718,
+        "day": {
+         "p10": 30.0,
+         "p50": 42.0,
+         "p90": 53.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0128,
+        "day": {
+         "p10": 42.0,
+         "p50": 52.0,
+         "p90": 56.0
+        }
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.7492,
+       "p50": 0.8215,
+       "p90": 0.8816
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpm",
+        "spearman": -0.68,
+        "swing_p50": -1284,
+        "p50_at_low": 1966,
+        "p50_at_high": 682,
+        "effect": "new_visitors P50 moves by -1284 between the low and high decile of cpm"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.497,
+        "swing_p50": 881,
+        "p50_at_low": 772,
+        "p50_at_high": 1652,
+        "effect": "new_visitors P50 moves by 881 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.436,
+        "swing_p50": 784,
+        "p50_at_low": 664,
+        "p50_at_high": 1448,
+        "effect": "new_visitors P50 moves by 784 between the low and high decile of new_visitor_share"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002497,
+        "p50": 0.003424,
+        "p90": 0.00453
+       },
+       "if": "ctr < 0.002497 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.07,
+        "p50": 13.51,
+        "p90": 22.78
+       },
+       "if": "cpc > 22.78 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002507,
+        "p50": 0.003404,
+        "p90": 0.004452
+       },
+       "if": "ctr < 0.002507 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.24,
+        "p50": 13.61,
+        "p90": 22.87
+       },
+       "if": "cpc > 22.87 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002452,
+        "p50": 0.003313,
+        "p90": 0.004336
+       },
+       "if": "ctr < 0.002452 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.55,
+        "p50": 13.96,
+        "p90": 23.12
+       },
+       "if": "cpc > 23.12 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002326,
+        "p50": 0.003142,
+        "p90": 0.004116
+       },
+       "if": "ctr < 0.002326 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 9.19,
+        "p50": 14.7,
+        "p90": 24.03
+       },
+       "if": "cpc > 24.03 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpm",
+       "low": 30.0,
+       "high": 70.0,
+       "dist": "lognormal",
+       "source": "S4, S5 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.0025,
+       "high": 0.0045,
+       "dist": "beta",
+       "source": "S4, S6 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 1.0,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 1150,
+        "elasticity": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "frequency",
+        "half_life": 4,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.8431,
+     "start_day": 1
+    },
+    {
+     "id": "A/google",
+     "kind": "paid",
+     "label": "",
+     "channel": "google_search",
+     "buying": "cpc",
+     "budget": 4000,
+     "days": 56,
+     "daily_budget": 71.43,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 4000,
+       "p50": 4000,
+       "p90": 4000
+      },
+      "impressions": {
+       "p10": 12569,
+       "p50": 30722,
+       "p90": 75137
+      },
+      "clicks": {
+       "p10": 543,
+       "p50": 1199,
+       "p90": 2612
+      },
+      "ctr": {
+       "p10": 0.02535,
+       "p50": 0.03927,
+       "p90": 0.05861
+      },
+      "cpc": {
+       "p10": 1.53,
+       "p50": 3.34,
+       "p90": 7.37
+      },
+      "cpm": {
+       "p10": 53.24,
+       "p50": 130,
+       "p90": 318
+      },
+      "reach": {
+       "p10": 12412,
+       "p50": 29797,
+       "p90": 69764
+      },
+      "frequency": {
+       "p10": 1.01,
+       "p50": 1.03,
+       "p90": 1.08
+      },
+      "new_visitors": {
+       "p10": 402,
+       "p50": 915,
+       "p90": 2018
+      },
+      "cost_per_new_visitor": {
+       "p10": 1.98,
+       "p50": 4.37,
+       "p90": 9.95
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 4.37,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.941
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 40,
+      "floor": 0.9,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0,
+        "day": null
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.9386,
+       "p50": 0.9386,
+       "p90": 0.9386
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpc",
+        "spearman": -0.949,
+        "swing_p50": -2216,
+        "p50_at_low": 2546,
+        "p50_at_high": 330,
+        "effect": "new_visitors P50 moves by -2216 between the low and high decile of cpc"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.242,
+        "swing_p50": 390,
+        "p50_at_low": 658,
+        "p50_at_high": 1048,
+        "effect": "new_visitors P50 moves by 390 between the low and high decile of new_visitor_share"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.007,
+        "swing_p50": -24.0,
+        "p50_at_low": 932,
+        "p50_at_high": 908,
+        "effect": "new_visitors P50 moves by -24.0 between the low and high decile of ctr"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02563,
+        "p50": 0.04034,
+        "p90": 0.06091
+       },
+       "if": "ctr < 0.02563 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.49,
+        "p50": 3.27,
+        "p90": 7.14
+       },
+       "if": "cpc > 7.14 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02597,
+        "p50": 0.04028,
+        "p90": 0.06031
+       },
+       "if": "ctr < 0.02597 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.49,
+        "p50": 3.27,
+        "p90": 7.19
+       },
+       "if": "cpc > 7.19 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02584,
+        "p50": 0.03987,
+        "p90": 0.05948
+       },
+       "if": "ctr < 0.02584 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.5,
+        "p50": 3.29,
+        "p90": 7.33
+       },
+       "if": "cpc > 7.33 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02535,
+        "p50": 0.03927,
+        "p90": 0.05861
+       },
+       "if": "ctr < 0.02535 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.53,
+        "p50": 3.34,
+        "p90": 7.37
+       },
+       "if": "cpc > 7.37 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpc",
+       "low": 1.5,
+       "high": 7.0,
+       "dist": "lognormal",
+       "source": "S7, S8 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.025,
+       "high": 0.06,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 0.95,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 80,
+        "elasticity": 0.5,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 40,
+        "floor": 0.9,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.1569,
+     "start_day": 1
+    }
+   ],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_new_visitor": {
+     "ceiling": 12,
+     "p50": 11.74,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.5276
+    }
+   },
+   "stop_rules": [],
+   "fatigue": null,
+   "ab": null,
+   "sensitivity": {
+    "target": "new_visitors",
+    "ranked": [
+     {
+      "assumption": "google.cpc",
+      "spearman": -0.686,
+      "swing_p50": -2257,
+      "p50_at_low": 3740,
+      "p50_at_high": 1483,
+      "effect": "new_visitors P50 moves by -2257 between the low and high decile of google.cpc"
+     },
+     {
+      "assumption": "linkedin.cpm",
+      "spearman": -0.434,
+      "swing_p50": -1317,
+      "p50_at_low": 2972,
+      "p50_at_high": 1655,
+      "effect": "new_visitors P50 moves by -1317 between the low and high decile of linkedin.cpm"
+     },
+     {
+      "assumption": "linkedin.ctr",
+      "spearman": 0.315,
+      "swing_p50": 938,
+      "p50_at_low": 1734,
+      "p50_at_high": 2672,
+      "effect": "new_visitors P50 moves by 938 between the low and high decile of linkedin.ctr"
+     },
+     {
+      "assumption": "linkedin.new_visitor_share",
+      "spearman": 0.261,
+      "swing_p50": 758,
+      "p50_at_low": 1726,
+      "p50_at_high": 2485,
+      "effect": "new_visitors P50 moves by 758 between the low and high decile of linkedin.new_visitor_share"
+     },
+     {
+      "assumption": "google.new_visitor_share",
+      "spearman": 0.198,
+      "swing_p50": 447,
+      "p50_at_low": 1917,
+      "p50_at_high": 2364,
+      "effect": "new_visitors P50 moves by 447 between the low and high decile of google.new_visitor_share"
+     },
+     {
+      "assumption": "google.ctr",
+      "spearman": 0.003,
+      "swing_p50": 47.0,
+      "p50_at_low": 2188,
+      "p50_at_high": 2235,
+      "effect": "new_visitors P50 moves by 47.0 between the low and high decile of google.ctr"
+     }
+    ]
+   },
+   "triggers": [],
+   "assumptions": [
+    {
+     "name": "cpm",
+     "low": 30.0,
+     "high": 70.0,
+     "dist": "lognormal",
+     "source": "S4, S5 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "A/linkedin"
+    },
+    {
+     "name": "ctr",
+     "low": 0.0025,
+     "high": 0.0045,
+     "dist": "beta",
+     "source": "S4, S6 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "A/linkedin"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 1.0,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "A/linkedin"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 1150,
+      "elasticity": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "A/linkedin"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "A/linkedin"
+    },
+    {
+     "name": "cpc",
+     "low": 1.5,
+     "high": 7.0,
+     "dist": "lognormal",
+     "source": "S7, S8 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "A/google"
+    },
+    {
+     "name": "ctr",
+     "low": 0.025,
+     "high": 0.06,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "A/google"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 0.95,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "A/google"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 80,
+      "elasticity": 0.5,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "A/google"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 40,
+      "floor": 0.9,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "A/google"
+    }
+   ],
+   "warnings": [
+    "combined = the channels added up per run; no synergy between them is modelled."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "spend",
+    "campaign_cost": {
+     "p50": 25500,
+     "p90": 25500
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  },
+  {
+   "id": "B",
+   "kind": "paid",
+   "label": "No article",
+   "channel": "LinkedIn + Google Search",
+   "buying": "mix",
+   "budget": 30000.0,
+   "days": 56,
+   "daily_budget": 536,
+   "main_metric": "new_visitors",
+   "results": {
+    "spend": {
+     "p10": 30000,
+     "p50": 30000,
+     "p90": 30000
+    },
+    "impressions": {
+     "p10": 405594,
+     "p50": 605719,
+     "p90": 900160
+    },
+    "clicks": {
+     "p10": 2014,
+     "p50": 3064,
+     "p90": 4733
+    },
+    "ctr": {
+     "p10": 0.003565,
+     "p50": 0.005008,
+     "p90": 0.007414
+    },
+    "cpc": {
+     "p10": 6.34,
+     "p50": 9.79,
+     "p90": 14.9
+    },
+    "cpm": {
+     "p10": 33.33,
+     "p50": 49.53,
+     "p90": 73.97
+    },
+    "new_visitors": {
+     "p10": 1506,
+     "p50": 2420,
+     "p90": 3836
+    },
+    "cost_per_new_visitor": {
+     "p10": 7.82,
+     "p50": 12.39,
+     "p90": 19.92
+    }
+   },
+   "note": "Channel mix: each channel runs with its own budget and assumptions; results are added up per run. No synergy between channels is modelled.",
+   "mix": [
+    {
+     "id": "B/linkedin",
+     "kind": "paid",
+     "label": "",
+     "channel": "linkedin",
+     "buying": "cpm",
+     "budget": 26000,
+     "days": 56,
+     "daily_budget": 464,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 26000,
+       "p50": 26000,
+       "p90": 26000
+      },
+      "impressions": {
+       "p10": 371142,
+       "p50": 567418,
+       "p90": 857745
+      },
+      "clicks": {
+       "p10": 1070,
+       "p50": 1731,
+       "p90": 2757
+      },
+      "ctr": {
+       "p10": 0.00227,
+       "p50": 0.003077,
+       "p90": 0.004087
+      },
+      "cpc": {
+       "p10": 9.43,
+       "p50": 15.02,
+       "p90": 24.3
+      },
+      "cpm": {
+       "p10": 30.31,
+       "p50": 45.82,
+       "p90": 70.05
+      },
+      "reach": {
+       "p10": 101937,
+       "p50": 104528,
+       "p90": 104970
+      },
+      "frequency": {
+       "p10": 3.64,
+       "p50": 5.43,
+       "p90": 8.17
+      },
+      "new_visitors": {
+       "p10": 768,
+       "p50": 1387,
+       "p90": 2317
+      },
+      "cost_per_new_visitor": {
+       "p10": 11.22,
+       "p50": 18.75,
+       "p90": 33.85
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 18.75,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.1322
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.875,
+        "day": {
+         "p10": 26.0,
+         "p50": 37.0,
+         "p90": 50.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0514,
+        "day": {
+         "p10": 42.0,
+         "p50": 51.0,
+         "p90": 56.0
+        }
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.7184,
+       "p50": 0.7887,
+       "p90": 0.8557
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpm",
+        "spearman": -0.656,
+        "swing_p50": -1542,
+        "p50_at_low": 2362,
+        "p50_at_high": 820,
+        "effect": "new_visitors P50 moves by -1542 between the low and high decile of cpm"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.512,
+        "swing_p50": 1012,
+        "p50_at_low": 941,
+        "p50_at_high": 1952,
+        "effect": "new_visitors P50 moves by 1012 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.467,
+        "swing_p50": 914,
+        "p50_at_low": 790,
+        "p50_at_high": 1704,
+        "effect": "new_visitors P50 moves by 914 between the low and high decile of new_visitor_share"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002509,
+        "p50": 0.003427,
+        "p90": 0.004555
+       },
+       "if": "ctr < 0.002509 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.15,
+        "p50": 13.49,
+        "p90": 22.73
+       },
+       "if": "cpc > 22.73 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002474,
+        "p50": 0.003377,
+        "p90": 0.004452
+       },
+       "if": "ctr < 0.002474 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.32,
+        "p50": 13.68,
+        "p90": 22.81
+       },
+       "if": "cpc > 22.81 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002418,
+        "p50": 0.003268,
+        "p90": 0.004313
+       },
+       "if": "ctr < 0.002418 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 8.71,
+        "p50": 14.13,
+        "p90": 23.21
+       },
+       "if": "cpc > 23.21 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.00227,
+        "p50": 0.003077,
+        "p90": 0.004087
+       },
+       "if": "ctr < 0.00227 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 9.43,
+        "p50": 15.02,
+        "p90": 24.3
+       },
+       "if": "cpc > 24.3 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpm",
+       "low": 30.0,
+       "high": 70.0,
+       "dist": "lognormal",
+       "source": "S4, S5 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.0025,
+       "high": 0.0045,
+       "dist": "beta",
+       "source": "S4, S6 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 1.0,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 1150,
+        "elasticity": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "frequency",
+        "half_life": 4,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.8667,
+     "start_day": 1
+    },
+    {
+     "id": "B/google",
+     "kind": "paid",
+     "label": "",
+     "channel": "google_search",
+     "buying": "cpc",
+     "budget": 4000,
+     "days": 56,
+     "daily_budget": 71.43,
+     "main_metric": "new_visitors",
+     "results": {
+      "spend": {
+       "p10": 4000,
+       "p50": 4000,
+       "p90": 4000
+      },
+      "impressions": {
+       "p10": 12945,
+       "p50": 30180,
+       "p90": 73747
+      },
+      "clicks": {
+       "p10": 551,
+       "p50": 1195,
+       "p90": 2561
+      },
+      "ctr": {
+       "p10": 0.02539,
+       "p50": 0.0394,
+       "p90": 0.05811
+      },
+      "cpc": {
+       "p10": 1.56,
+       "p50": 3.35,
+       "p90": 7.26
+      },
+      "cpm": {
+       "p10": 54.24,
+       "p50": 133,
+       "p90": 309
+      },
+      "reach": {
+       "p10": 12779,
+       "p50": 29288,
+       "p90": 68566
+      },
+      "frequency": {
+       "p10": 1.01,
+       "p50": 1.03,
+       "p90": 1.08
+      },
+      "new_visitors": {
+       "p10": 402,
+       "p50": 915,
+       "p90": 2023
+      },
+      "cost_per_new_visitor": {
+       "p10": 1.98,
+       "p50": 4.37,
+       "p90": 9.95
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_new_visitor": {
+       "ceiling": 12,
+       "p50": 4.37,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.939
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 40,
+      "floor": 0.9,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 0.0,
+        "day": null
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.9386,
+       "p50": 0.9386,
+       "p90": 0.9386
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "new_visitors",
+      "ranked": [
+       {
+        "assumption": "cpc",
+        "spearman": -0.946,
+        "swing_p50": -2234,
+        "p50_at_low": 2562,
+        "p50_at_high": 328,
+        "effect": "new_visitors P50 moves by -2234 between the low and high decile of cpc"
+       },
+       {
+        "assumption": "new_visitor_share",
+        "spearman": 0.29,
+        "swing_p50": 570,
+        "p50_at_low": 580,
+        "p50_at_high": 1149,
+        "effect": "new_visitors P50 moves by 570 between the low and high decile of new_visitor_share"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": 0.005,
+        "swing_p50": 23.0,
+        "p50_at_low": 873,
+        "p50_at_high": 896,
+        "effect": "new_visitors P50 moves by 23.0 between the low and high decile of ctr"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02582,
+        "p50": 0.04069,
+        "p90": 0.06111
+       },
+       "if": "ctr < 0.02582 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.51,
+        "p50": 3.27,
+        "p90": 7.14
+       },
+       "if": "cpc > 7.14 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02569,
+        "p50": 0.04052,
+        "p90": 0.06027
+       },
+       "if": "ctr < 0.02569 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.52,
+        "p50": 3.27,
+        "p90": 7.1
+       },
+       "if": "cpc > 7.1 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02562,
+        "p50": 0.04003,
+        "p90": 0.05921
+       },
+       "if": "ctr < 0.02562 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.54,
+        "p50": 3.31,
+        "p90": 7.12
+       },
+       "if": "cpc > 7.12 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.02539,
+        "p50": 0.0394,
+        "p90": 0.05811
+       },
+       "if": "ctr < 0.02539 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.56,
+        "p50": 3.35,
+        "p90": 7.26
+       },
+       "if": "cpc > 7.26 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "cpc",
+       "low": 1.5,
+       "high": 7.0,
+       "dist": "lognormal",
+       "source": "S7, S8 08-media-plan.json",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.025,
+       "high": 0.06,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "new_visitor_share",
+       "low": 0.6,
+       "high": 0.95,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 80,
+        "elasticity": 0.5,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 40,
+        "floor": 0.9,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [],
+     "share": 0.1333,
+     "start_day": 1
+    }
+   ],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_new_visitor": {
+     "ceiling": 12,
+     "p50": 12.39,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.4664
+    }
+   },
+   "stop_rules": [],
+   "fatigue": null,
+   "ab": null,
+   "sensitivity": {
+    "target": "new_visitors",
+    "ranked": [
+     {
+      "assumption": "google.cpc",
+      "spearman": -0.649,
+      "swing_p50": -2384,
+      "p50_at_low": 4138,
+      "p50_at_high": 1754,
+      "effect": "new_visitors P50 moves by -2384 between the low and high decile of google.cpc"
+     },
+     {
+      "assumption": "linkedin.cpm",
+      "spearman": -0.458,
+      "swing_p50": -1562,
+      "p50_at_low": 3333,
+      "p50_at_high": 1770,
+      "effect": "new_visitors P50 moves by -1562 between the low and high decile of linkedin.cpm"
+     },
+     {
+      "assumption": "linkedin.ctr",
+      "spearman": 0.349,
+      "swing_p50": 1124,
+      "p50_at_low": 1892,
+      "p50_at_high": 3016,
+      "effect": "new_visitors P50 moves by 1124 between the low and high decile of linkedin.ctr"
+     },
+     {
+      "assumption": "linkedin.new_visitor_share",
+      "spearman": 0.3,
+      "swing_p50": 986,
+      "p50_at_low": 1760,
+      "p50_at_high": 2746,
+      "effect": "new_visitors P50 moves by 986 between the low and high decile of linkedin.new_visitor_share"
+     },
+     {
+      "assumption": "google.new_visitor_share",
+      "spearman": 0.179,
+      "swing_p50": 560,
+      "p50_at_low": 2124,
+      "p50_at_high": 2684,
+      "effect": "new_visitors P50 moves by 560 between the low and high decile of google.new_visitor_share"
+     },
+     {
+      "assumption": "google.ctr",
+      "spearman": -0.006,
+      "swing_p50": 44.0,
+      "p50_at_low": 2422,
+      "p50_at_high": 2466,
+      "effect": "new_visitors P50 moves by 44.0 between the low and high decile of google.ctr"
+     }
+    ]
+   },
+   "triggers": [],
+   "assumptions": [
+    {
+     "name": "cpm",
+     "low": 30.0,
+     "high": 70.0,
+     "dist": "lognormal",
+     "source": "S4, S5 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "B/linkedin"
+    },
+    {
+     "name": "ctr",
+     "low": 0.0025,
+     "high": 0.0045,
+     "dist": "beta",
+     "source": "S4, S6 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "B/linkedin"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 1.0,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "B/linkedin"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 1150,
+      "elasticity": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "B/linkedin"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "frequency",
+      "half_life": 4,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "B/linkedin"
+    },
+    {
+     "name": "cpc",
+     "low": 1.5,
+     "high": 7.0,
+     "dist": "lognormal",
+     "source": "S7, S8 08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "B/google"
+    },
+    {
+     "name": "ctr",
+     "low": 0.025,
+     "high": 0.06,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "B/google"
+    },
+    {
+     "name": "new_visitor_share",
+     "low": 0.6,
+     "high": 0.95,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "B/google"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 80,
+      "elasticity": 0.5,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "B/google"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 40,
+      "floor": 0.9,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "B/google"
+    }
+   ],
+   "warnings": [
+    "combined = the channels added up per run; no synergy between them is modelled."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "spend",
+    "campaign_cost": {
+     "p50": 30000,
+     "p90": 30000
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  }
+ ]
+}

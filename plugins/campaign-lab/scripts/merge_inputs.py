@@ -341,8 +341,11 @@ def main():
             result["notes"].append("05-brand.json not complete: no offers marked 'not found'")
 
     market, note = load(run_dir, "04-market.json")
+    goal = ((read_json(os.path.join(run_dir, "state.json")) or {}).get("setup") or {}).get("goal")
     if note:
         result["notes"].append(note)
+    elif goal == "awareness":  # fix B8: an awareness run brings no cost-per-MQL rows into the inputs file
+        result["notes"].append("awareness run: section 7 (cost per MQL by channel) left alone")
     else:
         result["section_7"] = merge_costs(lines, market, run_rel, a.date)
 

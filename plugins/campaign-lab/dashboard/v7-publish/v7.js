@@ -24,7 +24,8 @@
     return cap(m ? m.name : name);
   }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var eur = function (v) { return v == null ? "—" : "€" + Math.round(v).toLocaleString("en-US"); };
+  // money under €20 keeps one decimal (€11.8, not €12): rules.md, dashboard fixes D5
+  var eur = function (v) { return v == null ? "—" : Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); };
   var num = function (v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); };
 
   /* Key metrics (3 columns x 2 rows, Chance included); more than 6: a More button. */
@@ -49,8 +50,8 @@
              '</span><span class="s">' + m[4](m[1]) + '–' + m[4](m[3]) + '</span></div>';
     });
     cells.push(f.prob_under_ceiling_pct != null
-      ? '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v">' + f.prob_under_ceiling_pct + '%</span><span class="s">of runs ≤ ' + eur(f.ceiling_value) + ' per MQL</span></div>'
-      : '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v muted">—</span><span class="s">none for awareness</span></div>');
+      ? '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v">' + f.prob_under_ceiling_pct + '%</span><span class="s">of runs ≤ ' + eur(f.ceiling_value) + ' per ' + esc(f.max_cost_per || "MQL") + '</span></div>'
+      : '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v muted">—</span><span class="s">not in the simulation</span></div>');
     if (cells.length > 6) {
       cells = cells.slice(0, 5).concat(cells.slice(5).map(function (c) { return c.replace('class="v6-cell"', 'class="v6-cell" data-extra'); }));
       cells.push('<button type="button" class="v6-pill more" aria-expanded="false">More (' + (cells.length - 5) + ')</button>');
@@ -119,8 +120,8 @@
       f.scale_high ? ["Scale budget", (f.scale_low !== f.scale_high ? eur(f.scale_low) + "–" : "") + eur(f.scale_high) + " over " + esc(f.scale_months || 3) + " months if the test passes"] : null,
       ["Expected", aw ? "about " + about(f.reach_p50) + " reached, " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"
                       : "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each"],
-      ["Confidence", aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors"
-                        : f.prob_under_ceiling_pct == null ? "–" : "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + " per MQL"]
+      ["Confidence", f.prob_under_ceiling_pct == null ? (aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors" : "–")
+                        : "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + " per " + esc(f.max_cost_per || "MQL")]
     ].filter(Boolean);
     // Copy, any format: its first line (the lead piece's headline, market version first); "more" opens all of it.
     // Then one field per other kind of copy (SEO, ...), same style: its first line and "more" for that kind.
@@ -153,7 +154,16 @@
   dash.onData(function () {
     var f = front();
     setTimeout(lockTicks, 0);
+    // fix D11: show the page only once its fonts are in and every chart has drawn with them (no reflow after showing)
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2000); })]).then(function () {
+      dispatchEvent(new Event("resize"));  // charts redraw with the final fonts
+      setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () {
+        document.querySelectorAll(".cl-main.page-loading").forEach(function (m) { m.classList.remove("page-loading"); });
+      }); }); }, 60);
+    });
   });
+  setTimeout(function () { document.querySelectorAll(".cl-main.page-loading").forEach(function (m) { m.classList.remove("page-loading"); }); }, 4000);  // never stay hidden
 
   /* "Run in Claude Code": copy button (its three words are in the HTML) */
   document.querySelectorAll("[data-copy]").forEach(function (b) {
@@ -173,7 +183,7 @@
   function noteText() {
     var d = lab().dashboard || {};
     return (d.install_url ? 'Needs the plugin: <a href="' + esc(d.install_url) + '" target="_blank" rel="noopener">Install</a> · ' : "") +
-      "During a run, Claude Code pauses at checkpoints. To change something, choose Other and type it.";
+      "During a run, Claude Code pauses at checkpoints. Reply Approve or type your changes.";
   }
   function copyRun(btn) {
     function say(ok) {

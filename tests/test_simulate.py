@@ -126,6 +126,37 @@ class HandChecks(Base):
         self.assertNotIn("pipeline_value", r)
         self.assertNotIn("cost_per_mql", r)
 
+    def test_awareness_cost_per_new_visitor_is_simulated(self):
+        # Fix B9: 3,000 / about 400 new visitors = about €7.5 per new visitor, per run, with the ceiling chance.
+        cfg = {"goal": "awareness", "ceiling": {"cost_per_new_visitor": 8}, "options": [{
+            "id": "aw", "buying": "cpm", "budget": 3000, "days": 20, "audience_size": 50000,
+            "assumptions": {"cpm": fixed(30), "ctr": fixed(0.005), "new_visitor_share": fixed(0.8)}}]}
+        o = self.run_cfg(cfg)["options"][0]
+        self.assertEqual(set(o["results"]["cost_per_new_visitor"]), {"p10", "p50", "p90"})
+        self.assertBetween(o["results"]["cost_per_new_visitor"]["p50"], 7.0, 8.1, "cost per new visitor")
+        c = o["ceiling_check"]["cost_per_new_visitor"]
+        self.assertTrue(c["passes_p50"])
+        self.assertGreater(c["prob_under_ceiling"], 0.5)
+        part = lambda pid, budget: {"id": pid, "channel": pid, "buying": "cpm", "budget": budget, "days": 20,
+                                    "audience_size": 50000, "assumptions": copy.deepcopy(cfg["options"][0]["assumptions"])}
+        cfg["options"] = [{"id": "m", "kind": "paid", "mix": [part("li", 2000), part("gs", 1000)]}]
+        o = self.run_cfg(cfg)["options"][0]
+        self.assertIn("cost_per_new_visitor", o["results"])
+        self.assertIn("cost_per_new_visitor", o["ceiling_check"])
+
+
+class DailyNewVisitors(Base):
+    def test_D8_daily_mode_adds_up_new_visitors(self):
+        cfg = {"goal": "awareness", "options": [{
+            "id": "aw", "buying": "cpm", "budget": 3000, "days": 20, "audience_size": 50000,
+            "assumptions": {"cpm": fixed(30), "ctr": fixed(0.005), "new_visitor_share": fixed(0.8)}}]}
+        d = self.run_cfg(cfg, daily="aw")["option"]["per_day"]
+        r = self.run_cfg(cfg)["options"][0]["results"]["new_visitors"]
+        self.assertEqual(len(d), 20)
+        self.assertLessEqual(d[0]["new_visitors"]["p50"], d[-1]["new_visitors"]["p50"])
+        self.assertBetween(d[-1]["new_visitors"]["p50"], r["p50"] - 15, r["p50"] + 15, "day 20 vs summary")
+        self.assertNotIn("new_visitors", self.run_cfg(self.growth(), daily="a")["option"]["per_day"][-1])
+
 
 class ChannelMix(Base):
     def mix(self):

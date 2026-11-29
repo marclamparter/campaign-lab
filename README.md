@@ -1,51 +1,58 @@
 # Campaign Lab
 
-**A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and the expected cost per marketing qualified lead (MQL), always as a range.
+**A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and what it is expected to deliver: cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range.
+
+![The Campaign Lab dashboard for the Claude Design example: inputs, simulated key metrics, cost per MQL by option, the campaign day by day and the recommendation](docs/dashboard.png)
 
 It works for any company. The plugin holds the rules, agents and scripts; your company data and runs stay in your own project folder.
 
 > **Quick start**
 >
-> 1. Install the plugin (below) in a project folder.
-> 2. Type `/campaign-lab:run`. The first time, it sets up the folder for you.
-> 3. Answer the Setup screens and the 4 checkpoints. **At checkpoints, type your changes under Other.**
+> 1. Install the plugin once, at user scope (below).
+> 2. Make a folder, open Claude Code there, and type `/campaign-lab:run`. The first time, it sets up the folder for you.
+> 3. Answer the Setup screens. At each of the 4 checkpoints, **Approve**, or type your changes.
 
 ## Install
 
 1. Install [Claude Code](https://claude.com/claude-code) and sign in.
 2. Have Python 3.8+ with `numpy` (for the simulation): `python3 -m pip install --user numpy`.
-3. In the folder you want as your Campaign Lab project, add the marketplace and install the plugin:
+3. Add the marketplace and install the plugin once, at **user scope**, so it works in every folder:
 
 ```bash
 claude plugin marketplace add marclamparter/campaign-lab
 ```
 
 ```bash
-claude plugin install campaign-lab@campaign-lab --scope project
+claude plugin install campaign-lab@campaign-lab --scope user
 ```
 
-4. Open Claude Code in that folder and type `/campaign-lab:run`. The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the example and `.gitignore` lines, never overwriting a file, and checks Python and numpy.
+4. Make a folder for your Campaign Lab project, open Claude Code there, and type `/campaign-lab:run`. (Typing "campaign lab" without the slash only explains the command; it never starts a run.) The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the two examples and `.gitignore` lines, never overwriting a file, and checks Python and numpy.
 5. Optional: Google Chrome with the Claude in Chrome extension, so research agents can read social platforms and ad libraries (read only). Without it those channels are marked "not measured".
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `/campaign-lab:setup` | Sets up the current folder as a Campaign Lab project (`--no-example` leaves the example out) |
+| `/campaign-lab:setup` | Sets up the current folder as a Campaign Lab project (`--no-example` leaves both examples out) |
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
-On the dashboard, the console's copy button copies `/campaign-lab:run` to paste into Claude Code; "Run in Claude Code" opens the console.
+On the dashboard, "Run in Claude Code" and the console's copy button both copy `/campaign-lab:run`, for you to paste into Claude Code.
 
-## Try the example
+## Try the examples
 
-Setup copies one finished example run into your project: **Anthropic, Claude Design** (US first, then UK, mixed paid and organic), in `runs/example-claude-design/` with its company folder `companies/anthropic/`. Start with `runs/example-claude-design/10-recommendation.md`, or type `/campaign-lab:dashboard` (it opens on "Example run · Claude Design"; your own runs are added to the Run dropdown as 1, 2, 3 …).
+Setup copies two finished example runs into your project:
+
+- **Anthropic, Claude Design** (lead gen, US first then UK, mixed paid and organic): `runs/example-claude-design/`, company folder `companies/anthropic/`.
+- **KUKA, robot linear units** (awareness, DACH, paid LinkedIn and Google Search): `runs/example-kuka-linear-units/`, company folder `companies/kuka/`. It shows how an awareness run differs: no MQL fields, a ceiling per new visitor, CPM and reach targets.
+
+Start with either run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Claude Design (lead gen)" and "Example · KUKA (awareness)"; your own runs are added as 1, 2, 3 ….
 
 ## A run
 
-1. **Setup (4 screens):** run size and company (**New company** first; the example company is offered too), campaign type, mode (paid, organic or mixed), duration and launch date, product, region and key metrics, then the budget for the first test. A new company's folder is created for you from the plugin's template.
+1. **Setup (5 short screens):** run size and company (**New company** first; the example company is offered too); campaign type, mode (paid, organic or mixed), duration and launch date; product and region; key metrics (pre-filled for the campaign type: approve or change them); the budget for the first test. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
-3. **Four checkpoints** (research, strategy, copy, budget). Each asks two things: your decision (**Approve**, **Redo** or **Stop**; at checkpoint 4, a budget option) and a rating from 1 to 5. **To change anything, type your changes under Other** ("Your changes (type here)"): Other means approve with your changes.
+3. **Four checkpoints** (research, strategy, copy, budget). Each asks one thing: **Approve**, or type your changes (or "redo …" / "stop"). At checkpoint 4, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
 4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard.
 
 | Run size | Machine time | Simulation runs | When |
@@ -70,7 +77,7 @@ Time counts machine time only, not time waiting for you. **Interrupted?** Type `
 | `companies/<company>/`: inputs, brand file, idea bank, connections | `reference/rules.md` and `reference/playbook.md`: the rules every run follows |
 | `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 12 agents, the coordinator and the copied marketing skills |
 | `learnings.md`, `benchmarks/channels.md`: grow with every run | `scripts/`, `bin/`, `hooks/`: plain code, the `cl-*` commands and the guards |
-| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the Claude Design example |
+| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the two examples (Claude Design, KUKA) |
 
 Your project's `.gitignore` keeps company folders, runs, keys and the built dashboard out of git. To change the playbook for one project, put your own `playbook.md` in the project folder: it wins over the plugin's.
 

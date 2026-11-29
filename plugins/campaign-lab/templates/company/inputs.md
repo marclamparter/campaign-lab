@@ -27,7 +27,7 @@ Products (slug for the start command, one per product line):
 |---|---|---|---|---|---|---|
 | MISSING | MISSING | MISSING | MISSING (the brand auditor finds it, e.g. "AI design tool"; not the company's industry) | MISSING (e.g. 2–4 groups of rivals for the same buyer; the competitor scout proposes them if empty) | assumption — confirm with the company | |
 
-## 1. MQL definition
+## 1. MQL definition (lead gen and conversion runs only)
 
 | Value | Status | Source |
 |---|---|---|
@@ -35,13 +35,24 @@ Products (slug for the start command, one per product line):
 
 Open questions for the company: which company sizes and industries count, whether a contact-form enquiry counts as (a), and who accepts the MQL (marketing or sales).
 
-## 2. Target cost per MQL
+## 2. Target cost per MQL (lead gen and conversion runs only)
 
 | Value | Status | Source |
 |---|---|---|
 | MISSING (low = good, high = the most we pay) | assumption — confirm with the company | Replace with the company's target. Check it against section 7 once the market researcher has filled it. |
 
 This range is the **ceiling** in playbook §6. A channel whose expected cost per MQL (P50) is above the high end is not recommended.
+
+## 2b. Awareness and traffic targets (awareness and traffic runs only)
+
+The campaign type drives which targets a run uses: awareness and traffic runs use these rows and never §1, §2 or §7, and no MQL gate. The max cost row is the **ceiling** in playbook §6 for these runs.
+
+| Target | Value | Status | Source |
+|---|---|---|---|
+| Max cost per new visitor (awareness) or per click (traffic) | MISSING | assumption — confirm with the company | |
+| CPM target (low–high, and the most we pay) | MISSING | assumption — confirm with the company | |
+| Reach target (people reached in the campaign's audience) | MISSING | assumption — confirm with the company | |
+| Frequency target (views per person over the campaign, and the weekly cap) | MISSING | assumption — confirm with the company | |
 
 ## 3. Test budget range
 
@@ -72,7 +83,7 @@ From the **brand auditor** (step 5, `05-brand.json` → `data.offers`), merged b
 | Offer | Type | Product | Link | Gated (form)? | Last seen | Status | Source |
 |---|---|---|---|---|---|---|---|
 
-## 7. Typical cost per MQL for the company's industry, by channel
+## 7. Typical cost per MQL for the company's industry, by channel (lead gen and conversion runs only)
 
 From the **market researcher** (step 4, `04-market.json` → `data.cost_per_mql`), merged by the coordinator after wave 1. Ranges only, each with source, date and region. Most sources report cost per lead: if a cost per MQL is derived (CPL ÷ lead-to-MQL rate), say so and give both. Empty until the first run.
 
