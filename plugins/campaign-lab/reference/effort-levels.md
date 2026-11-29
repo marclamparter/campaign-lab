@@ -4,7 +4,7 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 
 ## When to use which
 
-- **Full run, always, for a company's first run:** Setup skips the run-size question and says so ("First run for <company>: full run, about 60 minutes").
+- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for <company>: full run, about 60 minutes").
 - **Full run:** also when the market has changed a lot (new competitor, launch, spikes flagged in recent watches), when the latest research is older than 30 days, or when the user asks.
 - **Quick run:** only for a company already run once, when a run or weekly watch less than 30 days old exists and no major change is flagged since. Reuses that research and fills only what is new or missing. With nothing to reuse, research gets the full caps even in a quick run.
 

@@ -231,7 +231,7 @@
   function screens() {
     var f = front(), L = lab(), tp = type(), rs = L.run_sizes || {};
     var all = (dash.data("front").data || []).map(function (r) { return r.product_name; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).slice(0, 2);
-    var vals = { company: f.company || "MISSING", company_option: f.example ? "Example: " + (f.company_name || f.company) : "Last run: " + (f.company || "MISSING"), type: tp.name, suggested: (tp.suggested || []).join(", "), groups: L.groups_text || "",
+    var vals = { company: f.company || "MISSING", company_option: f.example ? "Example: " + (f.company_name || f.company) : "Last run: " + (f.company_name || f.company || "MISSING"), type: tp.name, suggested: (tp.suggested || []).join(", "), groups: L.groups_text || "",
                  revenue_note: f.breakeven_status === "confirmed" ? "" : (L.revenue_note || ""), result: tp.result || "",
                  cap1: (tp.caps || [])[0] || "", cap2: (tp.caps || [])[1] || "", quick_runs: rs.quick || "", full_runs: rs.full || "" };
     function fill(s) { return s == null ? s : String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in vals ? vals[k] : m; }); }

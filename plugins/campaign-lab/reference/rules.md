@@ -80,7 +80,7 @@ Project (the working folder, set up by `/campaign-lab:run` on first use, or `/ca
 
 ### Setup (checkpoint 0)
 
-Before any research, five short screens, asked word for word from `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`: (1) run size (quick ~35 min, 2,000 simulation runs; full ~60 min, 5,000; a company's first run is always full and not asked) and company; (2) campaign type (lead gen, awareness, traffic, conversion or custom), mode, duration and launch date; (3) product and region (based on research, international, or the user's own words); (4) key metrics, pre-filled from the campaign type and simulated only; (5) total budget and max cost per main result (and connections, once per company). Holidays of the region are checked after screen 3. Setup writes the product, region and budget answers into the inputs file and is recorded in `state.json` → `setup`; the strategist plans within it. It is not one of the four checkpoints. Nothing else is asked during a run (see v1 fixes, B7).
+Before any research, five short screens, asked word for word from `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`: (1) run size (quick ~35 min, 2,000 simulation runs; full ~60 min, 5,000; always asked first, since the company is not known yet; a company's first run is full whatever was picked) and company; (2) campaign type (lead gen, awareness, traffic, conversion or custom), mode, duration and launch date; (3) product and region (based on research, international, or the user's own words); (4) key metrics, pre-filled from the campaign type and simulated only; (5) total budget and max cost per main result (and connections, once per company). Holidays of the region are checked after screen 3. Setup writes the product, region and budget answers into the inputs file and is recorded in `state.json` → `setup`; the strategist plans within it. It is not one of the four checkpoints. Nothing else is asked during a run (see v1 fixes, B7).
 
 ### Phase 1 — Research (two waves, no questions asked)
 
@@ -277,6 +277,13 @@ From the first KUKA run. Each fix has a test in `tests/test_v1_fixes.py` (or the
 - **F2. Asset language is flagged.** The brand auditor marks every offer or page not in the copy language as "to create" (`language_gap`); checkpoint 1 lists them. Why: the KUKA copy offered an English-only brochure to German buyers until the verifier caught it.
 - **F3. The monitor gets research-sized turns on full runs** (50, as the research agents). Why: three options and two channel parts did not fit in 20 turns.
 - **Headline limit is checked in code.** `cl-check-step` fails a headline over 140 characters (output-format.md). Why: five KUKA headlines were over the limit and only the dashboard build warned.
+
+## Setup fixes (1.0.1)
+
+Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
+
+- **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
+- **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
 
 ## Dashboard fixes (2026-11-29)
 

@@ -218,9 +218,33 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
+
+
+class SetupFixes(unittest.TestCase):
+    """1.0.1 Setup fixes (rules.md, "Setup fixes")."""
+
+    def test_S1_run_size_then_company_every_run(self):
+        first = questions()["setup"][0]
+        self.assertEqual([q["topic"] for q in first], ["run size", "company"])
+        self.assertNotIn("not asked", first[0].get("hint", ""))
+        skill = read(SKILL)
+        screen1 = skill.split("**Screen 1:", 1)[1].split("**Screen 2:", 1)[0]
+        self.assertIn("never because the company might be new", screen1)
+        self.assertNotRegex(screen1, r"skipped for a company's first run")
+        for text in (read(PLUGIN, "reference", "effort-levels.md"), read(PLUGIN, "reference", "rules.md")):
+            self.assertNotRegex(text, r"skips the run-size question|first run is always full and not asked")
+
+    def test_S2_no_file_paths_in_options(self):
+        path = re.compile(r"\b(runs|companies|templates)/|\.(md|json)\b|_template")
+        for t in all_question_text(questions()):
+            self.assertNotRegex(t, path, t)
+        self.assertIn("ever shows a file path or folder name", read(SKILL))
+        # the console's "Last run" option shows the company name, never its folder slug
+        v7 = read(PLUGIN, "dashboard", "v7-publish", "v7.js")
+        self.assertIn('"Last run: " + (f.company_name ||', v7)
 
 class Examples(unittest.TestCase):
     """C: KUKA ships as the second example, with its own dropdown label."""
