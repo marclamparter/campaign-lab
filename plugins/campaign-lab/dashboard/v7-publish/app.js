@@ -1015,8 +1015,17 @@ function runData(id) {
     return document.createTextNode(fmt((labRow(D).charts || {})[node.getAttribute("data-chart-key")]));
   });
   drawing("arch", ["lab"], function (D, node) {
-    var s = labRow(D).arch_svg || "";
-    if (node.getAttribute("data-sig") !== String(s.length)) { node.setAttribute("data-sig", String(s.length)); node.innerHTML = s; }  // built and escaped by scripts/lab_map.py
+    var L = labRow(D), s = L.arch_svg || "", t = L.arch_text || {}, cols = L.arch_cols || [];
+    if (node.getAttribute("data-sig") === String(s.length)) return;
+    node.setAttribute("data-sig", String(s.length));
+    // V10: the whole picture on a wide screen; on a narrow one its head and foot as text and its columns stacked
+    var e = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    node.innerHTML = '<div class="arch-wide">' + s + '</div>' +  // the SVGs are built and escaped by scripts/lab_map.py
+      '<div class="arch-narrow"><h3 class="arch-t">' + e(t.title) + '</h3><p class="arch-s">' + e(t.subtitle) + '</p>' +
+      '<div class="arch-box"><b>' + e(t.coordinator) + '</b><span>' + e(t.coordinator_summary) + '</span></div>' +
+      '<div class="arch-box arch-setup"><b>0 ' + e(t.setup) + '</b><span>' + e(t.setup_summary) + '</span><em>' + e(t.you_decide) + '</em></div>' +
+      cols.map(function (c) { return '<div class="arch-col">' + c + '</div>'; }).join("") +
+      '<p class="arch-f">' + e(t.models) + '</p><p class="arch-f">' + e(t.time_label) + ' <b>' + e(t.time_value) + '</b></p><p class="arch-src">' + e(t.source) + '</p></div>';
   });
   drawing("run-options", ["lab"], function (D, node) {
     var runs = labRow(D).runs || [], r = curRun();

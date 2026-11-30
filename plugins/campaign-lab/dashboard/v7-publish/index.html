@@ -393,7 +393,8 @@
   .v7-agent .v7-a-sub { margin: 0 0 14px; color: var(--cl-muted); font-size: 13px; }
   .v7-agent dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 0 0 16px; font-size: 14px; }
   .v7-agent dt { color: var(--cl-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
-  .v7-agent dd { margin: 0; }
+  .v7-agent dd { margin: 0; min-width: 0; } .v7-agent .v7-chip { max-width: 100%; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .v7-agent dl { grid-template-columns: minmax(0, 1fr); gap: 2px 0; } .v7-agent dd { margin-bottom: 8px; } }  /* V13: no sideways scroll on a phone */
   .v7-agent .v7-chip { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; background: #F0F3EF; font-size: 12.5px; }
   .v7-agent .v7-a-found { border-top: 1px solid #EEF1ED; padding-top: 12px; }
   .v7-agent .v7-a-found h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--cl-green, #2E6B57); }
@@ -409,8 +410,15 @@
   .cl-dlg.v4-arch { width: min(1240px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 16px 18px 12px; }
   .v4-arch .cl-close { top: 6px; right: 10px; }
   .v4-archwrap { overflow: auto; }
-  .v4-archwrap svg { width: 100%; height: auto; max-height: calc(100vh - 64px); display: block; border-radius: 8px; }
-  @media (max-width: 760px) { .v4-archwrap svg { min-width: 860px; max-height: none; } }
+  .v4-archwrap .arch-wide svg { width: 100%; height: auto; max-height: calc(100vh - 64px); display: block; border-radius: 8px; }
+  /* V10: on a narrow screen the Architecture columns stack (no sideways scroll); wide: the whole picture */
+  .v4-archwrap { container-type: inline-size; } .arch-narrow { display: none; }
+  @container (max-width: 900px) { .arch-wide { display: none; } .arch-narrow { display: block; } }
+  .arch-narrow .arch-t { font: 400 22px/1.2 var(--cl-serif); margin: 0 0 4px; } .arch-narrow .arch-s { margin: 0 0 12px; color: var(--cl-muted); font-size: 13px; }
+  .arch-narrow .arch-box { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--cl-green); border-radius: 3px; background: #fff; margin: 0 0 10px; font-size: 12.5px; }
+  .arch-narrow .arch-setup { background: #D9E8DF; border: 0; border-left: 3px solid var(--cl-green); } .arch-narrow .arch-box em { font-style: normal; font-weight: 600; color: #1F4D3D; }
+  .arch-narrow .arch-col svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 6px; }
+  .arch-narrow .arch-f { margin: 6px 0 0; font-size: 12.5px; } .arch-narrow .arch-src { margin: 4px 0 0; font-size: 11px; color: var(--cl-muted); }
   .v4-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   .v4-howto { margin: 12px 0 0 4px; padding: 10px 12px; border: 1px solid var(--cl-line); border-radius: 10px; background: color-mix(in srgb, var(--cl-panel) 70%, transparent); font-size: 12px; line-height: 1.45; }
@@ -611,7 +619,7 @@
   .v7-parts > [data-k="Expected"], .v7-parts > [data-k="Confidence"] { flex-grow: 1.45; }
   .v7-parts > div { min-width: 0; overflow: hidden; padding: 0 14px; border-left: 1px solid var(--cl-line); }
   .v7-parts > div:first-child { border-left: 0; padding-left: 0; }
-  .v7-parts dd { overflow-wrap: anywhere; }
+  .v7-parts dd { overflow-wrap: break-word; }
   .v7-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .v7-clamp3 { -webkit-line-clamp: 3; line-clamp: 3; }
   .v7-more { display: inline-block; margin-top: 2px; }
@@ -641,6 +649,10 @@
   .v7-parts.v8-extras { display: grid; grid-template-columns: repeat(var(--v8-cols), minmax(0, 1fr)); gap: 6px 0; margin-bottom: 4px; }
   .v7-parts.v8-extras > div { min-width: 0; }
   .v7-parts.v8-extras > .v8-row2 { grid-column-start: 1; border-left: 0; padding-left: 0; }
+  /* V12: the Recommendation card's fields: 2 columns on a narrow card, 1 on a very narrow one (after the column count set in v7.js) */
+  @container (max-width: 640px) { .v7-rec .v7-parts, .v7-rec .v7-parts.v8-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+    .v7-rec .v7-parts > div { border-left: 0; padding: 0; } .v7-rec .v7-parts.v8-extras > .v8-row2 { grid-column-start: auto; } }
+  @container (max-width: 380px) { .v7-rec .v7-parts, .v7-rec .v7-parts.v8-extras { grid-template-columns: minmax(0, 1fr); } }
   .v7-copy { margin-left: 6px; padding: 1px 9px !important; font-size: 11.5px !important; vertical-align: 1px; }
   /* V8: narrow and phone. The title and the two buttons come first, then the step rail, then the rest of the page.
      The main column's wrappers step aside (display: contents) so the three can be ordered; the gaps match the wide layout. */
@@ -653,14 +665,14 @@
     .cl-page .cl-front .v4-head > .v4-buttons { order: 2; margin: 14px 16px 22px; flex-wrap: wrap; gap: 8px; }
     .cl-front > .cl-rail { order: 3; }
     .cl-page .cl-front .v4-titles > .v7-label { margin-top: 22px; }
-    .cl-page .cl-front .cl-main.v4 > :not(dialog), .cl-page .cl-front .v4-titles > :not(.v4-h1) { margin-left: 16px; margin-right: 16px; }
+    .cl-page .cl-front .cl-main.v4 > :not(dialog), .cl-page .cl-front .v4-titles > :not(.v4-h1) { margin-left: 16px !important; margin-right: 16px !important; }  /* V11: one margin for every section */
     .cl-main.v4 > :last-child { margin-bottom: 24px; }
     .cl-page .cl-front .cl-main.v4 > .co { width: auto; margin: 16px 16px 24px; }  /* the console's 100% width would add the side margins */
   }
   /* L1: the one pattern for every label + value row. The value never shrinks; the label wraps to a second line,
      or (.one) ends with "…" and shows the full text on hover. Text never overlaps (tests/test_text_collisions.py). */
   .cl-kv { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 11.5px; line-height: 1.3; color: var(--cl-muted); }
-  .cl-kv > .cl-kv-l { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .cl-kv > .cl-kv-l { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
   .cl-kv > .cl-kv-v { flex: 0 0 auto; white-space: nowrap; font-weight: 600; }
   .cl-kv.one > .cl-kv-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cl-kv.on, [data-draw="v3-sens"] .cl-kv { color: var(--cl-ink); } .cl-kv.on > .cl-kv-l { font-weight: 600; }

@@ -97,7 +97,8 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     function idxOf(d) { return d <= cal.phase1_days ? d - 1 : restartIdx + (d - cal.phase1_days - 1); }
 
     var w = host.clientWidth || 800, narrow = w < 560;
-    var L = narrow ? 36 : 46, R = narrow ? 58 : 104, T = 18, hgt = Math.min(420, Math.max(120, (host.clientHeight || 182) - 30)), k = hgt / 182;  // v6: fills its box; v7: shrinks (not spills) when the console opens
+    // V11: narrow R leaves room for the end label ("€30,000") inside the chart
+    var L = narrow ? 36 : 46, R = narrow ? 70 : 104, T = 18, hgt = Math.min(420, Math.max(120, (host.clientHeight || 182) - (host.__keyH || 30))), k = hgt / 182;  // v6: fills its box; v7: shrinks (not spills) when the console opens
     var sTop = T, mTop = 86 * k, mBot = hgt - 34, sBot = Math.min(60 * k, mTop - 24);  // v7: a short chart keeps room for the MQLs title and the date labels
     var x = function (i) { return L + (w - L - R) * i / span; };
     var last = days[days.length - 1];
@@ -205,6 +206,9 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var ff = front();  // below the playbook floor: said once, at the line's right end
     if (ff.below_floor && ff.mql_floor) key.appendChild(h("span", "plain v8-floor", "Below the " + ff.mql_floor + "-MQL floor: a test, not proof yet."));
     host.appendChild(key);
+    // V11: notes that wrap (a phone) need more than the 30 px kept for them: redraw once with a shorter chart, never spill
+    var kh = key.offsetHeight + 6;
+    if (kh > (host.__keyH || 30)) { host.__keyH = kh; setTimeout(function () { dash.draw("v3-timeline"); }, 0); }
   });
 
   /* ------------------------------------------------ cost per MQL by option (short names) */
