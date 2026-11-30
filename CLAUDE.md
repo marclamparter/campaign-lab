@@ -8,3 +8,4 @@ This repository is the Campaign Lab Claude Code plugin and its marketplace, noth
 - Changes to rules, playbook, agents or skills are proposed and applied only after approval (rules.md, Self-learning).
 - Check a change with `python3 -m unittest discover -s tests` (runs against a temporary project) and `claude plugin validate plugins/campaign-lab`.
 - A release: set the version in `plugins/campaign-lab/.claude-plugin/plugin.json`, run `python3 tools/build_demo.py` (rebuilds the public demo, `docs/demo/index.html`), then the tests and validate above, commit, tag `campaign-lab--v<version>`, push main and the tag (rules.md, V9).
+- On a dev branch (version `x.y.z-dev.N`): run `python3 tools/bump_dev.py` before every commit that changes the plugin, so a reinstall always picks it up (rules.md, V19).

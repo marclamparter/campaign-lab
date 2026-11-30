@@ -26,7 +26,8 @@ class Demo(unittest.TestCase):
         v = json.load(open(os.path.join(PLUGIN, ".claude-plugin", "plugin.json"), encoding="utf-8"))["version"]
         m = re.search(r'<meta name="campaign-lab-version" content="([^"]+)">', self.page)
         self.assertTrue(m, "the demo has no version stamp: run python3 tools/build_demo.py")
-        self.assertEqual(m.group(1), v, "the demo is %s, the plugin %s: run python3 tools/build_demo.py" % (m.group(1), v))
+        series = lambda x: re.sub(r"(-dev)\.\d+$", r"\1", x)  # V19: dev.N commits share their series' demo
+        self.assertEqual(series(m.group(1)), series(v), "the demo is %s, the plugin %s: run python3 tools/build_demo.py" % (m.group(1), v))
 
     def test_V9_both_examples_no_local_paths(self):
         for run in ('"cl_run": "example"', '"cl_run": "example-2"'):
