@@ -243,6 +243,10 @@ class PageCheckFixes(unittest.TestCase):
                 body = src[m.end():end if end > 0 else len(src)]
                 for sel in ("#co-text", "#co-copy", "co-text", "co-copy"):
                     self.assertNotIn(sel, body, "%s draw %s touches %s" % (js, m.group(1), sel))
+            # nothing writes the command box at load: only event handlers (submit, focus) may touch it
+            self.assertNotRegex(src, r"co-text[^\n]*(\.value = RUN|readOnly = true)", js)
+        page = open(os.path.join(self.V7, "index.html"), encoding="utf-8").read()
+        self.assertRegex(page, r'<input id="co-text" value="/campaign-lab:run" readonly')
 
 
 class SetupFixes(unittest.TestCase):

@@ -290,7 +290,7 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 
 - **P1. Drawn areas start empty.** No element with `data-draw` holds static text or markup in `index.html` (a lone "—" placeholder is fine); the console note's text comes only from its drawing (`v7-note` in `v7.js`). Why: the page check flagged `not_empty` at `v7-note`.
-- **P2. A drawing writes only inside its own element.** No `dash.draw` callback touches the command box (`#co-text`), the copy icon or any other element outside the one it draws; that set-up runs in `dash.onData`. Why: the page check flagged `stray_write` at `co-text`.
+- **P2. A drawing writes only inside its own element, and nothing writes to the command box at load.** No `dash.draw` callback touches an element outside the one it draws, and no load-time code (a drawing or `dash.onData`) writes to the command box (`#co-text`): its value and `readonly` are in `index.html`, and app mode unlocks it on focus. Why: the page check flagged `stray_write` at `co-text` (`onData` runs on every load and would overwrite what someone types).
 
 ## Dashboard fixes (2026-11-29)
 
