@@ -65,6 +65,18 @@ class TextCollisions(unittest.TestCase):
         for what in ("clipped text", "sideways scroll", "outside the margin '#verdict", "spills"):
             self.assertTrue(any(what in m for m in fails), (what, fails))
 
+    def test_V15_the_probe_sees_a_popup_off_template(self):
+        bad = ('<style>#dlg-cp .v7-cp h3{color:rgb(153,153,153) !important} #dlg-cp .v7-cp h2{font-family:Arial,sans-serif !important}</style></body>')
+        page = open(self.preview, encoding="utf-8").read().replace("</body>", bad, 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "control.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(page)
+            fails = collide.check(path, self.runs[0], widths=[1440])
+        t = [m for m in fails if "pop-up template" in m and "checkpoint" in m]
+        self.assertTrue(any("title is" in m for m in t), fails)
+        self.assertTrue(any("section label" in m for m in t), fails)
+
     def test_V10_V12_layout_rules_in_place(self):
         import lab_map
         lab = lab_map.load(PLUGIN)

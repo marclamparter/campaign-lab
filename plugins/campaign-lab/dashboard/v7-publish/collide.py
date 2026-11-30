@@ -107,6 +107,22 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       if ((b.left < lo - 1.5 || b.right > hi + 1.5) && !seen['m|' + q]) { seen['m|' + q] = 1; fails.push({ w: w, layer: 'page', a: 'outside the margin', b: q + ' ' + Math.round(b.left) + '-' + Math.round(b.right) + 'px, margin ' + Math.round(lo) + '-' + Math.round(hi), px: [0, 0] }); }
     });
   }
+  function template(layer, root, w) {  // V15: every pop-up: a serif title and green section labels
+    if (layer === 'architecture') return;  // its title is part of the picture
+    var t = root.querySelector('.cl-pop-t, .d-title, .th, h2');
+    if (!t || !shown(t)) { if (!seen['tt|' + layer]) { seen['tt|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'pop-up template', b: 'no title', px: [0, 0] }); } return; }
+    var cs = win.getComputedStyle(t);
+    var f0 = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();  // the font actually asked for first
+    if (!/^(Newsreader|Georgia|serif)$|Serif$/i.test(f0) || parseFloat(cs.fontSize) < 20) {
+      if (!seen['ts|' + layer]) { seen['ts|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'pop-up template', b: 'title is ' + cs.fontSize + ' ' + cs.fontFamily.split(',')[0], px: [0, 0] }); }
+    }
+    root.querySelectorAll('.cl-pop-h, .d-label, .v7-cp h3, .v7-agent dt').forEach(function (h) {
+      if (!shown(h)) return; var c = win.getComputedStyle(h);
+      if ((c.color !== 'rgb(46, 107, 87)' || c.textTransform !== 'uppercase') && !seen['th|' + layer]) {
+        seen['th|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'pop-up template', b: 'section label "' + h.textContent.trim().slice(0, 20) + '" is ' + c.color, px: [0, 0] });
+      }
+    });
+  }
   function words(layer, root, w) {  // W2: never MISSING, unread or not measured in what the page shows
     var t = (root.innerText || ''), m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
     if (m && !seen['w|' + layer + m[0]]) { seen['w|' + layer + m[0]] = 1; fails.push({ w: w, layer: layer, a: 'forbidden word', b: m[0].trim(), px: [0, 0] }); }
@@ -149,10 +165,13 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     ['architecture', function () { return click('#open-arch'); }],
     ['agent', function () { click('#open-arch'); return click('[data-agent]'); }],
     ['step', function () { return click('.cl-step'); }],
-    ['confirm', function () { return click('#open-confirm'); }]
+    ['confirm', function () { return click('#open-confirm'); }],
+    ['checkpoint', function () { return click('.cl-cp-row[data-cp="1"]'); }],
+    ['setup', function () { return click('.cl-cp-row[data-cp="0"]'); }],
+    ['skill', function () { click('#open-arch'); return click('[data-skill]'); }]
   ];
   doc.querySelectorAll('[popover][id]').forEach(function (p) {
-    states.push(['popover ' + p.id, function () { try { p.showPopover(); return true; } catch (e) { return false; } }]);
+    states.push(['popover ' + p.id, function () { if (!p.textContent.trim()) return false; try { p.showPopover(); return true; } catch (e) { return false; } }]);  // an empty pop-up (e.g. no offer) never opens
   });
   for (var wi = 0; wi < widths.length; wi++) {
     var w = widths[wi];
@@ -170,7 +189,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       else {
         var top = doc.querySelectorAll('dialog[open]'), pop = doc.querySelector('[popover]:popover-open');
         var layer = pop || top[top.length - 1];
-        if (layer) { check(name, layer, null, w); words(name, layer, w); }
+        if (layer) { check(name, layer, null, w); words(name, layer, w); template(name, layer, w); }
       }
     }
   }
@@ -199,7 +218,7 @@ def check(preview, run, widths=WIDTHS, timeout=600):
     d = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
     if not d.get("boxes"):
         return ["run %s: the probe measured no text (page not loaded?)" % run]
-    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] in ("forbidden word", "clipped text", "sideways scroll", "outside the margin", "not drawn") else
+    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] in ("forbidden word", "clipped text", "sideways scroll", "outside the margin", "not drawn", "pop-up template") else
             "run %s at %dpx, %s: %r overlaps %r by %dx%dpx" % (run, x["w"], x["layer"], x["a"], x["b"], x["px"][0], x["px"][1])
             for x in d["fails"]]
 

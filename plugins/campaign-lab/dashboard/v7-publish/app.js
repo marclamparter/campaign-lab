@@ -913,10 +913,19 @@ function runData(id) {
   /* The rail's steps: one button per rail row (the lab map's steps), with the Found / Suggest /
      Decided lines drawn below. Rebuilt only when the steps change, so a selected step stays selected. */
   function escHtml(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  drawing("rail-steps", ["rail"], function (D, node) {
-    var sig = JSON.stringify((D.rail || []).map(function (r) { return [r.key, r.name]; }));
+  drawing("rail-steps", ["rail", "lab", "checkpoints"], function (D, node) {
+    var rail = D.rail || [], cps = (labRow(D).checkpoints) || [], cpRows = normalise(D.checkpoints || []);
+    if (!cps.length || !D.checkpoints) return;  // drawn once, with the checkpoint rows, so the rail never shifts
+    var sig = JSON.stringify(rail.map(function (r) { return [r.key, r.name]; })) + cpRows.length;
+    // mock-up: thin rows for Setup and the four checkpoints, each after the last step it decides
+    var cpRow = function (n, label, ans) {
+      return '      <button type="button" class="cl-cp-row" data-cp="' + n + '"><span class="cl-cp-mark">' + (n ? n : "0") + '</span><span class="cl-cp-l">' + escHtml(label) + '</span>' +
+             (ans ? '<span class="cl-cp-a">' + escHtml(ans) + '</span>' : '') + '</button>\n';
+    };
+    var after = {};
+    rail.forEach(function (r, i) { var m = /Checkpoint (\d)/.exec(r.decided_by || ""); if (m) after[m[1]] = i; });
     if (node.getAttribute("data-sig") !== sig) {
-    node.innerHTML = (D.rail || []).map(function (r) {
+    node.innerHTML = cpRow(0, "Setup", "") + rail.map(function (r, i) {
       var k = escHtml(r.key), line = function (cls, label, field) {
         return '          <span class="' + cls + '"><i>' + label + '</i><span class="cl-rail-v" data-source="rail" data-field="' + field +
                '" data-where="key=' + k + '">—</span></span>\n';
@@ -925,7 +934,11 @@ function runData(id) {
              '        <span class="cl-dot"></span>\n' +
              '        <span class="cl-step-body"><span class="cl-step-name">' + escHtml(r.name) + '</span>\n' +
              line("cl-ln", "Found", "found") + line("cl-ln", "Suggest", "suggest") +
-             '        </span>\n      </button>\n';
+             '        </span>\n      </button>\n' +
+             Object.keys(after).filter(function (n) { return after[n] === i; }).map(function (n) {
+               var c = cps.filter(function (x) { return String(x.n) === n; })[0] || {}, row = cpRows.filter(function (x) { return String(x.n) === n; })[0] || {};
+               return cpRow(+n, "Checkpoint " + n + " · " + (c.short || ""), (row.final || {}).decision || "");
+             }).join("");
     }).join("");
       node.setAttribute("data-sig", sig);
     }
@@ -1020,12 +1033,12 @@ function runData(id) {
     node.setAttribute("data-sig", String(s.length));
     // V10: the whole picture on a wide screen; on a narrow one its head and foot as text and its columns stacked
     var e = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var details = '<details class="arch-details"><summary>Details</summary><p>' + e(t.models) + '</p><p>' + e(t.time_label) + ' <b>' + e(t.time_value) + '</b></p><p class="arch-src">' + e(t.source) + '</p></details>';  // V14
     node.innerHTML = '<div class="arch-wide">' + s + '</div>' +  // the SVGs are built and escaped by scripts/lab_map.py
-      '<div class="arch-narrow"><h3 class="arch-t">' + e(t.title) + '</h3><p class="arch-s">' + e(t.subtitle) + '</p>' +
-      '<div class="arch-box"><b>' + e(t.coordinator) + '</b><span>' + e(t.coordinator_summary) + '</span></div>' +
-      '<div class="arch-box arch-setup"><b>0 ' + e(t.setup) + '</b><span>' + e(t.setup_summary) + '</span><em>' + e(t.you_decide) + '</em></div>' +
-      cols.map(function (c) { return '<div class="arch-col">' + c + '</div>'; }).join("") +
-      '<p class="arch-f">' + e(t.models) + '</p><p class="arch-f">' + e(t.time_label) + ' <b>' + e(t.time_value) + '</b></p><p class="arch-src">' + e(t.source) + '</p></div>';
+      '<div class="arch-narrow"><h3 class="cl-pop-t">' + e(t.title) + '</h3>' +
+      '<div class="arch-line"><span class="arch-k">Coordinator</span> <b>' + e(t.coordinator) + '</b> <span>' + e(t.coordinator_summary) + '</span></div>' +
+      '<div class="arch-line arch-setup" data-cp="0" role="button" tabindex="0"><b>Setup</b><em>' + e(t.you_decide) + '</em><span>' + e(t.setup_summary) + '</span></div>' +
+      cols.map(function (c) { return '<div class="arch-col">' + c + '</div>'; }).join("") + '</div>' + details;
   });
   drawing("run-options", ["lab"], function (D, node) {
     var runs = labRow(D).runs || [], r = curRun();

@@ -80,8 +80,13 @@ A checkpoint showing (one per time the checkpoint is shown; earlier showings are
  "proposed": [{"id": "approve", "label": "Approve", "recommended": true}],
  "answer": {"option": "approve_with_changes", "decision": "Approve with changes",
             "notes": "...", "at": "2026-11-20T19:25:00+01:00", "via": "chat|inbox", "message_id": null},
- "outcome": "accepted|rework|redo|stop", "logged": false}
+ "outcome": "accepted|rework|redo|stop", "logged": false,
+ "changed": ["06-strategy: Google slice added (narrow pass)", "inputs §2b: target per new visitor set"]}
 ```
+
+`changed` (1.1 on): after the answer is carried out, one line per step or file that changed because of it (what, in plain words); `[]` when nothing changed. Write it when the rework is done, never before.
+
+`setup_answers` (1.1 on): at the end of Setup, one entry per question asked, word for word: `[{"topic": "run size", "question": "<the question as asked>", "answer": "<the user's answer, or the option's label>"}]`, next to the resolved `setup` settings. A question skipped because the arguments answered it gets `"answer": "<value> (from the arguments)"`.
 
 `logged: true` means this showing's entry is already in `learnings.md`. For checkpoint 4, `proposed` lists every budget option with `total` and `days`, the planner's pick first.
 

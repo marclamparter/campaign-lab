@@ -218,7 +218,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -283,7 +283,7 @@ class PreviewAgentsWording(unittest.TestCase):
     def test_V8_phone_buttons_first(self):
         page, ov = self.src("index.html"), self.src("overlap.py")
         self.assertIn(".cl-page .cl-front .v4-head > .v4-buttons { order: 2;", page)
-        self.assertIn(".cl-front > .cl-rail { order: 3; }", page)
+        self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", page)
         self.assertIn("def phone(", ov)
         self.assertIn("phone(tmp, os.path.abspath(preview), r)", ov)
 
@@ -353,6 +353,61 @@ class PreviewAgentsWording(unittest.TestCase):
             raw = open(p, encoding="utf-8").read()
             self.assertNotRegex(raw, r"(?i)\bunread\b|\bnot measured\b", p)
             self.assertEqual(wording.reword_file(p, rows), raw, os.path.basename(p))
+
+
+class LayoutPolish(unittest.TestCase):
+    """V14-V18 (1.1): Architecture polish, one pop-up template, skill pop-up, checkpoint rows, rail width."""
+    V7 = os.path.join(PLUGIN, "dashboard", "v7-publish")
+
+    def src(self, name):
+        return open(os.path.join(self.V7, name), encoding="utf-8").read()
+
+    def test_V14_architecture_polish(self):
+        import lab_map
+        lab = lab_map.load(PLUGIN)
+        svg = lab["arch_svg"]
+        self.assertEqual(svg.count('class="arch-chip"'), sum(len(a.get("skills") or []) for a in lab["agents"]))
+        self.assertEqual(svg.count("#2E6B57"), len(lab["checkpoints"]))  # green only for the checkpoint bars
+        self.assertIn('class="arch-link"', svg)
+        self.assertNotIn(lab["architecture"]["models"], svg)  # in the Details fold, not the picture
+        self.assertNotIn(lab["architecture"]["subtitle"], svg)  # the top is the title only
+        app = self.src("app.js")
+        self.assertIn('<details class="arch-details"><summary>Details</summary>', app)
+        self.assertIn(".arch-col .arch-link { display: none; }", self.src("index.html"))
+
+    def test_V15_one_popup_template(self):
+        page = self.src("index.html")
+        self.assertIn("V15: one template for every pop-up", page)
+        for sel in (".cl-pop-t", ".cl-dlg .d-title", ".v6-pop .th", ".cl-pop-h", ".cl-dlg .d-label"):
+            self.assertIn(sel, page)
+
+    def test_V16_skill_sentence(self):
+        import lab_map
+        self.assertEqual(lab_map.plain_sentence("When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, "
+                                                "or asks a judgement call on them: are ads worth it"),
+                         "Planning, running or fixing paid ads on Google, Meta and LinkedIn.")
+        info = lab_map.load(PLUGIN)["skills_info"]
+        for k, v in info.items():
+            if ":" in k:
+                self.assertIsNone(v["what"], k)  # marketing plugin: source and users only
+                continue
+            self.assertTrue(v["what"] and v["what"][0].isupper() and v["what"].endswith("."), (k, v["what"]))
+            self.assertNotIn("When the user", v["what"])
+            self.assertLessEqual(len(v["what"]), 160, k)
+            self.assertTrue(v["used_by"], k)
+
+    def test_V17_checkpoint_rows_and_popups(self):
+        v7, app, skill = self.src("v7.js"), self.src("app.js"), open(os.path.join(PLUGIN, "skills", "run", "SKILL.md"), encoding="utf-8").read()
+        self.assertIn("Not recorded in this run.", v7)
+        self.assertNotIn("changed_log", v7 + app)
+        self.assertIn('class="cl-cp-row" data-cp="', app)
+        self.assertIn('"changed": [', skill)
+        self.assertIn("`setup_answers` (1.1 on)", skill)
+        self.assertIn('f["setup_answers"] = st.get("setup_answers")', open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read())
+        self.assertIn(".cl-cp-l { font-weight: 600; flex: none; white-space: nowrap; }", self.src("index.html"))
+
+    def test_V18_rail_stretches(self):
+        self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", self.src("index.html"))
 
 
 class PageCheckFixes(unittest.TestCase):

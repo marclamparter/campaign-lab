@@ -598,7 +598,9 @@ def read_checkpoints(b, st):
                       "decision": ans.get("decision"), "option": ans.get("option"),
                       "rating": ans.get("rating"), "notes": ans.get("notes"), "at": ans.get("at"),
                       "via": ans.get("via"), "message_id": ans.get("message_id"),
-                      "outcome": s.get("outcome"), "logged": s.get("logged")}
+                      "outcome": s.get("outcome"), "logged": s.get("logged"),
+                      # what changed after the answer: saved by runs from 1.1 on; older runs: none (never guessed)
+                      "changed": s.get("changed")}
                 if not ans:
                     missing(sh, "decision", "no answer yet")
                     missing(sh, "rating", "no answer yet")
@@ -1839,6 +1841,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     # runs before 1.1 have none, and the page then shows only the offer's name.
     o = ((docs.get("07-copy") or {}).get("data") or {}).get("offer")
     f["offer_detail"] = o if isinstance(o, dict) and o.get("title") else None
+    # Setup as answered: per question from runs that save setup_answers (1.1 on); older runs only kept the settings
+    f["setup_answers"] = st.get("setup_answers")
     for k in ("channel", "audience", "offer", "budget_total", "budget_daily", "days", "mql_p10", "mql_p50",
               "mql_p90", "cost_per_mql_p10", "cost_per_mql_p50", "cost_per_mql_p90", "target_low",
               "target_high", "target_status"):

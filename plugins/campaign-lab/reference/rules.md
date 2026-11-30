@@ -287,6 +287,16 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 - **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
 - **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
 
+## Architecture, pop-ups and checkpoints (1.1)
+
+Tests: `tests/test_v1_fixes.py` (`LayoutPolish`) and `tests/test_text_collisions.py`, names starting with the ID.
+
+- **V14. Architecture polish.** The picture keeps its layout (columns, arrows, dashed script boxes, green checkpoint bars) in the dashboard's style: serif phase headings, thin light lines, agent name bold, description small and grey, model as a small grey label, and green only for the checkpoints. The top is the title only and the coordinator one slim line; models, time limits and source sit in a "Details" fold below. Each agent shows its skills as small outline chips (from the agent files); the Setup and checkpoint bars and the chips are clickable. Narrow: the columns stack (V10), the Setup bar is laid out like a checkpoint bar, lines that belong to a box (the wrap-up's files) sit inside it, the rework label stays inside its column and the arrows between columns are hidden.
+- **V15. One pop-up template.** Every pop-up has a serif title, a small grey subtitle, green uppercase section labels and plain text: the step pop-up, confirm, how-to, agent, checkpoint, Setup, skill, offer and the small info pop-ups. The layout test checks the title and section labels of every pop-up it opens; a control page proves it sees a wrong one.
+- **V16. Skill pop-up.** A skill chip opens what the skill does as one plain sentence for people, made from the skill file's description (`plain_sentence` in `scripts/lab_map.py`, never the trigger text), its source and the agents that use it. A marketing-plugin skill shows only its source and users. No legend.
+- **V17. Checkpoint rows and pop-ups.** The step rail has a thin row for Setup and for each checkpoint, after the last step it decides; a row or an Architecture bar opens the questions asked (from `questions.json`), the answer and what changed. Only what the run saved is shown: a run without `changed` says "Not recorded in this run."; a run without `setup_answers` shows the dashboard's own values (Region, Budget, …), never raw fields. New runs save both (`skills/run/SKILL.md`). A checkpoint's name is never cut; on a narrow screen its answer wraps to a second line. The rows never move the page while it loads.
+- **V18. Rail width.** On a narrow screen the step rail is as wide as the screen (it stretches; one-line rows never widen the page).
+
 ## Run review fixes (1.1)
 
 From the review of all 8 runs (learnings, ideas, LESSONS.md and the run logs). RV1 is in Research rules. Tests: `tests/test_review_fixes.py`, names starting with the ID.

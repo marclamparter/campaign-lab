@@ -381,6 +381,63 @@
       '<p class="v7-a-src">From agents/' + esc(a.name) + '.md and this run\'s step files.</p>';
   });
 
+  /* V14: a skill chip in the Architecture: what the skill does, its source and the agents that use it (lab skills_info) */
+  var skillAt = null;
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest("[data-skill]"); if (!c) return;
+    e.stopPropagation(); skillAt = c.getAttribute("data-skill");
+    var d = document.getElementById("dlg-skill"); if (d && d.showModal && !d.open) { d.showModal(); d.focus(); } dash.draw("v7-skill");
+  }, true);
+  dash.draw("v7-skill", function (el) {
+    var k = skillAt, sk = (lab().skills_info || {})[k];
+    if (!k || !sk) { el.textContent = ""; return; }
+    el.innerHTML = '<h2 class="cl-pop-t">' + esc(k) + '</h2><p class="cl-pop-sub">A skill the agents load before they start.</p>' +
+      (sk.what ? '<h3 class="cl-pop-h">What it does</h3><p>' + esc(sk.what) + '</p>' : '') +  // marketing-plugin skills: source and users only
+      '<h3 class="cl-pop-h">Source</h3><p>' + esc(sk.source) + '</p>' +
+      '<h3 class="cl-pop-h">Used by</h3><p>' + esc((sk.used_by || []).join(", ")) + '</p>';
+  });
+
+  /* mock-up: a Setup or checkpoint pop-up (rail row or Architecture box): the questions asked (questions.json via the
+     lab data), the user's answer and what changed. Only what the run saved; older runs say so, nothing is filled in. */
+  var cpAt = null;
+  function openCp(n) { cpAt = +n; var d = document.getElementById("dlg-cp"); if (!d) return; if (d.showModal && !d.open) { d.showModal(); d.focus(); } dash.draw("v7-cp"); }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-cp]"); if (a) openCp(a.getAttribute("data-cp")); });
+  dash.draw("v7-cp", function (el) {
+    if (cpAt == null) { el.textContent = ""; return; }
+    var L = lab(), f = front(), list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>'; };
+    if (cpAt === 0) {
+      // the questions as this run was asked them: its own campaign type fills the type-dependent ones
+      var tk = typeAt(), keep = ans[tk], ti = (L.types || []).map(function (t) { return t.name; }).indexOf(f.campaign_type);
+      if (tk && ti >= 0) ans[tk] = { pick: (L.types || []).map(function (_, j) { return j === ti; }), other: "" };
+      var qs = screens().filter(function (s) { return !s[0].cp; });
+      if (tk) { if (keep) ans[tk] = keep; else delete ans[tk]; }
+      var saved = f.setup_answers || null, html = '<h2>Setup</h2><p class="sub">The questions Claude Code asks before a run starts, and this run\'s answers.</p><h3>Questions asked</h3>' +
+        list([].concat.apply([], qs).map(function (q) { return esc(q.title); }));
+      // old runs kept only the settings: the same clean values the dashboard shows, never raw fields
+      var cal = rows("v3_calendar")[0] || {}, rs = L.run_sizes || {}, md = function (v) { return v ? String(v).charAt(0).toUpperCase() + String(v).slice(1) : ""; };
+      var clean = [["Run size", f.runs ? (+f.runs === +String(rs.full).replace(/\D/g, "") ? "Full run" : +f.runs === +String(rs.quick).replace(/\D/g, "") ? "Quick run" : "Other size") + ", " + num(f.runs) + " simulation runs" : ""],
+                   ["Company", f.company_name], ["Campaign type", f.campaign_type], ["Mode", md(f.mode)], ["Product", f.product_name],
+                   ["Region", f.region], ["Time frame", cal.start && cal.end ? cal.start + " to " + cal.end : ""],
+                   ["Budget", f.budget_total ? eur(f.budget_total) : ""], ["Max cost", f.ceiling_value ? eur(f.ceiling_value) + " per " + (f.max_cost_per || "MQL") : ""]]
+        .filter(function (p) { return p[1]; });
+      html += '<h3>Your answers</h3>' + (saved ? list(saved.map(function (a) { return '<b>' + esc(a.question || a.topic) + '</b>: ' + esc(a.answer); }))
+        : list(clean.map(function (p) { return '<b>' + esc(p[0]) + '</b>: ' + esc(p[1]); })) + '<p class="none">Saved as settings, not answer by answer, in this run.</p>');
+      el.innerHTML = '<div class="v7-cp">' + html + '</div>'; return;
+    }
+    var c = (L.checkpoints || []).filter(function (x) { return x.n === cpAt; })[0] || {}, cq = L.checkpoint_q || {};
+    var row = rows("checkpoints").filter(function (x) { return x.n === cpAt; })[0] || {};
+    var title = String(cq.title || "").replace("{n}", cpAt).replace("{name}", cap(c.name || ""));
+    var html = '<h2>Checkpoint ' + cpAt + ' · ' + esc(c.short || "") + '</h2><p class="sub">' + esc(cq.chat_line || "") + '</p>';
+    (row.showings || []).forEach(function (s, i) {
+      html += (row.showings.length > 1 ? '<h3>Showing ' + (i + 1) + '</h3>' : '') +
+        '<h3>Question asked</h3><p class="q">' + esc(title) + '</p>' + list((s.proposed || []).map(function (p) { return esc(p.label) + (p.recommended ? ' <i>(recommended)</i>' : ''); }).concat(["Other: type your changes"])) +
+        '<h3>Your answer</h3><p class="q">' + esc(s.decision || "No answer saved") + '</p>' + (s.notes ? '<div class="ans">' + esc(s.notes) + '</div>' : '') +
+        '<h3>What changed</h3>' + (s.changed && s.changed.length ? list(s.changed.map(esc)) : '<p class="none">Not recorded in this run.</p>');
+    });
+    if (!(row.showings || []).length) html += '<h3>Question</h3><p class="q">' + esc(title) + '</p><p class="none">This run has no answer for this checkpoint.</p>';
+    el.innerHTML = '<div class="v7-cp">' + html + '</div>';
+  });
+
   window.CO = { open: open, minimise: minimise, go: function (s, q) { at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit,
     last: function () { var S = screens(); at = [S.length - 1, S[S.length - 1].length - 1]; open(); } };  // for checks
 
