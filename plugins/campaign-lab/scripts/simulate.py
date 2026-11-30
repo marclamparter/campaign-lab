@@ -51,6 +51,8 @@ and assumptions, e.g. LinkedIn + sponsored articles) runs each part with its own
 up per run: spend, impressions, clicks, leads and MQLs summed, rates and costs per result worked out
 again. Each part's own results are under "mix". No synergy between channels is modelled. Daily mode
 takes a part as "<option>/<part>".
+A mixed option's "paid" block may itself be a channel mix ("paid": {"mix": [...]}): two or more paid channels
+plus organic, reported per part and as one combined result (V39).
 Staged launch: a part may have "start_day" (calendar day of the mix it starts on, default 1) and a
 "gate" {"part": "<other part id>", "day": <calendar day>, "min_mql": n, "max_cost_per_mql": x}: the
 part runs only in the runs where the other part has reached the gate by that day (cumulative MQLs and
@@ -221,35 +223,7 @@ def load_input(path):
         if mode != "mixed" and kind != mode:
             raise InputError(f"{oid}: a {mode} run takes only {mode} options (got kind '{kind}').")
         if kind == "paid" and opt.get("mix"):
-            parts = opt["mix"]
-            if not isinstance(parts, list) or len(parts) < 2 or not all(isinstance(p, dict) for p in parts):
-                raise InputError(f"{oid}: 'mix' needs a list of at least two paid parts.")
-            for i, part in enumerate(parts):
-                part["id"] = f"{oid}/{part.get('id') or i + 1}"
-                part["kind"] = "paid"
-                prepare_paid(part, cfg, shared, goal)
-                part["_total_basis"] = mode != "paid"
-                start = part.setdefault("start_day", 1)
-                if not isinstance(start, int) or start < 1:
-                    raise InputError(f"{part['id']}: start_day must be a whole number from 1.")
-            short = {p["id"].split("/", 1)[1]: p for p in parts}
-            for part in parts:
-                gate = part.get("gate")
-                if gate is None:
-                    continue
-                other = short.get(str(gate.get("part")))
-                if other is None or other is part:
-                    raise InputError(f"{part['id']}: gate.part must name another part of the mix.")
-                if not isinstance(gate.get("day"), int) or not other["start_day"] <= gate["day"] < part["start_day"]:
-                    raise InputError(f"{part['id']}: gate.day must be a day the gating part runs, before this part starts.")
-                if "min_mql" not in gate and "max_cost_per_mql" not in gate:
-                    raise InputError(f"{part['id']}: a gate needs min_mql and/or max_cost_per_mql.")
-                part["_gate_part"] = other
-            opt["budget"] = sum(float(p["budget"]) for p in parts)
-            opt["days"] = max(p["start_day"] - 1 + int(p["days"]) for p in parts)
-            opt.setdefault("channel", " + ".join(p.get("channel", "") for p in parts))
-            opt["_warnings"] = ([f"{p['id']}: {w}" for p in parts for w in p["_warnings"]]
-                                + ["combined = the channels added up per run; no synergy between them is modelled."])
+            prepare_mix(opt, oid, cfg, shared, goal, mode != "paid")
         elif kind == "paid":
             prepare_paid(opt, cfg, shared, goal)
             opt["_total_basis"] = mode != "paid"
@@ -262,7 +236,11 @@ def load_input(path):
                 if not isinstance(opt.get(part), dict):
                     raise InputError(f"{oid}: a mixed option needs a '{part}' block.")
                 opt[part]["id"] = f"{oid}/{part}"
-            prepare_paid(opt["paid"], cfg, shared, goal)
+            if opt["paid"].get("mix"):  # V39: two or more paid channels plus organic, one combined result
+                prepare_mix(opt["paid"], opt["paid"]["id"], cfg, shared, goal, True)
+                opt["paid"]["_team"] = all(p.get("_team") for p in opt["paid"]["mix"])
+            else:
+                prepare_paid(opt["paid"], cfg, shared, goal)
             opt["paid"]["_total_basis"] = True
             prepare_organic(opt["organic"], cfg, shared, goal)
             opt["_warnings"] = ([f"paid: {w}" for w in opt["paid"]["_warnings"]]
@@ -1351,10 +1329,48 @@ def apply_gates(parts, sims):
     return sims
 
 
+def prepare_mix(opt, oid, cfg, shared, goal, total_basis):
+    """A channel mix: two or more paid parts, each with its own budget, days, start day and optional gate."""
+    parts = opt["mix"]
+    if not isinstance(parts, list) or len(parts) < 2 or not all(isinstance(p, dict) for p in parts):
+        raise InputError(f"{oid}: 'mix' needs a list of at least two paid parts.")
+    for i, part in enumerate(parts):
+        part["id"] = f"{oid}/{part.get('id') or i + 1}"
+        part["kind"] = "paid"
+        prepare_paid(part, cfg, shared, goal)
+        part["_total_basis"] = total_basis
+        start = part.setdefault("start_day", 1)
+        if not isinstance(start, int) or start < 1:
+            raise InputError(f"{part['id']}: start_day must be a whole number from 1.")
+    short = {p["id"].rsplit("/", 1)[1]: p for p in parts}
+    for part in parts:
+        gate = part.get("gate")
+        if gate is None:
+            continue
+        other = short.get(str(gate.get("part")))
+        if other is None or other is part:
+            raise InputError(f"{part['id']}: gate.part must name another part of the mix.")
+        if not isinstance(gate.get("day"), int) or not other["start_day"] <= gate["day"] < part["start_day"]:
+            raise InputError(f"{part['id']}: gate.day must be a day the gating part runs, before this part starts.")
+        if "min_mql" not in gate and "max_cost_per_mql" not in gate:
+            raise InputError(f"{part['id']}: a gate needs min_mql and/or max_cost_per_mql.")
+        part["_gate_part"] = other
+    opt["budget"] = sum(float(p["budget"]) for p in parts)
+    opt["days"] = max(p["start_day"] - 1 + int(p["days"]) for p in parts)
+    opt.setdefault("channel", " + ".join(p.get("channel", "") for p in parts))
+    opt["_warnings"] = ([f"{p['id']}: {w}" for p in parts for w in p["_warnings"]]
+                        + ["combined = the channels added up per run; no synergy between them is modelled."])
+
+
+def simulate_mix(opt, goal, runs, seed):
+    """The parts of a channel mix, gated, and their per-run sum."""
+    sims = apply_gates(opt["mix"], [simulate_option(p, goal, runs, seed) for p in opt["mix"]])
+    return sims, combine_paid(goal, sims, [p["id"].rsplit("/", 1)[1] for p in opt["mix"]])
+
+
 def summarise_mix(opt, cfg, runs, seed):
     goal, parts = cfg["goal"], opt["mix"]
-    sims = apply_gates(parts, [simulate_option(p, goal, runs, seed) for p in parts])
-    both = combine_paid(goal, sims, [p["id"].split("/", 1)[1] for p in parts])
+    sims, both = simulate_mix(opt, goal, runs, seed)
     tot = both["tot"]
     return {
         "id": opt["id"], "kind": "paid", "label": opt.get("label", ""), "channel": opt.get("channel", ""),
@@ -1379,11 +1395,11 @@ def summarise_mix(opt, cfg, runs, seed):
 
 def summarise_mixed(opt, cfg, runs, seed):
     goal = cfg["goal"]
-    psim = simulate_option(opt["paid"], goal, runs, seed)
+    psim = simulate_mix(opt["paid"], goal, runs, seed)[1] if opt["paid"].get("mix") else simulate_option(opt["paid"], goal, runs, seed)
     osim = simulate_organic(opt["organic"], goal, runs, seed)
     odown = simulate_organic(opt["organic"], goal, runs, seed, downside=True)
     both, both_down = combine(goal, psim, osim), combine(goal, psim, odown)
-    paid_s = summarise_option(opt["paid"], cfg, psim)
+    paid_s = summarise_mix(opt["paid"], cfg, runs, seed) if opt["paid"].get("mix") else summarise_option(opt["paid"], cfg, psim)
     org_s = summarise_organic(opt["organic"], cfg, osim, odown)
     share = {}
     if goal == "growth":
@@ -1603,20 +1619,20 @@ def run(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED, daily=None):
         warnings.simplefilter("ignore", RuntimeWarning)
         if daily:
             opts = [o for o in cfg["options"] if o["id"] == daily] + \
-                [p for o in cfg["options"] for p in o.get("mix") or [] if p["id"] == daily]
+                [p for o in cfg["options"] for p in (o.get("mix") or (o.get("paid") or {}).get("mix") or []) if p["id"] == daily]
             if not opts:
                 raise InputError(f"no option with id '{daily}'.")
             opt = opts[0]
-            if opt.get("mix"):  # the whole mix: each part's day-by-day totals added up per run, as in the summary
-                sims = apply_gates(opt["mix"], [simulate_option(p, cfg["goal"], runs, seed) for p in opt["mix"]])
-                return {"meta": dict(meta, mode="daily"), "option": daily_report_mix(opt, sims)}
-            if opt["kind"] == "organic":
-                raise InputError(f"'{daily}' is organic: there is no day-by-day mode; use per_month in the "
-                                 f"summary output.")
             if opt["kind"] == "mixed":
                 meta["notes"].append("Daily mode plays out the paid part of a mixed option only; the organic "
                                      "part is in per_month of the summary output.")
                 opt = opt["paid"]
+            if opt.get("mix"):  # the whole mix: each part's day-by-day totals added up per run, as in the summary
+                sims = apply_gates(opt["mix"], [simulate_option(p, cfg["goal"], runs, seed) for p in opt["mix"]])
+                return {"meta": dict(meta, mode="daily"), "option": daily_report_mix(opt, sims)}
+            if opt.get("kind") == "organic":
+                raise InputError(f"'{daily}' is organic: there is no day-by-day mode; use per_month in the "
+                                 f"summary output.")
             sim = simulate_option(opt, cfg["goal"], runs, seed)
             return {"meta": dict(meta, mode="daily"), "option": daily_report(opt, cfg, sim)}
         summaries = [summarise_any(o, cfg, runs, seed) for o in cfg["options"]]

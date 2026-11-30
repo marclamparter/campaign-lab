@@ -1,0 +1,34 @@
+{
+  "goal": "growth",
+  "mode": "paid",
+  "currency": "EUR",
+  "ceiling": {"cost_per_mql": 1333, "cpl": 67},
+  "hourly_rate": {"low": 75, "high": 75, "source": "assumption, 06-D8 default; inputs §8 not found", "type": "assumption"},
+  "assumptions": {
+    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)", "type": "assumption"}
+  },
+  "deal_breakeven": {"deal_value": "not found", "gross_margin": "not found"},
+  "options": [
+    {
+      "id": "tldr-weighted-nostop", "kind": "paid", "label": "tldr-weighted without stop rules (variant)",
+      "channel": "TLDR AI newsletter + Reddit Ads",
+      "mix": [
+        {"id": "tldr-ai", "channel": "tldr_ai", "buying": "flat", "budget": 13000, "days": 56,
+         "team": {"hours_per_week": {"low": 3, "high": 4, "source": "08-media-plan.json team_hours_per_week (whole option)", "type": "assumption"}},
+         "assumptions": {
+           "price_per_placement": {"low": 2000, "high": 3500, "source": "assumption, implied by 06-D4 (TLDR price unpublished, S2)", "us_based": true},
+           "impressions_per_placement": {"low": 540000, "high": 564000, "source": "S2, S11 (claimed opens, unaudited)", "us_based": true},
+           "ctr": {"low": 0.004, "high": 0.015, "source": "S6, low end assumption", "us_based": true},
+           "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption (click to API sign-up, ungated guide)"}},
+         "fatigue": {"basis": "days", "half_life": 28, "floor": 0.7, "source": "assumption by the simulator"}},
+        {"id": "reddit", "channel": "reddit", "buying": "cpc", "budget": 7000, "days": 56,
+         "assumptions": {
+           "cpc": {"low": 0.55, "high": 3.7, "source": "S7, S8", "us_based": true},
+           "ctr": {"low": 0.003, "high": 0.012, "source": "S7, S9", "us_based": true},
+           "click_to_lead": {"low": 0.0025, "high": 0.015, "source": "assumption, checked against S5"}},
+         "saturation": {"daily_spend": 150, "elasticity": 0.7, "source": "assumption, 08-media-plan.json"},
+         "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption, 08-media-plan.json"}}
+      ]
+    }
+  ]
+}

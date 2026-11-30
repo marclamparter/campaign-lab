@@ -1,6 +1,6 @@
 # Campaign Lab
 
-**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with both examples (Claude Design and KUKA), Architecture with the agent pop-ups, and a preview of the questions a run asks.
+**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the three examples (Claude Design, KUKA and Perplexity Search API), Architecture with the agent pop-ups, and a preview of the questions a run asks.
 
 **A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and what it is expected to deliver: cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range.
 
@@ -38,14 +38,14 @@ claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install marketing@knowledge-work-plugins --scope user
 ```
 
-5. Make a folder for your Campaign Lab project, open Claude Code there, and type `/campaign-lab:run`. (Typing "campaign lab" without the slash only explains the command; it never starts a run.) The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the two examples and `.gitignore` lines, never overwriting a file, and checks Python, numpy and the marketing plugin.
+5. Make a folder for your Campaign Lab project, open Claude Code there, and type `/campaign-lab:run`. (Typing "campaign lab" without the slash only explains the command; it never starts a run.) The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the three examples and `.gitignore` lines, never overwriting a file, and checks Python, numpy and the marketing plugin.
 6. Optional: Google Chrome with the Claude in Chrome extension, so research agents can read ad libraries and other public pages (read only). Social platforms are not fetched either way: each says "From public <source> data. Connect <tool> for more depth."
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `/campaign-lab:setup` | Sets up the current folder as a Campaign Lab project (`--no-example` leaves both examples out) |
+| `/campaign-lab:setup` | Sets up the current folder as a Campaign Lab project (`--no-example` leaves the examples out) |
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
@@ -53,12 +53,13 @@ On the dashboard, "Run in Claude Code" and the console's copy button both copy `
 
 ## Try the examples
 
-Setup copies two finished example runs into your project:
+Setup copies three finished example runs into your project:
 
 - **Anthropic, Claude Design** (lead gen, US first then UK, mixed paid and organic): `runs/example-claude-design/`, company folder `companies/anthropic/`.
 - **KUKA, robot linear units** (awareness, DACH, paid LinkedIn and Google Search): `runs/example-kuka-linear-units/`, company folder `companies/kuka/`. It shows how an awareness run differs: no MQL fields, a ceiling per new visitor, CPM and reach targets.
+- **Perplexity, Search API** (lead gen, US, mixed: TLDR AI newsletter and Reddit ads plus organic comparison pages): `runs/example-perplexity-search-api/`, company folder `companies/perplexity/`. A lead is an API sign-up; an MQL is a sign-up that buys credits.
 
-Start with either run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Claude Design (lead gen)" and "Example · KUKA (awareness)"; your own runs are added as 1, 2, 3 ….
+Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen)", "Example · KUKA Robot periphery (awareness)" and "Example · Perplexity Search API (lead gen)"; your own runs are added as 1, 2, 3 ….
 
 ## A run
 
@@ -99,7 +100,7 @@ To go deeper, connect the tool the step names: for example Google Ads Keyword Pl
 | `companies/<company>/`: inputs, brand file, idea bank, connections | `reference/rules.md` and `reference/playbook.md`: the rules every run follows |
 | `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 12 agents, the coordinator and the copied marketing skills |
 | `learnings.md`, `benchmarks/channels.md`: grow with every run | `scripts/`, `bin/`, `hooks/`: plain code, the `cl-*` commands and the guards |
-| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the two examples (Claude Design, KUKA) |
+| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the three examples (Claude Design, KUKA, Perplexity Search API) |
 
 Your project's `.gitignore` keeps company folders, runs, keys and the built dashboard out of git. To change the playbook for one project, put your own `playbook.md` in the project folder: it wins over the plugin's.
 

@@ -1,0 +1,151 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "02-content",
+  "agent": "content-analyst",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T17:00:00+01:00",
+  "status": "partial",
+  "headline": "Perplexity leads developer content volume (score 19.6); Parallel, Exa and You.com publish versus pages naming it, Perplexity has none.",
+  "report": "runs/example-perplexity-search-api/02-content.md",
+  "evidence": "runs/example-perplexity-search-api/02-content.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "Perplexity baseline score 19.6: developer blog spike (6 posts in November, 2.25x its 90-day average) and 65 changelog entries Aug to Nov.",
+    "Search and grounding APIs score 6.8 to 9.4 (Exa 9.4, Tavily 7.7, Parallel 6.8); frontier-model vendors publish almost only docs (score -0.1 to 2.7).",
+    "Parallel (4+ pages), Exa (2) and You.com (1) publish versus or alternatives content naming Perplexity's API; Perplexity publishes none in the 9 developer posts read.",
+    "Note: Sonar was retired on 27 Sep 2026; the product is now Perplexity Search API on the Perplexity API Platform.",
+    "Developer hook is MCP servers: Exa 5.3k stars, Tavily 2.5k, Brave 1.6k vs Perplexity SDK 86 stars; Perplexity leads on Hugging Face (31 models, 5 datasets).",
+    "Spikes: Perplexity blog (2.25x), You.com (8 posts in 8 days, baseline unknown), Tavily (possible, lower-bound baseline).",
+    "Shared channels not read (RV1); counts for Tavily, Parallel and You.com are lower bounds."
+  ],
+  "key_findings": [
+    {"id": "02-F1", "text": "Perplexity published 6 developer posts in November against 8 in 90 days (2.25x average): spike around Context, Monitor, Orchestrator and Time Machine launches.", "label": "observed"},
+    {"id": "02-F2", "text": "Parallel, Exa and You.com publish pages naming Perplexity's API (versus, alternatives, what replaces the retired product); Perplexity has none of its own.", "label": "observed"},
+    {"id": "02-F3", "text": "Competitors' developer hook is MCP and agent-skills repos (Exa 5.3k, Tavily 2.5k, Brave 1.6k stars); Perplexity's SDK has 86 stars and no MCP repo with stars was seen.", "label": "observed"},
+    {"id": "02-F4", "text": "Exa is the most active search-API publisher (13 posts in 90 days, a new vertical product about every two weeks).", "label": "observed"},
+    {"id": "02-F5", "text": "Frontier-model vendors publish web search content only in docs and release notes: 0 to 4 relevant entries each in 90 days.", "label": "observed"},
+    {"id": "02-F6", "text": "Perplexity's Hugging Face presence (31 models, 5 datasets) has no equivalent among search-API competitors (Tavily and Parallel one dataset each).", "label": "observed"},
+    {"id": "02-F7", "text": "Perplexity's benchmark content compares Agent API with its own retired tiers; competitors publish cross-vendor benchmarks and one named customer story (Tavily).", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "perplexity_score": {"value": 19.6, "unit": "activity score", "source": "S1", "type": "proxy"},
+    "perplexity_blog_last30": {"value": 6, "unit": "developer posts in November", "source": "S1", "type": "observed"},
+    "perplexity_changelog_aug_nov": {"value": 65, "unit": "entries", "source": "S2", "type": "observed"},
+    "exa_mcp_stars": {"value": 5284, "unit": "GitHub stars", "source": "S27", "type": "observed"},
+    "tavily_mcp_stars": {"value": 2507, "unit": "GitHub stars", "source": "S28", "type": "observed"},
+    "perplexity_py_stars": {"value": 86, "unit": "GitHub stars", "source": "S3", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "02-D1", "decision": "Score the frontier-model vendors on docs and release-note entries about web search only.", "why": "No blog or dev content on search was found for them; scoring the whole release feed would measure model launches, not search content.", "based_on": ["S12", "S13", "S14", "S15"], "alternatives": ["Score all release notes"]},
+    {"id": "02-D2", "decision": "Treat counts from pages that show only the newest posts as lower bounds and mark spikes for Tavily and You.com as uncertain.", "why": "Older posts were hidden behind load more, so the 90-day baseline is understated.", "based_on": ["S5", "S9"], "alternatives": []},
+    {"id": "02-D3", "decision": "Do not add GitHub or Hugging Face to the activity score; report them in the community table.", "why": "Repos and models are not original pieces per month; stars and downloads are a different proxy.", "based_on": ["S3", "S4"], "alternatives": []}
+  ],
+  "data": {
+    "baseline": {"name": "Perplexity", "score": 19.6, "channels": [
+      {"channel": "Owned: developer blog", "volume_per_month": 2.67, "volume_last30": 6, "quality": 3.4, "quality_parts": {"depth": 4, "proof": 3, "format": 3, "relevance": 5, "response": 2}, "trend": 1, "spike": true, "top_topics": ["Agent API", "Context API", "Monitor API", "Orchestrator", "Time Machine"], "sources": ["S1"]},
+      {"channel": "Owned: docs changelog", "volume_per_month": 19.7, "volume_last30": 25, "quality": 2.8, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 5, "response": 2}, "trend": 0, "spike": false, "top_topics": ["model additions", "Orchestrator GA", "Monitor API", "Decisions API"], "sources": ["S2"]}
+    ], "community": {"github": "63 repos; perplexity-py 86 stars, 37 forks, push 2026-11-25; api-cookbook 203 (brand file)", "huggingface": "31 models, 5 datasets; decider models updated about 5 days before check"}, "versus_content": "none found in 9 developer posts"},
+    "competitors": [
+      {"name": "Exa", "segment": "Search and grounding APIs for agents", "score": 9.4, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 4.33, "quality": 4.0, "quality_parts": {"depth": 4, "proof": 4, "format": 4, "relevance": 5, "response": 3}, "trend": -1, "spike": false, "top_topics": ["vertical search products", "benchmarks", "EU availability", "$100M ARR"], "sources": ["S6"]},
+        {"channel": "Earned (12 months)", "volume_per_month": 0.17, "quality": 3.4, "quality_parts": {"depth": 3, "proof": 4, "format": 2, "relevance": 4, "response": 4}, "trend": 0, "spike": false, "top_topics": ["$250M Series C", "Citi Ventures"], "sources": ["S31", "S32"]}
+      ], "community": {"github": "exa-mcp-server 5.3k stars, pushed 2026-11-21", "huggingface": "none found"}},
+      {"name": "Tavily", "segment": "Search and grounding APIs for agents", "score": 7.7, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 2.33, "quality": 3.6, "quality_parts": {"depth": 4, "proof": 4, "format": 3, "relevance": 5, "response": 2}, "trend": 1, "spike": true, "top_topics": ["vs Gemini grounding", "certification", "EU search", "customer story"], "sources": ["S5"]},
+        {"channel": "Earned (12 months)", "volume_per_month": 0.08, "quality": 3.4, "quality_parts": {"depth": 3, "proof": 4, "format": 2, "relevance": 4, "response": 4}, "trend": 0, "spike": false, "top_topics": ["Nebius acquisition"], "sources": ["S33"]}
+      ], "community": {"github": "tavily-mcp 2.5k stars, pushed 2026-11-18", "huggingface": "1 dataset, no models"}},
+      {"name": "Parallel", "segment": "Search and grounding APIs for agents", "score": 6.8, "channels": [
+        {"channel": "Owned: blog and articles", "volume_per_month": 2.0, "quality": 3.4, "quality_parts": {"depth": 4, "proof": 3, "format": 3, "relevance": 5, "response": 2}, "trend": 1, "spike": false, "top_topics": ["comparisons", "benchmarks", "decision APIs"], "sources": ["S7", "S8", "S20", "S21"]},
+        {"channel": "Earned (12 months)", "volume_per_month": 0.08, "quality": 3.4, "quality_parts": {"depth": 3, "proof": 4, "format": 2, "relevance": 4, "response": 4}, "trend": 0, "spike": false, "top_topics": ["Series B"], "sources": ["S34"]}
+      ], "community": {"github": "parallel-cookbook 139 stars", "huggingface": "1 dataset, no models"}},
+      {"name": "OpenAI", "segment": "Frontier-model APIs with built-in web search", "score": 2.0, "channels": [
+        {"channel": "Owned: docs changelog", "volume_per_month": 0.33, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 1, "format": 3, "relevance": 4, "response": 1}, "trend": 1, "spike": false, "top_topics": ["healthcare web search index"], "sources": ["S13"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Anthropic", "segment": "Frontier-model APIs with built-in web search", "score": 2.7, "channels": [
+        {"channel": "Owned: docs release notes", "volume_per_month": 1.33, "quality": 2.2, "quality_parts": {"depth": 3, "proof": 1, "format": 2, "relevance": 4, "response": 1}, "trend": 0, "spike": false, "top_topics": ["web fetch controls", "server_tools capability"], "sources": ["S12"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Google (Gemini API)", "segment": "Frontier-model APIs with built-in web search", "score": -0.1, "channels": [
+        {"channel": "Owned: docs changelog", "volume_per_month": 0.33, "quality": 2.2, "quality_parts": {"depth": 3, "proof": 1, "format": 2, "relevance": 4, "response": 1}, "trend": -1, "spike": false, "top_topics": ["Antigravity google_search tool"], "sources": ["S14"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "xAI", "segment": "Frontier-model APIs with built-in web search", "score": 0, "channels": [
+        {"channel": "Owned: docs release notes", "volume_per_month": 0, "quality": 0, "quality_parts": {"depth": 0, "proof": 0, "format": 0, "relevance": 0, "response": 0}, "trend": 0, "spike": false, "top_topics": [], "sources": ["S15"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Brave", "segment": "AI search engines' developer APIs", "score": 3.2, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 0.67, "quality": 3.0, "quality_parts": {"depth": 3, "proof": 3, "format": 3, "relevance": 4, "response": 2}, "trend": 1, "spike": false, "top_topics": ["x402 agent payments", "hackathon", "Place Search API"], "sources": ["S10"]}
+      ], "community": {"github": "brave-search-mcp-server 1.6k stars", "huggingface": "none found (not fetched)"}},
+      {"name": "You.com", "segment": "AI search engines' developer APIs", "score": 6.6, "channels": [
+        {"channel": "Owned: resources", "volume_per_month": 2.67, "quality": 3.0, "quality_parts": {"depth": 3, "proof": 3, "format": 3, "relevance": 4, "response": 2}, "trend": 1, "spike": true, "top_topics": ["MCP setup guides", "Extract API", "Tavily vs Perplexity"], "sources": ["S9"]}
+      ], "community": {"github": "agent-skills 111 stars", "huggingface": "none found (not fetched)"}},
+      {"name": "Kagi", "segment": "AI search engines' developer APIs", "score": 0, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 0, "quality": 0, "quality_parts": {"depth": 0, "proof": 0, "format": 0, "relevance": 0, "response": 0}, "trend": 0, "spike": false, "top_topics": ["no API posts; 4 posts on other products"], "sources": ["S11"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}}
+    ],
+    "alternatives_content": [
+      {"publisher": "Parallel", "names": "Perplexity API (retired and current products)", "pages": ["Perplexity Sonar vs Parallel (and what replaces Sonar)", "Perplexity Search API vs Parallel Search API", "Perplexity Decisions API vs Parallel Decisions API", "/compare/perplexity-vs-parallel"], "sources": ["S8", "S20", "S21"]},
+      {"publisher": "Exa", "names": "Perplexity", "pages": ["/versus/perplexity", "/alternatives/perplexity-api"], "sources": ["S16"]},
+      {"publisher": "You.com", "names": "Perplexity", "pages": ["Tavily vs Perplexity API for AI Agents (2026-11-17)"], "sources": ["S9"]},
+      {"publisher": "Linkup, Valyu, Firecrawl, cloro, DigitalOcean (third parties)", "names": "Perplexity API (retired product name)", "pages": ["Perplexity API alternatives roundups"], "sources": ["S17", "S18", "S19", "S36"]},
+      {"publisher": "Perplexity", "names": "none", "pages": [], "sources": ["S1"]}
+    ],
+    "content_gaps": [
+      {"segment": "Search and grounding APIs for agents", "gap": "Competitors publish cross-vendor benchmarks, a named customer story and 'Perplexity alternative' pages; Perplexity's benchmarks compare only its own retired tiers and it has no neutral comparison or case-study content in the 9 posts read.", "sources": ["S1", "S5", "S6", "S16", "S20"]},
+      {"segment": "Search and grounding APIs for agents", "gap": "Competitor developer hook is MCP and agent-skills repos with thousands of stars; no Perplexity MCP repo with stars was seen.", "sources": ["S22", "S23", "S27", "S28", "S3"]},
+      {"segment": "Frontier-model APIs with built-in web search", "gap": "Content is docs only; nobody publishes a cost-per-1,000-queries comparison of built-in model search versus a dedicated search API beyond Tavily's vs Gemini post.", "sources": ["S5", "S12", "S13", "S14", "S15"]},
+      {"segment": "AI search engines' developer APIs", "gap": "You.com publishes weekly 'add web search to <coding agent>' setup guides and Brave publishes hackathon and payment-protocol posts; no equivalent Perplexity setup-guide series seen among the 9 posts.", "sources": ["S9", "S10", "S1"]},
+      {"segment": "Cross-segment", "gap": "Third-party content still ranks on the retired product name while the product is now Perplexity Search API and Agent API; pages naming only one name miss part of the audience (inferred).", "sources": ["S17", "S20", "S2"]}
+    ],
+    "more_in_md": true
+  },
+  "gaps": [
+    "From public LinkedIn data. Connect LinkedIn Community Management API for more depth.",
+    "From public X data. Connect X API for more depth.",
+    "From public YouTube data. Connect YouTube Data API v3 for more depth.",
+    "From public Reddit data. Connect Reddit Data API for more depth.",
+    "Counts for Tavily, Parallel and You.com are lower bounds (archive pages partly shown); their spike flags are uncertain.",
+    "Engagement not visible on owned pages; response scored 2 by default.",
+    "Perplexity earned coverage and competitors' earned coverage only lightly searched.",
+    "GitHub and Hugging Face not checked for Kagi, OpenAI, Anthropic, Google, xAI; Hugging Face not fetched for Brave and You.com."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Perplexity API platform resources", "url": "https://www.perplexity.ai/api-platform/resources", "published": "2026-11-25", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Perplexity API changelog", "url": "https://docs.perplexity.ai/docs/resources/changelog.md", "published": "2026-11", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "GitHub perplexityai/perplexity-py", "url": "https://github.com/perplexityai/perplexity-py", "published": "2026-11-25", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Hugging Face perplexity-ai", "url": "https://huggingface.co/perplexity-ai", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Tavily blog", "url": "https://www.tavily.com/blog", "published": "2026-11-18", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Exa blog", "url": "https://exa.ai/blog", "published": "2026-11-23", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Parallel blog", "url": "https://parallel.ai/blog", "published": "2026-11-22", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Parallel articles", "url": "https://parallel.ai/articles", "published": null, "accessed": "2026-11-30"},
+    {"id": "S9", "title": "You.com resources", "url": "https://you.com/resources", "published": "2026-11-19", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "Brave blog", "url": "https://brave.com/blog/", "published": "2026-11-16", "accessed": "2026-11-30"},
+    {"id": "S11", "title": "Kagi blog", "url": "https://blog.kagi.com/", "published": "2026-11-23", "accessed": "2026-11-30"},
+    {"id": "S12", "title": "Anthropic API release notes", "url": "https://platform.claude.com/docs/en/release-notes/overview", "published": "2026-11-23", "accessed": "2026-11-30"},
+    {"id": "S13", "title": "OpenAI API changelog", "url": "https://developers.openai.com/api/docs/changelog", "published": "2026-11-24", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Gemini API changelog", "url": "https://aistudio.google.com/docs/changelog", "published": "2026-09-17", "accessed": "2026-11-30"},
+    {"id": "S15", "title": "xAI release notes", "url": "https://docs.x.ai/docs/release-notes", "published": null, "accessed": "2026-11-30"},
+    {"id": "S16", "title": "Exa versus and alternatives index", "url": "https://exa.ai/versus", "published": null, "accessed": "2026-11-30"},
+    {"id": "S17", "title": "Valyu on dev.to, Perplexity Sonar alternatives for developers 2026", "url": "https://dev.to/valyuai/perplexity-sonar-alternatives-for-developers-2026-8j3", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S18", "title": "Firecrawl, 5 Best Perplexity Alternatives", "url": "https://www.firecrawl.dev/blog/perplexity-alternatives", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S19", "title": "Linkup, Sonar vs Linkup", "url": "https://linkup.so/blog/perplexity-sonar-vs-linkup", "published": "2025-06-10", "accessed": "2026-11-30"},
+    {"id": "S20", "title": "Parallel, Perplexity Sonar vs Parallel", "url": "https://parallel.ai/articles/perplexity-sonar-vs-parallel", "published": "2026-11-20", "accessed": "2026-11-30"},
+    {"id": "S21", "title": "Parallel, Perplexity Search API vs Parallel Search API", "url": "https://parallel.ai/articles/perplexity-search-api-vs-parallel-search-api", "published": "2026-11-05", "accessed": "2026-11-30"},
+    {"id": "S22", "title": "GitHub exa-labs repositories", "url": "https://github.com/orgs/exa-labs/repositories", "published": "2026-11-23", "accessed": "2026-11-30"},
+    {"id": "S23", "title": "GitHub tavily-ai repositories", "url": "https://github.com/orgs/tavily-ai/repositories", "published": "2026-11-29", "accessed": "2026-11-30"},
+    {"id": "S24", "title": "GitHub parallel-web repositories", "url": "https://github.com/orgs/parallel-web/repositories", "published": "2026-11-24", "accessed": "2026-11-30"},
+    {"id": "S25", "title": "GitHub brave repositories", "url": "https://github.com/orgs/brave/repositories", "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S26", "title": "GitHub youdotcom-oss repositories", "url": "https://github.com/orgs/youdotcom-oss/repositories", "published": "2026-11-26", "accessed": "2026-11-30"},
+    {"id": "S27", "title": "GitHub exa-labs/exa-mcp-server", "url": "https://github.com/exa-labs/exa-mcp-server", "published": "2026-11-21", "accessed": "2026-11-30"},
+    {"id": "S28", "title": "GitHub tavily-ai/tavily-mcp", "url": "https://github.com/tavily-ai/tavily-mcp", "published": "2026-11-18", "accessed": "2026-11-30"},
+    {"id": "S29", "title": "Hugging Face Tavily", "url": "https://huggingface.co/tavily", "published": null, "accessed": "2026-11-30"},
+    {"id": "S30", "title": "Hugging Face parallel-web", "url": "https://huggingface.co/parallel-web", "published": null, "accessed": "2026-11-30"},
+    {"id": "S31", "title": "PYMNTS, Exa raises $250 million", "url": "https://www.pymnts.com/artificial-intelligence-2/2026/exa-raises-250-million-for-ai-powered-search-infrastructure/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S32", "title": "Citi Ventures, Investing in Exa", "url": "https://www.citi.com/ventures/perspectives/pressrelease/investing-in-exa-to-power-ai-search", "published": "2026-10-01", "accessed": "2026-11-30"},
+    {"id": "S33", "title": "Nebius newsroom, Tavily acquisition", "url": "https://nebius.com/newsroom/nebius-announces-agreement-to-acquire-tavily-to-add-agentic-search-to-its-ai-cloud-platform", "published": "2026-02-10", "accessed": "2026-11-30"},
+    {"id": "S34", "title": "Parallel Series B", "url": "https://parallel.ai/ai/blog/series-b", "published": "2026-04", "accessed": "2026-11-30"},
+    {"id": "S35", "title": "Exa, announcing Series C", "url": "https://exa.ai/blog/announcing-series-c", "published": "2026-05-20", "accessed": "2026-11-30"},
+    {"id": "S36", "title": "cloro, Perplexity API alternatives (third party with products of its own)", "url": "https://cloro.dev/comparisons/perplexity-api-alternatives/", "published": null, "accessed": "2026-11-30"},
+    {"id": "S37", "title": "TechCrunch, Perplexity launches Sonar", "url": "https://techcrunch.com/2025/01/21/perplexity-launches-sonar-an-api-for-ai-search", "published": "2025-01-21", "accessed": "2026-11-30"}
+  ]
+}

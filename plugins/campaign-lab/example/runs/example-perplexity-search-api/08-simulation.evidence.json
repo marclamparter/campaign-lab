@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-simulation",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T23:00:00+01:00",
+  "findings": [
+    {"id": "08s-F1", "text": "Chosen tldr-weighted: cost per MQL €321 / €882 / €2,500, 19 MQLs at P50, passes the €1,333 ceiling at P50 with 67% of runs under it.", "label": "simulated", "evidence": [], "upstream": ["08m-F10", "08m-F4"], "section": "Options compared"},
+    {"id": "08s-F2", "text": "The Reddit stop rule fires in 68% of runs, so median spend is €15,000 and Reddit gives about 10 sign-ups; without stop rules €1,053 per MQL.", "label": "simulated", "evidence": [], "upstream": ["08m-F11"], "section": "Diminishing returns, fatigue, stop rules"},
+    {"id": "08s-F3", "text": "Simulated cost per MQL is 38-46% below the media plan's typical figures for all three options.", "label": "inferred", "evidence": [], "upstream": ["08m-F4", "08m-F10"], "section": "Gap check against the media plan"},
+    {"id": "08s-F4", "text": "TLDR AI click-to-sign-up, TLDR AI CTR and sign-up to credit-purchase rate move cost per MQL most.", "label": "simulated", "evidence": [], "upstream": ["08m-F6"], "section": "Sensitivity"},
+    {"id": "08s-F5", "text": "Organic 12 months costs €41,432 (O-plan) and €25,838 (O-lean); organic sign-ups cannot be simulated because inputs could not be read.", "label": "simulated", "evidence": [], "upstream": ["08m-F9", "08m-D5"], "section": "Funnel per option"},
+    {"id": "08s-F6", "text": "The script cannot hold a two-channel paid mix inside a mixed option, so paid and organic ran as separate files.", "label": "inferred", "evidence": [], "upstream": [], "section": "Gaps"}
+  ],
+  "decisions": ["08s-D1", "08s-D2", "08s-D3"]
+}

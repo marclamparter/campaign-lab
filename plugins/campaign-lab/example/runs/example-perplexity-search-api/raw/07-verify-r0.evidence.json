@@ -1,0 +1,61 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T18:30:00+01:00",
+  "findings": [
+    {"id": "07v-F1",
+     "text": "The Gemini price claim goes beyond its cited page: the price applies to Gemini 3 and newer models, and the page does not say tokens are billed on top.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V3", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V3", "quote": "shared across all Gemini 3 and newer models", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace, rows 7, 18, E1, E7"},
+    {"id": "07v-F2",
+     "text": "The front-page price basis is per successful request; 06-strategy writes per requests.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V1", "quote": "Search API charges for each successful POST /search request.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "B1", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace, row E8"},
+    {"id": "07v-F3",
+     "text": "The 'only current, quotable' superlative contradicts the brand file's proof strength, which says pricing, docs and tooling are all current.",
+     "label": "observed",
+     "evidence": [
+       {"source": "B1", "quote": "Pricing, docs and tooling are current and quotable", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07v-F2"],
+     "section": "Claim trace, rows E9, E10"},
+    {"id": "07v-F4",
+     "text": "The Search API price and the Fast Search price are confirmed on the pricing page.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V1", "quote": "Search API | $5.00 | Price per 1K requests", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V1", "quote": "Fast Search | $1.00", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace, rows 1, 8, 16"},
+    {"id": "07v-F5",
+     "text": "The migration support claim matches the docs verbatim; sync and streaming keep working and async is no longer supported.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V5", "quote": "Sonar Chat Completions support ended on September 27, 2026.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V5", "quote": "Asynchronous Sonar requests are not reformulated and are no longer supported", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace, row 28"},
+    {"id": "07v-F6",
+     "text": "The Reddit asset carries two CTA labels: the platform button 'Sign Up' and the text CTA 'Get your API key'; the button list is unconfirmed.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "B5", "quote": "Reddit button | Sign Up (Reddit fixed list; assumption)", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Rules check, one CTA per asset"}
+  ],
+  "decisions": ["07v-D1", "07v-D2", "07v-D3"]
+}

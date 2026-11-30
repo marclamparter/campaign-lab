@@ -168,10 +168,27 @@ def read_runs(root):
         if not st.get("schema"):
             continue
         folder = os.path.relpath(os.path.dirname(path), root)
-        name = (st.get("dashboard") or {}).get("short_name") or st.get("name") or folder
+        name = (example_label(root, st) if st.get("example") else None) or \
+            (st.get("dashboard") or {}).get("short_name") or st.get("name") or folder
         n = ("example" if not examples else "example-%d" % (len(examples) + 1)) if st.get("example") else str(i)
         (examples if st.get("example") else out).append({"n": n, "folder": folder, "short_name": name})
     return examples + out
+
+
+def example_label(root, st):
+    """V22: an example's Run-dropdown label, "Example · <Company> <Product> (<campaign type>)", from the company's
+    inputs file (company name, product line without its bracket; the company once) and the run's campaign type; None if one is missing."""
+    p = os.path.join(root, "companies", st.get("company") or "-", "inputs.md")
+    text = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    company = re.search(r"^\| Company name \| ([^|]+?) \|", text, re.M)
+    product = re.search(r"^\| %s \| ([^|]+?) \|" % re.escape(st.get("product") or "-"), text, re.M)
+    kind = ((st.get("setup") or {}).get("campaign_type") or "").replace("_", " ")
+    if not (company and product and kind):
+        return None
+    company, product = company.group(1), re.sub(r"\s*\(.*?\)", "", product.group(1)).strip()
+    if not product.startswith(company + " "):  # "Perplexity Search API" already names its company
+        product = company + " " + product
+    return "Example · %s (%s)" % (product, kind)
 
 
 def default_run(runs):

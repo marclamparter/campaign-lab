@@ -8,7 +8,7 @@ skills:
   - campaign-simulation
   - ab-testing
 memory: project
-maxTurns: 20
+maxTurns: 35
 ---
 
 # Simulator
@@ -45,7 +45,7 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md` (Simulation rules), `${CLAUDE_P
 The brief names the mode; set `"mode"` at the top of the input file and give each option its `kind` (the `campaign-simulation` skill has the input format). Read playbook §6a.
 
 - **Organic:** the time cost (hours × hourly rate from inputs §8, plus tools and production), accounts by type (company page and personal profiles separately), the SEO keywords with today's and target position (small moves only), CTR by position, the ramp, and the **downside** (`seo_click_loss` is required with SEO). Months from the media plan, 6–12, never beyond 24. Report: cost per MQL on the total-cost basis, hours per week against the hours available, the monthly curve (`per_month`), when cost per MQL first gets under the ceiling (`month_under_ceiling`), the downside next to the base, and leading indicators labelled as such. Every script warning about big ranking jumps, informational volume, horizon or capacity goes into the report.
-- **Mixed:** one `kind: "mixed"` option per media-plan option, with a `paid` part (with `team.hours_per_week`) and an `organic` part. Report **each part separately and combined**: paid, organic and combined cost per MQL on the same total-cost basis, the organic share of MQLs and cost, and the horizon (paid days, organic months). The script adds the parts up and models no synergy; any synergy the strategy names stays a labelled claim in the text, not a number.
+- **Mixed:** one `kind: "mixed"` option per media-plan option, with a `paid` part (with `team.hours_per_week`) and an `organic` part. Two or more paid channels go in one mixed option as `"paid": {"mix": [...]}` (V39), so paid channels and organic come out as one combined result; never a separate run per channel. Report **each part separately and combined**: paid, organic and combined cost per MQL on the same total-cost basis, the organic share of MQLs and cost, and the horizon (paid days, organic months). The script adds the parts up and models no synergy; any synergy the strategy names stays a labelled claim in the text, not a number.
 - **Comparison with paid** is on `cost_per_mql_total`, never on media spend alone.
 - **Full channels (C4):** Reddit and X ads are paid options (`"buying": "cpc"|"cpm"`); sponsored articles and newsletter placements are paid options with `"buying": "flat"`, `price_per_placement` and `impressions_per_placement`; organic Reddit and X accounts carry `"platform": "reddit"|"x"` (default `"linkedin"`); backlinks are an organic option's `"backlinks"` block (`links_per_month`, `referral_visits_per_link`, `hours_per_link` and/or `cost_per_link`). Report each channel's own results; the script models no synergy between them.
 

@@ -1,0 +1,640 @@
+{
+ "schema": "campaign-lab/state@2",
+ "plugin_version": "1.1.0-dev.2",
+ "run": "runs/example-perplexity-search-api",
+ "name": "example-perplexity-search-api",
+ "started": "2026-11-30",
+ "updated": "2026-11-30",
+ "company": "perplexity",
+ "product": "search-api",
+ "company_reason": "new company from template",
+ "status": "complete",
+ "waiting_at": null,
+ "setup": {
+  "campaign_type": "lead_gen",
+  "goal": "growth",
+  "metrics": [
+   {
+    "name": "leads",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per lead",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "MQLs",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per MQL",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   }
+  ],
+  "timeframe": {
+   "launch": "2027-02-01",
+   "duration_days": "research"
+  },
+  "holidays": [
+   {
+    "market": "US",
+    "dates": "2026-12-24 to 2027-01-01",
+    "name": "Christmas–New Year period (Christmas observed Fri 2026-12-25; New Year's Day Fri 2027-01-01)",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-01-18",
+    "name": "Martin Luther King Jr. Day",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-02-15",
+    "name": "Washington's Birthday",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-05-31",
+    "name": "Memorial Day",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-06-18",
+    "name": "Juneteenth (observed)",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-07-05",
+    "name": "Independence Day (observed)",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-09-06",
+    "name": "Labor Day",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-11-11",
+    "name": "Veterans Day",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-11-25",
+    "name": "Thanksgiving",
+    "source": "https://fedratecalc.com/federal-holidays-2027/ (OPM 2027 table not readable in search)",
+    "checked": "2026-11-30"
+   }
+  ],
+  "budget": {
+   "total": 20000,
+   "max_cost": {
+    "per": "mql",
+    "value": "research"
+   }
+  },
+  "region": {
+   "choice": "other",
+   "value": "US",
+   "note": null
+  },
+  "website_note": null,
+  "at": "2026-11-30T15:00:00+01:00",
+  "sim_runs": null,
+  "custom": [
+   {
+    "label": "Lead and MQL definition",
+    "text": "For this run a lead = an API sign-up (account with API key); an MQL = a sign-up that makes a paid API call. Written to inputs §1."
+   }
+  ]
+ },
+ "setup_answers": [
+  {
+   "topic": "run size",
+   "question": "Setup 1/5: Quick run (~35 min) or Full run (~60 min)?",
+   "answer": "Full run"
+  },
+  {
+   "topic": "company",
+   "question": "Setup 1/5: Company and website?",
+   "answer": "New company: Perplexity, https://www.perplexity.ai"
+  },
+  {
+   "topic": "campaign type",
+   "question": "Setup 2/5: Campaign type?",
+   "answer": "Lead gen"
+  },
+  {
+   "topic": "mode",
+   "question": "Setup 2/5: Paid, organic or mixed?",
+   "answer": "Mixed"
+  },
+  {
+   "topic": "duration",
+   "question": "Setup 2/5: Campaign duration?",
+   "answer": "Based on research"
+  },
+  {
+   "topic": "launch",
+   "question": "Setup 2/5: Launch date?",
+   "answer": "February 1, 2027"
+  },
+  {
+   "topic": "product",
+   "question": "Setup 3/5: Which product? Pick all product lines, or type yours in Other.",
+   "answer": "Perplexity Search API (renamed at checkpoint 1; the Setup answer used the retired API name)"
+  },
+  {
+   "topic": "region",
+   "question": "Setup 3/5: Region to market in?",
+   "answer": "US"
+  },
+  {
+   "topic": "metrics",
+   "question": "Setup 4/5: Key metrics for Lead gen?",
+   "answer": "Approve. For this run a lead = an API sign-up (account with API key), an MQL = a sign-up that makes a paid API call."
+  },
+  {
+   "topic": "budget",
+   "question": "Setup 5/5: Total budget for the first test?",
+   "answer": "20000"
+  },
+  {
+   "topic": "budget",
+   "question": "Setup 5/5: Max cost per MQL?",
+   "answer": "Let research decide"
+  },
+  {
+   "topic": "connections",
+   "question": "Setup 5/5: Public research always runs. Anything to exclude or connect?",
+   "answer": "Public research only"
+  }
+ ],
+ "mode": "mixed",
+ "mode_reason": "chosen by the user at Setup",
+ "effort": "full",
+ "effort_reason": "first run for Perplexity (user also picked Full run)",
+ "focus": "Perplexity Search API (Perplexity API Platform) developer sign-ups that buy credits, US",
+ "reused": {
+  "watch": null,
+  "run": null
+ },
+ "steps": {
+  "setup": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "01-competitors": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30",
+   "note": "Flagged the product rename (retired API name → Perplexity API Platform); settled at checkpoint 1. Rename pass done (old name kept only in quotes and source titles).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "04-market": {
+   "status": "done",
+   "attempts": 4,
+   "finished": "2026-11-30",
+   "note": "Rename pass done: MQL = sign-up that buys credits (same 3–8% proxy rate); cost per sign-up per channel added; keyword list stays in 04-market.md (user, checkpoint 1). Proposed ceiling €667–1,333/MQL (assumption). Verify round 1 fix: newsletter primary ad $80–400 is per MQL (Toolradar's MQL = demo/trial/content sign-up); its cost per sign-up could not be read. Merge re-run. 04-F19 reworded: Ahrefs 58% pos 1 / 38.8% pos 4; 38% from a separate field study (unverified snippet).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "05-brand": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-30",
+   "note": "Wave 1 pass partial (homepage unreadable, some quotes from tool summaries). Product now the Perplexity Search API (Perplexity API Platform). RV5 competitor-line pass done (all 10 competitors). Rename pass done; P4/P5 now dated, core message 2 rests on P6 only.",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "02-content": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30",
+   "note": "Shared channels not read (RV1); some owned counts lower bounds. Rename pass done (old name kept only in quotes and source titles).",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "03-ads": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30",
+   "note": "LinkedIn Ad Library unreadable for all; Google ad text manual checks. Rename pass done (only the retirement note and source S19 keep the old name). The raw/03-ads-*.json link files it reported do not exist.",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "inputs-merge": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30",
+   "note": "§6 +16 offers, §7 +11 channel rows; industry and category written",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-1": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "06-strategy": {
+   "status": "done",
+   "attempts": 6,
+   "finished": "2026-11-30",
+   "note": "Checkpoint 2 narrow pass done: paid = TLDR AI €8k, Reddit €7k, X €3k, €2k reserve; organic = comparison pages, migration guide, backlinks, Reddit/HN/X presence; offer = comparison guide (to create); likely misses targets (stated in Gaps). Verify round 0 fixes applied (price wording P7, Gemini price, A/B text matches 07-D1). Verify round 1 fixes: Anthropic/Gemini-only price claims; TLDR AI re-derived from lead-gen placement ($25–150 per lead): 63–373 sign-ups, 2–30 MQLs (06-D12); hook = copy A; click-loss by position. Checkpoint 3 sync: ungated (06-D13), hook B 07-D10, outline reference. Checkpoint 4 sync: 06-D14 paid TLDR €11k / Reddit €7k / X €0 + reserve; X organic only; totals filled from 08-media-plan (285 sign-ups, 14 MQLs, €1,430/MQL typical).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-2": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "06b-seo": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-30",
+   "note": "14 keywords, volumes: public data only (no source connected); 7 backlink targets; migration page is the only place the retired name appears. Verify round 1 fixes: click loss 58% pos 1 / 38.8% pos 4; metas use 'successful requests'. Meta range 126–152 and stale P7 note removed.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "07-copy": {
+   "status": "done",
+   "attempts": 5,
+   "finished": "2026-11-30",
+   "note": "Checkpoint 3 pass: ungated (07-D8); 8-section guide outline (07-F7, 07-D9; many [NEED] competitor facts); hook B benefit-led question (07-D10) — A/B now differs in form too (noted in Gaps). Post-recheck fix: consent clause cut, gated_why softened, Exa free credit cited to exa.ai/pricing (S23). Checkpoint 4 sync: X ad fields marked not used (07-D11); paid test on Reddit and TLDR AI only.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "07-verify": {
+   "status": "done",
+   "attempts": 4,
+   "finished": "2026-11-30",
+   "note": "Checkpoint 3 recheck: 49 pass / 2 fail (wording: landing.consent, offer.gated_why) / 27 unknown. Carried 'open research fails' 04-F19 and 06b meta range were already fixed; 06-D12 € vs $ goes to the media planner. Coordinator check: fails fixed; verdict ready. Checkpoint 4 copy sync removed X ad fields only, no new claims: coordinator check, verdict stays ready.",
+   "output": "complete",
+   "verdict": "ready",
+   "stale": {
+    "since": "2026-11-30T19:10:00+01:00",
+    "reason": "Coordinator check after the copywriter's fix: both fails (landing.consent clause, offer.gated_why wording) confirmed fixed by file search; hook B is 73 characters by script count (copy's figure is right, the verifier's 68 was wrong). Verdict changed rework → ready; 07-verify.json not edited."
+   }
+  },
+  "checkpoint-3": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "08-media-plan": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30",
+   "note": "One FX rate €1=$1.0894 (ECB 2026-11-30, confirm). No option passes €1,333/MQL at P50; pick tldr-weighted (€11k/€5k/€2k) ~€1,470/MQL. Proposes €67 day-28 gate. Checkpoint 4 pass: tldr-weighted = €11k TLDR AI / €7k Reddit / €0 X + €2k reserve; P50 €1,430/MQL (7% over ceiling); Reddit at the 30-sign-up floor; day-28 rule €67 (€110 outer) decided (08m-D4, D6).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-4": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30",
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "08-simulation": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30",
+   "note": "First pass partial at turn limit: P50 €882/MQL (67% under €1,333), 368 sign-ups, 19 MQLs; sim 38–46% below media plan (stop rules cut Reddit). No combined paid+organic figure (script limit). Narrow retry done: chance under ceiling approved-split 64%, reddit-read 61%, no-stop 59%. Minor: P50 in ceiling_check (992/1032) vs comparison table (989/1012).",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "09-monitor": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30",
+   "note": "Partial: read state.json and 08-media-plan.json in part; reserve modelled from day 1; A/B on CTR only. meta.runs 5000 checked.",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "10-recommendation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "wrap-up": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30",
+   "note": "Lessons 4, experiment 1, ideas 10 appended; 6 rule changes proposed, not applied. cl-dashboard built preview.html; overlap test failed: run 1 at 1000x900 layout shift 0.0001 (reported). No outputs in connections.md, nothing sent.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  }
+ },
+ "verify_rounds": 2,
+ "elapsed": {
+  "machine_seconds": 5510,
+  "limit_seconds": 3600
+ },
+ "checkpoints": {
+  "1": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T15:40:00+01:00",
+     "summary": [
+      "Full run, nothing reused; research 1/4 complete, 2/3/5 partial",
+      "Product naming: Sonar Chat Completions ended 2026-09-27; product is now the Perplexity API Platform (Agent API, Search API, ...)",
+      "10 US competitors in 3 segments; Parallel, Exa, You.com publish 'vs Perplexity' pages, Perplexity none",
+      "Only You.com runs visible dev-API ads (Meta); Perplexity's ads sell consumer products; LinkedIn ad data unreadable",
+      "Derived cost per MQL $225–13,333 on core channels; proposed ceiling €667–1,333/MQL (assumption)",
+      "MQL risk: sign-up credits don't unlock the Agent API, so a paid call needs credits bought first",
+      "Merge: +16 offers (§6), +11 channel rows (§7); no language gaps"
+     ],
+     "files": [
+      "01-competitors.md",
+      "02-content.md",
+      "03-ads.md",
+      "04-market.md",
+      "05-brand.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve",
+       "recommended": true
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "notes": "1. Product is now \"Perplexity Search API\" (Perplexity API Platform). Rename it everywhere: inputs, run title, run folder label, all step files, dashboard, copy. No \"Sonar\" left except one note that Sonar was retired 27 Sep 2026. 2. MQL = a sign-up that buys credits. 3. Judge the €20k test on cost per sign-up first; cost per MQL as a range, low confidence. 4. Keyword CSV: leave it in 04-market.md. 5. Privacy URL, consent text, ad label: \"to confirm\", not blocking. Then go to the strategy.",
+      "at": "2026-11-30T15:50:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "inputs: product renamed to Perplexity Search API (slug search-api), one retirement note; MQL = sign-up that buys credits (confirmed); §3 judged on cost per sign-up first; §5 privacy URL, consent text, ad label to confirm, not blocking",
+      "state: product slug search-api",
+      "01-competitors, 02-content, 03-ads: product renamed (narrow pass)",
+      "04-market: renamed; cost per MQL relabelled to sign-up-to-credit-purchase rate; cost per sign-up per channel added; CSV request removed",
+      "05-brand and brand.md: renamed; old-API proof points marked dated; MQL risk reworded; stale RV5 gap lines removed"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T16:20:00+01:00",
+     "summary": [
+      "Goal growth; audience US developers/AI engineers building agents; role: the engineer who picks the search API",
+      "Message: price and simplicity ($5 per 1,000 requests, pay as you go, one key); hook A price vs B one key",
+      "Offer: existing console sign-up + key, Quickstart, cookbook; new landing page (create key, buy credits, first call)",
+      "Paid 56 days from 2027-02-01: Google Search €11k, newsletters €7k, €2k reserve; organic 12 months, 9–11 h/week",
+      "Budget flag: small; reaches ~30 sign-ups per channel, probably not 30 MQLs",
+      "Ceiling €667–1,333/MQL (assumption); judged on cost per sign-up first, target €50–110",
+      "Risk: Google likely above €110 per sign-up and above the ceiling at P50"
+     ],
+     "files": [
+      "06-strategy.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve",
+       "recommended": true
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "notes": "1. Paid: drop Google and the LinkedIn page. Use Reddit ads, X ads and the TLDR AI newsletter. Keep the €2,000 day-28 reserve rule. 2. Organic: comparison pages (vs Tavily, Exa, OpenAI web search), a migration guide from Sonar, backlinks to them, and developer presence on Reddit, Hacker News and X. 3. Offer: a comparison guide (\"Perplexity Search API vs Tavily, Exa and OpenAI web search\") leading to \"Get your API key\". Mark it \"to create\". 4. At checkpoint 3, ask me: gated or ungated? Give your recommendation and why. 5. Goal label: \"Lead gen\". Then go to the copy.",
+      "at": "2026-11-30T16:35:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "06-strategy: paid mix → TLDR AI €8k, Reddit €7k, X €3k, €2k day-28 reserve; Google and LinkedIn dropped (narrow pass)",
+      "06-strategy: organic → comparison pages vs Tavily, Exa, OpenAI web search, migration guide, backlinks, Reddit/HN/X presence; LinkedIn page and personal posting dropped",
+      "06-strategy: offer → comparison guide, to create; gated/ungated left for checkpoint 3",
+      "06-strategy: goal label 'Lead gen' (goal_label field added)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T18:05:00+01:00",
+     "summary": [
+      "Test variable: hook; A price-led vs B comparison-led; winner = lower cost per sign-up, credit-purchase rate as guardrail",
+      "Landing: comparison guide 'Perplexity Search API vs Tavily, Exa and OpenAI web search', CTA Get your API key, to create",
+      "Verifier round 2: ready; 40 pass / 0 fail / 19 unknown; copy claims 26 pass / 0 fail / 6 unknown",
+      "Open research fails: 04-F19 click-loss wording; TLDR estimate divides EUR by USD; SEO meta range summary",
+      "Gated vs ungated asked (user request at checkpoint 2): recommended ungated",
+      "Blocking for launch: Tavily, Exa, OpenAI list prices with dates (variant B and guide rows)"
+     ],
+     "files": [
+      "07-copy.md",
+      "07-verify.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve",
+       "recommended": true
+      },
+      {
+       "id": "ungated",
+       "label": "Ungated",
+       "recommended": true
+      },
+      {
+       "id": "gated",
+       "label": "Gated",
+       "recommended": false
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes, ungated",
+      "notes": "Approve, ungated. Changes: 1. Guide: add a 6-8 section outline (e.g. price per 1,000 requests, what each response returns, speed, setup to first call, free credits, when to pick which). Show it in 07-copy. 2. Hook B: lead with the benefit, e.g. \"Tavily, Exa or OpenAI web search? Prices side by side, sourced and dated.\" Verifier checks it. 3. Media planner: convert € and $ with one dated rate. Then go to the media plan.",
+      "at": "2026-11-30T18:20:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "07-copy: offer ungated (07-D8); 8-section guide outline (07-D9); hook B benefit-led question (07-D10)",
+      "06-strategy: ungated (06-D13), hook B and outline reference synced",
+      "04-market: 04-F19 click loss by source and position (open research fail fixed)",
+      "06b-seo: meta range 126–152, stale note removed"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T19:30:00+01:00",
+     "summary": [
+      "One FX rate: €1 = $1.0894, ECB 2026-11-30 (confirm)",
+      "Cost per sign-up typical: TLDR AI €51, Reddit €233, X €1,020; only TLDR AI can be read",
+      "No option passes the €1,333/MQL ceiling at P50; pick tldr-weighted ~€1,470 (band €1,200–1,800)",
+      "Options all €20k / 56 days / €357 a day: tldr-weighted 11/5/2, approved-split 8/7/3, reddit-read 7/9/2",
+      "Scale budget from 2027-04-28: €32,100–55,500 over 3 months with gates",
+      "TLDR AI price unpublished: plan-implied CPM ~9x below vendor data; get the media kit",
+      "Proposed day-28 gate €67 per sign-up (€110 outer limit)"
+     ],
+     "files": [
+      "08-media-plan.md"
+     ],
+     "proposed": [
+      {
+       "id": "tldr-weighted",
+       "label": "Option tldr-weighted",
+       "total": 20000,
+       "days": 56,
+       "recommended": true
+      },
+      {
+       "id": "approved-split",
+       "label": "Option approved-split",
+       "total": 20000,
+       "days": 56,
+       "recommended": false
+      },
+      {
+       "id": "reddit-read",
+       "label": "Option reddit-read",
+       "total": 20000,
+       "days": 56,
+       "recommended": false
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve tldr-weighted with changes",
+      "notes": "Approve tldr-weighted, with one change: move X's €2k to Reddit (€11k TLDR / €7k Reddit / €0 X paid). X stays organic only. Recompute that option and simulate it. Accept the day-28 rule at €67 per sign-up (€110 as outer limit). Then go to the simulation.",
+      "at": "2026-11-30T19:45:00+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "08-media-plan: tldr-weighted recomputed as €11k TLDR AI / €7k Reddit / €0 X + €2k reserve; day-28 rule €67 (€110 outer) decided (08m-D4, D6)",
+      "06-strategy: paid mix and stop rules updated, X ads dropped, X organic only (06-D14)",
+      "07-copy: X ad fields marked not used; paid test on Reddit and TLDR AI only (07-D11)"
+     ]
+    }
+   ]
+  }
+ },
+ "inputs_merge": {
+  "section_6": {
+   "added": 16
+  },
+  "section_7": {
+   "added": 11
+  },
+  "notes": [
+   "05-brand.json not complete: no offers marked 'not found'"
+  ],
+  "changed": true
+ },
+ "budget_choice": {
+  "option": "tldr-weighted",
+  "total": 20000,
+  "daily": 357,
+  "days": 56,
+  "currency": "EUR",
+  "at": "2026-11-30T19:45:00+01:00"
+ },
+ "dashboard": {
+  "url": null,
+  "published": null,
+  "manifest_hash": null,
+  "short_name": "Example · Perplexity Search API (lead gen)"
+ },
+ "inbox": {
+  "last_read": null,
+  "open": 0,
+  "in_progress": 0,
+  "answered": 0,
+  "applied": 0
+ },
+ "rating": {
+  "value": 4,
+  "at": "2026-11-30T21:30:00+01:00"
+ },
+ "example": true
+}

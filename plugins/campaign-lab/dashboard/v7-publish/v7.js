@@ -18,6 +18,8 @@
   function lab() { return rows("lab")[0] || {}; }
   function cap(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1); }
   /* A metric's name as playbook §2a spells it (via the lab map), first letter capitalised. */
+  // V25: a label says the run's own word for a lead ("Sign-ups", "Cost per sign-up" when a lead is a sign-up)
+  function lw(s) { var w = front().lead_word; return !w || w === "lead" ? s : String(s).replace(/\b([Ll])eads?\b/g, function (m, c) { return (c === "L" ? w.charAt(0).toUpperCase() + w.slice(1) : w) + (/s$/.test(m) ? "s" : ""); }); }
   function metric(name) {
     var all = [].concat.apply([], (lab().metric_groups || []).map(function (g) { return g.metrics || []; }));
     var m = all.filter(function (x) { return String(x.name).toLowerCase() === name.toLowerCase(); })[0];
@@ -42,8 +44,8 @@
     ] : [
       [metric("MQLs"), f.mql_p10, f.mql_p50, f.mql_p90, num],
       [metric("cost per MQL"), f.cost_per_mql_p10, f.cost_per_mql_p50, f.cost_per_mql_p90, eur, true],
-      [metric("leads"), o.leads_p10, o.leads_p50, o.leads_p90, num],
-      [metric("cost per lead"), o.cpl_p10, o.cpl_p50, o.cpl_p90, eur]
+      [lw(metric("leads")), o.leads_p10, o.leads_p50, o.leads_p90, num],
+      [lw(metric("cost per lead")), o.cpl_p10, o.cpl_p50, o.cpl_p90, eur]
     ];
     var cells = M.map(function (m) {
       return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v' + (m[5] ? " accent" : "") + '">' + m[4](m[2]) +
@@ -70,8 +72,11 @@
   dash.draw("v7-metric", function (inp) {
     var f = front(), main = (lab().main_metric || {})[f.goal === "awareness" ? "awareness" : "growth"] || "", all = f.metrics || [];
     var more = all.filter(function (m) { return String(m).toLowerCase() !== main.toLowerCase(); });
+    var d = f.definitions || {}, defs = [d.lead && "Lead = " + d.lead, d.mql && "MQL = " + d.mql].filter(Boolean);
+    main = lw(main);
     inp.value = main + (more.length ? " +" + more.length + " more" : "");
-    inp.title = more.length ? [main].concat(more).join(", ") : main;
+    // V24: the run's lead and MQL definitions go with the key metric (on hover), never in Custom
+    inp.title = (more.length ? [main].concat(more).join(", ") : main) + (defs.length ? "\n" + defs.join("\n") : "");
   });
   dash.draw("v8-mix", function (el) {  // the media plan's budget split per channel and the sponsored sites it picked
     var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "not in this run" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };

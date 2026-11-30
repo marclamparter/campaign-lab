@@ -30,6 +30,8 @@
  ],
  "checkpoint": {"title": "Checkpoint {n}: {name}. Approve?", "options": [{"label": "Approve", "description": "{approve}"}]},
  "checkpoint_approve": {"1": "Research as shown; go to the strategy", "2": "Strategy as shown; go to the copy", "3": "Copy as shown; go to the media plan", "4": "Budget option {pick}; go to the simulation"},
+ "offer_gating": {"chip": "Offer", "title": "Checkpoint 3: the offer gated or ungated?", "hint": "Asked at every checkpoint 3 with the copywriter's recommendation first.",
+                  "options": [{"label": "{gating_pick} (recommended)", "description": "{gating_why}"}, {"label": "{gating_other}", "description": "{gating_other_why}"}]},
  "final_rating": {"chip": "Rating", "title": "Optional: rate this run 1–5?", "hint": "Skip it if you like; nothing waits on it.",
                   "options": [{"label": "5"}, {"label": "4"}, {"label": "3"}, {"label": "1–2"}]}
 }

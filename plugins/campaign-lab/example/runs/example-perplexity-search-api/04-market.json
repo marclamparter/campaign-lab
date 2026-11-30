@@ -1,0 +1,182 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "04-market",
+  "agent": "market-researcher",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T16:10:00+01:00",
+  "status": "complete",
+  "headline": "Cost per sign-up is $18-$300 on most channels; derived cost per MQL is $225-$10,000 (low confidence), near the ceiling only in-IDE.",
+  "report": "runs/example-perplexity-search-api/04-market.md",
+  "evidence": "runs/example-perplexity-search-api/04-market.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Typed demand (autocomplete, proxy): solution and comparison queries (web search api for llm, tavily vs ...) plus own-brand queries (perplexity api key, pricing, credits). Volumes and Trends direction not found.",
+    "Cost per sign-up (CPL) is the primary measure: $18-$29 in-IDE, $25-$150 newsletter lead-gen, $50-$150 native, $80-$200 LinkedIn, $80-$300 Google (dev niche $100-$300), $150-$800 Reddit, $500-$2,500 X; crowded Google $300-$1,500.",
+    "Cost per MQL (sign-up that buys credits) is low confidence: cost per sign-up divided by a 3-8% sign-up-to-credit-purchase rate (same free-to-paid proxy): $225 (in-IDE) to $10,000 on core channels, higher on crowded Google, Reddit, X. US-weighted vendor data. Newsletter primary ad (mid-tier): $80-$400 is Toolradar's per-MQL figure (its MQL = demo, trial or content sign-up), not per sign-up; cost per sign-up for it could not be read and it is not derived.",
+    "Proposed ceiling €667-€1,333 per MQL (floor-driven from the €20,000 budget; assumption).",
+    "AI-answer click loss for the downside scenario: 0.38-0.58 on informational queries (randomized study to Ahrefs observational).",
+    "Competitors (Tavily, Exa) out-publish and out-integrate on GitHub; Perplexity org page shows no Search API SDK among 10 repos shown (manual check).",
+    "No buyer quotes obtained (Reddit, X, LinkedIn, YouTube skipped, RV1). Note: Sonar was retired on 27 Sep 2026."
+  ],
+  "key_findings": [
+    {"id": "04-F1", "text": "Typed demand is solution and comparison shopping, many with 'reddit' appended.", "label": "proxy"},
+    {"id": "04-F2", "text": "Own-brand queries show key, pricing, cost, credits and 'key free' intent.", "label": "proxy"},
+    {"id": "04-F15", "text": "Developer-focused median free-to-paid is 5%; 3-8% used as the proxy for sign-up-to-credit-purchase (public data only for credit purchases).", "label": "assumption"},
+    {"id": "04-F16", "text": "Cost per sign-up (primary) is $18-$300 on most channels; derived cost per MQL (sign-up that buys credits, low confidence) is $225-$10,000 by channel; developer-native lowest.", "label": "inferred"},
+    {"id": "04-F17", "text": "Proposed ceiling €667-€1,333 per MQL from the €20,000 budget floor.", "label": "assumption"},
+    {"id": "04-F19", "text": "AI answers cut CTR by 58% at position one and 38.8% at position four (Ahrefs, 2026-02-04, S6); a separate randomized field study (1,065 US desktop users, working paper, via Search Engine Journal, S7) found 38% fewer organic clicks on triggered queries. The 0.38-0.58 range combines the two sources (downside).", "label": "observed"},
+    {"id": "04-F20", "text": "Tavily and Exa out-publish and ship more integrations than Perplexity's visible GitHub org.", "label": "proxy"}
+  ],
+  "key_numbers": {
+    "cost_per_mql_derived_core_channels": {"low": 225, "high": 10000, "unit": "USD per MQL (Google dev niche/uncrowded, LinkedIn, native, newsletters, in-IDE; excl. crowded Google, Reddit, X, organic)", "source": "S4", "type": "inferred"},
+    "signup_to_credit_purchase_rate": {"low": 0.03, "high": 0.08, "unit": "fraction (free-to-paid proxy)", "source": "S5", "type": "assumption"},
+    "cost_per_signup_by_channel": {"in_ide": {"low": 18, "high": 29}, "newsletter_lead_gen": {"low": 25, "high": 150}, "native_developer": {"low": 50, "high": 150}, "linkedin": {"low": 80, "high": 200}, "google_dev_niche": {"low": 100, "high": 300}, "google_non_branded_uncrowded": {"low": 80, "high": 300}, "google_non_branded_crowded": {"low": 300, "high": 1500}, "newsletter_primary": null, "reddit": {"low": 150, "high": 800}, "x": {"low": 500, "high": 2500}, "content_seo_amortized": {"low": 500, "high": 3000}, "unit": "USD per sign-up (cost per lead), primary measure; sources S3, S4, S17"},
+    "proposed_ceiling_per_mql": {"low": 667, "high": 1333, "unit": "EUR", "source": "S5", "type": "assumption"},
+    "ai_answer_click_loss": {"low": 0.38, "high": 0.58, "unit": "fraction of clicks; 0.58 = Ahrefs position one (S6), 0.388 = Ahrefs position four (S6), 0.38 = randomized field study of triggered queries (S7); range combines two sources", "source": "S6, S7", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "04-D1", "decision": "Propose a cost-per-MQL ceiling of €667-€1,333.", "why": "Playbook §6 floor: €20,000 divided by 30 conversions (full signal) and 15 (first signal); deal values: connect HubSpot for your deal values so no pipeline-based ceiling exists.", "based_on": ["04-F17"], "alternatives": ["Use the research-typical $1,000-$6,000 at 5%, which the €20,000 budget cannot test"]},
+    {"id": "04-D2", "decision": "Derive cost per MQL as cost per sign-up divided by a 3-8% sign-up-to-credit-purchase rate (same proxy rate as before).", "why": "Developer-focused median 5% (OpenView 2023), freemium good/great 3-8%; no API-specific rate found.", "based_on": ["04-F15"], "alternatives": ["Wait for billing data"]},
+    {"id": "04-D3", "decision": "Skip Reddit, X, LinkedIn and YouTube pages and spend no searches on volumes.", "why": "RV1 and RV4.", "based_on": ["S2"], "alternatives": []}
+  ],
+  "data": {
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "demand": [
+      {"term": "web search api for llm", "lang": "en", "country": "US", "trend": null, "index_note": "direction could not be read (Trends not readable); autocomplete: best, cheapest, free, google, reddit", "type": "proxy", "sources": ["S2"]},
+      {"term": "search api for ai agents", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only; autocomplete: best, free, google", "type": "proxy", "sources": ["S2"]},
+      {"term": "perplexity api", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only; autocomplete: key, pricing, cost, credits, key free", "type": "proxy", "sources": ["S2"]},
+      {"term": "tavily vs", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only; autocomplete: exa, brave, perplexity, firecrawl", "type": "proxy", "sources": ["S2"]},
+      {"term": "perplexity search api vs sonar", "lang": "en", "country": "US", "trend": null, "index_note": "query people still type for the retired name; direction: public data only; 'sonar' collides with sonar vs radar", "type": "proxy", "sources": ["S2"]},
+      {"term": "how to add web search to llm", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only", "type": "proxy", "sources": ["S2"]}
+    ],
+    "buyer_language": [
+      {"role": "developer / AI engineer", "quote": "best web search api for llm reddit", "theme": "wants community validation (typed query)", "sources": ["S2"]},
+      {"role": "developer / AI engineer", "quote": "cheapest web search api for llm", "theme": "price (typed query)", "sources": ["S2"]},
+      {"role": "AI engineer", "quote": "you get an answer, not raw results to reason over", "theme": "synthesis vs raw results, older Perplexity answer API (vendor comparison, not a buyer)", "sources": ["S18"]},
+      {"role": "AI engineer", "quote": "no graceful degradation, just 429s", "theme": "rate limits (vendor comparison, not a buyer)", "sources": ["S18"]},
+      {"role": "product team", "quote": "making total cost harder to estimate in production", "theme": "cost predictability (competitor benchmark)", "sources": ["S19"]}
+    ],
+    "channels": [
+      {"channel": "Google Search", "relevance": "high", "why": "typed comparison and brand queries; dev-niche CPC $12-$30 vendor claim", "sources": ["S2", "S3"]},
+      {"channel": "Developer newsletters", "relevance": "high", "why": "TLDR AI 1.15M subscribers 47% open; prices unpublished", "sources": ["S14", "S15"]},
+      {"channel": "GitHub / Hugging Face", "relevance": "high", "why": "competitors ship MCP servers, SDKs, cookbooks; HF not checked", "sources": ["S23", "S24"]},
+      {"channel": "Developer-native networks", "relevance": "medium", "why": "EthicalAds CPM $3.10-$8.00; Carbon CTR 0.8-2.1% seller claim", "sources": ["S16"]},
+      {"channel": "Reddit, X, LinkedIn, YouTube", "relevance": "medium", "why": "not read (RV1); paid benchmarks only", "sources": ["S17"]},
+      {"channel": "Sponsored articles", "relevance": "medium", "why": "few published prices; Smashing fit is weak", "sources": ["S28"]}
+    ],
+    "trade_media": [
+      {"outlet": "TLDR AI", "formats": ["newsletter primary", "secondary", "quick links"], "price": null, "opens": 0.47, "effective_cpm": null, "sources": ["S14"]},
+      {"outlet": "DevOps'ish", "formats": ["weekly sponsorship"], "price": 750, "opens": 0.46, "effective_cpm": 233, "sources": ["S16"]},
+      {"outlet": "The Rundown AI", "formats": ["newsletter"], "price": null, "opens": 0.548, "effective_cpm": null, "sources": ["S15"]},
+      {"outlet": "The Neuron", "formats": ["newsletter"], "price": null, "opens": 0.45, "effective_cpm": null, "sources": ["S15"]},
+      {"outlet": "EthicalAds", "formats": ["developer display"], "price": null, "opens": null, "effective_cpm": null, "sources": ["S16"]}
+    ],
+    "sponsored_articles": [
+      {"site": "smashingmagazine.com", "price": 5000, "currency": "EUR", "reach": 514000, "reach_basis": "page views (site, monthly, not per article)", "sources": ["S28"]},
+      {"site": "hackernoon.com", "price": null, "currency": "USD", "reach": null, "reach_basis": "page views", "sources": ["S20"]},
+      {"site": "dzone.com", "price": null, "currency": "USD", "reach": null, "reach_basis": "page views", "sources": ["S20"]},
+      {"site": "thenewstack.io", "price": null, "currency": "USD", "reach": null, "reach_basis": "page views", "sources": ["S20"]}
+    ],
+    "calendar": [
+      {"date": "2027-03-08/2027-03-10", "event": "HumanX, Las Vegas", "sources": ["S12"]},
+      {"date": "2027-03-15/2027-03-18", "event": "NVIDIA GTC, San Jose", "sources": ["S12"]},
+      {"date": "2027-04-13/2027-04-15", "event": "Google Cloud Next, Las Vegas", "sources": ["S12"]},
+      {"date": "2027-05 (TBA)", "event": "Microsoft Build and Google I/O, dates unannounced", "sources": ["S12", "S13"]},
+      {"date": "2027-06-21/2027-06-24", "event": "Databricks Data + AI Summit (single source, confirm)", "sources": ["S13"]},
+      {"date": "2027-06-29/2027-07-01", "event": "AI Engineer World's Fair, San Francisco, target 10,000", "sources": ["S11"]},
+      {"date": "2027-08-02/2027-08-05", "event": "Ai4, Las Vegas", "sources": ["S12"]},
+      {"date": "2027-09-21/2027-09-23", "event": "Dreamforce, San Francisco", "sources": ["S12"]}
+    ],
+    "benchmarks_updated": ["Developer paid media (Google, LinkedIn, native, in-IDE)", "Developer newsletters and networks", "Sign-up-to-credit-purchase proxy rate", "Derived dev-API cost per MQL", "AI-answer click loss and CTR", "LinkedIn reach per post"],
+    "cost_per_mql": [
+      {"channel": "Google Search, dev niche", "low": 1250, "high": 10000, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 100, "high": 300}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-01-20", "sources": ["S4", "S5"]},
+      {"channel": "Google Search, non-branded uncrowded", "low": 1000, "high": 10000, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 80, "high": 300}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S17", "S5"]},
+      {"channel": "Google Search, non-branded crowded", "low": 3750, "high": 50000, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 300, "high": 1500}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S17", "S5"]},
+      {"channel": "LinkedIn Ads, developer audience", "low": 1000, "high": 6667, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 80, "high": 200}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-10-29", "sources": ["S3", "S5"]},
+      {"channel": "Native developer platforms and newsletters", "low": 625, "high": 5000, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 50, "high": 150}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-01-20", "sources": ["S4", "S5"]},
+      {"channel": "Newsletter, lead-gen placement", "low": 313, "high": 5000, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 25, "high": 150}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S17", "S5"]},
+      {"channel": "Newsletter, primary ad (mid-tier)", "low": 80, "high": 400, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-04-23", "sources": ["S17"]},
+      {"channel": "In-IDE ads (developer-native)", "low": 225, "high": 967, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 18, "high": 29}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-01-20", "sources": ["S4", "S5"]},
+      {"channel": "Reddit Ads", "low": 1875, "high": 26667, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 150, "high": 800}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S17", "S5"]},
+      {"channel": "X Ads", "low": 6250, "high": 83333, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 500, "high": 2500}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S17", "S5"]},
+      {"channel": "Content / SEO (organic, amortized)", "low": 6250, "high": 100000, "currency": "USD", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 500, "high": 3000}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S17", "S5"]}
+    ],
+    "proposed_ceiling": {"low": 667, "high": 1333, "currency": "EUR", "per": "mql", "basis": "assumption", "derivation": "EUR 20,000 / 30 and / 15 conversions (playbook §6 floor); not from deal value", "sources": ["S5"]},
+    "demand_gaps": [
+      "Neutral comparison content (cost per 1,000 queries, citation behaviour) while SERPs are vendor listicles",
+      "Retired-name confusion ('perplexity search api vs sonar' still typed) and 'sonar' name collision; one page on which Perplexity API Platform product to use",
+      "Framework and MCP integration presence (Tavily ahead; verify Perplexity repos manually)",
+      "Cost predictability and citation control pain points"
+    ],
+    "organic": {
+      "keywords": [
+        {"term": "perplexity api pricing", "lang": "en", "country": "US", "intent": "price", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2"]},
+        {"term": "perplexity api key", "lang": "en", "country": "US", "intent": "product", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2"]},
+        {"term": "perplexity search api vs sonar", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2"]},
+        {"term": "tavily vs perplexity", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "moderate", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2"]},
+        {"term": "cheapest web search api for llm", "lang": "en", "country": "US", "intent": "price", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2", "S20"]},
+        {"term": "best web search api for llm", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2", "S20"]},
+        {"term": "search api for ai agents", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2", "S20"]},
+        {"term": "how to add web search to llm", "lang": "en", "country": "US", "intent": "informational", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "moderate", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S2"]}
+      ],
+      "keywords_file": "none; the keyword list stays in 04-market.md (Keywords)",
+      "ctr_by_position": {"1": {"low": 0.036, "high": 0.226}, "3": {"low": 0.008, "high": 0.058}, "10": {"low": 0.001, "high": 0.005}, "2": null, "4": null, "5": null, "6": null, "7": null, "8": null, "9": null, "region": "US", "note": "low = with AI answer, high = without; positions 2 and 4-9 not found; Ahrefs relative change by position in 04-market.md", "sources": ["S10", "S6"]},
+      "click_loss": {"low": 0.38, "high": 0.58, "basis": "study", "sources": ["S6", "S7"]},
+      "reach_per_post": [
+        {"account_type": "personal", "low": 520, "high": 1006, "unit": "impressions (median)", "region": "not stated", "sources": ["S25", "S27"]},
+        {"account_type": "company_page", "low": 244, "high": 659, "unit": "impressions (median)", "region": "not stated", "sources": ["S25", "S27"]}
+      ],
+      "competitor_organic": [
+        {"competitor": "Tavily", "top10_keywords": null, "posts_per_month": {"blog": 5, "company_page": null}, "personal_posting": "public data only", "type": "proxy", "sources": ["S21", "S23"]},
+        {"competitor": "Exa", "top10_keywords": null, "posts_per_month": {"blog": 2, "company_page": null}, "personal_posting": "public data only", "type": "proxy", "sources": ["S22"]}
+      ],
+      "claims": [
+        {"claim": "Developers use ad blockers (67%) and in-IDE ads give 5-8x more trial sign-ups per dollar than display", "by": "vendor", "sources": ["S3", "S4"]},
+        {"claim": "Pew: 8% click rate with an AI summary vs 15% without; Seer: organic CTR down 61%", "by": "vendor", "sources": ["S31"]}
+      ]
+    }
+  },
+  "gaps": [
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "Could not be read: Google Trends direction and seasonality (page not readable)",
+    "From public Reddit data. Connect Reddit Data API for more depth. Same for X (X API), LinkedIn (LinkedIn Community Management API), YouTube (YouTube Data API v3)",
+    "Not found: sign-up-to-credit-purchase rate for the Perplexity Search API; newsletter and sponsored-article prices; Build, I/O, PyCon US dates"
+  ],
+  "sources": [
+    {"id": "S1", "title": "Perplexity docs, Pricing", "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Google autocomplete queries (US, en)", "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=web+search+api+for+llm", "published": "live", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "daily.dev, Developer Paid Media Benchmarks 2026", "url": "https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/", "published": "2026-10-29", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Idlen, Developer Advertising Benchmarks 2026", "url": "https://www.idlen.io/blog/developer-advertising-benchmarks-2026/", "published": "2026-01-20", "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Lenny's Newsletter with OpenView, free-to-paid conversion", "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion", "published": "2023-08-01", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Ahrefs, AI Overviews Reduce Clicks by 58%", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Search Engine Journal, AI Overviews cut organic clicks 38% (snippet)", "url": "https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Relevant Audience, AWR Q2 2026 CTR (snippet)", "url": "https://www.relevantaudience.com/seo/google-desktop-ctr-fell-mobile-rose-q2-2026-awr/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S9", "title": "Advanced Web Ranking CTR study page", "url": "https://www.advancedwebranking.com/ctrstudy", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "earlier internal run (benchmarks/channels.md): First Page Sage organic CTR", "url": null, "internal": true, "published": "2026-09-22", "accessed": "2026-11-30"},
+    {"id": "S11", "title": "AI Engineer World's Fair 2027", "url": "https://www.ai.engineer/worldsfair/2027", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S12", "title": "ctaio.dev, AI conferences guide", "url": "https://ctaio.dev/en/guides/ai-conferences/", "published": "2026-10-23", "accessed": "2026-11-30"},
+    {"id": "S13", "title": "Search summaries: Build, I/O, Data + AI Summit, PyCon US, re:Invent 2027 (snippet)", "url": "https://uvik.net/blog/data-conferences/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "TLDR advertise, AI engineers audience", "url": "https://advertise.tldr.tech/audiences/ai-engineers/", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S15", "title": "Dupple, Best Tech Newsletters to Advertise In", "url": "https://dupple.com/learn/best-tech-newsletters-to-advertise-in.md", "published": "2026-04-24", "accessed": "2026-11-30"},
+    {"id": "S16", "title": "Dupple, Developer Advertising Channels Compared", "url": "https://dupple.com/learn/developer-advertising-channels-compared", "published": "2026-11-11", "accessed": "2026-11-30"},
+    {"id": "S17", "title": "Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026-04-23", "accessed": "2026-11-30"},
+    {"id": "S18", "title": "Rhumb on DEV Community, Exa vs Tavily vs Serper vs Brave", "url": "https://dev.to/supertrained/exa-vs-tavily-vs-serper-vs-brave-search-for-ai-agents-an-score-comparison-2l1g", "published": "2026-03-30", "accessed": "2026-11-30"},
+    {"id": "S19", "title": "Linkup, Cheapest AI Search API benchmark (snippet)", "url": "https://www.linkup.so/blog/cheapest-ai-search-api-benchmark", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S20", "title": "Search results: best search APIs 2026 (Firecrawl, Brave, You.com)", "url": "https://www.firecrawl.dev/blog/best-search-tools-for-agents.md", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S21", "title": "Tavily blog", "url": "https://www.tavily.com/blog", "published": "live", "accessed": "2026-11-30"},
+    {"id": "S22", "title": "Exa blog", "url": "https://exa.ai/blog", "published": "live", "accessed": "2026-11-30"},
+    {"id": "S23", "title": "GitHub, tavily-ai", "url": "https://github.com/tavily-ai", "published": "live", "accessed": "2026-11-30"},
+    {"id": "S24", "title": "GitHub, perplexityai", "url": "https://github.com/perplexityai", "published": "live", "accessed": "2026-11-30"},
+    {"id": "S25", "title": "AuthoredUp LinkedIn company page benchmark (snippet)", "url": "https://authoredup.com/tools/linkedin-company-page-benchmark", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S26", "title": "NetInfluencer, LinkedIn engagement study (snippet)", "url": "https://www.netinfluencer.com/linkedin-engagement-shifts-toward-clicks-as-visible-metrics-decline-study-finds/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S27", "title": "RevBoss, founder-led marketing benchmarks (snippet)", "url": "https://www.revboss.com/founder-led-marketing-benchmarks.md", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S28", "title": "Smashing Magazine, Advertise", "url": "https://smashingmagazine.com/advertise", "published": "2026-10", "accessed": "2026-11-30"},
+    {"id": "S29", "title": "Search summary on Perplexity API pricing and retirement of the older answer API (snippet, unverified)", "url": "https://docs.perplexity.ai/getting-started/pricing", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S30", "title": "WordStream, 2026 Google Ads benchmarks (snippet)", "url": "https://wordstream.com/blog/2026-google-ads-benchmarks", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S31", "title": "DEV Community summary of randomized AI Overviews study, Pew and Seer (snippet)", "url": "https://dev.to/mr_manushukla/ai-overviews-cut-clicks-398-the-first-randomized-study-and-what-it-changes-for-2026-content-2el1", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S32", "title": "ChartMogul, SaaS Conversion Report (snippet)", "url": "https://chartmogul.com/reports/saas-conversion-report-2/", "published": "2026", "accessed": "2026-11-30"}
+  ]
+}

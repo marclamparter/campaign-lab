@@ -1,0 +1,48 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "03-ads",
+  "product": "search-api",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T17:10:00+01:00",
+  "findings": [
+    {"id": "03-F1", "text": "Perplexity AI's active US Meta ads (first 30 of about 2,000 keyword results) promote Computer and the consumer app; none names the Perplexity Search API or Agent API (Sonar was retired on 27 Sep 2026).", "label": "observed", "evidence": [
+      {"source": "S12", "quote": "Computer executes entire workflows from start to finish", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S18", "quote": "No ads match your search criteria", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "What each competitor promotes"},
+    {"id": "03-F2", "text": "You.com runs 5 active US Meta creative groups for its Web Search API, started 2026-10-10 to 2026-11-18, with accuracy proof and a Learn More CTA.", "label": "observed", "evidence": [
+      {"source": "S16", "quote": "Our Web Search APIs ground every answer in real, citable sources.", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S16", "quote": "Our Web Search API achieved 94.15% accuracy on SimpleQA.", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "What each competitor promotes"},
+    {"id": "03-F3", "text": "Google US 90-day ad counts by domain: Tavily 60, You.com 50, Parallel 47, Exa 37, Brave 18, Perplexity about 200, Kagi 0.", "label": "observed", "evidence": [
+      {"source": "S2", "quote": "60 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S5", "quote": "50 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S4", "quote": "47 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S3", "quote": "37 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S7", "quote": "18 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S1", "quote": "~200 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S6", "quote": "No ads found", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F4", "text": "Developer-platform domains of OpenAI, Anthropic and Google show 0 Google ads in the US over 90 days.", "label": "observed", "evidence": [
+      {"source": "S8", "quote": "No ads found", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S9", "quote": "No ads found", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S10", "quote": "No ads found", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F5", "text": "Tavily and Exa appear in Meta only inside other companies' customer-story ads (MongoDB from 2026-08-10, Cognition from 2026-11-24).", "label": "observed", "evidence": [
+      {"source": "S13", "quote": "Learn how Tavily built agentic workflows on MongoDB", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S14", "quote": "Exa ships to production without pulling code locally.", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "What each competitor promotes"},
+    {"id": "03-F6", "text": "Perplexity's longest-visible Meta ads have run 103 days (from 2026-08-19, to 2026-11-30); run length is a proxy for performance, not proof.", "label": "proxy", "evidence": [
+      {"source": "S12", "quote": "Started running on Aug 19, 2026", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Longest-running ads"},
+    {"id": "03-F7", "text": "None of the ad copy read mentions free credits or a free API key; the offers known from step 1 are not visible in ads.", "label": "inferred", "evidence": [
+      {"source": "S16", "quote": "Learn More", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Openings"},
+    {"id": "03-F8", "text": "LinkedIn Ad Library ignored the advertiser filter in the browser; no competitor LinkedIn count was read.", "label": "observed", "evidence": [
+      {"source": "S20", "quote": "6,449,896 ads match your search criteria", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Gaps"},
+    {"id": "03-F9", "text": "Brave sponsored a developer podcast in 2024 with a free 2,000-query Search API tier (outside the 12-month window).", "label": "observed", "evidence": [
+      {"source": "S21", "quote": "Try the Brave search API for free for up to 2000 queries per month", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Sponsored trade media"}
+  ],
+  "decisions": ["03-D1", "03-D2", "03-D3"]
+}

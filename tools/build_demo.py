@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release step: rebuild the public demo, docs/demo/index.html, from this version (rules.md, Releases).
 
-Makes a temporary Campaign Lab project with the plugin's own setup (templates and both examples), builds its
+Makes a temporary Campaign Lab project with the plugin's own setup (templates and every shipped example), builds its
 dashboard with cl-dashboard's make.py, stamps the plugin version into the page
 (<meta name="campaign-lab-version">) and writes it to docs/demo/index.html. Stops, writing nothing, if the build
 fails or the page holds a local path. Plain code, standard library only.
@@ -57,7 +57,7 @@ def build():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(page)
-    print("docs/demo/index.html rebuilt for %s (both examples)" % v)
+    print("docs/demo/index.html rebuilt for %s (every example)" % v)
 
 
 if __name__ == "__main__":

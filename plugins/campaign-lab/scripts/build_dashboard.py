@@ -593,7 +593,11 @@ def read_checkpoints(b, st):
             row["schema"] = "campaign-lab/state@2"
             for s in cp.get("showings") or []:
                 ans = s.get("answer") or {}
-                sh = {"n": s.get("n"), "shown": s.get("shown"), "summary": s.get("summary") or [],
+                worded(b, "")  # V31: checkpoint text in the campaign type's words, never MISSING / unreadable / growth
+                ctype = ((st.get("setup") or {}).get("campaign_type") or "growth").replace("_", " ").capitalize()
+                sh = {"n": s.get("n"), "shown": s.get("shown"),
+                      "summary": [wording.checkpoint_line(x, b._wording, ctype) if isinstance(x, str) else x
+                                  for x in s.get("summary") or []],
                       "files": s.get("files") or [], "proposed": s.get("proposed") or [],
                       "decision": ans.get("decision"), "option": ans.get("option"),
                       "rating": ans.get("rating"), "notes": ans.get("notes"), "at": ans.get("at"),
@@ -1181,6 +1185,26 @@ def seo_pieces(seo):
     return out
 
 
+def organic_summary(org):
+    """One line for the Organic field: "12-month plan, 9.5–10 h/week: comparison guide, …; 2 SEO articles a month"
+    (06-strategy.json data.organic). None when the strategy has no organic plan."""
+    if not isinstance(org, dict):
+        return None
+    formats = []
+    for a in org.get("accounts") or []:
+        for x in (a.get("formats") or []) if isinstance(a, dict) else []:
+            if x not in formats:
+                formats.append(x)
+    h = org.get("hours_per_week") or {}
+    hours = ("%s–%s" % (h.get("low"), h.get("high")) if h.get("low") != h.get("high") else str(h.get("low"))) \
+        if isinstance(h, dict) and h.get("low") is not None else None
+    head = ", ".join(filter(None, ["%s-month plan" % org["months"] if org.get("months") else "Organic plan",
+                                   hours and "%s h/week" % hours]))
+    seo = (org.get("seo") or {}).get("articles_per_month")
+    tail = "; %s SEO articles a month" % seo if seo else ""
+    return head + (": " + ", ".join(formats) if formats else "") + tail if formats or tail or hours else None
+
+
 def read_copy(c7, seo=None):
     """The run's copy for its format, as pieces of labelled lines (main language and second-market version).
     From 07-copy.json data.copy (the copywriter's standard place); for runs written before it, from the
@@ -1332,6 +1356,10 @@ def build_story(b, st, docs, steps_by_key, rec, sim_options, sim_meta):
         missing(r, "recommend", "which copy runs with the chosen option: "
                                 + STORY_NO_FIELD % ("10-recommendation.json", "story.copy.recommend"))
     pieces, lead, how, groups = read_copy(c7, data("06b-seo"))
+    plan = organic_summary(data("06-strategy").get("organic"))
+    for g in groups:  # V28: the Organic field is a summary of the organic plan, never a post draft's first line
+        if g["key"] == "organic":
+            g["lead"] = {"piece": None, "label": "Plan", "main": plan, "second": None} if plan else None
     r["variants"], r["lead"], r["groups"] = pieces, lead, groups  # every piece; the card's first line; SEO etc.
     no_copy = ((st.get("setup") or {}).get("copy") == "none")  # the user chose a run without copy at Setup
     r["no_copy"] = no_copy
@@ -1524,6 +1552,7 @@ def inputs_tables(b):
                 out["products"][cells[0]] = cells[1]
         elif section and section.startswith("1.") and len(cells) >= 2 and cells[0].lower() != "value":
             out.setdefault("mql_status", cells[1])
+            out.setdefault("mql_definition", cells[0])
     return out
 
 
@@ -1654,10 +1683,17 @@ def step_visual(step_file, data, f, cur):
     return None
 
 
+CASE = {}  # lower-case word -> the run's own casing (TLDR, AI), filled per build from 06-strategy channels
+
+
+def recase(label):
+    return re.sub(r"[A-Za-z]+", lambda m: CASE.get(m.group(0).lower(), m.group(0)), label)
+
+
 def figures_visual(view):
     nums = [k for k in (view or {}).get("key_numbers") or [] if isinstance(k, dict) and isinstance(k.get("value"), (int, float))]
     if nums:
-        return {"kind": "figures", "items": [{"label": str(k["name"]).replace("_", " ").capitalize(),
+        return {"kind": "figures", "items": [{"label": recase(str(k["name"]).replace("_", " ").capitalize()),
                                               "value": "{:,}".format(k["value"])} for k in nums[:3]]}
     items = [("Findings", len((view or {}).get("key_findings") or [])), ("Decisions", len((view or {}).get("decisions") or [])),
              ("Sources", (view or {}).get("sources_count"))]
@@ -1706,20 +1742,42 @@ def key_results(texts, sim_options, f, first=(), found=None):
     return out
 
 
-def assumption_label(name):
-    """lead_to_mql -> Lead-to-MQL rate, cpc -> Cost per click (a simulation input's name in words)."""
+def assumption_label(name, names="", lead="lead"):
+    """lead_to_mql -> Lead-to-MQL rate, cpc -> Cost per click (a simulation input's name in words).
+    names: text holding the run's channel names, so a part keeps its real casing (V26: tldr-ai -> TLDR AI);
+    lead: the run's word for a lead (V25: sign-up)."""
     if "." in name:  # a part's input, e.g. paid.cpc or linkedin-uk.click_to_lead -> "Cost per click (paid)"
         part, name = name.split(".", 1)
         known = {"linkedin": "LinkedIn", "google": "Google", "uk": "UK", "us": "US", "eu": "EU", "seo": "SEO"}
         words = " ".join(known.get(w, w) for w in re.split(r"[-_ ]+", part) if w)
-        return "%s (%s)" % (assumption_label(name), words[:1].upper() + words[1:])
+        real = re.search(r"(?<!\w)%s(?!\w)" % re.escape(words).replace(r"\ ", r"[\s_-]+"), names or "", re.I)
+        words = real.group(0) if real else words[:1].upper() + words[1:]
+        return "%s (%s)" % (assumption_label(name, lead=lead), words)
     words = {"cpc": "cost per click", "ctr": "click-through rate", "cpm": "cost per 1,000 impressions",
              "cpl": "cost per lead"}.get(name)
     if words is None:
         words = re.sub(r"\bmql\b", "MQL", name.replace("_to_", "-to-").replace("_", " "))
         if "-to-" in words:
             words += " rate"
+    words = re.sub(r"\blead\b", lead, words)
     return words[0].upper() + words[1:]
+
+
+def definitions(text):
+    """{"lead": ..., "mql": ...} from a definition line ("Lead = an API sign-up (…). MQL = a sign-up that buys credits.")."""
+    out = {}
+    for k, w in (("lead", "lead"), ("mql", "MQL")):
+        m = re.search(r"\b%s\s*(?:=|is)\s+(.+?)(?:\.\s|\.?$|;)" % w, text or "", re.I)
+        if m:
+            out[k] = m.group(1).strip()
+    return out
+
+
+def lead_word(definition):
+    """The run's word for a lead: the head noun of its definition ("an API sign-up (an account …)" -> "sign-up").
+    shortcut: the last word before any bracket or clause; upgrade if a definition puts its noun first ("sign-up by …")."""
+    d = re.split(r"\s+(?:that|who|which|with|by|from)\b|[(,]", definition or "")[0].strip()
+    return (d.split() or ["lead"])[-1].lower()
 
 
 def checkpoint_answer(st, n):
@@ -1913,6 +1971,19 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     fits_budget = lambda c: isinstance(c, dict) and re.search(r"budget|\bcap\b", "%s %s" % (c.get("label"), c.get("text")), re.I)
     f["budget_note"] = "; ".join(c.get("text") for c in (cu if isinstance(cu, list) else []) if fits_budget(c)) or None
     cu = [c for c in (cu if isinstance(cu, list) else [cu]) if not fits_budget(c)]
+    # V24: lead and MQL definitions go with the key metric, never in Custom (inputs §1 first: it holds the latest).
+    is_def = lambda c: re.search(r"\b(lead|MQL)\b[^.]*=|defin", "%s %s" % (c.get("label"), c.get("text")) if isinstance(c, dict) else str(c), re.I)
+    defs = definitions(inputs.get("mql_definition") or " ".join(
+        str(c.get("text") if isinstance(c, dict) else c) for c in cu if is_def(c)))
+    cu = [c for c in cu if not is_def(c)]
+    if f.get("goal") == "awareness":  # B8: an awareness run has no lead or MQL fields
+        defs = {}
+    f["definitions"] = defs or None
+    f["lead_word"] = lead_word(defs.get("lead"))
+    if f["lead_word"] != "lead" and f.get("metrics"):  # V25: labels follow the run's own definitions
+        f["metrics"] = [re.sub(r"\bleads?\b", lambda m: f["lead_word"] + ("s" if m.group(0).endswith("s") else ""), m) for m in f["metrics"]]
+    if not defs:
+        absent(f, "definitions", "no lead or MQL definition in inputs §1 or Setup")
     f["custom"] = [("%s: %s" % (c.get("label"), c.get("text")) if c.get("label") else c.get("text")) if isinstance(c, dict)
                    else str(c) for c in (cu if isinstance(cu, list) else [cu])
                    if (c.get("text") if isinstance(c, dict) else str(c).strip())] or None
@@ -2101,7 +2172,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 sens.append({"key": "%s:%s" % (r["option"], r["assumption"]), "option": r["option"],
                              "option_label": r.get("option_label"),
                              "role": "chosen" if o is chosen else "fallback",
-                             "assumption": r["assumption"], "label": assumption_label(r["assumption"]),
+                             "assumption": r["assumption"],
+                             "label": assumption_label(r["assumption"], "%s %s" % (f.get("channel"), r.get("option_label")), f.get("lead_word") or "lead"),
                              "swing": abs(r["swing_p50"]), "unit": r.get("unit") or cur})
     sens.sort(key=lambda r: -r["swing"])
     if not sens:
@@ -2208,16 +2280,26 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         elif step_file == "07-verify":
             v = data("07-verify")
             cnt = v.get("counts") or {}
-            if v.get("verdict"):
+            final = ((steps_by_key.get("07-verify") or {}).get("state") or {}).get("verdict")
+            if final and v.get("verdict") and final != v["verdict"]:
+                # V27: a coordinator check changed the verdict after the last verify file; its counts are stale
+                found = "Verdict: %s (after the coordinator's check; last verify round said %s)" % (final, v["verdict"])
+                how_f = "state.json steps.07-verify.verdict (final), 07-verify.json data.verdict (stale)"
+                stale = ((steps_by_key.get("07-verify") or {}).get("state") or {}).get("stale") or {}
+                suggest = stale.get("reason") if isinstance(stale, dict) else None
+                how_s = "state.json steps.07-verify.stale.reason"
+                why_f, why_s = "no verdict", "no reason recorded for the verdict change"
+            elif v.get("verdict"):
                 found = "Verdict: %s" % v["verdict"]
                 if cnt:
                     found += "; %s pass, %s fail, %s unknown" % (cnt.get("pass", 0), cnt.get("fail", 0),
                                                                cnt.get("unknown", 0))
                 how_f = "07-verify.json data.verdict and data.counts"
-            s7 = docs.get("07-verify") or {}
-            suggest = (s7.get("summary") or [None])[0]
-            how_s = "07-verify.json first summary line"
-            why_f, why_s = "no verdict in 07-verify.json", "no summary in 07-verify.json"
+            if not suggest:
+                s7 = docs.get("07-verify") or {}
+                suggest = (s7.get("summary") or [None])[0]
+                how_s = "07-verify.json first summary line"
+                why_f, why_s = "no verdict in 07-verify.json", "no summary in 07-verify.json"
         elif step_file == "07-copy":
             c7 = data("07-copy")
             sc = sto["copy"]
@@ -3094,6 +3176,11 @@ def build(run_dir, out_dir=None, preview=False):
     steps.insert(STEP_FILES.index("05-brand") + 1, read_inputs_merge(b, st))
     steps_by_key = {s["step"]: s for s in steps}
     steps_by_key["05-brand"]["product_brand"] = read_product_brand(run, docs)
+    CASE.clear()  # V26: channel names keep their real casing in labels made from snake_case names
+    for name in ((docs.get("06-strategy") or {}).get("data") or {}).get("channels") or []:
+        for w in str(name).split():
+            if w != w.lower() and w != w.capitalize():
+                CASE[w.lower()] = w
 
     # Reports: copy, check references, scan for personal data.
     reports = {}

@@ -57,9 +57,9 @@ class Package(unittest.TestCase):
     def test_no_company_data_in_repo(self):
         self.assertFalse(os.path.exists(os.path.join(REPO, "companies")))
         self.assertFalse(os.path.exists(os.path.join(REPO, "runs")))
-        self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "example", "companies"))), ["anthropic", "kuka"])
+        self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "example", "companies"))), ["anthropic", "kuka", "perplexity"])
         self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "example", "runs"))),
-                         ["example-claude-design", "example-kuka-linear-units"])  # fix C: two examples
+                         ["example-claude-design", "example-kuka-linear-units", "example-perplexity-search-api"])  # fix C, V22: three examples
 
 
 def hook(call):

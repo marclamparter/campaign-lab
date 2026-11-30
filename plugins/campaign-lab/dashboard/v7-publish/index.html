@@ -536,6 +536,8 @@
   @media (min-width: 1181px) { .cl-main.v4 { height: auto; min-height: 100vh; } .v6-timeline .v3-tl { flex: 0 0 auto; height: 200px; min-height: 0; } }
   /* Until the first full draw the page is laid out but not shown, so the first visible frame is the final layout. */
   .cl-main.page-loading { visibility: hidden; }
+  /* V29: the rail waits for the fonts too (a checkpoint answer moved sideways when the font swapped in) */
+  .cl-rail:has(~ .cl-main.page-loading) .cl-cp-a { visibility: hidden; }
   .cl-main.v4.cl-inframe { height: auto; min-height: 0; }  /* in a frame (claude.ai viewer) 100vh grows with the page: size to content */
   .v6-rec { margin: 8px 0 0 !important; padding: 10px 0 10px 18px !important; border: 0 !important; border-left: 4px solid var(--cl-green) !important; background: transparent !important; border-radius: 0 !important; }
   .v6-rec-k { margin: 0 0 3px; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--cl-green); }

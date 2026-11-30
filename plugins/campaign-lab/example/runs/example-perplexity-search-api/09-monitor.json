@@ -1,0 +1,160 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "09-monitor",
+  "agent": "monitor",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T23:30:00+01:00",
+  "status": "partial",
+  "headline": "Chosen tldr-weighted: €882 per MQL at P50 (P10 €321, P90 €2,500), under the €1,333 ceiling in 67% of runs.",
+  "report": "runs/example-perplexity-search-api/09-monitor.md",
+  "evidence": "runs/example-perplexity-search-api/09-monitor.evidence.json",
+  "inputs": ["08-simulation", "06-strategy", "08-media-plan"],
+  "summary": [
+    "Chosen option, whole-mix paid play-out over 56 days from 2027-02-01 (raw/09-daily-tldr-weighted.json): spend €15,000 at P50 (€15,000–€20,000), 368 sign-ups (129–874), 19 MQLs (5–51), €45.87 per sign-up, €882 per MQL (€321–€2,500).",
+    "Reddit is the main risk: the stop rule (cost per sign-up above €150 for 3 days from day 14) pauses it on day 16 (2027-02-16) in 68% of runs, so Reddit spends €2,000 of €7,000 in those runs. The pause falls inside the Washington's Birthday freeze.",
+    "A/B: the simulator calls only CTR (its input metric). It calls a TLDR AI CTR winner on day 7 in 61% of runs and a Reddit winner in 16% by day 7 (46% by day 56). The agreed metric, cost per sign-up, is not simulated, so no winner is called on it.",
+    "Fatigue: TLDR AI CTR warns on day 30 in every run (refresh not reached); Reddit warns on day 20 in every run and sits at 0.70 of its CTR by day 56 (refresh line reached only at the end).",
+    "Day-28 reserve gate (€67 per sign-up, €110 outer limit): TLDR AI is flagged above €67 in 22% of runs and Reddit in 26%. The simulator spends the €2,000 reserve from day 1 (gap, below).",
+    "Other two options briefly: approved-split €989 per MQL at P50 (€367–€2,976), reddit-read €1,012 (€394–€3,036); neither part-level A/B or stop-rule play-out was run in this step.",
+    "Organic O-plan (12 months): €41,432 at P50 (€39,833–€43,187), 9.7 h a week against 10 h capacity (over in 20% of runs). Organic sign-ups and MQLs are not simulated (volumes and reach not found); visits are zero in the model."
+  ],
+  "key_findings": [
+    {"id": "09-F1", "text": "Chosen tldr-weighted play-out: cost per MQL €321 / €882 / €2,500 (P10 / P50 / P90); 19 MQLs at P50; no MQL in about 1% of runs at day 56; under the €1,333 ceiling in 67% of runs.", "label": "simulated"},
+    {"id": "09-F2", "text": "The Reddit pause (cost per sign-up above €150 for 3 days from day 14) fires in 68% of runs, on day 16 at P50 and day 19 at P90; Reddit then spends €2,000 and yields about 10 sign-ups in those runs.", "label": "simulated"},
+    {"id": "09-F3", "text": "TLDR AI needs 47,741 impressions per variant for a 20% CTR lift; the sample is reached in every run and a CTR winner is called on day 7 in 61% of runs (84% by day 56).", "label": "simulated"},
+    {"id": "09-F4", "text": "Reddit needs 61,353 impressions per variant; the sample is reached in 74% of runs and a CTR winner is called in 46% of runs, 16% of runs by day 7 (the sample is short because Reddit pauses).", "label": "simulated"},
+    {"id": "09-F5", "text": "Fatigue: TLDR AI CTR multiplier falls below 0.85 on day 30 in all runs and ends at 0.78; Reddit falls below 0.85 on day 20 in all runs and ends at 0.70 (refresh line 0.70).", "label": "simulated"},
+    {"id": "09-F6", "text": "Modelling gap: the input puts the €2,000 reserve into TLDR AI from day 1 (TLDR budget €13,000). The plan holds it until day 28, so the simulated TLDR spend before day 28 is €2,000 higher than the plan.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "cost_per_mql_chosen": {"low": 321, "typical": 882, "high": 2500, "unit": "EUR, whole mix paid, P10/P50/P90", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "signups_chosen": {"low": 129, "typical": 368, "high": 874, "unit": "sign-ups by day 56", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "mqls_chosen": {"low": 5, "typical": 19, "high": 51, "unit": "MQLs by day 56", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "cost_per_signup_chosen": {"low": 18.75, "typical": 45.87, "high": 118, "unit": "EUR", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "spend_chosen_day56": {"low": 15000, "typical": 15000, "high": 20000, "unit": "EUR media", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "prob_under_ceiling_chosen": {"value": 0.6736, "unit": "share of runs under EUR 1,333", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "reddit_pause_share": {"value": 0.6848, "unit": "share of runs, day 16 at P50", "source": "raw/09-daily-tldr-weighted-reddit.json", "type": "simulated"},
+    "tldr_cta_pause_share": {"value": 0.0698, "unit": "share of runs, day 16 at P50", "source": "raw/09-daily-tldr-weighted-tldr-ai.json", "type": "simulated"},
+    "organic_12m_total_cost_o_plan": {"low": 39833, "typical": 41432, "high": 43187, "unit": "EUR total cost (time plus tools), 12 months", "source": "raw/08-sim-output-organic.json", "type": "simulated"},
+    "organic_hours_per_week_o_plan": {"low": 9.29, "typical": 9.7, "high": 10.15, "unit": "hours a week vs 10 capacity", "source": "raw/08-sim-output-organic.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "09-D1", "decision": "Monitor the chosen option as its whole-mix paid play-out (TLDR AI plus Reddit, day by day) and report organic by month beside it, with no combined cost per MQL.", "why": "The dashboard reads the whole-mix file; the script cannot hold organic inside the paid run.", "based_on": ["08s-F6"], "alternatives": ["Part-level files only (not the basis the page uses)"]},
+    {"id": "09-D2", "decision": "Call no A/B winner on the agreed cost-per-sign-up metric; report the simulator's CTR calls as information only.", "why": "The simulator tests CTR; the agreed winner metric is not simulated (playbook §5: winner on the pre-defined metric).", "based_on": ["09-F3", "09-F4"], "alternatives": ["Call the CTR winner (rejected: different metric from the one agreed)"]},
+    {"id": "09-D3", "decision": "Treat the Reddit pause on 2027-02-16 as a stop-rule safety action, and list it for the user to confirm against the freeze.", "why": "The rule fires inside the freeze (2027-02-13 to 02-16); the brief freezes budget changes but a pause under a stop rule is not a budget change.", "based_on": ["09-F2", "06-D7"], "alternatives": ["Hold the pause until 2027-02-17 (keeps the freeze literal; spends about €125 a day more on Reddit)"]}
+  ],
+  "data": {
+    "options": [
+      {"id": "tldr-weighted", "daily_file": "raw/09-daily-tldr-weighted.json", "chosen": true,
+       "part_files": ["raw/09-daily-tldr-weighted-tldr-ai.json", "raw/09-daily-tldr-weighted-reddit.json"],
+       "ab": {"winner": "none", "day_called": null, "reason": "The agreed metric (cost per sign-up, credit-purchase rate as guardrail) is not simulated; the simulator's CTR calls are information only: TLDR AI calls day 7 in 61% of runs (B in the P50 path), Reddit calls in 16% by day 7 and 46% by day 56. Not enough data to call on cost per sign-up by day 28."},
+       "fatigue": [
+         {"day": 20, "signal": "Reddit CTR multiplier below 0.85 in every run", "action": "Brief a new Reddit post or hook now; live before the day-28 gate; keep the 3-per-week cap; widen the audience if the multiplier nears 0.70"},
+         {"day": 30, "signal": "TLDR AI CTR multiplier below 0.85 in every run; refresh line (0.70) not reached", "action": "Refresh the TLDR AI creative for the next send and keep the winning hook"}
+       ],
+       "stop_rules": [
+         {"rule": "tldr-no-rebook", "label": "TLDR AI: cost per sign-up above €150 for 3 days from day 14, do not book the next slot", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Fires in 7% of runs, day 16 at P50 (day 28 P90); not in the three paths"},
+         {"rule": "gate-67", "label": "Day 28 reserve gate: cost per sign-up above €67 (flag)", "triggered_day": {"p10": 48, "p50": 28, "p90": null}, "note": "p10 is the TLDR AI path (day 48); p50 is the Reddit path (day 28); flagged in 22% of TLDR AI runs and 26% of Reddit runs"},
+         {"rule": "gate-110", "label": "Day 28 outer limit: cost per sign-up above €110 (flag)", "triggered_day": {"p10": null, "p50": 28, "p90": null}, "note": "Flagged in 6.5% of TLDR AI runs and 14% of Reddit runs"},
+         {"rule": "reddit-cpl-150", "label": "Reddit: cost per sign-up above €150 for 3 days from day 14, pause Reddit", "triggered_day": {"p10": 16, "p50": null, "p90": null}, "note": "Pauses in 68% of runs (day 16 P50, day 19 P90); spend stops at €2,000 in those runs; the P50 and P90 paths keep spending"},
+         {"rule": "reddit-800-no-signup", "label": "Reddit: €800 spent with no sign-up, pause (strategy rule)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not modelled by cl-simulate"},
+         {"rule": "mql-1333", "label": "Cost per MQL above €1,333 for 5 days with at least 5 MQLs, pause and review lead quality with Sales", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Trigger only, not a simulated stop rule; P50 cost per MQL stays at €833 to €893 from day 7 to day 56; P90 is €2,500 at day 56"}
+       ],
+       "actions": [
+         {"day": 1, "action": "Launch: TLDR AI slots (first send in the week of 2027-02-08) and Reddit at about €125 a day to the comparison guide; hold the €2,000 reserve; UTM per channel and the Console sign-up event live."},
+         {"day": 7, "action": "Read the TLDR AI CTR (hook A vs B; CTR call in 61% of runs) and the sign-up count (P10 20, P50 54). Below 0.46% CTR: change the hook. Under 14 sign-ups: check tracking and the landing page before touching budget."},
+         {"day": 14, "action": "Sign-ups P50 104 (41 to 246). Below 29 by day 14: check tracking and the landing page. Stop rules evaluated from here; the freeze starts 2027-02-13, so no budget changes."},
+         {"day": 16, "action": "Reddit pause under the stop rule in 68% of runs (safety action in the freeze; confirm with the user). Do not book the next TLDR AI slot if the last send cost more than €150 per sign-up (7% of runs)."},
+         {"day": 20, "action": "Reddit fatigue warning in every run: brief a new Reddit post or hook to be live by day 28."},
+         {"day": 28, "action": "Day-28 reserve gate (user rule): release the €2,000 reserve only to a channel under €67 per sign-up (TLDR AI passes in about 78% of runs; Reddit only if still live and under €67); never above €110; if both are above €110, keep the reserve. Budget changes at most 30% at a time; the €2,000 is 10% of budget."},
+         {"day": 30, "action": "TLDR AI fatigue warning in every run: refresh the creative for the next send."},
+         {"day": 56, "action": "Paid ends (2027-03-28). Read cost per MQL and the credit-purchase rate to 2027-04-27 (credit purchases read 30 days after the sign-up). No scale unless cost per MQL is under the ceiling and the sign-up-to-credit-purchase rate is at least 3%."}
+       ]},
+      {"id": "approved-split", "daily_file": "raw/09-daily-approved-split.json", "chosen": false,
+       "ab": {"winner": "none", "day_called": null, "reason": "Not read: part-level A/B not run in this step."},
+       "fatigue": [{"day": null, "signal": "Not read: part-level fatigue not run", "action": "Run the part-level daily file if this option is reconsidered"}],
+       "stop_rules": [{"rule": "tldr-no-rebook, reddit-cpl-150, x-cpl-150", "label": "Same three stop rules as the chosen option (cost per sign-up above €150 for 3 days from day 14)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Shares not read"}],
+       "actions": [{"day": 0, "action": "Not chosen; no manager actions planned. Summary only: cost per MQL €367 / €989 / €2,976; 15 MQLs at P50."}]},
+      {"id": "reddit-read", "daily_file": "raw/09-daily-reddit-read.json", "chosen": false,
+       "ab": {"winner": "none", "day_called": null, "reason": "Not read: part-level A/B not run in this step."},
+       "fatigue": [{"day": null, "signal": "Not read: part-level fatigue not run", "action": "Run the part-level daily file if this option is reconsidered"}],
+       "stop_rules": [{"rule": "tldr-no-rebook, reddit-cpl-150, x-cpl-150", "label": "Same three stop rules as the chosen option (cost per sign-up above €150 for 3 days from day 14)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Shares not read"}],
+       "actions": [{"day": 0, "action": "Not chosen; no manager actions planned. Summary only: cost per MQL €394 / €1,012 / €3,036; 14 MQLs at P50."}]}
+    ],
+    "proposed_lessons": [
+      "Stop rules on a small daily budget: a 3-day streak on cumulative cost per sign-up fires in 68% of Reddit runs. Check whether the rule should use a 7-day rolling figure before it pauses a channel (the trigger is noisy at about one sign-up a day).",
+      "The A/B metric in the simulator (CTR) and the agreed winner metric (cost per sign-up) differ. Add a sign-up-level test to cl-simulate, or name CTR as the winner metric at Setup.",
+      "Reserve modelling: a held reserve is spent from day 1 in the simulator. Add a start day or hold per part so the plan and the play-out match.",
+      "Organic: visits are zero when search volumes and reach are missing, so organic triggers (months 3, 6, 9, 12) cannot fire. Put the missing inputs on the checkpoint list before the run."
+    ],
+    "runs": 5000,
+    "mode": "daily",
+    "chosen": "tldr-weighted",
+    "daily_files": {
+      "tldr-weighted": "raw/09-daily-tldr-weighted.json",
+      "tldr-weighted/tldr-ai": "raw/09-daily-tldr-weighted-tldr-ai.json",
+      "tldr-weighted/reddit": "raw/09-daily-tldr-weighted-reddit.json",
+      "approved-split": "raw/09-daily-approved-split.json",
+      "reddit-read": "raw/09-daily-reddit-read.json",
+      "organic": "raw/08-sim-output-organic.json"
+    },
+    "calendar": {"day1": "2027-02-01", "day7": "2027-02-07", "day14": "2027-02-14", "day16": "2027-02-16", "freeze": ["2027-02-13", "2027-02-16"], "day20": "2027-02-20", "day28": "2027-02-28", "day30": "2027-03-02", "day56": "2027-03-28"},
+    "weekly_chosen_mix_p50": [
+      {"day": 7, "date": "2027-02-07", "spend": {"p50": 2500}, "impressions": {"p50": 445920, "p10": 327994, "p90": 656918}, "clicks": {"p50": 3899, "p10": 2141, "p90": 6631}, "signups": {"p50": 54, "p10": 20, "p90": 125}, "mql": {"p50": 3, "p10": 0, "p90": 8}, "cost_per_signup_p50": 46.3, "cost_per_mql": {"p50": 833, "p10": 312, "p90": 2500}, "undefined_share": 0.1216},
+      {"day": 14, "date": "2027-02-14", "spend": {"p50": 5000}, "impressions": {"p50": 892076, "p90": 1314275}, "clicks": {"p50": 7619, "p10": 4167, "p90": 12943}, "signups": {"p50": 104, "p10": 41, "p90": 246}, "mql": {"p50": 5, "p10": 1, "p90": 15}, "cost_per_signup_p50": 48.08, "cost_per_mql": {"p50": 833, "p10": 333, "p90": 2500}},
+      {"day": 21, "date": "2027-02-21", "spend": {"p50": 6875, "p10": 6875, "p90": 7500}, "signups": {"p50": 153, "p10": 57, "p90": 359}, "mql": {"p50": 8, "p10": 2, "p90": 21}, "cost_per_signup_p50": 46.88, "cost_per_mql": {"p50": 859, "p10": 327, "p90": 2857}},
+      {"day": 28, "date": "2027-02-28", "spend": {"p50": 8500, "p10": 8500, "p90": 10000}, "impressions": {"p50": 1669995, "p10": 1174394, "p90": 2512547}, "mql": {"p50": 10, "p10": 3, "p90": 28}, "cost_per_signup_p50": 46.2, "cost_per_mql": {"p50": 850, "p10": 323, "p90": 2833}},
+      {"day": 36, "date": "2027-03-08", "spend": {"p50": 10357, "p10": 10357, "p90": 12857}, "impressions": {"p50": 2097486, "p10": 1460279, "p90": 3197653}, "clicks": {"p50": 17488, "p10": 8381, "p90": 30439}, "signups": {"p50": 248, "p10": 89, "p90": 587}, "mql": {"p50": 13, "p10": 3, "p90": 35}, "cost_per_signup_p50": 45.83},
+      {"day": 43, "date": "2027-03-15", "spend": {"p50": 11982, "p10": 11982, "p90": 15357}, "impressions": {"p50": 2468279, "p10": 1703932, "p90": 3787859}, "clicks": {"p50": 20402, "p10": 9539, "p90": 35588}, "signups": {"p50": 290, "p10": 104, "p90": 686}, "mql": {"p50": 15, "p10": 4, "p90": 41}, "cost_per_signup_p50": 45.66, "cost_per_mql": {"p50": 856, "p10": 321, "p90": 2560}},
+      {"day": 51, "date": "2027-03-23", "spend": {"p50": 13839, "p10": 13839, "p90": 18214}, "mql": {"p50": 17, "p10": 5, "p90": 48}, "cost_per_mql": {"p50": 867, "p10": 320, "p90": 2602}},
+      {"day": 56, "date": "2027-03-28", "spend": {"p50": 15000, "p10": 15000, "p90": 20000}, "impressions": {"p50": 3153056, "p10": 2159407, "p90": 4888112}, "clicks": {"p50": 25558, "p10": 11626, "p90": 44962}, "signups": {"p50": 368, "p10": 129, "p90": 874}, "mql": {"p50": 19, "p10": 5, "p90": 51}, "cost_per_signup_p50": 45.87, "cost_per_mql": {"p50": 882, "p10": 321, "p90": 2500}}
+    ],
+    "paths_chosen": {
+      "p10": {"run": "lowest MQL (186 sign-ups, 4 MQL)", "cost_per_mql_day56": 3250, "reddit_paused_day": 16, "tldr_gate67_flag_day": 48, "fatigue_warn_reddit_day": 20},
+      "p50": {"run": "median MQL (301 TLDR sign-ups, 17 MQL)", "cost_per_mql_day56": 765, "reddit_paused_day": null, "reddit_gate67_flag_day": 28, "tldr_ab_winner": "B (CTR; call day not read)", "reddit_ab_winner": "B (CTR; called day 9)"},
+      "p90": {"run": "highest MQL (1,216 TLDR sign-ups, 49 MQL)", "cost_per_mql_day56": 265, "reddit_paused_day": null, "tldr_gate67_flag_day": null}
+    },
+    "ab": {
+      "tldr-ai": {"variable": "hook", "metric": "ctr", "needed_per_variant": 47741, "unit": "impressions", "share_sample_reached": 1.0, "share_winner_called": 0.839, "day_called_p50": 7, "share_called_by_day7": 0.614, "share_called_correctly": 0.999},
+      "reddit": {"variable": "hook", "metric": "ctr", "needed_per_variant": 61353, "unit": "impressions", "share_sample_reached": 0.7428, "share_winner_called": 0.4608, "day_called_p50": 10, "share_called_by_day7": 0.1644, "share_called_by_day28": 0.3216, "share_called_correctly": 0.9983}
+    },
+    "fatigue_bands": {
+      "tldr-ai": {"half_life": 28, "floor": 0.7, "warn_below": 0.85, "warn_day": {"p10": 30, "p50": 30, "p90": 30}, "refresh_below": 0.7, "refresh_share_runs": 0.0, "final_multiplier_p50": 0.7769},
+      "reddit": {"half_life": 28, "floor": 0.6, "warn_below": 0.85, "warn_day": {"p10": 20, "p50": 20, "p90": 20}, "refresh_below": 0.7, "refresh_share_runs": 0.0, "final_multiplier_p50": 0.7025}
+    },
+    "reserve_gate": {
+      "rule": "day 28 cost per sign-up above €67 (flag); above €110 (flag)",
+      "tldr-ai": {"flag_67_share": 0.2154, "flag_110_share": 0.065, "flag_day_p50": 28},
+      "reddit": {"flag_67_share": 0.2634, "flag_110_share": 0.1386, "flag_day_p50": 28, "note": "shares count runs where the gate is evaluated; runs paused by day 16 to 19 are not evaluated (inferred)"}
+    },
+    "other_options": {
+      "approved-split": {"cost_per_mql": {"p10": 367, "p50": 989, "p90": 2976}, "mql": {"p10": 4, "p50": 15, "p90": 39}, "spend_p50": 12857, "signups_p50": 282, "stop_rule_shares": "not read: part-level daily run not made in this step", "ab": "not read"},
+      "reddit-read": {"cost_per_mql": {"p10": 394, "p50": 1012, "p90": 3036}, "mql": {"p10": 3, "p50": 14, "p90": 37}, "spend_p50": 12143, "signups_p50": 266, "stop_rule_shares": "not read: part-level daily run not made in this step", "ab": "not read"}
+    },
+    "organic_o_plan": {
+      "total_cost_by_month_p50": {"m3": 10358, "m6": 20716, "m9": 31074, "m12": 41432},
+      "total_cost_range_m12": {"p10": 39833, "p90": 43187},
+      "hours_per_week": {"p50": 9.7, "p10": 9.29, "p90": 10.15, "capacity": 10, "share_over_capacity": 0.1988},
+      "visits_and_mql": "not simulated: search volumes, reach per post and referral visits: public data only; model visits are zero",
+      "triggers": "visit and MQL triggers not usable (zero visits in the model); use the review points in 06-strategy (months 3, 6, 9, 12)",
+      "o_lean_total_cost_m12": {"p10": 24279, "p50": 25838, "p90": 27629}
+    }
+  },
+  "gaps": [
+    "Winner metric: the agreed metric (cost per sign-up, guardrail credit-purchase rate) is not simulated; the simulator's A/B calls are on CTR only.",
+    "Reserve: cl-simulate puts the €2,000 reserve into TLDR AI from day 1; the plan holds it to day 28 and releases it on the gate. The release itself is not modelled (gate flagged only).",
+    "Rules not in the simulator: the Reddit rule 'no sign-up after €800 spent' and the Reddit frequency cap; the 'cost per MQL above €1,333 for 5 days with 5+ MQLs' pause is a trigger only.",
+    "Stop rules are evaluated on cumulative values in the simulator. The Reddit pause on day 16 falls inside the Washington's Birthday freeze (2027-02-13 to 02-16): to confirm with the user whether a stop-rule pause is exempt.",
+    "TLDR AI sends are not modelled as slots: spend is a flat daily pace and the sign-up rate is applied per day.",
+    "Approved-split and reddit-read: the part-level A/B and stop-rule play-out were not run in this step (turn budget); only their whole-mix summary is used.",
+    "Organic: sign-ups, MQLs and the downside are not simulated (search volumes, reach per post, referral visits: public data only); organic cost is time (hours × €75) plus €300 a month tools and production, all defaults.",
+    "US benchmarks: market_factor not applied to TLDR AI price, impressions or CTR, or Reddit CPC and CTR (warnings in the daily files).",
+    "Inputs §8 (hourly rate and organic capacity) and §9 (deal value, margin): connect HubSpot for your deal values: cost and break-even use the labelled defaults; no break-even is shown here."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Simulation outputs for this run (raw/09-daily-tldr-weighted.json, -tldr-ai.json, -reddit.json, 08-sim-output-organic.json)", "url": null, "published": "2026-11-30", "accessed": "2026-11-30", "internal": true}
+  ]
+}

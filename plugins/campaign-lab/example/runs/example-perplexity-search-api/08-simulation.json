@@ -1,0 +1,121 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "08-simulation",
+  "agent": "simulator",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T23:00:00+01:00",
+  "status": "partial",
+  "headline": "Chosen tldr-weighted: €882 per MQL at P50 (P10 €321, P90 €2,500), under the €1,333 ceiling in 67% of runs.",
+  "report": "runs/example-perplexity-search-api/08-simulation.md",
+  "evidence": "runs/example-perplexity-search-api/08-simulation.evidence.json",
+  "inputs": ["08-media-plan", "06-strategy", "04-market"],
+  "summary": [
+    "Chosen tldr-weighted: 368 sign-ups (129-874), €45.87 per sign-up, 19 MQLs (5-51), €882 per MQL (€321-€2,500); passes the €1,333 ceiling at P50, 67% of runs under it.",
+    "Reddit stop rule (above €150 per sign-up) pauses Reddit in 68% of runs, so the median spend is €15,000 and Reddit gives about 10 sign-ups; without stop rules €1,053 per MQL.",
+    "approved-split €989 and reddit-read €1,012 per MQL at P50; simulated levels are 26-46% below the media plan's typical figures (gap_vs_media_plan).",
+    "Organic cost €41,432 (O-plan) and €25,838 (O-lean) for 12 months; organic sign-ups not simulated (volumes and reach not found).",
+    "Break-even: deal value and gross margin: connect HubSpot for your deal values; formula only. Pipeline view not shown.",
+    "Top drivers of cost per MQL: TLDR AI click-to-sign-up, TLDR AI CTR, sign-up to credit-purchase rate (3-8%)."
+  ],
+  "key_findings": [
+    {"id": "08s-F1", "text": "Chosen tldr-weighted: cost per MQL €321 / €882 / €2,500 (P10 / P50 / P90), 19 MQLs at P50, no MQL in 1.5% of runs; passes the €1,333 ceiling at P50 with 67% of runs under it.", "label": "simulated"},
+    {"id": "08s-F2", "text": "The Reddit stop rule fires in 68% of runs (day 16), so the median run spends €15,000 of €20,000 and Reddit yields about 10 sign-ups against the plan's 30; without stop rules cost per MQL is €1,053 at P50.", "label": "simulated"},
+    {"id": "08s-F3", "text": "Simulated cost per MQL is 38-46% below the media plan's typical figures for all three options, because the plan used point values at 4.9% credit purchase while the simulation draws distributions.", "label": "inferred"},
+    {"id": "08s-F4", "text": "Sensitivity: TLDR AI click-to-sign-up (rho -0.60), TLDR AI CTR (-0.47) and sign-up to credit-purchase rate (-0.37) move cost per MQL most; TLDR AI slot price is fourth (+0.21).", "label": "simulated"},
+    {"id": "08s-F5", "text": "Organic 12 months costs €41,432 (O-plan) and €25,838 (O-lean) at €75 an hour; organic sign-ups cannot be simulated because search volumes, reach per post and referral visits could not be read.", "label": "simulated"},
+    {"id": "08s-F6", "text": "The script cannot hold a two-channel paid mix inside a mixed option, so paid and organic ran as separate files and no combined cost per MQL exists.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "cost_per_mql_chosen": {"low": 321, "typical": 882, "high": 2500, "unit": "EUR media basis, P10/P50/P90", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "signups_chosen": {"low": 129, "typical": 368, "high": 874, "unit": "sign-ups", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "cost_per_signup_chosen": {"low": 18.75, "typical": 45.87, "high": 118, "unit": "EUR", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "mqls_chosen": {"low": 5, "typical": 19, "high": 51, "unit": "MQLs", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "prob_under_ceiling_chosen": {"value": 0.6736, "unit": "share of runs under EUR 1,333", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "organic_cost_o_plan": {"low": 39833, "typical": 41432, "high": 43187, "unit": "EUR 12 months", "source": "raw/08-sim-output-organic.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "08s-D1", "decision": "Ran the paid options as channel mixes (TLDR AI flat + Reddit [+ X]) in one file and organic in a second file, instead of mixed options.", "why": "A mixed option takes one paid block; the media plan's options have two or three paid channels.", "based_on": ["08s-F6"], "alternatives": ["One channel per mixed option (not faithful to the plan)"]},
+    {"id": "08s-D2", "decision": "Used near-zero placeholder reach for organic accounts, and report only organic cost and hours.", "why": "Reach per post, search volumes and referral visits: public data only; inventing them would give organic sign-ups with no source.", "based_on": ["08s-F5"], "alternatives": []},
+    {"id": "08s-D3", "decision": "Added a no-stop-rules variant of the chosen option.", "why": "The Reddit stop rule fires in most runs and explains the gap to the media plan.", "based_on": ["08s-F2"], "alternatives": []}
+  ],
+  "data": {
+    "runs": 5000,
+    "input": "raw/08-sim-input.json",
+    "output": "raw/08-sim-output.json",
+    "extra_files": {"organic_input": "raw/08-sim-input-organic.json", "organic_output": "raw/08-sim-output-organic.json", "nostop_input": "raw/08-sim-input-nostop.json", "nostop_output": "raw/08-sim-output-nostop.json"},
+    "fx": {"rate": 1.0894, "unit": "USD per EUR", "date": "2026-11-30", "source": "ECB, 08-media-plan.json S1"},
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "ceiling": {"metric": "cost_per_mql", "value": 1333, "range": {"low": 667, "high": 1333}, "currency": "EUR", "status": "assumption", "source": "companies/perplexity/inputs.md §2 (research decides); paid part, media basis only", "gate_cost_per_signup": {"gate": 67, "outer_limit": 110}},
+    "options": [
+      {"id": "tldr-weighted", "label": "TLDR-weighted (chosen, X's €2,000 moved to Reddit): TLDR AI €11,000, Reddit €7,000, X ads €0, reserve €2,000 on day 28", "channel": "TLDR AI newsletter + Reddit Ads", "chosen": true,
+       "budget": 20000, "days": 56, "can_stop": true,
+       "results": {
+         "leads": {"p10": 129, "p50": 368, "p90": 874}, "cpl": {"p10": 18.75, "p50": 45.87, "p90": 118},
+         "mql": {"p10": 5, "p50": 19, "p90": 51}, "cost_per_mql": {"p10": 321, "p50": 882, "p90": 2500, "undefined_share": 0.0148},
+         "reach": {"p10": 2159407, "p50": 3153056, "p90": 4888112, "unit": "impressions"}, "spend": {"p10": 15000, "p50": 15000, "p90": 20000},
+         "team_cost": {"p10": 1793, "p50": 2083, "p90": 2405, "note": "carried on the TLDR AI part; option-level total cost not given by the script"}},
+       "prob_under_ceiling": 0.6736, "passes_ceiling_p50": true,
+       "variants": [{"label": "without stop rules", "results": {"spend": {"p10": 20000, "p50": 20000, "p90": 20000}, "leads": {"p10": 141, "p50": 367, "p90": 858}, "cpl": {"p10": 23.31, "p50": 54.5, "p90": 142}, "mql": {"p10": 6, "p50": 19, "p90": 49}, "cost_per_mql": {"p10": 408, "p50": 1053, "p90": 3333}}, "prob_under_ceiling": 0.5942, "note": "prob_under_ceiling from raw/08-sim-output-nostop.json"}],
+       "parts": {"paid": {"tldr_ai": {"spend": 13000, "leads": {"p10": 106, "p50": 326, "p90": 833}, "mql": {"p10": 4, "p50": 17, "p90": 49}, "cost_per_mql": {"p10": 260, "p50": 765, "p90": 2600}, "prob_under_ceiling": 0.724}, "reddit": {"spend": {"p10": 2000, "p50": 2000, "p90": 7000}, "leads": {"p10": 2, "p50": 10, "p90": 103}, "mql": {"p10": 0, "p50": 1, "p90": 6}, "cost_per_mql": {"p10": 778, "p50": 2000, "p90": 3500}, "prob_under_ceiling": 0.1638}}, "organic": {"o_plan": {"total_cost": {"p10": 39833, "p50": 41432, "p90": 43187}, "signups": "not simulated: volumes and reach not found"}}},
+       "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 15000, "p90": 20000}, "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/perplexity/inputs.md §9"},
+       "kind": "paid", "months": null, "organic": {"months": 12, "plan": "O-plan", "total_cost": {"p10": 39833, "p50": 41432, "p90": 43187}, "hours_per_week_plan": {"low": 9.5, "high": 10}, "capacity_per_week": 10, "leading_indicators": "not reported: reach per post not found"}},
+      {"id": "approved-split", "label": "Approved split: TLDR AI €8,000, Reddit €7,000, X €3,000, reserve €2,000", "channel": "TLDR AI newsletter + Reddit Ads + X Ads", "chosen": false,
+       "budget": 20000, "days": 56, "can_stop": true,
+       "results": {"leads": {"p10": 99, "p50": 282, "p90": 677}, "cpl": {"p10": 21.54, "p50": 51.31, "p90": 132}, "mql": {"p10": 4, "p50": 15, "p90": 39}, "cost_per_mql": {"p10": 367, "p50": 989, "p90": 2976, "undefined_share": 0.0216}, "reach": {"p10": 1705696, "p50": 2550217, "p90": 4311549, "unit": "impressions"}, "spend": {"p10": 12857, "p50": 12857, "p90": 17857}},
+       "prob_under_ceiling": 0.6424, "passes_ceiling_p50": true, "variants": [], "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 12857, "p90": 17857}, "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/perplexity/inputs.md §9"},
+       "kind": "paid", "months": null, "parts": null, "organic": {"months": 12, "plan": "O-plan", "total_cost": {"p10": 39833, "p50": 41432, "p90": 43187}}},
+      {"id": "reddit-read", "label": "Reddit-read: TLDR AI €7,000, Reddit €9,000, X €2,000, reserve €2,000, lean organic", "channel": "TLDR AI newsletter + Reddit Ads + X Ads", "chosen": false,
+       "budget": 20000, "days": 56, "can_stop": true,
+       "results": {"leads": {"p10": 92, "p50": 266, "p90": 630}, "cpl": {"p10": 22.42, "p50": 53.06, "p90": 135}, "mql": {"p10": 3, "p50": 14, "p90": 37}, "cost_per_mql": {"p10": 394, "p50": 1012, "p90": 3036, "undefined_share": 0.0204}, "spend": {"p10": 12143, "p50": 12143, "p90": 18571}},
+       "prob_under_ceiling": 0.6138, "passes_ceiling_p50": true, "variants": [], "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 12143, "p90": 18571}, "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/perplexity/inputs.md §9"},
+       "kind": "paid", "months": null, "parts": null, "organic": {"months": 12, "plan": "O-lean", "total_cost": {"p10": 24279, "p50": 25838, "p90": 27629}}}
+    ],
+    "gap_vs_media_plan": [
+      {"option": "tldr-weighted", "metric": "cost_per_mql", "media_plan": 1430, "simulated": 882, "why": "Plan used typical point values at 4.9%; simulation draws distributions and pauses Reddit in 68% of runs; without stop rules 1,053"},
+      {"option": "tldr-weighted", "metric": "mql", "media_plan": 14, "simulated": 19, "why": "Same reasons"},
+      {"option": "tldr-weighted", "metric": "signups", "media_plan": 285, "simulated": 368, "why": "Distribution skew; Reddit paused"},
+      {"option": "approved-split", "metric": "cost_per_mql", "media_plan": 1780, "simulated": 989, "why": "As above"},
+      {"option": "reddit-read", "metric": "cost_per_mql", "media_plan": 1880, "simulated": 1012, "why": "As above"}
+    ],
+    "sensitivity": [
+      {"option": "tldr-weighted", "assumption": "tldr-ai.click_to_lead", "metric": "cost_per_mql", "spearman": -0.602, "swing_p50": -1609, "p50_at_low": 1979, "p50_at_high": 370, "unit": "EUR"},
+      {"option": "tldr-weighted", "assumption": "tldr-ai.ctr", "metric": "cost_per_mql", "spearman": -0.47, "swing_p50": -1199, "p50_at_low": 1667, "p50_at_high": 468, "unit": "EUR"},
+      {"option": "tldr-weighted", "assumption": "tldr-ai.lead_to_mql", "metric": "cost_per_mql", "spearman": -0.373, "swing_p50": -964, "p50_at_low": 1500, "p50_at_high": 536, "unit": "EUR"},
+      {"option": "approved-split", "assumption": "tldr-ai.click_to_lead", "metric": "cost_per_mql", "spearman": -0.58, "swing_p50": -1700, "p50_at_low": 2143, "p50_at_high": 443, "unit": "EUR"},
+      {"option": "approved-split", "assumption": "tldr-ai.ctr", "metric": "cost_per_mql", "spearman": -0.478, "swing_p50": -1561, "p50_at_low": 2037, "p50_at_high": 476, "unit": "EUR"},
+      {"option": "approved-split", "assumption": "tldr-ai.lead_to_mql", "metric": "cost_per_mql", "spearman": -0.372, "swing_p50": -1210, "p50_at_low": 1786, "p50_at_high": 576, "unit": "EUR"}
+    ],
+    "breakeven": [],
+    "ab_callable": {"answer": true, "needed_per_variant": 47741, "expected_per_variant": {"p50": 1330038}, "unit": "impressions", "note": "TLDR AI part, CTR metric; Reddit needs 61,353 impressions per variant, reached in 74% of runs, winner called in 46%; a call on cost per sign-up is not possible within the campaign"},
+    "triggers": [
+      {"if": "TLDR AI cumulative CTR below 0.46% by day 7", "then": "Change the hook (below P10)"},
+      {"if": "Sign-ups below 14 by day 7 or below 29 by day 14", "then": "Check tracking and the landing page before touching budget"},
+      {"if": "Cost per sign-up above €150 on a channel after day 14", "then": "Pause it (stop rule; fires for Reddit in 68% of runs)"},
+      {"if": "Day 28: a channel at or under €67 per sign-up", "then": "Release the €2,000 reserve to it; €110 is the outer limit; above €110 on both, do not release"},
+      {"if": "Cost per MQL above €1,333 for 5 days with at least 5 MQLs", "then": "Pause and review lead quality with Sales"}
+    ]
+  },
+  "gaps": [
+    "Paid mix and organic ran as separate files: cl-simulate takes one paid block in a mixed option; no combined cost per MQL exists.",
+    "Organic sign-ups, MQLs, leading indicators and the organic downside are not simulated: search volumes, reach per post and referral visits: public data only; placeholder near-zero reach used only to get cost and hours.",
+    "Option-level total cost and cost_per_mql_total are not given for a channel mix; team hours are on the TLDR AI part only.",
+    "Reserve added to TLDR AI from day 1; day-28 gate flagged only; sends not modelled as 4 lumps; whole-slot rounding not modelled.",
+    "Deal value and gross margin: connect HubSpot for your deal values: break-even shows the formula only."
+  ],
+  "sources": [
+    {"id": "S1", "title": "ECB euro foreign exchange reference rates (USD 1.0894, 2026-11-30)", "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "TLDR advertise, AI engineers audience", "url": "https://advertise.tldr.tech/audiences/ai-engineers/", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026-04-23", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Idlen, Developer Advertising Benchmarks 2026", "url": "https://www.idlen.io/blog/developer-advertising-benchmarks-2026/", "published": "2026-01-20", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "daily.dev, Developer Paid Media Benchmarks 2026", "url": "https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/", "published": "2026-10-29", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "Lenny's Newsletter with OpenView, free-to-paid conversion", "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion", "published": "2023-08-01", "accessed": "2026-11-30"},
+    {"id": "S11", "title": "Dupple, Best Tech Newsletters to Advertise In", "url": "https://dupple.com/learn/best-tech-newsletters-to-advertise-in.md", "published": "2026-04-24", "accessed": "2026-11-30"},
+    {"id": "S12", "title": "Ahrefs, AI Overviews Reduce Clicks by 58%", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-30"}
+  ]
+}

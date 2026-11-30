@@ -32,8 +32,9 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/referen
 
 1. **Search demand (R4)** for the company's markets (inputs file §5) over the last 12 months, in the market languages and English: core terms for the product's category and the problems behind them, taken from the inputs file's product table and the brand file (e.g. for an industrial robot maker in DE, AT, CH: industrial robots, cobots, Fachkräftemangel, Automatisierung Kleinserie). Until a paid tool is connected, use **Google Trends** and public sources: Google autocomplete and "People also ask", Reddit and forum questions, trade-media topics, competitor keyword use. **Label every one as a proxy. Never invent search volumes.** Relative interest (Trends index) is fine; absolute volume is `MISSING` unless a source gives it.
 2. **Buyer language:** the words and questions buyers use (forums, Reddit, reviews, Q&A, trade-media comments), by role (production manager, engineer, purchasing, management). Quote them. Prefer buyer words over marketing language.
-3. **Digital channels and trade media:** which channels the company's buyers in its markets use; which online trade media matter (e.g. sponsored articles, banners, newsletters), with audience size and open rates where published. Record prices or media kits if public.
+3. **Digital channels and trade media (V33):** which channels the company's buyers in its markets actually use, any channel (newsletters, communities, Reddit, X, Hacker News, podcasts, Google, LinkedIn, …), each with where the audience is, its cost per result (`cost_per_result`: low, high, unit, currency, sources) and, for a paid platform, its learning budget (`learning`: min_budget, days, source; V36); which online trade media matter (e.g. sponsored articles, banners, newsletters), with audience size and open rates where published. Record prices or media kits if public.
 4. **Timing:** seasonality in demand, trade-press calendar (special issues, topic plans), major online events and trade-fair dates that shape digital attention in the next 6 months.
+   **One exchange rate (V23):** if any source is in another currency than the run's, set the run's one rate in `data.fx`: `{"pair": "EUR/USD", "rate": 1.0894, "date": "<date>", "source": "<URL of the rate page>", "quote": "<the rate as the page shows it>"}`, read from the rate page itself (e.g. the ECB reference rates), never from a search snippet or another step's summary. Every converted figure cites it.
    **Sponsored articles (paid or mixed runs):** add them as a channel option in `data.sponsored_articles`: for each online trade medium that sells them, the site, the price per article (media kit or written quote, else `MISSING`), the reach it publishes (page views, newsletter recipients or opens, with what it counts) and the source. Never estimate a price or reach.
 5. **Benchmarks (R5):** for each channel in `${CLAUDE_PLUGIN_ROOT}/reference/rules.md` (and any new one research finds), check `benchmarks/channels.md`. Add or update CPC, CPM, CTR, CPL ranges with source and date, flag **US** vs **EU** or the local market (from inputs file §5), and add trade-media effective CPM (price ÷ real opens or views × 1,000). Edit only the rows you change; keep older rows with their dates.
 6. **Typical cost per MQL by channel:** for the company's industry (Company profile; as close a segment as sources allow), give cost per MQL ranges per channel with source, date and region (US / EU / local market). Most sources publish cost per lead: if you derive cost per MQL (CPL ÷ lead-to-MQL rate), label it `derived` and give both inputs with their sources. Never invent a number; `MISSING` is a valid finding. Record them in `04-market.json` → `data.cost_per_mql` (see Outputs) and compare with the target cost per MQL in section 2 of `companies/<company>/inputs.md`. The coordinator merges them into section 7.
@@ -68,12 +69,13 @@ Use `customer-research` for mining buyer language (source guides, quote handling
 ```json
 {"demand": [{"term": "...", "lang": "<language code>", "country": "<country code>", "trend": "rising|steady|falling", "index_note": "...", "type": "proxy", "sources": ["S1"]}],
  "buyer_language": [{"role": "...", "quote": "...", "theme": "...", "sources": ["S2"]}],
- "channels": [{"channel": "...", "relevance": "high|medium|low", "why": "...", "sources": ["S3"]}],
+ "channels": [{"channel": "...", "relevance": "high|medium|low", "why": "...", "audience": "where the buyers are on it", "cost_per_result": {"low": null, "high": null, "unit": "per click|per lead|per sign-up|per MQL", "currency": "EUR"}, "learning": {"min_budget": null, "days": null, "source": "S#"}, "sources": ["S3"]}],
+ "fx": null,
  "trade_media": [{"outlet": "...", "formats": ["..."], "price": null, "opens": null, "effective_cpm": null, "sources": ["S4"]}],
  "sponsored_articles": [{"site": "...", "price": null, "currency": "EUR", "reach": null, "reach_basis": "page views|newsletter recipients|opens", "sources": ["S4"]}],
  "calendar": [{"date": "...", "event": "...", "sources": ["S5"]}],
  "benchmarks_updated": ["LinkedIn CPC"],
- "cost_per_mql": [{"channel": "...", "low": null, "high": null, "currency": "EUR", "region": "US|EU|<market>", "basis": "reported|derived", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-05-01", "sources": ["S6"]}],
+ "cost_per_mql": [{"channel": "...", "low": null, "high": null, "currency": "EUR", "unit": "per MQL|per lead|per sign-up|per click", "source_definition": "what the source counts as that unit", "region": "US|EU|<market>", "basis": "reported|derived", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-05-01", "sources": ["S6"]}],
  "demand_gaps": ["..."],
  "organic": null}
 ```
@@ -94,7 +96,7 @@ In organic or mixed mode `organic` is filled (otherwise `null`):
 
 `null` where a value is `MISSING`. Rates as fractions.
 
-`cost_per_mql`: money in whole currency units; `lead_to_mql` as a fraction (0.25 = 25%); `date` is the source's publication date (or `undated`); `null` where a value is `MISSING`. The first source in `sources` is the one shown in the inputs file. Don't cut this list with `more_in_md`: the merge reads only the JSON.
+`cost_per_mql`: every row carries `unit` (what the source's figure is per, as the source says it) and `source_definition` (the source's own definition of that unit, e.g. its MQL). A row whose unit or definition differs from the inputs file's is a cross-check only, never a model input (V38; `cl-check-step` fails a row without `unit`). Money in whole currency units; `lead_to_mql` as a fraction (0.25 = 25%); `date` is the source's publication date (or `undated`); `null` where a value is `MISSING`. The first source in `sources` is the one shown in the inputs file. Don't cut this list with `more_in_md`: the merge reads only the JSON.
 
 ## Memory
 

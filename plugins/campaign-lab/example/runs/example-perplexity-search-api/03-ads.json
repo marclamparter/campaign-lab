@@ -1,0 +1,173 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "03-ads",
+  "agent": "ads-analyst",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T17:10:00+01:00",
+  "status": "partial",
+  "headline": "Only You.com runs visible US developer-API ads on Meta; Perplexity's own ads sell Computer, not the API; LinkedIn not readable.",
+  "report": "runs/example-perplexity-search-api/03-ads.md",
+  "evidence": "runs/example-perplexity-search-api/03-ads.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "Meta (US, active, checked 2026-11-30): Perplexity AI's visible ads promote Perplexity Computer and the consumer app, none the Perplexity Search API or Agent API (Sonar was retired on 27 Sep 2026); run lengths up to 103 days (proxy).",
+    "Meta: You.com is the only competitor with its own developer-API ads, 5 creative groups started 2026-10-10 to 2026-11-18 (Web Search API, accuracy proof, Learn More CTA). Kagi: none. Tavily and Exa appear only as customers in other firms' ads.",
+    "Google Ads Transparency (US, 90 days from 2026-09-01): Tavily 60, Parallel 47, You.com 50, Exa 37, Brave.com 18, Perplexity.ai about 200 (capped display); Kagi 0. Counts are domain-level, not API-only.",
+    "LinkedIn Ad Library could not be filtered by advertiser (URL filter ignored, 6,449,896 ads shown): all LinkedIn cells are unknown, manual check.",
+    "Library detail pages show no ad text, format, first-seen date or run length for Google: manual check with the links.",
+    "No 2026 sponsorship of a developer newsletter or podcast found for any of the 11 (2 searches, not exhaustive); Brave sponsored a developer podcast in 2024 with a free 2,000-query tier."
+  ],
+  "key_findings": [
+    {"id": "03-F1", "text": "Perplexity AI's active US Meta ads (first 30 of about 2,000 keyword results) promote Computer and the consumer app; none names the Perplexity Search API or Agent API.", "label": "observed"},
+    {"id": "03-F2", "text": "You.com runs 5 active US Meta creative groups for its Web Search API, started 2026-10-10 to 2026-11-18, with accuracy proof and a Learn More CTA.", "label": "observed"},
+    {"id": "03-F3", "text": "Google US 90-day ad counts by domain: Tavily 60, You.com 50, Parallel 47, Exa 37, Brave 18, Perplexity about 200, Kagi 0.", "label": "observed"},
+    {"id": "03-F4", "text": "Developer-platform domains of OpenAI, Anthropic and Google (platform.openai.com, platform.claude.com, ai.google.dev) show 0 Google ads in the US over 90 days.", "label": "observed"},
+    {"id": "03-F5", "text": "Tavily and Exa appear in Meta only inside other companies' customer-story ads (MongoDB from 2026-08-10, Cognition from 2026-11-24).", "label": "observed"},
+    {"id": "03-F6", "text": "Perplexity's longest-visible Meta ads have run 103 days (Computer ads from 2026-08-19); run length is a proxy for performance, not proof.", "label": "proxy"},
+    {"id": "03-F7", "text": "None of the ad copy read mentions free credits or a free API key; the free-credit offers known from step 1 are not visible in ads.", "label": "inferred"},
+    {"id": "03-F8", "text": "LinkedIn Ad Library ignored the advertiser filter in the browser; no competitor LinkedIn count was read.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "google_90d_tavily": {"value": 60, "unit": "ads", "source": "S2", "type": "observed"},
+    "google_90d_parallel": {"value": 47, "unit": "ads", "source": "S4", "type": "observed"},
+    "google_90d_youcom": {"value": 50, "unit": "ads", "source": "S5", "type": "observed"},
+    "google_90d_exa": {"value": 37, "unit": "ads", "source": "S3", "type": "observed"},
+    "google_90d_perplexity": {"value": 200, "unit": "ads (displayed as ~200, likely a display cap)", "source": "S1", "type": "observed"},
+    "meta_youcom_creative_groups": {"value": 5, "unit": "creative groups", "source": "S16", "type": "observed"},
+    "perplexity_longest_meta_run": {"value": 103, "unit": "days (to 2026-11-30)", "source": "S12", "type": "proxy"}
+  },
+  "decisions": [
+    {"id": "03-D1", "decision": "Use the Google domain filter plus a date window (start-date and end-date in the URL) for counts, and Meta keyword search read as page text for copy and start dates.", "why": "The Google URL accepts a date range, giving 90-day and 30-day counts; Meta page text gives copy, CTA and start date.", "based_on": ["S1", "S12"], "alternatives": ["Open every ad detail page (shows no text or dates)"]},
+    {"id": "03-D2", "decision": "Record LinkedIn as unknown for every competitor and list it as a manual check.", "why": "The URL filter returned all 6.4M ads and the browser cannot type into the filter; rules RV1 say do not spend turns on unreadable pages.", "based_on": ["S20"], "alternatives": []},
+    {"id": "03-D3", "decision": "Treat Google counts as domain-level and flag consumer-heavy domains (openai.com, x.ai, anthropic.com, brave.com, perplexity.ai) as not API-specific.", "why": "Those domains carry chat-app and browser ads; only developer subdomains isolate API ads, and those showed 0.", "based_on": ["S7", "S8", "S11"], "alternatives": []}
+  ],
+  "data": {
+    "window": {"lookback_90d": "2026-09-01 to 2026-11-30", "last_30d": "2026-11-01 to 2026-11-30", "country": "US", "checked": "2026-11-30"},
+    "competitors": [
+      {"name": "Perplexity (baseline)", "segment": "Baseline (Perplexity)", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 200, "new_last_30": 200, "note": "Displayed as ~200 in both windows (display cap likely); advertiser Perplexity AI, Inc.; domain perplexity.ai is mostly consumer; ad text, format, first-seen and run length are manual checks", "ads": [], "sources": ["S1"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 2000, "new_last_30": null, "note": "~2,000 keyword results for Perplexity include other advertisers; first 30 read; the 'Perplexity API' exact phrase and a keyword search on the former API name show no Perplexity API ads", "ads": [
+          {"format": "video", "message": "Computer runs tasks end to end: research, build, deploy; 20+ models, 400+ apps", "offer": "none stated", "cta": "Learn More / Install now", "landing": "https://www.perplexity.ai/computer", "first_seen": "2026-10-21", "run_days": 40, "sources": ["S12"]},
+          {"format": "video", "message": "Computer is a teammate you delegate to; runs agents across GPT, Claude, Gemini", "offer": "Try Computer for free", "cta": "Sign up", "landing": "https://www.perplexity.ai/computer", "first_seen": "2026-08-21", "run_days": 101, "sources": ["S12"]},
+          {"format": "video", "message": "Unlimited cited answers. No spam, just truth, with real sources.", "offer": "none stated", "cta": "Install now / Download", "landing": "https://www.perplexity.ai", "first_seen": "2026-08-24", "run_days": 98, "sources": ["S12"]},
+          {"format": "video", "message": "Stop paying for AI separately: GPT, Claude, Gemini and Grok in one subscription", "offer": "one subscription instead of several", "cta": "Download", "landing": "https://www.perplexity.ai/computer", "first_seen": "2026-11-10", "run_days": 20, "sources": ["S12"]},
+          {"format": "text-image", "message": "20+ AI models run your Shopify store (use-case ad)", "offer": "none stated", "cta": "Sign Up", "landing": "https://www.perplexity.ai/computer", "first_seen": "2026-08-19", "run_days": 103, "sources": ["S12"]},
+          {"format": "creator video (partner)", "message": "Creator builds with Computer, comment COMPUTER for the list (#PerplexityPartner)", "offer": "none stated", "cta": "Sign up", "landing": "https://www.perplexity.ai/computer", "first_seen": "2026-08-27", "run_days": 95, "sources": ["S12"]}
+        ], "sources": ["S12", "S18", "S19"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "Advertiser filter not applied by the URL; manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Tavily", "segment": "Search and grounding APIs for agents", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 60, "new_last_30": 50, "note": "Any time ~200; advertiser shown AlphaAI Technologies, Inc. (link to Tavily not confirmed); text and run length manual", "ads": [], "sources": ["S2"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "note": "No ads from Tavily's own page in ~4 keyword results (Meta, US, active, keyword 'Tavily'); one third-party customer-story ad", "ads": [
+          {"format": "image or video (third party)", "message": "MongoDB: learn how Tavily built agentic workflows on MongoDB", "offer": "case study", "cta": "Learn More", "landing": "unknown", "first_seen": "2026-08-10", "run_days": 112, "sources": ["S13"]}
+        ], "sources": ["S13"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Exa", "segment": "Search and grounding APIs for agents", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 37, "new_last_30": 28, "note": "Advertiser Exa AI Labs; text and run length manual", "ads": [], "sources": ["S3"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "note": "No ads from Exa's own page in ~31 keyword results (keyword 'exa.ai'); one third-party customer-story ad", "ads": [
+          {"format": "video (third party)", "message": "Cognition: Exa ships to production without pulling code locally; up to $65K in Devin credits and grants", "offer": "up to $65K in Devin credits for startups", "cta": "Apply now", "landing": "https://devin.ai", "first_seen": "2026-11-24", "run_days": 6, "sources": ["S14"]}
+        ], "sources": ["S14"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Parallel", "segment": "Search and grounding APIs for agents", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 47, "new_last_30": 40, "note": "Advertiser Parallel Web Systems Inc.; text and run length manual", "ads": [], "sources": ["S4"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "note": "Keyword 'parallel.ai' gave ~400 results, noise from other ads; none from Parallel in the loaded results (about the first 10)", "ads": [], "sources": ["S15"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "OpenAI", "segment": "Frontier-model APIs with built-in web search", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 300, "new_last_30": null, "note": "openai.com ~300 in 90 days (domain-wide, mostly ChatGPT; not API-specific); platform.openai.com: no ads found in 90 days", "ads": [], "sources": ["S8"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "not checked (consumer-dominated, outside API scope, fetch budget)", "ads": [], "sources": []},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Anthropic", "segment": "Frontier-model APIs with built-in web search", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 7, "new_last_30": null, "note": "anthropic.com 7 in 90 days; platform.claude.com: no ads found in 90 days", "ads": [], "sources": ["S9"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "not checked", "ads": [], "sources": []},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Google (Gemini API)", "segment": "Frontier-model APIs with built-in web search", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "note": "ai.google.dev: no ads found in US, 2026-09-01 to 2026-11-30", "ads": [], "sources": ["S10"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "not checked", "ads": [], "sources": []},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "xAI", "segment": "Frontier-model APIs with built-in web search", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 400, "new_last_30": null, "note": "x.ai ~400 in 90 days (domain includes Grok consumer app; not API-specific; display may be capped)", "ads": [], "sources": ["S11"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "not checked", "ads": [], "sources": []},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Brave", "segment": "AI search engines' developer APIs", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 18, "new_last_30": null, "note": "brave.com 18 in 90 days (advertiser Brave Software Inc; mostly browser, not API-specific); api-dashboard.search.brave.com: no ads found", "ads": [], "sources": ["S7"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "not checked", "ads": [], "sources": []},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": [
+        {"outlet": "The Cognitive Revolution (podcast for AI builders)", "date": "2024-06-15", "type": "podcast sponsorship", "offer": "Brave Search API free for up to 2,000 queries per month", "link": "https://www.cognitiverevolution.ai/building-brave-private-search-one-ai-layer-at-a-time-with-josep-m-pujol/", "note": "outside the 12-month window; shows the channel and offer used", "sources": ["S21"]}
+      ]},
+      {"name": "You.com", "segment": "AI search engines' developer APIs", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 50, "new_last_30": 16, "note": "advertiser SUSEA INC. (link to You.com not confirmed); text and run length manual", "ads": [], "sources": ["S5"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 5, "new_last_30": 4, "note": "5 creative groups; each 'N ads use this creative' (26, 10, 2, 20, 14 copies) so up to about 72 ads; keyword results >50,000 are noise", "ads": [
+          {"format": "image", "message": "Accuracy Your AI Can Trust: Web Search APIs ground every answer in citable sources", "offer": "none stated", "cta": "Learn More", "landing": "https://you.com/apis", "first_seen": "2026-11-18", "run_days": 12, "sources": ["S16"]},
+          {"format": "image", "message": "Better Search = Better AI: Web Search API 94.15% accuracy on SimpleQA (vendor claim)", "offer": "none stated", "cta": "Learn More", "landing": "https://you.com/apis", "first_seen": "2026-11-07", "run_days": 23, "sources": ["S16"]},
+          {"format": "image", "message": "The API Built to Be Right", "offer": "none stated", "cta": "none shown", "landing": "unknown", "first_seen": "2026-10-10", "run_days": 51, "sources": ["S16"]},
+          {"format": "image", "message": "Live Web. Smarter Answers: Web Search API designed strictly for agentic AI", "offer": "none stated", "cta": "Learn More", "landing": "https://you.com/apis", "first_seen": "2026-11-03", "run_days": 27, "sources": ["S16"]},
+          {"format": "video", "message": "Meet Knowledge by You.com: AI 19.7 points more accurate with licensed feeds (vendor claim)", "offer": "none stated", "cta": "Learn More", "landing": "https://you.com/apis", "first_seen": "2026-11-08", "run_days": 22, "sources": ["S16"]}
+        ], "sources": ["S16"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []},
+      {"name": "Kagi", "segment": "AI search engines' developer APIs", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "note": "kagi.com, US, 2026-09-01 to 2026-11-30", "ads": [], "sources": ["S6"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "note": "~4 keyword results, none from Kagi (Meta, US, active, keyword 'kagi.com')", "ads": [], "sources": ["S17"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "note": "manual check", "ads": [], "sources": ["S20"]}
+      ], "trade_media": []}
+    ],
+    "openings": [
+      "Perplexity's own Meta ads sell Computer and the consumer app; no Perplexity Search API or Agent API ad was found in Meta (US), so the developer audience is not being bought there by Perplexity.",
+      "You.com is the only rival with a visible developer-API Meta campaign (Oct to Nov 2026), built on accuracy claims; none of the ad copy read states free credits or an API key in minutes (offer message unused in copy read).",
+      "Tavily, Exa and Parallel buy Google traffic (37 to 60 ads in 90 days) but no Meta ads of their own were found; text of the Google ads is a manual check, so the Google message space is unmapped.",
+      "Frontier-model vendors show no Google ads on their developer-platform domains (0 on platform.openai.com, platform.claude.com, ai.google.dev): their search tool is sold through docs and product, not paid ads, in this window.",
+      "Partner-funded customer-story ads exist for Tavily (MongoDB) and Exa (Cognition); no equivalent for the Perplexity Search API was found.",
+      "No 2026 developer newsletter or podcast sponsorship was found for any of the 11; Brave's 2024 podcast read with a free 2,000-query tier is the only dated example."
+    ],
+    "manual_checks": [
+      "LinkedIn Ad Library, company filter, country US, for all 11: https://www.linkedin.com/ad-library/search",
+      "Google Ads Transparency detail pages: ad text, format, first seen and run length for Tavily, Exa, Parallel, You.com, Perplexity",
+      "Meta Ad Library advertiser-page view for Exa, Parallel, Brave, OpenAI, Anthropic, Gemini, xAI"
+    ]
+  },
+  "gaps": [
+    "From public LinkedIn data. Connect LinkedIn Community Management API for more depth. The LinkedIn Ad Library ignored the advertiser filter in the browser (6,449,896 unfiltered ads shown): all LinkedIn cells are unknown.",
+    "Google Ads Transparency detail pages show no ad text, format, first-seen date or run length: recorded as manual checks with links (S22).",
+    "Google counts are domain-level and include consumer ads for perplexity.ai, openai.com, x.ai, anthropic.com and brave.com; ~200 and ~400 look like display caps.",
+    "Meta keyword search is not advertiser search: Exa and Parallel results were mostly other advertisers; own-page ads may exist outside the loaded results.",
+    "Meta not checked for Brave, OpenAI, Anthropic, Gemini API, xAI (consumer-dominated; fetch budget).",
+    "Sponsorship search was two searches plus one fetch; absence of 2026 sponsorships is not proof.",
+    "Reach, spend, clicks and cost per lead of competitor ads are not public; run length, ad count and format variety are proxies.",
+    "TikTok library not read (out of scope for a developer API)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Google Ads Transparency Center, perplexity.ai, US", "url": "https://adstransparency.google.com/?region=US&domain=perplexity.ai&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Google Ads Transparency Center, tavily.com, US", "url": "https://adstransparency.google.com/?region=US&domain=tavily.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S3", "title": "Google Ads Transparency Center, exa.ai, US", "url": "https://adstransparency.google.com/?region=US&domain=exa.ai&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Google Ads Transparency Center, parallel.ai, US", "url": "https://adstransparency.google.com/?region=US&domain=parallel.ai&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Google Ads Transparency Center, you.com, US", "url": "https://adstransparency.google.com/?region=US&domain=you.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Google Ads Transparency Center, kagi.com, US", "url": "https://adstransparency.google.com/?region=US&domain=kagi.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Google Ads Transparency Center, brave.com and api-dashboard.search.brave.com, US", "url": "https://adstransparency.google.com/?region=US&domain=brave.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Google Ads Transparency Center, openai.com and platform.openai.com, US", "url": "https://adstransparency.google.com/?region=US&domain=openai.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S9", "title": "Google Ads Transparency Center, anthropic.com and platform.claude.com, US", "url": "https://adstransparency.google.com/?region=US&domain=anthropic.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S10", "title": "Google Ads Transparency Center, ai.google.dev, US", "url": "https://adstransparency.google.com/?region=US&domain=ai.google.dev&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S11", "title": "Google Ads Transparency Center, x.ai, US", "url": "https://adstransparency.google.com/?region=US&domain=x.ai&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S12", "title": "Meta Ad Library, keyword Perplexity, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Perplexity&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S13", "title": "Meta Ad Library, keyword Tavily, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Tavily&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Meta Ad Library, keyword exa.ai, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=exa.ai&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S15", "title": "Meta Ad Library, keyword parallel.ai, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=parallel.ai&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S16", "title": "Meta Ad Library, keyword you.com, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=you.com&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S17", "title": "Meta Ad Library, keyword kagi.com, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=kagi.com&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S18", "title": "Meta Ad Library, exact phrase Perplexity API, US, active (no results)", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Perplexity%20API&search_type=keyword_exact_phrase", "published": null, "accessed": "2026-11-30"},
+    {"id": "S19", "title": "Meta Ad Library, keyword Sonar API, US, active (noise only)", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Sonar%20API&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S20", "title": "LinkedIn Ad Library search (filter not applied)", "url": "https://www.linkedin.com/ad-library/search?companyName=Perplexity&countries=US", "published": null, "accessed": "2026-11-30"},
+    {"id": "S21", "title": "The Cognitive Revolution, Building Brave (sponsor note)", "url": "https://www.cognitiverevolution.ai/building-brave-private-search-one-ai-layer-at-a-time-with-josep-m-pujol/", "published": "2024-06-15", "accessed": "2026-11-30"},
+    {"id": "S22", "title": "Google Ads Transparency Center, example ad detail page (no text or dates shown)", "url": "https://adstransparency.google.com/advertiser/AR11421841456373956609/creative/CR08034545576315977729?region=US", "published": null, "accessed": "2026-11-30"}
+  ]
+}

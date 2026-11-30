@@ -147,6 +147,21 @@ def reword_file(path, rows):
     return new
 
 
+# V31: checkpoint text (what the coordinator shows and saves at a checkpoint) never says MISSING, "couldn't be read",
+# "unreadable" or the internal goal label "growth": the campaign type's name and the connect wording instead.
+CHECKPOINT_BAD = re.compile(r"\bMISSING\b|could(?:n['\u2019]t| not) be read|\bunread(?:able)?\b|\bgrowth\b", re.I)
+NOT_READ = re.compile(r"\s*\b(?:is |are |was |were )?(?:unread(?:able)?|could(?:n['\u2019]t| not) be read)\b", re.I)
+
+
+def checkpoint_line(line, rows, type_label):
+    """A checkpoint summary line as it may be shown: worded by W1/W2, a gap that is not a failure code said as
+    public data, and the goal label as the campaign type's name (Lead gen), never "growth"."""
+    line = reword(line, rows)
+    line = NOT_READ.sub(lambda m: ": public data only" if not line[:m.start()].rstrip().endswith((":", "(")) else " public data only", line)
+    line = re.sub(r"\b(goal:?\s+)growth\b", lambda m: m.group(1) + type_label, line, flags=re.I)
+    return re.sub(r"\bgrowth\b", type_label.lower(), line, flags=re.I)
+
+
 def load_rows(plugin):
     import os
     return parse(open(os.path.join(plugin, "reference", "data-sources.md"), encoding="utf-8").read())
@@ -192,6 +207,9 @@ elif __name__ == "__main__":  # self-check
     assert reword("- Not measured: X, Reddit (blocked).", R) == "- Could not be read: X, Reddit (blocked)."
     assert reword("Keyword volumes (placeholders, MISSING in research)", R) == "Keyword volumes (placeholders, public data only in research)"
     assert reword("- MISSING: keyword search volumes", R) == "- From public Google search data. Connect Google Ads Keyword Planner API for more depth."
+    assert checkpoint_line("Only You.com runs ads; LinkedIn ad data unreadable", R, "Lead gen") == "Only You.com runs ads; LinkedIn ad data: public data only"
+    assert checkpoint_line("Goal growth; audience US developers", R, "Lead gen") == "Goal Lead gen; audience US developers"
+    assert not CHECKPOINT_BAD.search(checkpoint_line("Reddit couldn't be read, MISSING volumes, growth run", R, "Lead gen"))
     for t in ("Keyword volumes are MISSING; titles fine.", "| a | not measured |", "Reddit not measured (blocked)."):
         assert reword(reword(t, R), R) == reword(t, R)
     print("ok")

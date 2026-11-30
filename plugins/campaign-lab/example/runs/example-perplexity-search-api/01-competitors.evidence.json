@@ -1,0 +1,86 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "product": "search-api",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T16:00:00+01:00",
+  "findings": [
+    {"id": "01-F1", "text": "Sonar was retired on 27 Sep 2026; Perplexity recommends the Agent API for all new projects. Product is the Perplexity Search API (slug search-api).", "label": "observed",
+     "evidence": [
+       {"source": "S3", "quote": "Using the Agent API for all new projects", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S26", "quote": "Perplexity ended support for Sonar Chat Completions on 2026-09-27.", "quote_by": "editorial", "snippet_unverified": true}
+     ], "upstream": [], "section": "Summary"},
+    {"id": "01-F2", "text": "Tavily claims 3M+ developers and was acquired by Nebius (announced 2026-02-10), keeping its brand.", "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "Trusted by 3M+ developers around the world", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S5", "quote": "Tavily will continue operating under its current brand", "quote_by": "vendor", "snippet_unverified": true}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F3", "text": "Exa raised a $250M Series C on 2026-05-20, is San Francisco based, and has an MCP server with about 5.3k stars.", "label": "observed",
+     "evidence": [
+       {"source": "S7", "quote": "Exa raised a $250 million Series C", "quote_by": "editorial", "snippet_unverified": true},
+       {"source": "S19", "quote": "exa-mcp-server about 5.3k stars", "quote_by": "none", "snippet_unverified": false}
+     ], "upstream": [], "section": "Community and developer presence"},
+    {"id": "01-F4", "text": "AIMultiple's benchmark (updated 2026-11-10) ranks Parallel Advanced top by answer accuracy (87.0%); Perplexity's Search API was tested.", "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "updated on Nov 10, 2026", "quote_by": "analyst", "snippet_unverified": false}
+     ], "upstream": [], "section": "Method check"},
+    {"id": "01-F5", "text": "Anthropic web search costs $10 per 1,000 searches plus tokens; Gemini grounding is $14 per 1,000 after 5,000 free per month.", "label": "observed",
+     "evidence": [
+       {"source": "S14", "quote": "web search costs $10 USD per 1,000 searches", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S15", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Gaps and openings"},
+    {"id": "01-F6", "text": "Competitors publish alternatives and versus content naming Perplexity's API (Linkup, Exa, You.com, Parallel); Perplexity's own comparison pages were not checked.", "label": "inferred",
+     "evidence": [
+       {"source": "S22", "quote": "an API-first company", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Gaps and openings"},
+    {"id": "01-F7", "text": "10 of 63 Perplexity repos were visible and none was a Search API SDK or cookbook; the community forum has threads on the retired API, including one on its move to the Agents API.", "label": "observed",
+     "evidence": [
+       {"source": "S17", "quote": "search_evals 282 stars", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S25", "quote": "Sonar moving to Agents API", "quote_by": "buyer", "snippet_unverified": true}
+     ], "upstream": [], "section": "Community and developer presence"},
+    {"id": "01-F8", "text": "Perplexity Search API costs about $5 per 1,000 requests and Fast Search about $1; free credits are not mentioned on the pricing page.", "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Search API: about $5 per 1,000 successful requests", "quote_by": "vendor", "snippet_unverified": true}
+     ], "upstream": [], "section": "Gaps and openings"},
+    {"id": "01-F9", "text": "Exa gives $10 free monthly credits plus a $10 bonus; You.com gives $100 credits; Brave gives up to $20 in free calls per month.", "label": "observed",
+     "evidence": [
+       {"source": "S6", "quote": "Join 900,000+ developers building AI", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S11", "quote": "New accounts receive $100 in free credits", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S10", "quote": "Up to $20 in free calls every month", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Gaps and openings"},
+    {"id": "01-F10", "text": "Parallel raised a $100M Series B in April 2026 at a reported $2B valuation; HQ sources conflict (Palo Alto vs San Francisco).", "label": "observed",
+     "evidence": [
+       {"source": "S9", "quote": "Series B", "quote_by": "vendor", "snippet_unverified": true}
+     ], "upstream": [], "section": "PESO per competitor"},
+    {"id": "01-F11", "text": "Brave sells Search, LLM Context and Answers (OpenAI SDK compatible) from its own index; named customers include Together.ai, Snowflake and Mistral AI.", "label": "observed",
+     "evidence": [
+       {"source": "S10", "quote": "Quality in. Quality out.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F12", "text": "You.com Web Search API targets agents, LLM apps and RAG; its Series C (2025-09-03) is outside the 12-month PR window.", "label": "observed",
+     "evidence": [
+       {"source": "S11", "quote": "Ground your AI in the live web", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S12", "quote": "Series C at a $1.5 Billion Valuation", "quote_by": "vendor", "snippet_unverified": true}
+     ], "upstream": [], "section": "PESO per competitor"},
+    {"id": "01-F13", "text": "OpenAI, Anthropic, Gemini and xAI each offer a web search tool with citations inside their own API.", "label": "observed",
+     "evidence": [
+       {"source": "S13", "quote": "answer with sourced citations", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S14", "quote": "gives Claude direct access to real-time web content", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S16", "quote": "enables Grok to search the web in real-time", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F14", "text": "Kagi offers FastGPT and Search through prepaid API credits; Search listed at $12 per 1,000 on its pricing page.", "label": "observed",
+     "evidence": [
+       {"source": "S23", "quote": "Search at $12 /1k requests", "quote_by": "editorial", "snippet_unverified": true}
+     ], "upstream": [], "section": "Shortlist"},
+    {"id": "01-F15", "text": "Firecrawl is a scraping and extraction product with a secondary Search endpoint; skipped from the shortlist.", "label": "inferred",
+     "evidence": [
+       {"source": "S24", "quote": "searches the live web and returns ranked results", "quote_by": "vendor", "snippet_unverified": true}
+     ], "upstream": [], "section": "Method check"},
+    {"id": "01-F16", "text": "Competitor GitHub: Tavily tavily-mcp 2.5k and tavily-python 1.4k stars; Parallel cookbook 139 stars; Brave goggles-quickstart 787 stars. Hugging Face: none found by search.", "label": "observed",
+     "evidence": [
+       {"source": "S18", "quote": "tavily-mcp 2.5k stars", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S20", "quote": "parallel-cookbook 139 stars", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S21", "quote": "goggles-quickstart 787 stars", "quote_by": "none", "snippet_unverified": false}
+     ], "upstream": [], "section": "Community and developer presence"}
+  ],
+  "decisions": ["01-D1", "01-D2", "01-D3"]
+}

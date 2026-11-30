@@ -1,0 +1,1676 @@
+{
+ "meta": {
+  "script": "scripts/simulate.py",
+  "version": "1.5",
+  "runs": 5000,
+  "seed": 42,
+  "input": "runs/example-perplexity-search-api/raw/08-sim-input-organic.json",
+  "goal": "growth",
+  "generated": "2026-11-30",
+  "currency": "EUR",
+  "channel_mode": "organic",
+  "label": "simulated",
+  "notes": [
+   "Ranges are P10/P50/P90 over the simulated runs, not forecasts.",
+   "Growth is measured up to the MQL: cost per MQL is the main metric.",
+   "Every assumption is listed with its source and stays an assumption until confirmed.",
+   "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+   "Break-even view: Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them."
+  ],
+  "mode": "summary"
+ },
+ "ceiling": {
+  "cost_per_mql": 1333
+ },
+ "comparison": [
+  {
+   "metric": "total_cost",
+   "o-plan": {
+    "p10": 39833,
+    "p50": 41432,
+    "p90": 43187
+   },
+   "o-lean": {
+    "p10": 24279,
+    "p50": 25838,
+    "p90": 27629
+   }
+  },
+  {
+   "metric": "leads",
+   "o-plan": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "o-lean": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   }
+  },
+  {
+   "metric": "cpl",
+   "o-plan": {
+    "p10": 39998,
+    "p50": 40600,
+    "p90": 42965,
+    "undefined_share": 0.9988
+   },
+   "o-lean": {
+    "p10": 24041,
+    "p50": 26522,
+    "p90": 27976,
+    "undefined_share": 0.9988
+   }
+  },
+  {
+   "metric": "mql",
+   "o-plan": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "o-lean": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   }
+  },
+  {
+   "metric": "cost_per_mql_total",
+   "o-plan": {
+    "p10": null,
+    "p50": null,
+    "p90": null,
+    "undefined_share": 1.0
+   },
+   "o-lean": {
+    "p10": 27167,
+    "p50": 27167,
+    "p90": 27167,
+    "undefined_share": 0.9998
+   }
+  }
+ ],
+ "options": [
+  {
+   "id": "o-plan",
+   "kind": "organic",
+   "label": "O-plan (tldr-weighted and approved-split): comparison pages, backlinks, Reddit, Hacker News, X presence; 12 months",
+   "channel": "seo + backlinks + reddit + hacker news + x (hours and cost only)",
+   "months": 12,
+   "main_metric": "cost_per_mql",
+   "note": "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+   "results": {
+    "hours": {
+     "p10": 483,
+     "p50": 504,
+     "p90": 528
+    },
+    "hours_per_week": {
+     "p10": 9.29,
+     "p50": 9.7,
+     "p90": 10.15
+    },
+    "time_cost": {
+     "p10": 36233,
+     "p50": 37832,
+     "p90": 39587
+    },
+    "tools_production_cost": {
+     "p10": 3600,
+     "p50": 3600,
+     "p90": 3600
+    },
+    "total_cost": {
+     "p10": 39833,
+     "p50": 41432,
+     "p90": 43187
+    },
+    "impressions": {
+     "p10": 230,
+     "p50": 300,
+     "p90": 388
+    },
+    "social_clicks": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "seo_visits": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "visits": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "leads": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "cpl": {
+     "p10": 39998,
+     "p50": 40600,
+     "p90": 42965,
+     "undefined_share": 0.9988
+    },
+    "mql": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "cost_per_mql": {
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "undefined_share": 1.0
+    },
+    "cost_per_mql_total": {
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "undefined_share": 1.0
+    }
+   },
+   "leading_indicators": {
+    "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+    "impressions": {
+     "p10": 230,
+     "p50": 300,
+     "p90": 388
+    },
+    "visits": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    }
+   },
+   "per_month": [
+    {
+     "month": 1,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 3319,
+      "p50": 3453,
+      "p90": 3599
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 2,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 6639,
+      "p50": 6905,
+      "p90": 7198
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 3,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 9958,
+      "p50": 10358,
+      "p90": 10797
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 4,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 13278,
+      "p50": 13811,
+      "p90": 14396
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 5,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 16597,
+      "p50": 17263,
+      "p90": 17995
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 6,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 19916,
+      "p50": 20716,
+      "p90": 21594
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 7,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 23236,
+      "p50": 24168,
+      "p90": 25192
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 8,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 26555,
+      "p50": 27621,
+      "p90": 28791
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 9,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 29875,
+      "p50": 31074,
+      "p90": 32390
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 10,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 33194,
+      "p50": 34526,
+      "p90": 35989
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 11,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 36514,
+      "p50": 37979,
+      "p90": 39588
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 12,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 39833,
+      "p50": 41432,
+      "p90": 43187
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    }
+   ],
+   "hours": {
+    "per_week": {
+     "p10": 9.29,
+     "p50": 9.7,
+     "p90": 10.15
+    },
+    "capacity_per_week": 10,
+    "share_over_capacity": 0.1988
+   },
+   "accounts_by_type": {
+    "personal": [
+     "devrel-reddit",
+     "devrel-x"
+    ]
+   },
+   "accounts_by_platform": {
+    "reddit": [
+     "devrel-reddit"
+    ],
+    "x": [
+     "devrel-x"
+    ]
+   },
+   "keywords": [],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 1333,
+     "p50": null,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.0
+    }
+   },
+   "downside": {
+    "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
+    "source": "not found",
+    "results": {
+     "total_cost": {
+      "p10": 39833,
+      "p50": 41432,
+      "p90": 43187
+     },
+     "seo_visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "leads": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    "ceiling_check": {
+     "cost_per_mql": {
+      "ceiling": 1333,
+      "p50": null,
+      "passes_p50": false,
+      "prob_under_ceiling": 0.0
+     }
+    }
+   },
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": []
+   },
+   "triggers": [
+    {
+     "month": 3,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 3",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 3,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 3",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 6,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 6",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 6,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 6",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 9,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 9",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 9,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 9",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 12,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 12",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 12,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 12",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    }
+   ],
+   "assumptions": [
+    {
+     "name": "hourly_rate",
+     "low": 75.0,
+     "high": 75.0,
+     "dist": "lognormal",
+     "source": "assumption, 06-D8 default; inputs §8 not found",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.005,
+     "high": 0.03,
+     "dist": "beta",
+     "source": "assumption (as TLDR AI click to sign-up); only used by the near-zero placeholder reach",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "costs.tools_per_month",
+     "low": 300.0,
+     "high": 300.0,
+     "dist": "lognormal",
+     "source": "assumption, 06-D8 default",
+     "type": "fixed",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "other_hours_per_week",
+     "low": 7.5,
+     "high": 8.0,
+     "dist": "lognormal",
+     "source": "08-media-plan.json O-plan: blog 2-3 h, 2 articles a month, backlinks, Hacker News 0.5 h (total 9.5-10 h a week with the two accounts)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "devrel-reddit.hours_per_post",
+     "low": 0.5,
+     "high": 0.75,
+     "dist": "lognormal",
+     "source": "08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "reddit"
+    },
+    {
+     "name": "devrel-reddit.impressions_per_post",
+     "low": 1.0,
+     "high": 2.0,
+     "dist": "lognormal",
+     "source": "PLACEHOLDER near zero: reach per post not found (04-market gaps); output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "reddit"
+    },
+    {
+     "name": "devrel-reddit.click_rate",
+     "low": 0.0001,
+     "high": 0.0002,
+     "dist": "beta",
+     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "reddit"
+    },
+    {
+     "name": "devrel-x.hours_per_post",
+     "low": 0.25,
+     "high": 0.5,
+     "dist": "lognormal",
+     "source": "08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "x"
+    },
+    {
+     "name": "devrel-x.impressions_per_post",
+     "low": 1.0,
+     "high": 2.0,
+     "dist": "lognormal",
+     "source": "PLACEHOLDER near zero: reach per post not found (04-market gaps); output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "x"
+    },
+    {
+     "name": "devrel-x.click_rate",
+     "low": 0.0001,
+     "high": 0.0002,
+     "dist": "beta",
+     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "x"
+    }
+   ],
+   "warnings": [
+    "hourly_rate: single value 75.0 - no uncertainty modelled. Prefer a range.",
+    "returning_share missing: returning visitors not reported.",
+    "no downside.social_reach_loss: the downside scenario keeps social reach unchanged."
+   ],
+   "month_under_ceiling": {
+    "ceiling": 1333,
+    "share_ever_under": 0.0,
+    "month": null
+   },
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 41432,
+     "p90": 43187
+    },
+    "deal_value": "not found",
+    "gross_margin": "not found",
+    "gross_profit_per_deal": "not found",
+    "deals_exact": "not found",
+    "deals_to_break_even": "not found",
+    "deal_value_for_one_deal": "not found"
+   }
+  },
+  {
+   "id": "o-lean",
+   "kind": "organic",
+   "label": "O-lean (reddit-read): guide and 3 comparison pages built in months 1-3, price refresh, backlinks 1 h, community 2 h; 12 months",
+   "channel": "seo + backlinks + reddit + x (hours and cost only)",
+   "months": 12,
+   "main_metric": "cost_per_mql",
+   "note": "Organic cost is time (hours x hourly rate) plus tools and production: never free. Cost per MQL here is on the total-cost basis; compare paid on cost_per_mql_total.",
+   "results": {
+    "hours": {
+     "p10": 276,
+     "p50": 297,
+     "p90": 320
+    },
+    "hours_per_week": {
+     "p10": 5.3,
+     "p50": 5.7,
+     "p90": 6.16
+    },
+    "time_cost": {
+     "p10": 20679,
+     "p50": 22238,
+     "p90": 24029
+    },
+    "tools_production_cost": {
+     "p10": 3600,
+     "p50": 3600,
+     "p90": 3600
+    },
+    "total_cost": {
+     "p10": 24279,
+     "p50": 25838,
+     "p90": 27629
+    },
+    "impressions": {
+     "p10": 231,
+     "p50": 299,
+     "p90": 386
+    },
+    "social_clicks": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "seo_visits": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "visits": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "leads": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "cpl": {
+     "p10": 24041,
+     "p50": 26522,
+     "p90": 27976,
+     "undefined_share": 0.9988
+    },
+    "mql": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "cost_per_mql": {
+     "p10": 27167,
+     "p50": 27167,
+     "p90": 27167,
+     "undefined_share": 0.9998
+    },
+    "cost_per_mql_total": {
+     "p10": 27167,
+     "p50": 27167,
+     "p90": 27167,
+     "undefined_share": 0.9998
+    }
+   },
+   "leading_indicators": {
+    "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+    "impressions": {
+     "p10": 231,
+     "p50": 299,
+     "p90": 386
+    },
+    "visits": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    }
+   },
+   "per_month": [
+    {
+     "month": 1,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 2023,
+      "p50": 2153,
+      "p90": 2302
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 2,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 4046,
+      "p50": 4306,
+      "p90": 4605
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 3,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 6070,
+      "p50": 6460,
+      "p90": 6907
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 4,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 8093,
+      "p50": 8613,
+      "p90": 9210
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 5,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 10116,
+      "p50": 10766,
+      "p90": 11512
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 6,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 12139,
+      "p50": 12919,
+      "p90": 13815
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 7,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 14163,
+      "p50": 15072,
+      "p90": 16117
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": null,
+      "p50": null,
+      "p90": null,
+      "undefined_share": 1.0
+     }
+    },
+    {
+     "month": 8,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 16186,
+      "p50": 17226,
+      "p90": 18420
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": 18112,
+      "p50": 18112,
+      "p90": 18112,
+      "undefined_share": 0.9998
+     }
+    },
+    {
+     "month": 9,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 18209,
+      "p50": 19379,
+      "p90": 20722
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": 20376,
+      "p50": 20376,
+      "p90": 20376,
+      "undefined_share": 0.9998
+     }
+    },
+    {
+     "month": 10,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 20232,
+      "p50": 21532,
+      "p90": 23025
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": 22639,
+      "p50": 22639,
+      "p90": 22639,
+      "undefined_share": 0.9998
+     }
+    },
+    {
+     "month": 11,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 22256,
+      "p50": 23685,
+      "p90": 25327
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": 24903,
+      "p50": 24903,
+      "p90": 24903,
+      "undefined_share": 0.9998
+     }
+    },
+    {
+     "month": 12,
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost": {
+      "p10": 24279,
+      "p50": 25838,
+      "p90": 27629
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cum_cost_per_mql": {
+      "p10": 27167,
+      "p50": 27167,
+      "p90": 27167,
+      "undefined_share": 0.9998
+     }
+    }
+   ],
+   "hours": {
+    "per_week": {
+     "p10": 5.3,
+     "p50": 5.7,
+     "p90": 6.16
+    },
+    "capacity_per_week": 10,
+    "share_over_capacity": 0.0
+   },
+   "accounts_by_type": {
+    "personal": [
+     "devrel-reddit",
+     "devrel-x"
+    ]
+   },
+   "accounts_by_platform": {
+    "reddit": [
+     "devrel-reddit"
+    ],
+    "x": [
+     "devrel-x"
+    ]
+   },
+   "keywords": [],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 1333,
+     "p50": null,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.0
+    }
+   },
+   "downside": {
+    "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
+    "source": "not found",
+    "results": {
+     "total_cost": {
+      "p10": 24279,
+      "p50": 25838,
+      "p90": 27629
+     },
+     "seo_visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "leads": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "mql": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "cost_per_mql": {
+      "p10": 27167,
+      "p50": 27167,
+      "p90": 27167,
+      "undefined_share": 0.9998
+     }
+    },
+    "ceiling_check": {
+     "cost_per_mql": {
+      "ceiling": 1333,
+      "p50": null,
+      "passes_p50": false,
+      "prob_under_ceiling": 0.0
+     }
+    }
+   },
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": []
+   },
+   "triggers": [
+    {
+     "month": 3,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 3",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 3,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 3",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 6,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 6",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 6,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 6",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 9,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 9",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 9,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 9",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 9,
+     "metric": "cumulative cost_per_mql",
+     "expected": {
+      "p10": 20376,
+      "p50": 20376,
+      "p90": 20376,
+      "undefined_share": 0.9998
+     },
+     "if": "cost_per_mql > 20376 by month 9",
+     "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+    },
+    {
+     "month": 12,
+     "metric": "cumulative visits",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "visits < 0.0 by month 12",
+     "then": "Below P10: check posting cadence and which accounts carry reach before adding hours."
+    },
+    {
+     "month": 12,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "if": "mql < 0.0 by month 12",
+     "then": "Below P10: visits are not converting. Check intent of the pages and the offer on them."
+    },
+    {
+     "month": 12,
+     "metric": "cumulative cost_per_mql",
+     "expected": {
+      "p10": 27167,
+      "p50": 27167,
+      "p90": 27167,
+      "undefined_share": 0.9998
+     },
+     "if": "cost_per_mql > 27167 by month 12",
+     "then": "Above P90: hours are not paying back. Cut the lowest-yield format or account, or move the hours to the channel with the lower cost per MQL."
+    }
+   ],
+   "assumptions": [
+    {
+     "name": "hourly_rate",
+     "low": 75.0,
+     "high": 75.0,
+     "dist": "lognormal",
+     "source": "assumption, 06-D8 default; inputs §8 not found",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.005,
+     "high": 0.03,
+     "dist": "beta",
+     "source": "assumption (as TLDR AI click to sign-up); only used by the near-zero placeholder reach",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "costs.tools_per_month",
+     "low": 300.0,
+     "high": 300.0,
+     "dist": "lognormal",
+     "source": "assumption, 06-D8 default",
+     "type": "fixed",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "other_hours_per_week",
+     "low": 3.5,
+     "high": 4.0,
+     "dist": "lognormal",
+     "source": "08-media-plan.json O-lean (total 5.5-6.5 h a week with the two accounts)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "devrel-reddit.hours_per_post",
+     "low": 0.5,
+     "high": 0.75,
+     "dist": "lognormal",
+     "source": "08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "reddit"
+    },
+    {
+     "name": "devrel-reddit.impressions_per_post",
+     "low": 1.0,
+     "high": 2.0,
+     "dist": "lognormal",
+     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "reddit"
+    },
+    {
+     "name": "devrel-reddit.click_rate",
+     "low": 0.0001,
+     "high": 0.0002,
+     "dist": "beta",
+     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "reddit"
+    },
+    {
+     "name": "devrel-x.hours_per_post",
+     "low": 0.25,
+     "high": 0.5,
+     "dist": "lognormal",
+     "source": "08-media-plan.json",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "x"
+    },
+    {
+     "name": "devrel-x.impressions_per_post",
+     "low": 1.0,
+     "high": 2.0,
+     "dist": "lognormal",
+     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "x"
+    },
+    {
+     "name": "devrel-x.click_rate",
+     "low": 0.0001,
+     "high": 0.0002,
+     "dist": "beta",
+     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "account_type": "personal",
+     "platform": "x"
+    }
+   ],
+   "warnings": [
+    "hourly_rate: single value 75.0 - no uncertainty modelled. Prefer a range.",
+    "returning_share missing: returning visitors not reported.",
+    "no downside.social_reach_loss: the downside scenario keeps social reach unchanged."
+   ],
+   "month_under_ceiling": {
+    "ceiling": 1333,
+    "share_ever_under": 0.0,
+    "month": null
+   },
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 25838,
+     "p90": 27629
+    },
+    "deal_value": "not found",
+    "gross_margin": "not found",
+    "gross_profit_per_deal": "not found",
+    "deals_exact": "not found",
+    "deals_to_break_even": "not found",
+    "deal_value_for_one_deal": "not found"
+   }
+  }
+ ]
+}

@@ -7,6 +7,7 @@ Adds what a project needs and never overwrites a file that is already there:
   companies/, runs/, learnings.md, benchmarks/channels.md   (from the plugin's templates/project/)
   companies/anthropic/, runs/example-claude-design/          (the read-only examples; skip with --no-example)
   companies/kuka/, runs/example-kuka-linear-units/
+  companies/perplexity/, runs/example-perplexity-search-api/
   .gitignore lines for company data, runs, keys and the built dashboard
 Then checks Python 3.8+ and numpy and prints the install command if numpy is missing (it installs nothing).
 Exit 0 when the project is ready, 1 when numpy is missing.

@@ -1,0 +1,122 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "01-competitors",
+  "agent": "competitor-scout",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T16:00:00+01:00",
+  "status": "complete",
+  "headline": "10 US competitors in 3 segments for the Perplexity Search API; Tavily and Exa lead search APIs.",
+  "report": "runs/example-perplexity-search-api/01-competitors.md",
+  "evidence": "runs/example-perplexity-search-api/01-competitors.evidence.json",
+  "inputs": [],
+  "summary": [
+    "3 inferred segments: search and grounding APIs for agents, frontier-model APIs with built-in web search, AI search engines' developer APIs.",
+    "Product is the Perplexity Search API on the Perplexity API Platform; Perplexity docs point new projects to the Agent API, so confirm naming before copy.",
+    "Frontier-model web search lists at $10 to $14 per 1,000 calls plus tokens; search APIs list about $1 to $5 per 1,000.",
+    "Cross-check against AIMultiple (2026-11-10): 5 of 6 names kept, Firecrawl skipped.",
+    "Competitors' visible developer hook is open-source MCP servers (Exa about 5.3k stars, Tavily 2.5k); no Search API-specific SDK seen on Perplexity's GitHub page.",
+    "Shared channels and paid: public data only (RV1, step 3)."
+  ],
+  "key_findings": [
+    {"id": "01-F1", "text": "Sonar was retired on 27 Sep 2026; Perplexity recommends the Agent API for all new projects.", "label": "observed"},
+    {"id": "01-F2", "text": "Tavily claims 3M+ developers and was acquired by Nebius (announced 2026-02-10), keeping its brand.", "label": "observed"},
+    {"id": "01-F3", "text": "Exa raised a $250M Series C on 2026-05-20 and has a 5.3k-star MCP server.", "label": "observed"},
+    {"id": "01-F4", "text": "AIMultiple's independent benchmark ranks Parallel Advanced top at 87.0% answer accuracy; Perplexity's Search API was tested.", "label": "observed"},
+    {"id": "01-F5", "text": "Web search in frontier-model APIs: Anthropic $10 per 1,000 searches, Google $14 after 5,000 free per month.", "label": "observed"},
+    {"id": "01-F6", "text": "Competitors publish alternatives and versus content naming Perplexity's API; Perplexity's own comparison pages were not checked.", "label": "inferred"},
+    {"id": "01-F7", "text": "No Search API-specific SDK or cookbook among the 10 of 63 Perplexity repos visible; the community forum has threads on the retired API.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "competitors_in_shortlist": {"value": 10, "unit": "competitors", "source": "S1", "type": "observed"},
+    "anthropic_web_search_price": {"value": 10, "unit": "USD per 1,000 searches", "source": "S14", "type": "observed"},
+    "gemini_grounding_price": {"value": 14, "unit": "USD per 1,000 searches after 5,000 free per month", "source": "S15", "type": "observed"},
+    "perplexity_search_api_price": {"value": 5, "unit": "USD per 1,000 requests (about)", "source": "S2", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "01-D1", "decision": "Use three inferred segments; Brave sits in AI search engines' APIs, not in search/grounding APIs.", "why": "The inputs file segment list was empty; Brave runs its own index and an Answers endpoint, the closest match to Perplexity's answer-with-citations job.", "based_on": ["S10", "S1"], "alternatives": ["Brave in search and grounding APIs"]},
+    {"id": "01-D2", "decision": "Skip Firecrawl from the shortlist.", "why": "Its primary job is scraping and extraction; the Search endpoint is secondary and the segment is already at a useful size.", "based_on": ["S24", "S1"], "alternatives": []},
+    {"id": "01-D3", "decision": "Rank frontier-model vendors by inferred developer reach, public data only usage.", "why": "No usage figures are public; ranking is a judgment and labelled so.", "based_on": ["S26"], "alternatives": []}
+  ],
+  "data": {
+    "segments": [
+      {"product": "search-api", "segment": "Search and grounding APIs for agents", "description": "Developer APIs returning ranked, cleaned web results or content for an LLM or agent.", "label": "inferred", "competitors": ["Tavily", "Exa", "Parallel"]},
+      {"product": "search-api", "segment": "Frontier-model APIs with built-in web search", "description": "Web search tool inside the model provider's own API, returning cited answers.", "label": "inferred", "competitors": ["OpenAI", "Anthropic", "Google (Gemini API)", "xAI"]},
+      {"product": "search-api", "segment": "AI search engines' developer APIs", "description": "Search engines with their own index or AI answers that sell a search or answer API.", "label": "inferred", "competitors": ["Brave", "You.com", "Kagi"]}
+    ],
+    "competitors": [
+      {"rank": 1, "name": "Tavily", "url": "https://www.tavily.com", "competes_with": "search-api", "segment": "Search and grounding APIs for agents", "why_same_buyer": "Developers wiring live web context into agents; claims 3M+ developers; named first in Perplexity API alternative roundups.", "markets": ["US"], "main_channels": ["Owned", "Community (GitHub)", "Earned"], "peso": {"paid": "unknown", "earned": "Nebius acquisition 2026-02-10", "shared": ["not read (RV1)"], "owned": ["blog", "press room", "community forum"]}, "community": {"github": "tavily-mcp 2.5k stars, tavily-python 1.4k", "huggingface": "none found"}, "positioning": "\"Connect your AI agents to the web\"; AI agents and developers, plus enterprises.", "sources": ["S4", "S5", "S18", "S26"]},
+      {"rank": 2, "name": "Exa", "url": "https://exa.ai", "competes_with": "search-api", "segment": "Search and grounding APIs for agents", "why_same_buyer": "Developers wanting search for agents; claims 900,000+ developers; has a versus-Perplexity page.", "markets": ["US"], "main_channels": ["Owned", "Community (GitHub)", "Earned"], "peso": {"paid": "unknown", "earned": "Series C $250M 2026-05-20", "shared": ["not read (RV1)"], "owned": ["blog", "versus pages"]}, "community": {"github": "exa-mcp-server about 5.3k stars, updated 2026-11-21", "huggingface": "none found"}, "positioning": "\"The world's data for AI agents\"; developers.", "sources": ["S6", "S7", "S19"]},
+      {"rank": 3, "name": "Parallel", "url": "https://parallel.ai", "competes_with": "search-api", "segment": "Search and grounding APIs for agents", "why_same_buyer": "Developers and enterprises buying web search for agents; top answer accuracy in the AIMultiple test.", "markets": ["US"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "Series B $100M April 2026", "shared": ["not read (RV1)"], "owned": ["articles", "benchmarks"]}, "community": {"github": "parallel-cookbook 139 stars; SDKs under 40", "huggingface": "none found"}, "positioning": "\"Web search built for AI scale\"; AI startups and Fortune 500.", "sources": ["S8", "S9", "S1", "S20"]},
+      {"rank": 1, "name": "OpenAI", "url": "https://developers.openai.com/api/docs/guides/tools-web-search", "competes_with": "search-api", "segment": "Frontier-model APIs with built-in web search", "why_same_buyer": "Developers already on OpenAI models add cited web answers without a second vendor; named as a Perplexity API alternative.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not read (RV1)"], "owned": ["docs", "developer forum"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Web search tool answers with inline citations.", "sources": ["S13", "S26"]},
+      {"rank": 2, "name": "Anthropic", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool", "competes_with": "search-api", "segment": "Frontier-model APIs with built-in web search", "why_same_buyer": "Same job inside the Claude API; $10 per 1,000 searches plus tokens.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not read (RV1)"], "owned": ["docs"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Gives Claude direct access to real-time web content with cited sources.", "sources": ["S14", "S26"]},
+      {"rank": 3, "name": "Google (Gemini API)", "url": "https://aistudio.google.com/docs/google-search", "competes_with": "search-api", "segment": "Frontier-model APIs with built-in web search", "why_same_buyer": "Same job inside the Gemini API; 5,000 free queries per month then $14 per 1,000.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not read (RV1)"], "owned": ["docs"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Grounding with Google Search connects Gemini to real-time web content.", "sources": ["S15", "S26"]},
+      {"rank": 4, "name": "xAI", "url": "https://docs.x.ai/docs/guides/tools/search-tools", "competes_with": "search-api", "segment": "Frontier-model APIs with built-in web search", "why_same_buyer": "Same job inside the xAI API; also callable through the OpenAI Responses API format.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["not read (RV1)"], "owned": ["docs"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Web Search tool lets Grok search the web in real time.", "sources": ["S16"]},
+      {"rank": 1, "name": "Brave", "url": "https://brave.com/search/api/", "competes_with": "search-api", "segment": "AI search engines' developer APIs", "why_same_buyer": "Own-index Search, LLM Context and Answers with citations; closest like-for-like to Perplexity's answer-with-citations offer; customers include Together.ai, Snowflake, Mistral AI.", "markets": ["US"], "main_channels": ["Owned", "Community"], "peso": {"paid": "unknown", "earned": "none checked", "shared": ["X @bravesearchapi linked, not read"], "owned": ["API page", "guides", "community forum"]}, "community": {"github": "goggles-quickstart 787 stars; no Search API SDK visible", "huggingface": "none found"}, "positioning": "\"Quality in. Quality out.\"; AI developers and enterprises.", "sources": ["S10", "S21"]},
+      {"rank": 2, "name": "You.com", "url": "https://you.com/apis", "competes_with": "search-api", "segment": "AI search engines' developer APIs", "why_same_buyer": "Web Search API for agents and RAG; $100 free credits; frequent comparison content.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "Series C 2025-09-03, outside 12 months", "shared": ["X and LinkedIn linked, not read"], "owned": ["resources", "comparison articles"]}, "community": {"github": "web-search-api-evals", "huggingface": "none found"}, "positioning": "\"Ground your AI in the live web\"; teams building agents and RAG.", "sources": ["S11", "S12"]},
+      {"rank": 3, "name": "Kagi", "url": "https://kagi.com/api/pricing", "competes_with": "search-api", "segment": "AI search engines' developer APIs", "why_same_buyer": "FastGPT answer-with-sources API for developers; lowest confidence, only pricing and docs seen.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "none checked", "shared": ["not read (RV1)"], "owned": ["API docs"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "FastGPT: answer API with optional web search (docs).", "sources": ["S23"]}
+    ],
+    "brand_note": "None found within Perplexity Search API scope. Consumer-search rivals (OpenAI, Google) were not researched in this run.",
+    "cross_check": {
+      "source": "AIMultiple, Agentic search benchmark (six vendors)",
+      "url": "https://aimultiple.com/agentic-search",
+      "date": "2026-11-10",
+      "names": [
+        {"name": "Brave", "decision": "keep", "reason": "Search API, LLM Context and Answers for AI developers; own evidence on its API page.", "added": false},
+        {"name": "Exa", "decision": "keep", "reason": "Developer search API with 900,000+ developer claim and Series C.", "added": false},
+        {"name": "Parallel", "decision": "keep", "reason": "Agent web search API, Series B, top accuracy in the test.", "added": false},
+        {"name": "Tavily", "decision": "keep", "reason": "Agent web API, acquired by Nebius, 3M+ developer claim.", "added": false},
+        {"name": "Firecrawl", "decision": "skip", "reason": "Primary job is scraping and extraction; search is a secondary endpoint.", "added": false}
+      ]
+    },
+    "also_seen": ["Firecrawl (skip)", "Linkup (HQ and US presence unconfirmed)", "Valyu", "Serper", "SerpApi", "Jina", "OpenRouter (reseller)"],
+    "gaps_openings": [
+      "Competitors give free sign-up credits (Exa $10 per month, You.com $100, Brave $5 to $20 per month); Perplexity's pricing page does not mention any (not observed on that page).",
+      "Competitor developer hook is open-source MCP servers (Exa 5.3k stars, Tavily 2.5k); no Search API-specific SDK or MCP repo seen among 10 of 63 Perplexity repos.",
+      "Alternatives and versus content naming Perplexity's API is published by Exa, Linkup, You.com, Parallel and others; Perplexity's own comparison content not checked.",
+      "Frontier-model web search lists at $10 to $14 per 1,000 plus tokens versus Perplexity Search API about $5 per 1,000.",
+      "Product naming: copy must name the current product, the Perplexity Search API on the Perplexity API Platform; docs now point new projects to the Agent API."
+    ],
+    "more_in_md": true
+  },
+  "gaps": [
+    "From public LinkedIn data. Connect LinkedIn Community Management API for more depth.",
+    "From public X data. Connect X API for more depth.",
+    "From public YouTube data. Connect YouTube Data API v3 for more depth.",
+    "From public Reddit data. Connect Reddit Data API for more depth.",
+    "Paid: ad libraries not read here (step 3).",
+    "HQ not confirmed on a fetched page for Brave, Kagi, Linkup; Parallel HQ sources conflict.",
+    "Hugging Face not fetched for any competitor; search found none.",
+    "Inputs file competitor segments and community channels were empty; segments are inferred."
+  ],
+  "sources": [
+    {"id": "S1", "title": "AIMultiple, agentic search benchmark", "url": "https://aimultiple.com/agentic-search", "published": "2026-11-10", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Perplexity API pricing", "url": "https://docs.perplexity.ai/pricing", "published": null, "accessed": "2026-11-30"},
+    {"id": "S3", "title": "Perplexity docs, Sonar quickstart", "url": "https://docs.perplexity.ai/docs/sonar/quickstart", "published": null, "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Tavily homepage", "url": "https://www.tavily.com", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Nebius newsroom, agreement to acquire Tavily", "url": "https://nebius.com/newsroom/nebius-announces-agreement-to-acquire-tavily-to-add-agentic-search-to-its-ai-cloud-platform", "published": "2026-02-10", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Exa homepage", "url": "https://exa.ai", "published": null, "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Exa, announcing Series C", "url": "https://exa.ai/blog/announcing-series-c", "published": "2026-05-20", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Parallel homepage", "url": "https://parallel.ai", "published": null, "accessed": "2026-11-30"},
+    {"id": "S9", "title": "Parallel, Series B", "url": "https://parallel.ai/ai/blog/series-b", "published": "2026-04", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "Brave Search API", "url": "https://brave.com/search/api/", "published": null, "accessed": "2026-11-30"},
+    {"id": "S11", "title": "You.com Web Search API", "url": "https://you.com/apis", "published": null, "accessed": "2026-11-30"},
+    {"id": "S12", "title": "You.com Series C", "url": "https://you.com/resources/series-c", "published": "2025-09-03", "accessed": "2026-11-30"},
+    {"id": "S13", "title": "OpenAI web search guide", "url": "https://developers.openai.com/api/docs/guides/tools-web-search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Anthropic web search tool docs", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool", "published": null, "accessed": "2026-11-30"},
+    {"id": "S15", "title": "Gemini grounding with Google Search", "url": "https://aistudio.google.com/docs/google-search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S16", "title": "xAI search tools", "url": "https://docs.x.ai/docs/guides/tools/search-tools", "published": null, "accessed": "2026-11-30"},
+    {"id": "S17", "title": "Perplexity on GitHub", "url": "https://github.com/perplexityai", "published": null, "accessed": "2026-11-30"},
+    {"id": "S18", "title": "Tavily on GitHub", "url": "https://github.com/tavily-ai", "published": null, "accessed": "2026-11-30"},
+    {"id": "S19", "title": "Exa on GitHub", "url": "https://github.com/exa-labs", "published": null, "accessed": "2026-11-30"},
+    {"id": "S20", "title": "Parallel on GitHub", "url": "https://github.com/parallel-web", "published": null, "accessed": "2026-11-30"},
+    {"id": "S21", "title": "Brave on GitHub", "url": "https://github.com/brave", "published": null, "accessed": "2026-11-30"},
+    {"id": "S22", "title": "Linkup, Sonar vs Linkup", "url": "https://www.linkup.so/blog/perplexity-sonar-vs-linkup", "published": "2025-06-10", "accessed": "2026-11-30"},
+    {"id": "S23", "title": "Kagi API pricing", "url": "https://kagi.com/api/pricing", "published": null, "accessed": "2026-11-30"},
+    {"id": "S24", "title": "Firecrawl Web Search API", "url": "https://firecrawl.dev/search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S25", "title": "Perplexity community, Sonar tag", "url": "https://community.perplexity.ai/tag/sonar", "published": null, "accessed": "2026-11-30"},
+    {"id": "S26", "title": "cloro, Perplexity API alternatives (third party with products of its own)", "url": "https://cloro.dev/comparisons/perplexity-api-alternatives/", "published": null, "accessed": "2026-11-30"}
+  ]
+}

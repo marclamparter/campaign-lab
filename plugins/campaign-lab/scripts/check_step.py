@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one step's JSON after every agent pass (plain code, standard library only).
 
-Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation
+Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation  (or: checkpoint)
         python3 scripts/check_step.py --hook                  (PostToolUse hook: the tool call on stdin)
 
 The /campaign-lab coordinator runs it after every pass of an agent: the first run, a rework, a resumed
@@ -97,6 +97,85 @@ def offer_trace_problems(run, verify):
             for t in want if t not in done]
 
 
+CHECKS_FROM = (1, 1, 0, 3)  # V23, V33, V36-V38 apply to runs made with plugin 1.1.0-dev.3 or later
+
+
+def version(v):
+    """'1.1.0-dev.3' -> (1, 1, 0, 3); a release '1.1.0' -> (1, 1, 0, inf)."""
+    m = re.match(r"(\d+)\.(\d+)\.(\d+)(?:-dev\.(\d+))?", str(v or ""))
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)) if m.group(4) else float("inf")) if m else (0,)
+
+
+EURO = re.compile(r"€\s?\d|\bEUR\b")
+DOLLAR = re.compile(r"\$\s?\d|\bUSD\b")
+
+
+def fx_problems(step, doc, st):
+    """V23: a step that mixes € and $ needs the run's one dated rate, read from the rate page itself:
+    state.json fx (or, for 04-market which sets it, its own data.fx) with rate, date, a source URL and the quote."""
+    text = json.dumps([doc.get("headline"), doc.get("summary"), doc.get("data")], ensure_ascii=False)
+    if not (EURO.search(text) and DOLLAR.search(text)):
+        return []
+    fx = st.get("fx") or ((doc.get("data") or {}).get("fx") if step == "04-market" else None)
+    if not isinstance(fx, dict):
+        return ["FIX: %s.json mixes € and $ but the run has no exchange rate: set one dated rate (state.json fx, from "
+                "04-market.json data.fx) and convert with it (rules.md, V23)." % step]
+    rate = str(fx.get("rate") or "")
+    if not (rate and fx.get("date") and str(fx.get("source", "")).startswith("http")
+            and rate.replace(".", "") in re.sub(r"[.,\s]", "", str(fx.get("quote") or ""))):
+        return ["FIX: the run's exchange rate needs rate, date, the rate page's URL as source and the rate as the page "
+                "shows it in quote, read from the page itself, not a summary (rules.md, V23)."]
+    return []
+
+
+def new_run_problems(run, step, doc, st):
+    """Checks for runs from CHECKS_FROM on (older runs and the shipped examples keep their shape)."""
+    d, p = doc.get("data") or {}, fx_problems(step, doc, st)
+    if step == "04-market":
+        for i, row in enumerate(d.get("cost_per_mql") or []):
+            if isinstance(row, dict) and not row.get("unit"):
+                p.append("FIX: 04-market.json data.cost_per_mql[%d] (%s) needs 'unit' (per MQL, per lead, per sign-up, "
+                         "per click, as the source says) and 'source_definition' (rules.md, V38)." % (i, row.get("channel")))
+    if step == "06-strategy":
+        big = [c for c in d.get("channels") or [] if re.search(r"google|linkedin", str(c), re.I)]
+        why = d.get("channel_why") if isinstance(d.get("channel_why"), dict) else {}
+        if big and not str(why.get("vs_cheaper") or "").strip():
+            p.append("FIX: 06-strategy.json picks %s: say in channel_why.vs_cheaper why it beats each cheaper channel "
+                     "the research found, with their cost per result (rules.md, V33)." % ", ".join(big))
+    if step == "08-media-plan" and st.get("mode") != "organic":
+        if not isinstance(d.get("learning"), list) or not d["learning"]:
+            p.append("FIX: 08-media-plan.json needs data.learning: each paid channel's learning budget (min_budget, days, "
+                     "source), used in the split (rules.md, V36).")
+        for o in d.get("options") or []:
+            sim = o.get("simulated") if isinstance(o, dict) else None
+            if not (isinstance(sim, dict) and sim.get("p50") is not None):
+                p.append("FIX: 08-media-plan.json option %r needs 'simulated' (P10/P50/P90 and chance under the ceiling "
+                         "from cl-simulate, with and without stop rules) before checkpoint 4 (rules.md, V37)."
+                         % (o.get("id") if isinstance(o, dict) else o))
+    return p
+
+
+def checkpoint_problems(run):
+    """V31: the checkpoint text saved in state.json (each showing's summary) is in plain words: never MISSING,
+    "couldn't be read", "unreadable" or "growth". Run as `cl-check-step <run> checkpoint` before asking."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import wording
+    try:
+        st = json.load(open(os.path.join(run, "state.json"), encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return ["FIX: state.json could not be opened (%s)." % e]
+    out = []
+    for n, cp in sorted((st.get("checkpoints") or {}).items()):
+        for s in (cp or {}).get("showings") or []:
+            for line in s.get("summary") or []:
+                m = wording.CHECKPOINT_BAD.search(str(line))
+                if m:
+                    out.append("FIX: checkpoint %s, showing %s says %r in %r: say the campaign type's name (Lead gen), "
+                               "'From public <source> data. Connect <tool> for more depth.' or 'Not found: …' (rules.md, V31)."
+                               % (n, s.get("n"), m.group(0), line))
+    return out
+
+
 def check(run, step, need_report=False):
     """(problems, warnings) for <run>/<step>.json. need_report: a missing readable report is a problem
     (the coordinator and the dashboard build), not a warning (the write hook, where the report may come next)."""
@@ -139,6 +218,8 @@ def check(run, step, need_report=False):
         if step == "07-verify":
             problems += offer_trace_problems(run, doc["data"])
             problems += constants_problems(doc["data"])
+        if version(st["plugin_version"]) >= CHECKS_FROM:
+            problems += new_run_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:
@@ -186,13 +267,16 @@ def main(argv=None):
     if len(argv) != 2:
         print(__doc__.strip().splitlines()[2])  # the usage line
         return 2
-    problems, warnings = check(argv[0], argv[1], need_report=True)
+    if argv[1] == "checkpoint":
+        problems, warnings = checkpoint_problems(argv[0]), []
+    else:
+        problems, warnings = check(argv[0], argv[1], need_report=True)
     for w in warnings:
         print("warning: " + w)
     if problems:
         print("\n".join(problems))
         return 1
-    print("ok: %s.json" % argv[1])
+    print("ok: %s" % ("checkpoint text" if argv[1] == "checkpoint" else argv[1] + ".json"))
     return 0
 
 

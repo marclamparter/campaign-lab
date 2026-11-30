@@ -1,0 +1,120 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T20:30:00+01:00",
+  "findings": [
+    {"id": "07v-F1",
+     "text": "Gemini claim now matches the cited page: $14 per 1,000 search requests, Gemini 3 and newer, 5,000 free per month shared; tokens not stated.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V3", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V3", "quote": "5,000 free search requests per month", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace table, rows 6 and 7 (fetch summary; the page does not state tokens for Gemini)"},
+    {"id": "07v-F2",
+     "text": "The price basis is 'successful requests' for the Search API (P7). Copy price lines and 06-strategy data.message and data.hook now use it; 06-D2 still drops it.",
+     "label": "observed",
+     "evidence": [
+       {"source": "B1", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07v-F4"],
+     "section": "What changed since round 0"},
+    {"id": "07v-F3",
+     "text": "'Only current, quotable' is removed; pricing sits inside the brand file's current, quotable set.",
+     "label": "observed",
+     "evidence": [
+       {"source": "B1", "quote": "Pricing, docs and tooling are current and quotable", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "What changed since round 0"},
+    {"id": "07v-F4",
+     "text": "Pricing page re-read: Search API $5.00 per 1K requests, charged per successful request; Fast Search $1.00 per 1K; no token billing on the Search API.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V1", "quote": "Search API charges for each successful POST /search request", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V1", "quote": "no token billing", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace table, rows 1, 8, 16"},
+    {"id": "07v-F5",
+     "text": "Migration 'support ended on 27 Sep 2026' is stated by the docs; the brand file notes that sync requests still work.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V5", "quote": "Sonar Chat Completions support ended on September 27, 2026", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Claim trace table, row 28"},
+    {"id": "07v-F6",
+     "text": "The Reddit asset has one CTA now (the 'Sign Up' button). The button list is still unconfirmed.",
+     "label": "observed",
+     "evidence": [
+       {"source": "B3", "quote": "Sign Up", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Rules check, one CTA per asset"},
+    {"id": "07v-F7",
+     "text": "'Model vendors' built-in search' is written for two vendors with a sourced price (Anthropic, Gemini) in 06-strategy message_why, data.gap, 06-F1 and 06-D2; 06-D2 also drops 'successful requests'.",
+     "label": "observed",
+     "evidence": [
+       {"source": "B3", "quote": "a third to a half of model vendors' listed built-in search", "quote_by": "none", "snippet_unverified": false},
+       {"source": "V3", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V2", "quote": "$10 USD per 1,000 searches, plus standard token costs", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07v-F1"],
+     "section": "Claim trace table, rows 47, 52 to 54"},
+    {"id": "07v-F8",
+     "text": "The newsletter primary-ad range ($80-$400) is labelled per MQL in the source, but 04-market and the TLDR AI assumption use it as cost per sign-up.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V12", "quote": "Mid-tier newsletter Primary Ad: $80-$400 per MQL", "quote_by": "editorial", "snippet_unverified": false},
+       {"source": "V12", "quote": "Lead Generation placement (CPL): $25-$150 per lead", "quote_by": "editorial", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Research spot check, row 1"},
+    {"id": "07v-F9",
+     "text": "Ahrefs: AI Overviews cut clicks by 58% for position one (2026-02-04); 38.8% is the position-four figure. 06b-F7 says 38-58% on top results.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V13", "quote": "reduce the organic click-through rate for position one content by 58%", "quote_by": "editorial", "snippet_unverified": false},
+       {"source": "V13", "quote": "position four impact of -38.8%", "quote_by": "editorial", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Research spot check, row 3"},
+    {"id": "07v-F10",
+     "text": "06b-seo.json metas still read '$5 per 1,000 requests' and the guide meta says 'features'; the copy supersedes them (07-D6).",
+     "label": "observed",
+     "evidence": [
+       {"source": "B4", "quote": "$5 per 1,000 requests, pay as you go.", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["07v-F2"],
+     "section": "Gaps"},
+    {"id": "07v-F11",
+     "text": "The OpenAI meta is 152 characters (the copy states 154); the limit is 155, so it passes either way.",
+     "label": "observed",
+     "evidence": [
+       {"source": "B3", "quote": "Perplexity Search API vs OpenAI web search: list prices, setup and API differences, with dated sources.", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Rules check, character limits"},
+    {"id": "07v-F12",
+     "text": "Parallel names Perplexity's search API on the 06-strategy source page, last updated 2026-11-22; the 02-F2 page and its 2026-11-20 date were not opened.",
+     "label": "observed",
+     "evidence": [
+       {"source": "V11", "quote": "Parallel vs. Perplexity", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "V11", "quote": "Last updated November 22, 2026.", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Research spot check, row 2"},
+    {"id": "07v-F13",
+     "text": "TLDR AI audience 'AI & ML Engineers' is listed; the same page shows 1.2M and 1.1M subscribers in two places (not used in copy).",
+     "label": "observed",
+     "evidence": [
+       {"source": "V14", "quote": "AI & ML Engineers", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Research spot check, row 5"}
+  ],
+  "decisions": ["07v-D1", "07v-D2", "07v-D3", "07v-D4", "07v-D5"]
+}

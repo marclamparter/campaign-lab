@@ -1,0 +1,115 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06b-seo",
+  "agent": "seo",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T17:20:00+01:00",
+  "status": "complete",
+  "headline": "14 keywords for 5 pages, titles and metas within limits, 7 backlink targets; rankings capped at top 10 in year one.",
+  "report": "runs/example-perplexity-search-api/06b-seo.md",
+  "evidence": "runs/example-perplexity-search-api/06b-seo.evidence.json",
+  "inputs": ["06-strategy", "04-market", "01-competitors", "02-content", "05-brand"],
+  "summary": [
+    "14 target keywords for the comparison guide (also the paid landing page), three comparison pages and the migration guide, all tagged by intent; 11 come from the 04-market keyword list, 3 are added and labelled inferred.",
+    "No search-volume source is connected: every volume is not found; difficulty is inferred from 04-market.",
+    "Titles (49-58 characters) and meta descriptions (126-152 characters) are written for all 5 pages; only the migration guide uses the retired name, in title, meta and keywords.",
+    "7 backlink targets (3 guest post, 3 PR, 1 listing) with sources; Reddit and Hacker News are included as link targets, X is not.",
+    "Rankings are conservative: no hard comparison term is forecast, top 10 is the year-one ceiling, and the strategy's top-3 targets are flagged as a jump.",
+    "Note: Sonar was retired on 27 Sep 2026."
+  ],
+  "key_findings": [
+    {"id": "06b-F1", "text": "Typed demand for the comparison pages exists: 'tavily vs' completes to exa, brave and perplexity.", "label": "proxy"},
+    {"id": "06b-F2", "text": "No search-volume source is connected, so every keyword volume: public data only.", "label": "observed"},
+    {"id": "06b-F3", "text": "Queries for the retired API name are still typed ('perplexity search api vs sonar').", "label": "proxy"},
+    {"id": "06b-F4", "text": "Parallel, Exa and You.com publish pages naming Perplexity's API; Perplexity has no comparison page of its own.", "label": "observed"},
+    {"id": "06b-F5", "text": "Head-term SERPs ('best search API') are vendor listicles, so those terms are hard.", "label": "inferred"},
+    {"id": "06b-F6", "text": "Perplexity's own migration docs map the retired chat API to the Agent API, so the migration guide must say when the Search API fits.", "label": "observed"},
+    {"id": "06b-F7", "text": "Ahrefs: AI answers cut clicks by 58% at position one and 38.8% at position four: downside scenario for informational terms.", "label": "observed"},
+    {"id": "06b-F8", "text": "DZone accepts non-promotional contributor articles of at least 800 words; Show HN excludes landing pages.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "keywords": {"value": 14, "unit": "keywords", "source": "S1", "type": "observed"},
+    "title_max_chars": {"value": 58, "unit": "characters (limit 60)", "source": "S16", "type": "observed"},
+    "meta_max_chars": {"value": 152, "unit": "characters (limit 155)", "source": "S16", "type": "observed"},
+    "ai_answer_click_loss": {"low": 0.388, "high": 0.58, "unit": "fraction of clicks", "source": "S8", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "06b-D1", "decision": "Use the 04-market keyword list first (11 keywords); add three labelled inferred: 'perplexity vs openai web search' (from 06-strategy), 'openai web search api alternative' and 'migrate from sonar'.", "why": "The user asked for the 04-market list; the OpenAI and migration pages need one keyword each that 04 does not contain.", "based_on": ["S1", "06b-F1"], "alternatives": []},
+    {"id": "06b-D2", "decision": "Cap year-one targets at top 10 and forecast no visits for hard head terms; show strategy's top-3 targets as a flagged jump.", "why": "Playbook 6a: new pages do not go straight into the top 3; head terms are vendor-listicle SERPs and AI answers cut clicks by 58% at position one and 38.8% at position four (Ahrefs).", "based_on": ["06b-F5", "06b-F7"], "alternatives": ["Keep the strategy's top-3 targets"]},
+    {"id": "06b-D3", "decision": "Claims in titles and metas are limited to P2, P7 and P8; competitor prices only with a dated source in the page body.", "why": "Brand file proof rules and the FTC Act note in 06-strategy.", "based_on": ["S16", "S3"], "alternatives": []},
+    {"id": "06b-D4", "decision": "Reddit and Hacker News are listed as link targets (PR); X is not.", "why": "X could not be read (RV1) and no link or listing policy was checked; Show HN excludes landing pages, so the guide goes in as a normal submission.", "based_on": ["06b-F8", "S10"], "alternatives": ["List X as a referral channel"]},
+    {"id": "06b-D5", "decision": "The retired name appears only in the migration guide's title, meta and keywords; everywhere else the product is the Perplexity Search API on the Perplexity API Platform.", "why": "User instruction at checkpoint 1 and for this step; searchers still type the old name.", "based_on": ["06b-F3"], "alternatives": []}
+  ],
+  "data": {
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "keywords": [
+      {"keyword": "best web search api for llm", "intent": "commercial", "page": "guide", "demand": "not found", "difficulty": "hard", "source": "S1"},
+      {"keyword": "search api for ai agents", "intent": "commercial", "page": "guide", "demand": "not found", "difficulty": "hard", "source": "S1"},
+      {"keyword": "cheapest web search api for llm", "intent": "commercial", "page": "guide", "demand": "not found", "difficulty": "hard", "source": "S1"},
+      {"keyword": "search api pricing per 1000 requests", "intent": "commercial", "page": "guide", "demand": "not found", "difficulty": "not found", "source": "S1"},
+      {"keyword": "how to add web search to llm", "intent": "informational", "page": "guide", "demand": "not found", "difficulty": "moderate", "source": "S1"},
+      {"keyword": "tavily vs perplexity", "intent": "commercial", "page": "vs-tavily", "demand": "not found", "difficulty": "moderate", "source": "S1"},
+      {"keyword": "perplexity api vs tavily", "intent": "commercial", "page": "vs-tavily", "demand": "not found", "difficulty": "moderate", "source": "S1"},
+      {"keyword": "exa vs perplexity api", "intent": "commercial", "page": "vs-exa", "demand": "not found", "difficulty": "not found", "source": "S1"},
+      {"keyword": "perplexity vs openai web search", "intent": "commercial", "page": "vs-openai-web-search", "demand": "not found", "difficulty": "not found", "source": "S3"},
+      {"keyword": "openai web search api alternative", "intent": "commercial", "page": "vs-openai-web-search", "demand": "not found", "difficulty": "not found", "source": "S3"},
+      {"keyword": "perplexity search api vs sonar", "intent": "commercial", "page": "migration", "demand": "not found", "difficulty": "easy", "source": "S1"},
+      {"keyword": "perplexity sonar api", "intent": "commercial", "page": "migration", "demand": "not found", "difficulty": "moderate", "source": "S1"},
+      {"keyword": "migrate from sonar", "intent": "informational", "page": "migration", "demand": "not found", "difficulty": "not found", "source": "S4"},
+      {"keyword": "perplexity api pricing", "intent": "commercial", "page": "guide (supporting; existing docs page owns it)", "demand": "not found", "difficulty": "easy", "source": "S1"}
+    ],
+    "page_titles": [
+      {"page": "guide", "main": "Perplexity Search API vs Tavily, Exa and OpenAI Web Search", "second": null, "chars": 58},
+      {"page": "vs-tavily", "main": "Perplexity Search API vs Tavily: Price and Setup Compared", "second": null, "chars": 57},
+      {"page": "vs-exa", "main": "Perplexity Search API vs Exa: Price and Setup Compared", "second": null, "chars": 54},
+      {"page": "vs-openai-web-search", "main": "Perplexity Search API vs OpenAI Web Search: Compared", "second": null, "chars": 52},
+      {"page": "migration", "main": "Migrating from Sonar to the Perplexity Search API", "second": null, "chars": 49}
+    ],
+    "meta_descriptions": [
+      {"page": "guide", "main": "Compare list prices and setup of the Perplexity Search API with Tavily, Exa and OpenAI web search. $5 per 1,000 successful requests, pay as you go.", "second": null, "chars": 147},
+      {"page": "vs-tavily", "main": "Perplexity Search API vs Tavily: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go.", "second": null, "chars": 141},
+      {"page": "vs-exa", "main": "Perplexity Search API vs Exa: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go.", "second": null, "chars": 138},
+      {"page": "vs-openai-web-search", "main": "Perplexity Search API vs OpenAI web search: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go.", "second": null, "chars": 152},
+      {"page": "migration", "main": "Moving off Sonar? See how requests change, what replaces it on the Perplexity API Platform and what to test before you switch.", "second": null, "chars": 126}
+    ],
+    "backlinks": [
+      {"site": "geekflare.com", "why": "Independent developer-guide publisher with an '8 Best Web Search APIs for AI Agents and LLMs (2026 Guide)'; same buyer and head term. Authority: public data only.", "how": "PR", "target_page": "guide", "source": "S12"},
+      {"site": "dev.to (DEV Community)", "why": "Hosts the comparison posts developers read ('Exa vs Tavily vs Serper vs Brave', 2026-03-30; 'Perplexity Sonar alternatives for developers 2026').", "how": "guest post", "target_page": "migration", "source": "S13"},
+      {"site": "dzone.com", "why": "Developer publication with an open contributor programme; non-promotional articles of 800+ words only.", "how": "guest post", "target_page": "guide", "source": "S9"},
+      {"site": "infoq.com", "why": "Has an Agents topic and a 'Write for InfoQ' route; terms not read, low confidence.", "how": "guest post", "target_page": "guide", "source": "S14"},
+      {"site": "github.com/deeefox/awesome-agent-search", "why": "Curated list on bringing web search into coding agents; cheap link from the buyers' own tooling.", "how": "listing", "target_page": "guide", "source": "S11"},
+      {"site": "news.ycombinator.com", "why": "Developers' comparison threads; one normal submission of the guide with its dated price table (Show HN excludes landing pages).", "how": "PR", "target_page": "guide", "source": "S10"},
+      {"site": "reddit.com (developer and AI subreddits)", "why": "Buyers type 'best web search api for llm reddit'; subreddits and link rules not read (RV1), manual check.", "how": "PR", "target_page": "guide", "source": "S2"}
+    ],
+    "position_targets": {"hard_terms": "no forecast; leading indicator only (top 20 by month 9)", "moderate_terms": "top 10 by month 9", "easy_terms": "top 5 by month 9", "flag": "06-strategy targets position 3 for 'perplexity search api vs sonar' and 5 for the vs-Tavily and vs-Exa terms from no ranking: a jump; show results without it", "downside_click_loss": {"low": 0.388, "high": 0.58, "source": "S8"}}
+  },
+  "gaps": [
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth: all volumes and 4 difficulties: public data only.",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "From public benchmark data. Connect HubSpot API for more depth.",
+    "Reddit, X and Hacker News not read (RV1): subreddit names and rules are a manual check.",
+    "Three keywords are not in the 04-market list or the autocomplete: 'openai web search api alternative', 'migrate from sonar', 'perplexity vs openai web search' (inferred).",
+    "Perplexity's migration docs recommend the Agent API; the guide must say when the Search API fits (06b-F6)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "earlier step 04-market.md, Keywords section", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Google autocomplete queries (US, en), via 04-market", "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=web+search+api+for+llm", "published": "live", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "earlier step 06-strategy.json (organic keywords, to_confirm)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Perplexity docs, Migrate from Sonar overview (search snippet)", "url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Perplexity docs, Pricing", "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md", "published": null, "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Firecrawl, Best Search Tools for AI Agents in 2026 (vendor listicle, via 04-market)", "url": "https://www.firecrawl.dev/blog/best-search-tools-for-agents.md", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "earlier step 02-content.json (alternatives_content)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Ahrefs, AI Overviews Reduce Clicks by 58%", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-30"},
+    {"id": "S9", "title": "DZone, submission guidelines (search snippet)", "url": "https://dzone.com/pages/submission-guidelines", "published": null, "accessed": "2026-11-30"},
+    {"id": "S10", "title": "Hacker News, Show HN guidelines (search snippet)", "url": "https://news.ycombinator.com/showhn.html", "published": null, "accessed": "2026-11-30"},
+    {"id": "S11", "title": "awesome-agent-search on awesome.ecosyste.ms (search snippet)", "url": "https://awesome.ecosyste.ms/projects/github.com%2Fdeeefox%2Fawesome-agent-search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S12", "title": "Geekflare, 8 Best Web Search APIs for AI Agents and LLMs (search result)", "url": "https://geekflare.com/guides/best-search-apis-ai-agents-llms/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S13", "title": "DEV Community, Exa vs Tavily vs Serper vs Brave Search for AI agents", "url": "https://dev.to/supertrained/exa-vs-tavily-vs-serper-vs-brave-search-for-ai-agents-an-score-comparison-2l1g", "published": "2026-03-30", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "InfoQ, Agents topic (search result)", "url": "https://www.infoq.com/Agents/minibooks", "published": null, "accessed": "2026-11-30"},
+    {"id": "S15", "title": "Valyu on dev.to, Perplexity Sonar alternatives for developers 2026", "url": "https://dev.to/valyuai/perplexity-sonar-alternatives-for-developers-2026-8j3", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S16", "title": "earlier file companies/perplexity/brand.md (proof points P2, P7, P8, P18)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
+  ]
+}

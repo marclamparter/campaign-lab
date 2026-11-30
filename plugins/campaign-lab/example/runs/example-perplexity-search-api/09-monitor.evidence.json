@@ -1,0 +1,30 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "09-monitor",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T23:30:00+01:00",
+  "findings": [
+    {"id": "09-F1", "text": "Chosen tldr-weighted play-out: cost per MQL €321 / €882 / €2,500 (P10 / P50 / P90); 19 MQLs at P50; under the €1,333 ceiling in 67% of runs.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F1"], "section": "Summary"},
+    {"id": "09-F2", "text": "The Reddit pause (cost per sign-up above €150 for 3 days from day 14) fires in 68% of runs, on day 16 at P50 and day 19 at P90.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F2"], "section": "Stop rules"},
+    {"id": "09-F3", "text": "TLDR AI needs 47,741 impressions per variant (CTR, 20% lift); reached in every run; a CTR winner is called on day 7 in 61% of runs and by day 56 in 84%.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "A/B"},
+    {"id": "09-F4", "text": "Reddit needs 61,353 impressions per variant (CTR); reached in 74% of runs; a winner is called in 46% of runs (16% by day 7).", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "A/B"},
+    {"id": "09-F5", "text": "Fatigue: TLDR AI CTR multiplier below 0.85 on day 30 in all runs (ends 0.78); Reddit below 0.85 on day 20 in all runs (ends 0.70).", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "Fatigue"},
+    {"id": "09-F6", "text": "Modelling gap: the simulator spends the €2,000 reserve in TLDR AI from day 1; the plan holds it to day 28 and releases it on the gate.", "label": "inferred",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F6", "08m-D4"], "section": "Gaps"},
+    {"id": "09-F7", "text": "Organic O-plan (12 months): total cost €41,432 at P50 (€39,833–€43,187); 9.7 h a week against 10 h capacity (over capacity in 20% of runs). Visits and MQLs zero: not simulated.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": null, "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F5"], "section": "Organic"}
+  ],
+  "decisions": ["09-D1", "09-D2", "09-D3"]
+}

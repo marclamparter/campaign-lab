@@ -1,6 +1,6 @@
 """Fix L1: text never overlaps, and W2: the page never shows MISSING, unread or not measured.
 
-A generic check over every visible text box (every pair), both examples, every width from 360 to 1920 px in
+A generic check over every visible text box (every pair), every example, every width from 360 to 1920 px in
 40 px steps, with each pop-up open in turn (dashboard/v7-publish/collide.py, headless Chrome). A control page with
 two text boxes drawn on top of each other and the word MISSING must fail, so the probe is known to see both.
 Skipped without Chrome.
@@ -29,7 +29,7 @@ class TextCollisions(unittest.TestCase):
         cls.runs = collide.runs(open(cls.preview, encoding="utf-8").read())
 
     def test_L1_W2_no_text_overlaps_and_no_forbidden_words(self):
-        self.assertEqual(len(self.runs), 2)
+        self.assertEqual(len(self.runs), 3)  # V22: three examples
         self.assertEqual(len(collide.WIDTHS), 40)
         self.assertEqual((collide.WIDTHS[0], collide.WIDTHS[-1]), (360, 1920))
         fails = [m for r in self.runs for m in collide.check(self.preview, r)]
