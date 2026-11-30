@@ -1,0 +1,199 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06-strategy",
+  "agent": "strategist",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T19:30:00+01:00",
+  "status": "complete",
+  "headline": "Lead gen: free-tier cost guide via AI newsletters €12k + native dev ads €6k + €2k reserve, 56 days, US AI engineers; Reddit dropped.",
+  "report": "runs/example-perplexity-search-api/06-strategy.md",
+  "evidence": "runs/example-perplexity-search-api/06-strategy.evidence.json",
+  "inputs": ["01-competitors", "02-content", "03-ads", "04-market", "05-brand"],
+  "summary": [
+    "Lead gen for the Perplexity Search API: US AI engineers who add web search to agents; lead = API sign-up with a key, MQL = a sign-up that buys credits.",
+    "Free allowance first (bolder-1, taken at checkpoint 2): Anthropic web search lists at $10 per 1,000 searches plus tokens, Gemini $14 per 1,000 after 5,000 free a month (€9.18-€12.85); Perplexity is $5 per 1,000, or $1 with Fast Search, page fetch $1 per 1,000 URLs, one key. The frontier-model segment neither advertises nor compares prices (03-F2, 02 content gap).",
+    "Paid, 56 days from 2027-02-01: AI newsletters €12,000 (TLDR AI plus one more AI newsletter, 2-4 sends) + native developer networks €6,000 + €2,000 day-28 reserve. Reddit ads dropped: $150-$800 per sign-up is above the $44-$116 (€40-€107) the ceiling allows and €7,000 cannot fund its learning (04-F2, 04-F5).",
+    "Organic, 12 months: ungated guide 'What web search for agents costs after the free tier' (to create) plus 2 SEO articles a month, backlinks and disclosed community replies on Reddit and Hacker News; 10 h/week at €75/h (defaults, inputs §8 not found).",
+    "Judged on cost per sign-up first (gate €67, outer limit €107); cost per MQL against the €1,333 ceiling as a low-confidence range: rough estimate 130-652 sign-ups and 4-52 MQLs, about €837-€1,524 per MQL depending on the midpoint (not simulated; recomputed, 06-D14).",
+    "Budget flag raised: €20,000 is small for Perplexity and next to Tavily (60 Google ads), Exa (37) and well-funded rivals; it funds a test floor in two channels, not visibility."
+  ],
+  "key_findings": [
+    {"id": "06-F1", "text": "Only newsletters ($25-$150, €23-€138 per sign-up), native developer networks ($50-$150, €46-€138) and in-IDE ($18-$29, €17-€27) have a low end under the €40-€107 per sign-up the €1,333 ceiling allows; Reddit, X and Google do not.", "label": "inferred"},
+    {"id": "06-F2", "text": "Reddit at €7,000 buys about 10-51 sign-ups in 56 days against a 50+ conversions a week learning need, so paid Reddit cannot leave learning on this budget.", "label": "inferred"},
+    {"id": "06-F3", "text": "Frontier-model web search lists at $10 per 1,000 plus tokens (Anthropic) to $14 per 1,000 after 5,000 free a month (Gemini, no token charge); platform.openai.com ran 0 Google ads in 90 days (03-F2); this run's content and ads research (02, 03) found no page comparing built-in model search with a dedicated search API on cost per 1,000.", "label": "inferred"},
+    {"id": "06-F4", "text": "Against search APIs price does not separate Perplexity: Parallel matches $1 and $5, Exa Lite is $4, and HN developers call $5 per 1K 'closer to average'.", "label": "inferred"},
+    {"id": "06-F5", "text": "TLDR AI's price is unpublished and one secondary source says 'up to $18,000'; a single send could take most of the paid budget, so newsletter sends are bought one at a time against a rate card.", "label": "inferred"},
+    {"id": "06-F6", "text": "Rough, not simulated: €18,000 across newsletters and native networks gives about 130-652 sign-ups and 4-52 MQLs; at 5.5% and EUR/USD 1.0894, about €837-€1,524 per MQL depending on the midpoint (€1,133 at the geometric-mean costs €56.21 and €79.50), so the €1,333 ceiling is not assured.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "paid_budget": {"value": 20000, "unit": "EUR media (fixed, Setup)", "source": "state.json setup.budget", "type": "observed"},
+    "newsletters_budget": {"value": 12000, "unit": "EUR, 2-4 sends", "source": "06-D4", "type": "assumption"},
+    "native_budget": {"value": 6000, "unit": "EUR over 56 days", "source": "06-D4", "type": "assumption"},
+    "reserve": {"value": 2000, "unit": "EUR released day 28", "source": "06-D4", "type": "assumption"},
+    "max_cost_per_signup": {"low": 40, "high": 107, "unit": "EUR per sign-up (ceiling x 3-8%)", "source": "04-F2", "type": "inferred"},
+    "signups_estimate": {"low": 130, "high": 652, "unit": "sign-ups, rough, not simulated", "source": "06-F6", "type": "inferred"},
+    "mqls_estimate": {"low": 4, "high": 52, "unit": "MQLs at 3-8%, rough, not simulated", "source": "06-F6", "type": "inferred"},
+    "organic_hours_per_week": {"value": 10, "unit": "hours (default)", "source": "06-D8", "type": "assumption"}
+  },
+  "decisions": [
+    {"id": "06-D1", "decision": "Goal Lead gen (growth, demand capture); audience US developers and AI engineers building agents and LLM apps; buying role: the AI engineer who picks the search API and creates the key.", "why": "Setup fixed Lead gen; the lead event is a sign-up that engineer makes, and Perplexity's docs speak to this role.", "based_on": ["05-F6", "04-market buyer_language"], "alternatives": ["Engineering lead via Talk to sales: does not produce the sign-up lead event"]},
+    {"id": "06-D2", "decision": "Position against frontier-model APIs with built-in web search (OpenAI, Anthropic, Google (Gemini API), xAI).", "why": "There Perplexity's price is a clear difference ($5 per 1,000 vs Anthropic $10 plus tokens and Gemini $14 after 5,000 free a month) and the segment buys no ads and publishes no comparisons; against search APIs price does not separate it.", "based_on": ["06-F3", "06-F4", "03-F2", "01-F3", "01-F4"], "alternatives": ["Search and grounding APIs (Tavily, Exa, Parallel, AWS): Tavily and Exa buy Google ads and HN buyers rank them first"]},
+    {"id": "06-D3", "decision": "Message on price and simplicity, never benchmarks.", "why": "P4, P5 and P19 are dated against the retired API; P12, P15 and P20 unclear; price, pay-as-you-go and one-key claims are current.", "based_on": ["P7", "P23", "P8", "P2", "05-D2"], "alternatives": ["Accuracy-led message: no current independent proof"]},
+    {"id": "06-D4", "decision": "Paid mix: AI newsletters €12,000 (TLDR AI first, plus The Rundown AI or The Neuron) + native developer networks €6,000 + €2,000 reserve on day 28; no Reddit, X, Google or LinkedIn ads.", "why": "The two channels whose cost per sign-up can sit under €107 and that need no platform learning budget; each can reach 30 sign-ups at its mid cost.", "based_on": ["06-F1", "06-F2", "04-F3", "04-F5", "06-F5"], "alternatives": ["Newsletters only", "Newsletters + Reddit (last run)", "Newsletters + in-IDE", "Newsletters + LinkedIn"]},
+    {"id": "06-D5", "decision": "Duration 56 days, 2027-02-01 to 2027-03-28, plus a 30-day credit-purchase read to 2027-04-27; organic 12 months.", "why": "Four newsletter sends two weeks apart each need a 7-day read, the first before the day-28 review; native needs about four weeks per read; HumanX and GTC fall inside; credit purchases lag sign-ups.", "based_on": ["04-F9", "04-D2", "04-market calendar"], "alternatives": ["28 days: one newsletter read, no MQL signal", "90 days: native daily budget thins to about €67"]},
+    {"id": "06-D6", "decision": "Judge on cost per sign-up first: gate €67 (ceiling x 5%), outer limit €107 (ceiling x 8%); cost per MQL against €1,333 as a low-confidence range.", "why": "User at checkpoint 1; the ceiling converted with the 3-8% proxy rate and one FX rate.", "based_on": ["04-F2", "04-F1"], "alternatives": []},
+    {"id": "06-D7", "decision": "Offer: ungated guide 'What web search for agents costs after the free tier' (to create): each option's free allowance where it has one, and its price per 1,000 after it, sourced and dated, plus Perplexity's one-key total (search $5 or $1 Fast Search, page fetch $1 per 1,000 URLs), leading to 'Get your API key'.", "why": "No neutral price comparison exists (02 content gaps) and one Hacker News commenter named rivals' free monthly searches (06a-F2); user chose ungated last run and the API sign-up is the only form that counts. Replaces the list-price-only guide (06-D11).", "based_on": ["06a-F2", "02-content content_gaps", "01-competitors gaps_openings", "ideas.md line 15"], "alternatives": ["List-price-only guide (superseded at checkpoint 2)", "Quickstart as the landing page", "Gated guide (blocker stands)"]},
+    {"id": "06-D8", "decision": "Organic defaults: €75/h, 10 h/week, €300/month tools; company blog and docs plus one developer-relations engineer replying on Reddit and Hacker News with disclosed affiliation; no LinkedIn posting.", "why": "Inputs §8 not found; LinkedIn posting blocker (who can post) still stands in the idea bank.", "based_on": ["inputs §8", "ideas.md line 9"], "alternatives": []},
+    {"id": "06-D9", "decision": "Reserve €2,000 on day 28: an in-IDE probe if the first TLDR AI send has been read, else to the channel under €67 per sign-up (never above €107), else kept.", "why": "Idea bank: in-IDE ads 'as a small probe after TLDR AI is read'; the day-28 review is when that condition can first hold.", "based_on": ["ideas.md line 12", "04-market channels"], "alternatives": ["Reserve to newsletters only"]},
+    {"id": "06-D10", "decision": "Raise budget_flag: small.", "why": "Perplexity is a large company and rivals are active and funded (Tavily 60, Exa 37 Google ads; Exa Series C $250M); €20,000 reaches a test floor in two channels but no channel reaches 30 MQLs.", "based_on": ["03-F1", "01-competitors", "06-F6"], "alternatives": []},
+    {"id": "06-D11", "decision": "Checkpoint 2: the plan becomes the challenger's option bolder-1 'Free allowance first'. Offer becomes the free-tier cost guide, main hook the challenger's ('Past the free tier...'); message, A/B hook B, message_why, risks and to_confirm follow. Channels, split, timing and stop rules unchanged.", "why": "User at checkpoint 2: 'Take bolder 1'. Hook A led on $5 per 1,000, a price buyers call 'closer to average' and Parallel matches (06a-F1); offer and hooks ignored free monthly allowances (06a-F2).", "based_on": ["06a-F1", "06a-F2", "06a-challenge options[0]", "checkpoint 2"], "alternatives": ["Keep the $5 hook and list-price guide (contradicted by 06a-F1, 06a-F2)"]},
+    {"id": "06-D12", "decision": "Verifier round 1: message and hook say 'Anthropic $10 per 1,000 searches plus tokens; Gemini $14 per 1,000 after 5,000 free a month' and show Perplexity as '$5 per 1,000, or $1 with Fast Search'; 'past the free tier' dropped for built-in search. Same wording in summary, 06-F3, 06-D2, gap and A/B hook A.", "why": "07v-F32: Gemini's docs state a per-request price with no token charge; 'plus tokens' is Anthropic only. 07v-F28: Anthropic lists no free tier, and the $1 Fast tier needs the $5 standard beside it for a like-for-like comparison (FTC Act).", "based_on": ["07v-F32", "07v-F28", "07v-D1"], "alternatives": ["Keep '$10-$14 plus tokens' (fails 07v-F32)"]},
+    {"id": "06-D13", "decision": "Verifier round 1: message_why now says 'One Hacker News commenter (2026-11-14) called $5 per 1K closer to average; another named rivals' free monthly searches.' The 'buyers compare allowances first' generalisation is also removed from 06-D7 and the A/B why_b.", "why": "07v-F31: the claim rests on two Hacker News comments and does not show buyers in general compare allowances first.", "based_on": ["07v-F31"], "alternatives": []},
+    {"id": "06-D14", "decision": "Verifier round 1: 06-F6 recomputed; '€1,125 per MQL at mid values' replaced by €837-€1,524 per MQL with the arithmetic shown.", "why": "07-verify gaps: the €1,125 did not reproduce. At 5.5% and EUR/USD 1.0894: sign-up-range midpoints 304.5 + 86.5 = 391 sign-ups, 21.5 MQLs, €837; arithmetic-mean costs $87.50 = €80.32 and $100 = €91.79 give 149.4 + 65.4 = 214.8 sign-ups, 11.8 MQLs, €1,524; the geometric-mean costs used before (√(25×150) = $61.24 = €56.21, √(50×150) = $86.60 = €79.50) give 213.5 + 75.5 = 289.0 sign-ups, 15.9 MQLs, €1,133 (the old €1,125 rounded MQLs to 16). The ceiling holds at two of three midpoints, not all.", "based_on": ["07-verify gaps[3]", "04-F1", "04-F2", "06-D4"], "alternatives": ["Keep one mid value (hides that the arithmetic-mean case is above €1,333)"]},
+    {"id": "06-D15", "decision": "Verifier round 2: message, offer and 06-D7 now say 'the guide shows each option's free allowance where it has one, and its price per 1,000 after it, sourced and dated'. 06-F3 and the gap now say 'this run's content and ads research (02, 03) found no page or ad comparing built-in model search with a dedicated search API on cost' instead of 'nobody compares'. Offer stays ungated.", "why": "07-verify.json remaining fail: 'each of eight options' free allowance' implied all eight have one, but Perplexity (P9, amount not published) and Anthropic list none. 'Nobody compares' claimed more than 02 and 03 checked. Checkpoint 3: approve, ungated.", "based_on": ["07-verify.json (remaining fail on data.message, data.offer)", "P9", "07v-F28", "checkpoint 3"], "alternatives": ["List only the options that have a free allowance (drops Perplexity's own row)"]},
+    {"id": "06-D16", "decision": "Verifier round 2 (07v-F79): 06-F3 and the gap now say 'platform.openai.com ran 0 Google ads in 90 days (03-F2)'; the unsourced claim that the Anthropic and Gemini developer domains ran 0 ads and publish docs only is dropped. 'found no page or ad comparing' is now 'found no page comparing'.", "why": "07-verify.json round 2 fail: 03-ads read only platform.openai.com (0 ads) among the frontier-model domains; no run file reads the Anthropic or Gemini domains. 03 read ad counts, not ad text, so 'or ad' was unknown; 02's content scan supports 'no page compares'.", "based_on": ["07-verify.json round 2", "07v-F79", "03-F2", "02 content gap"], "alternatives": ["Read the Anthropic and Gemini developer domains in the ads library (new research, out of scope for this fix)"]}
+  ],
+  "data": {
+    "product": "search-api",
+    "positioning_used": {"positioning": "For developers who need current, cited web answers in their product or agent: one API key that searches the web, reads pages and reasons over them.", "usp": "One key and one bill for search, page fetch and model calls; Search API $5 per 1,000 successful requests, $1 with Fast Search, pay as you go (benchmark half of the USP is dated and not used).", "proof_strength": "mixed", "source": "companies/perplexity/brand.md#search-api"},
+    "goal": "growth",
+    "goal_label": "Lead gen",
+    "audience": {"industry": "Software and AI product teams building agents or LLM apps (not targeted by industry)", "company_size": "Not targeted (newsletter and contextual reach); assumption: startups to mid-size product teams", "countries": ["US"], "role": "AI engineer / developer who picks the search API and creates the key"},
+    "message": "Free monthly search allowances run out once an agent is in real use; past them, a model vendor's built-in web search lists at Anthropic $10 per 1,000 searches plus tokens; Gemini $14 per 1,000 after 5,000 free a month. The Perplexity Search API is $5 per 1,000, or $1 with Fast Search, and page fetch $1 per 1,000 URLs, pay as you go, search and page fetch on one key; the guide shows each option's free allowance where it has one, and its price per 1,000 after it, sourced and dated.",
+    "proof_points": ["P7", "P23", "P24", "P8", "P2", "P16", "P13", "P14"],
+    "channel": "Paid: AI newsletter sponsorships (TLDR AI first, plus The Rundown AI or The Neuron) and native developer ad networks (daily.dev, EthicalAds or Carbon; the media planner picks), both to the comparison guide; organic: guide and SEO articles with backlinks, disclosed community replies on Reddit and Hacker News",
+    "format": "Newsletter primary or secondary slots; native text-and-image units on developer sites; SEO guide and articles; community replies",
+    "channels": ["TLDR AI", "Native developer networks", "SEO", "Reddit", "Hacker News"],
+    "formats": ["Newsletter sponsorships", "Native ads", "Articles", "Community replies"],
+    "channel_mix": {"pick": "AI newsletters €12,000 + native developer networks €6,000 + €2,000 day-28 reserve (paid); guide, SEO articles, backlinks, Reddit and Hacker News replies (organic)", "why": "Both paid channels have a cost per sign-up whose low half sits under €107 and are bought flat or by CPM with no platform learning phase recorded; each reaches 30 sign-ups at its mid cost (newsletters €12,000 / €56 = about 214; native €6,000 / €80 = about 75).", "weighed": [
+      {"mix": "Newsletters only (€18,000)", "why_not": "One unpublished rate card carries the whole test; if TLDR AI quotes near the 'up to $18,000' figure there is no second read."},
+      {"mix": "Newsletters + Reddit (€11k / €7k, last run)", "why_not": "Reddit $150-$800 (€138-€734) per sign-up is above the €107 limit; €7,000 buys 10-51 sign-ups against a 50+ a week learning need (04-F5)."},
+      {"mix": "Newsletters + in-IDE from day 1", "why_not": "Single-vendor data; idea bank says probe only after TLDR AI is read: kept as the day-28 reserve option."},
+      {"mix": "Newsletters + LinkedIn", "why_not": "LinkedIn needs about $4,000 (€3,672) a month and 50 conversions to learn; at $80-$200 per lead two months take most of the budget."}
+    ]},
+    "hook": "Anthropic $10 per 1,000 searches plus tokens; Gemini $14 per 1,000 after 5,000 free a month. Perplexity: $5 per 1,000, or $1 with Fast Search, one key.",
+    "cta": "Get your API key",
+    "offer": "To create, ungated: guide 'What web search for agents costs after the free tier' (Perplexity, OpenAI, Anthropic, Gemini API, Tavily, Exa, Parallel, AWS AgentCore): each option's free allowance where it has one, and its price per 1,000 after it, sourced and dated, plus Perplexity's one-key total (search $5 per 1,000, or $1 with Fast Search; page fetch $1 per 1,000 URLs), leading to 'Get your API key' (create key, buy credits, first call). Existing behind it: API Console sign-up, Quickstart, cookbook, Python SDK. No sign-up credit amount stated and no 'cheapest' claim (P9; Parallel matches $1, 01-F3).",
+    "offer_status": "to create",
+    "timing": {"start": "2027-02-01", "days": 56, "why": "Newsletter sends weeks of 2027-02-08, 2027-02-22, 2027-03-08 (HumanX) and 2027-03-22, each read after 7 days; none in the week of Washington's Birthday (2027-02-15); native runs continuously with the day-28 review on 2027-02-28; end 2027-03-28; credit purchases read to 2027-04-27. Guide live 2027-01-25; organic 2027-02-01 to 2028-01-31."},
+    "gap": "Frontier-model APIs list built-in web search at $10 per 1,000 plus tokens (Anthropic) or $14 per 1,000 after 5,000 free a month (Gemini); platform.openai.com ran 0 Google ads in 90 days (03-F2); this run's content and ads research (02, 03) found no page comparing built-in model search with a dedicated search API on cost, while Perplexity's own ads sell consumer products, not the API.",
+    "competitor_segment": {"segment": "Frontier-model APIs with built-in web search", "competitors": ["OpenAI", "Anthropic", "Google (Gemini API)", "xAI"], "based_on": ["03-F2", "02-F6", "01-competitors segments"]},
+    "success": [
+      {"metric": "leads (API sign-ups with a key)", "target": {"low": 170, "high": 450}},
+      {"metric": "cost per lead (EUR)", "target": {"low": 40, "high": 107}},
+      {"metric": "MQLs (sign-ups that buy credits, read to 2027-04-27)", "target": {"low": 14, "high": 36}},
+      {"metric": "cost per MQL (EUR, low confidence)", "target": {"low": 500, "high": 1333}}
+    ],
+    "stop_rules": [
+      {"rule": "Do not book the next newsletter send", "threshold": "previous send above €107 per sign-up, measured 7 days after send"},
+      {"rule": "Pause a native network or placement", "threshold": "7-day rolling cost per sign-up above €107 after €1,500 spent, or €500 spent and 0 sign-ups"},
+      {"rule": "Native frequency cap", "threshold": "max 3 impressions per user per week (default)"},
+      {"rule": "Day-28 review: release the €2,000 reserve to an in-IDE probe (if the first TLDR AI send is read) or the channel under €67 per sign-up, never above €107; budget changes at most 30% at a time; no changes 2027-02-13 to 2027-02-16", "threshold": "€67 per sign-up (outer limit €107)"},
+      {"rule": "No scale after the test", "threshold": "cost per MQL above €1,333 or sign-up-to-credit-purchase below 3% at the 2027-04-27 read"}
+    ],
+    "ab_test": {"variable": "hook", "metric": "cost per sign-up (guardrail: sign-up-to-credit-purchase rate)", "a": "Anthropic $10 per 1,000 searches plus tokens; Gemini $14 per 1,000 after 5,000 free a month. Perplexity: $5 per 1,000, or $1 with Fast Search, one key.", "b": "Free search tiers run out. See what web search for agents costs after them: eight options, sourced and dated.", "why_b": "A leads on Perplexity's price against built-in model search; B leads on free allowances, which one Hacker News commenter raised (06a-F2), and the neutral guide, with no Perplexity price. The read shows whether a price claim or the comparison itself drives cheaper sign-ups, and tells organic which angle to write more of. The old $5 hooks are dropped (06a-F1).", "where": "alternate newsletter sends and paired native units"},
+    "target_cost_per_mql": {"low": 500, "high": 1333, "currency": "EUR", "source": "companies/perplexity/inputs.md §2 (€1,333 max, Setup)", "status": "assumption"},
+    "assumptions": [
+      {"name": "lead_to_mql", "value": {"low": 0.03, "high": 0.08}, "source": "04-market S15 (free-to-paid proxy)"},
+      {"name": "fx_eur_usd", "value": {"low": 1.0894, "high": 1.0894}, "source": "04-F1 (ECB 2026-11-30)"},
+      {"name": "cost_per_signup_newsletter_eur", "value": {"low": 23, "high": 138}, "source": "04-market S14 ($25-$150)"},
+      {"name": "cost_per_lead_native_eur", "value": {"low": 46, "high": 138}, "source": "04-market S13 ($50-$150)"},
+      {"name": "cost_per_signup_in_ide_eur", "value": {"low": 17, "high": 27}, "source": "04-market S13 ($18-$29, single vendor)"},
+      {"name": "hourly_rate_eur", "value": {"low": 75, "high": 75}, "source": "assumption"},
+      {"name": "paid_team_hours_per_week", "value": {"low": 3, "high": 5}, "source": "assumption"}
+    ],
+    "budget_flag": {"small": true, "why": "Perplexity is a large company and the search-API rivals are active and funded (Tavily 60 and Exa 37 Google ads in 90 days; Exa Series C $250M, Parallel Series B $100M); €20,000 over 56 days funds a 30-sign-up floor in two channels but reaches no 30-MQL floor and buys no visibility next to them.", "based_on": ["03-F1", "01-competitors", "06-F6"]},
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "alternative": "Newsletters €14,000 + in-IDE ads €4,000 from day 1 + €2,000 reserve: in-IDE has the lowest published cost per sign-up (€17-€27) but rests on one vendor that sells the format; worth it if an independent in-IDE benchmark appears before launch.",
+    "message_why": {"text": "One Hacker News commenter (2026-11-14) called $5 per 1K closer to average; another named rivals' free monthly searches. So the message sets Anthropic $10 per 1,000 searches plus tokens and Gemini $14 per 1,000 after 5,000 free a month against Perplexity's $5 per 1,000, or $1 with Fast Search, page fetch on one key; no 'cheapest' claim, since Parallel matches $1.", "based_on": ["07v-F31", "06a-F1", "06a-F2", "P23", "P2", "P7", "06-F3", "06-F4", "05-D2"]},
+    "channel_why": {"text": "AI newsletters and native developer networks are the research channels whose cost per sign-up can sit under the €107 the ceiling allows and that need no platform learning budget; each reaches 30 sign-ups at its mid cost.", "based_on": ["04-F2", "06-F1", "04-market channels"]},
+    "channels_rejected": [
+      {"channel": "Reddit Ads", "why_not": "$150-$800 (€138-€734) per sign-up is above the €107 limit, and €7,000 buys 10-51 sign-ups against a 50+ conversions a week learning need; Reddit stays organic.", "based_on": ["04-F2", "04-F3", "04-F5"]},
+      {"channel": "X Ads", "why_not": "$500-$2,500 (€459-€2,295) per sign-up; idea-bank blocker (no measured X cost under €150) still stands.", "based_on": ["04-F4", "04-market channels"]},
+      {"channel": "Google Search", "why_not": "$100-$300 (€92-€275) per sign-up, above the limit; needs about $3,000 (€2,754) and 30 conversions in 30 days; idea-bank blocker (no Keyword Planner export) still stands.", "based_on": ["04-market channels", "04-F2"]},
+      {"channel": "LinkedIn Ads", "why_not": "Low end $80 (€73) fits, but learning needs about $4,000 (€3,672) a month and 50 conversions; competitor LinkedIn ads: public data only.", "based_on": ["04-market channels", "03-ads manual_checks"]},
+      {"channel": "Sponsored articles", "why_not": "Smashing €5,000 is priced on site page views, not per article; HackerNoon, DZone and The New Stack unpriced: no effective CPM.", "based_on": ["04-market sponsored_articles"]},
+      {"channel": "Meta Ads", "why_not": "No developer cost benchmark in this run; no search-API ads there to learn from.", "based_on": ["03-F3"]}
+    ],
+    "organic": {
+      "months": 12,
+      "hours_per_week": {"low": 9, "high": 10},
+      "hours_available": {"low": 10, "high": 10, "source": "companies/perplexity/inputs.md §8 (not found; default assumption)"},
+      "accounts": [
+        {"id": "company-blog", "type": "company_page", "role": null, "posts_per_week": 0.5, "formats": ["comparison guide", "SEO articles", "monthly price refresh"]},
+        {"id": "devrel-community", "type": "personal", "role": "engineer", "posts_per_week": 4, "formats": ["Reddit replies", "Hacker News submission and replies"]}
+      ],
+      "seo": {"articles_per_month": 2, "keywords": [
+        {"term": "perplexity api pricing", "intent": "price", "position_now": null, "position_target": 1, "sources": ["04-market organic"]},
+        {"term": "perplexity api key", "intent": "product", "position_now": null, "position_target": 1, "sources": ["04-market organic"]},
+        {"term": "perplexity search api vs sonar", "intent": "solution", "position_now": null, "position_target": 3, "sources": ["04-market organic"]},
+        {"term": "tavily vs perplexity", "intent": "solution", "position_now": null, "position_target": 8, "sources": ["04-market organic"]},
+        {"term": "cheapest web search api for llm", "intent": "price", "position_now": null, "position_target": 10, "sources": ["04-market organic"]},
+        {"term": "best web search api for llm", "intent": "solution", "position_now": null, "position_target": 10, "sources": ["04-market organic"]},
+        {"term": "how to add web search to llm", "intent": "informational", "position_now": null, "position_target": 10, "sources": ["04-market organic"]}
+      ]},
+      "review_points": [
+        {"month": 3, "check": "Guide and first 6 articles indexed; own-brand price and key terms in the top 3; organic sign-ups tracked by UTM", "then": "Fix indexing or titles before writing new pages"},
+        {"month": 6, "check": "Sign-ups per hour by activity (articles, backlinks, Reddit, Hacker News)", "then": "Cut the activity with the lowest yield; move its hours to the best"},
+        {"month": 9, "check": "Comparison terms moved up to four places; AI-answer click loss checked", "then": "Refresh prices; drop terms with no movement"},
+        {"month": 12, "check": "Organic cost per MQL on total cost against €1,333", "then": "Keep, cut or hand over to paid"}
+      ],
+      "leading_indicators": ["pages indexed", "rankings on the 7 keywords", "referring domains to the guide", "organic and community sign-ups (UTM)", "Hacker News and Reddit replies with upvotes", "returning visitors to guide and pricing"],
+      "support": [
+        {"link": "organic -> paid", "how": "The comparison guide is the landing page for every paid placement.", "label": "inferred", "based_on": ["06-D7"]},
+        {"link": "paid -> organic", "how": "The hook A/B shows whether the price-after-free-tier claim or the neutral free-tier comparison converts before more articles are written on that angle.", "label": "inferred", "based_on": ["06-D2", "06-D11"]},
+        {"link": "organic -> paid", "how": "Hacker News and Reddit replies reach the developers who already compare providers there, so newsletter readers who search later find the guide.", "label": "inferred", "based_on": ["04-F6"]}
+      ],
+      "split": {"paid_budget": 20000, "organic_hours_per_week": 10}
+    },
+    "to_confirm": [
+      {"item": "Hourly rate", "default": "€75 per hour fully loaded", "why": "inputs §8 not found; needed for organic total cost"},
+      {"item": "Organic hours per week", "default": "10 h/week for 12 months", "why": "inputs §8 not found; the plan needs 9-10 h"},
+      {"item": "Tools and production per month", "default": "€300", "why": "inputs §8 not found"},
+      {"item": "Who can post", "default": "Company blog and docs; one developer-relations engineer on Reddit and Hacker News, affiliation disclosed", "why": "inputs §8 says unknown"},
+      {"item": "Paid campaign hours", "default": "3-5 h/week by marketing, apart from organic", "why": "Needed for paid total cost"},
+      {"item": "Newsletter rate cards", "default": "Book TLDR AI first send only after the rate card; if one send is above €6,000, buy secondary slots or move to The Rundown AI or The Neuron", "why": "Prices unpublished (04-F8)"},
+      {"item": "Native network", "default": "Media planner picks one of daily.dev, EthicalAds, Carbon by CPM and US developer reach", "why": "No per-network price in research"},
+      {"item": "Tracking", "default": "UTM per placement; Console sign-up as conversion; credit purchase joined by account ID; 30-day purchase window", "why": "MQL is a billing event outside ad platforms"},
+      {"item": "Competitor prices and free allowances in guide and hooks", "default": "Only sourced, dated list prices and published free allowances (e.g. Gemini API 5,000 a month, Tavily 1,000 credits, Exa $10), refreshed monthly; no competitor brand bidding", "why": "FTC Act: fair, verifiable comparisons; allowances change often"},
+      {"item": "Perplexity's row in the free-tier guide", "default": "Shows 'sign-up credit: amount not published' and pay as you go from a $10 credit purchase (P16); no free-allowance figure until the company states one", "why": "No published sign-up credit amount (05-F5, P9)"},
+      {"item": "'Cheapest' wording", "default": "Never used in hooks, guide or ads; compare against built-in model search only", "why": "Parallel matches $1 and $5 (01-F3); Exa Lite $4"},
+      {"item": "Page fetch price in copy", "default": "$1 per 1,000 URLs, as on Perplexity's pricing page on 2026-11-30, re-checked before launch", "why": "Part of the one-key total in hook A and the guide"},
+      {"item": "Privacy policy URL, consent text, ad label", "default": "Perplexity's standard ones, to be supplied", "why": "User at checkpoint 1: not blocking"},
+      {"item": "Budget basis", "default": "€20,000 is media only, net of tax", "why": "Hours counted separately"},
+      {"item": "Guide live date", "default": "2027-01-25", "why": "Landing page for all paid placements"}
+    ]
+  },
+  "gaps": [
+    "Sign-up-to-credit-purchase rate is a general 3-8% proxy, public data only: cost per MQL is low confidence.",
+    "Newsletter, native and in-IDE prices per placement unpublished; sign-up estimates are rough (06-F6) until the media planner and simulator run.",
+    "Native and in-IDE learning budgets not found in research; treated as not binding (flat or CPM buys), an assumption.",
+    "Search volumes and current positions: public data only (no volume source); keyword targets are positions only.",
+    "From public Reddit, X and LinkedIn data. Connect Reddit Data API, X API and LinkedIn Community Management API for more depth.",
+    "02-content and 03-ads are partial (quick run).",
+    "Organic capacity (inputs §8) not found: defaults in to_confirm.",
+    "Deal value and margin: connect HubSpot for your deal values: break-even shows the formula only.",
+    "Risk: Perplexity's sign-up credit has no published amount (05-F5, P9), so the free-tier guide shows Perplexity without a free allowance next to rivals that have one.",
+    "Risk: Parallel matches $1 Fast Search (01-F3), so no 'cheapest' claim; the separation holds only against built-in model search.",
+    "No effect size for a free-allowance hook versus a price hook exists; the hook A/B measures it (06a gaps). Cost per sign-up stays the reported €23-€138 newsletter range, not simulated (06a-F4)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "ECB euro reference rate, US dollar", "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html", "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Perplexity docs, Pricing", "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md", "published": null, "accessed": "2026-11-30"},
+    {"id": "S3", "title": "Anthropic web search tool docs", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool", "published": null, "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Gemini grounding with Google Search", "url": "https://aistudio.google.com/docs/google-search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026-04-23", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Idlen, Developer Advertising Benchmarks 2026", "url": "https://www.idlen.io/blog/developer-advertising-benchmarks-2026/", "published": "2026-01-20", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "daily.dev, Developer Paid Media Benchmarks 2026", "url": "https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/", "published": "2026-10-29", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Stackmatix, Reddit Ads Minimum Spend", "url": "https://www.stackmatix.com/blog/reddit-ads-minimum-spend", "published": "2026-03-09", "accessed": "2026-11-30"},
+    {"id": "S9", "title": "Hacker News comments via Algolia, query tavily", "url": "https://hn.algolia.com/api/v1/search?query=tavily&tags=comment&hitsPerPage=15", "published": "2026-11-14", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "TLDR advertise, AI engineers audience", "url": "https://advertise.tldr.tech/audiences/ai-engineers/", "published": null, "accessed": "2026-11-30"},
+    {"id": "S11", "title": "Lenny's Newsletter with OpenView, free-to-paid conversion", "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion", "published": "2023-08-01", "accessed": "2026-11-30"},
+    {"id": "S12", "title": "officeholidays.com, USA 2027", "url": "https://www.officeholidays.com/countries/usa/2027", "published": null, "accessed": "2026-11-30"},
+    {"id": "S13", "title": "ctaio.dev, AI conferences guide", "url": "https://ctaio.dev/en/guides/ai-conferences/", "published": "2026-10-23", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Google Ads Transparency Center, platform.openai.com, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=platform.openai.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"}
+  ]
+}

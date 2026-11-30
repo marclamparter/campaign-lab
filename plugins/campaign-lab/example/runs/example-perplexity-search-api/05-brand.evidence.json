@@ -1,0 +1,27 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "05-brand",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T18:00:00+01:00",
+  "findings": [
+    {"id": "05-F1", "text": "Search API with Fast Search is $1.00 per 1K requests next to $5.00 standard; the changelog dates Fast Search to Sep 2026, so it is not new.", "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "Search API with Fast Search: $1.00 per 1K requests", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S9", "quote": "Fast Search costs $1.00 per 1,000 Search API requests.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Proof points"},
+    {"id": "05-F2", "text": "Search API bills per successful POST /search request, not per query in it.", "label": "observed",
+     "evidence": [{"source": "S4", "quote": "Search API charges for each successful POST /search request", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Proof points"},
+    {"id": "05-F3", "text": "Context API costs $1.00 per 1,000 fetched URLs; failed URLs are free.", "label": "observed",
+     "evidence": [{"source": "S9", "quote": "$1.00 per 1,000 fetched URLs", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Proof points"},
+    {"id": "05-F4", "text": "No developer post after 2026-11-25; no other change since the earlier audit.", "label": "observed",
+     "evidence": [{"source": "S19", "quote": "Freeze the web with Perplexity Time Machine (Nov 25, 2026)", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Changes since last audit"},
+    {"id": "05-F5", "text": "Sign-up credits still do not unlock the Agent API; amount still not stated.", "label": "observed",
+     "evidence": [{"source": "S9", "quote": "Sign-up credits alone do not unlock the Agent API.", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Proof points"},
+    {"id": "05-F6", "text": "Industry: AI search and developer APIs; category: search-grounded AI API for developers.", "label": "inferred",
+     "evidence": [
+       {"source": "S2", "quote": "The Perplexity API Platform is seven APIs that share one API key and one host.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S3", "quote": "Production-grade primitives. Fully composable.", "quote_by": "vendor", "snippet_unverified": false}
+     ], "upstream": [], "section": "Brand"}
+  ],
+  "decisions": ["05-D1", "05-D2"]
+}

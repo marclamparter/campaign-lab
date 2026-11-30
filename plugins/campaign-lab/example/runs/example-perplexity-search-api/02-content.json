@@ -1,0 +1,105 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "02-content",
+  "agent": "content-analyst",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T18:00:00+01:00",
+  "status": "partial",
+  "headline": "Little changed since this morning's baseline; AWS enters at 5.5 with a launch spike, Exa leads at 10.1, Perplexity holds 19.6.",
+  "report": "runs/example-perplexity-search-api/02-content.md",
+  "evidence": "runs/example-perplexity-search-api/02-content.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "No new owned post from Perplexity, Exa, Tavily, Brave or OpenAI after the baseline's latest dates; Perplexity stays at 19.6.",
+    "New entrant Amazon Bedrock AgentCore Web Search scores 5.5 (low confidence): direct API GA 2026-11-10 at $7 per 1,000 queries, launch spike, no named customer or versus content seen.",
+    "Exa 10.1 (12 posts in 90 days), Tavily 6.6 (baseline spike not confirmed on dated posts), Brave 4.0 (recount, x402 spike), OpenAI 2.0.",
+    "Brave ships agent-skills and CLI repos (197 and 86 stars) next to its MCP server (1.6k); Perplexity SDK still 86 stars, no MCP repo seen.",
+    "Gap unchanged: no neutral price comparison including AWS ($7) and Perplexity ($5); Perplexity has no versus content in 9 developer posts.",
+    "Shared channels not read (RV1). Note: the Sonar API was retired on 27 Sep 2026."
+  ],
+  "key_findings": [
+    {"id": "02-F1", "text": "Perplexity's developer activity is unchanged since the baseline: latest post 2026-11-25, no versus content, perplexity-py 86 stars.", "label": "observed"},
+    {"id": "02-F2", "text": "Amazon Bedrock AgentCore Web Search went GA as a direct API on 2026-11-10 at $7 per 1,000 queries; activity score 5.5 with a launch spike, low confidence.", "label": "proxy"},
+    {"id": "02-F3", "text": "Exa remains the most active search-API publisher: 12 posts in 90 days, newest 2026-11-23, score 10.1.", "label": "observed"},
+    {"id": "02-F4", "text": "Tavily's baseline spike is not confirmed: 2 dated posts in the last 30 days against a 2.33 monthly average.", "label": "observed"},
+    {"id": "02-F5", "text": "Brave published two Search API posts in the last 30 days (scraping, x402 payments) and runs MCP, skills and CLI repos.", "label": "observed"},
+    {"id": "02-F6", "text": "OpenAI's only web search changelog entry in the window is 2026-11-24 (medical index); nothing since.", "label": "observed"},
+    {"id": "02-F7", "text": "Score changes against the baseline for Exa, Tavily and Brave come mainly from recounts and trend re-reads, not new activity.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "perplexity_score": {"value": 19.6, "unit": "activity score", "source": "S14", "type": "proxy"},
+    "exa_score": {"value": 10.1, "unit": "activity score", "source": "S2", "type": "proxy"},
+    "aws_score": {"value": 5.5, "unit": "activity score", "source": "S6", "type": "proxy"},
+    "exa_posts_90d": {"value": 12, "unit": "blog posts", "source": "S2", "type": "observed"},
+    "exa_mcp_stars": {"value": 5284, "unit": "GitHub stars", "source": "S7", "type": "observed"},
+    "aws_price": {"value": 7, "unit": "USD per 1,000 queries", "source": "S6", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "02-D1", "decision": "Count only Search API posts for Brave; leave out consumer browser and BAT posts.", "why": "Browser and rewards posts are not content for the buyers of the Search API; counting them would inflate the score.", "based_on": ["S3"], "alternatives": ["Count all blog posts"]},
+    {"id": "02-D2", "decision": "Score AWS on one verified launch post plus three press pickups, and mark the score low confidence.", "why": "The AWS blog page returned no body, so other post dates are snippet-only and there is no baseline.", "based_on": ["S6", "S12"], "alternatives": ["Leave AWS unscored"]},
+    {"id": "02-D3", "decision": "Take Tavily's trend from dated posts only (T = 0).", "why": "Two posts have relative dates that cannot be placed; scoring them would guess.", "based_on": ["S1"], "alternatives": ["T = +1 as in the baseline"]}
+  ],
+  "data": {
+    "baseline": {"name": "Perplexity", "score": 19.6, "baseline_score": 19.6, "channels": [
+      {"channel": "Owned: developer blog", "volume_per_month": 2.67, "volume_last30": 6, "quality": 3.4, "quality_parts": {"depth": 4, "proof": 3, "format": 3, "relevance": 5, "response": 2}, "trend": 1, "spike": true, "top_topics": ["Time Machine", "Context API", "Monitor API", "Orchestrator"], "sources": ["S5"]},
+      {"channel": "Owned: docs changelog", "volume_per_month": 19.7, "volume_last30": 25, "quality": 2.8, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 5, "response": 2}, "trend": 0, "spike": false, "top_topics": ["model additions", "Orchestrator GA", "Monitor API"], "sources": ["S14"]}
+    ], "community": {"github": "perplexity-py 86 stars, 37 forks, push 2026-11-25", "huggingface": "31 models, 5 datasets (reused)"}, "versus_content": "none found in 9 developer posts"},
+    "competitors": [
+      {"name": "Exa", "segment": "Search and grounding APIs for agents", "score": 10.1, "baseline_score": 9.4, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 4.0, "quality": 4.0, "quality_parts": {"depth": 4, "proof": 4, "format": 4, "relevance": 5, "response": 3}, "trend": 0, "spike": false, "top_topics": ["Exa Flights", "Websets V2", "EU availability", "Monitors v2"], "sources": ["S2"]},
+        {"channel": "Earned (12 months)", "volume_per_month": 0.17, "quality": 3.4, "quality_parts": {"depth": 3, "proof": 4, "format": 2, "relevance": 4, "response": 4}, "trend": 0, "spike": false, "top_topics": ["Series C"], "sources": ["S14"]}
+      ], "community": {"github": "exa-mcp-server 5,284 stars, 415 forks, push 2026-11-21", "huggingface": "none found (reused)"}},
+      {"name": "Tavily", "segment": "Search and grounding APIs for agents", "score": 6.6, "baseline_score": 7.7, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 2.33, "quality": 3.6, "quality_parts": {"depth": 4, "proof": 4, "format": 3, "relevance": 5, "response": 2}, "trend": 0, "spike": false, "top_topics": ["EU search", "customer story", "vs Gemini grounding", "certification"], "sources": ["S1"]},
+        {"channel": "Earned (12 months)", "volume_per_month": 0.08, "quality": 3.4, "quality_parts": {"depth": 3, "proof": 4, "format": 2, "relevance": 4, "response": 4}, "trend": 0, "spike": false, "top_topics": ["Nebius acquisition"], "sources": ["S13"]}
+      ], "community": {"github": "tavily-mcp 2,508 stars, 317 forks, push 2026-11-18", "huggingface": "1 dataset (reused)"}},
+      {"name": "Amazon Bedrock AgentCore Web Search", "segment": "Search and grounding APIs for agents", "score": 5.5, "baseline_score": null, "confidence": "low", "channels": [
+        {"channel": "Owned: AWS blog and docs", "volume_per_month": 0.33, "quality": 2.8, "quality_parts": {"depth": 4, "proof": 1, "format": 3, "relevance": 5, "response": 1}, "trend": 1, "spike": true, "top_topics": ["InvokeWebSearch GA", "domain and date filters"], "sources": ["S6", "S12"]},
+        {"channel": "Earned (12 months)", "volume_per_month": 0.25, "quality": 2.2, "quality_parts": {"depth": 2, "proof": 1, "format": 2, "relevance": 5, "response": 1}, "trend": 1, "spike": true, "top_topics": ["GA coverage"], "sources": ["S6", "S12"]}
+      ], "community": {"github": "amazon-bedrock-agentcore-samples 3.6k stars, 1.4k forks; no dedicated search repo confirmed", "huggingface": "not checked"}},
+      {"name": "OpenAI", "segment": "Frontier-model APIs with built-in web search", "score": 2.0, "baseline_score": 2.0, "channels": [
+        {"channel": "Owned: docs changelog", "volume_per_month": 0.33, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 1, "format": 3, "relevance": 4, "response": 1}, "trend": 1, "spike": false, "top_topics": ["healthcare web search index"], "sources": ["S4"]}
+      ], "community": {"github": "not checked", "huggingface": "not checked"}},
+      {"name": "Brave", "segment": "AI search engines' developer APIs", "score": 4.0, "baseline_score": 3.2, "channels": [
+        {"channel": "Owned: blog", "volume_per_month": 1.0, "quality": 3.0, "quality_parts": {"depth": 3, "proof": 3, "format": 3, "relevance": 4, "response": 2}, "trend": 1, "spike": true, "top_topics": ["x402 agent payments", "Google anti-scraping", "hackathon"], "sources": ["S3"]}
+      ], "community": {"github": "brave-search-mcp-server 1.6k, brave-search-skills 197, brave-search-cli 86", "huggingface": "none found (reused)"}}
+    ],
+    "content_gaps": [
+      {"segment": "Search and grounding APIs for agents", "gap": "No neutral price-side-by-side content that includes AWS at $7 and Perplexity at $5 per 1,000; Perplexity has no versus content in 9 developer posts.", "sources": ["S5", "S6"]},
+      {"segment": "Frontier-model APIs with built-in web search", "gap": "Content is docs only; nobody compares cost per 1,000 queries of built-in model search against a dedicated search API.", "sources": ["S4"]},
+      {"segment": "AI search engines' developer APIs", "gap": "Brave publishes agent-payment and agent-skills content; no Perplexity equivalent seen among its developer posts (inferred from titles).", "sources": ["S3", "S5", "S10"]}
+    ],
+    "reused": ["Perplexity channel scores and Hugging Face counts", "quality sub-scores for Exa, Tavily, Brave, OpenAI", "earned items (Exa Series C, Tavily/Nebius)", "alternatives content list"],
+    "more_in_md": true
+  },
+  "gaps": [
+    "From public LinkedIn data. Connect LinkedIn Community Management API for more depth.",
+    "From public X data. Connect X API for more depth.",
+    "From public YouTube data. Connect YouTube Data API v3 for more depth.",
+    "From public Reddit data. Connect Reddit Data API for more depth.",
+    "The AWS ML blog page returned no article body on fetch; post dates and details are from search snippets, unverified.",
+    "Counts for Tavily (7 of 84 posts shown, two undated) and Brave (page 1 of 23) are lower bounds.",
+    "Engagement not visible on owned pages; response scored 1 or 2 by default (proxy).",
+    "Not rechecked in this quick run: Parallel, You.com, Anthropic, Google, xAI, Kagi.",
+    "Star history needs a GitHub token; point counts only. Hugging Face and OpenAI GitHub not checked."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Tavily blog", "url": "https://www.tavily.com/blog", "published": "2026-11-05", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Exa blog", "url": "https://exa.ai/blog", "published": "2026-11-23", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "Brave blog", "url": "https://brave.com/blog/", "published": "2026-11-16", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "OpenAI API changelog", "url": "https://developers.openai.com/api/docs/changelog", "published": "2026-11-24", "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Perplexity API platform resources", "url": "https://www.perplexity.ai/api-platform/resources", "published": "2026-11-25", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Let's Data Science, Amazon Bedrock AgentCore Web Search API reaches general availability", "url": "https://letsdatascience.com/news/amazon-bedrock-agentcore-web-search-api-reaches-general-avai-c9deadc2", "published": "2026-11-10", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "GitHub exa-labs/exa-mcp-server", "url": "https://github.com/exa-labs/exa-mcp-server", "published": "2026-11-21", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "GitHub tavily-ai/tavily-mcp", "url": "https://github.com/tavily-ai/tavily-mcp", "published": "2026-11-18", "accessed": "2026-11-30"},
+    {"id": "S9", "title": "GitHub perplexityai/perplexity-py", "url": "https://github.com/perplexityai/perplexity-py", "published": "2026-11-25", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "GitHub brave repositories", "url": "https://github.com/orgs/brave/repositories?q=search", "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S11", "title": "GitHub awslabs/amazon-bedrock-agentcore-samples", "url": "https://github.com/awslabs/amazon-bedrock-agentcore-samples", "published": null, "accessed": "2026-11-30"},
+    {"id": "S12", "title": "AWS ML blog, Introducing the Web Search API on Amazon Bedrock AgentCore (search snippets; page returned no body)", "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-web-search-api-on-amazon-bedrock-agentcore/", "published": null, "accessed": "2026-11-30"},
+    {"id": "S13", "title": "Tavily is joining Nebius", "url": "https://tavily.com/blog/tavily-is-joining-nebius", "published": "2026-02", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Earlier internal run (02-content baseline, the earlier full run (2026-11-30))", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
+  ]
+}

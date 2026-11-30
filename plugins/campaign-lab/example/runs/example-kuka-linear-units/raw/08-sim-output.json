@@ -1345,12 +1345,12 @@
      "p50": 30000,
      "p90": 30000
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   },
   {
@@ -2164,12 +2164,12 @@
      "p50": 25500,
      "p90": 25500
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   },
   {
@@ -2983,12 +2983,12 @@
      "p50": 30000,
      "p90": 30000
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   }
  ]

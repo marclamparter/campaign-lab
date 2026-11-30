@@ -1,0 +1,39 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "04-market",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T18:40:00+01:00",
+  "findings": [
+    {"id": "04-F1", "text": "EUR/USD 1.0894 (USD per €1), ECB reference rate for 2026-11-30; €20,000 = $21,788; €1,333 = $1,452.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "30 | 1.0894", "quote_by": "analyst", "snippet_unverified": false}], "upstream": [], "section": "Summary"},
+    {"id": "04-F2", "text": "At a 3-8% sign-up-to-credit-purchase proxy, the €1,333 ceiling allows $44-$116 (€40-€107) per sign-up; in-IDE, newsletter lead-gen, native and LinkedIn low ends fit; Reddit, X and crowded Google do not.", "label": "inferred",
+     "evidence": [
+       {"source": "S15", "quote": "3%-5% good, 6%-8% great", "quote_by": "analyst", "snippet_unverified": false},
+       {"source": "S14", "quote": "someone who signed up for a demo, trial, or high-value content asset", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S13", "quote": "cost per trial sign-up from trials per $1,000", "quote_by": "vendor", "snippet_unverified": true}
+     ], "upstream": [], "section": "Cost per sign-up and cost per MQL by channel"},
+    {"id": "04-F3", "text": "Reddit Ads: $5 a day minimum; $50-$150 a day for 7 days to exit learning; conversion campaigns typically need 50+ conversions a week; keep stable 14 days.", "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "Ideal starting budget: $50-$150/day for 7 days to exit learning faster", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S4", "quote": "Daily budget minimum: $5 per day", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S8", "quote": "around 20 optimization events to exit learning", "quote_by": "none", "snippet_unverified": true}
+     ], "upstream": [], "section": "Channels and trade media"},
+    {"id": "04-F4", "text": "X Ads publishes no learning threshold; third parties say $50-$100 a day and 1-2 weeks for B2B conversion campaigns.", "label": "proxy",
+     "evidence": [{"source": "S5", "quote": "at least $50-100/day to generate the 5-10 daily conversions", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Channels and trade media"},
+    {"id": "04-F5", "text": "At a Reddit cost of $150-$800 per sign-up, €7,000 (about $7,626) buys about 10-51 sign-ups in 56 days, so a conversion-optimised ad set will not leave learning.", "label": "inferred",
+     "evidence": [{"source": "S14", "quote": "Reddit $150-$800 per lead", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S4", "quote": "typically requires 50+ conversions per week", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["04-F1", "04-F3"], "section": "Summary"},
+    {"id": "04-F6", "text": "Hacker News developers call $5 per 1K 'closer to average', say Exa, Parallel and Tavily give free searches monthly, and rank 'Exa and tavily #1'.", "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "The $5 per 1k is not expensive, I'd say it's closer to average.", "quote_by": "buyer", "snippet_unverified": false},
+       {"source": "S2", "quote": "give away a few thousand searches free per month", "quote_by": "buyer", "snippet_unverified": false},
+       {"source": "S2", "quote": "Exa and tavily #1, brave #2, searx last", "quote_by": "buyer", "snippet_unverified": false}
+     ], "upstream": [], "section": "Buyer language by role"},
+    {"id": "04-F7", "text": "A developer reports 'around $10 every few days' on the older Perplexity answer API for synthesis (2026-06-28; one comment).", "label": "observed",
+     "evidence": [{"source": "S3", "quote": "spent around $10 every few days", "quote_by": "buyer", "snippet_unverified": false}], "upstream": [], "section": "Buyer language by role"},
+    {"id": "04-F8", "text": "TLDR AI publishes no price; secondary figures ($2,500 in an undated sheet, 'up to $18,000' in a guide) are unverified, so effective CPM could not be read.", "label": "observed",
+     "evidence": [{"source": "S6", "quote": "pricing depends on the newsletter, placement type and number of sends", "quote_by": "vendor", "snippet_unverified": true}, {"source": "S7", "quote": "not Dupple's price or a quote for any placement", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Channels and trade media"},
+    {"id": "04-F9", "text": "Suggested test length 56 days, 2027-02-01 to 2027-03-28, covering HumanX and GTC and one US holiday (Feb 15).", "label": "inferred",
+     "evidence": [{"source": "S10", "quote": "HumanX, Las Vegas, March 8-10", "quote_by": "editorial", "snippet_unverified": true}, {"source": "S4", "quote": "maintaining stable campaigns for 14 days following creation", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["04-F3", "04-F5"], "section": "Summary"}
+  ],
+  "decisions": ["04-D1", "04-D2", "04-D3", "04-D4"]
+}

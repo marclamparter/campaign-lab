@@ -20,10 +20,11 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 | market researcher | 25 / 40 / 50 | 10 / 15 / 18 | Focus terms for this campaign; benchmarks only if older than 6 months |
 | brand auditor | 15 / 40 / 50 | 5 / 12 / 12 | Changes since the brand file's last update |
 | strategist | – / – / 20 | – / – / 20 | Same job |
+| challenger | – / – / 10 | – / – / 10 | Same job; this run's files only |
 | copywriter | – / – / 20 | – / – / 20 | Same job |
 | verifier | – / 15 / 20 | – / 10 / 20 | Claim trace in full; research spot-check 3 claims instead of 5 |
-| media planner | 10 / 15 / 25 | 4 / 6 / 25 | Platform rules re-checked only if last check is over 30 days old |
-| simulator | – / – / 20 | – / – / 20 | 2 options instead of 3 |
+| media planner | 10 / 15 / 35 | 4 / 6 / 35 | Platform rules re-checked only if last check is over 30 days old |
+| simulator | – / – / 35 | – / – / 35 | 2 options instead of 3 |
 | monitor | – / – / 50 | – / – / 20 | Same job; writes its JSON first |
 
 ## Simulation runs

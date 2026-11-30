@@ -1,0 +1,181 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "04-market",
+  "agent": "market-researcher",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T18:40:00+01:00",
+  "status": "complete",
+  "headline": "The €1,333 ceiling allows at most $44-$116 per sign-up; only in-IDE, newsletters and native fit; Reddit needs $50-$150 a day to learn.",
+  "report": "runs/example-perplexity-search-api/04-market.md",
+  "evidence": "runs/example-perplexity-search-api/04-market.evidence.json",
+  "inputs": [],
+  "summary": [
+    "One rate for the run: EUR/USD 1.0894 (ECB, 2026-11-30). €20,000 is about $21,788; the €1,333 ceiling is about $1,452.",
+    "With the 3-8% sign-up-to-credit-purchase proxy, the ceiling allows $44-$116 (€40-€107) per sign-up. Judge on cost per sign-up first; cost per MQL is a low-confidence derived range.",
+    "Under that limit: in-IDE ($18-$29), newsletter lead-gen ($25-$150, low end), native ($50-$150, low end), LinkedIn low end ($80-$200). Not under: Reddit ($150-$800), X ($500-$2,500), crowded Google.",
+    "Learning budgets: Reddit about $50-$150 a day for 7 days, 50+ conversions a week; X no official threshold; Google 30 conversions in 30 days; LinkedIn about 50 a month. At €7,000 Reddit gets about 10-51 sign-ups in 56 days, below its learning need.",
+    "Six verbatim Hacker News buyer comments: $5 per 1K seen as average, free tiers elsewhere, Exa and Tavily ranked first. TLDR AI price still unpublished.",
+    "Suggested test length 56 days (2027-02-01 to 2027-03-28), inferred. Reused: demand, CTR, click loss, reach, competitors, calendar. No search volumes (RV4): keyword list in raw/04-keywords.csv."
+  ],
+  "key_findings": [
+    {"id": "04-F1", "text": "EUR/USD 1.0894 (USD per €1), ECB reference rate for 2026-11-30; €20,000 = $21,788; €1,333 = $1,452.", "label": "observed"},
+    {"id": "04-F2", "text": "At a 3-8% sign-up-to-credit-purchase proxy, the €1,333 ceiling allows $44-$116 (€40-€107) per sign-up; in-IDE, newsletter lead-gen, native and LinkedIn low ends fit; Reddit, X and crowded Google do not.", "label": "inferred"},
+    {"id": "04-F3", "text": "Reddit Ads: $5 a day minimum; $50-$150 a day for 7 days to exit learning; conversion campaigns typically need 50+ conversions a week; keep stable 14 days.", "label": "observed"},
+    {"id": "04-F4", "text": "X Ads publishes no learning threshold; third parties say $50-$100 a day and 1-2 weeks for B2B conversion campaigns.", "label": "proxy"},
+    {"id": "04-F5", "text": "At a Reddit cost of $150-$800 per sign-up, €7,000 (about $7,626) buys about 10-51 sign-ups in 56 days: a conversion-optimised ad set will not leave learning.", "label": "inferred"},
+    {"id": "04-F6", "text": "Hacker News developers call $5 per 1K 'closer to average', say Exa, Parallel and Tavily give free searches monthly, and rank 'Exa and tavily #1'.", "label": "observed"},
+    {"id": "04-F7", "text": "A developer reports 'around $10 every few days' on the older Perplexity answer API for synthesis (2026-06-28; one comment).", "label": "observed"},
+    {"id": "04-F8", "text": "TLDR AI publishes no price; secondary figures ($2,500 in an undated sheet, 'up to $18,000' in a guide) are unverified, so effective CPM could not be read.", "label": "observed"},
+    {"id": "04-F9", "text": "Suggested test length 56 days, 2027-02-01 to 2027-03-28, covering HumanX and GTC and one US holiday (Feb 15).", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "eur_usd": {"value": 1.0894, "unit": "USD per EUR", "source": "S1", "type": "observed"},
+    "budget_usd": {"value": 21788, "unit": "USD (€20,000 at 1.0894)", "source": "S1", "type": "inferred"},
+    "ceiling_usd": {"value": 1452, "unit": "USD per MQL (€1,333 at 1.0894)", "source": "S1", "type": "inferred"},
+    "implied_max_cost_per_signup": {"low": 44, "high": 116, "unit": "USD per sign-up (€40-€107), ceiling x 3-8%", "source": "S15", "type": "inferred"},
+    "reddit_learning_daily_budget": {"low": 50, "high": 150, "unit": "USD per day for 7 days", "source": "S4", "type": "observed"},
+    "reddit_signups_at_7000_eur": {"low": 10, "high": 51, "unit": "sign-ups in 56 days at $150-$800", "source": "S14", "type": "inferred"}
+  },
+  "decisions": [
+    {"id": "04-D1", "decision": "Set one EUR/USD rate of 1.0894 (2026-11-30) for the run and convert the ceiling and cost rows with it.", "why": "The budget is in € and the benchmarks in $; one dated rate read from the ECB page avoids mixed conversions (V23).", "based_on": ["04-F1", "S1"], "alternatives": []},
+    {"id": "04-D2", "decision": "Suggest a 56-day test (2027-02-01 to 2027-03-28).", "why": "Reddit asks for 14 stable days; the first weeks fund learning, later weeks read cost per sign-up; credit purchases lag, so cost per MQL stays a range.", "based_on": ["04-F3", "04-F5", "04-F9"], "alternatives": ["28 days: too short for Reddit to leave learning and for purchases to appear"]},
+    {"id": "04-D3", "decision": "Keep per-sign-up rows as model inputs and per-MQL rows as derived, low confidence; a source's own per-MQL row is a cross-check only.", "why": "Sources define MQL as a trial, demo or content sign-up, which equals this run's lead, not its credit-buying MQL (V38).", "based_on": ["04-F2", "S14"], "alternatives": []},
+    {"id": "04-D4", "decision": "Spend no searches on volumes; write raw/04-keywords.csv.", "why": "RV4: no search-volume source is connected.", "based_on": ["S17"], "alternatives": []}
+  ],
+  "data": {
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "reused": {"run": "the earlier full run (2026-11-30)", "date": "2026-11-30", "items": ["demand", "cost per sign-up and derived cost per MQL rows", "3-8% proxy rate", "CTR by position", "click loss", "reach per post", "competitor organic", "calendar", "demand gaps"]},
+    "fx": {"pair": "EUR/USD", "rate": 1.0894, "date": "2026-11-30", "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html", "quote": "30 | 1.0894 (November 2026 calendar, ECB euro reference rate, US dollar)"},
+    "demand": [
+      {"term": "web search api for llm", "lang": "en", "country": "US", "trend": null, "index_note": "direction could not be read (Trends not readable); autocomplete: best, cheapest, free, google, reddit", "type": "proxy", "sources": ["S17"]},
+      {"term": "search api for ai agents", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only; autocomplete: best, free, google", "type": "proxy", "sources": ["S17"]},
+      {"term": "perplexity api", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only; autocomplete: key, pricing, cost, credits, key free", "type": "proxy", "sources": ["S17"]},
+      {"term": "tavily vs", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only; autocomplete: exa, brave, perplexity, firecrawl", "type": "proxy", "sources": ["S17"]},
+      {"term": "perplexity search api vs sonar", "lang": "en", "country": "US", "trend": null, "index_note": "retired-name query; direction: public data only", "type": "proxy", "sources": ["S17"]},
+      {"term": "how to add web search to llm", "lang": "en", "country": "US", "trend": null, "index_note": "direction: public data only", "type": "proxy", "sources": ["S17"]}
+    ],
+    "buyer_language": [
+      {"role": "developer / AI engineer", "quote": "The $5 per 1k is not expensive, I'd say it's closer to average.", "theme": "price anchor (Hacker News, 2026-11-14)", "sources": ["S2"]},
+      {"role": "developer / AI engineer", "quote": "others like exa/parallel/tavily that give away a few thousand searches free per month", "theme": "free tiers are the norm (Hacker News, 2026-11-14)", "sources": ["S2"]},
+      {"role": "developer / AI engineer", "quote": "Exa and tavily #1, brave #2, searx last", "theme": "provider ranking, Perplexity not named (Hacker News, 2026-10-18)", "sources": ["S2"]},
+      {"role": "developer / AI engineer", "quote": "its better than Jina, Firecrawl and Tavily but worser than Parallel and Exa", "theme": "quality comparison (Hacker News, 2026-10-19)", "sources": ["S2"]},
+      {"role": "developer / AI engineer", "quote": "its search and fetch aren't very good (is quite cheap tho)", "theme": "price versus quality (Hacker News, 2026-10-18)", "sources": ["S2"]},
+      {"role": "developer using Perplexity API", "quote": "I was using Perplexity API for synthesis and spent around $10 every few days", "theme": "spend on the older answer API (Hacker News, 2026-06-28)", "sources": ["S3"]}
+    ],
+    "channels": [
+      {"channel": "Developer newsletters (TLDR AI, Rundown AI, Neuron)", "relevance": "high", "why": "TLDR AI 1.1M to 1.2M subscribers (page body shows \"1.2M subscribers\", nav menu \"1.1M subscribers\"), 47% open (site-stated); price unpublished", "audience": "AI engineers and developers", "cost_per_result": {"low": 25, "high": 150, "unit": "per sign-up", "currency": "USD"}, "learning": {"min_budget": null, "days": null, "source": "flat fee per send, no learning phase"}, "sources": ["S14", "S6"]},
+      {"channel": "In-IDE ads", "relevance": "medium", "why": "lowest cost per trial sign-up, very low confidence vendor data, not in baseline channel list", "audience": "developers inside their IDE", "cost_per_result": {"low": 18, "high": 29, "unit": "per sign-up", "currency": "USD"}, "learning": {"min_budget": null, "days": null, "source": "not found"}, "sources": ["S13"]},
+      {"channel": "Native developer networks (EthicalAds, Carbon, daily.dev)", "relevance": "medium", "why": "developer-native; 67% of developers use ad blockers (daily.dev claim)", "audience": "developers on dev sites", "cost_per_result": {"low": 50, "high": 150, "unit": "per lead", "currency": "USD"}, "learning": {"min_budget": null, "days": null, "source": "not found"}, "sources": ["S13", "S12"]},
+      {"channel": "Reddit Ads", "relevance": "medium", "why": "many buyer queries end in 'reddit'; cost per sign-up above the ceiling limit", "audience": "developers in AI and programming communities", "cost_per_result": {"low": 150, "high": 800, "unit": "per sign-up", "currency": "USD"}, "learning": {"min_budget": 350, "days": 7, "source": "S4"}, "sources": ["S14", "S4"]},
+      {"channel": "X Ads", "relevance": "low", "why": "highest cost per sign-up; no official learning threshold", "audience": "developers and AI engineers", "cost_per_result": {"low": 500, "high": 2500, "unit": "per sign-up", "currency": "USD"}, "learning": {"min_budget": 350, "days": 7, "source": "S5"}, "sources": ["S14", "S5"]},
+      {"channel": "LinkedIn", "relevance": "medium", "why": "developer audience, cost per lead $80-$200 (daily.dev)", "audience": "developers and product teams", "cost_per_result": {"low": 80, "high": 200, "unit": "per lead", "currency": "USD"}, "learning": {"min_budget": 4000, "days": 30, "source": "S16"}, "sources": ["S12", "S16"]},
+      {"channel": "Google Search", "relevance": "medium", "why": "typed comparison and brand queries; dev-niche cost per trial sign-up $100-$300", "audience": "developers searching for search APIs", "cost_per_result": {"low": 100, "high": 300, "unit": "per sign-up", "currency": "USD"}, "learning": {"min_budget": 3000, "days": 30, "source": "S16"}, "sources": ["S13", "S16"]},
+      {"channel": "GitHub, Hacker News, Hugging Face (organic)", "relevance": "high", "why": "competitors ship MCP servers, SDKs and cookbooks; buyers compare on Hacker News", "audience": "developers", "cost_per_result": {"low": null, "high": null, "unit": "per sign-up", "currency": "USD"}, "learning": {"min_budget": null, "days": null, "source": "organic, no learning budget"}, "sources": ["S2", "S17"]}
+    ],
+    "learning_note": "min_budget in USD: Reddit and X = $50 a day x 7 days (low end); Google = $100 per sign-up x 30 conversions (inferred, playbook 30 conversions in 30 days); LinkedIn = $80 per lead x 50 conversions a month (inferred, playbook).",
+    "trade_media": [
+      {"outlet": "TLDR AI", "formats": ["newsletter primary", "secondary", "quick links"], "price": null, "opens": 0.47, "effective_cpm": null, "sources": ["S6"]},
+      {"outlet": "DevOps'ish", "formats": ["weekly sponsorship"], "price": 750, "opens": 0.46, "effective_cpm": 233, "sources": ["S17"]},
+      {"outlet": "The Rundown AI", "formats": ["newsletter"], "price": null, "opens": 0.548, "effective_cpm": null, "sources": ["S17"]},
+      {"outlet": "The Neuron", "formats": ["newsletter"], "price": null, "opens": 0.45, "effective_cpm": null, "sources": ["S17"]}
+    ],
+    "sponsored_articles": [
+      {"site": "smashingmagazine.com", "price": 5000, "currency": "EUR", "reach": 514000, "reach_basis": "page views (site, monthly, not per article)", "sources": ["S17"]},
+      {"site": "hackernoon.com", "price": null, "currency": "USD", "reach": null, "reach_basis": "page views", "sources": ["S17"]},
+      {"site": "dzone.com", "price": null, "currency": "USD", "reach": null, "reach_basis": "page views", "sources": ["S17"]},
+      {"site": "thenewstack.io", "price": null, "currency": "USD", "reach": null, "reach_basis": "page views", "sources": ["S17"]}
+    ],
+    "calendar": [
+      {"date": "2027-02-15", "event": "Washington's Birthday (US federal holiday)", "sources": ["S9"]},
+      {"date": "2027-03-08/2027-03-10", "event": "HumanX, Las Vegas", "sources": ["S10"]},
+      {"date": "2027-03-15/2027-03-18", "event": "NVIDIA GTC, San Jose", "sources": ["S10"]},
+      {"date": "2027-04-13/2027-04-15", "event": "Google Cloud Next, Las Vegas", "sources": ["S10"]},
+      {"date": "2027-05-31", "event": "Memorial Day (US federal holiday)", "sources": ["S9"]},
+      {"date": "2027-06-29/2027-07-01", "event": "AI Engineer World's Fair, San Francisco", "sources": ["S11"]},
+      {"date": "2027-08-02/2027-08-05", "event": "Ai4, Las Vegas", "sources": ["S10"]}
+    ],
+    "suggested_test": {"start": "2027-02-01", "end": "2027-03-28", "days": 56, "basis": "inferred", "why": "Reddit stable 14 days, then read cost per sign-up; covers HumanX and GTC; one US holiday"},
+    "benchmarks_updated": ["EUR/USD rate", "Reddit and X learning budgets", "TLDR AI price status"],
+    "cost_per_mql": [
+      {"channel": "In-IDE ads (cost per sign-up)", "low": 18, "high": 29, "currency": "USD", "unit": "per sign-up", "source_definition": "Idlen: cost per trial sign-up, derived by Idlen from trials per $1,000 spent", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": 18, "high": 29}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-01-20", "sources": ["S13"]},
+      {"channel": "Newsletter, lead-gen placement (cost per sign-up)", "low": 25, "high": 150, "currency": "USD", "unit": "per sign-up", "source_definition": "Toolradar: a lead is someone who signed up for a demo, trial or high-value content asset", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": 25, "high": 150}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-04-23", "sources": ["S14"]},
+      {"channel": "LinkedIn Ads, developer audience (cost per sign-up)", "low": 80, "high": 200, "currency": "USD", "unit": "per lead", "source_definition": "daily.dev: cost per lead; lead not defined by the source", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": 80, "high": 200}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-10-29", "sources": ["S12"]},
+      {"channel": "Reddit Ads (cost per sign-up)", "low": 150, "high": 800, "currency": "USD", "unit": "per sign-up", "source_definition": "Toolradar: a lead is someone who signed up for a demo, trial or high-value content asset", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": 150, "high": 800}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-04-23", "sources": ["S14"]},
+      {"channel": "X Ads (cost per sign-up)", "low": 500, "high": 2500, "currency": "USD", "unit": "per sign-up", "source_definition": "Toolradar: a lead is someone who signed up for a demo, trial or high-value content asset", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": 500, "high": 2500}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-04-23", "sources": ["S14"]},
+      {"channel": "Google Search, dev niche", "low": 1250, "high": 10000, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Idlen cost per trial sign-up $100-$300 divided by a 3-8% free-to-paid proxy; this run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 100, "high": 300}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-01-20", "sources": ["S13", "S15"]},
+      {"channel": "Google Search, non-branded uncrowded", "low": 1000, "high": 10000, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Toolradar lead (demo, trial or content sign-up) $80-$300 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 80, "high": 300}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S14", "S15"]},
+      {"channel": "Google Search, non-branded crowded", "low": 3750, "high": 50000, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Toolradar lead $300-$1,500 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 300, "high": 1500}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S14", "S15"]},
+      {"channel": "LinkedIn Ads, developer audience", "low": 1000, "high": 6667, "currency": "USD", "unit": "per MQL", "source_definition": "derived: daily.dev cost per lead $80-$200 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 80, "high": 200}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-10-29", "sources": ["S12", "S15"]},
+      {"channel": "Native developer platforms and newsletters", "low": 625, "high": 5000, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Idlen cost per qualified lead $50-$150 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 50, "high": 150}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-01-20", "sources": ["S13", "S15"]},
+      {"channel": "Newsletter, lead-gen placement", "low": 313, "high": 5000, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Toolradar lead $25-$150 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 25, "high": 150}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S14", "S15"]},
+      {"channel": "Newsletter, primary ad (mid-tier)", "low": 80, "high": 400, "currency": "USD", "unit": "per MQL", "source_definition": "Toolradar's own MQL = someone who signed up for a demo, trial or content asset (equals this run's lead, not its MQL): cross-check only, not a model input", "region": "not stated (US-weighted assumed)", "basis": "reported", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-04-23", "sources": ["S14"]},
+      {"channel": "In-IDE ads (developer-native)", "low": 225, "high": 967, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Idlen cost per trial sign-up $18-$29 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 18, "high": 29}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-01-20", "sources": ["S13", "S15"]},
+      {"channel": "Reddit Ads", "low": 1875, "high": 26667, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Toolradar lead $150-$800 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 150, "high": 800}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S14", "S15"]},
+      {"channel": "X Ads", "low": 6250, "high": 83333, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Toolradar lead $500-$2,500 divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 500, "high": 2500}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S14", "S15"]},
+      {"channel": "Content / SEO (organic, amortized)", "low": 6250, "high": 100000, "currency": "USD", "unit": "per MQL", "source_definition": "derived: Toolradar lead $500-$3,000 amortized divided by 3-8%; run's MQL is a sign-up that buys credits", "region": "not stated (US-weighted assumed)", "basis": "derived", "cpl": {"low": 500, "high": 3000}, "lead_to_mql": {"low": 0.03, "high": 0.08}, "date": "2026-04-23", "sources": ["S14", "S15"]}
+    ],
+    "ceiling_check": {"ceiling_eur": 1333, "ceiling_usd": 1452, "implied_max_cost_per_signup_usd": {"low": 44, "high": 116}, "implied_max_cost_per_signup_eur": {"low": 40, "high": 107}, "basis": "ceiling x 3-8% proxy; fx 1.0894", "sources": ["S1", "S15"]},
+    "demand_gaps": [
+      "Neutral comparison content (cost per 1,000 queries, citation behaviour) while SERPs are vendor listicles",
+      "Retired-name confusion ('perplexity search api vs sonar')",
+      "Free-credit message: buyers compare against free monthly searches at Exa, Tavily and Parallel; sign-up credit amount not stated by Perplexity",
+      "Framework and MCP integration presence (verify Perplexity repos manually)"
+    ],
+    "organic": {
+      "keywords": [
+        {"term": "perplexity api pricing", "lang": "en", "country": "US", "intent": "price", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "perplexity api key", "lang": "en", "country": "US", "intent": "product", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "perplexity search api vs sonar", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "tavily vs perplexity", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "moderate", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "cheapest web search api for llm", "lang": "en", "country": "US", "intent": "price", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "best web search api for llm", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "search api for ai agents", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]},
+        {"term": "how to add web search to llm", "lang": "en", "country": "US", "intent": "informational", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "moderate", "difficulty_basis": "inferred", "position_now": null, "position_checked": null, "sources": ["S17"]}
+      ],
+      "keywords_file": "runs/example-perplexity-search-api/raw/04-keywords.csv",
+      "volume_note": "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+      "ctr_by_position": {"1": {"low": 0.036, "high": 0.226}, "3": {"low": 0.008, "high": 0.058}, "10": {"low": 0.001, "high": 0.005}, "2": null, "4": null, "5": null, "6": null, "7": null, "8": null, "9": null, "region": "US", "note": "reused: low = with AI answer, high = without; First Page Sage 2026-09-22, vendor panel", "sources": ["S17"]},
+      "click_loss": {"low": 0.38, "high": 0.58, "basis": "study", "sources": ["S17"]},
+      "reach_per_post": [
+        {"account_type": "personal", "low": 520, "high": 1006, "unit": "impressions (median)", "region": "not stated", "sources": ["S17"]},
+        {"account_type": "company_page", "low": 244, "high": 659, "unit": "impressions (median)", "region": "not stated", "sources": ["S17"]}
+      ],
+      "competitor_organic": [
+        {"competitor": "Tavily", "top10_keywords": null, "posts_per_month": {"blog": 5, "company_page": null}, "personal_posting": "public data only", "type": "proxy", "sources": ["S17"]},
+        {"competitor": "Exa", "top10_keywords": null, "posts_per_month": {"blog": 2, "company_page": null}, "personal_posting": "public data only", "type": "proxy", "sources": ["S17"]}
+      ],
+      "claims": [
+        {"claim": "In-IDE ads give 5-8x more trial sign-ups per dollar than display", "by": "vendor", "sources": ["S13"]}
+      ]
+    }
+  },
+  "gaps": [
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "Could not be read: Google Trends direction and seasonality (page not readable)",
+    "From public Reddit data. Connect Reddit Data API for more depth. Same for X (X API), LinkedIn (LinkedIn Community Management API), YouTube (YouTube Data API v3)",
+    "Not found: TLDR AI, Rundown, Neuron price per send; sponsored article prices and reach per article",
+    "From public social data. Connect LinkedIn Community Management API for more depth."
+  ],
+  "sources": [
+    {"id": "S1", "title": "ECB, euro reference exchange rate, US dollar", "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html", "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Hacker News comments via Algolia search, query tavily", "url": "https://hn.algolia.com/api/v1/search?query=tavily&tags=comment&hitsPerPage=15", "published": "2026-11-14", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "Hacker News comments via Algolia search, query perplexity api", "url": "https://hn.algolia.com/api/v1/search?query=perplexity%20api&tags=comment&hitsPerPage=15", "published": "2026-06-28", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Stackmatix, Reddit Ads Minimum Spend", "url": "https://www.stackmatix.com/blog/reddit-ads-minimum-spend", "published": "2026-03-09", "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Search summary: X Ads budget and learning (Draft.dev, X help centre) (snippet)", "url": "https://draft.dev/learn/x-ads-quickstart-guide-saas", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "TLDR advertise, AI engineers audience (price status from search summary, snippet)", "url": "https://advertise.tldr.tech/audiences/ai-engineers/", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Dupple, Newsletter Advertising Cost in 2026", "url": "https://dupple.com/learn/newsletter-advertising-cost-2026", "published": "2026-04-23", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Search summary: Reddit learning phase, unverified mirror (snippet)", "url": "https://papaya-kheer-4b8a70.netlify.app/advertise/manage/learning-phase", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S9", "title": "officeholidays.com, USA 2027 (from state.json setup.holidays)", "url": "https://www.officeholidays.com/countries/usa/2027", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "ctaio.dev, AI conferences guide", "url": "https://ctaio.dev/en/guides/ai-conferences/", "published": "2026-10-23", "accessed": "2026-11-30"},
+    {"id": "S11", "title": "AI Engineer World's Fair 2027", "url": "https://www.ai.engineer/worldsfair/2027", "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S12", "title": "daily.dev, Developer Paid Media Benchmarks 2026", "url": "https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/", "published": "2026-10-29", "accessed": "2026-11-30"},
+    {"id": "S13", "title": "Idlen, Developer Advertising Benchmarks 2026", "url": "https://www.idlen.io/blog/developer-advertising-benchmarks-2026/", "published": "2026-01-20", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026-04-23", "accessed": "2026-11-30"},
+    {"id": "S15", "title": "Lenny's Newsletter with OpenView, free-to-paid conversion", "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion", "published": "2023-08-01", "accessed": "2026-11-30"},
+    {"id": "S16", "title": "earlier internal run (Campaign Lab playbook section 6: Google 30 conversions in 30 days; LinkedIn about 50 a month)", "url": null, "internal": true, "published": "undated", "accessed": "2026-11-30"},
+    {"id": "S17", "title": "earlier internal run (04-market.json, 2026-11-30): demand, CTR, reach, competitor and trade media rows", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
+  ]
+}

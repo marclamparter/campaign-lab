@@ -1,0 +1,116 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "03-ads",
+  "agent": "ads-analyst",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T17:40:00+01:00",
+  "status": "partial",
+  "headline": "No change since baseline: only Tavily (60) and Exa (37) buy Google ads; AWS, OpenAI, Brave and Perplexity show no API ads.",
+  "report": "runs/example-perplexity-search-api/03-ads.md",
+  "evidence": "runs/example-perplexity-search-api/03-ads.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "Quick run, counts only (RV1): Google Ads Transparency (US) read for 6 domains on the baseline's windows; Meta read by result count for 4 phrases. Same-day re-read, so no change in Tavily, Exa, Brave, Perplexity or platform.openai.com (baseline 2026-11-30).",
+    "Google US: Tavily 60 ads in 90 days (50 in the last 30), Exa 37 (28), Brave.com 18, Perplexity.ai about 200 (display cap, mostly consumer); platform.openai.com 0; aws.amazon.com 0.",
+    "New entrant Amazon Bedrock AgentCore Web Search (GA 2026-11-10): no Google ads on aws.amazon.com in 90 days; Meta keyword 'AgentCore' gives about 910 noisy results, none confirmed as an AgentCore Web Search ad (copy not read). AWS is sold through docs and announcements so far (inferred).",
+    "Meta US: exact phrase 'Perplexity Search API' and 'Brave Search API' return no ads; 'OpenAI API' returns about 6 results from other advertisers (DataCamp, N-iX), none from OpenAI.",
+    "Perplexity's own visible ads still sell Computer and the consumer app (baseline, 2026-11-30); no API ad found again. Sonar API was retired 27 Sep 2026.",
+    "LinkedIn Ad Library not read (RV1, filter ignored in the baseline): all LinkedIn cells unknown, manual check. Ad text, format, first-seen and run length of Google ads remain manual checks."
+  ],
+  "key_findings": [
+    {"id": "03-F1", "text": "Google US 90-day counts re-read on 2026-11-30 equal the baseline: Tavily 60, Exa 37, Brave.com 18, Perplexity.ai about 200; last 30 days Tavily 50, Exa 28. No change since baseline.", "label": "observed"},
+    {"id": "03-F2", "text": "aws.amazon.com shows 0 Google ads in the US for 2026-09-01 to 2026-11-30, and platform.openai.com shows 0; neither sells its search API through Google ads in this window.", "label": "observed"},
+    {"id": "03-F3", "text": "Meta US exact phrases 'Perplexity Search API' and 'Brave Search API' return no ads; 'OpenAI API' returns about 6 results from other advertisers.", "label": "observed"},
+    {"id": "03-F4", "text": "Meta US keyword 'AgentCore' returns about 910 results; no AgentCore Web Search ad was identified in them (copy not read, count only).", "label": "observed"},
+    {"id": "03-F5", "text": "Perplexity's own visible ads (baseline run, same day) sell Computer and the consumer app; no Search API ad found.", "label": "observed"},
+    {"id": "03-F6", "text": "Only Tavily and Exa of the five buy Google traffic at scale; the other developer-API sellers rely on docs, announcements and product (not paid ads) in this window.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "google_90d_tavily": {"value": 60, "unit": "ads", "source": "S1", "type": "observed"},
+    "google_30d_tavily": {"value": 50, "unit": "ads", "source": "S7", "type": "observed"},
+    "google_90d_exa": {"value": 37, "unit": "ads", "source": "S2", "type": "observed"},
+    "google_30d_exa": {"value": 28, "unit": "ads", "source": "S8", "type": "observed"},
+    "google_90d_brave_com": {"value": 18, "unit": "ads (domain-wide)", "source": "S5", "type": "observed"},
+    "google_90d_aws": {"value": 0, "unit": "ads", "source": "S3", "type": "observed"},
+    "google_90d_platform_openai": {"value": 0, "unit": "ads", "source": "S4", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "03-D1", "decision": "Read counts only: Google domain and date filter, Meta result counts; no ad detail pages, no LinkedIn.", "why": "RV1 and the earlier lesson: detail pages show no text or dates and cost the step its turns.", "based_on": ["S13"], "alternatives": ["Open each ad detail page"]},
+    {"id": "03-D2", "decision": "Treat a same-day re-read as confirming the baseline, not as a new trend.", "why": "Baseline and this run are both dated 2026-11-30; a change needs a later date.", "based_on": ["03-F1"], "alternatives": []}
+  ],
+  "data": {
+    "window": {"lookback_90d": "2026-09-01 to 2026-11-30", "last_30d": "2026-11-01 to 2026-11-30", "country": "US", "checked": "2026-11-30"},
+    "reused": ["Perplexity's own Meta ads (Computer, consumer app) and You.com's developer-API Meta ads from the earlier full run (2026-11-30) (2026-11-30), not re-read"],
+    "competitors": [
+      {"name": "Tavily", "segment": "Search and grounding APIs for agents", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 60, "new_last_30": 50, "ads": [], "note": "same as baseline; text and run length manual", "sources": ["S1", "S7"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "baseline read (2026-11-30), not re-read", "sources": ["S13"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "RV1, manual check", "sources": []}
+      ], "trade_media": []},
+      {"name": "Exa", "segment": "Search and grounding APIs for agents", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 37, "new_last_30": 28, "ads": [], "note": "same as baseline; text and run length manual", "sources": ["S2", "S8"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "baseline read, not re-read", "sources": ["S13"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "RV1, manual check", "sources": []}
+      ], "trade_media": []},
+      {"name": "Amazon Bedrock AgentCore Web Search", "segment": "Search and grounding APIs for agents", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "aws.amazon.com, US, 2026-09-01 to 2026-11-30; domain-wide, so no AWS ads at all; no baseline (new, GA 2026-11-10)", "sources": ["S3"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "keyword 'AgentCore' about 910 noisy results; none confirmed as AgentCore Web Search (copy not read); one ad 'with Amazon Web Services' seen as a sponsor of another advertiser", "sources": ["S9"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "RV1, manual check", "sources": []}
+      ], "trade_media": []},
+      {"name": "OpenAI", "segment": "Frontier-model APIs with built-in web search", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "platform.openai.com, US, 90 days; openai.com about 300 is consumer-heavy (baseline)", "sources": ["S4"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "exact phrase 'OpenAI API': about 6 results from other advertisers (DataCamp, N-iX), none from OpenAI", "sources": ["S12"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "RV1, manual check", "sources": []}
+      ], "trade_media": []},
+      {"name": "Brave", "segment": "AI search engines' developer APIs", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 18, "new_last_30": null, "ads": [], "note": "brave.com domain-wide, mostly browser; same as baseline", "sources": ["S5"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "exact phrase 'Brave Search API': No ads match", "sources": ["S10"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "RV1, manual check", "sources": []}
+      ], "trade_media": []},
+      {"name": "Perplexity (baseline)", "segment": "Baseline (Perplexity)", "libraries": [
+        {"library": "Google", "country": "US", "checked": "2026-11-30", "status": "ads found", "active_ads": 200, "new_last_30": null, "ads": [], "note": "about 200 (display cap, mostly consumer), same as baseline", "sources": ["S6"]},
+        {"library": "Meta", "country": "US", "checked": "2026-11-30", "status": "no ads found", "active_ads": 0, "new_last_30": 0, "ads": [], "note": "exact phrase 'Perplexity Search API': No ads match; Computer and consumer-app ads remain from baseline (not re-read)", "sources": ["S11", "S13"]},
+        {"library": "LinkedIn", "country": "US", "checked": "2026-11-30", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": [], "note": "RV1, manual check", "sources": []}
+      ], "trade_media": []}
+    ],
+    "openings": [
+      "Only Tavily (60) and Exa (37) buy Google traffic at scale among the five; the AWS, OpenAI and Brave API products show no API-specific ads in Google, so paid search for 'web search API' is contested by two vendors, not five.",
+      "No competitor shows a Meta ad for its search API under the exact API phrase (Perplexity, Brave, OpenAI: none); You.com's Meta campaign from the baseline remains the only visible developer-API creative.",
+      "AWS launched GA on 2026-11-10 with no visible paid ads in Google or identified in Meta: its launch push is in docs and news (inferred); the first-weeks window to be found by developers comparing options is not being bought by AWS.",
+      "Perplexity buys no ads for the Search API in Meta; a retired-API migration message (Sonar, retired 27 Sep 2026) has no paid presence by anyone found."
+    ],
+    "changes_since_baseline": "None: same-day re-read, all counts equal baseline (2026-11-30). New: AWS AgentCore Web Search added, 0 Google ads, no confirmed Meta ads.",
+    "manual_checks": [
+      "LinkedIn Ad Library, advertiser filter, US, for all six: https://www.linkedin.com/ad-library/search",
+      "Google Transparency detail pages for Tavily and Exa ads: text, format, run length",
+      "Meta Ad Library advertiser view for AWS (AgentCore Web Search), Exa, Tavily"
+    ]
+  },
+  "gaps": [
+    "From public LinkedIn data. Connect LinkedIn Community Management API for more depth. The LinkedIn Ad Library was not read (RV1; filter ignored in the baseline).",
+    "Google detail pages show no ad text, format, first-seen date or run length: manual checks. Counts are domain-level; aws.amazon.com and brave.com carry non-API ads too.",
+    "Meta read as result counts only: keyword search is not advertiser search, so 'no ads' means none surfaced for that phrase.",
+    "No sponsored trade media search this run (cap of 6 searches not used; baseline found none in 2026).",
+    "Reach, spend, clicks and cost per lead of competitor ads are not public; ad count and run length are proxies.",
+    "Tavily and Exa Meta cells and Perplexity's Computer ads reused from the baseline, not re-read."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Google Ads Transparency Center, tavily.com, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=tavily.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S2", "title": "Google Ads Transparency Center, exa.ai, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=exa.ai&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S3", "title": "Google Ads Transparency Center, aws.amazon.com, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=aws.amazon.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S4", "title": "Google Ads Transparency Center, platform.openai.com, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=platform.openai.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Google Ads Transparency Center, brave.com, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=brave.com&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Google Ads Transparency Center, perplexity.ai, US, 90 days", "url": "https://adstransparency.google.com/?region=US&domain=perplexity.ai&start-date=2026-09-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Google Ads Transparency Center, tavily.com, US, last 30 days", "url": "https://adstransparency.google.com/?region=US&domain=tavily.com&start-date=2026-11-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Google Ads Transparency Center, exa.ai, US, last 30 days", "url": "https://adstransparency.google.com/?region=US&domain=exa.ai&start-date=2026-11-01&end-date=2026-11-30", "published": null, "accessed": "2026-11-30"},
+    {"id": "S9", "title": "Meta Ad Library, keyword AgentCore, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=AgentCore&search_type=keyword_unordered", "published": null, "accessed": "2026-11-30"},
+    {"id": "S10", "title": "Meta Ad Library, exact phrase Brave Search API, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Brave%20Search%20API&search_type=keyword_exact_phrase", "published": null, "accessed": "2026-11-30"},
+    {"id": "S11", "title": "Meta Ad Library, exact phrase Perplexity Search API, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Perplexity%20Search%20API&search_type=keyword_exact_phrase", "published": null, "accessed": "2026-11-30"},
+    {"id": "S12", "title": "Meta Ad Library, exact phrase OpenAI API, US, active", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=OpenAI%20API&search_type=keyword_exact_phrase", "published": null, "accessed": "2026-11-30"},
+    {"id": "S13", "title": "earlier internal run (03-ads.json, 2026-11-30): baseline, reused", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S14", "title": "Amazon Bedrock AgentCore Web Search API reaches general availability (from 01-competitors S30)", "url": "https://letsdatascience.com/news/amazon-bedrock-agentcore-web-search-api-reaches-general-avai-c9deadc2", "published": "2026-11-10", "accessed": "2026-11-30"}
+  ]
+}

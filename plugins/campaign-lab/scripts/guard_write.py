@@ -32,11 +32,13 @@ ALLOWED_PATHS = {
     "ads-analyst": ["runs/*/03-ads.md", "runs/*/03-ads.json", "runs/*/raw/03-*",
                     "runs/*/03-ads.evidence.json"],
     "market-researcher": ["runs/*/04-market.md", "runs/*/04-market.json", "benchmarks/channels.md",
-                          "runs/*/04-market.evidence.json"],
+                          "runs/*/04-market.evidence.json", "runs/*/raw/04-keywords.csv"],
     "brand-auditor": ["companies/*/brand.md", "runs/*/05-brand.md", "runs/*/05-brand.json",
                       "runs/*/05-brand.evidence.json"],
     "strategist": ["runs/*/06-strategy.md", "runs/*/06-strategy.json",
                    "runs/*/06-strategy.evidence.json"],
+    "challenger": ["runs/*/06a-challenge.md", "runs/*/06a-challenge.json",
+                   "runs/*/06a-challenge.evidence.json"],
     "seo": ["runs/*/06b-seo.md", "runs/*/06b-seo.json", "runs/*/06b-seo.evidence.json"],
     "copywriter": ["runs/*/07-copy.md", "runs/*/07-copy.json",
                    "runs/*/07-copy.evidence.json"],
@@ -57,6 +59,7 @@ ALLOWED_COMMANDS = {
     "content-analyst": [TEARDOWN],
     "ads-analyst": [TEARDOWN],
     "simulator": [SIMULATE],
+    "media-planner": [SIMULATE],  # V37: simulated ranges for its options before checkpoint 4 (--out raw/08-media-plan-*)
     "monitor": [SIMULATE],
 }
 BLOCKED_TEARDOWN = {"sc-ads", "filings"}  # paid API / needs coordinator approval
@@ -146,6 +149,13 @@ def main():
     sys.exit(0)
 
 
+def extra_files(agent):
+    """V30: an agent may also write its own extra files (a keyword CSV, a table) in the run folder, named after its
+    step: runs/<run>/<step>-<name> and runs/<run>/raw/<step>-<name> (e.g. 04-market-keywords.csv). Never another step's."""
+    step = next(os.path.basename(p).split(".")[0] for p in ALLOWED_PATHS[agent] if p.startswith("runs/*/") and p.endswith(".md"))
+    return ["runs/*/%s-*" % step, "runs/*/raw/%s-*" % step]
+
+
 def path_ok(agent, path, root):
     if not path:
         return False
@@ -158,7 +168,7 @@ def path_ok(agent, path, root):
     if parts[:3] == [".claude", "agent-memory", f"{PLUGIN}-{agent}"] and len(parts) > 3:
         return True  # memory: project folder
     # Match segment by segment, so `*` never spans a folder boundary.
-    for pat in ALLOWED_PATHS[agent]:
+    for pat in ALLOWED_PATHS[agent] + extra_files(agent):
         segs = pat.split("/")
         if len(segs) == len(parts) and all(fnmatch.fnmatchcase(p, s) for p, s in zip(parts, segs)):
             return True

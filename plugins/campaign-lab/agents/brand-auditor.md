@@ -56,10 +56,11 @@ Use `marketing:brand-review` for the voice and claim review method.
 
 ## Competitor line timing
 
-You run in wave 1, at the same time as the competitor scout, so its file may not exist yet. As the last thing before writing, read `<run>/01-competitors.json`. If it is not there, write `pending: competitor step not ready` (never an earlier run's list: it misses competitors this run finds) and set `vs_competitors.status` to `"pending"` in the JSON. The coordinator then restarts you after step 1 with a narrow brief: fill the competitor lines only (Edit the brand file and update `05-brand.json`; change nothing else).
+You run in wave 1, at the same time as the competitor scout. **RV5: never write the competitor line in your main pass**: write `pending: competitor step not ready` and set `vs_competitors.status` to `"pending"` (never an earlier run's list: it misses competitors this run finds); don't wait for or read `01-competitors.json`. The coordinator then restarts you after step 1 with a narrow brief: fill the competitor lines only (Edit the brand file and update `05-brand.json`; change nothing else).
 
 ## Rules
 
+- **Known unreadable pages (rules.md, RV1):** never fetch LinkedIn company pages or posts, YouTube channel pages, X or Reddit; save the link and write "From public <source> data. Connect <tool> for more depth." with the tool RV1 names. Ad libraries: counts only.
 - Only the company's own material and coverage of it. No claims about the company from your own knowledge.
 - Write only the brand file of the run's company, never `${CLAUDE_PLUGIN_ROOT}/templates/company/`.
 - If the current brand file still has the older layout (no Brand and Products sections), move its content into the new sections and keep every proof point ID.

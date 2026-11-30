@@ -1,0 +1,28 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06-strategy",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T19:30:00+01:00",
+  "findings": [
+    {"id": "06-F1", "text": "Only newsletters ($25-$150, €23-€138 per sign-up), native developer networks ($50-$150, €46-€138) and in-IDE ($18-$29, €17-€27) have a low end under the €40-€107 per sign-up the €1,333 ceiling allows; Reddit, X and Google do not.", "label": "inferred",
+     "evidence": [{"source": "S5", "quote": "a lead is someone who signed up for a demo, trial", "quote_by": "editorial", "snippet_unverified": false}, {"source": "S1", "quote": "30 | 1.0894", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["04-F1", "04-F2", "04-D3"], "section": "Channel and format"},
+    {"id": "06-F2", "text": "Reddit at €7,000 buys about 10-51 sign-ups in 56 days against a 50+ conversions a week learning need, so paid Reddit cannot leave learning on this budget.", "label": "inferred",
+     "evidence": [{"source": "S8", "quote": "$50-$150 a day for 7 days", "quote_by": "editorial", "snippet_unverified": false}],
+     "upstream": ["04-F3", "04-F5"], "section": "Channel and format"},
+    {"id": "06-F3", "text": "Frontier-model web search lists at $10 per 1,000 plus tokens (Anthropic) to $14 per 1,000 after 5,000 free a month (Gemini, no token charge); platform.openai.com ran 0 Google ads in 90 days (03-F2); this run's content and ads research (02, 03) found no page comparing built-in model search with a dedicated search API on cost per 1,000.", "label": "inferred",
+     "evidence": [{"source": "S2", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["01-competitors (Anthropic S14, Google S15)", "03-F2", "02-F6", "02-content content_gaps"], "section": "The gap"},
+    {"id": "06-F4", "text": "Against search APIs price does not separate Perplexity: Parallel matches $1 and $5, Exa Lite is $4, and HN developers call $5 per 1K 'closer to average'.", "label": "inferred",
+     "evidence": [{"source": "S9", "quote": "The $5 per 1k is not expensive, I'd say it's closer to average.", "quote_by": "buyer", "snippet_unverified": false}],
+     "upstream": ["01-F3", "01-F4", "04-F6"], "section": "The gap"},
+    {"id": "06-F5", "text": "TLDR AI's price is unpublished and one secondary source says 'up to $18,000'; a single send could take most of the paid budget, so sends are bought one at a time against a rate card.", "label": "inferred",
+     "evidence": [], "upstream": ["04-F8"], "section": "Channel and format"},
+    {"id": "06-F6", "text": "Rough, not simulated: €18,000 across newsletters (€12,000 / €23-€138 = 87-522) and native networks (€6,000 / €46-€138 = 43-130) gives about 130-652 sign-ups and 4-52 MQLs at 3-8% ($25-$150 and $50-$150 at EUR/USD 1.0894). Cost per MQL at 5.5% depends on the midpoint: sign-up-range midpoints 304.5 + 86.5 = 391 sign-ups, 21.5 MQLs, €18,000 / 21.5 = €837; arithmetic-mean costs ($87.50 = €80.32, $100 = €91.79) give 149.4 + 65.4 = 214.8 sign-ups, 11.8 MQLs, €1,524; geometric-mean costs (√(25×150) = $61.24 = €56.21, √(50×150) = $86.60 = €79.50) give 213.5 + 75.5 = 289.0 sign-ups, 15.9 MQLs, €1,133 (the earlier €1,125 rounded MQLs to 16). Range about €837-€1,524; above the €1,333 ceiling in the arithmetic-mean case.", "label": "inferred",
+     "evidence": [{"source": "S1", "quote": "30 | 1.0894", "quote_by": "none", "snippet_unverified": false}], "upstream": ["04-F1", "04-F2", "04-market cost_per_mql", "06-D4", "07-verify gaps[3]"], "section": "Success criteria"}
+  ],
+  "decisions": ["06-D1", "06-D2", "06-D3", "06-D4", "06-D5", "06-D6", "06-D7", "06-D8", "06-D9", "06-D10", "06-D11", "06-D12", "06-D13", "06-D14", "06-D15", "06-D16"],
+  "upstream_verify_round2": {"round": 2, "file": "runs/example-perplexity-search-api/07-verify.json", "findings": ["remaining fail on data.message, data.offer"], "changed": ["message", "offer", "06-D7", "06-F3", "gap"], "decisions": ["06-D15"], "checkpoint": {"checkpoint": 3, "note": "approve, ungated"}},
+  "upstream_verify": {"round": 1, "file": "runs/example-perplexity-search-api/07-verify.json", "findings": ["07v-F28", "07v-F31", "07v-F32", "gaps[3]"], "changed": ["message", "hook", "ab_test.a", "ab_test.why_b", "message_why", "summary", "06-F3", "06-F6", "06-D2", "06-D7", "gap"], "decisions": ["06-D12", "06-D13", "06-D14"]},
+  "upstream_checkpoint": {"checkpoint": 2, "note": "Take bolder 1", "option": "runs/example-perplexity-search-api/06a-challenge.json data.options[0]", "findings": ["06a-F1", "06a-F2"], "changed": ["offer", "hook", "message", "ab_test", "message_why", "gaps", "to_confirm", "06-D7"], "decision": "06-D11"}
+}

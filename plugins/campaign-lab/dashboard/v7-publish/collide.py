@@ -43,6 +43,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse' || +cs.opacity === 0) return false;
       if (n.tagName === 'DIALOG' && !n.open) return false;
       if (n.hasAttribute('popover') && !n.matches(':popover-open')) return false;
+      if (n.tagName === 'DETAILS' && !n.open && !(el.closest('summary') && el.closest('summary').parentElement === n)) return false;  // a closed fold shows only its summary
     }
     return true;
   }
@@ -74,7 +75,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       Array.prototype.forEach.call(rg.getClientRects(), function (r) {
         var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
         if (b.r - b.l > 1 && b.b - b.t > 1) {
-          out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40) });
+          out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40), svg: el.closest('svg') ? (el.closest('text') || el) : null });  // V52: the chart label (one SVG <text>, its tspans included)
           // V13: part of the text shows and part is cut off, with no "…": clipped (scrolled-away text is not)
           var cutX = Math.max(0, c.l - r.left) + Math.max(0, r.right - c.r), cutY = Math.max(0, c.t - r.top) + Math.max(0, r.bottom - c.b);
           var scrolled = c.scrollT != null && (r.top < c.scrollT || r.bottom > c.scrollB);
@@ -86,6 +87,9 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       var v = el.tagName === 'SELECT' ? (el.selectedOptions[0] || {}).text : el.value;
       if (!v || !v.trim() || el.type === 'hidden' || el.type === 'checkbox' || (skip && el.closest(skip)) || !shown(el)) return;
       var c = clip(el.parentElement || el), r = el.getBoundingClientRect(); id++;
+      var fb = el.parentElement.getBoundingClientRect(), fs = win.getComputedStyle(el.parentElement);  // V51: a field (and a select's arrow) stays inside its box
+      var out_ = Math.max(fb.left + parseFloat(fs.borderLeftWidth) - r.left, r.right - fb.right + parseFloat(fs.borderRightWidth));
+      if (out_ > 0.5) cuts.push(v.trim().slice(0, 40) + ' (field ' + (el.name || el.id) + ' ' + Math.round(out_) + 'px outside its box)');
       var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
       if (b.r - b.l > 1 && b.b - b.t > 1) out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: v.trim().slice(0, 40) });
     });
@@ -106,13 +110,44 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       if ((b.left < lo - 1.5 || b.right > hi + 1.5) && !seen['m|' + q]) { seen['m|' + q] = 1; fails.push({ w: w, layer: 'page', a: 'outside the margin', b: q + ' ' + Math.round(b.left) + '-' + Math.round(b.right) + 'px, margin ' + Math.round(lo) + '-' + Math.round(hi), px: [0, 0] }); }
     });
   }
+  function template(layer, root, w) {  // V15: every pop-up: a serif title and green section labels
+    if (layer === 'architecture') return;  // its title is part of the picture
+    var t = root.querySelector('.cl-pop-t, .d-title, .th, h2');
+    if (!t || !shown(t)) { if (!seen['tt|' + layer]) { seen['tt|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'pop-up template', b: 'no title', px: [0, 0] }); } return; }
+    var cs = win.getComputedStyle(t);
+    var f0 = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();  // the font actually asked for first
+    if (!/^(Newsreader|Georgia|serif)$|Serif$/i.test(f0) || parseFloat(cs.fontSize) < 20) {
+      if (!seen['ts|' + layer]) { seen['ts|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'pop-up template', b: 'title is ' + cs.fontSize + ' ' + cs.fontFamily.split(',')[0], px: [0, 0] }); }
+    }
+    root.querySelectorAll('.cl-pop-h, .d-label, .v7-cp h3, .v7-agent dt').forEach(function (h) {
+      if (!shown(h)) return; var c = win.getComputedStyle(h);
+      if ((c.color !== 'rgb(46, 107, 87)' || c.textTransform !== 'uppercase') && !seen['th|' + layer]) {
+        seen['th|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'pop-up template', b: 'section label "' + h.textContent.trim().slice(0, 20) + '" is ' + c.color, px: [0, 0] });
+      }
+    });
+  }
   function words(layer, root, w) {  // W2: never MISSING, unread or not measured in what the page shows
     var t = (root.innerText || ''), m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
     if (m && !seen['w|' + layer + m[0]]) { seen['w|' + layer + m[0]] = 1; fails.push({ w: w, layer: layer, a: 'forbidden word', b: m[0].trim(), px: [0, 0] }); }
   }
+  function cards(root) {  // V55: SVG text stays inside the card (the smallest drawn rect) its start sits on
+    root.querySelectorAll('svg text').forEach(function (t) {
+      if (!t.textContent.trim() || !shown(t)) return;
+      var tb = t.getBoundingClientRect(); if (tb.width < 1) return;
+      var px = tb.left + 1, py = tb.top + tb.height / 2, best = null, area = 1e12;
+      t.ownerSVGElement.querySelectorAll('rect').forEach(function (r) {
+        if (r.getAttribute('fill') === 'transparent' || r.getAttribute('fill') === 'none' && !r.getAttribute('stroke')) return;
+        var rb = r.getBoundingClientRect();
+        if (rb.width < 20 || rb.height < 10 || px < rb.left || px > rb.right || py < rb.top || py > rb.bottom) return;
+        if (rb.width * rb.height < area) { area = rb.width * rb.height; best = rb; }
+      });
+      if (best && tb.right > best.right + 1) cuts.push(t.textContent.trim().slice(0, 40) + ' (runs ' + Math.round(tb.right - best.right) + 'px out of its card)');
+    });
+  }
   function check(layer, root, skip, w) {
     cuts = [];
     var bx = boxes(root, skip);
+    if (layer === 'architecture' || layer === 'agent' || layer === 'skill') cards(root);
     cuts.forEach(function (c) { var k = 'cut|' + layer + c.replace(/ \(cut.*/, ''); if (!seen[k]) { seen[k] = 1; fails.push({ w: w, layer: layer, a: 'clipped text', b: c, px: [0, 0] }); } });
     if (layer !== 'page' && layer !== 'console' && root.scrollWidth > root.clientWidth + 1 && !seen['sx|' + layer]) {  // V13: no sideways scroll in a pop-up
       seen['sx|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'sideways scroll', b: root.scrollWidth + 'px in ' + root.clientWidth + 'px', px: [0, 0] });
@@ -129,13 +164,19 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
         var a = bx[i], b = bx[j];
         if (a.id === b.id) continue;
         var ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
-        if (ox > %(slack)s && oy > %(slack)s) {
+        // V52: chart labels (SVG text) on one line must not touch either: less than 2 px apart counts ("22 Mar28 Mar")
+        if ((ox > %(slack)s || (a.svg && b.svg && a.svg !== b.svg && ox > -2)) && oy > %(slack)s) {
           var k = layer + '|' + a.s + '|' + b.s;
           if (!seen[k]) { seen[k] = 1; fails.push({ w: w, layer: layer, a: a.s, b: b.s, px: [Math.round(ox), Math.round(oy)] }); }
         }
       }
     }
   }
+  var redraw = function () {  // the charts the page redraws on resize (v4.js redrawNames)
+    void doc.body.offsetHeight;
+    if (win.dash) ['v3-timeline', 'v3-options', 'v3-sens', 'rb-mql', 'rb-cpm'].forEach(function (n) { try { win.dash.draw(n); } catch (e) {} });
+    void doc.body.offsetHeight;
+  };
   var closeAll = function () {
     doc.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
     doc.querySelectorAll('[popover]').forEach(function (p) { try { p.hidePopover(); } catch (e) {} });
@@ -148,15 +189,21 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     ['architecture', function () { return click('#open-arch'); }],
     ['agent', function () { click('#open-arch'); return click('[data-agent]'); }],
     ['step', function () { return click('.cl-step'); }],
-    ['confirm', function () { return click('#open-confirm'); }]
+    ['confirm', function () { return click('#open-confirm'); }],
+    ['checkpoint', function () { return click('.cl-cp-row[data-cp="1"]'); }],
+    ['setup', function () { return click('.cl-cp-row[data-cp="0"]'); }],
+    ['skill', function () { click('#open-arch'); return click('[data-skill]'); }]
   ];
   doc.querySelectorAll('[popover][id]').forEach(function (p) {
-    states.push(['popover ' + p.id, function () { try { p.showPopover(); return true; } catch (e) { return false; } }]);
+    states.push(['popover ' + p.id, function () { if (!p.textContent.trim()) return false; try { p.showPopover(); return true; } catch (e) { return false; } }]);  // an empty pop-up (e.g. no offer) never opens
   });
   for (var wi = 0; wi < widths.length; wi++) {
     var w = widths[wi];
     f.style.width = w + 'px';
     await frame(); await sleep(250);
+    // the page redraws its charts after a resize through timers and a ResizeObserver, which needs a rendered frame;
+    // on a busy machine that frame comes late, so run the same redraws now (twice: the first can resize a box)
+    for (var pass = 0; pass < 2; pass++) { redraw(); await frame(); }
     var sw = doc.documentElement.scrollWidth;  // no sideways scroll either
     if (sw > w + 1 && !seen['scroll' + w]) { seen['scroll' + w] = 1; fails.push({ w: w, layer: 'page', a: 'page width ' + sw + 'px', b: 'window ' + w + 'px', px: [sw - w, 0] }); }
     for (var si = 0; si < states.length; si++) {
@@ -169,7 +216,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       else {
         var top = doc.querySelectorAll('dialog[open]'), pop = doc.querySelector('[popover]:popover-open');
         var layer = pop || top[top.length - 1];
-        if (layer) { check(name, layer, null, w); words(name, layer, w); }
+        if (layer) { check(name, layer, null, w); words(name, layer, w); template(name, layer, w); }
       }
     }
   }
@@ -188,9 +235,10 @@ def check(preview, run, widths=WIDTHS, timeout=600):
         with open(path, "w", encoding="utf-8") as f:
             f.write(PROBE % {"src": "file://%s?run=%s" % (os.path.abspath(preview), run), "w0": widths[0], "h": HEIGHT,
                              "widths": json.dumps(widths), "slack": SLACK})
-        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
+        import overlap
+        out = overlap.chrome([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
                               "--window-size=1960,%d" % HEIGHT, "--virtual-time-budget=%d" % (len(widths) * 20000),
-                              "--dump-dom", "file://" + path], capture_output=True, text=True, timeout=timeout).stdout
+                              "--dump-dom", "file://" + path], timeout=180) or ""  # a hung browser is retried once
     m = re.search(r'<pre id="cl-collide">(.*?)</pre>', out, re.S)
     if not m:
         e = re.search(r'<pre id="cl-collide-err">(.*?)</pre>', out, re.S)
@@ -198,13 +246,20 @@ def check(preview, run, widths=WIDTHS, timeout=600):
     d = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
     if not d.get("boxes"):
         return ["run %s: the probe measured no text (page not loaded?)" % run]
-    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] in ("forbidden word", "clipped text", "sideways scroll", "outside the margin", "not drawn") else
+    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] in ("forbidden word", "clipped text", "sideways scroll", "outside the margin", "not drawn", "pop-up template") else
             "run %s at %dpx, %s: %r overlaps %r by %dx%dpx" % (run, x["w"], x["layer"], x["a"], x["b"], x["px"][0], x["px"][1])
             for x in d["fails"]]
 
 
+def check_all(preview, run_list, widths=WIDTHS):
+    """check() for several runs side by side (each in its own window of the shared Chrome); messages in run order."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=len(run_list) or 1) as pool:
+        return [m for ms in pool.map(lambda r: check(preview, r, widths), run_list) for m in ms]
+
+
 if __name__ == "__main__":  # python3 collide.py <preview.html>
     page = sys.argv[1]
-    fails = [m for r in runs(open(page, encoding="utf-8").read()) for m in check(page, r)]
+    fails = check_all(page, runs(open(page, encoding="utf-8").read()))
     print("\n".join(fails) or "no text overlaps")
     sys.exit(1 if fails else 0)

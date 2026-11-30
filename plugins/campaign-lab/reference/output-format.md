@@ -25,7 +25,7 @@ A source from an earlier run that does not ship (not a folder in `runs/`) is nam
 Findings and decisions get IDs that are unique in the run, so the dashboard and the user's messages can point at them:
 
 - Findings `<prefix>-F<n>`, decisions `<prefix>-D<n>`, numbered from 1 in the order they appear.
-- Prefix per step: `01`, `02`, `03`, `04`, `05`, `06`, `07` (copy), `07v` (verify), `08m` (media plan), `08s` (simulation), `09`, `10`.
+- Prefix per step: `01`, `02`, `03`, `04`, `05`, `06`, `06a` (challenge), `07` (copy), `07v` (verify), `08m` (media plan), `08s` (simulation), `09`, `10`.
 - Never reuse or renumber an ID. On a rework, unchanged findings keep their ID; new ones take the next free number; dropped ones are not reused.
 
 ## JSON file

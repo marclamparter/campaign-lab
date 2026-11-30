@@ -593,12 +593,18 @@ def read_checkpoints(b, st):
             row["schema"] = "campaign-lab/state@2"
             for s in cp.get("showings") or []:
                 ans = s.get("answer") or {}
-                sh = {"n": s.get("n"), "shown": s.get("shown"), "summary": s.get("summary") or [],
+                worded(b, "")  # V31: checkpoint text in the campaign type's words, never MISSING / unreadable / growth
+                ctype = ((st.get("setup") or {}).get("campaign_type") or "growth").replace("_", " ").capitalize()
+                sh = {"n": s.get("n"), "shown": s.get("shown"),
+                      "summary": [wording.checkpoint_line(x, b._wording, ctype) if isinstance(x, str) else x
+                                  for x in s.get("summary") or []],
                       "files": s.get("files") or [], "proposed": s.get("proposed") or [],
                       "decision": ans.get("decision"), "option": ans.get("option"),
                       "rating": ans.get("rating"), "notes": ans.get("notes"), "at": ans.get("at"),
                       "via": ans.get("via"), "message_id": ans.get("message_id"),
-                      "outcome": s.get("outcome"), "logged": s.get("logged")}
+                      "outcome": s.get("outcome"), "logged": s.get("logged"),
+                      # what changed after the answer: saved by runs from 1.1 on; older runs: none (never guessed)
+                      "changed": s.get("changed")}
                 if not ans:
                     missing(sh, "decision", "no answer yet")
                     missing(sh, "rating", "no answer yet")
@@ -1179,6 +1185,26 @@ def seo_pieces(seo):
     return out
 
 
+def organic_summary(org):
+    """One line for the Organic field: "12-month plan, 9.5–10 h/week: comparison guide, …; 2 SEO articles a month"
+    (06-strategy.json data.organic). None when the strategy has no organic plan."""
+    if not isinstance(org, dict):
+        return None
+    formats = []
+    for a in org.get("accounts") or []:
+        for x in (a.get("formats") or []) if isinstance(a, dict) else []:
+            if x not in formats:
+                formats.append(x)
+    h = org.get("hours_per_week") or {}
+    hours = ("%s–%s" % (h.get("low"), h.get("high")) if h.get("low") != h.get("high") else str(h.get("low"))) \
+        if isinstance(h, dict) and h.get("low") is not None else None
+    head = ", ".join(filter(None, ["%s-month plan" % org["months"] if org.get("months") else "Organic plan",
+                                   hours and "%s h/week" % hours]))
+    seo = (org.get("seo") or {}).get("articles_per_month")
+    tail = "; %s SEO articles a month" % seo if seo else ""
+    return head + (": " + ", ".join(formats) if formats else "") + tail if formats or tail or hours else None
+
+
 def read_copy(c7, seo=None):
     """The run's copy for its format, as pieces of labelled lines (main language and second-market version).
     From 07-copy.json data.copy (the copywriter's standard place); for runs written before it, from the
@@ -1330,6 +1356,10 @@ def build_story(b, st, docs, steps_by_key, rec, sim_options, sim_meta):
         missing(r, "recommend", "which copy runs with the chosen option: "
                                 + STORY_NO_FIELD % ("10-recommendation.json", "story.copy.recommend"))
     pieces, lead, how, groups = read_copy(c7, data("06b-seo"))
+    plan = organic_summary(data("06-strategy").get("organic"))
+    for g in groups:  # V28: the Organic field is a summary of the organic plan, never a post draft's first line
+        if g["key"] == "organic":
+            g["lead"] = {"piece": None, "label": "Plan", "main": plan, "second": None} if plan else None
     r["variants"], r["lead"], r["groups"] = pieces, lead, groups  # every piece; the card's first line; SEO etc.
     no_copy = ((st.get("setup") or {}).get("copy") == "none")  # the user chose a run without copy at Setup
     r["no_copy"] = no_copy
@@ -1522,6 +1552,7 @@ def inputs_tables(b):
                 out["products"][cells[0]] = cells[1]
         elif section and section.startswith("1.") and len(cells) >= 2 and cells[0].lower() != "value":
             out.setdefault("mql_status", cells[1])
+            out.setdefault("mql_definition", cells[0])
     return out
 
 
@@ -1652,10 +1683,17 @@ def step_visual(step_file, data, f, cur):
     return None
 
 
+CASE = {}  # lower-case word -> the run's own casing (TLDR, AI), filled per build from 06-strategy channels
+
+
+def recase(label):
+    return re.sub(r"[A-Za-z]+", lambda m: CASE.get(m.group(0).lower(), m.group(0)), label)
+
+
 def figures_visual(view):
     nums = [k for k in (view or {}).get("key_numbers") or [] if isinstance(k, dict) and isinstance(k.get("value"), (int, float))]
     if nums:
-        return {"kind": "figures", "items": [{"label": str(k["name"]).replace("_", " ").capitalize(),
+        return {"kind": "figures", "items": [{"label": recase(str(k["name"]).replace("_", " ").capitalize()),
                                               "value": "{:,}".format(k["value"])} for k in nums[:3]]}
     items = [("Findings", len((view or {}).get("key_findings") or [])), ("Decisions", len((view or {}).get("decisions") or [])),
              ("Sources", (view or {}).get("sources_count"))]
@@ -1704,20 +1742,42 @@ def key_results(texts, sim_options, f, first=(), found=None):
     return out
 
 
-def assumption_label(name):
-    """lead_to_mql -> Lead-to-MQL rate, cpc -> Cost per click (a simulation input's name in words)."""
+def assumption_label(name, names="", lead="lead"):
+    """lead_to_mql -> Lead-to-MQL rate, cpc -> Cost per click (a simulation input's name in words).
+    names: text holding the run's channel names, so a part keeps its real casing (V26: tldr-ai -> TLDR AI);
+    lead: the run's word for a lead (V25: sign-up)."""
     if "." in name:  # a part's input, e.g. paid.cpc or linkedin-uk.click_to_lead -> "Cost per click (paid)"
         part, name = name.split(".", 1)
         known = {"linkedin": "LinkedIn", "google": "Google", "uk": "UK", "us": "US", "eu": "EU", "seo": "SEO"}
         words = " ".join(known.get(w, w) for w in re.split(r"[-_ ]+", part) if w)
-        return "%s (%s)" % (assumption_label(name), words[:1].upper() + words[1:])
+        real = re.search(r"(?<!\w)%s(?!\w)" % re.escape(words).replace(r"\ ", r"[\s_-]+"), names or "", re.I)
+        words = real.group(0) if real else words[:1].upper() + words[1:]
+        return "%s (%s)" % (assumption_label(name, lead=lead), words)
     words = {"cpc": "cost per click", "ctr": "click-through rate", "cpm": "cost per 1,000 impressions",
              "cpl": "cost per lead"}.get(name)
     if words is None:
         words = re.sub(r"\bmql\b", "MQL", name.replace("_to_", "-to-").replace("_", " "))
         if "-to-" in words:
             words += " rate"
+    words = re.sub(r"\blead\b", lead, words)
     return words[0].upper() + words[1:]
+
+
+def definitions(text):
+    """{"lead": ..., "mql": ...} from a definition line ("Lead = an API sign-up (…). MQL = a sign-up that buys credits.")."""
+    out = {}
+    for k, w in (("lead", "lead"), ("mql", "MQL")):
+        m = re.search(r"\b%s\s*(?:=|is)\s+(.+?)(?:\.\s|\.?$|;)" % w, text or "", re.I)
+        if m:
+            out[k] = m.group(1).strip()
+    return out
+
+
+def lead_word(definition):
+    """The run's word for a lead: the head noun of its definition ("an API sign-up (an account …)" -> "sign-up").
+    shortcut: the last word before any bracket or clause; upgrade if a definition puts its noun first ("sign-up by …")."""
+    d = re.split(r"\s+(?:that|who|which|with|by|from)\b|[(,]", definition or "")[0].strip()
+    return (d.split() or ["lead"])[-1].lower()
 
 
 def checkpoint_answer(st, n):
@@ -1835,6 +1895,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     if f["option"] is None:
         missing(f, "option", "no chosen option in the simulation or state.json")
     f["option_id"] = rec.get("option_id")
+    # C3: the copywriter's content offer (07-copy.json data.offer), shown in the Recommendation card and Copy pop-up;
+    # runs before 1.1 have none, and the page then shows only the offer's name.
+    o = ((docs.get("07-copy") or {}).get("data") or {}).get("offer")
+    f["offer_detail"] = o if isinstance(o, dict) and o.get("title") else None
+    # Setup as answered: per question from runs that save setup_answers (1.1 on); older runs only kept the settings
+    f["setup_answers"] = st.get("setup_answers")
     for k in ("channel", "audience", "offer", "budget_total", "budget_daily", "days", "mql_p10", "mql_p50",
               "mql_p90", "cost_per_mql_p10", "cost_per_mql_p50", "cost_per_mql_p90", "target_low",
               "target_high", "target_status"):
@@ -1850,18 +1916,23 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         else:
             f[k] = None
             missing(f, k, "06-strategy.json has no data.%s (a list of one or more names)" % k)
-    # Fix D3: the card and labels follow the chosen option's own data: keep only the strategist's channels
-    # (and their formats, same place in the list) that the chosen simulated option runs.
+    # Fix D3 / V53: the card lists every channel the chosen simulated option runs ("TLDR AI newsletter + EthicalAds"),
+    # each under the strategist's name and format where the strategy has it (first word), else the option's own name.
     sim_chosen = next((o for o in data("08-simulation").get("options") or [] if o.get("chosen")), None) or {}
     och = str(sim_chosen.get("channel") or "")
-    if f.get("channels") and och:
-        keep = [i for i, c in enumerate(f["channels"]) if re.search(r"\b%s\b" % re.escape(c.split()[0]), och, re.I)]
-        if keep and len(keep) < len(f["channels"]):
-            fm = f.get("formats") or []
-            f["channels"] = [f["channels"][i] for i in keep]
-            f["formats"] = [fm[i] for i in keep if i < len(fm)] or None
-            derived(f, "channels", "06-strategy.json data.channels that the chosen option runs (08-simulation.json "
-                                   "options[chosen].channel: %s)" % och)
+    if och and f.get("channels"):  # a strategy without channels keeps "not in this run" (never guessed)
+        sch, sfm, names, fmts = f.get("channels") or [], f.get("formats") or [], [], []
+        for part in [p for p in re.split(r"\s*\+\s*", och) if p.strip()]:
+            i = next((i for i, c in enumerate(sch) if re.search(r"\b%s\b" % re.escape(c.split()[0]), part, re.I)), None)
+            name = sch[i] if i is not None else part.strip()
+            if name not in names:
+                names.append(name)
+                if i is not None and i < len(sfm):
+                    fmts.append((sfm[i], name))
+        # a channel the strategy names no format for: each format says its channel, so none reads as the other's
+        f["channels"] = names
+        f["formats"] = [m if len(fmts) == len(names) else "%s (%s)" % (m, c) for m, c in fmts] or None
+        derived(f, "channels", "08-simulation.json options[chosen].channel (%s), named as in 06-strategy.json data.channels" % och)
     # Where the budget and the max cost came from (header "Budget" note): Setup (state.json setup.budget),
     # the budget choice at checkpoint 4, or the inputs file (the simulation's ceiling source).
     sb = ((st.get("setup") or {}).get("budget") or {})
@@ -1905,6 +1976,19 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     fits_budget = lambda c: isinstance(c, dict) and re.search(r"budget|\bcap\b", "%s %s" % (c.get("label"), c.get("text")), re.I)
     f["budget_note"] = "; ".join(c.get("text") for c in (cu if isinstance(cu, list) else []) if fits_budget(c)) or None
     cu = [c for c in (cu if isinstance(cu, list) else [cu]) if not fits_budget(c)]
+    # V24: lead and MQL definitions go with the key metric, never in Custom (inputs §1 first: it holds the latest).
+    is_def = lambda c: re.search(r"\b(lead|MQL)\b[^.]*=|defin", "%s %s" % (c.get("label"), c.get("text")) if isinstance(c, dict) else str(c), re.I)
+    defs = definitions(inputs.get("mql_definition") or " ".join(
+        str(c.get("text") if isinstance(c, dict) else c) for c in cu if is_def(c)))
+    cu = [c for c in cu if not is_def(c)]
+    if f.get("goal") == "awareness":  # B8: an awareness run has no lead or MQL fields
+        defs = {}
+    f["definitions"] = defs or None
+    f["lead_word"] = lead_word(defs.get("lead"))
+    if f["lead_word"] != "lead" and f.get("metrics"):  # V25: labels follow the run's own definitions
+        f["metrics"] = [re.sub(r"\bleads?\b", lambda m: f["lead_word"] + ("s" if m.group(0).endswith("s") else ""), m) for m in f["metrics"]]
+    if not defs:
+        absent(f, "definitions", "no lead or MQL definition in inputs §1 or Setup")
     f["custom"] = [("%s: %s" % (c.get("label"), c.get("text")) if c.get("label") else c.get("text")) if isinstance(c, dict)
                    else str(c) for c in (cu if isinstance(cu, list) else [cu])
                    if (c.get("text") if isinstance(c, dict) else str(c).strip())] or None
@@ -2093,7 +2177,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 sens.append({"key": "%s:%s" % (r["option"], r["assumption"]), "option": r["option"],
                              "option_label": r.get("option_label"),
                              "role": "chosen" if o is chosen else "fallback",
-                             "assumption": r["assumption"], "label": assumption_label(r["assumption"]),
+                             "assumption": r["assumption"],
+                             "label": assumption_label(r["assumption"], "%s %s" % (f.get("channel"), r.get("option_label")), f.get("lead_word") or "lead"),
                              "swing": abs(r["swing_p50"]), "unit": r.get("unit") or cur})
     sens.sort(key=lambda r: -r["swing"])
     if not sens:
@@ -2114,6 +2199,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     for spec in RAIL:
         if spec.get("modes") and (f.get("mode") or "paid") not in spec["modes"] + ["research"]:
             continue  # e.g. the SEO step in a paid run: it does not run there
+        if spec["lab"] not in (st.get("steps") or {}) and not docs.get(spec["lab"]):
+            continue  # a step added after this run was made (e.g. the challenger, V49): not part of this run
         key = spec["key"]
         r = {"key": key, "name": spec["name"], "chart": spec["chart"], "lab": spec["lab"],
              "files": [{"step": k, "sources": (steps_by_key.get(k) or {}).get("sources_count")}
@@ -2197,19 +2284,42 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
             how_f = "06-strategy.json headline" if s6.get("headline") else "06-strategy.json first summary bullet"
             suggest, how_s = data("06-strategy").get("message"), "06-strategy.json data.message"
             why_f, why_s = "no headline or summary in 06-strategy.json", "no message in 06-strategy.json"
+        elif step_file == "06a-challenge":  # V45/V48: the verdict, then the first bolder option
+            ch = data("06a-challenge")
+            cons, opts = ch.get("contradictions") or [], ch.get("options") or []
+            if ch.get("verdict") == "follows":
+                found, how_f = ch.get("follows_line"), "06a-challenge.json follows_line"
+                suggest, how_s = "Keep the plan", "verdict follows: no bolder options"
+            elif ch.get("verdict") == "contradicts":
+                found = "%d choice%s the research doesn't back" % (len(cons), "" if len(cons) == 1 else "s")
+                how_f = "count of 06a-challenge.json contradictions"
+                if opts:
+                    suggest = "Bolder 1: %s" % opts[0].get("name")
+                    how_s = "06a-challenge.json options[0].name"
+            why_f, why_s = "no verdict in 06a-challenge.json", "no bolder option in 06a-challenge.json"
         elif step_file == "07-verify":
             v = data("07-verify")
             cnt = v.get("counts") or {}
-            if v.get("verdict"):
+            final = ((steps_by_key.get("07-verify") or {}).get("state") or {}).get("verdict")
+            if final and v.get("verdict") and final != v["verdict"]:
+                # V27: a coordinator check changed the verdict after the last verify file; its counts are stale
+                found = "Verdict: %s (after the coordinator's check; last verify round said %s)" % (final, v["verdict"])
+                how_f = "state.json steps.07-verify.verdict (final), 07-verify.json data.verdict (stale)"
+                stale = ((steps_by_key.get("07-verify") or {}).get("state") or {}).get("stale") or {}
+                suggest = stale.get("reason") if isinstance(stale, dict) else None
+                how_s = "state.json steps.07-verify.stale.reason"
+                why_f, why_s = "no verdict", "no reason recorded for the verdict change"
+            elif v.get("verdict"):
                 found = "Verdict: %s" % v["verdict"]
                 if cnt:
                     found += "; %s pass, %s fail, %s unknown" % (cnt.get("pass", 0), cnt.get("fail", 0),
                                                                cnt.get("unknown", 0))
                 how_f = "07-verify.json data.verdict and data.counts"
-            s7 = docs.get("07-verify") or {}
-            suggest = (s7.get("summary") or [None])[0]
-            how_s = "07-verify.json first summary line"
-            why_f, why_s = "no verdict in 07-verify.json", "no summary in 07-verify.json"
+            if not suggest:
+                s7 = docs.get("07-verify") or {}
+                suggest = (s7.get("summary") or [None])[0]
+                how_s = "07-verify.json first summary line"
+                why_f, why_s = "no verdict in 07-verify.json", "no summary in 07-verify.json"
         elif step_file == "07-copy":
             c7 = data("07-copy")
             sc = sto["copy"]
@@ -2586,6 +2696,16 @@ def worded(b, line):
         p = p if os.path.exists(p) else os.path.join(ROOT, DATA_SOURCES)
         b._wording = wording.parse(b.read_text(p) or "") if os.path.exists(p) else []
     return wording.phrase(line, b._wording)
+
+
+def font_faces():
+    """The page's two fonts as @font-face rules with the font files inlined (dashboard/v7-publish/fonts/), so a
+    preview needs no network: tests load it many times, and a font fetch held the headless clock."""
+    import base64
+    d = os.path.join(ROOT, "dashboard", "v7-publish", "fonts")
+    css = open(os.path.join(d, "fonts.css"), encoding="utf-8").read()
+    return re.sub(r"url\(([\w.-]+\.woff2)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode(
+        open(os.path.join(d, m.group(1)), "rb").read()).decode("ascii"), css)
 
 
 def scrub(b, value):
@@ -3086,6 +3206,11 @@ def build(run_dir, out_dir=None, preview=False):
     steps.insert(STEP_FILES.index("05-brand") + 1, read_inputs_merge(b, st))
     steps_by_key = {s["step"]: s for s in steps}
     steps_by_key["05-brand"]["product_brand"] = read_product_brand(run, docs)
+    CASE.clear()  # V26: channel names keep their real casing in labels made from snake_case names
+    for name in ((docs.get("06-strategy") or {}).get("data") or {}).get("channels") or []:
+        for w in str(name).split():
+            if w != w.lower() and w != w.capitalize():
+                CASE[w.lower()] = w
 
     # Reports: copy, check references, scan for personal data.
     reports = {}
@@ -3277,11 +3402,9 @@ window.dash = (function () {
            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
            "<title>Campaign Lab preview</title>"
            # Preview only: the v2 fonts and page colour that the dashboard's own tokens give it there.
-           "<link href=\"https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500"
-           "&family=Instrument+Sans:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
-           "<style>body{margin:0;background:#FAFBF9}</style></head><body>\n"
+           "<style>%s\nbody{margin:0;background:#FAFBF9}</style></head><body>\n"
            "<script type=\"application/json\" id=\"cl-preview-data\">%s</script>\n%s"
-           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (blob, shim, page))
+           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (font_faces(), blob, shim, page))
     with open(os.path.join(out_dir, "preview.html"), "w", encoding="utf-8") as f:
         f.write(doc)
 

@@ -1,0 +1,31 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-media-plan",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T21:10:00+01:00",
+  "findings": [
+    {"id": "08m-F1", "text": "One dated rate converts every figure: €1 = $1.0894 (ECB reference rate, 2026-11-30).", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "30 | 1.0894 (November 2026 calendar, ECB euro reference rate, US dollar)", "quote_by": "analyst", "snippet_unverified": false}],
+     "upstream": ["04-F1"], "section": "Cost ranges"},
+    {"id": "08m-F2", "text": "EthicalAds publishes Q4 2026 CPMs of $3.10-$8.00 (AI/ML US-tier $7.50), a $1,000 minimum buy and 10% off from $3,000; Carbon and daily.dev publish no price.", "label": "observed",
+     "evidence": [{"source": "S2", "quote": "per thousand impressions (CPM) with a $1,000 minimum ad buy", "quote_by": "vendor", "snippet_unverified": false},
+                  {"source": "S3", "quote": "Quoted per campaign, paid up front (no public CPM)", "quote_by": "analyst", "snippet_unverified": false}],
+     "upstream": [], "section": "Platform rules (current)"},
+    {"id": "08m-F3", "text": "TLDR AI publishes no price; one guide says up to $18,000 for a single TLDR placement; the plan assumes €2,000-€6,500 per slot, effective CPM €3.5-€14.8, against vendor $35-$60.", "label": "inferred",
+     "evidence": [{"source": "S9", "quote": "TLDR charges up to $18,000 for a single sponsorship placement", "quote_by": "analyst", "snippet_unverified": true},
+                  {"source": "S6", "quote": "$35-60 CPM", "quote_by": "vendor", "snippet_unverified": true}],
+     "upstream": ["04-F8", "06-F5"], "section": "Cost ranges"},
+    {"id": "08m-F4", "text": "Simulated cost per MQL P50 with stop rules: approved mix €1,408 (48% under €1,333), TLDR-weighted €1,281 (51%), TLDR AI only €1,250 (51%); without stop rules €1,538 (41%), €1,333 (47%), €1,250 (51%).", "label": "simulated",
+     "evidence": [], "upstream": ["06-F6"], "section": "Budget options"},
+    {"id": "08m-F5", "text": "EthicalAds simulates at P50 €174 per sign-up (P10 €71, P90 €456), above the €107 limit; at €4,000 it gives about 23 sign-ups, below the 30-sign-up floor.", "label": "simulated",
+     "evidence": [], "upstream": ["04-F2"], "section": "Floor"},
+    {"id": "08m-F6", "text": "No price exists for The Neuron or The Rundown AI; a hand check on The Neuron at assumed €2,300 per slot gives about €165 per sign-up.", "label": "inferred",
+     "evidence": [{"source": "S9", "quote": "no verified 2026 per-send price exists for either newsletter", "quote_by": "analyst", "snippet_unverified": true}],
+     "upstream": ["04-market trade_media"], "section": "Comparison"},
+    {"id": "08m-F7", "text": "Stop rules cut P50 spend to €15,714 (approved mix) and €17,929 (TLDR-weighted); they fire on TLDR AI in about 29% of runs and mostly on EthicalAds.", "label": "simulated",
+     "evidence": [], "upstream": [], "section": "Budget options"},
+    {"id": "08m-F8", "text": "Organic costs €38,700-€42,600 over 12 months; combined with €20,000 media and €1,800-€3,000 paid hours it is €60,500-€65,600; it needs 45-49 MQLs at €1,333; organic sign-ups are not forecast.", "label": "inferred",
+     "evidence": [], "upstream": ["06-D8"], "section": "Budget options"}
+  ],
+  "decisions": ["08m-D1", "08m-D2", "08m-D3", "08m-D4", "08m-D5", "08m-D6"]
+}

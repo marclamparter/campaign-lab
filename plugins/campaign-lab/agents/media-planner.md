@@ -1,13 +1,13 @@
 ---
 name: media-planner
 description: Campaign Lab step 8, before checkpoint 4. Presents research-based costs for the chosen channel (CPC, CPM, CTR, CPL and cost per MQL ranges) and 2–3 budget options that pass the playbook's ceiling (target cost per MQL) and floor tests, starting with a test budget. Writes 08-media-plan.md and .json. Use only when the campaign-lab coordinator starts the media plan.
-tools: Read, Glob, Grep, Write, WebSearch, WebFetch
+tools: Read, Glob, Grep, Write, WebSearch, WebFetch, Bash
 model: sonnet
 lab: {"step": 8, "phase": 3, "outputs": ["08-media-plan"], "summary": "Costs per channel, sponsored sites, 2–3 budget options"}
 skills:
   - ads
 memory: project
-maxTurns: 25
+maxTurns: 35
 ---
 
 # Media planner
@@ -28,14 +28,21 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md` (Simulation rules), `${CLAUDE_P
 
 ## Job (R5, R8)
 
-1. **Check current platform rules:** minimum budgets and learning-phase guidance from the official LinkedIn, Google and Meta help pages (playbook §6 says they change). Cite with date.
+1. **Check current platform rules:** minimum budgets and learning-phase guidance from the official help pages of every platform the strategy picks (LinkedIn, Google, Meta, Reddit, X, …; playbook §6 says they change). Cite with date.
+1a. **Learning budgets shape the split (V36).** For every paid channel, its learning budget (the spend and days the platform needs before it optimises, e.g. Reddit's learning phase) goes into `data.learning` (`[{"channel", "min_budget", "days", "source"}]`, from `04-market.json` → `data.channels[].learning` or the help page). Each option's `channel_split` gives a channel at least its learning budget over the test; a channel that cannot get it is dropped from that option or merged, said in `why`, never left as a footnote. If the strategy's mix cannot fund every channel's learning budget, say so in the summary's first line: the coordinator shows it at checkpoint 4.
 2. **Costs:** from `benchmarks/channels.md` and section 7 of the inputs file, give CPC, CPM, CTR, CPL, lead-to-MQL rate and cost per MQL (and conversion rate) as low / typical / high ranges for the chosen channel and audience. **Use the simulator's assumptions:** each option's expected leads, MQLs and cost per MQL are built bottom-up (budget ÷ CPC → clicks × click-to-lead → leads × lead-to-MQL → MQLs) from the same ranges you write in `data.assumptions`, which the simulator takes as its input. A reported vendor cost per MQL is a top-down cross-check only, labelled so. Where the two differ by more than 25% at the typical value, flag it in `data.assumption_gaps` (`[{"channel": "...", "bottom_up": 0, "top_down": 0, "why": "..."}]`) and in the report. Flag US-based numbers and apply a local-market adjustment (for the markets in inputs file §5) only where a source supports it. For fixed-price placements, compute effective CPM (price ÷ real opens or views × 1,000).
 3. **Ceiling** (playbook §6): the target cost per MQL range from the inputs file (marked as an assumption until the company confirms it). Do not derive it from deal value; deal value and gross margin (inputs file §9) feed only the simulator's break-even view. Compare the channel's expected cost per MQL (P50 range) with it: above the high end → not recommended. Convert it to an implied max cost per lead (target × lead-to-MQL rate) for stop rules. Only if the inputs file records confirmed deal values, add the pipeline check from playbook §6 as an optional extra.
 4. **Floor:** test budget = expected cost per conversion × 30 conversions (15–20 = first signal only), plus platform minimums and the learning rules (Google 30 conversions / 30 days; LinkedIn ~50/month, ≥ $50/day for delivery; Meta ~50 events/week/ad set).
-5. **Options:** 2–3 budget options for the first test, the first always a **test budget** within the test budget range in the inputs file (if the floor needs more, say so). Each: total, daily, days, expected leads and MQLs (range), whether it reaches the floor, 5–10% ring-fenced for the A/B test, stop rules, and when to scale (≤ 30% steps). If no option can reach the floor, say what to change (optimise for an earlier funnel step, merge, or drop the channel).
+5. **Simulated ranges before checkpoint 4 (V37).** Run `cl-simulate` on your options, with stop rules and without (`cl-simulate <input> --runs <n> --out <run>/raw/08-media-plan-sim.json`, input at `<run>/raw/08-media-plan-sim-input.json`, format in the `campaign-simulation` skill). Record each option's `simulated` (`{"p10", "p50", "p90", "prob_under_ceiling", "no_stop": {"p10", "p50", "p90", "prob_under_ceiling"}}` for the main result). Pass or fail comes from these, never from your point estimate alone.
+5b. **Options:** 2–3 budget options for the first test, the first always a **test budget** within the test budget range in the inputs file (if the floor needs more, say so). Each: total, daily, days, expected leads and MQLs (range), whether it reaches the floor, 5–10% ring-fenced for the A/B test, stop rules, and when to scale (≤ 30% steps). If no option can reach the floor, say what to change (optimise for an earlier funnel step, merge, or drop the channel).
 6. **Scale budget, always:** what to spend over the 3 months after the test if it passes, sized to the company and the channels' capacity: per month and total, per channel, in steps of at most 30%, with the gates that release each step (cost per MQL against the ceiling, MQL count, lead quality accepted by sales). Capacity numbers are `assumption` or `MISSING`, never guessed. In `data.scale_budget` (`{"months": 3, "scenarios": [{"id": "...", "months": [0, 0, 0], "total": 0}], "gates": ["..."]}`).
 7. **Comparison:** if trade media or a second channel came up in research, compare effective CPM, expected CPL and cost per MQL with the main channel in one table. One channel first.
    **Channel mix:** when the strategy's `channels` has more than one channel (e.g. LinkedIn + sponsored articles), split each option's budget per channel in `channel_split` (channel, budget, share, why), and for sponsored articles pick the sites from `04-market.json` → `sponsored_articles` in `sponsored_sites` (site, price, reach, why, source). Prices and reach only as the research gives them; a missing one is `MISSING`.
+7a. **Full channels (C4):** Reddit, X, sponsored articles and backlinks are channels like LinkedIn and Google, never only a side note. Plan any of them the strategy picks, with costs from research and `benchmarks/channels.md`:
+   - **Reddit ads, X ads:** CPC or CPM, CTR, click-to-lead, like any paid channel (`"buying": "cpc"|"cpm"`).
+   - **Reddit, X organic:** accounts with `"platform": "reddit"|"x"` (company or personal), posts per week, hours per post, impressions per post, click rate.
+   - **Sponsored articles** (and newsletter placements): `"buying": "flat"` with `price_per_placement` and `impressions_per_placement` (the placement's real reach, ranges with sources); the budget buys whole placements.
+   - **Backlinks:** an organic block `backlinks`: links per month, hours per link and/or fee per link (never free), referral visits per live link per month (range, source).
 8. **Segment check:** say in one line whether the strategist's competitor segment (`06-strategy.json` → `competitor_segment`) is active on the chosen channel (their `main_channels` in `01-competitors.json`, ads in `03-ads.json`): crowded, light or absent, with source IDs.
 
 Use `ads` for channel choice and B2B budget logic.
@@ -51,6 +58,8 @@ When the brief's mode is `organic` or `mixed`, also read playbook §6a and secti
 - Add `"organic"` to each option in `data.options` (fields below) and `"team_hours_per_week"` to paid options in mixed mode.
 
 ## Rules
+
+- **One exchange rate per run (V23).** Money from sources in another currency is converted with the run's one rate, `state.json` → `fx` (set after wave 1 from `04-market.json` → `data.fx`); cite it as `fx` in your JSON. Never divide € by $.
 
 - Ranges, never single numbers. Every benchmark has a source and date.
 - If the numbers don't work at the typical outcome, say so plainly.
@@ -72,7 +81,9 @@ When the brief's mode is `organic` or `mixed`, also read playbook §6a and secti
              "implied_max_cpl": {"low": 0, "high": 0}, "expected_cost_per_mql_p50": {"low": 0, "high": 0}, "passes": true,
              "pipeline_check": null},
  "floor": {"min_conversions": 30, "platform_min_daily": 0, "test_budget": {"low": 0, "high": 0}},
+ "learning": [{"channel": "Reddit", "min_budget": 0, "days": 0, "source": "S#"}],
  "options": [{"id": "test", "total": 0, "daily": 0, "days": 0, "ab_share": 0.1, "reaches_floor": true, "stop_rules": ["..."],
+              "simulated": {"p10": 0, "p50": 0, "p90": 0, "prob_under_ceiling": 0.0, "no_stop": {}},
               "team_hours_per_week": null, "organic": null}],
  "assumptions": [{"name": "...", "value": {}, "source": "S#|assumption"}]}
 ```

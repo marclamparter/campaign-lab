@@ -1,0 +1,140 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "06a-challenge",
+ "agent": "challenger",
+ "run": "runs/example-perplexity-search-api",
+ "company": "perplexity",
+ "product": "search-api",
+ "mode": "mixed",
+ "status": "complete",
+ "headline": "The plan picks Google Search, which its own research prices above TLDR AI and Reddit; two bolder options.",
+ "summary": [
+  "Test fixture (tests/test_challenger.py), built from the mock-up in docs/challenger-checkpoint-mockup.md.",
+  "3 choices the research doesn't back: Google over cheaper channels, an empty paid-search slot, no comparison offer.",
+  "Bolder 1: TLDR AI + Reddit; bolder 2: own the comparison with an ungated guide."
+ ],
+ "key_numbers": {
+  "contradictions": {
+   "value": 3,
+   "unit": "count",
+   "type": "observed"
+  },
+  "options": {
+   "value": 2,
+   "unit": "count",
+   "type": "observed"
+  }
+ },
+ "data": {
+  "verdict": "contradicts",
+  "contradictions": [
+   {
+    "choice": "channel",
+    "plan": "Google Search €11,000",
+    "finding": "TLDR AI about €51 per sign-up; Google likely above €110",
+    "based_on": [
+     "04-F12"
+    ]
+   },
+   {
+    "choice": "channel",
+    "plan": "paid search",
+    "finding": "no competitor runs developer-API search ads",
+    "based_on": [
+     "03-F2"
+    ]
+   },
+   {
+    "choice": "offer",
+    "plan": "sign-up page",
+    "finding": "three competitors publish 'vs Perplexity' pages, Perplexity none",
+    "based_on": [
+     "01-F4"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "bolder-1",
+    "name": "Where the audience reads",
+    "changes": [
+     "channels"
+    ],
+    "channels": [
+     {
+      "channel": "TLDR AI",
+      "budget": 11000
+     },
+     {
+      "channel": "Reddit",
+      "budget": 7000
+     }
+    ],
+    "offer": "sign-up and key",
+    "hook": "price-led",
+    "cost_per_result": {
+     "low": 51,
+     "high": 233,
+     "unit": "per sign-up",
+     "currency": "EUR",
+     "based_on": [
+      "04-F12"
+     ]
+    },
+    "why_bolder": "drops the channel with no competitor proof",
+    "risk": "Reddit's learning budget at €7,000"
+   },
+   {
+    "id": "bolder-2",
+    "name": "Own the comparison",
+    "changes": [
+     "channels",
+     "offer",
+     "hook"
+    ],
+    "channels": [
+     {
+      "channel": "TLDR AI",
+      "budget": 8000
+     },
+     {
+      "channel": "Reddit",
+      "budget": 7000
+     }
+    ],
+    "offer": "ungated guide: Perplexity Search API vs Tavily, Exa and OpenAI web search",
+    "hook": "Prices side by side, sourced and dated",
+    "cost_per_result": {
+     "low": 51,
+     "high": 233,
+     "unit": "per sign-up",
+     "currency": "EUR",
+     "based_on": [
+      "04-F12"
+     ]
+    },
+    "why_bolder": "answers the comparison competitors already own",
+    "risk": "needs sourced competitor prices before launch"
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "06a-F1",
+   "text": "The plan picks Google Search over cheaper research channels.",
+   "sources": [
+    "S1"
+   ]
+  }
+ ],
+ "decisions": [],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "04-market.json",
+   "url": null,
+   "internal": true
+  }
+ ],
+ "report": "runs/example-perplexity-search-api/06a-challenge.md"
+}

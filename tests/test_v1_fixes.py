@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 
+import _lab  # noqa: E402
 from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, env  # noqa: E402,F401
 import check_step  # noqa: E402
 import lab_map  # noqa: E402
@@ -218,7 +219,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 59)):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -283,7 +284,7 @@ class PreviewAgentsWording(unittest.TestCase):
     def test_V8_phone_buttons_first(self):
         page, ov = self.src("index.html"), self.src("overlap.py")
         self.assertIn(".cl-page .cl-front .v4-head > .v4-buttons { order: 2;", page)
-        self.assertIn(".cl-front > .cl-rail { order: 3; }", page)
+        self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", page)
         self.assertIn("def phone(", ov)
         self.assertIn("phone(tmp, os.path.abspath(preview), r)", ov)
 
@@ -301,12 +302,13 @@ class PreviewAgentsWording(unittest.TestCase):
         self.assertIn("worded(b, x)", open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read())
 
     def test_W1_every_shipped_file_and_page_text_is_worded(self):
-        """Every shipped example file (json and md, raw files too) and every page file is already worded by
-        scripts/wording.py: running it changes nothing, and "unread" / "not measured" appear nowhere (fix W1, 1.0.5)."""
+        """Every shipped example file people read (json and md; never a machine file, V42) and every page file is already
+        worded by scripts/wording.py: running it changes nothing, and "unread" / "not measured" appear nowhere (W1, 1.0.5)."""
         sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
         import wording
         rows = wording.load_rows(PLUGIN)
-        files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True) if p.endswith((".json", ".md"))]
+        files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True)
+                 if p.endswith((".json", ".md")) and not wording.is_machine(p)]
         self.assertGreater(len(files), 100)
         pages = [os.path.join(PLUGIN, "dashboard", d, "index.html") for d in ("v7-publish", "template")]  # rendered text: test_text_collisions
         for p in files + pages:
@@ -316,19 +318,23 @@ class PreviewAgentsWording(unittest.TestCase):
 
     def test_W2_no_forbidden_word_anywhere_shipped(self):
         """Plain text search, no wording function: MISSING (any case of the word in capitals), unread and not measured
-        appear in no shipped example file (every file, any type) and in no built dashboard text."""
+        appear in no shipped example file people read (any type; machine files keep the simulator's own sentinels, V42)
+        and in no built dashboard text."""
+        sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
+        import wording
         bad = re.compile(r"\bMISSING\b|(?i:\bunread\b|\bnot measured\b)")
         hits = []
         for root, _, names in os.walk(os.path.join(PLUGIN, "example")):
             for n in names:
                 p = os.path.join(root, n)
+                if wording.is_machine(p):
+                    continue
                 try:
                     text = open(p, encoding="utf-8").read()
                 except UnicodeDecodeError:
                     continue
                 hits += ["%s: %s" % (os.path.relpath(p, PLUGIN), m.group(0)) for m in bad.finditer(text)][:3]
-        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT, env=env(),
-                           capture_output=True, text=True)
+        r = _lab.build()
         self.assertTrue(r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr)
         for p in glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json")):
             text = open(p, encoding="utf-8").read()
@@ -343,8 +349,7 @@ class PreviewAgentsWording(unittest.TestCase):
         sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
         import wording
         rows = wording.load_rows(PLUGIN)
-        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT, env=env(),
-                           capture_output=True, text=True)
+        r = _lab.build()
         if r.returncode and "Overlap test" not in r.stdout + r.stderr:
             self.fail(r.stdout + r.stderr)
         data = glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json"))
@@ -353,6 +358,85 @@ class PreviewAgentsWording(unittest.TestCase):
             raw = open(p, encoding="utf-8").read()
             self.assertNotRegex(raw, r"(?i)\bunread\b|\bnot measured\b", p)
             self.assertEqual(wording.reword_file(p, rows), raw, os.path.basename(p))
+
+
+class LayoutPolish(unittest.TestCase):
+    """V14-V18 (1.1): Architecture polish, one pop-up template, skill pop-up, checkpoint rows, rail width."""
+    V7 = os.path.join(PLUGIN, "dashboard", "v7-publish")
+
+    def src(self, name):
+        return open(os.path.join(self.V7, name), encoding="utf-8").read()
+
+    def test_V14_architecture_polish(self):
+        import lab_map
+        lab = lab_map.load(PLUGIN)
+        svg = lab["arch_svg"]
+        self.assertEqual(svg.count('class="arch-chip"'), sum(len(a.get("skills") or []) for a in lab["agents"]))
+        self.assertEqual(svg.count("#2E6B57"), len(lab["checkpoints"]))  # green only for the checkpoint bars
+        self.assertIn('class="arch-link"', svg)
+        self.assertNotIn(lab["architecture"]["models"], svg)  # in the Details fold, not the picture
+        self.assertNotIn(lab["architecture"]["subtitle"], svg)  # the top is the title only
+        app = self.src("app.js")
+        self.assertIn('<details class="arch-details"><summary>Details</summary>', app)
+        self.assertIn(".arch-col .arch-link { display: none; }", self.src("index.html"))
+
+    def test_V15_one_popup_template(self):
+        page = self.src("index.html")
+        self.assertIn("V15: one template for every pop-up", page)
+        for sel in (".cl-pop-t", ".cl-dlg .d-title", ".v6-pop .th", ".cl-pop-h", ".cl-dlg .d-label"):
+            self.assertIn(sel, page)
+
+    def test_V16_skill_sentence(self):
+        import lab_map
+        self.assertEqual(lab_map.plain_sentence("When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, "
+                                                "or asks a judgement call on them: are ads worth it"),
+                         "Planning, running or fixing paid ads on Google, Meta and LinkedIn.")
+        info = lab_map.load(PLUGIN)["skills_info"]
+        for k, v in info.items():
+            if ":" in k:
+                self.assertIsNone(v["what"], k)  # marketing plugin: source and users only
+                continue
+            self.assertTrue(v["what"] and v["what"][0].isupper() and v["what"].endswith("."), (k, v["what"]))
+            self.assertNotIn("When the user", v["what"])
+            self.assertLessEqual(len(v["what"]), 160, k)
+            self.assertTrue(v["used_by"], k)
+
+    def test_V17_checkpoint_rows_and_popups(self):
+        v7, app, skill = self.src("v7.js"), self.src("app.js"), open(os.path.join(PLUGIN, "skills", "run", "SKILL.md"), encoding="utf-8").read()
+        self.assertIn("Not recorded in this run.", v7)
+        self.assertNotIn("changed_log", v7 + app)
+        self.assertIn('class="cl-cp-row" data-cp="', app)
+        self.assertIn('"changed": [', skill)
+        self.assertIn("`setup_answers` (1.1 on)", skill)
+        self.assertIn('f["setup_answers"] = st.get("setup_answers")', open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read())
+        self.assertIn(".cl-cp-l { font-weight: 600; flex: none; white-space: nowrap; }", self.src("index.html"))
+
+    def test_V18_rail_stretches(self):
+        self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", self.src("index.html"))
+
+
+class MarketingPlugin(unittest.TestCase):
+    """V20: Setup says whether Anthropic's marketing plugin is enabled; the README's install steps name it."""
+
+    def test_V20_setup_checks_the_marketing_plugin(self):
+        import setup_project
+        tmp = tempfile.mkdtemp()
+        try:
+            self.assertFalse(setup_project.marketing_plugin(tmp, home=tmp))
+            os.makedirs(os.path.join(tmp, ".claude"))
+            json.dump({"enabledPlugins": {"marketing@knowledge-work-plugins": True}}, open(os.path.join(tmp, ".claude", "settings.json"), "w"))
+            self.assertTrue(setup_project.marketing_plugin(tmp, home=os.path.join(tmp, "nohome")))
+            json.dump({"enabledPlugins": {"marketing@knowledge-work-plugins": False}}, open(os.path.join(tmp, ".claude", "settings.json"), "w"))
+            self.assertFalse(setup_project.marketing_plugin(tmp, home=os.path.join(tmp, "nohome")))
+        finally:
+            shutil.rmtree(tmp, True)
+        used = {sk.split(":", 1)[1] for f in glob.glob(os.path.join(PLUGIN, "agents", "*.md"))
+                for sk in re.findall(r"^  - (marketing:\S+)$", open(f, encoding="utf-8").read().split("\n---", 1)[0], re.M)}
+        self.assertEqual(used, set(setup_project.MARKETING_SKILLS))  # the list Setup names is the agents' own
+        readme = read(REPO, "README.md")
+        install = readme[readme.index("## Install"):readme.index("## Commands")]
+        self.assertIn("claude plugin install marketing@knowledge-work-plugins --scope user", install)
+        self.assertIn("claude plugin marketplace add anthropics/knowledge-work-plugins", install)
 
 
 class PageCheckFixes(unittest.TestCase):
@@ -410,9 +494,10 @@ class Examples(unittest.TestCase):
     def test_C_two_examples_with_labels(self):
         runs = lab_map.read_runs(PROJECT)
         ex = {r["folder"]: r for r in runs if str(r["n"]).startswith("example")}
-        self.assertEqual(ex["runs/example-claude-design"]["short_name"], "Example · Claude Design (lead gen)")
-        self.assertEqual(ex["runs/example-kuka-linear-units"]["short_name"], "Example · KUKA (awareness)")
-        self.assertEqual(len({r["n"] for r in ex.values()}), 2)
+        self.assertEqual(ex["runs/example-claude-design"]["short_name"], "Example · Anthropic Claude Design (lead gen, full)")
+        self.assertEqual(ex["runs/example-kuka-linear-units"]["short_name"], "Example · KUKA Robot periphery (awareness, full)")
+        self.assertEqual(ex["runs/example-perplexity-search-api"]["short_name"], "Example · Perplexity Search API (lead gen, quick)")
+        self.assertEqual(len({r["n"] for r in ex.values()}), 3)
         self.assertEqual(lab_map.default_run([{"n": "example"}, {"n": "example-2"}]), "example")
         self.assertEqual(lab_map.default_run([{"n": "example"}, {"n": "example-2"}, {"n": "1"}]), "1")
 

@@ -1,0 +1,35 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "03-ads",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T17:40:00+01:00",
+  "findings": [
+    {"id": "03-F1", "text": "Google US counts equal the baseline: Tavily 60 (50 in 30 days), Exa 37 (28), Brave.com 18, Perplexity.ai about 200.", "label": "observed", "evidence": [
+      {"source": "S1", "quote": "60 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S2", "quote": "37 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S7", "quote": "50 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S8", "quote": "28 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S5", "quote": "18 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S6", "quote": "~200 ads", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F2", "text": "aws.amazon.com and platform.openai.com show 0 Google ads in the US for 90 days.", "label": "observed", "evidence": [
+      {"source": "S3", "quote": "0 ads", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S4", "quote": "0 ads", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F3", "text": "Meta US exact phrases return no ads for Perplexity Search API and Brave Search API; OpenAI API returns about 6 results from other advertisers.", "label": "observed", "evidence": [
+      {"source": "S11", "quote": "No ads match your search criteria", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S10", "quote": "No ads match your search criteria", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S12", "quote": "~6 results", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "Ad activity"},
+    {"id": "03-F4", "text": "Meta US keyword AgentCore returns about 910 results; none confirmed as an AgentCore Web Search ad.", "label": "observed", "evidence": [
+      {"source": "S9", "quote": "~910 results", "quote_by": "none", "snippet_unverified": false},
+      {"source": "S14", "quote": "generally available", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": ["01-F2"], "section": "Ad activity"},
+    {"id": "03-F5", "text": "Perplexity's own visible ads sell Computer and the consumer app; no Search API ad found.", "label": "observed", "evidence": [
+      {"source": "S13", "quote": "Computer runs tasks end to end", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S11", "quote": "No ads match your search criteria", "quote_by": "none", "snippet_unverified": false}
+    ], "upstream": [], "section": "What each competitor promotes"},
+    {"id": "03-F6", "text": "Of the five, only Tavily and Exa buy Google traffic at scale; the others rely on docs and product.", "label": "inferred", "evidence": [], "upstream": ["03-F1", "03-F2"], "section": "Openings"}
+  ],
+  "decisions": ["03-D1", "03-D2"]
+}

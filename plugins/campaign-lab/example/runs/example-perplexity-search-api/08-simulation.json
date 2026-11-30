@@ -1,0 +1,103 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "08-simulation",
+  "agent": "simulator",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T22:10:00+01:00",
+  "status": "partial",
+  "headline": "TLDR-weighted: P50 €1,195 per MQL (P10 €400, P90 €3,979), 52% of runs under €1,333; paid part only, organic costed not simulated.",
+  "report": "runs/example-perplexity-search-api/08-simulation.md",
+  "evidence": "runs/example-perplexity-search-api/08-simulation.evidence.json",
+  "inputs": ["06-strategy", "08-media-plan", "04-market"],
+  "summary": [
+    "Paid part, 2,000 runs, chosen tldr-weighted (TLDR AI €16,000 incl. €2,000 reserve, EthicalAds €4,000): P50 15 MQLs (P10 3, P90 47) at €1,195 per MQL (P10 €400, P90 €3,979); 52% of runs are under the €1,333 ceiling. P50 passes, but it is close to a coin flip.",
+    "Sign-ups: P50 286 (P10 69, P90 770) at €65 each (P10 €24, P90 €174). Spend P50 €17,929: stop rules end EthicalAds in 74% of runs (P50 day 27) and TLDR AI in 26% (day 34).",
+    "tldr-only: P50 €1,176 per MQL (P10 €357, P90 €4,048), 53% under the ceiling, 309 sign-ups; one unpublished price carries all spend. On the total-cost basis (media plus 3-5 h/week paid time) €1,292 per MQL at P50.",
+    "Top drivers: click-to-sign-up rate, TLDR AI slot price (unpublished), newsletter CTR; then sign-up to credit purchase rate (3-8% proxy).",
+    "Organic (12 months, 9-10 h/week at €75/h plus €300/month = €38,700-€42,600) is costed, not simulated: search volumes, reach per post and referral visits: public data only. Downside (AI answers cut clicks 38-58%) is a stated parameter with no forecast. Combined cost per MQL is therefore not computed.",
+    "Break-even:: connect HubSpot for your deal values (deal value and gross margin not in inputs §9); formula only."
+  ],
+  "key_findings": [
+    {"id": "08s-F1", "text": "tldr-weighted cost per MQL P10/P50/P90 €400/€1,195/€3,979; 52% of runs under €1,333 (script ceiling check).", "label": "simulated"},
+    {"id": "08s-F2", "text": "tldr-weighted sign-ups P50 286 (P10 69, P90 770), cost per sign-up P50 €65 (P10 €24, P90 €174); MQLs P50 15 (P10 3, P90 47).", "label": "simulated"},
+    {"id": "08s-F3", "text": "tldr-only cost per MQL €357/€1,176/€4,048, 53% under the ceiling; total-cost basis with paid hours €397/€1,292/€4,940.", "label": "simulated"},
+    {"id": "08s-F4", "text": "Stop rules: EthicalAds cost-per-sign-up rule fires in 74% of runs (P50 day 27); TLDR AI rule in 26% (tldr-weighted) and 29% (tldr-only), day 34.", "label": "simulated"},
+    {"id": "08s-F5", "text": "Top sensitivity: click-to-sign-up (Spearman -0.55), TLDR AI slot price (+0.43), newsletter CTR (-0.42).", "label": "simulated"},
+    {"id": "08s-F6", "text": "Organic is costed at €38,700-€42,600 for 12 months and not simulated; inputs for volume are not found.", "label": "assumption"},
+    {"id": "08s-F7", "text": "Break-even: connect HubSpot for your deal values: deal value and gross margin are absent from inputs §9.", "label": "assumption"}
+  ],
+  "key_numbers": {
+    "cost_per_mql_chosen": {"p10": 400, "p50": 1195, "p90": 3979, "unit": "EUR per MQL, tldr-weighted", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "prob_under_ceiling_chosen": {"value": 0.5245, "unit": "share of runs under €1,333", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "signups_chosen": {"p10": 69, "p50": 286, "p90": 770, "unit": "sign-ups", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "organic_12_months": {"low": 38700, "high": 42600, "unit": "EUR, 9-10 h/week at €75/h plus €300/month", "source": "S1", "type": "assumption"}
+  },
+  "decisions": [
+    {"id": "08s-D1", "decision": "Simulate in paid mode with team hours on the TLDR AI part; organic is costed, not simulated.", "why": "Organic volumes (search volume, reach per post, referral visits): public data only in 04-market and 06b-seo; cl-simulate would need invented numbers.", "based_on": ["08m-D5"], "alternatives": ["Mixed-mode run with invented organic volumes"]},
+    {"id": "08s-D2", "decision": "Report the script's comparison table (€1,195) and name the script's own ceiling check value (€1,250, share under 52.45%).", "why": "The two values differ in the script output (the media plan noted the same); both are within 25% of the media plan.", "based_on": ["08s-F1"], "alternatives": []}
+  ],
+  "data": {
+    "runs": 2000,
+    "input": "raw/08-sim-input.json",
+    "output": "raw/08-sim-output.json",
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "ceiling": {"metric": "cost_per_mql", "value": 1333, "currency": "EUR", "status": "assumption", "source": "companies/perplexity/inputs.md", "note": "paid part, media-cost basis; combined paid plus organic not checked"},
+    "options": [
+      {"id": "tldr-weighted", "label": "TLDR-weighted: TLDR AI + EthicalAds probe, reserve folded into TLDR AI", "channel": "TLDR AI newsletter + EthicalAds", "chosen": true,
+       "budget": 20000, "days": 56, "can_stop": true,
+       "results": {"leads": {"p10": 69, "p50": 286, "p90": 770}, "cpl": {"p10": 24.12, "p50": 65.03, "p90": 174}, "mql": {"p10": 3, "p50": 15, "p90": 47},
+                   "cost_per_mql": {"p10": 400, "p50": 1195, "p90": 3979, "undefined_share": 0.013}, "spend": {"p10": 11643, "p50": 17929, "p90": 20000},
+                   "clicks": {"p10": 5705, "p50": 16922, "p90": 39474}, "impressions": {"p10": 1325247, "p50": 2570100, "p90": 4563225}},
+       "prob_under_ceiling": 0.5245, "passes_ceiling_p50": true, "variants": [
+         {"label": "downside: AI answers cut clicks 38-58% (organic only), not simulated", "results": null, "prob_under_ceiling": null}],
+       "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 17929, "p90": 20000},
+         "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/perplexity/inputs.md §9"},
+       "kind": "paid", "months": null, "parts": null, "organic": null},
+      {"id": "tldr-only", "label": "TLDR AI only: all media, reserve folded in", "channel": "tldr-ai", "chosen": false,
+       "budget": 20000, "days": 56, "can_stop": true,
+       "results": {"leads": {"p10": 60.9, "p50": 309, "p90": 921}, "cpl": {"p10": 21.71, "p50": 64.72, "p90": 199}, "mql": {"p10": 2, "p50": 16, "p90": 55.1},
+                   "cost_per_mql": {"p10": 357, "p50": 1176, "p90": 4048, "undefined_share": 0.023}, "spend": {"p10": 12143, "p50": 20000, "p90": 20000},
+                   "total_cost": {"p10": 14297, "p50": 22097, "p90": 22879}, "cost_per_mql_total": {"p10": 397, "p50": 1292, "p90": 4940, "undefined_share": 0.023}},
+       "prob_under_ceiling": 0.5305, "passes_ceiling_p50": true, "variants": [], "pipeline_view": null,
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "total_cost", "campaign_cost": {"p50": 22097, "p90": 22879},
+         "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/perplexity/inputs.md §9"},
+       "kind": "paid", "months": null, "parts": null, "organic": null}
+    ],
+    "organic_costed": {"months": 12, "hours_per_week": {"low": 9, "high": 10}, "hourly_rate": 75, "tools_per_month": 300, "total_12_months": {"low": 38700, "high": 42600}, "forecast": "not simulated: volumes not found", "downside_click_loss": {"low": 0.38, "high": 0.58, "source": "04-market, S2"}},
+    "sensitivity": [
+      {"option": "tldr-weighted", "assumption": "tldr-ai.click_to_lead", "metric": "cost_per_mql", "spearman": -0.552, "swing_p50": -2871, "p50_at_low": 3429, "p50_at_high": 558, "unit": "EUR"},
+      {"option": "tldr-weighted", "assumption": "tldr-ai.price_per_placement", "metric": "cost_per_mql", "spearman": 0.431, "swing_p50": 1660, "p50_at_low": 571, "p50_at_high": 2232, "unit": "EUR"},
+      {"option": "tldr-weighted", "assumption": "tldr-ai.ctr", "metric": "cost_per_mql", "spearman": -0.415, "swing_p50": -1545, "p50_at_low": 2325, "p50_at_high": 780, "unit": "EUR"},
+      {"option": "tldr-only", "assumption": "click_to_lead", "metric": "cost_per_mql", "spearman": -0.561, "swing_p50": -2536, "p50_at_low": 3036, "p50_at_high": 500, "unit": "EUR"},
+      {"option": "tldr-only", "assumption": "ctr", "metric": "cost_per_mql", "spearman": -0.44, "swing_p50": -1857, "p50_at_low": 2429, "p50_at_high": 571, "unit": "EUR"},
+      {"option": "tldr-only", "assumption": "price_per_placement", "metric": "cost_per_mql", "spearman": 0.42, "swing_p50": 1909, "p50_at_low": 520, "p50_at_high": 2429, "unit": "EUR"}
+    ],
+    "breakeven": [],
+    "ab_callable": {"answer": true, "needed_per_variant": 48271, "unit": "impressions (hook, CTR, TLDR AI part)", "expected_per_variant": {"p50": 1046644}, "winner_called_share": 0.81, "day_called_p50": 7},
+    "triggers": [
+      {"if": "TLDR AI first-send cumulative CTR below 0.46% by day 7 (P10)", "then": "Change the hook before the next send."},
+      {"if": "Cumulative sign-ups below 11 on TLDR AI by day 7, or below 23 by day 14 (P10)", "then": "Check tracking and the landing page before touching budget."},
+      {"if": "7-day cost per sign-up above €107 on a thin channel after day 28 (day 21 on EthicalAds)", "then": "Pause that channel; do not book the next send."},
+      {"if": "Cost per MQL above €1,333 for 5 days after the first 30 sign-up-to-purchase reads", "then": "Pause and review the lead-to-MQL rate with Sales."},
+      {"if": "CTR multiplier under 0.85 (TLDR AI day 20, EthicalAds day 16)", "then": "Prepare new creative; refresh EthicalAds by day 44."}
+    ]
+  },
+  "gaps": [
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "Connect HubSpot for your deal values.",
+    "Deviation: run in paid mode (not mixed) because cl-simulate mixed mode needs organic volumes; organic cost and the AI-answer downside are taken from the media plan, not simulated.",
+    "TLDR AI slot price is an assumption (€2,000-€6,500); the day-28 reserve is folded in from day 1, so spend before day 28 is overstated.",
+    "The script's option-level ceiling check shows P50 €1,250 against the comparison table's €1,195 for tldr-weighted; the table is used. The mix option has no combined total-cost figure; the TLDR AI part alone shows team cost P50 €2,334.",
+    "Lead-to-MQL 3-8% is a free-to-paid proxy, so cost per MQL is low confidence. Stop rules use cumulative cost per sign-up as an approximation of the 7-day rolling figure.",
+    "US-based benchmarks used with no market adjustment (market is US)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "08-media-plan.json (earlier step, this run): costs, organic costing, assumptions", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "04-market.json (earlier step, this run): AI-answer click loss 38-58%", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "raw/08-sim-output.json (cl-simulate v1.5, 2,000 runs, seed 42)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
+  ]
+}

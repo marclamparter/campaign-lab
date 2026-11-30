@@ -1,6 +1,6 @@
 """Fix L1: text never overlaps, and W2: the page never shows MISSING, unread or not measured.
 
-A generic check over every visible text box (every pair), both examples, every width from 360 to 1920 px in
+A generic check over every visible text box (every pair), every example, every width from 360 to 1920 px in
 40 px steps, with each pop-up open in turn (dashboard/v7-publish/collide.py, headless Chrome). A control page with
 two text boxes drawn on top of each other and the word MISSING must fail, so the probe is known to see both.
 Skipped without Chrome.
@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _lab  # noqa: E402
 from _lab import PLUGIN, PROJECT, env  # noqa: E402
 
 V7 = os.path.join(PLUGIN, "dashboard", "v7-publish")
@@ -23,16 +24,16 @@ import collide  # noqa: E402
 class TextCollisions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        r = subprocess.run([sys.executable, os.path.join(V7, "make.py")], cwd=PROJECT, env=env(), capture_output=True, text=True)
+        r = _lab.build()
         assert r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr
         cls.preview = os.path.join(PROJECT, "dashboard", "preview.html")
         cls.runs = collide.runs(open(cls.preview, encoding="utf-8").read())
 
     def test_L1_W2_no_text_overlaps_and_no_forbidden_words(self):
-        self.assertEqual(len(self.runs), 2)
+        self.assertEqual(len(self.runs), 3)  # V22: three examples
         self.assertEqual(len(collide.WIDTHS), 40)
         self.assertEqual((collide.WIDTHS[0], collide.WIDTHS[-1]), (360, 1920))
-        fails = [m for r in self.runs for m in collide.check(self.preview, r)]
+        fails = collide.check_all(self.preview, self.runs)  # every run, side by side
         self.assertEqual(fails, [], "\n".join(fails[:20]))
 
     def test_L1_the_probe_sees_overlaps_and_words(self):
@@ -64,6 +65,18 @@ class TextCollisions(unittest.TestCase):
             fails = collide.check(path, self.runs[0], widths=[400])
         for what in ("clipped text", "sideways scroll", "outside the margin '#verdict", "spills"):
             self.assertTrue(any(what in m for m in fails), (what, fails))
+
+    def test_V15_the_probe_sees_a_popup_off_template(self):
+        bad = ('<style>#dlg-cp .v7-cp h3{color:rgb(153,153,153) !important} #dlg-cp .v7-cp h2{font-family:Arial,sans-serif !important}</style></body>')
+        page = open(self.preview, encoding="utf-8").read().replace("</body>", bad, 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "control.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(page)
+            fails = collide.check(path, self.runs[0], widths=[1440])
+        t = [m for m in fails if "pop-up template" in m and "checkpoint" in m]
+        self.assertTrue(any("title is" in m for m in t), fails)
+        self.assertTrue(any("section label" in m for m in t), fails)
 
     def test_V10_V12_layout_rules_in_place(self):
         import lab_map

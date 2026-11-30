@@ -1,0 +1,827 @@
+{
+ "schema": "campaign-lab/state@2",
+ "plugin_version": "1.1.0-dev.5",
+ "run": "runs/example-perplexity-search-api",
+ "name": "example-perplexity-search-api",
+ "started": "2026-11-30",
+ "updated": "2026-11-30",
+ "company": "perplexity",
+ "product": "search-api",
+ "company_reason": "chosen by the user",
+ "status": "complete",
+ "waiting_at": null,
+ "setup": {
+  "campaign_type": "lead_gen",
+  "goal": "growth",
+  "metrics": [
+   {
+    "name": "leads",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per lead",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "MQLs",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per MQL",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   }
+  ],
+  "timeframe": {
+   "launch": "2027-02-01",
+   "duration_days": "research"
+  },
+  "holidays": [
+   {
+    "market": "US",
+    "dates": "2027-02-15",
+    "name": "Washington's Birthday (Presidents' Day)",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-05-31",
+    "name": "Memorial Day",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-06-18",
+    "name": "Juneteenth (observed)",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-07-05",
+    "name": "Independence Day (observed)",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-09-06",
+    "name": "Labor Day",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-10-11",
+    "name": "Columbus Day",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-11-11",
+    "name": "Veterans Day",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-11-25",
+    "name": "Thanksgiving",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2027-12-24 to 2028-01-01",
+    "name": "Christmas (observed Fri 24 Dec) to New Year (observed Fri 31 Dec); slow week",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   },
+   {
+    "market": "US",
+    "dates": "2028-01-17",
+    "name": "Martin Luther King Jr. Day",
+    "source": "https://www.officeholidays.com/countries/usa/2027",
+    "checked": "2026-11-30"
+   }
+  ],
+  "budget": {
+   "total": 20000,
+   "max_cost": {
+    "per": "mql",
+    "value": 1333
+   }
+  },
+  "region": {
+   "choice": "other",
+   "value": "US",
+   "note": null
+  },
+  "website_note": null,
+  "at": "2026-11-30T18:15:00+01:00",
+  "sim_runs": null,
+  "custom": [],
+  "product_check": {
+   "name": "Perplexity Search API (pricing page: \"Search API\")",
+   "source": "https://docs.perplexity.ai/docs/getting-started/pricing.md",
+   "checked": "2026-11-30",
+   "renamed": false,
+   "note": "$5.00 per 1K requests; also \"Search API with Fast Search\" $1.00 per 1K"
+  }
+ },
+ "setup_answers": [
+  {
+   "topic": "run size",
+   "question": "Setup 1/5: Quick run (~35 min) or Full run (~60 min)?",
+   "answer": "Quick run"
+  },
+  {
+   "topic": "company",
+   "question": "Setup 1/5: Company and website?",
+   "answer": "Last run: Perplexity"
+  },
+  {
+   "topic": "campaign type",
+   "question": "Setup 2/5: Campaign type?",
+   "answer": "Lead gen"
+  },
+  {
+   "topic": "mode",
+   "question": "Setup 2/5: Paid, organic or mixed?",
+   "answer": "Mixed"
+  },
+  {
+   "topic": "duration",
+   "question": "Setup 2/5: Campaign duration?",
+   "answer": "Based on research"
+  },
+  {
+   "topic": "launch",
+   "question": "Setup 2/5: Launch date?",
+   "answer": "FEb 1 2027"
+  },
+  {
+   "topic": "product",
+   "question": "Setup 3/5: Which product? Pick all product lines, or type yours in Other.",
+   "answer": "Perplexity Search API"
+  },
+  {
+   "topic": "region",
+   "question": "Setup 3/5: Region to market in?",
+   "answer": "US"
+  },
+  {
+   "topic": "metrics",
+   "question": "Setup 4/5: Key metrics for Lead gen?",
+   "answer": "Approve"
+  },
+  {
+   "topic": "budget",
+   "question": "Setup 5/5: Total budget for the first test?",
+   "answer": "EU 20000"
+  },
+  {
+   "topic": "budget",
+   "question": "Setup 5/5: Max cost per MQL?",
+   "answer": "EU 1333"
+  }
+ ],
+ "mode": "mixed",
+ "mode_reason": "chosen by the user at Setup",
+ "effort": "quick",
+ "effort_reason": "chosen by the user; a full run of this company finished today (the earlier full run (2026-11-30)), under 30 days, no watch flags",
+ "focus": "Perplexity Search API, US developers, lead gen (API sign-up → credit purchase)",
+ "reused": {
+  "watch": null,
+  "run": "the earlier full run (2026-11-30) (2026-11-30)"
+ },
+ "steps": {
+  "setup": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T18:17:00+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  },
+  "01-competitors": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T18:20:29+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:18:21+01:00",
+     "ended": "2026-11-30T18:20:29+01:00",
+     "seconds": 128,
+     "why": "first"
+    }
+   ]
+  },
+  "04-market": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30T18:58:24+01:00",
+   "note": "narrow pass: TLDR AI subscribers corrected to 1.1M–1.2M (verifier spot-check)",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:18:20+01:00",
+     "ended": "2026-11-30T18:22:27+01:00",
+     "seconds": 247,
+     "why": "first"
+    },
+    {
+     "started": "2026-11-30T18:57:24+01:00",
+     "ended": "2026-11-30T18:58:24+01:00",
+     "seconds": 60,
+     "why": "narrow"
+    }
+   ]
+  },
+  "05-brand": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-11-30T18:21:16+01:00",
+   "note": "RV5 competitor-line pass done (all 11 competitors, inferred). Summary/gap text in 05-brand and the brand.md change note still say \"pending\"; the line itself is filled.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:18:23+01:00",
+     "ended": "2026-11-30T18:20:24+01:00",
+     "seconds": 121,
+     "why": "first"
+    },
+    {
+     "started": "2026-11-30T18:20:16+01:00",
+     "ended": "2026-11-30T18:21:16+01:00",
+     "seconds": 60,
+     "why": "narrow"
+    }
+   ]
+  },
+  "02-content": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T18:23:52+01:00",
+   "note": "partial: quick scope, 5 of 11 competitors rechecked",
+   "output": "partial",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:21:06+01:00",
+     "ended": "2026-11-30T18:23:52+01:00",
+     "seconds": 166,
+     "why": "first"
+    }
+   ]
+  },
+  "03-ads": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T18:23:14+01:00",
+   "note": "partial: LinkedIn ad library and ad text/run length are manual checks",
+   "output": "partial",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:20:55+01:00",
+     "ended": "2026-11-30T18:23:14+01:00",
+     "seconds": 139,
+     "why": "first"
+    }
+   ]
+  },
+  "inputs-merge": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T18:22:32+01:00",
+   "note": "industry and category unchanged from 05-brand (product row confirmed)",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  },
+  "checkpoint-1": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T18:31:12+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  },
+  "06-strategy": {
+   "status": "done",
+   "attempts": 5,
+   "finished": "2026-11-30T19:22:14+01:00",
+   "note": "checkpoint-2 narrow pass: bolder-1 made the plan (06-D11) verifier narrow pass: hook/message wording, message_why, 06-F6 range €837–1,524 (06-D12..D14); time counted with the copy rework (parallel) checkpoint-3 narrow pass: free-allowance wording, 06-F3 softened (06-D15); time counted with the media plan (parallel) | verify round 2 fix: 06-F3 narrowed to OpenAI (06-D16); ran during checkpoint 4 wait",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:31:39+01:00",
+     "ended": "2026-11-30T18:35:56+01:00",
+     "seconds": 257,
+     "why": "first"
+    },
+    {
+     "started": "2026-11-30T18:41:04+01:00",
+     "ended": "2026-11-30T18:43:05+01:00",
+     "seconds": 121,
+     "why": "checkpoint"
+    },
+    {
+     "started": "2026-11-30T19:00:27+01:00",
+     "ended": "2026-11-30T19:00:27+01:00",
+     "seconds": 0,
+     "why": "narrow"
+    },
+    {
+     "started": "2026-11-30T19:15:14+01:00",
+     "ended": "2026-11-30T19:15:14+01:00",
+     "seconds": 0,
+     "why": "narrow"
+    },
+    {
+     "started": "2026-11-30T19:21:14+01:00",
+     "ended": "2026-11-30T19:22:14+01:00",
+     "seconds": 60,
+     "why": "narrow"
+    }
+   ]
+  },
+  "06a-challenge": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T18:38:19+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:36:06+01:00",
+     "ended": "2026-11-30T18:38:19+01:00",
+     "seconds": 133,
+     "why": "first"
+    }
+   ]
+  },
+  "checkpoint-2": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T18:40:55+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  },
+  "06b-seo": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T18:43:23+01:00",
+   "note": "read 06-strategy before the narrow pass; organic plan unchanged by it",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:40:43+01:00",
+     "ended": "2026-11-30T18:43:23+01:00",
+     "seconds": 160,
+     "why": "first"
+    }
+   ]
+  },
+  "07-copy": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-30T19:17:08+01:00",
+   "note": "rework round 1 (verifier fails 07v-F28, F29, F31) checkpoint-3 narrow pass: native A 97 chars, HN wording, format clause cut, Parallel allowance; time counted with the media plan (parallel)",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:43:48+01:00",
+     "ended": "2026-11-30T18:49:30+01:00",
+     "seconds": 342,
+     "why": "first"
+    },
+    {
+     "started": "2026-11-30T18:58:09+01:00",
+     "ended": "2026-11-30T19:02:09+01:00",
+     "seconds": 240,
+     "why": "rework"
+    },
+    {
+     "started": "2026-11-30T19:17:08+01:00",
+     "ended": "2026-11-30T19:17:08+01:00",
+     "seconds": 0,
+     "why": "checkpoint"
+    }
+   ]
+  },
+  "07-verify": {
+   "status": "done",
+   "attempts": 3,
+   "finished": "2026-11-30T19:21:23+01:00",
+   "note": "narrow round 1 (V40): 2 fails left (free-allowance wording in HN reply and 06 message/offer); TLDR research fail carried from round 0 is already fixed in 04-market update after checkpoint 3: round-1 fails fixed; new fail in 06-F3 (Anthropic/Gemini domains unsourced) goes to the strategist; time counted with the media plan (parallel); 06-F3 fix confirmed by a coordinator check and written into 07-verify.json (V54)",
+   "output": "complete",
+   "verdict": "ready",
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T18:52:43+01:00",
+     "ended": "2026-11-30T18:57:43+01:00",
+     "seconds": 300,
+     "why": "first"
+    },
+    {
+     "started": "2026-11-30T19:06:35+01:00",
+     "ended": "2026-11-30T19:09:55+01:00",
+     "seconds": 444,
+     "why": "rework"
+    },
+    {
+     "started": "2026-11-30T19:21:23+01:00",
+     "ended": "2026-11-30T19:21:23+01:00",
+     "seconds": 0,
+     "why": "checkpoint"
+    }
+   ]
+  },
+  "checkpoint-3": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T19:14:16+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  },
+  "08-media-plan": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T19:21:08+01:00",
+   "note": "reserve folded into TLDR AI from day 1 (no start day in cl-simulate)",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T19:14:25+01:00",
+     "ended": "2026-11-30T19:21:08+01:00",
+     "seconds": 403,
+     "why": "first"
+    }
+   ]
+  },
+  "checkpoint-4": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T19:30:57+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  },
+  "08-simulation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T19:33:20+01:00",
+   "note": "partial: paid simulated (2,000 runs); organic and combined costed, not simulated (no organic volumes); inputs.md and 04-market.json not read directly",
+   "output": "partial",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T19:27:20+01:00",
+     "ended": "2026-11-30T19:33:20+01:00",
+     "seconds": 136,
+     "why": "first"
+    }
+   ]
+  },
+  "09-monitor": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T19:36:32+01:00",
+   "note": "reached 20-turn limit at final write; all files written and checked",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T19:32:32+01:00",
+     "ended": "2026-11-30T19:36:32+01:00",
+     "seconds": 175,
+     "why": "first"
+    }
+   ]
+  },
+  "10-recommendation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-11-30T19:38:02+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": [
+    {
+     "started": "2026-11-30T19:38:02+01:00",
+     "ended": "2026-11-30T19:38:02+01:00",
+     "seconds": 0,
+     "why": "first",
+     "note": "written by the coordinator, not an agent pass"
+    }
+   ]
+  },
+  "wrap-up": {
+   "status": "done",
+   "attempts": 0,
+   "finished": "2026-11-30T19:45:24+01:00",
+   "note": "",
+   "output": "complete",
+   "verdict": null,
+   "stale": null,
+   "passes": []
+  }
+ },
+ "verify_rounds": 1,
+ "elapsed": {
+  "machine_seconds": 3075,
+  "limit_seconds": 2100,
+  "note": "wall time: wave 1 from start (step 1 128 s) then wave 2 (166 s) overlapping step 4; merge ~6 s; parallel waves counted once"
+ },
+ "checkpoints": {
+  "1": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T18:35:00+01:00",
+     "summary": [
+      "Quick run, reusing today's full run; machine time 5 of 35 min",
+      "Competitors: 11 in 3 segments; new: Amazon Bedrock AgentCore Web Search, live 10 Nov at $7 per 1,000 (Perplexity $5); its rank rests on one news source",
+      "Content: Perplexity's developer activity unchanged (19.6); Exa leads its segment (10.1); nobody publishes a neutral price comparison including AWS and Perplexity",
+      "Ads: only Tavily (60) and Exa (37) buy Google ads for web-search terms; Perplexity's ads sell consumer products; nobody advertises a migration off the retired API; LinkedIn from public data only",
+      "Market: EUR/USD 1.0894 (ECB); €1,333 ceiling = about €40–107 per sign-up at a 3–8% purchase rate (proxy); fits in-IDE and low-end newsletter, LinkedIn; Reddit and X do not fit",
+      "Learning budgets: Reddit about $50–150 a day for 7 days and 50+ conversions a week; €7,000 on Reddit buys far fewer sign-ups than that",
+      "Suggested test: 56 days, 1 Feb–28 Mar 2027, around HumanX and NVIDIA GTC; newsletter slots need booking in December",
+      "Brand: Fast Search ($1 per 1,000) confirmed as a proof point; no offers in another language; competitor line done",
+      "Merge: §6 16 offers re-dated; §7 11 updated, 5 per-sign-up rows added (their cost per MQL column shows the per-sign-up figure: to fix)"
+     ],
+     "files": [
+      "01-competitors.md",
+      "02-content.md",
+      "03-ads.md",
+      "04-market.md",
+      "05-brand.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve",
+       "recommended": true
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "notes": "1. Yes, fix the 5 cells to \"per sign-up only\". 2. Copy language: US English. 3. Law: FTC Act, CAN-SPAM for email, US state privacy laws. Then go to the strategy.",
+      "at": "2026-11-30T18:31:12+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "inputs §7: 5 per-sign-up rows, cost per MQL column → \"per sign-up only\"",
+      "inputs §5: copy language US English; data protection US state privacy laws; advertising law FTC Act and CAN-SPAM for email (all confirmed)"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T18:38:28+01:00",
+     "summary": [
+      "Lead gen, 56 days from 1 Feb 2027, to US AI engineers who pick the search API and create the key",
+      "Message: built-in model search lists at $10–14 per 1,000 plus tokens; Perplexity Search API $5 ($1 Fast Search), pay as you go, one key",
+      "Paid: AI newsletters €12,000 (TLDR AI first), native developer networks €6,000, €2,000 reserve released on day 28; Reddit, X, Google and LinkedIn left out on cost per sign-up",
+      "Organic: 12 months, 9–10 h a week: the guide, 2 SEO articles a month, backlinks, Reddit and Hacker News replies",
+      "Offer: ungated price guide (8 options side by side) to Get your API key, to create",
+      "Budget flag: €20,000 is small next to Tavily, Exa and Parallel; reaches 30 sign-ups per channel, not 30 MQLs",
+      "Targets: 170–450 sign-ups at €40–107; 14–36 MQLs at €500–1,333 (low confidence, not simulated)",
+      "Challenger: hook and offer contradict the research (price is average for search APIs; buyers compare free allowances first); bolder 1: Free allowance first"
+     ],
+     "files": [
+      "06-strategy.md",
+      "06a-challenge.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve the plan",
+       "recommended": true
+      },
+      {
+       "id": "bolder-1",
+       "label": "Take bolder 1",
+       "recommended": false
+      }
+     ],
+     "answer": {
+      "option": "bolder-1",
+      "decision": "Take bolder 1",
+      "notes": "",
+      "at": "2026-11-30T18:40:55+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "06-strategy: bolder-1 made the plan (narrow pass): offer = free-tier guide, hook = challenger's, hook B = free tiers run out; channels, split, timing unchanged"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T19:10:03+01:00",
+     "summary": [
+      "Test: hook A (prices per 1,000 side by side) vs hook B (free tiers run out), on cost per sign-up, credit-purchase rate as guardrail",
+      "Landing: guide 'What web search for agents costs after the free tier', ungated, CTA Get your API key",
+      "Verifier after one rework round: 33 pass, 2 fail, 9 unknown; both fails say every option has a monthly allowance (Hacker News reply; strategy message and offer)",
+      "Hold before launch: guide rows without a dated source (OpenAI, Tavily per search, AWS allowance, other page-fetch prices); Parallel's allowance now found",
+      "Native A is 120 characters against an assumed 100 limit",
+      "Research spot-check: 2 of 3 pass; the TLDR AI subscriber count was corrected to 1.1M–1.2M"
+     ],
+     "files": [
+      "07-copy.md",
+      "07-verify.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve",
+       "recommended": true
+      }
+     ],
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "notes": "Approve, ungated. Shorten the native unit A to under 100 characters.",
+      "gating": "ungated",
+      "at": "2026-11-30T19:14:16+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "07-copy: native A shortened to 97 characters; HN reply and outline wording (allowance where an option has one); format clause cut; Parallel allowance filled",
+      "06-strategy: message/offer allowance wording (06-D15); 06-F3 narrowed to OpenAI (06-D16)",
+      "07-verify: updated (round 2); final verdict ready by coordinator check"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "status": "done",
+   "showings": [
+    {
+     "n": 1,
+     "shown": "2026-11-30T19:21:32+01:00",
+     "summary": [
+      "Simulated, with stop rules: tldr-weighted €1,281 per MQL at P50 (€427–3,881), 51% of runs under €1,333; tldr-only €1,250 (51%); approved-mix €1,408 (48%), fails at P50",
+      "Cost per sign-up P50: €67 (tldr-weighted), €68 (tldr-only), €74 (approved-mix); about 7 in 10 runs under €107",
+      "About 274 sign-ups and 14 MQLs at P50 for the pick; no option reaches 30 MQLs",
+      "Biggest unknown: TLDR AI's price is not published; above about €6,500 a send, every option fails",
+      "EthicalAds picked as the native network (only published price); its own cost per sign-up is above €107 at P50, so it runs as a probe with a stop rule",
+      "Organic 12 months: €38,700–42,600 in time and tools; organic sign-ups not forecast (no search volumes)",
+      "Scale: hold €32,100 over 3 months, or step up 30% a month to €55,500, only if the gates pass"
+     ],
+     "files": [
+      "08-media-plan.md"
+     ],
+     "proposed": [
+      {
+       "id": "tldr-weighted",
+       "label": "tldr-weighted",
+       "total": 20000,
+       "days": 56,
+       "recommended": true
+      },
+      {
+       "id": "tldr-only",
+       "label": "tldr-only",
+       "total": 20000,
+       "days": 56,
+       "recommended": false
+      },
+      {
+       "id": "approved-mix",
+       "label": "approved-mix",
+       "total": 20000,
+       "days": 56,
+       "recommended": false
+      }
+     ],
+     "answer": {
+      "option": "approve",
+      "decision": "Approve option tldr-weighted",
+      "notes": "",
+      "at": "2026-11-30T19:30:57+01:00",
+      "via": "chat",
+      "message_id": null
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": []
+    }
+   ]
+  }
+ },
+ "inputs_merge": {
+  "section_6": {
+   "added": 0,
+   "updated": 16,
+   "not_found": 0
+  },
+  "section_7": {
+   "added": 5,
+   "updated": 11
+  },
+  "at": "2026-11-30T18:22:32+01:00"
+ },
+ "budget_choice": {
+  "option": "tldr-weighted",
+  "total": 20000,
+  "daily": 357,
+  "days": 56,
+  "currency": "EUR",
+  "at": "2026-11-30T19:30:57+01:00"
+ },
+ "dashboard": {
+  "url": null,
+  "published": null,
+  "manifest_hash": null,
+  "short_name": "Example · Perplexity Search API (lead gen, quick)"
+ },
+ "inbox": {
+  "last_read": null,
+  "open": 0,
+  "in_progress": 0,
+  "answered": 0,
+  "applied": 0
+ },
+ "fx": {
+  "pair": "EUR/USD",
+  "rate": 1.0894,
+  "date": "2026-11-30",
+  "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
+  "quote": "30 | 1.0894 (November 2026 calendar, ECB euro reference rate, US dollar)"
+ },
+ "rating": {
+  "value": 4,
+  "at": "2026-11-30T19:44:05+01:00"
+ },
+ "example": true
+}

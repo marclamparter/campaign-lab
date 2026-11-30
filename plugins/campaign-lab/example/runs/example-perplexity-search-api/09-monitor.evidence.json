@@ -1,0 +1,27 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "09-monitor",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T23:30:00+01:00",
+  "findings": [
+    {"id": "09-F1", "text": "Whole mix, P50 at day 56: 286 sign-ups, 15 MQLs, €17,929 spent, €1,195 per MQL (P10 €400, P90 €3,979); 52% of runs under €1,333.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": "cost_per_mql p10 400 p50 1195 p90 3979 (day 56)", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F1", "08s-F2"], "section": "Summary"},
+    {"id": "09-F2", "text": "The EthicalAds stop rule fires in 74% of runs (P50 and P10 day 27, P90 day 32); the TLDR AI rule fires in 26% of runs (day 34, P90 day 36).", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": "share_triggered 0.7445, trigger_day p10 27 p50 27 p90 32 (EthicalAds); share_triggered 0.264, trigger_day 34 / 34 / 36 (TLDR AI)", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F4"], "section": "Stop rules triggered"},
+    {"id": "09-F3", "text": "The simulated hook test calls B on CTR at day 7 (P50, P10) in 81% of runs by day 56; the agreed cost-per-sign-up winner is not simulated.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": "share_winner_called 0.812, day_called p10 7 p50 7 p90 56 (TLDR AI part, metric ctr)", "quote_by": "none", "snippet_unverified": false}, {"source": "S3", "quote": "metric: cost per sign-up (guardrail: sign-up-to-credit-purchase rate)", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["06-D11"], "section": "A/B result"},
+    {"id": "09-F4", "text": "Fatigue: EthicalAds reaches the 0.85 warn band on day 16 and the 0.70 refresh band on day 44 in every run; TLDR AI reaches the warn band on day 20 and no refresh band in the window.", "label": "simulated",
+     "evidence": [{"source": "S1", "quote": "EthicalAds bands: warn day 16 (share 1.0), refresh day 44 (share 1.0); TLDR AI bands: warn day 20 (share 1.0), refresh share 0.0", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "Ad fatigue"},
+    {"id": "09-F5", "text": "TLDR-only comparison: P50 €1,176 per MQL at day 56 (P10 €357, P90 €4,048), 53% under the ceiling; TLDR AI stop rule fires in 29% of runs, day 34.", "label": "simulated",
+     "evidence": [{"source": "S2", "quote": "tldr-only cost_per_mql p10 357 p50 1176 p90 4048; prob_under_ceiling 0.5305", "quote_by": "none", "snippet_unverified": false}, {"source": "S1", "quote": "share_triggered 0.287, trigger_day 34", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F3"], "section": "Per option, tldr-only"},
+    {"id": "09-F6", "text": "Organic (12 months) is costed at €38,700-€42,600 and read by month with leading indicators; no organic volume is forecast.", "label": "assumption",
+     "evidence": [{"source": "S2", "quote": "total_12_months low 38700 high 42600; forecast not simulated: volumes not found", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["08s-F6", "06-D8"], "section": "Organic, by month"}
+  ],
+  "decisions": ["09-D1", "09-D2"]
+}

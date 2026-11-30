@@ -1,0 +1,36 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06b-seo",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T20:05:00+01:00",
+  "findings": [
+    {"id": "06b-F1", "text": "Buyers compare free monthly allowances before price, so the guide and keyword 'free web search api for llm' lead with the free tier.", "label": "observed",
+     "evidence": [{"source": "S5", "quote": "others like exa/parallel/tavily that give away a few thousand searches free per month", "quote_by": "buyer", "snippet_unverified": false}],
+     "upstream": ["04-F6", "06a-F2"], "section": "Target keywords"},
+    {"id": "06b-F2", "text": "Rivals publish free allowances (Gemini API 5,000 free queries a month, Exa $10 a month, Tavily 1,000 credits a month); Perplexity states no sign-up credit amount.", "label": "observed",
+     "evidence": [
+       {"source": "S14", "quote": "5,000 free queries per month then $14 per 1,000", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S14", "quote": "$10 free credit each month", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S7", "quote": "amount not stated", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["01-F4", "05-F5"], "section": "Gaps"},
+    {"id": "06b-F3", "text": "No search-volume source is connected; every volume is Not found.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "volume_type: missing", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["04-D4"], "section": "Target keywords"},
+    {"id": "06b-F4", "text": "Typed demand exists for the comparison and migration pages ('tavily vs perplexity', 'perplexity search api vs sonar').", "label": "proxy",
+     "evidence": [{"source": "S2", "quote": "tavily vs perplexity", "quote_by": "buyer", "snippet_unverified": false},
+                  {"source": "S2", "quote": "perplexity search api vs sonar", "quote_by": "buyer", "snippet_unverified": false}],
+     "upstream": ["04-market demand"], "section": "Target keywords"},
+    {"id": "06b-F5", "text": "Parallel, Exa and You.com publish pages naming Perplexity's API; head-term SERPs are vendor listicles, so those terms are hard.", "label": "inferred",
+     "evidence": [{"source": "S14", "quote": "its $1 and $5 per 1,000 tiers match Perplexity's list prices", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["01-F3", "04-market organic difficulty"], "section": "Position targets (conservative)"},
+    {"id": "06b-F6", "text": "AI answers cut clicks by 38-58%: downside scenario for informational terms.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "click_loss low 0.38 high 0.58, basis study", "quote_by": "analyst", "snippet_unverified": false}],
+     "upstream": ["04-market organic click_loss"], "section": "Position targets (conservative)"},
+    {"id": "06b-F7", "text": "DZone takes only non-promotional contributor articles; Show HN excludes landing pages; link attributes not checked.", "label": "observed",
+     "evidence": [
+       {"source": "S10", "quote": "does not accept contributor articles created with advertising or promotional intent", "quote_by": "editorial", "snippet_unverified": true},
+       {"source": "S13", "quote": "the project must be something people can actually use", "quote_by": "editorial", "snippet_unverified": true}],
+     "upstream": [], "section": "Backlink targets"}
+  ],
+  "decisions": ["06b-D1", "06b-D2", "06b-D3", "06b-D4", "06b-D5"]
+}

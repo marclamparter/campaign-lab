@@ -629,7 +629,7 @@
        "low": 2.03,
        "high": 5.01,
        "dist": "lognormal",
-       "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC not found)",
+       "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING)",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -640,7 +640,7 @@
        "low": 0.02,
        "high": 0.06,
        "dist": "beta",
-       "source": "assumption: own-brand CTR not found; sets impressions and fatigue only",
+       "source": "assumption: own-brand CTR MISSING; sets impressions and fatigue only",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -673,9 +673,9 @@
        "model_input": {
         "daily_spend": 229,
         "elasticity": 0.7,
-        "source": "assumption: planned pace; own-brand search volume: public data only"
+        "source": "assumption: planned pace; own-brand search volume MISSING"
        },
-       "source": "assumption: planned pace; own-brand search volume: public data only",
+       "source": "assumption: planned pace; own-brand search volume MISSING",
        "type": "assumption"
       },
       {
@@ -1176,7 +1176,7 @@
        "low": 4.0,
        "high": 11.0,
        "dist": "lognormal",
-       "source": "S7, S2 08-media-plan.json (UK not found; low EU SaaS, high US median $11.04 at 0.92; middle is an assumption)",
+       "source": "S7, S2 08-media-plan.json (UK MISSING; low EU SaaS, high US median $11.04 at 0.92; middle is an assumption)",
        "type": "assumption",
        "us_based": true,
        "market_factor": 1.0,
@@ -1220,9 +1220,9 @@
        "model_input": {
         "daily_spend": 231,
         "elasticity": 0.7,
-        "source": "assumption: planned pace; UK product-manager audience size: public data only"
+        "source": "assumption: planned pace; UK product-manager audience size MISSING"
        },
-       "source": "assumption: planned pace; UK product-manager audience size: public data only",
+       "source": "assumption: planned pace; UK product-manager audience size MISSING",
        "type": "assumption"
       },
       {
@@ -1340,7 +1340,7 @@
      "low": 2.03,
      "high": 5.01,
      "dist": "lognormal",
-     "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC not found)",
+     "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING)",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1352,7 +1352,7 @@
      "low": 0.02,
      "high": 0.06,
      "dist": "beta",
-     "source": "assumption: own-brand CTR not found; sets impressions and fatigue only",
+     "source": "assumption: own-brand CTR MISSING; sets impressions and fatigue only",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1388,9 +1388,9 @@
      "model_input": {
       "daily_spend": 229,
       "elasticity": 0.7,
-      "source": "assumption: planned pace; own-brand search volume: public data only"
+      "source": "assumption: planned pace; own-brand search volume MISSING"
      },
-     "source": "assumption: planned pace; own-brand search volume: public data only",
+     "source": "assumption: planned pace; own-brand search volume MISSING",
      "type": "assumption",
      "part": "base-paid/google-us"
     },
@@ -1411,7 +1411,7 @@
      "low": 4.0,
      "high": 11.0,
      "dist": "lognormal",
-     "source": "S7, S2 08-media-plan.json (UK not found; low EU SaaS, high US median $11.04 at 0.92; middle is an assumption)",
+     "source": "S7, S2 08-media-plan.json (UK MISSING; low EU SaaS, high US median $11.04 at 0.92; middle is an assumption)",
      "type": "assumption",
      "us_based": true,
      "market_factor": 1.0,
@@ -1459,9 +1459,9 @@
      "model_input": {
       "daily_spend": 231,
       "elasticity": 0.7,
-      "source": "assumption: planned pace; UK product-manager audience size: public data only"
+      "source": "assumption: planned pace; UK product-manager audience size MISSING"
      },
-     "source": "assumption: planned pace; UK product-manager audience size: public data only",
+     "source": "assumption: planned pace; UK product-manager audience size MISSING",
      "type": "assumption",
      "part": "base-paid/linkedin-uk"
     },
@@ -1502,12 +1502,12 @@
      "p50": 22500,
      "p90": 22500
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   }
  ]

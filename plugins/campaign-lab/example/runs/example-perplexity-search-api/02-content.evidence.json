@@ -1,0 +1,40 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "02-content",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T18:00:00+01:00",
+  "findings": [
+    {"id": "02-F1", "text": "Perplexity's developer activity is unchanged since the baseline: latest post 2026-11-25, no versus content, perplexity-py 86 stars.", "label": "observed",
+     "evidence": [
+       {"source": "S5", "quote": "Freeze the web with Perplexity Time Machine", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S9", "quote": "86 stars", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "Per-competitor PESO findings (changes only)"},
+    {"id": "02-F2", "text": "Amazon Bedrock AgentCore Web Search went GA as a direct API on 2026-11-10 at $7 per 1,000 queries; activity score 5.5 with a launch spike, low confidence.", "label": "proxy",
+     "evidence": [
+       {"source": "S6", "quote": "search the web with a single API call", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S12", "quote": "Introducing the Web Search API on Amazon Bedrock AgentCore", "quote_by": "vendor", "snippet_unverified": true}],
+     "upstream": [], "section": "Activity score table (by segment)"},
+    {"id": "02-F3", "text": "Exa remains the most active search-API publisher: 12 posts in 90 days, newest 2026-11-23, score 10.1.", "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Exa Search, now in the EU", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Activity score table (by segment)"},
+    {"id": "02-F4", "text": "Tavily's baseline spike is not confirmed: 2 dated posts in the last 30 days against a 2.33 monthly average.", "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Europe's agents need web search that stays in the EU", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Per-competitor PESO findings (changes only)"},
+    {"id": "02-F5", "text": "Brave published two Search API posts in the last 30 days (scraping, x402 payments) and runs MCP, skills and CLI repos.", "label": "observed",
+     "evidence": [
+       {"source": "S3", "quote": "The Brave Search API now accepts agentic payments via the x402 protocol", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S10", "quote": "Official skills for using Brave Search API with AI coding agents.", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Community and developer"},
+    {"id": "02-F6", "text": "OpenAI's only web search changelog entry in the window is 2026-11-24 (medical index); nothing since.", "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "it searches a dedicated index of medical sources", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Per-competitor PESO findings (changes only)"},
+    {"id": "02-F7", "text": "Score changes against the baseline for Exa, Tavily and Brave come mainly from recounts and trend re-reads, not new activity.", "label": "inferred",
+     "evidence": [
+       {"source": "S14", "quote": "baseline volumes: Exa 4.33, Tavily 2.33, Brave 0.67 per month", "quote_by": "analyst", "snippet_unverified": false}],
+     "upstream": [], "section": "Changes since baseline"}
+  ],
+  "decisions": ["02-D1", "02-D2", "02-D3"]
+}

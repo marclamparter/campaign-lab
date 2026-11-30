@@ -4,7 +4,7 @@
   "mode": "paid",
   "currency": "EUR",
   "ceiling": {"cost_per_mql": 450, "cpl": 270},
-  "deal_breakeven": {"deal_value": "not found", "gross_margin": "not found"},
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
   "options": [
     {
       "id": "base-paid", "kind": "paid", "label": "B/C paid parts: Google US + LinkedIn UK (media spend only)",
@@ -12,12 +12,12 @@
         {
           "id": "google-us", "channel": "Google Search US, Claude Design terms", "buying": "cpc", "budget": 13500, "days": 59,
           "assumptions": {
-            "cpc": {"low": 2.03, "high": 5.01, "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC not found)", "type": "assumption"},
-            "ctr": {"low": 0.02, "high": 0.06, "source": "assumption: own-brand CTR not found; sets impressions and fatigue only", "type": "assumption"},
+            "cpc": {"low": 2.03, "high": 5.01, "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING)", "type": "assumption"},
+            "ctr": {"low": 0.02, "high": 0.06, "source": "assumption: own-brand CTR MISSING; sets impressions and fatigue only", "type": "assumption"},
             "click_to_lead": {"low": 0.01, "high": 0.03, "source": "S4 08-media-plan.json (US B2B SaaS demo form, vendor median)", "type": "assumption"},
             "lead_to_mql": {"low": 0.36, "high": 0.60, "source": "S3 08-media-plan.json (low: PPC 36%); high is an assumption", "type": "assumption"}
           },
-          "saturation": {"daily_spend": 229, "elasticity": 0.7, "source": "assumption: planned pace; own-brand search volume: public data only"},
+          "saturation": {"daily_spend": 229, "elasticity": 0.7, "source": "assumption: planned pace; own-brand search volume MISSING"},
           "fatigue": {"basis": "days", "half_life": 90, "floor": 0.9, "source": "assumption: search fatigues slowly"},
           "stop_rules": [
             {"id": "zero-mql", "metric": "mql", "op": "<", "threshold": 1, "after_day": 7, "for_days": 1, "action": "pause"},
@@ -30,12 +30,12 @@
         {
           "id": "linkedin-uk", "channel": "LinkedIn Lead Gen Forms UK", "buying": "cpc", "budget": 9000, "days": 39,
           "assumptions": {
-            "cpc": {"low": 4, "high": 11, "source": "S7, S2 08-media-plan.json (UK not found; low EU SaaS, high US median $11.04 at 0.92; middle is an assumption)", "type": "assumption", "us_based": true},
+            "cpc": {"low": 4, "high": 11, "source": "S7, S2 08-media-plan.json (UK MISSING; low EU SaaS, high US median $11.04 at 0.92; middle is an assumption)", "type": "assumption", "us_based": true},
             "ctr": {"low": 0.0038, "high": 0.0078, "source": "S2, S7 08-media-plan.json (US)", "type": "assumption", "us_based": true},
             "click_to_lead": {"low": 0.03, "high": 0.10, "source": "S2, S7 08-media-plan.json (US-weighted Lead Gen Forms 5.9%; low assumed for demo intent)", "type": "assumption", "us_based": true},
             "lead_to_mql": {"low": 0.30, "high": 0.50, "source": "S3 08-media-plan.json (LinkedIn 38%); low and high are assumptions", "type": "assumption", "us_based": true}
           },
-          "saturation": {"daily_spend": 231, "elasticity": 0.7, "source": "assumption: planned pace; UK product-manager audience size: public data only"},
+          "saturation": {"daily_spend": 231, "elasticity": 0.7, "source": "assumption: planned pace; UK product-manager audience size MISSING"},
           "fatigue": {"basis": "days", "half_life": 25, "floor": 0.6, "source": "assumption: paid social fatigues faster; strategy rule is CTR down 30% vs week 1"},
           "stop_rules": [
             {"id": "zero-mql", "metric": "mql", "op": "<", "threshold": 1, "after_day": 7, "for_days": 1, "action": "pause"},

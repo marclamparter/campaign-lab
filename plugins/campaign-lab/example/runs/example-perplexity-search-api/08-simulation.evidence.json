@@ -1,0 +1,16 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-simulation",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T22:10:00+01:00",
+  "findings": [
+    {"id": "08s-F1", "text": "tldr-weighted cost per MQL P10/P50/P90 €400/€1,195/€3,979; 52% of runs under €1,333.", "label": "simulated", "evidence": [{"source": "S3", "quote": "cost_per_mql 1195 (400-3979)", "quote_by": "none", "snippet_unverified": false}], "upstream": ["08m-F4"], "section": "Options compared"},
+    {"id": "08s-F2", "text": "tldr-weighted sign-ups P50 286, cost per sign-up P50 €65, MQLs P50 15.", "label": "simulated", "evidence": [{"source": "S3", "quote": "leads 286 (69.0-770)", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Funnel per option"},
+    {"id": "08s-F3", "text": "tldr-only cost per MQL €357/€1,176/€4,048; total-cost basis €1,292 at P50.", "label": "simulated", "evidence": [{"source": "S3", "quote": "cost_per_mql 1176 (357-4048)", "quote_by": "none", "snippet_unverified": false}], "upstream": ["08m-F4"], "section": "Options compared"},
+    {"id": "08s-F4", "text": "Stop rules fire on EthicalAds in 74% of runs and on TLDR AI in 26-29%.", "label": "simulated", "evidence": [{"source": "S3", "quote": "share_triggered 0.7445", "quote_by": "none", "snippet_unverified": false}], "upstream": ["08m-F7"], "section": "Stop rules"},
+    {"id": "08s-F5", "text": "Top sensitivity drivers: click-to-sign-up, TLDR AI slot price, CTR.", "label": "simulated", "evidence": [{"source": "S3", "quote": "tldr-ai.click_to_lead spearman -0.552", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Sensitivity"},
+    {"id": "08s-F6", "text": "Organic costed €38,700-€42,600 for 12 months, not simulated.", "label": "assumption", "evidence": [], "upstream": ["08m-F8"], "section": "Organic"},
+    {"id": "08s-F7", "text": "Break-even: connect HubSpot for your deal values: deal value and gross margin absent from inputs §9.", "label": "assumption", "evidence": [], "upstream": [], "section": "Break-even"}
+  ],
+  "decisions": ["08s-D1", "08s-D2"]
+}

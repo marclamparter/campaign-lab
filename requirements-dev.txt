@@ -1,0 +1,4 @@
+# Test tools (rules.md, V44); the plugin itself needs only Python 3.8+ and numpy
+pytest>=8
+pytest-xdist>=3
+pytest-testmon>=2

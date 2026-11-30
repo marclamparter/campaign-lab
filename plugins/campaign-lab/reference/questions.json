@@ -25,11 +25,16 @@
    {"chip": "Max cost", "topic": "budget", "title": "Max cost per {result}?", "hint": "Other takes an exact amount.",
     "options": [{"label": "{cap1}"}, {"label": "{cap2}"}, {"label": "Let research decide"}]},
    {"chip": "Connections", "topic": "connections", "once": "connections", "title": "Public research always runs. Anything to exclude or connect?",
-    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook. Asked once per company and saved.",
+    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked once per company and saved.",
     "options": [{"label": "Public research only"}, {"label": "Use what's already connected in Claude"}]}]
  ],
  "checkpoint": {"title": "Checkpoint {n}: {name}. Approve?", "options": [{"label": "Approve", "description": "{approve}"}]},
  "checkpoint_approve": {"1": "Research as shown; go to the strategy", "2": "Strategy as shown; go to the copy", "3": "Copy as shown; go to the media plan", "4": "Budget option {pick}; go to the simulation"},
+ "challenge": {"chip": "Strategy", "title": "Checkpoint 2: Strategy. Approve the plan or take a bolder option?", "hint": "Asked at checkpoint 2 when the challenger proposed bolder options; one option per bolder option it wrote.",
+               "options": [{"label": "Approve the plan", "description": "Strategy as shown; go to the copy"},
+                           {"label": "Take bolder 1", "description": "{bolder_1}"}, {"label": "Take bolder 2", "description": "{bolder_2}"}]},
+ "offer_gating": {"chip": "Offer", "title": "Checkpoint 3: the offer gated or ungated?", "hint": "Asked at every checkpoint 3 with the copywriter's recommendation first.",
+                  "options": [{"label": "{gating_pick} (recommended)", "description": "{gating_why}"}, {"label": "{gating_other}", "description": "{gating_other_why}"}]},
  "final_rating": {"chip": "Rating", "title": "Optional: rate this run 1–5?", "hint": "Skip it if you like; nothing waits on it.",
                   "options": [{"label": "5"}, {"label": "4"}, {"label": "3"}, {"label": "1–2"}]}
 }

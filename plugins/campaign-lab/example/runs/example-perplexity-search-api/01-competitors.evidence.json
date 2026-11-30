@@ -1,0 +1,32 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T17:00:00+01:00",
+  "findings": [
+    {"id": "01-F1", "text": "Perplexity's pricing page lists Search API at $5.00 per 1,000 requests and Fast Search at $1.00 per 1,000.", "label": "observed",
+     "evidence": [{"source": "S27", "quote": "Search API charges for each successful POST /search request.", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Changes since baseline"},
+    {"id": "01-F2", "text": "Amazon's Web Search API on Bedrock AgentCore became generally available on 2026-11-10 at $7 per 1,000 queries.", "label": "observed",
+     "evidence": [{"source": "S30", "quote": "general availability of the Web Search API on Amazon Bedrock AgentCore", "quote_by": "editorial", "snippet_unverified": false}],
+     "upstream": [], "section": "Shortlist"},
+    {"id": "01-F3", "text": "Parallel prices Search at $1 and $5 per 1,000 and says the prices match Perplexity's list prices.", "label": "observed",
+     "evidence": [{"source": "S32", "quote": "match at $1 and $5 per 1,000 requests", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Changes since baseline"},
+    {"id": "01-F4", "text": "Exa lists Lite search at $4 per 1,000 with $10 free credit monthly; Tavily lists $0.008 per credit with 1,000 free credits per month.", "label": "observed",
+     "evidence": [
+       {"source": "S29", "quote": "Your free balance resets to $10 on the first of every month.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S28", "quote": "The Researcher plan includes 1,000 API credits per month", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Changes since baseline"},
+    {"id": "01-F5", "text": "DeepSeek launched Search and Fetch APIs on 2026-10-17; billing at $0.75 per 1,000 successful requests started 2026-11-01.", "label": "observed",
+     "evidence": [{"source": "S31", "quote": "Search and Fetch each cost $0.75 per 1,000 successful requests.", "quote_by": "editorial", "snippet_unverified": false}],
+     "upstream": [], "section": "Also seen"},
+    {"id": "01-F6", "text": "Cloudflare announced a Web Search API on 2026-10-02, open beta via AI Gateway.", "label": "observed",
+     "evidence": [{"source": "S33", "quote": "Cloudflare Web Search API Prices $0.25 to $7.00", "quote_by": "editorial", "snippet_unverified": true}],
+     "upstream": [], "section": "Also seen"},
+    {"id": "01-F7", "text": "AWS is both a rival (Bedrock AgentCore Web Search) and a Perplexity purchase channel (AWS Marketplace credits).", "label": "inferred",
+     "evidence": [{"source": "S30", "quote": "authorized with IAM", "quote_by": "editorial", "snippet_unverified": false}],
+     "upstream": ["01-F2"], "section": "Brand-level note"}
+  ],
+  "decisions": ["01-D1", "01-D2", "01-D3"]
+}

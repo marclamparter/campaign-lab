@@ -336,6 +336,25 @@ class Mixed(Base):
         self.assertTrue(any(r["assumption"].startswith("paid.") or r["assumption"].startswith("organic.")
                             for r in o["sensitivity"]["ranked"]) or o["sensitivity"]["ranked"] == [])
 
+    def test_V39_two_paid_channels_plus_organic_in_one_result(self):
+        """rules.md V39: a mixed option's paid block may be a channel mix; combined = both paid parts + organic."""
+        cfg = self.mixed_cfg()
+        one = self.run_cfg(copy.deepcopy(cfg))["options"][0]
+        p = cfg["options"][0]["paid"]
+        cfg["options"][0]["paid"] = {"mix": [dict(copy.deepcopy(p), id="a"), dict(copy.deepcopy(p), id="b")]}
+        o = self.run_cfg(cfg)["options"][0]
+        paid, org = o["parts"]["paid"], o["parts"]["organic"]
+        self.assertEqual(paid["buying"], "mix")
+        self.assertEqual([m["id"] for m in paid["mix"]], ["mix/paid/a", "mix/paid/b"])
+        self.assertEqual(org["results"]["mql"], one["parts"]["organic"]["results"]["mql"])  # organic unchanged
+        # two equal paid parts: about twice the paid MQLs, and the combined result adds organic on top
+        self.assertBetween(paid["results"]["mql"]["p50"], 2 * 35, 2 * 49, "paid MQL, two parts")
+        self.assertBetween(o["results"]["mql"]["p50"], paid["results"]["mql"]["p50"] + 8,
+                           paid["results"]["mql"]["p50"] + 18, "combined MQL")
+        self.assertAlmostEqual(o["results"]["total_cost"]["p50"], 2 * 6607 + 16800, delta=4)
+        day = self.run_cfg(cfg, daily="mix")
+        self.assertEqual(day["option"]["id"], "mix/paid")
+
     def test_daily_mode_on_mixed_plays_the_paid_part(self):
         out = self.run_cfg(self.mixed_cfg(), daily="mix")
         self.assertEqual(out["option"]["id"], "mix/paid")

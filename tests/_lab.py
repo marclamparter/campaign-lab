@@ -31,3 +31,24 @@ EXAMPLE_RUN = os.path.join(PROJECT, "runs", "example-claude-design")
 def env():
     """Environment for a script run as a subprocess: the test project."""
     return dict(os.environ, CLAUDE_PROJECT_DIR=PROJECT)
+
+
+_BUILT = {}  # project state -> (layout checked, make.py result)
+
+
+def build(layout=False):
+    """The test project's dashboard (dashboard/v7-publish/make.py), built once per process and reused until a test
+    changes the project's runs or companies. layout=True: a full build with the layout checks (overlap test) run
+    once, as cl-dashboard does; otherwise a light build (CL_SKIP_LAYOUT_CHECKS). Returns the CompletedProcess."""
+    import subprocess
+    stamp = max((os.path.getmtime(os.path.join(d, f)) for top in ("runs", "companies")
+                 for d, _, fs in os.walk(os.path.join(PROJECT, top)) for f in fs), default=0)
+    hit = _BUILT.get(stamp)
+    if hit and (hit[0] or not layout):
+        return hit[1]
+    e = env() if layout else dict(env(), CL_SKIP_LAYOUT_CHECKS="1")
+    r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT,
+                       env=e, capture_output=True, text=True)
+    _BUILT.clear()
+    _BUILT[stamp] = (layout, r)
+    return r

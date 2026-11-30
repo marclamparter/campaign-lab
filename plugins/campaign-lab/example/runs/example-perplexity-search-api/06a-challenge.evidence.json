@@ -1,0 +1,37 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06a-challenge",
+  "run": "runs/example-perplexity-search-api",
+  "written": "2026-11-30T19:45:00+01:00",
+  "findings": [
+    {"id": "06a-F1",
+     "text": "Hook A leads with '$5 per 1,000', which buyers call 'closer to average' (04-F6) and Parallel matches (01-F3); only against frontier-model search does $5 separate, and hook A does not name that comparison.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S6", "quote": "The $5 per 1k is not expensive, I'd say it's closer to average.", "quote_by": "buyer", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F6", "01-F3", "06-F4"],
+     "section": "Where the plan contradicts its research"},
+    {"id": "06a-F2",
+     "text": "Offer and both hooks are silent on free monthly allowances, the comparison buyers make first (04-F6; Exa $10, Tavily 1,000 credits, 01-F4); Gemini API in the plan's own segment gives 5,000 free queries a month.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S6", "quote": "give away a few thousand searches free per month", "quote_by": "buyer", "snippet_unverified": false}
+     ],
+     "upstream": ["04-F6", "01-F4", "05-F5"],
+     "section": "Where the plan contradicts its research"},
+    {"id": "06a-F3",
+     "text": "Channel mix, split, reserve rule, 56-day duration and budget flag follow the run's findings (04-F2, 04-F5, 04-F8, 04-F9, 03-F1).",
+     "label": "inferred",
+     "evidence": [],
+     "upstream": ["04-F2", "04-F5", "04-F8", "04-F9", "03-F1", "06-F1", "06-F2"],
+     "section": "What follows the evidence"},
+    {"id": "06a-F4",
+     "text": "Option bolder-1 keeps the plan's channels, so its cost per sign-up is the same reported range, €23-€138 ($25-$150, newsletter row, 04-F2); not simulated.",
+     "label": "inferred",
+     "evidence": [],
+     "upstream": ["04-F2", "04-F1"],
+     "section": "Bolder options"}
+  ],
+  "decisions": ["06a-D1"]
+}

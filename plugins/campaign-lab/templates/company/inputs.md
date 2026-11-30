@@ -75,6 +75,9 @@ The campaign type drives which targets a run uses: awareness and traffic runs us
 | Second market language: none (or a language: the copywriter then adds a native market version next to every ad and landing-page text) | assumption — confirm with the company | |
 | Data protection: MISSING (e.g. GDPR for EU markets) | assumption — confirm with the company | |
 | Advertising law: MISSING (e.g. the FTC Act in the US, the UWG in Germany) | assumption — confirm with the company | |
+| Privacy policy URL: MISSING (the form's privacy link) | assumption — confirm with the company | |
+| Consent text for forms: MISSING (the exact wording the company uses) | assumption — confirm with the company | |
+| Ad label: MISSING (how sponsored content is marked, e.g. "Sponsored", "Anzeige") | assumption — confirm with the company | |
 
 ## 6. Existing offers and lead magnets
 

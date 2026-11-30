@@ -34,3 +34,6 @@ The lessons that changed how Campaign Lab works, kept here when a release applie
 - Run the audience-size range: cl-simulate takes one audience_size per option; the planner's 80,000 / 150,000 / 300,000 range was run only at 105,000 reachable members. Run each size as a scenario and report reach and frequency for each.
 - Auto mode: a combined wrap-up command (appends to learnings.md and ideas.md, state update, cl-dashboard) was refused by the Claude Code auto-mode classifier; the same steps run one by one went through. Not a plugin guard. Look at splitting wrap-up commands or documenting the permission, in v1.1.
 - Secrets guard: it blocks any tool call whose text names the secrets file, including an edit to documentation that only mentions it. Look at matching paths, not words, in v1.1.
+
+## 2026-11-30 · runs/example-perplexity-search-api · Parked for 1.2
+- Organic sign-up forecast: organic leads (sign-ups) per month for a self-serve product, next to the paid sign-ups, so a mixed run's organic part has a sign-up figure and not only MQLs on the total-cost basis.

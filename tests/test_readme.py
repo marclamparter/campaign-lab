@@ -23,8 +23,8 @@ README = read(REPO, "README.md")
 class Readme(unittest.TestCase):
     def test_examples(self):
         runs = sorted(glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "state.json")))
-        self.assertEqual(len(runs), 2)
-        self.assertIn("two examples", README)
+        self.assertEqual(len(runs), 3)
+        self.assertIn("three examples", README)
         self.assertNotRegex(README, r"\bthe example\b(?! company)")  # singular left over from one example
         for p in runs:
             st = json.load(open(p, encoding="utf-8"))

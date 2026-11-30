@@ -1,0 +1,55 @@
+{
+  "goal": "growth",
+  "mode": "paid",
+  "currency": "EUR",
+  "fx": {"eur_usd": 1.0894, "source": "state.json fx (ECB 2026-11-30)"},
+  "ceiling": {"cost_per_mql": 1333, "cpl": 107},
+  "hourly_rate": {"low": 75, "high": 75, "source": "assumption (06-D8 default; inputs section 8 MISSING)", "type": "assumption"},
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+  "assumptions": {
+    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S8 08-media-plan.json (OpenView free-to-paid proxy 3-8%)", "type": "assumption"}
+  },
+  "options": [
+    {
+      "id": "tldr-weighted", "kind": "paid", "label": "TLDR-weighted: TLDR AI + EthicalAds probe, reserve folded into TLDR AI",
+      "channel": "TLDR AI newsletter + EthicalAds",
+      "mix": [
+        {"id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 16000, "days": 56, "audience_size": 1150000,
+         "team": {"hours_per_week": {"low": 3, "high": 5, "source": "assumption 06-strategy / 08-media-plan (whole option, carried on this part)"}},
+         "assumptions": {
+           "price_per_placement": {"low": 2000, "high": 6500, "source": "assumption (unpublished; 08-media-plan costs.tldr_ai)", "us_based": true, "market_factor": 1.0},
+           "impressions_per_placement": {"low": 440000, "high": 564000, "source": "S4 TLDR page 44-47% open, 1.0-1.2M subscribers (publisher claim)"},
+           "ctr": {"low": 0.004, "high": 0.015, "source": "S6 Idlen 0.8-1.5%, low end assumption", "us_based": true, "market_factor": 1.0},
+           "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption (guide then console sign-up)"}},
+         "saturation": {"daily_spend": 400, "elasticity": 0.7, "source": "assumption (08-media-plan-sim-input)"},
+         "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption (repeat sends to same subscribers)"},
+         "ab": {"variable": "hook", "metric": "ctr", "split": 0.5, "mde": 0.2, "confidence": 0.95,
+                "lift_b": {"low": 0.9, "high": 1.3, "source": "assumption"}},
+         "stop_rules": [{"id": "tldr-cpl", "metric": "cpl", "op": ">", "threshold": 107, "after_day": 28, "for_days": 7, "action": "pause"}]},
+        {"id": "ethicalads", "channel": "ethicalads", "buying": "cpm", "budget": 4000, "days": 56, "audience_size": 1000000,
+         "assumptions": {
+           "cpm": {"low": 4.3, "high": 6.6, "source": "S2 EthicalAds Q4 2026 $5.25-$8.00 less 10% at $3,000+, / 1.0894", "us_based": true, "market_factor": 1.0},
+           "ctr": {"low": 0.0008, "high": 0.003, "source": "S3 Dupple 0.12% network average; high end assumption", "us_based": true, "market_factor": 1.0},
+           "click_to_lead": {"low": 0.01, "high": 0.04, "source": "assumption (guide then console sign-up)"}},
+         "saturation": {"daily_spend": 200, "elasticity": 0.8, "source": "assumption"},
+         "fatigue": {"basis": "days", "half_life": 21, "floor": 0.6, "source": "assumption"},
+         "stop_rules": [{"id": "ea-cpl", "metric": "cpl", "op": ">", "threshold": 107, "after_day": 21, "for_days": 7, "action": "pause"}]}
+      ]
+    },
+    {
+      "id": "tldr-only", "kind": "paid", "label": "TLDR AI only: all media, reserve folded in",
+      "channel": "tldr-ai", "buying": "flat", "budget": 20000, "days": 56, "audience_size": 1150000,
+      "team": {"hours_per_week": {"low": 3, "high": 5, "source": "assumption 06-strategy / 08-media-plan"}},
+      "assumptions": {
+        "price_per_placement": {"low": 2000, "high": 6500, "source": "assumption (unpublished; 08-media-plan costs.tldr_ai)", "us_based": true, "market_factor": 1.0},
+        "impressions_per_placement": {"low": 440000, "high": 564000, "source": "S4 TLDR page (publisher claim)"},
+        "ctr": {"low": 0.004, "high": 0.015, "source": "S6 Idlen 0.8-1.5%, low end assumption", "us_based": true, "market_factor": 1.0},
+        "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption"}},
+      "saturation": {"daily_spend": 400, "elasticity": 0.7, "source": "assumption"},
+      "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption"},
+      "ab": {"variable": "hook", "metric": "ctr", "split": 0.5, "mde": 0.2, "confidence": 0.95,
+             "lift_b": {"low": 0.9, "high": 1.3, "source": "assumption"}},
+      "stop_rules": [{"id": "tldr-cpl", "metric": "cpl", "op": ">", "threshold": 107, "after_day": 28, "for_days": 7, "action": "pause"}]
+    }
+  ]
+}

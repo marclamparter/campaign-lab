@@ -1,0 +1,114 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06b-seo",
+  "agent": "seo",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T20:05:00+01:00",
+  "status": "complete",
+  "headline": "14 keywords for 5 pages built on the free-tier price guide (volumes not found), titles and metas within limits, 7 backlink targets.",
+  "report": "runs/example-perplexity-search-api/06b-seo.md",
+  "evidence": "runs/example-perplexity-search-api/06b-seo.evidence.json",
+  "inputs": ["06-strategy", "06a-challenge", "04-market", "01-competitors", "05-brand"],
+  "summary": [
+    "14 target keywords for the ungated guide 'What web search for agents costs after the free tier' (also the paid landing page), two comparison articles, a built-in-search cost article and a migration article; each tagged by intent.",
+    "No search-volume source is connected: every volume is Not found; difficulty is the market researcher's inferred label or Not rated.",
+    "Guide and hook angle follow bolder-1 (free allowance first, then price per 1,000); one new keyword, 'free web search api for llm', was added for it (inferred).",
+    "Titles are 49-57 characters, meta descriptions 126-141; claims limited to brand proof points P2, P7, P8, P23, P25.",
+    "7 backlink targets (3 guest post, 3 PR, 1 listing), reused from the 2026-11-30 run and re-aimed at the guide's price table.",
+    "Rankings stay conservative: no hard term forecast above top 10 in year one; two strategy targets flagged as a jump."
+  ],
+  "key_findings": [
+    {"id": "06b-F1", "text": "Buyers compare free monthly allowances before price, so the guide and keyword 'free web search api for llm' lead with the free tier.", "label": "observed"},
+    {"id": "06b-F2", "text": "Rivals publish free allowances (Gemini API 5,000 free queries a month, Exa $10 a month, Tavily 1,000 credits a month); Perplexity states no sign-up credit amount.", "label": "observed"},
+    {"id": "06b-F3", "text": "No search-volume source is connected; every volume is Not found.", "label": "observed"},
+    {"id": "06b-F4", "text": "Typed demand exists for the comparison and migration pages ('tavily vs perplexity', 'perplexity search api vs sonar').", "label": "proxy"},
+    {"id": "06b-F5", "text": "Parallel, Exa and You.com publish pages naming Perplexity's API; head-term SERPs are vendor listicles, so those terms are hard.", "label": "inferred"},
+    {"id": "06b-F6", "text": "AI answers cut clicks by 38-58%: downside scenario for informational terms.", "label": "observed"},
+    {"id": "06b-F7", "text": "DZone takes only non-promotional contributor articles; Show HN excludes landing pages; link attributes not checked.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "keywords": {"value": 14, "unit": "keywords", "source": "S1", "type": "observed"},
+    "title_max_chars": {"value": 57, "unit": "characters (limit 60)", "source": "S6", "type": "observed"},
+    "meta_max_chars": {"value": 141, "unit": "characters (limit 155)", "source": "S6", "type": "observed"},
+    "ai_answer_click_loss": {"low": 0.38, "high": 0.58, "unit": "fraction of clicks", "source": "S1", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "06b-D1", "decision": "Build the guide's title, meta and keywords on bolder-1: free allowance first, then price per 1,000; add 'free web search api for llm' (inferred).", "why": "The user took bolder-1 at checkpoint 2, and buyers compare free tiers first.", "based_on": ["06b-F1", "06b-F2", "S4"], "alternatives": []},
+    {"id": "06b-D2", "decision": "Replace the vs-openai-web-search page with a built-in-search cost page (OpenAI, Anthropic, Gemini).", "why": "The offer compares built-in model search with dedicated APIs on cost per 1,000 after the free tier; one page covers the segment.", "based_on": ["06b-F2", "S4"], "alternatives": ["Keep three vs pages"]},
+    {"id": "06b-D3", "decision": "Reuse the earlier run's vs-tavily, vs-exa and migration titles and metas, and all 7 backlink targets.", "why": "Same day, same company and brand file; nothing in the run changed them.", "based_on": ["S6"], "alternatives": []},
+    {"id": "06b-D4", "decision": "Cap year-one targets at top 10 and flag the strategy's position 3 and 8 targets as a jump.", "why": "Playbook 6a: new pages do not go straight into the top 3; AI answers cut clicks 38-58%.", "based_on": ["06b-F5", "06b-F6"], "alternatives": ["Keep the strategy's targets"]},
+    {"id": "06b-D5", "decision": "Titles and metas carry no Perplexity claim beyond P7 and P8; the retired name appears only on the migration page.", "why": "Brand proof rules, FTC Act note in 06-strategy; Perplexity has no stated sign-up credit (P9).", "based_on": ["S7"], "alternatives": []}
+  ],
+  "data": {
+    "connections": [{"source": "all", "status": "none connected; public research only"}],
+    "keywords": [
+      {"keyword": "free web search api for llm", "intent": "commercial", "page": "guide", "demand": "Not found", "difficulty": "Not rated", "source": "S2"},
+      {"keyword": "search api pricing per 1000 requests", "intent": "commercial", "page": "guide", "demand": "Not found", "difficulty": "Not rated", "source": "S2"},
+      {"keyword": "cheapest web search api for llm", "intent": "commercial", "page": "guide", "demand": "Not found", "difficulty": "hard", "source": "S1"},
+      {"keyword": "best web search api for llm", "intent": "commercial", "page": "guide", "demand": "Not found", "difficulty": "hard", "source": "S1"},
+      {"keyword": "search api for ai agents", "intent": "commercial", "page": "guide", "demand": "Not found", "difficulty": "hard", "source": "S1"},
+      {"keyword": "how to add web search to llm", "intent": "informational", "page": "guide", "demand": "Not found", "difficulty": "moderate", "source": "S1"},
+      {"keyword": "tavily vs perplexity", "intent": "commercial", "page": "vs-tavily", "demand": "Not found", "difficulty": "moderate", "source": "S1"},
+      {"keyword": "perplexity api vs tavily", "intent": "commercial", "page": "vs-tavily", "demand": "Not found", "difficulty": "moderate", "source": "S2"},
+      {"keyword": "exa vs perplexity api", "intent": "commercial", "page": "vs-exa", "demand": "Not found", "difficulty": "Not rated", "source": "S2"},
+      {"keyword": "llm api with web search and citations", "intent": "commercial", "page": "builtin-search", "demand": "Not found", "difficulty": "Not rated", "source": "S2"},
+      {"keyword": "openai web search api alternative", "intent": "commercial", "page": "builtin-search", "demand": "Not found", "difficulty": "Not rated", "source": "S3"},
+      {"keyword": "perplexity search api vs sonar", "intent": "commercial", "page": "migration", "demand": "Not found", "difficulty": "easy", "source": "S1"},
+      {"keyword": "migrate from sonar", "intent": "informational", "page": "migration", "demand": "Not found", "difficulty": "Not rated", "source": "S6"},
+      {"keyword": "perplexity api pricing", "intent": "commercial", "page": "guide (supporting)", "demand": "Not found", "difficulty": "easy", "source": "S1"}
+    ],
+    "page_titles": [
+      {"page": "guide", "main": "What Web Search for Agents Costs After the Free Tier", "second": null, "chars": 52},
+      {"page": "vs-tavily", "main": "Perplexity Search API vs Tavily: Price and Setup Compared", "second": null, "chars": 57},
+      {"page": "vs-exa", "main": "Perplexity Search API vs Exa: Price and Setup Compared", "second": null, "chars": 54},
+      {"page": "builtin-search", "main": "Built-in LLM Web Search vs a Search API: Cost per 1,000", "second": null, "chars": 55},
+      {"page": "migration", "main": "Migrating from Sonar to the Perplexity Search API", "second": null, "chars": 49}
+    ],
+    "meta_descriptions": [
+      {"page": "guide", "main": "Free monthly allowance, then price per 1,000, for 8 web search options: Perplexity, OpenAI, Anthropic, Gemini, Tavily, Exa, Parallel, AWS.", "second": null, "chars": 138},
+      {"page": "vs-tavily", "main": "Perplexity Search API vs Tavily: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go.", "second": null, "chars": 141},
+      {"page": "vs-exa", "main": "Perplexity Search API vs Exa: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go.", "second": null, "chars": 138},
+      {"page": "builtin-search", "main": "What OpenAI, Anthropic and Gemini charge per 1,000 web searches, against a dedicated search API. Free tier included, sources dated.", "second": null, "chars": 131},
+      {"page": "migration", "main": "Moving off Sonar? See how requests change, what replaces it on the Perplexity API Platform and what to test before you switch.", "second": null, "chars": 126}
+    ],
+    "backlinks": [
+      {"site": "geekflare.com", "why": "Independent developer-guide publisher with a roundup of 8 best web search APIs for agents; same buyer and head term. Authority: public data only.", "how": "PR", "source": "S8"},
+      {"site": "dev.to (DEV Community)", "why": "Hosts the comparison posts developers read (Exa vs Tavily vs Serper vs Brave, 2026-03-30).", "how": "guest post", "source": "S9"},
+      {"site": "dzone.com", "why": "Developer publication with a contributor programme; non-promotional articles of 800+ words only.", "how": "guest post", "source": "S10"},
+      {"site": "infoq.com", "why": "Has an Agents topic and a Write for InfoQ route; terms not read, low confidence.", "how": "guest post", "source": "S11"},
+      {"site": "github.com/deeefox/awesome-agent-search", "why": "Curated list on bringing web search into coding agents; cheap link from the buyers' own tooling.", "how": "listing", "source": "S12"},
+      {"site": "news.ycombinator.com", "why": "Developers' comparison threads; one normal submission of the guide's price table (Show HN excludes landing pages).", "how": "PR", "source": "S13"},
+      {"site": "reddit.com (developer and AI subreddits)", "why": "Buyers type 'best web search api for llm reddit'; subreddit rules not read (RV1), manual check.", "how": "PR", "source": "S2"}
+    ],
+    "reused": {"run": "the earlier full run (2026-11-30)", "date": "2026-11-30", "items": ["12 of 14 keywords", "vs-tavily, vs-exa, migration titles and metas", "7 backlink targets", "ranking caps and claim limits"]},
+    "position_targets": {"hard_terms": "no forecast; top 20 by month 9 as an indicator", "moderate_terms": "top 10 by month 9", "easy_terms": "top 5 by month 9", "flag": "06-strategy targets position 3 for 'perplexity search api vs sonar' and 8 for 'tavily vs perplexity' from no ranking: a jump", "downside_click_loss": {"low": 0.38, "high": 0.58, "source": "S1"}}
+  },
+  "gaps": [
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth: all volumes Not found, 6 difficulties not rated.",
+    "From public SEO data. Connect Ahrefs for more depth: Perplexity's current rankings and competitor top-10 keywords not checked.",
+    "Link attributes, authority and acceptance terms of every backlink target not checked; DZone and Show HN rules from search snippets.",
+    "Reddit and Hacker News not opened (RV1): subreddits and rules are a manual check.",
+    "Perplexity states no sign-up credit amount (P9): no credit claim in titles or metas.",
+    "06-strategy was updated in parallel; read as written at 19:30, recheck if it changed.",
+    "The 24 articles are not titled here; only the 5 pages."
+  ],
+  "sources": [
+    {"id": "S1", "title": "earlier internal run step 04-market.json (organic, demand, click loss)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "raw/04-keywords.csv and Google autocomplete via 04-market", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "06-strategy.json (organic.seo keywords, to_confirm)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "06a-challenge.json, options[0] Free allowance first", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S5", "title": "Hacker News comments via Algolia, query tavily", "url": "https://hn.algolia.com/api/v1/search?query=tavily&tags=comment&hitsPerPage=15", "published": "2026-11-14", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "earlier internal run, the earlier full run (2026-11-30) 06b-seo.json", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "companies/perplexity/brand.md (P2, P7, P8, P9, P18, P23, P25)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Geekflare, 8 Best Web Search APIs for AI Agents and LLMs", "url": "https://geekflare.com/guides/best-search-apis-ai-agents-llms/", "published": "2026", "accessed": "2026-11-30"},
+    {"id": "S9", "title": "DEV Community, Exa vs Tavily vs Serper vs Brave Search for AI agents", "url": "https://dev.to/supertrained/exa-vs-tavily-vs-serper-vs-brave-search-for-ai-agents-an-score-comparison-2l1g", "published": "2026-03-30", "accessed": "2026-11-30"},
+    {"id": "S10", "title": "DZone, submission guidelines (search snippet)", "url": "https://dzone.com/pages/submission-guidelines", "published": null, "accessed": "2026-11-30"},
+    {"id": "S11", "title": "InfoQ, Agents topic (search result)", "url": "https://www.infoq.com/Agents/minibooks", "published": null, "accessed": "2026-11-30"},
+    {"id": "S12", "title": "awesome-agent-search on awesome.ecosyste.ms (search snippet)", "url": "https://awesome.ecosyste.ms/projects/github.com%2Fdeeefox%2Fawesome-agent-search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S13", "title": "Hacker News, Show HN guidelines (search snippet)", "url": "https://news.ycombinator.com/showhn.html", "published": null, "accessed": "2026-11-30"},
+    {"id": "S14", "title": "01-competitors.json (Gemini, Exa, Tavily, Parallel pricing rows)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
+  ]
+}

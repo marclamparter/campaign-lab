@@ -1,0 +1,11 @@
+{
+ "company": "perplexity",
+ "checked": "2026-11-30T18:17:14+01:00",
+ "asked": true,
+ "channels": {
+  "include": [],
+  "exclude": []
+ },
+ "sources": [],
+ "outputs": []
+}

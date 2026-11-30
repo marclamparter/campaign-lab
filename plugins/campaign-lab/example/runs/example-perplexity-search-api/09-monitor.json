@@ -1,0 +1,146 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "09-monitor",
+  "agent": "monitor",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T23:30:00+01:00",
+  "status": "complete",
+  "headline": "TLDR-weighted paid part, day by day: P50 €1,195 per MQL at day 56 (P10 €400, P90 €3,979); 52% of runs under €1,333.",
+  "report": "runs/example-perplexity-search-api/09-monitor.md",
+  "evidence": "runs/example-perplexity-search-api/09-monitor.evidence.json",
+  "inputs": ["08-simulation", "06-strategy", "raw/08-sim-input", "raw/09-daily-tldr-weighted"],
+  "summary": [
+    "Headline basis: whole-mix paid play-out for tldr-weighted (raw/09-daily-tldr-weighted.json), 2,000 runs, the same numbers as the simulator's paid summary. Organic is read by month, not simulated.",
+    "Weekly P50 (P10-P90 in the table): by day 28 €9,929 spent, 158 sign-ups (57-427), 8 MQLs (2-26), €1,241 per MQL; by day 56 €17,929 spent, 286 sign-ups (69-770), 15 MQLs (3-47), €1,195 per MQL (€400-€3,979).",
+    "Stop rules (cumulative cost per sign-up above €107 for 7 days, the simulator's approximation of the 7-day rolling rule): EthicalAds fires in 74% of runs, P50 day 27 (P10 27, P90 32); TLDR AI in 26%, day 34 in all three paths. Neither rule fires in the 2027-02-13 to 02-16 freeze.",
+    "Hook A/B: the agreed winning metric is cost per sign-up, which cl-simulate does not model; the simulator tests CTR. Its CTR call (B, day 7 at P50, 81% of runs by day 56) is a leading read only. No winner called on the agreed metric.",
+    "Ad fatigue: EthicalAds CTR multiplier crosses 0.85 on day 16 and 0.70 on day 44 in every run; TLDR AI crosses 0.85 on day 20 and stays above 0.70 through day 56 (ends at 0.70).",
+    "Day-28 reserve (€2,000, 2027-02-28): release to an in-IDE probe if the first TLDR AI send was read and is under €107, else to the channel under €67 per sign-up, else keep. The simulator folds the reserve into TLDR AI from day 1, so the day-28 choice is not simulated."
+  ],
+  "key_findings": [
+    {"id": "09-F1", "text": "Whole mix, P50 at day 56: 286 sign-ups, 15 MQLs, €17,929 spent, €1,195 per MQL (P10 €400, P90 €3,979); 52% of runs under €1,333, so the pass is close to a coin flip.", "label": "simulated"},
+    {"id": "09-F2", "text": "The EthicalAds stop rule fires in 74% of runs (P50 and P10 day 27, P90 day 32); the TLDR AI rule fires in 26% of runs (day 34, P90 day 36).", "label": "simulated"},
+    {"id": "09-F3", "text": "The simulated hook test calls B on CTR at day 7 (P50, P10) in 81% of runs by day 56; the agreed cost-per-sign-up winner is not simulated.", "label": "simulated"},
+    {"id": "09-F4", "text": "Fatigue: EthicalAds reaches the 0.85 warn band on day 16 and the 0.70 refresh band on day 44 in every run; TLDR AI reaches the warn band on day 20 and no refresh band in the window.", "label": "simulated"},
+    {"id": "09-F5", "text": "TLDR-only comparison: P50 €1,176 per MQL at day 56 (P10 €357, P90 €4,048), 53% under the ceiling; TLDR AI stop rule fires in 29% of runs, day 34.", "label": "simulated"},
+    {"id": "09-F6", "text": "Organic (12 months) is costed at €38,700-€42,600 and read by month with leading indicators; no organic volume is forecast.", "label": "assumption"}
+  ],
+  "key_numbers": {
+    "cost_per_mql_chosen": {"p10": 400, "p50": 1195, "p90": 3979, "unit": "EUR per MQL, day 56, whole mix paid part", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "prob_under_ceiling_chosen": {"value": 0.5245, "unit": "share of runs under €1,333", "source": "raw/08-sim-output.json", "type": "simulated"},
+    "signups_chosen": {"p10": 69, "p50": 286, "p90": 770, "unit": "sign-ups by day 56", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"},
+    "spend_chosen": {"p10": 11643, "p50": 17929, "p90": 20000, "unit": "EUR by day 56", "source": "raw/09-daily-tldr-weighted.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "09-D1", "decision": "Play out the whole mix (tldr-weighted) as the headline; the TLDR AI and EthicalAds parts run separately for A/B, stop rules and fatigue.", "why": "The mix file has no A/B, stop rules or paths; the parts carry those.", "based_on": ["08s-D1"], "alternatives": ["Headline per part only (rejected: the page needs the whole mix)"]},
+    {"id": "09-D2", "decision": "No winner called on the hook test; the simulator's CTR call is a leading read.", "why": "06 fixes cost per sign-up as the winning metric; cl-simulate cannot call a winner on it, so the ab-testing rule (call only on the pre-defined metric) is not met.", "based_on": ["06-strategy ab_test", "ab-testing"], "alternatives": ["Call B on CTR at day 7 (rejected: not the agreed metric)"]}
+  ],
+  "data": {
+    "runs": 2000,
+    "chosen": "tldr-weighted",
+    "daily_files": {
+      "tldr-weighted": "raw/09-daily-tldr-weighted.json",
+      "tldr-weighted/tldr-ai": "raw/09-daily-tldr-weighted-tldr-ai.json",
+      "tldr-weighted/ethicalads": "raw/09-daily-tldr-weighted-ethicalads.json",
+      "tldr-only": "raw/09-daily-tldr-only.json"
+    },
+    "weekly_chosen_p50_with_p10_p90": [
+      {"day": 7, "date": "2027-02-07", "spend": {"p50": 2500, "p10": 2500, "p90": 2500}, "sign_ups": {"p50": 43, "p10": 15, "p90": 118}, "mql": {"p50": 2, "p10": 0, "p90": 8}, "cost_per_sign_up": {"p50": 58.14, "p10": 21.19, "p90": 167}, "cost_per_mql": {"p50": 833, "p10": 313, "p90": 2500}},
+      {"day": 14, "date": "2027-02-14", "spend": {"p50": 5000, "p10": 5000, "p90": 5000}, "sign_ups": {"p50": 83, "p10": 31, "p90": 226}, "mql": {"p50": 4, "p10": 1, "p90": 14}, "cost_per_sign_up": {"p50": 60.24, "p10": 22.11, "p90": 161}, "cost_per_mql": {"p50": 1000, "p10": 333, "p90": 5000}},
+      {"day": 21, "date": "2027-02-21", "spend": {"p50": 7500, "p10": 7500, "p90": 7500}, "sign_ups": {"p50": 122, "p10": 45, "p90": 331}, "mql": {"p50": 6, "p10": 1, "p90": 20}, "cost_per_sign_up": {"p50": 61.48, "p10": 22.65, "p90": 167}, "cost_per_mql": {"p50": 1250, "p10": 357, "p90": 3750}},
+      {"day": 28, "date": "2027-02-28", "spend": {"p50": 9929, "p10": 9929, "p90": 10000}, "sign_ups": {"p50": 158, "p10": 57, "p90": 427}, "mql": {"p50": 8, "p10": 2, "p90": 26}, "cost_per_sign_up": {"p50": 62.87, "p10": 23.36, "p90": 174}, "cost_per_mql": {"p50": 1241, "p10": 382, "p90": 4964}},
+      {"day": 35, "date": "2027-03-07", "spend": {"p50": 11929, "p10": 11643, "p90": 12500}, "sign_ups": {"p50": 191, "p10": 67, "p90": 518}, "mql": {"p50": 10, "p10": 2, "p90": 32}, "cost_per_sign_up": {"p50": 63.11, "p10": 23.43, "p90": 174}, "cost_per_mql": {"p50": 1193, "p10": 385, "p90": 4071}},
+      {"day": 42, "date": "2027-03-14", "spend": {"p50": 13929, "p10": 11643, "p90": 15000}, "sign_ups": {"p50": 224, "p10": 68, "p90": 607}, "mql": {"p50": 11, "p10": 3, "p90": 37}, "cost_per_sign_up": {"p50": 63.4, "p10": 23.61, "p90": 174}, "cost_per_mql": {"p50": 1164, "p10": 387, "p90": 4238}},
+      {"day": 49, "date": "2027-03-21", "spend": {"p50": 15929, "p10": 11643, "p90": 17500}, "sign_ups": {"p50": 256, "p10": 69, "p90": 690}, "mql": {"p50": 13, "p10": 3, "p90": 41}, "cost_per_sign_up": {"p50": 64.23, "p10": 23.93, "p90": 174}, "cost_per_mql": {"p50": 1225, "p10": 398, "p90": 3982}},
+      {"day": 56, "date": "2027-03-28", "spend": {"p50": 17929, "p10": 11643, "p90": 20000}, "sign_ups": {"p50": 286, "p10": 69, "p90": 770}, "mql": {"p50": 15, "p10": 3, "p90": 47}, "cost_per_sign_up": {"p50": 65.03, "p10": 24.12, "p90": 174}, "cost_per_mql": {"p50": 1195, "p10": 400, "p90": 3979}}
+    ],
+    "paths_tldr_only_p10_p50_p90": {
+      "note": "Single-channel paths are ranked by total MQL; they differ from the per-metric percentiles above.",
+      "p10": {"leads": 136, "cpl": 110, "mql": 2, "cost_per_mql": 7500},
+      "p50": {"leads": 191, "cpl": 105, "mql": 16, "cost_per_mql": 1250},
+      "p90": {"leads": 1170, "cpl": 17.09, "mql": 55, "cost_per_mql": 364}
+    },
+    "options": [
+      {
+        "id": "tldr-weighted",
+        "kind": "mixed",
+        "daily_file": "raw/09-daily-tldr-weighted.json",
+        "parts_daily_files": {"tldr-weighted/tldr-ai": "raw/09-daily-tldr-weighted-tldr-ai.json", "tldr-weighted/ethicalads": "raw/09-daily-tldr-weighted-ethicalads.json"},
+        "ab": {"part": "tldr-weighted/tldr-ai", "winner": "none", "day_called": null, "simulated_ctr_call": {"winner": "B", "day_called": {"p10": 7, "p50": 7, "p90": 56}, "share_winner_called": 0.812, "needed_impressions_per_variant": 48271}, "reason": "The agreed metric is cost per sign-up, which the simulator does not model. The CTR call is a leading read only. Not enough data to call on the agreed metric by day 56."},
+        "fatigue": [
+          {"day": 16, "signal": "EthicalAds CTR multiplier 0.85 (warn), all runs", "action": "Prepare new EthicalAds creative (repeat sends to the same developers)."},
+          {"day": 20, "signal": "TLDR AI CTR multiplier 0.85 (warn), all runs", "action": "Prepare a new TLDR AI hook for send 3 (2027-03-08); swap in the B hook text if it is not yet live."},
+          {"day": 44, "signal": "EthicalAds CTR multiplier 0.70 (refresh), all runs", "action": "Refresh EthicalAds creative by day 44 (2027-03-14), or cut EthicalAds spend."},
+          {"day": 56, "signal": "TLDR AI CTR multiplier 0.70 (refresh) not reached in the window (ends at 0.70)", "action": "No refresh inside the window; plan a new send set for the next campaign."}
+        ],
+        "stop_rules": [
+          {"label": "EthicalAds: cost per sign-up above €107 for 7 days, from day 21", "triggered_day": {"p10": 27, "p50": 27, "p90": 32}, "share_of_runs": 0.74},
+          {"label": "TLDR AI: cost per sign-up above €107 for 7 days, from day 28", "triggered_day": {"p10": 34, "p50": 34, "p90": 36}, "share_of_runs": 0.26},
+          {"label": "Native network: €107 per sign-up after €1,500 spent, or €500 with no sign-ups (06 rule)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not simulated as written; the simulator uses cumulative cost per sign-up from day 21."},
+          {"label": "Do not book the next newsletter send after one above €107 (06 rule)", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Not simulated as written; the simulator gate starts at day 28, while the 06 rule acts on the first read (day 15)."},
+          {"label": "No scale: cost per MQL above €1,333 or credit purchase below 3% at the 2027-04-27 read", "triggered_day": {"p10": null, "p50": null, "p90": null}, "note": "Read falls after day 56; not in the window."}
+        ],
+        "actions": [
+          {"day": 8, "action": "Send 1 of TLDR AI goes out (2027-02-08); UTM and Console sign-up tracking checked before the send."},
+          {"day": 15, "action": "First 7-day read of send 1: if cost per sign-up is above €107, do not book send 2 (2027-02-22). Read only; no change in the freeze window."},
+          {"day": 16, "action": "Freeze ends 2027-02-16. EthicalAds creative refresh prepared (warn band crossed on this day in every run)."},
+          {"day": 20, "action": "TLDR AI warn band crossed in every run: prepare the new hook for send 3."},
+          {"day": 22, "action": "Send 2 goes out only if send 1 was under €107 per sign-up."},
+          {"day": 27, "action": "EthicalAds stop rule fires in the median run (74% of runs overall): pause EthicalAds spend from day 28."},
+          {"day": 28, "action": "Day-28 review: release the €2,000 reserve (in-IDE probe if send 1 was read; else the channel under €67 per sign-up; never above €107; else keep). Changes at most 30%."},
+          {"day": 34, "action": "TLDR AI stop rule fires in the median run (26% of runs): do not book send 3 (2027-03-08) if send 2 read above €107."},
+          {"day": 44, "action": "EthicalAds refresh band crossed in every run: if the creative is not refreshed, cut EthicalAds spend."},
+          {"day": 56, "action": "Window ends 2027-03-28. Sign-up-to-credit-purchase read continues to 2027-04-27; no scale before that read."}
+        ]
+      },
+      {
+        "id": "tldr-only",
+        "kind": "paid",
+        "daily_file": "raw/09-daily-tldr-only.json",
+        "ab": {"winner": "none", "day_called": null, "simulated_ctr_call": {"winner": "B", "day_called": {"p10": 7, "p50": 7, "p90": 56}, "share_winner_called": 0.8415}, "reason": "Same as the mix: the agreed cost-per-sign-up metric is not simulated; the CTR call is a leading read only."},
+        "fatigue": [
+          {"day": 20, "signal": "TLDR AI CTR multiplier 0.85 (warn), all runs", "action": "Prepare a new hook before send 3."},
+          {"day": 56, "signal": "CTR multiplier 0.70 (refresh) not reached in the window (ends at 0.70)", "action": "No refresh inside the window."}
+        ],
+        "stop_rules": [
+          {"label": "TLDR AI only: cost per sign-up above €107 for 7 days, from day 28", "triggered_day": {"p10": 34, "p50": 34, "p90": 34}, "share_of_runs": 0.287}
+        ],
+        "actions": [
+          {"day": 28, "action": "Day-28 review: the reserve is folded into the one channel; no second channel to move to."},
+          {"day": 34, "action": "Pause check if the 7-day cost per sign-up is above €107 (29% of runs); the median run pauses here."}
+        ]
+      }
+    ],
+    "organic_by_month": {
+      "mode": "Costed, not simulated. Leading indicators only; no MQL forecast.",
+      "months": [
+        {"month": 1, "what_team_sees": "Guide live 2027-01-25 (before launch); articles not yet indexed", "action": "Check the guide and first two articles are indexed; no MQL read"},
+        {"month": 3, "what_team_sees": "Guide and first 6 articles indexed; own-brand price and key terms; organic sign-ups by UTM", "action": "Fix indexing or titles before writing new pages"},
+        {"month": 6, "what_team_sees": "Sign-ups per hour by activity (articles, backlinks, Reddit, Hacker News)", "action": "Cut the lowest-yield activity; move hours to the best"},
+        {"month": 9, "what_team_sees": "Comparison terms up to four places; AI-answer click loss checked", "action": "Refresh prices; drop terms with no movement"},
+        {"month": 12, "what_team_sees": "Organic cost per MQL on total cost against €1,333", "action": "Keep, cut or hand over to paid"}
+      ],
+      "cost_12_months": {"low": 38700, "high": 42600, "source": "08-simulation organic_costed"}
+    },
+    "proposed_lessons": [
+      "The simulator cannot call an A/B winner on cost per sign-up. For sign-up campaigns, either name CTR as the simulated test metric or model the sign-up step.",
+      "A stop rule gated after day 28 acts too late for newsletter sends bought one at a time. Gate per send where the buying unit is one send."
+    ]
+  },
+  "gaps": [
+    "Cost-per-sign-up A/B winner not simulated (the simulator tests CTR only).",
+    "Sign-up-to-credit-purchase guardrail not simulated; read runs to 2027-04-27.",
+    "Organic volumes: public data only (search volume, reach per post, referral visits); organic is read by month, not forecast.",
+    "The reserve is folded into TLDR AI from day 1, so spend before day 28 is overstated; the day-28 decision is not simulated.",
+    "Per-metric percentiles are not one run; the mix has no paths, the paths are per part.",
+    "US-based benchmarks used with no market adjustment (market is US); TLDR AI slot price is an unpublished assumption."
+  ],
+  "sources": [
+    {"id": "S1", "title": "raw/09-daily-tldr-weighted.json and parts (cl-simulate v1.5, daily, 2,000 runs, seed 42)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "raw/08-sim-output.json and 08-simulation.json (this run)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "06-strategy.json (this run): stop rules, A/B test, timing, day-28 reserve", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
+  ]
+}
