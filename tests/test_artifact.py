@@ -35,9 +35,24 @@ class Artifact(unittest.TestCase):
         if t:
             self.assertEqual(rec["release"], t[-1], "the artifact is not on the latest release tag: republish it")
 
+    def test_V63_artifact_holds_this_build(self):
+        """The payload this commit builds is the one on the artifact (its digest): a push that changes the page or the
+        examples' data without republishing fails here first (CLAUDE.md: every push republishes the artifact)."""
+        rec = json.loads(read(REPO, "docs", "artifact.json"))
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import publish_artifact
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "publish_artifact.py"), "prepare", d],
+                               env=dict(os.environ, CL_SKIP_LAYOUT_CHECKS="1"), capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual(publish_artifact.digest(os.path.join(d, "data")), rec["digest"],
+                             "this build is not on the Claude artifact: republish it (tools/publish_artifact.py)")
+
     def test_V63_release_steps_and_tool(self):
-        self.assertIn("republish the Claude artifact", read(REPO, "CLAUDE.md"))
-        self.assertIn("**V63. Every release republishes the Claude artifact.**", read(PLUGIN, "reference", "rules.md"))
+        claude = read(REPO, "CLAUDE.md")
+        self.assertIn("republish the Claude artifact", claude)
+        self.assertIn("Every push to GitHub", claude)
+        self.assertIn("**V63. Every push to GitHub republishes the Claude artifact, in the same step.**", read(PLUGIN, "reference", "rules.md"))
         tool = read(REPO, "tools", "publish_artifact.py")
         self.assertNotRegex(tool, r"claude\.ai/artifact/\w+")
         # the dataset document keeps the old title and description and names its release

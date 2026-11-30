@@ -11,9 +11,12 @@ data file (an uploaded JSON). Claude republishes it with the Artifact tools, fro
       (release, version, datasets, files, the run labels)
   python3 tools/publish_artifact.py dataset <old-doc.json> <blob-url> <dir>
       prints a dataset document: the old one (title, description kept) with the new upload, its release and runs
-  python3 tools/publish_artifact.py record <release>
-      writes docs/artifact.json after a republish: the artifact's title and the release it now holds (never its link)
-      (tests/test_artifact.py fails when that is not the plugin version and the latest release tag)
+  python3 tools/publish_artifact.py record <release> <dir>
+      writes docs/artifact.json after a republish: the artifact's title, the release and the digest of the payload in <dir>
+      (never its link). tests/test_artifact.py rebuilds the payload and fails when its digest, the plugin version or the
+      latest release tag differs from that record: a push whose build is not on the artifact fails first
+  python3 tools/publish_artifact.py checked "<what>"
+      records a hand check of the published artifact the owner reported
 """
 import datetime
 import json
@@ -78,10 +81,36 @@ def dataset(old_path, blob, out):
     print(json.dumps(doc, ensure_ascii=False))
 
 
-def record(release):
-    json.dump({"title": "Campaign Lab v7", "release": release,  # no link: the repo is public, the artifact's sharing is the owner's
-               "published": datetime.date.today().isoformat()}, open(RECORD, "w"), indent=1)
-    print("docs/artifact.json: %s" % release)
+def digest(data_dir, page_dir=V7):
+    """V63: one hash of exactly what the artifact holds: every data file (name and bytes) and every page file."""
+    import hashlib
+    h = hashlib.sha256()
+    for n in sorted(f for f in os.listdir(data_dir) if f.endswith(".json")):
+        h.update(b"data/" + n.encode() + b"\0" + open(os.path.join(data_dir, n), "rb").read() + b"\0")
+    for f in FILES:
+        h.update(b"file/" + f.encode() + b"\0" + open(os.path.join(page_dir, f), "rb").read() + b"\0")
+    return h.hexdigest()
+
+
+def record(release, out):
+    """After a republish (or after `prepare` shows the artifact already holds this build): the title, the release and
+    the payload's digest. A hand check the owner reported is kept until the payload changes."""
+    old = json.load(open(RECORD, encoding="utf-8")) if os.path.exists(RECORD) else {}
+    d = digest(os.path.join(out, "data"))
+    rec = {"title": "Campaign Lab v7", "release": release,  # no link: the repo is public, the artifact's sharing is the owner's
+           "published": old.get("published") if old.get("digest") == d else datetime.date.today().isoformat(), "digest": d}
+    if old.get("digest") == d and old.get("checked"):
+        rec["checked"] = old["checked"]
+    json.dump(rec, open(RECORD, "w"), indent=1, ensure_ascii=False)
+    print("docs/artifact.json: %s, digest %s" % (release, d[:12]))
+
+
+def checked(what):
+    """The owner checked the published artifact by hand: kept in docs/artifact.json until the next payload change."""
+    rec = json.load(open(RECORD, encoding="utf-8"))
+    rec["checked"] = {"date": datetime.date.today().isoformat(), "by": "the owner, by hand", "what": what}
+    json.dump(rec, open(RECORD, "w"), indent=1, ensure_ascii=False)
+    print("docs/artifact.json: checked (%s)" % what)
 
 
 if __name__ == "__main__":
@@ -90,7 +119,9 @@ if __name__ == "__main__":
         prepare(a[1])
     elif a[:1] == ["dataset"] and len(a) == 4:
         dataset(a[1], a[2], a[3])
-    elif a[:1] == ["record"] and len(a) == 2:
-        record(a[1])
+    elif a[:1] == ["record"] and len(a) == 3:
+        record(a[1], a[2])
+    elif a[:1] == ["checked"] and len(a) == 2:
+        checked(a[1])
     else:
         raise SystemExit(__doc__)
