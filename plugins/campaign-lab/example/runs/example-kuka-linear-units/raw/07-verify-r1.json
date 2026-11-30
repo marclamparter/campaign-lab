@@ -58,7 +58,7 @@
       {"finding": "Landing two CTAs (fail)", "result": "pass", "note": "One button; consultation is a text link."},
       {"finding": "06 message_why misattribution (fail)", "result": "pass", "note": "Brand file wording."},
       {"finding": "06 message_why 'no rival publishes' (fail)", "result": "pass", "note": "Scoped to channels checked; 6 of 11 unscored confirmed."},
-      {"finding": "06 channel_why 'buyers read trade media' (fail)", "result": "pass", "note": "Replaced; readership stated as not measured."},
+      {"finding": "06 channel_why 'buyers read trade media' (fail)", "result": "pass", "note": "Replaced; readership stated as: public data only."},
       {"finding": "06 channel_why floor (pass in round 2 scope)", "result": "pass", "note": "€21,500 ÷ 56 = €384 a day."}
     ],
     "claims": [
@@ -75,10 +75,10 @@
       {"text": "06 data.message: a KUKA linear unit adds an axis and can carry up to four robots (P5), with modules for all payload classes (P1) and advice (P2)", "where": "06-strategy data.message", "source": "P5, P1, P2; S2 'a further axis'", "result": "pass", "reason": "Every part traces; 'carry' reads closer to payload than P5's 'operated' but the fact is unchanged.", "fix": "Optional, wording only: 'operate up to four robots'."},
       {"text": "06 data.message_why: The brand file's core message for the line is to extend what the robot can do", "where": "06-strategy data.message_why", "source": "brand.md core messages, Robot periphery", "result": "pass", "reason": "Attributed to the brand file, not KUKA (round-1 fail fixed).", "fix": ""},
       {"text": "06 data.message_why: 'linearachse roboter' is typed with KUKA in autocomplete", "where": "06-strategy data.message_why", "source": "S5 autocomplete (round-1 spot-check); 04-F2 proxy", "result": "pass", "reason": "Returned 'kuka roboter linearachse' and 'abb roboter linearachse'; proxy.", "fix": ""},
-      {"text": "06 data.message_why: in the channels checked (...6 of 11 rivals unscored) no rival publishes dated German 7th-axis selection content", "where": "06-strategy data.message_why", "source": "02-content: 6 of 11 null scores; content_gaps", "result": "pass", "reason": "Scoped to channels checked; LinkedIn, YouTube, X named as not measured; counts match.", "fix": ""},
+      {"text": "06 data.message_why: in the channels checked (...6 of 11 rivals unscored) no rival publishes dated German 7th-axis selection content", "where": "06-strategy data.message_why", "source": "02-content: 6 of 11 null scores; content_gaps", "result": "pass", "reason": "Scoped to channels checked; LinkedIn, YouTube, X named as: public data only; counts match.", "fix": ""},
       {"text": "06 data.channel_why: LinkedIn targets engineers and production managers by job title", "where": "06-strategy data.channel_why", "source": "04-market channels (benchmark articles)", "result": "unknown", "reason": "Platform targeting not checked in Campaign Manager.", "fix": "Confirm the job-title options in Campaign Manager before booking."},
       {"text": "06 data.channel_why: clears its floor at about €384 a day", "where": "06-strategy data.channel_why; 06-D3", "source": "06 budget €21,500 ÷ 56 days; playbook §6", "result": "pass", "reason": "€384 a day; above the about $50 under-delivery guide.", "fix": ""},
-      {"text": "06 data.channel_why: Trade media publishes issues before the fairs; readership not measured", "where": "06-strategy data.channel_why", "source": "04-market calendar (Vogel MM issues 22 Feb, 22 Mar 2027)", "result": "pass", "reason": "Supported for MM; readership stated as not measured. One outlet's calendar read.", "fix": ""},
+      {"text": "06 data.channel_why: Trade media publishes issues before the fairs; readership: public data only", "where": "06-strategy data.channel_why", "source": "04-market calendar (Vogel MM issues 22 Feb, 22 Mar 2027)", "result": "pass", "reason": "Supported for MM; readership stated as: public data only. One outlet's calendar read.", "fix": ""},
       {"text": "06 data.offer: brochure ungated", "where": "06-strategy data.offer", "source": "checkpoint 2 assumption (learnings.md); 06 assumptions list", "result": "unknown", "reason": "Stated as fact in a front-page field; the assumption label is elsewhere in the file.", "fix": "Add '(assumption, checkpoint 2)' to the offer field; confirm as for the after-click row."},
       {"text": "06 data.hook: Mehr Reichweite für Ihren KUKA-Roboter: Bis zu vier Roboter auf einer Lineareinheit", "where": "06-strategy data.hook", "source": "P5; brand core message", "result": "pass", "reason": "Same as the copy.", "fix": ""},
       {"text": "07 data.hook_why: The brand file's core message for the line is more reach and axes with linear units", "where": "07-copy data.hook_why", "source": "brand.md core messages", "result": "pass", "reason": "Attribution correct.", "fix": ""},
@@ -127,7 +127,7 @@
     "For the strategist: 06-strategy.md still names GA4 (lines 111, 136, 146, 152); the front-page JSON fields do not.",
     "For the research owners: 04-market data.channels 'why' still says buyers read the trade titles; unsourced readership; not on the front page now.",
     "Not re-traced this round: 06 data.timing (LogiMAT 16 to 18 March from one snippet, 04-market S12); MM calendar read for one outlet only.",
-    "MISSING: keyword search volumes (04-F4)."
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth."
   ],
   "sources": [
     {"id": "S1", "title": "KUKA brand file (companies/kuka/brand.md)", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"},

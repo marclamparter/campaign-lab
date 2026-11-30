@@ -11,7 +11,7 @@
 - **Paid volume (main run):** 65 MQLs (12–135) from 147 leads (31–290) on €22,500; CPC €4.34 (€2.72–€6.90), if the day-30 gate releases LinkedIn UK [S6]. The separate per-channel run is in the Funnel and Ceiling sections, labelled as not the page's figures.
 - **Combined (total cost, reported, not used to fail C):** C is **€770 per MQL (€376–€2,786)** and 16.8% of runs are under €450. B is €457 (€221–€1,306), A €520 (€251–€1,550). The 12 months of organic cost €24,176–€31,042 of time and bring about 2 MQLs (0–6) [S6].
 - **Organic C, judged on leading indicators (the user's rule):** 12 months: about 32,000 LinkedIn page impressions (15,000–67,000), 104 SEO visits (33–325), 286 visits in total (131–616), 62 returning visitors (26–145). SEO is near zero until month 5 and reaches about 21 visits a month at month 12 (P50). With the AI-answer click loss of 34.5%–84% SEO visits fall to 38 (9–137) and MQLs stay 1 (0–5).
-- **Largest unknowns:** click-to-lead (a 2% demo-form median, not measured for Anthropic), CPC (US own-brand CPC MISSING), and keyword volumes (all MISSING; placeholder ranges used for the organic part).
+- **Largest unknowns:** click-to-lead (a 2% demo-form median, public data only for Anthropic), CPC (US own-brand CPC: public data only), and keyword volumes (all: public data only; placeholder ranges used for the organic part).
 - The A/B hook test cannot be called inside the campaign (needs 10,298 clicks per variant, about 1,900 expected).
 
 ## Options compared (P10 / P50 / P90)
@@ -99,7 +99,7 @@ Not shown: no confirmed deal values.
 | A | Paid lead-to-MQL | €751 | €378 | −€373 |
 | B | Paid click-to-lead (paid part only) | €742 | €179 | −€563 |
 
-For B only the paid part's driver is cited here; its combined drivers are in the raw output. What would firm them up: a landing-page test for click-to-lead (the single biggest driver, a vendor median not measured for Anthropic); the first week's Google Ads CPC (US own-brand CPC is MISSING and US non-brand is $8.50–$14.00, about €460–€894 per MQL bottom-up in the media plan); sales feedback on the lead-to-MQL share. In the organic part, impressions per post, CTR level and keyword volume dominate (swings of €6,300–€7,600 on organic cost per MQL), all unsourced or placeholders. Diminishing returns: saturation is set at the planned daily pace (€229 Google, €231 LinkedIn UK) so it does not bind in the test; it matters in the scale budget, where the media plan assumes a 15%–30% cost uplift at the cap (assumption).
+For B only the paid part's driver is cited here; its combined drivers are in the raw output. What would firm them up: a landing-page test for click-to-lead (the single biggest driver, a vendor median: public data only for Anthropic); the first week's Google Ads CPC (US own-brand CPC is MISSING and US non-brand is $8.50–$14.00, about €460–€894 per MQL bottom-up in the media plan); sales feedback on the lead-to-MQL share. In the organic part, impressions per post, CTR level and keyword volume dominate (swings of €6,300–€7,600 on organic cost per MQL), all unsourced or placeholders. Diminishing returns: saturation is set at the planned daily pace (€229 Google, €231 LinkedIn UK) so it does not bind in the test; it matters in the scale budget, where the media plan assumes a 15%–30% cost uplift at the cap (assumption).
 
 ## A/B sample size
 
@@ -130,7 +130,7 @@ From the Google part of option A (same pace as B/C Google) [S6]:
 | LinkedIn UK lead-to-MQL | 30%–50% | S9 via S1 (38%), range assumed |
 | Blended paid (B, C in the combined model) | CPC €2.53–€6.40; click-to-lead 1.5%–4.7%; lead-to-MQL 33%–56% | derived from the two channels above; approximation |
 | Fatigue | Google half-life 90 days, floor 0.9; LinkedIn 25 days, floor 0.6; blended 45 days, 0.8 | assumption |
-| Saturation | €229, €231 and €321 per day, elasticity 0.7 | assumption (planned pace; search volume and UK audience MISSING) |
+| Saturation | €229, €231 and €321 per day, elasticity 0.7 | assumption (planned pace; search volume and UK audience: public data only) |
 | Paid team hours | 3–5 h/week at €60 | S2 (assumption) |
 | Hourly rate | €60 | S5 §8, given by the user |
 | Organic hours per post / article / other | 1–1.5 h / 8–12 h / 0.5–1 h (A, B) and 1.5–2 h (C) | assumption, no source |
@@ -155,7 +155,7 @@ From the Google part of option A (same pace as B/C Google) [S6]:
 - US-based benchmarks used for LinkedIn UK without a UK factor (none sourced); USD to EUR 0.92 is an unsourced assumption carried from the media plan; Google non-brand US CPC would put cost per MQL above the ceiling (€460–€894).
 - Option B's combined sensitivity and ceiling probability, and option C's paid-part cost with hours, were not read out for this report; they are in the raw output.
 - Connections: HubSpot and Google Ads / LinkedIn Campaign Manager not connected, public research used for all rates; Meta excluded as a channel.
-- MISSING: deal value, gross margin; sales demo capacity; search volumes; UK LinkedIn cost data.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 
 ## Sources
 

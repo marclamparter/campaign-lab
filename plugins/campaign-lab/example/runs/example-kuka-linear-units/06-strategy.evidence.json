@@ -6,7 +6,7 @@
   "findings": [
     {"id": "06-F1", "text": "Tracks and linear units rivals show few Google ads in DE (gudel.com 0, igus.com 5, rollon.com 41) against about 300 for schunk.com and fanuc.eu; domain-level counts, a proxy.", "label": "proxy",
      "evidence": [], "upstream": ["03-F5", "03-F2", "03-F3", "03-F7"], "section": "8. The gap"},
-    {"id": "06-F2", "text": "In the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X not measured; 6 of 11 rivals unscored), no dated German-language 7th-axis selection content from any rival; KUKA has no dated periphery content in 12 months and its KL 100 page has no CAD, download or configurator.", "label": "observed",
+    {"id": "06-F2", "text": "In the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X: public data only; 6 of 11 rivals unscored), no dated German-language 7th-axis selection content from any rival; KUKA has no dated periphery content in 12 months and its KL 100 page has no CAD, download or configurator.", "label": "observed",
      "evidence": [], "upstream": ["02-F2", "02-F13"], "section": "8. The gap"},
     {"id": "06-F3", "text": "Typed demand exists for linear axes: 'linearachse roboter' autocompletes with kuka and abb; 'robot 7th axis' with rail, track, slide. Volume MISSING.", "label": "proxy",
      "evidence": [{"source": "S5", "quote": "cobot 7th axis track", "quote_by": "buyer", "snippet_unverified": false}], "upstream": ["04-F2"], "section": "8. The gap"},

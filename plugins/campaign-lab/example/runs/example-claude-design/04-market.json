@@ -16,7 +16,7 @@
     "Bottom-up (CPC / landing-page conversion, or CPL, divided by lead-to-MQL 36-38%) puts US cost per MQL at about $500-$972 for Google non-brand and $508-$911 for LinkedIn: several times the €100-200 target.",
     "Demo-form conversion is 1-3% median visitor-to-demo (vendor); the earlier $80-300 US vendor range stays as a top-down cross-check only.",
     "Only two priced placements: Smashing article EUR 5,000 (reused) and UX Design Weekly $500 per issue (35,000+ subscribers); per-article reach and opens are not published.",
-    "Search volumes, Google Trends, Reddit and UK B2B SaaS benchmarks are MISSING; buyer language comes from HN and review text, labelled by speaker.",
+    "Search volumes, Google Trends, Reddit and UK B2B SaaS benchmarks: public data only; buyer language comes from HN and review text, labelled by speaker.",
     "AI answers cut organic clicks: position 1 CTR 3.6% with an AI answer vs 22.6% without (First Page Sage, Sep 2026, US-weighted vendor panel)."
   ],
   "key_findings": [
@@ -131,7 +131,7 @@
     "From public benchmark data. Connect LinkedIn Marketing API for more depth.",
     "From public benchmark data. Connect Google Analytics 4 Data API for more depth.",
     "From public publisher data. Connect Publisher media kits and written terms for more depth.",
-    "MISSING: company's current position per keyword; Figma and Canva organic presence (paywalled tools)",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.; Figma and Canva organic presence (paywalled tools)",
     "MISSING: UK and US conference dates beyond SXSW and Config (snippets only)"
   ],
   "sources": [

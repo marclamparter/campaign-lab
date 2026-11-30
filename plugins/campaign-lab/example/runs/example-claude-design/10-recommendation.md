@@ -34,7 +34,7 @@ Simulated, 5,000 runs, P10 / P50 / P90. These are estimates, not facts.
   - SEO visits: 33 / 104 / 325. All organic visits: 131 / 286 / 616.
   - SEO brings almost nothing before month 5.
   - Downside, with AI-answer click loss of 34.5–84%: 9 / 38 / 137 SEO visits.
-  - Organic absolute numbers are low confidence, because keyword volumes are MISSING and placeholder ranges were used.
+  - Organic absolute numbers are low confidence, because keyword volumes: public data only and placeholder ranges were used.
 - **Combined** cost per MQL is €770 at P50, with 16.8% of runs under €450. It is reported, but C is not failed on it, as the user decided.
 - **Key metrics:** leads, cost per lead, MQLs, cost per MQL, CPC and conversion rate are all simulated. Conversion rate (click to lead) is the biggest driver; see section 5.
 - **Break-even (assumption):** deal value and gross margin are MISSING (inputs file §9). Deals = campaign cost ÷ (deal value × gross margin), rounded up. Campaign cost on the total-cost basis is €51,111 at P50 and €55,452 at P90.

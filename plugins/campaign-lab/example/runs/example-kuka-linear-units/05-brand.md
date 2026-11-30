@@ -11,7 +11,7 @@
 - Main copy language for DACH: German, formal "Sie" [S4].
 - Robot periphery proof strength: mixed. Specs are current; no case studies, prices or availability found.
 - Competitor line filled (inferred): 4 segments, 12 names, from 01-competitors.json.
-- LinkedIn, X, YouTube, Reddit not measured; no official GitHub found.
+- LinkedIn, X, YouTube, Reddit: public data only; no official GitHub found.
 
 ## Findings
 

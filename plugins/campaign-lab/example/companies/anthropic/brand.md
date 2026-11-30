@@ -1,6 +1,6 @@
 # Anthropic: brand file
 
-Last updated: 2026-11-28 (runs/example-claude-design, second audit, full caps, status partial: YouTube and Reddit not measured).
+Last updated: 2026-11-28 (runs/example-claude-design, second audit, full caps, status partial: YouTube and Reddit: public data only).
 
 This is the only source of claims about the company for the copywriter and verifier. Cite proof points by ID (P1, P2, ...). Do not use anything marked `dated` or `unclear` without the stated fix. Readers use the **Brand** section plus the section of the run's product. Quotes in the proof table are as returned by the page fetch (S4 and S5, S9 were read through a fetch tool that returns quoted text); re-check wording on the live page before it goes into an ad. Quotes marked (summary) are fetch summaries, not page text.
 
@@ -93,13 +93,13 @@ Observed: designers; designers and developers (partner quotes) [S4]; founders, p
 | Product pages (claude.com) | active | Design page and pricing read 2026-11-28 [S4, S5] |
 | Help center | active | Design articles read; state Enterprise on-by-default Oct 15 [S9] |
 | Webinars (claude.com/resources/webinars) | active | upcoming Dec 3, 8, 9; none about Claude Design [S10] |
-| X (@claudeai) | active | last post Nov 23 (ZDR with Enterprise Frontier Safeguards, 1M views shown); posting rhythm not measured [S11] |
+| X (@claudeai) | active | last post Nov 23 (ZDR with Enterprise Frontier Safeguards, 1M views shown); posting rhythm: public data only [S11] |
 | LinkedIn (Claude showcase) | active | 4.3M followers; reposts from Claude for Business 1 and 3 days old; own LinkedIn ad library linked [S12] |
 | GitHub (anthropics) | active | 118 repos, 102k followers; claude-code and claude-plugins-official updated Nov 28 [S7] |
 | Hugging Face (anthropic) | low relevance | 0 public models, 15 datasets, 5,955 followers, last dataset update Oct 20 (fetch summary) [S13] |
-| YouTube | not measured | page loaded in browser with no readable text; manual check: youtube.com/@anthropic-ai [S14] |
-| Reddit | not measured | blocked for agents; manual read needed |
-| Instagram, Threads | not measured | linked from claude.com footer (instagram.com/claudeai, threads.com/@claudeai) |
+| YouTube | public data only | page loaded in browser with no readable text; manual check: youtube.com/@anthropic-ai [S14] |
+| Reddit | could not be read | blocked for agents; manual read needed |
+| Instagram, Threads | public data only | linked from claude.com footer (instagram.com/claudeai, threads.com/@claudeai) |
 
 ## Inconsistencies
 

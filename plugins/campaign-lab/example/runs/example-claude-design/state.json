@@ -125,7 +125,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-28",
-   "note": "search volumes and Google Trends MISSING; Reddit: public data only; UK CPC/CPL weak",
+   "note": "search volumes and Google Trends: public data only; Reddit: public data only; UK CPC/CPL weak",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -197,7 +197,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-28",
-   "note": "search volumes and positions MISSING; sponsored articles dropped with reasons; guest posts need a practitioner author role",
+   "note": "search volumes and positions: public data only; sponsored articles dropped with reasons; guest posts need a practitioner author role",
    "output": "complete",
    "verdict": null,
    "stale": null

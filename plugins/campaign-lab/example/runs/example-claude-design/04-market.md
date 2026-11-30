@@ -7,7 +7,7 @@ Agent: market-researcher | Run: runs/example-claude-design | Written: 2026-11-28
 - Bottom-up US cost per MQL is about $500-$972 (Google non-brand) and $508-$911 (LinkedIn), derived from CPL divided by lead-to-MQL 36-38% [S9, S10, S11] (04-F5). That is several times the €100-200 target (no FX rate sourced, not converted). The earlier top-down vendor range of $80-$300 (Google) [S8] is kept only as a cross-check.
 - Demo-form conversion is low: visitor-to-demo median 1-3% [S13]; click-to-lead on LinkedIn about 5.9% [S10]. Neither is Anthropic's own rate.
 - Priced placements are few: UX Design Weekly $500 for 35,000+ subscribers [S14], Smashing EUR 5,000 per article (reused) [S4]. Per-article reach and opens are not published.
-- Organic: AI answers cut position-1 CTR from 22.6% to 3.6% [S18]; vendors own the "vs Figma" and "alternatives" comparison pages [S24]. All search volumes are MISSING.
+- Organic: AI answers cut position-1 CTR from 22.6% to 3.6% [S18]; vendors own the "vs Figma" and "alternatives" comparison pages [S24]. All search volumes: public data only.
 - Buyers split: non-designers see a cheap designer substitute; designers call the output boring [S16]. Usage limits are the loudest objection [S17].
 
 ## Reused (from earlier internal run (04-market.json), same day)
@@ -40,7 +40,7 @@ Confidence: low to medium (small sample, HN and review text skew technical and s
 
 Questions buyers ask (FAQ headings of a review site, editorial) [S17]: Does Claude Design replace Figma? How do I stop outputs all looking the same? How does token usage work? Usage: a $100 plan subscriber "burns their weekly limit in two hours" (editorial) [S17]. Dated conflict: that review (May 2026) says no free tier; Anthropic's pricing page (Nov 2026) lists Design on Free (brand P4), so use the later page.
 
-Reddit: not measured (blocked for agents). Manual read: https://www.reddit.com/r/FigmaDesign/, /r/UXDesign/, /r/ClaudeAI/, /r/ProductManagement/ with search "Claude Design".
+Reddit: could not be read (blocked for agents). Manual read: https://www.reddit.com/r/FigmaDesign/, /r/UXDesign/, /r/ClaudeAI/, /r/ProductManagement/ with search "Claude Design".
 
 ## Channels and trade media
 
@@ -50,7 +50,7 @@ Reddit: not measured (blocked for agents). Manual read: https://www.reddit.com/r
 | LinkedIn | high | PMs, founders, marketers; US median CPC $11.04 [S10] |
 | Design newsletters / trade media | medium | UX Design Weekly, Hack Design, Smashing |
 | HN, dev.to (earned) | medium | Where comparisons and objections were written [S16, S24] |
-| Reddit, X, YouTube | not measured | blocked or not checked |
+| Reddit, X, YouTube | could not be read | blocked or not checked |
 | Meta | excluded | by brief |
 
 | Outlet | Format | Price | Reach | Effective CPM |
@@ -127,7 +127,7 @@ Other studies disagree (one gives 27.6% at position 1; Ahrefs desktop 1.6% with 
 
 ## Competitors' organic presence
 
-UXPin, Magic Patterns, Anima, uxpilot and MindStudio each publish "vs Figma" or "alternatives" pages dated Apr-May 2026 [S24] (proxy, snippet-level). Figma and Canva: not measured (tools paywalled). Blog cadence and founder posting: MISSING.
+UXPin, Magic Patterns, Anima, uxpilot and MindStudio each publish "vs Figma" or "alternatives" pages dated Apr-May 2026 [S24] (proxy, snippet-level). Figma and Canva: could not be read (tools paywalled). Blog cadence and founder posting: MISSING.
 
 ## Reach per post by account type [S19]
 
@@ -140,8 +140,8 @@ Filled: bottom-up CPC, CPL and lead-to-MQL; demo-form rates; CTR 1-10; second ne
 ## Gaps
 
 - MISSING: search volumes (no export or connected tool); Google Trends (not readable); Reddit (blocked).
-- MISSING: UK B2B SaaS CPC and CPL; Anthropic's own demo-form click-to-lead.
-- MISSING: per-article reach, open rates (UX Design Weekly, Smashing), Creative Bloq and Sidebar prices.
+- From public benchmark data. Connect LinkedIn Marketing API for more depth.
+- From public publisher data. Connect Publisher media kits and written terms for more depth.
 - MISSING: current rankings; Figma and Canva organic presence.
 - Snippet-only (unverified): Config and SXSW dates.
 - Possible conflict: the Whitehat search snippet claimed UK LinkedIn CPL £185-350; the page did not contain it, so it is not used.

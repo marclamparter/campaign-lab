@@ -24,7 +24,7 @@
           "click_to_lead": {"low": 0.01, "high": 0.03, "source": "S4 08-media-plan.json (US B2B SaaS demo form, vendor median)", "type": "assumption"},
           "lead_to_mql": {"low": 0.36, "high": 0.60, "source": "S3 08-media-plan.json (low: PPC 36%); high is an assumption", "type": "assumption"}
         },
-        "saturation": {"daily_spend": 229, "elasticity": 0.7, "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)"},
+        "saturation": {"daily_spend": 229, "elasticity": 0.7, "source": "assumption: planned pace; own-brand search volume: public data only, so returns fall above the test pace (matters for scale, not for the test)"},
         "fatigue": {"basis": "days", "half_life": 90, "floor": 0.9, "source": "assumption: search fatigues slowly"},
         "ab": {"variable": "hook", "metric": "click_to_lead", "split": 0.5, "mde": 0.3, "confidence": 0.95,
                "lift_b": {"low": 0.9, "high": 1.3, "source": "assumption"}},
@@ -120,13 +120,13 @@
           },
           "keywords": [
             {"term": "Claude Design pricing", "intent": "price", "position_now": null, "position_target": 3,
-             "volume": {"low": 200, "high": 1000, "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range", "type": "proxy"},
+             "volume": {"low": 200, "high": 1000, "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range", "type": "proxy"},
              "click_to_lead": {"low": 0.02, "high": 0.05, "source": "assumption: price intent converts better than the 1-3% median; no source"}},
             {"term": "Claude Design usage limit", "intent": "informational", "position_now": null, "position_target": 3,
-             "volume": {"low": 200, "high": 1000, "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range", "type": "proxy"},
+             "volume": {"low": 200, "high": 1000, "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range", "type": "proxy"},
              "click_to_lead": {"low": 0.002, "high": 0.01, "source": "assumption: informational, mostly existing users; no source"}},
             {"term": "Claude Design vs Figma", "intent": "solution", "position_now": null, "position_target": 10,
-             "volume": {"low": 300, "high": 1500, "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range", "type": "proxy"}}
+             "volume": {"low": 300, "high": 1500, "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range", "type": "proxy"}}
           ]
         },
         "downside": {

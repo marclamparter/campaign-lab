@@ -133,7 +133,7 @@
     "[NEED: German brochure version; German linear-units URL; brochure ungated by KUKA]",
     "[NEED: analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
     "[NEED: legal review of consent, privacy URL, article label; article body facts; Konradin views and image spec; photo rights]",
-    "MISSING: keyword search volumes (04-F4)",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "Brand quotes read via a summarising fetch: re-check P1, P2, P5 on live pages",
     "Idea bank empty (first KUKA run); no banked hooks considered"
   ],

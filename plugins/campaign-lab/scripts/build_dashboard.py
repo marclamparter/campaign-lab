@@ -742,7 +742,7 @@ def read_simulation(b, st, sim, media, goal=None):
                           ("reach", res.get("reach"))):
             if not flat3(row, metric, d):
                 if metric == "reach" and goal != "awareness":
-                    missing3(row, metric, "growth run: reach is not measured", absent)
+                    missing3(row, metric, "growth run: reach is not a growth metric", absent)
                 else:
                     missing3(row, metric, "not in the simulation results")
         if row["prob_under_ceiling"] is None:
@@ -784,7 +784,7 @@ def read_simulation(b, st, sim, media, goal=None):
                               ("reach", vres.get("reach"))):
                 if not flat3(vr, metric, d):
                     if metric == "reach" and goal != "awareness":
-                        missing3(vr, metric, "growth run: reach is not measured", absent)
+                        missing3(vr, metric, "growth run: reach is not a growth metric", absent)
                     else:
                         missing3(vr, metric, "not recorded for this variant")
             if vr["can_stop"] is None:

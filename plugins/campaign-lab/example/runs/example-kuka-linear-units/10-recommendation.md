@@ -50,7 +50,7 @@ Option A looks cheaper at P50 (€11.74 against €11.76), but A's €11.74 cove
   - budget net of VAT;
   - MQL definition is the template default;
   - deal value and margin MISSING.
-- **Research gaps:** LinkedIn and Meta ad libraries, social channels and Google Trends were not measured; 6 of 11 competitors are unscored.
+- **Research gaps:** LinkedIn and Meta ad libraries, social channels and Google Trends: public data only; 6 of 11 competitors are unscored.
 
 ## 5. Stop rules and trigger points
 

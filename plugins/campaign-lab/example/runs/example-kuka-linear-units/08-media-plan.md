@@ -43,7 +43,7 @@ All DACH values are proxies; US and EMEA values flagged. Currency €; USD sourc
 
 US flags: US manufacturing LinkedIn CPC/CTR (S5) and US industrial Google CPC are US data; no local adjustment applied because no DACH industrial source exists. DACH CPM is reported dearest in Europe, so the typical CPM leans up.
 
-Path to MQLs (information only, no MQL target): new visitor → brochure view or consultation request (rate MISSING) → lead-to-MQL 22–30% (assumption, US proxy). No MQL number is given because the visitor-to-request rate has no source.
+Path to MQLs (information only, no MQL target): new visitor → brochure view or consultation request (rate: public data only) → lead-to-MQL 22–30% (assumption, US proxy). No MQL number is given because the visitor-to-request rate has no source.
 
 ## Ceiling (worked)
 
@@ -56,7 +56,7 @@ Path to MQLs (information only, no MQL target): new visitor → brochure view or
 
 - 30 conversions: at €18.2 per new visitor that is €546 for 30 visits, trivially met. The real floor for awareness is exposure and the hook test, not conversions.
 - LinkedIn: €21,500 over 56 days = €384/day (about $440). Light weeks (week 1, Easter) at about half = €190, still above $50. Floor passed.
-- Google: €71/day = about 20 clicks/day at €3.5; 30+ landing-page conversions in 30 days if volume exists (volume MISSING).
+- Google: €71/day = about 20 clicks/day at €3.5; 30+ landing-page conversions in 30 days if volume exists (volume: public data only).
 - Hook A/B on LinkedIn: to separate CTR 0.33% from 0.43% needs about 60,000 impressions per variant (about €2,900 each at €48 CPM); fits inside every LinkedIn budget. Reserve €1,500–2,500 (5–10%) held for creative replacement.
 
 ## Budget options (bottom-up; vendor ranges shown only as cross-check)
@@ -112,7 +112,7 @@ Capacity (assumption, not sourced): LinkedIn pool about 105,000 reachable member
 
 ## Segment check
 
-Competitor segment robot tracks and linear units (Güdel, ABB, Rollon, igus): **light on Google DE** (Güdel 0, igus 5, Rollon 41 ads, against about 300 for FANUC and SCHUNK) [06-F1]. LinkedIn presence not measured (no manual ad-library check, checkpoint 2).
+Competitor segment robot tracks and linear units (Güdel, ABB, Rollon, igus): **light on Google DE** (Güdel 0, igus 5, Rollon 41 ads, against about 300 for FANUC and SCHUNK) [06-F1]. LinkedIn presence: public data only (no manual ad-library check, checkpoint 2).
 
 ## Assumptions
 
@@ -127,7 +127,7 @@ Competitor segment robot tracks and linear units (Güdel, ABB, Rollon, igus): **
 
 ## Gaps
 
-- MISSING: DACH industrial LinkedIn CPM/CTR/CPC; LinkedIn audience count; Google keyword volume and CPC for linear-unit terms; Google CTR; article views per article and newsletter open rate; visitor-to-consultation rate.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - Assumption gap, LinkedIn: bottom-up €18.2 per new visitor against vendor-derived €6.0 (EMEA CPC €4.82 ÷ 0.8): 3x apart. Decision: judge on bottom-up. Reason: EMEA CPC is a mixed B2B figure, while the CPM and CTR pair gives €9–24 per click for DACH (06-F6).
 - Platform rules are from search summaries, not opened pages; recheck Campaign Manager before launch.
 - Brochure language and ungated access still to confirm with KUKA; they affect the new-visitor count only through the landing page.

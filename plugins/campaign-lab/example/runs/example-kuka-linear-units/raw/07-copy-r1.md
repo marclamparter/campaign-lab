@@ -211,7 +211,7 @@ Kept as they passed: the hook as test variable, the hook A text, Google H1 A and
 - [NEED: privacy URL and legal review of the consent line; Konradin's article label (UWG, Swiss UWG, GDPR).]
 - [NEED: facts from KUKA for the article body; Konradin views per article; Konradin image spec.]
 - [NEED: rights for the product photos in VISUAL 1 to 3.]
-- MISSING: keyword search volumes (04-F4).
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - New asset **to create:** the hero and benefit copy on the existing German linear-units page.
 - For the brand auditor: 07-verify re-read P1, P2, P5 and P6 on live pages, and they match. P6 can move to current in brand.md.
 - The idea bank is empty; I considered no banked hooks.

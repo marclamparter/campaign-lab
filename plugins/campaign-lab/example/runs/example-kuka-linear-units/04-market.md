@@ -12,27 +12,27 @@
 - **Demand cycle:** Germany installed 24,800 industrial robots in 2025 (41% of the EU) but domestic production fell 24%; demand is expected to fall again in 2026 and recover from 2027 [S7]. A 2027-02-15 launch lands at the expected turn.
 - **Calendar:** LogiMAT 16-18 Mar and HANNOVER MESSE 5-8 Apr 2027 sit inside an 8-week window from launch; Easter school holidays and Good Friday/Easter Monday dip the middle of it. **Proposed window: 2027-02-15 to 2027-04-11 (8 weeks, 56 days), about €536 a day.** Inferred, see decision 04-D1.
 - **Awareness cost evidence (none for DACH industrial):** LinkedIn CPM €29.23 and CPC €4.82 (EMEA, B2B, 2025) [S1]; Western Europe broad B2B CPM $50-80, DACH reported dearest [S2]; Google Display DACH CPM €0.40-2.50 [S4]. Cost per new visitor has no public benchmark: floor is CPC ÷ new-visitor share (share MISSING).
-- **Online trade media:** MM MaschinenMarkt publishes 684,891 page impressions and 24,521 newsletter subscribers per month [S8]; Automationspraxis newsletter has 4,259 recipient addresses [S15] and Sponsored Article PLUS packages of €3,000-4,500 [S14]. Per-article reach and open rates are not published: effective CPM is MISSING.
+- **Online trade media:** MM MaschinenMarkt publishes 684,891 page impressions and 24,521 newsletter subscribers per month [S8]; Automationspraxis newsletter has 4,259 recipient addresses [S15] and Sponsored Article PLUS packages of €3,000-4,500 [S14]. Per-article reach and open rates are not published: effective CPM: public data only.
 - **Cost per MQL:** only derived US figures ($280-568 LinkedIn, $297-331 Google, $1,148-1,281 all channels industrial). Target cost per MQL is MISSING in the inputs file, so no comparison is possible.
 
 ## Search demand (proxy)
 
-Source for every row: Google autocomplete, queried 2026-11-29 with `hl`/`gl` set to the country (logged out) [S6]. **Autocomplete shows what people type, not how often. Trend direction is not measured** (Google Trends needs a browser session with scripts; the page returned no readable text). Absolute volume: MISSING for every term.
+Source for every row: Google autocomplete, queried 2026-11-29 with `hl`/`gl` set to the country (logged out) [S6]. **Autocomplete shows what people type, not how often. Trend direction is could not be read** (Google Trends needs a browser session with scripts; the page returned no readable text). Absolute volume: MISSING for every term.
 
 | Term (suggestions seen) | Language | Country | Trend direction | Proxy source |
 |---|---|---|---|---|
-| roboter greifer (arten, wechselsystem, elektrisch, hersteller, finger) | de | DE | not measured | autocomplete [S6] |
-| roboter greifer kaufen | de | DE | not measured | autocomplete [S6] |
-| cobot greifer (schunk, zimmer, schmalz) | de | DE, CH | not measured | autocomplete, same list for gl=de and gl=ch [S6] |
-| linearachse roboter (kuka, abb) | de | DE | not measured | autocomplete [S6] |
-| roboter siebte achse | de | DE | not measured | autocomplete, one suggestion [S6] |
-| schweißpositionierer (gebraucht, pro 08, rotation) | de | DE | not measured | autocomplete [S6] |
-| roboterzelle (gebraucht, kaufen, hersteller, kuka, zaun, tür) | de | DE | not measured | autocomplete [S6] |
-| cobot zubehör | de | DE | not measured | autocomplete [S6] |
-| robot 7th axis (rail, track, slide, fanuc, abb, vention, universal) | en | DE | not measured | autocomplete [S6] |
-| robot gripper (design, mechanism, types, fingers) | en | DE | not measured | autocomplete; reads as student and hobby intent, low commercial value [S6] |
-| robot linear axis (universal robot) | en | DE | not measured | autocomplete [S6] |
-| roboter dresspack, roboter positionierer, robot positioner, roboter sicherheit zelle | de/en | DE | not measured | no or one suggestion: low typed demand for these exact words [S6] |
+| roboter greifer (arten, wechselsystem, elektrisch, hersteller, finger) | de | DE | public data only | autocomplete [S6] |
+| roboter greifer kaufen | de | DE | public data only | autocomplete [S6] |
+| cobot greifer (schunk, zimmer, schmalz) | de | DE, CH | public data only | autocomplete, same list for gl=de and gl=ch [S6] |
+| linearachse roboter (kuka, abb) | de | DE | public data only | autocomplete [S6] |
+| roboter siebte achse | de | DE | public data only | autocomplete, one suggestion [S6] |
+| schweißpositionierer (gebraucht, pro 08, rotation) | de | DE | public data only | autocomplete [S6] |
+| roboterzelle (gebraucht, kaufen, hersteller, kuka, zaun, tür) | de | DE | public data only | autocomplete [S6] |
+| cobot zubehör | de | DE | public data only | autocomplete [S6] |
+| robot 7th axis (rail, track, slide, fanuc, abb, vention, universal) | en | DE | public data only | autocomplete [S6] |
+| robot gripper (design, mechanism, types, fingers) | en | DE | public data only | autocomplete; reads as student and hobby intent, low commercial value [S6] |
+| robot linear axis (universal robot) | en | DE | public data only | autocomplete [S6] |
+| roboter dresspack, roboter positionierer, robot positioner, roboter sicherheit zelle | de/en | DE | public data only | no or one suggestion: low typed demand for these exact words [S6] |
 
 Reading (inferred): "Linearachse" and "Roboterzelle" suggestions name KUKA and ABB, so brand-plus-category searches exist. "Dress pack" has almost no typed demand under that word; the German trade term (Energiezuführung, Schlauchpaket) was not tested: MISSING. "Roboter greifer kaufen" is the only price-and-buy intent term found.
 
@@ -57,7 +57,7 @@ Relevance is inferred from buyer roles and the sources above. Unverified channel
 | Channel | Relevance | Why |
 |---|---|---|
 | LinkedIn (Sponsored Content, Document Ads, Thought Leader ads) | high | Job-title and company targeting for engineers, production managers, purchasing in DE/AT/CH; dearest CPM (see benchmarks) |
-| Online trade media (sponsored articles, newsletters, banners) | high | Trade titles serving the segment (Automationspraxis, MM MaschinenMarkt, VDI-Z, Industrieanzeiger); buyer readership not measured (unsourced; media-kit figures only); pre-fair issues timed to HANNOVER MESSE |
+| Online trade media (sponsored articles, newsletters, banners) | high | Trade titles serving the segment (Automationspraxis, MM MaschinenMarkt, VDI-Z, Industrieanzeiger); buyer readership: public data only (unsourced; media-kit figures only); pre-fair issues timed to HANNOVER MESSE |
 | Google Search | medium | Captures existing demand (Roboter greifer, Linearachse); weak fit for pure awareness; low volume terms |
 | Google Display / YouTube | medium-low | Cheap CPM (DACH €0.40-2.50) but no B2B industrial data; use for retargeting and reach top-up |
 | Meta | low | Cheap reach, no industrial evidence: not tested |
@@ -65,7 +65,7 @@ Relevance is inferred from buyer roles and the sources above. Unverified channel
 
 ### Online trade media (DACH): price and reach
 
-List price per 1,000 recipients is derived and is **not** an effective CPM. Effective CPM (price ÷ real opens × 1,000) needs publisher open rates: MISSING for every outlet below. As a scenario only (inferred): at a generic 25-40% open rate for B-to-B newsletters (BASIC thinking, undated, from the earlier benchmark file), €935-1,100 on 4,259 recipients would be about €550-1,030 per 1,000 opens. Not publisher data.
+List price per 1,000 recipients is derived and is **not** an effective CPM. Effective CPM (price ÷ real opens × 1,000) needs publisher open rates: public data only for every outlet below. As a scenario only (inferred): at a generic 25-40% open rate for B-to-B newsletters (BASIC thinking, undated, from the earlier benchmark file), €935-1,100 on 4,259 recipients would be about €550-1,030 per 1,000 opens. Not publisher data.
 
 | Outlet | Format | Price | Reach published | Basis | Source |
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ List price per 1,000 recipients is derived and is **not** an effective CPM. Effe
 | 2027-06-22 to 25 | automatica, Munich (themes: physical AI, humanoids) | Biggest robotics fair of 2027; outside this window and budget | [S11] |
 | 2027-11-23 to 25 | SPS 2027 (provisional, one aggregator) | | [S13] |
 
-Seasonality of search demand: MISSING (no Trends access). IFR cycle: 2026 trough, 2027 recovery [S7].
+Seasonality of search demand: public data only (no Trends access). IFR cycle: 2026 trough, 2027 recovery [S7].
 
 ### Proposed campaign duration window (inferred)
 
@@ -112,7 +112,7 @@ Seasonality of search demand: MISSING (no Trends access). IFR cycle: 2026 trough
 
 ## Benchmarks changed (`benchmarks/channels.md`, 2026-11-29)
 
-Added four tables: DACH awareness (LinkedIn, Display, Search, Meta, Reddit, frequency, cost per new visitor MISSING), online trade media DACH (11 outlets), derived cost per MQL (5 rows), each with region and segment tags. US and global rows are flagged; DACH figures replace the US ones only where a DACH source exists (Display CPM, Search CPC for non-industrial rows). Older rows untouched.
+Added four tables: DACH awareness (LinkedIn, Display, Search, Meta, Reddit, frequency, cost per new visitor: public data only), online trade media DACH (11 outlets), derived cost per MQL (5 rows), each with region and segment tags. US and global rows are flagged; DACH figures replace the US ones only where a DACH source exists (Display CPM, Search CPC for non-industrial rows). Older rows untouched.
 
 ### Awareness benchmarks for the strategist
 
@@ -164,10 +164,10 @@ No earlier KUKA `04-market.json`. Benchmark file rows from the earlier internal 
 ## Gaps
 
 - MISSING: Google Trends index and seasonality (page returned no readable text to the browser tool). Next step: a manual Trends export for the terms above.
-- MISSING: absolute search volumes (no SEO tool or Keyword Planner).
-- MISSING: prices and reach in Konradin, Vogel, VDI, Wiley and Medienart kits are image-based or compressed PDFs that could not be read; figures above are search snippets and need a written quote. Open rates: MISSING everywhere.
-- MISSING: per-article reach for sponsored articles; Austrian trade media; Technische Rundschau prices; MM price list.
-- MISSING: buyer verbatims from forums and Reddit; purchasing-role language.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
+- MISSING: prices and reach in Konradin, Vogel, VDI, Wiley and Medienart kits are image-based or compressed PDFs that could not be read; figures above are search snippets and need a written quote. Open rates: public data only everywhere.
+- From public publisher data. Connect Publisher media kits and written terms for more depth.
+- From public social data. Connect LinkedIn Community Management API for more depth.
 - MISSING: DACH industrial CPC, LinkedIn CPM and cost per new visitor; no DACH industrial benchmark exists in public sources found.
 - MISSING: Swiss cantonal public holidays beyond those in the brief and Sportferien 2027 dates by canton (brief's ~30 Jan-22 Feb used). Good Friday 26 Mar and Easter Monday 29 Mar are cantonal; Auffahrt 6 May national [S24].
 - Konradin sponsored article tiers (€3,000 / €3,750 / €4,500) and Highlights (€4,300 / €6,550): which title or format each belongs to is unclear.

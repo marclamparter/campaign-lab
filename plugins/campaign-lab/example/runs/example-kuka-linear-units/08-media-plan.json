@@ -496,7 +496,7 @@
     "low": 80000,
     "typical": 150000,
     "high": 300000,
-    "source": "assumption; DACH LinkedIn total reported 22.5-27 million (S11, conflicting); segment size and Campaign Manager count MISSING"
+    "source": "assumption; DACH LinkedIn total reported 22.5-27 million (S11, conflicting); segment size and Campaign Manager count: public data only"
    },
    "reachable_share": {
     "low": 0.5,

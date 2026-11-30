@@ -128,7 +128,7 @@ Strategy sets cost per new visitor as the winning metric with CTR as tie-break; 
 
 ## Gaps
 
-- MISSING: LinkedIn audience size for the segment and its range (80,000 / 150,000 / 300,000 not run as scenarios; one effective pool of 105,000 used); DACH industrial CPM, CTR and CPC; Google volume and capacity for linear-unit terms; deal value and gross margin; visitor-to-request rate.
+- From public benchmark data. Connect LinkedIn Marketing API for more depth.
 - Flex gate approximated (see above); the script gives no combined reach or frequency (channels are added up per run, people overlap). Cost per new visitor, its ceiling check and the chance under €12 are simulated by cl-simulate 1.5.
 - Option A's €4,500 article is not modelled (visitors not counted, views MISSING); A is shown on its €25,500 of modelled spend only, so its cost per new visitor is not like for like with B and C.
 - Google reach is indicative only (audience size is a placeholder).

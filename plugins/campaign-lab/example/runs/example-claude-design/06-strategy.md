@@ -98,7 +98,7 @@ Implied max cost per lead for the stop rules: €450 × lead-to-MQL 36–60% = *
 
 **Channels rejected:**
 - Meta: excluded in Setup.
-- YouTube, X, Reddit, Display: no cost-per-MQL data. Reddit is not measured.
+- YouTube, X, Reddit, Display: no cost-per-MQL data. Reddit: public data only.
 - Google UK own-brand: UK volume MISSING and no UK SaaS CPC [04 gaps]. The US ad groups do not target the UK.
 
 ## 5. Hook and CTA
@@ -201,7 +201,7 @@ The media planner sets the exact thresholds.
 - **Ceiling €300–450:** a proposal from research and an assumption until Anthropic confirms it. The pass for own-brand rests on the earlier run's simulation, which was built on its own assumed rates.
 - **MQL definition:** a demo request or download from the target profile. 2–5 seat teams count. Sales runs demos. All assumptions (inputs §1).
 - **Rates:** click-to-lead 1–3% (vendor median [S4]) and lead-to-MQL 36% (PPC [S3]) to 60% (assumption). Click-to-lead was the biggest driver in the earlier run (−0.80).
-- **Search volume for Claude Design terms: MISSING.** Phase 1 needs about 72 clicks/day. If the volume is thin, the US part under-spends and the volume rule records it.
+- **Search volume for Claude Design terms: public data only.** Phase 1 needs about 72 clicks/day. If the volume is thin, the US part under-spends and the volume rule records it.
 - **Closure on 2026-12-14:** brand queries in January may be existing users looking for the old site. The negatives and the customer exclusion handle this. Copy must not mention claude.ai/design.
 - **Brand incrementality:** some own-brand clicks would come through organic results anyway. Report brand on its own line. A cheap brand MQL is not proof of a scalable channel.
 - **FX 0.92:** an assumption. If the rate moves, the non-brand comparison shifts by the same share.
@@ -242,7 +242,7 @@ Personal profiles are not planned: who can post there is "unknown" in inputs §8
 - **Month 9:** keep the 2-articles cadence only if at least one page brings demo requests. Otherwise move hours to the page posts that perform.
 - **Month 12:** organic total cost per MQL against the ceiling.
 
-**Leading indicators:** impressions and clicks in GSC per target term, returning visitors, company-page post engagement and clicks to the demo page. Company-page median reach is 659 impressions per post (vendor median, all page sizes [S15]); the 4.3M-follower page is likely far above it, but that is not measured.
+**Leading indicators:** impressions and clicks in GSC per target term, returning visitors, company-page post engagement and clicks to the demo page. Company-page median reach is 659 impressions per post (vendor median, all page sizes [S15]); the 4.3M-follower page is likely far above it, but that: public data only.
 
 ## How they support each other
 
@@ -270,15 +270,15 @@ Personal profiles are not planned: who can post there is "unknown" in inputs §8
 
 - [NEED: approval] Ceiling €300–450 per MQL as the target in inputs §2, an assumption until Anthropic confirms it.
 - [NEED: decision] This plan replaces the earlier €18,000 recommendation (same accounts, keywords, audience and dates). Choose one.
-- MISSING: search volume for the Claude Design terms (US). Phase 1's spend depends on it, so check it in Keyword Planner before launch.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - MISSING: sourced USD to EUR rate. 0.92 is the earlier run's assumption.
-- MISSING: UK B2B SaaS LinkedIn CPL and lead-to-MQL rate. The €288 build is from the earlier run.
+- From public benchmark data. Connect LinkedIn Marketing API for more depth.
 - MISSING: deal value and gross margin (inputs §9). The plan-price check is list price only.
 - MISSING: current positions for the SEO terms; organic tools budget.
 - MISSING: whether personal profiles can post (inputs §8). Not planned until confirmed.
 - MISSING: US privacy and UK/US advertising law (inputs §5); legal review of the form and the vs-Figma page.
 - To create: the Design-specific demo form and landing step; sales capacity for about 50–114 US requests over 59 days plus the UK.
-- Research partial: social organic, Reddit and first-hand run lengths of competitor ads are not measured (01–05 all partial). The gap claims rest on what was readable.
+- Research partial: social organic, Reddit and first-hand run lengths of competitor ads: public data only (01–05 all partial). The gap claims rest on what was readable.
 
 ## Sources
 

@@ -38,7 +38,7 @@
                   {"source": "S22", "quote": "March 15–21, 2027 | Austin, TX", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Timing calendar"},
     {"id": "04-F14", "text": "No volume for 'Claude Design' found; a keyword tool lists 'claude' at 37.2M monthly searches worldwide (broad term, snippet), not usable for the product.", "label": "proxy",
      "evidence": [{"source": "S24", "quote": "none", "quote_by": "none", "snippet_unverified": true}], "upstream": [], "section": "Search demand"},
-    {"id": "04-F15", "text": "UK: only a weak non-SaaS figure (average Google CPC about £0.95, B2B services £3.00-6.00, 2024 data); no UK LinkedIn CPL on the page; UK B2B SaaS CPC/CPL MISSING.", "label": "observed",
+    {"id": "04-F15", "text": "UK: only a weak non-SaaS figure (average Google CPC about £0.95, B2B services £3.00-6.00, 2024 data); no UK LinkedIn CPL on the page; UK B2B SaaS CPC/CPL: public data only.", "label": "observed",
      "evidence": [{"source": "S20", "quote": "Highest in Europe", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Cost per MQL by channel"}
   ],
   "decisions": ["04-D1", "04-D2"]

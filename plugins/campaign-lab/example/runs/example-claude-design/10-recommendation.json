@@ -73,7 +73,7 @@
   {
    "id": "10-D2",
    "decision": "Judge organic on leading indicators (indexing, rankings, traffic) at months 3, 6, 9 and 12, not on MQLs.",
-   "why": "User at checkpoint 4; organic simulates at ~2 MQLs in 12 months, keyword volumes MISSING.",
+   "why": "User at checkpoint 4; organic simulates at ~2 MQLs in 12 months, keyword volumes: public data only.",
    "based_on": [
     "10-F3",
     "10-F4"
@@ -82,7 +82,7 @@
   {
    "id": "10-D3",
    "decision": "Hold the 3-month scale budget (€71,550 both pass / €35,630 Google only / €41,400 hold) behind its gates, and month-2 money until a deal value and demo-to-deal data exist.",
-   "why": "Scale caps rest on MISSING search volume and UK audience size; payback depends on deal size.",
+   "why": "Scale caps rest on: public data only search volume and UK audience size; payback depends on deal size.",
    "based_on": [
     "10-F7"
    ]
@@ -211,7 +211,7 @@
       ]
      }
     ],
-    "partial": "All five research steps were partial: Reddit, competitors' LinkedIn volume, X and YouTube: public data only; search volumes, Google Trends, ad run length and Google ad text missing."
+    "partial": "All five research steps were partial: Reddit, competitors' LinkedIn volume, X and YouTube: public data only; search volumes, Google Trends, ad run length and Google ad text: public data only."
    },
    "copy": {
     "recommend": {

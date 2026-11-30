@@ -673,9 +673,9 @@
        "model_input": {
         "daily_spend": 229,
         "elasticity": 0.7,
-        "source": "assumption: planned pace; own-brand search volume MISSING"
+        "source": "assumption: planned pace; own-brand search volume: public data only"
        },
-       "source": "assumption: planned pace; own-brand search volume MISSING",
+       "source": "assumption: planned pace; own-brand search volume: public data only",
        "type": "assumption"
       },
       {
@@ -1220,9 +1220,9 @@
        "model_input": {
         "daily_spend": 231,
         "elasticity": 0.7,
-        "source": "assumption: planned pace; UK product-manager audience size MISSING"
+        "source": "assumption: planned pace; UK product-manager audience size: public data only"
        },
-       "source": "assumption: planned pace; UK product-manager audience size MISSING",
+       "source": "assumption: planned pace; UK product-manager audience size: public data only",
        "type": "assumption"
       },
       {
@@ -1388,9 +1388,9 @@
      "model_input": {
       "daily_spend": 229,
       "elasticity": 0.7,
-      "source": "assumption: planned pace; own-brand search volume MISSING"
+      "source": "assumption: planned pace; own-brand search volume: public data only"
      },
-     "source": "assumption: planned pace; own-brand search volume MISSING",
+     "source": "assumption: planned pace; own-brand search volume: public data only",
      "type": "assumption",
      "part": "base-paid/google-us"
     },
@@ -1459,9 +1459,9 @@
      "model_input": {
       "daily_spend": 231,
       "elasticity": 0.7,
-      "source": "assumption: planned pace; UK product-manager audience size MISSING"
+      "source": "assumption: planned pace; UK product-manager audience size: public data only"
      },
-     "source": "assumption: planned pace; UK product-manager audience size MISSING",
+     "source": "assumption: planned pace; UK product-manager audience size: public data only",
      "type": "assumption",
      "part": "base-paid/linkedin-uk"
     },

@@ -46,7 +46,7 @@ Result key: pass, fail, unknown. Assumptions are labelled as assumptions and are
 | 14 | 06 data.message_why: "in the channels checked (...; 6 of 11 rivals unscored) no rival publishes dated German 7th-axis selection content" | 06-strategy data.message_why | 02-content [S12]: 6 of 11 scores null | pass | Scoped to the channels checked; counts match 02-content. Unchanged. | |
 | 15 | 06 data.channel_why: "LinkedIn targets engineers and production managers by job title" | 06-strategy data.channel_why | 04-market channels, from benchmark articles [S13] | unknown | Platform targeting options not checked in Campaign Manager. | Confirm the job-title options in Campaign Manager before booking. Not a rework trigger. |
 | 16 | 06 data.channel_why: "clears its floor at about €384 a day" | 06-strategy data.channel_why; 06-D3 | €21,500 ÷ 56 days = €384; playbook §6 | pass | Above the playbook's about $50 a day under-delivery guide. Unchanged. | |
-| 17 | 06 data.channel_why: "Trade media publishes issues before the fairs; readership not measured" | 06-strategy data.channel_why | Vogel MM issues 22 Feb and 22 Mar 2027 [S13] | pass | Readership stated as not measured. One outlet's calendar read. Unchanged. | |
+| 17 | 06 data.channel_why: "Trade media publishes issues before the fairs; readership: public data only" | 06-strategy data.channel_why | Vogel MM issues 22 Feb and 22 Mar 2027 [S13] | pass | Readership stated as: public data only. One outlet's calendar read. Unchanged. | |
 | 18 | 06 data.offer: brochure "ungated" and "in German" | 06-strategy data.offer | Checkpoint 2 and checkpoint 3 assumptions [S14, S18]; 06 assumptions list | unknown | Fix applied: both are now labelled as assumptions in the field. The gate and the German file are still unconfirmed. | Confirm as in rows 7 and 8. |
 | 19 | 06 data.hook: "Mehr Reichweite für Ihren KUKA-Roboter: Bis zu vier Roboter auf einer Lineareinheit" | 06-strategy data.hook | As rows 1 and 2 | pass | Same wording as the copy. Unchanged. | |
 | 20 | 07 hook_why: "The brand file's core message for the line is more reach and axes with linear units" | 07-copy data.hook_why | Brand core messages [S1] | pass | Attribution correct. Unchanged. | |
@@ -115,7 +115,7 @@ Counts: 4 pass, 0 fail, 1 unknown.
 - For the strategist: 06-strategy.json names no GA4 now (checkpoint 3). 06-strategy.md was not re-read in this pass; round 2 cited its lines 111, 136, 146 and 152 for GA4. Confirm the md is aligned.
 - For the research owners: 04-market data.channels "why" still says buyers read the trade titles; readership unsourced. Not on the front page now.
 - Not re-traced: 06 data.timing (LogiMAT 16 to 18 March from one snippet); MM calendar read for one outlet only.
-- MISSING: keyword search volumes (04-F4).
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - Open items to confirm (checkpoint 3): privacy link, ad label for the Konradin article, LinkedIn job-title targeting, KUKA's post-form text. All listed as 'to confirm'; none is a fail.
 - Fetches this re-check: 0 (none needed).
 

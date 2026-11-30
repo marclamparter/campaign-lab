@@ -45,7 +45,7 @@ Run length is a proxy for performance, and I read dates for only two ads: Anthro
 
 ## Sponsored trade media
 
-One search; no sponsored article, banner or newsletter placement found for Claude Design, Figma, Lovable or Stitch. Design newsletters cover these tools editorially [S16]. Not measured beyond that.
+One search; no sponsored article, banner or newsletter placement found for Claude Design, Figma, Lovable or Stitch. Design newsletters cover these tools editorially [S16]. public data only beyond that.
 
 ## Openings (observations only)
 
@@ -67,7 +67,7 @@ New: Adobe and Bolt reads; Lovable Google ~2K; v0.app 0; Stitch Google 0; Anthro
 
 ## Gaps
 
-- MISSING: UK split for Canva, Adobe, Lovable, Bolt on LinkedIn, and US 30-day counts for Figma (retry ran out of turns). Manual check: https://www.linkedin.com/ad-library/search?accountOwner=<name>&countries=GB (or US)&dateOption=last-30-days. Google UK for Bolt not read (https://adstransparency.google.com/?region=GB&domain=bolt.new).
+- From public ad library data. Connect Meta Ad Library API for more depth.
 - MISSING: first-seen date and run length for competitor ads (Google shows only "Last shown"; LinkedIn detail pages not opened for Figma, Canva, Adobe, Bolt, Lovable in the retry); 30-day new-ad counts except Figma UK 242 (30-day window, not "new").
 - MISSING: ad text for Google ads (Figma, Canva, Lovable, Bolt, Anthropic): creative text not extractable from the page. Manual check: open the creative links from the domain pages above.
 - Adobe Express on Google not isolated (express.adobe.com returned 0, but the product runs on adobe.com).

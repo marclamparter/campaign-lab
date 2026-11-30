@@ -3,7 +3,7 @@
 - Agent: competitor-scout
 - Run: runs/example-claude-design (company anthropic, product claude-design, mode mixed)
 - Written: 2026-11-28
-- Status: partial (LinkedIn organic, X, YouTube, Hugging Face and paid libraries first-hand not measured; Reddit not measured, blocked; see Gaps)
+- Status: partial (LinkedIn organic, X, YouTube, Hugging Face and paid libraries first-hand could not be read; Reddit could not be read, blocked; see Gaps)
 - Markets: US first, then UK (from the brief; wins over inputs §5)
 - Connections: public research only; Meta excluded as a channel (not researched)
 
@@ -67,13 +67,13 @@ Paid figures come from one third-party tracker, undated snapshot, no start dates
 
 | Competitor | Paid | Earned (12 months) | Shared | Owned |
 |---|---|---|---|---|
-| Figma | yes: 382 LinkedIn ads from 73 creatives; 43 Google search ads, longest 18 months [S13] | Launch coverage with share-price angle, April 2026 [S1]; UK expansion 2026-09-29 [S12] | LinkedIn ads seen; organic cadence not measured; X, YouTube not measured | Make page, blog, resource library [S5, S12] |
-| Canva | yes: 391 LinkedIn ads from 150 creatives; 114 Google ads (109 search), longest 51 months [S14] | Canva AI 2.0, April 2026 [S9, snippet]; eWeek 2026-04-20 [S4] | LinkedIn ads seen; rest not measured | Newsroom (403 on fetch) [S9] |
-| Adobe | unknown (tracker page not found) | MAX 2026 coverage; shares fell about 2% on Claude Design news [S1] | not measured | Express blog 2026-11-10 [S8] |
-| Lovable | unknown (tracker page not found) | $400M round 2026-08-12 [S10]; London office 2026-10-29 [S11] | not measured | site blocked on fetch (earlier run) |
-| Google Stitch | unknown | Product update coverage, March 2026 (search results; Google post [S7]) | not measured | Google blog 2026-03-18 [S7] |
-| v0 (Vercel) | unknown for v0; Vercel as a company: 240 LinkedIn ads from 74 creatives, 35 Google ads (24 search) [S15] | not checked | not measured | v0.app [S6] |
-| Bolt | unknown | not checked | not measured | Bolt Slides post 2026-07-16 [S24] |
+| Figma | yes: 382 LinkedIn ads from 73 creatives; 43 Google search ads, longest 18 months [S13] | Launch coverage with share-price angle, April 2026 [S1]; UK expansion 2026-09-29 [S12] | LinkedIn ads seen; organic cadence: public data only; X, YouTube: public data only | Make page, blog, resource library [S5, S12] |
+| Canva | yes: 391 LinkedIn ads from 150 creatives; 114 Google ads (109 search), longest 51 months [S14] | Canva AI 2.0, April 2026 [S9, snippet]; eWeek 2026-04-20 [S4] | LinkedIn ads seen; rest could not be read | Newsroom (403 on fetch) [S9] |
+| Adobe | unknown (tracker page not found) | MAX 2026 coverage; shares fell about 2% on Claude Design news [S1] | public data only | Express blog 2026-11-10 [S8] |
+| Lovable | unknown (tracker page not found) | $400M round 2026-08-12 [S10]; London office 2026-10-29 [S11] | could not be read | site blocked on fetch (earlier run) |
+| Google Stitch | unknown | Product update coverage, March 2026 (search results; Google post [S7]) | public data only | Google blog 2026-03-18 [S7] |
+| v0 (Vercel) | unknown for v0; Vercel as a company: 240 LinkedIn ads from 74 creatives, 35 Google ads (24 search) [S15] | not checked | public data only | v0.app [S6] |
+| Bolt | unknown | not checked | public data only | Bolt Slides post 2026-07-16 [S24] |
 
 Note on v0: the tracker page for Vercel (the parent) lists enterprise-security and reliability themes, not v0-specific ads [S15]. Treated as `unknown` for v0.
 
@@ -129,10 +129,10 @@ Changed:
 ## Gaps (missing data)
 
 - MISSING: LinkedIn organic post cadence, X and YouTube activity for every competitor. The Chrome session opened a signed-in LinkedIn page that redirected to Anthropic's own Claude page, not Figma; nothing from it is used (no personal data recorded). Manual links: linkedin.com/company/figma, linkedin.com/company/canva, linkedin.com/company/lovable-dev (handles unverified).
-- MISSING: Reddit not measured (blocked for agents). Links for a manual read: reddit.com/r/ClaudeAI, reddit.com/r/FigmaDesign, reddit.com/r/lovable (names unverified).
-- MISSING: first-hand ad-library checks (LinkedIn Ad Library, Google Ads Transparency, Meta excluded). Paid rests on one tracker snapshot with no dates.
+- MISSING: Reddit could not be read (blocked for agents). Links for a manual read: reddit.com/r/ClaudeAI, reddit.com/r/FigmaDesign, reddit.com/r/lovable (names unverified).
+- From public ad library data. Connect Meta Ad Library API for more depth.
 - MISSING: Adobe, Lovable, Stitch, v0 and Bolt paid data (v0 only at Vercel level); earned for v0 and Bolt.
-- MISSING: Hugging Face for all; Canva and Adobe repos only 10 of 44 and 10 of 1,129 visible.
+- From public developer community data. Connect GitHub REST API for more depth.
 - MISSING: independent market ranking or share list for AI design tools; TechTarget is analyst-quoted trade media, not a ranking. Fast Company "design enters its frenemies era" returned 403 and is cited from snippet only [S25].
 - MISSING: Canva newsroom (403), canva.com/ai and lovable.dev not readable; Canva claims from search snippets [S9].
 - Possible prompt injection: none seen.

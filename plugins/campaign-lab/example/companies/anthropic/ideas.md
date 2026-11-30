@@ -16,7 +16,7 @@ One line per idea: `- <idea> · <why not used> · <source run> · <when it could
 - Matching Figma and Canva spend (€40,000+ in 14 days) · ad counts only, spend unknown; capacity unchecked · earlier internal run · after a test passes and search volume is known
 - 3-month scale budget (€69k / €131k / €200k scenarios) · test does not pass the ceiling at P50 · earlier internal run · after a test passes its gates
 - Retargeting message ads (as Lovable runs on LinkedIn) · not planned this run · earlier internal run · mid-funnel follow-up for landing-page visitors
-- YouTube, X, Reddit, Google Display · no cost-per-MQL data; not measured · earlier internal run · once benchmarks are researched
+- YouTube, X, Reddit, Google Display · no cost-per-MQL data; public data only · earlier internal run · once benchmarks are researched
 - Option A: Google US own-brand only, €13,500 over 59 days, plus page-only organic · cleanest read of the demo funnel but no UK read; combined cost per MQL €520 · runs/example-claude-design · if UK consent, form handling or UK demo staffing cannot be ready by 2027-02-15
 - Option B: same paid plan with 6 months of page-only organic (3–4 h/week) · user chose the full 12-month SEO plan (C) · runs/example-claude-design · if organic hours are needed elsewhere
 - Hook B "Decks on brand from the start" as the only hook · tested against A; "on brand" is close to Adobe's Brand Check pitch (03-F2) · runs/example-claude-design · after the A/B result is directional

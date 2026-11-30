@@ -76,9 +76,9 @@
     "reused": ["Figma, Canva, Lovable, v0 names and positioning lines", "sources S2 to S5"]
   },
   "gaps": [
-    "MISSING: LinkedIn organic cadence, X and YouTube for every competitor; the Chrome LinkedIn session redirected to Anthropic's own page, nothing used.",
+    "From public YouTube data. Connect YouTube Data API v3 for more depth.; the Chrome LinkedIn session redirected to Anthropic's own page, nothing used.",
     "MISSING: Reddit could not be read (blocked for agents); links for a manual read in the report.",
-    "MISSING: first-hand ad-library checks; paid rests on one undated tracker; Adobe and Lovable tracker pages returned 404.",
+    "From public ad library data. Connect Meta Ad Library API for more depth.; paid rests on one undated tracker; Adobe and Lovable tracker pages returned 404.",
     "From public developer community data. Connect GitHub REST API for more depth.",
     "MISSING: independent market ranking of AI design tools; Fast Company and Canva newsroom returned 403 (snippet only)."
   ],

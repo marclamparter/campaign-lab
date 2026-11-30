@@ -42,7 +42,7 @@
     {"id": "08m-D1", "decision": "Recommend option B: Google US €13,500 over 59 days, LinkedIn UK €9,000 over 39 days released by the day-30 gate, with 6 months of page-only organic.", "why": "It is the only option that passes the ceiling on both the paid part and the combined total cost; A fails combined narrowly and C fails by 30–75%.", "based_on": ["08m-F1", "08m-F2", "08m-F4", "08m-F5"], "alternatives": ["Option A Google only", "Option C paid plus approved 12-month organic"]},
     {"id": "08m-D2", "decision": "Judge every option on bottom-up cost per MQL; vendor ranges are labelled top-down cross-checks.", "why": "Learnings 2026-11-28: top-down ranges hid click-to-lead and understated cost by about half.", "based_on": ["08m-F3"], "alternatives": []},
     {"id": "08m-D3", "decision": "Keep sponsored articles out of the plan.", "why": "No per-article reach or opens, designer audiences, and a €5,000 article needs about 1,150 clicks (€4.35 each) to reach €450 per MQL.", "based_on": ["08m-F8"], "alternatives": ["One UX Design Weekly issue at $500 as a later experiment"]},
-    {"id": "08m-D4", "decision": "Scale budget: one step of at most 30% per month per channel, released by gates; Google never moves money to non-brand.", "why": "Search volume and UK audience size are MISSING, so caps are assumptions; non-brand bottom-up is €460–€894 per MQL, above the ceiling.", "based_on": ["08m-F1", "08m-F2"], "alternatives": ["Fixed 3-month commitment"]},
+    {"id": "08m-D4", "decision": "Scale budget: one step of at most 30% per month per channel, released by gates; Google never moves money to non-brand.", "why": "Search volume and UK audience size: public data only, so caps are assumptions; non-brand bottom-up is €460–€894 per MQL, above the ceiling.", "based_on": ["08m-F1", "08m-F2"], "alternatives": ["Fixed 3-month commitment"]},
     {"id": "08m-D5", "decision": "Organic option C is shown as approved in strategy but flagged as failing the combined ceiling; organic is judged on leading indicators and as landing-page support.", "why": "Playbook §6a: cost is time; 12 months at 8–10 h/week yields about 6 MQLs.", "based_on": ["08m-F5"], "alternatives": ["Cut organic to page-only (option B)"]}
   ],
   "data": {
@@ -170,8 +170,8 @@
       "starts_after": "test passes its gates (Google 2027-03-14; UK 2027-03-25)",
       "rule": "One step of at most 30% per month per channel from the test pace (Google €229/day, LinkedIn UK €231/day); steps at least 7 days apart; cut 30% above €450 for 14 days; pause above €600; never move money to non-brand.",
       "parts": [
-        {"part": "Google Search US, Claude Design terms", "cap": "1.69 × test pace by month 3 (about €503/day)", "cap_status": "assumption; own-brand search volume MISSING", "months": [8930, 11610, 15090], "total": 35630},
-        {"part": "LinkedIn Lead Gen Forms UK", "cap": "1.69 × test pace by month 3 (about €507/day)", "cap_status": "assumption; UK product-manager audience size MISSING", "months": [9010, 11700, 15210], "total": 35920}
+        {"part": "Google Search US, Claude Design terms", "cap": "1.69 × test pace by month 3 (about €503/day)", "cap_status": "assumption; own-brand search volume: public data only", "months": [8930, 11610, 15090], "total": 35630},
+        {"part": "LinkedIn Lead Gen Forms UK", "cap": "1.69 × test pace by month 3 (about €507/day)", "cap_status": "assumption; UK product-manager audience size: public data only", "months": [9010, 11700, 15210], "total": 35920}
       ],
       "scenarios": [
         {"id": "hold", "label": "Gates met only to hold the test pace", "months": [13800, 13800, 13800], "total": 41400},

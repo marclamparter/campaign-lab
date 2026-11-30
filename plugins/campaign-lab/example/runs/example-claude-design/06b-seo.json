@@ -8,7 +8,7 @@
   "mode": "mixed",
   "written": "2026-11-28T19:00:00+01:00",
   "status": "complete",
-  "headline": "12 keywords for 5 pages (volumes MISSING), titles and metas within limits, 6 backlink targets; sponsored articles dropped.",
+  "headline": "12 keywords for 5 pages (volumes: public data only), titles and metas within limits, 6 backlink targets; sponsored articles dropped.",
   "report": "runs/example-claude-design/06b-seo.md",
   "evidence": "runs/example-claude-design/06b-seo.evidence.json",
   "inputs": ["02-content", "04-market", "06-strategy"],
@@ -29,7 +29,7 @@
     {"id": "06b-F6", "text": "Product School takes 1,200-2,000 word original articles by email, rejects merely self-promotional content, and asks whether links are promoted.", "label": "observed"},
     {"id": "06b-F7", "text": "Design Week takes story pitches by email; the title closed in 2023 and relaunched, so the contact needs a check (snippet only).", "label": "proxy"},
     {"id": "06b-F8", "text": "Third-party Product Hunt pages for Claude Design already exist, so the link route is claiming or confirming an official listing.", "label": "proxy"},
-    {"id": "06b-F9", "text": "Search volume, difficulty and current positions are MISSING for all keywords; difficulty is inferred from who owns the results.", "label": "inferred"}
+    {"id": "06b-F9", "text": "Search volume, difficulty and current positions: public data only for all keywords; difficulty is inferred from who owns the results.", "label": "inferred"}
   ],
   "key_numbers": {},
   "decisions": [

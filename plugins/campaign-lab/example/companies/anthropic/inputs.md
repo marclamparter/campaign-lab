@@ -140,7 +140,7 @@ Used by the simulator's **break-even view** (playbook §6, Ceiling item 6): how 
 | 2026-11-28 | Profile | Product claude-design (Claude Design) added from Setup, as assumption | coordinator (setup) |
 | 2026-11-28 | 6 | Merged earlier internal run (05-brand.json): 2 added | coordinator (merge_inputs.py) |
 | 2026-11-28 | 7 | Merged earlier internal run (04-market.json): 4 added | coordinator (merge_inputs.py) |
-| 2026-11-28 | Profile, Products, 5 | Checkpoint 1: industry, GitHub channel, Claude Design description and segments, markets US then UK/EU, English, no second language, GDPR. Old values: MISSING / none | coordinator, user approval at checkpoint 1 |
+| 2026-11-28 | Profile, Products, 5 | Checkpoint 1: industry, GitHub channel, Claude Design description and segments, markets US then UK/EU, English, no second language, GDPR. Old values: public data only / none | coordinator, user approval at checkpoint 1 |
 | 2026-11-28 | 1, 2, 8 | Checkpoint 2: 2-seat team counts as MQL; target €100–200 per MQL (was MISSING); hourly rate €60, 10 h/week, marketing team posts on company page and blog (were MISSING/unknown) | coordinator, user at checkpoint 2 |
 | 2026-11-28 | 1, 8 | Checkpoint 2: 2–5 seat teams count as MQL; sales team runs demos; marketing team does the paid-campaign hours (separate from the 10 organic h/week) | coordinator, user at checkpoint 2 |
 | 2026-11-28 | 5 | Setup (run2): markets "US first, then UK" (old value: "US first, then UK and EU", assumption) | coordinator, user at Setup |

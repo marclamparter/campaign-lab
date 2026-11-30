@@ -19,7 +19,7 @@
      "evidence": [{"source": "S6", "quote": "Anthropic announces closing of initial public offering", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Strategic focus"},
     {"id": "05-F6", "text": "Competitor line drawn from the earlier run's list (Figma, Canva; Lovable, v0, Google Stitch); Canva, Miro, Wix, Vercel are also integration partners.", "label": "inferred",
      "evidence": [{"source": "S9", "quote": "Send to other tools, including Canva, Miro, Wix, Vercel, Netlify, and others", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["01-competitors (earlier run)"], "section": "Claude Design"},
-    {"id": "05-F7", "text": "X last post Nov 23; LinkedIn showcase page 4.3M followers; YouTube and Reddit not measured.", "label": "observed",
+    {"id": "05-F7", "text": "X last post Nov 23; LinkedIn showcase page 4.3M followers; YouTube and Reddit: public data only.", "label": "observed",
      "evidence": [{"source": "S11", "quote": "Zero data retention (ZDR) with Enterprise Frontier Safeguards (EFS) is now in public beta", "quote_by": "vendor", "snippet_unverified": false},
                   {"source": "S12", "quote": "4.3M followers", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Channel presence"},
     {"id": "05-F8", "text": "Design usage counts toward normal plan limits; no free trial listed outside sales-assisted Enterprise.", "label": "observed",

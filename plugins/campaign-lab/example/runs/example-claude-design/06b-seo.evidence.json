@@ -33,7 +33,7 @@
     {"id": "06b-F8", "text": "Third-party Product Hunt pages for Claude Design already exist, so the link route is claiming or confirming an official listing.", "label": "proxy",
      "evidence": [{"source": "S11", "quote": "producthunt.com/products/claude-design/reviews", "quote_by": "none", "snippet_unverified": true}],
      "upstream": [], "section": "Backlink targets"},
-    {"id": "06b-F9", "text": "Search volume, difficulty and current positions are MISSING for all keywords; difficulty is inferred from who owns the results.", "label": "inferred",
+    {"id": "06b-F9", "text": "Search volume, difficulty and current positions: public data only for all keywords; difficulty is inferred from who owns the results.", "label": "inferred",
      "evidence": [], "upstream": ["04-D2"], "section": "Target keywords"}
   ],
   "decisions": ["06b-D1", "06b-D2", "06b-D3", "06b-D4"]

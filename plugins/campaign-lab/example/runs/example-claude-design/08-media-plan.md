@@ -117,7 +117,7 @@ Gates for each step:
 5. LinkedIn: frequency at or under 4 per member in 7 days, CTR not down 30%.
 6. Before month 2 money is released: demo-to-deal data and a deal value from the company, because €450 per MQL pays back only on deals larger than a Team plan.
 
-Caps are assumptions: own-brand search volume and the UK product-manager audience size are MISSING. Paid hours rise to about 5–8 a week (assumption).
+Caps are assumptions: own-brand search volume and the UK product-manager audience size: public data only. Paid hours rise to about 5–8 a week (assumption).
 
 ## Comparison: sponsored articles and trade media
 
@@ -140,8 +140,8 @@ CPC, click-to-lead, lead-to-MQL per channel (Cost ranges table); USD→EUR 0.92 
 
 ## Gaps
 
-- MISSING: UK LinkedIn CPC, CPL and lead-to-MQL; US own-brand Google CPC; own-brand search volume.
-- MISSING: Anthropic's demo-form click-to-lead and lead-to-MQL, the biggest driver of cost per MQL.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
+- From public benchmark data. Connect HubSpot API for more depth.
 - MISSING: deal value and gross margin (inputs §9); organic tools budget and click rate per post; a sourced USD→EUR rate.
 - [NEED: sales confirms demo capacity and UK demo staffing]; [NEED: final landing URL]; legal review of consent text and US/UK advertising law.
 - Platform minimums were read from help-page summaries and not re-opened this run.

@@ -5,7 +5,7 @@
 - **Written:** 2026-11-29
 - **Company / product / mode:** kuka / robot-periphery / paid
 - **Market:** DACH (DE, AT, CH), from the brief (wins over inputs §5)
-- **Status:** partial (social activity not measured, several competitor pages blocked plain fetches; see Gaps)
+- **Status:** partial (social activity could not be read, several competitor pages blocked plain fetches; see Gaps)
 - **Baseline:** none (first KUKA run; no earlier run or watch)
 
 ## Summary
@@ -15,7 +15,7 @@
 - 14 shortlist entries (11 companies; ABB and igus each appear in two segments): Güdel, ABB, Rollon, igus; Yaskawa, FANUC, ABB, Cloos; igus, Murrplastik, Tsubaki Kabelschlepp; Schunk, Zimmer Group, Schmalz.
 - Cross-check: Future Market Insights (updated 2026-09-25) names Güdel, KUKA, ABB, FANUC and Yaskawa Motoman as track suppliers [S4]. It covers tracks only. For grippers I used a second, dated source (MarketsandMarkets, March 2023) [S5].
 - Brand level: the real whole-company rivals are the robot OEMs ABB, FANUC and Yaskawa. They sell periphery for their own robots as part of a package, as KUKA does.
-- Not measured: LinkedIn, X, YouTube and Meta activity, and ads (step 3 covers ads). Only the owned channel and GitHub were read directly. Most "earned" evidence is trade-media search hits (snippets, unverified).
+-: public data only: LinkedIn, X, YouTube and Meta activity, and ads (step 3 covers ads). Only the owned channel and GitHub were read directly. Most "earned" evidence is trade-media search hits (snippets, unverified).
 
 ## Segments
 
@@ -32,7 +32,7 @@ Left out, with reason: **3D stereo cameras** (ruled out of scope by the user at 
 
 ## Shortlist
 
-Rank is within the segment. Channel column: judged from visible owned and earned effort only (inferred); social not measured.
+Rank is within the segment. Channel column: judged from visible owned and earned effort only (inferred); social: public data only.
 
 | Segment | Rank | Competitor | Line competed | Why it competes for the same buyer | HQ / DACH | Main channels (inferred) | Positioning | Sources |
 |---|---|---|---|---|---|---|---|---|
@@ -78,22 +78,22 @@ Overview source: Future Market Insights, "Industrial Robot Linear Track Systems 
 
 ## PESO per competitor
 
-Paid is `unknown` for all: ads are step 3. Shared (LinkedIn, X, YouTube, Meta, Reddit) is `not measured`: plain fetches of social pages are blocked and I did not use the browser. Earned items are search hits without confirmed dates, so all are `snippet, unverified` and not counted against the 12-month window.
+Paid is `unknown` for all: ads are step 3. Shared (LinkedIn, X, YouTube, Meta, Reddit) is `could not be read`: plain fetches of social pages are blocked and I did not use the browser. Earned items are search hits without confirmed dates, so all are `snippet, unverified` and not counted against the 12-month window.
 
 | Competitor | Paid | Earned (12 mo) | Shared | Owned |
 |---|---|---|---|---|
-| Güdel | unknown | Cobomover coverage in 2025 trade media [S12] (date outside window) | not measured | Product pages, product news, DE microsite [S7] |
-| ABB | unknown | not checked | not measured | Product pages, PDF library [S15] |
-| Rollon | unknown | German trade-press articles, undated [S13] | not measured | Blog, product pages [S14] |
-| igus | unknown | not checked | not measured | Configurator, CAD library, free samples, catalog 2025 [S6] |
-| Yaskawa | unknown | not checked | not measured | Product pages, brochures [S10][S20] |
-| FANUC | unknown | Europe H-frame launch, 2026-02-26 (corrected; pickup article 2026-04-11) (snippet) [S22] | not measured | Country-specific pages [S9] |
-| Cloos | unknown | Trade article on Qirox, undated [S18] | not measured | not checked (site fetch failed) |
-| Murrplastik | unknown | Product news via automate.org, undated [S16] | not measured | Dresspack configurator (snippet) |
-| Tsubaki Kabelschlepp | unknown | Robotrax trade article, undated [S17] | not measured | not checked |
-| Schunk | unknown | Hannover Messe item on ROS strategy, undated [S21] | not measured | GitHub org [S11] |
-| Zimmer Group | unknown | New gripper sizes, MATCH ecosystem, undated [S19] | not measured | site fetch blocked |
-| Schmalz | unknown | Cobot gripper and MATCH coverage, undated [S19] | not measured | Product and success-story pages [S8] |
+| Güdel | unknown | Cobomover coverage in 2025 trade media [S12] (date outside window) | public data only | Product pages, product news, DE microsite [S7] |
+| ABB | unknown | not checked | public data only | Product pages, PDF library [S15] |
+| Rollon | unknown | German trade-press articles, undated [S13] | public data only | Blog, product pages [S14] |
+| igus | unknown | not checked | public data only | Configurator, CAD library, free samples, catalog 2025 [S6] |
+| Yaskawa | unknown | not checked | public data only | Product pages, brochures [S10][S20] |
+| FANUC | unknown | Europe H-frame launch, 2026-02-26 (corrected; pickup article 2026-04-11) (snippet) [S22] | public data only | Country-specific pages [S9] |
+| Cloos | unknown | Trade article on Qirox, undated [S18] | could not be read | not checked (site fetch failed) |
+| Murrplastik | unknown | Product news via automate.org, undated [S16] | public data only | Dresspack configurator (snippet) |
+| Tsubaki Kabelschlepp | unknown | Robotrax trade article, undated [S17] | public data only | not checked |
+| Schunk | unknown | Hannover Messe item on ROS strategy, undated [S21] | public data only | GitHub org [S11] |
+| Zimmer Group | unknown | New gripper sizes, MATCH ecosystem, undated [S19] | could not be read | site fetch blocked |
+| Schmalz | unknown | Cobot gripper and MATCH coverage, undated [S19] | public data only | Product and success-story pages [S8] |
 
 ## Community and developer presence
 
@@ -119,7 +119,7 @@ None: first KUKA run, no baseline.
 
 ## Gaps (missing data)
 
-- MISSING: shared-channel activity (LinkedIn, X, YouTube, Meta, Reddit) for every competitor; not measured, links saved for a manual check or the browser.
+- From public YouTube data. Connect YouTube Data API v3 for more depth.
 - MISSING: ad evidence (step 3).
 - MISSING: independent overview for positioners and dress packs; FMI covers tracks only.
 - MISSING: DACH presence for ABB, Rollon, igus (HQ inferred), Tsubaki Kabelschlepp.

@@ -375,7 +375,7 @@
         <div><p class="d-label">Suggested</p><p class="d-value" data-draw="d-suggest" data-mark="suggest">—</p></div>
         <div><p class="d-label">Decided</p><p class="d-value" data-draw="d-decided" data-mark="decision">—</p></div>
       </div>
-      <div class="d-chart" data-chart="competitors" hidden><h3>Activity score, last 90 days</h3><p class="cl-sub">Proxy from public channels only; channels the research could not reach are not measured</p><div class="cl-chart" data-draw="d-chart-competitors" data-source="competitors"></div></div>
+      <div class="d-chart" data-chart="competitors" hidden><h3>Activity score, last 90 days</h3><p class="cl-sub">Proxy from public channels only; channels the research could not reach could not be read</p><div class="cl-chart" data-draw="d-chart-competitors" data-source="competitors"></div></div>
       <div class="d-chart" data-chart="market" hidden><h3>Cost per MQL by channel</h3><p class="cl-sub">Ranges from market research; each row says its region and whether it was reported or derived</p><div class="cl-chart" data-draw="d-chart-market" data-source="market_cpm"></div></div>
       <div class="d-chart" data-chart="options" hidden><h3>Cost per MQL by option</h3><p class="cl-sub">Simulated P10 to P90 with P50</p><div class="cl-chart" data-draw="d-chart-options" data-source="sim_options front"></div></div>
       <div class="d-chart" data-chart="floor" hidden><h3>MQLs against the playbook floor</h3><p class="cl-sub">A test needs about <span data-draw="fv" data-source="front" data-row="0" data-field="mql_floor" data-fmt="int">—</span> MQLs to be judged; below that it is a learning test</p><div class="cl-chart" data-draw="d-chart-floor" data-source="front"></div></div>
@@ -469,7 +469,7 @@
 
     <section id="competitors" class="cl-view" hidden>
       <h2>Competitor activity</h2>
-      <p class="cl-stamp"><strong>Proxy, not performance.</strong> Competitors' reach, clicks and cost per lead are not public. These rows are activity scores from public posts and press (volume × quality + trend, 02-content); channels the research could not reach say "not measured".</p>
+      <p class="cl-stamp"><strong>Proxy, not performance.</strong> Competitors' reach, clicks and cost per lead are not public. These rows are activity scores from public posts and press (volume × quality + trend, 02-content); channels the research could not reach say "could not be read".</p>
       <div id="competitor-table" data-draw="competitor-table">—</div>
     </section>
 

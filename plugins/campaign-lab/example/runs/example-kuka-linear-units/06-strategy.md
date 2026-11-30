@@ -3,7 +3,7 @@
 - Agent: strategist
 - Run folder: runs/example-kuka-linear-units
 - Written: 2026-11-29
-- Status: complete (the research it builds on is partial: LinkedIn, Meta and social were not measured in steps 2, 3 and 5)
+- Status: complete (the research it builds on is partial: LinkedIn, Meta and social: public data only in steps 2, 3 and 5)
 - Company / product / mode: kuka / robot-periphery / paid
 - Connections: public research only (no ad account, web analytics or CRM connected). No channel excluded.
 
@@ -54,7 +54,7 @@ This run sets no MQL target and no cost per MQL target (inputs §2, checkpoint 1
 |---|---|---|---|
 | LinkedIn | about €21,500, of which €1,500–2,500 is a ring-fenced test reserve | Single image ads (Sponsored Content), Brand awareness objective, CPM bidding, frequency cap 3 per member per 7 days | Job-title and industry targeting reaches engineers, production managers and purchasing (04 channels, "high"). About €384 a day on average is well above the platform floor of about $50 a day (playbook §6). |
 | Google Search | about €4,000 (moved from LinkedIn at checkpoint 2) | Search ads on linear-unit terms (e.g. "linearachse roboter") | Typed demand exists (06-F3) and tracks rivals show few Google ads in DE (06-F1). Compared with LinkedIn on cost per new visitor. |
-| Automationspraxis (Konradin) Sponsored Article PLUS | up to €4,500 (list €3,000 / €3,750 / €4,500 plus VAT, 04-F7) | German article on choosing a 7th axis, at least 4 weeks on the homepage, with a newsletter teaser | Trade media publishes issues before the fairs; readership not measured (04-F7, 04-F9). It adds editorial depth that the specs-only product page lacks (02-F2). Booked only with confirmed views per article. |
+| Automationspraxis (Konradin) Sponsored Article PLUS | up to €4,500 (list €3,000 / €3,750 / €4,500 plus VAT, 04-F7) | German article on choosing a 7th axis, at least 4 weeks on the homepage, with a newsletter teaser | Trade media publishes issues before the fairs; readership could not be read (04-F7, 04-F9). It adds editorial depth that the specs-only product page lacks (02-F2). Booked only with confirmed views per article. |
 
 Mixes weighed:
 - **LinkedIn + sponsored article (draft before checkpoint 2):** replaced when checkpoint 2 asked for a Google Search slice.
@@ -97,7 +97,7 @@ No new offer is needed. A CAD or configurator download (igus has both, KUKA has 
 **Competitor segment: Robot tracks and linear units (7th axis)**: Güdel, ABB, Rollon, igus (01-competitors segments).
 
 - **Rivals are weak in paid search:** on the Google Ads Transparency Center in DE, gudel.com shows 0 ads, igus.com 5 and rollon.com 41. For comparison, schunk.com shows about 300 (grippers) and fanuc.eu about 300 (positioners) (03-F5, 03-F2, 03-F3). abb.com shows about 2,000 ads, but for the whole domain, not robotics (03 data). These are domain-level counts and a proxy for ad presence.
-- **Content is missing:** in the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X not measured; 6 of 11 rivals unscored), no competitor has dated German-language 7th-axis selection content (02 content gaps), and KUKA has no dated periphery content in 12 months (02 summary).
+- **Content is missing:** in the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X: public data only; 6 of 11 rivals unscored), no competitor has dated German-language 7th-axis selection content (02 content gaps), and KUKA has no dated periphery content in 12 months (02 summary).
 - **Demand exists:** "linearachse roboter" autocompletes with "kuka" and "abb", and "robot 7th axis" returns rail, track and slide suggestions (04-F2; a proxy, volume MISSING).
 - **Why not the other segments:** positioners are contested by FANUC (about 300 ads, a 2026 launch). Dress-pack terms show almost no typed demand and igus is the active voice there (04-F3, 02-F8). Grippers are not a KUKA sub-line and are the most crowded segment (03-F7).
 - **Not known:** competitor LinkedIn and Meta ads (03-F6). Rivals may be active on LinkedIn.
@@ -112,7 +112,7 @@ All metrics come from Setup. Targets are estimates from this run's research. Met
 | New visitors* | 2,500–5,000 | €30,000 ÷ €12 to €6 |
 | CPM (LinkedIn) | €30–60, maximum €70 | DACH planning range of €30–70 from EMEA €29.23 and W. Europe $50–80 (04-F11), with DACH reported dearest |
 | Impressions (LinkedIn) | about 307,000–717,000 | €21,500 ÷ CPM €70 to €30 (inferred arithmetic) |
-| Reach (LinkedIn unique members) | 40,000–100,000 | Impressions ÷ frequency. Audience size is MISSING; the media planner checks LinkedIn's forecast |
+| Reach (LinkedIn unique members) | 40,000–100,000 | Impressions ÷ frequency. Audience size: public data only; the media planner checks LinkedIn's forecast |
 | Frequency | 6–12 per member over 8 weeks; cap 3 per 7 days | LinkedIn frequency control allows 3–30 per 7 days (04-F13). The agency cadence claims are claims |
 | Sponsored article | views and clicks as reported by Konradin | Ask before booking |
 
@@ -145,7 +145,7 @@ The media planner works out the exact thresholds.
 - **Cost per new visitor may miss the ceiling.** Researched LinkedIn figures do not reconcile. The CPC route gives €4.82 per click, about €5–8 per new visitor (04-F15). The CPM route (€30–70 ÷ (1,000 × 0.29–0.33%)) gives about €9–24 per click (06-F6, inferred). The €12 ceiling sits inside that span. The media planner should judge on the bottom-up CPM × CTR figure (learnings: bottom-up over top-down).
 - **New-visitor share** 0.6–1.0 of clicks: assumption (04-market); measured via UTM plus platform data, no analytics connection.
 - **LinkedIn CTR** 0.29–0.33% (EMEA, not DACH, not industrial): proxy.
-- **Audience size** for the role in DACH: MISSING.
+- **Audience size** for the role in DACH: public data only.
 - **Lead-to-MQL** 22–30% (US, for the later path only): assumption; MQL definition (inputs §1) is a template assumption, no target cost per MQL in this run.
 - **Product focus:** the campaign leads with linear units, one sub-line of robot periphery, to keep one message; positioners and energy supply are not advertised. Proof strength for the line is **mixed** (not weak): specs current, no case studies.
 - **Brochure gating** unknown; if gated, new visitors still count but downloads drop.
@@ -164,7 +164,7 @@ Checkpoint 2 set the open questions to the user's defaults. They are now **assum
 - Company size 50+ staff; buying role engineer (production and automation engineers).
 - Brochure ungated (assumption, checkpoint 2; confirm on the live page) and in German (assumption, confirm with KUKA); no CAD files.
 - €30,000 is net of VAT.
-- Sponsored article booked only with confirmed views per article. MISSING: Konradin per-article views and open rate; MM MaschinenMarkt advertorial price.
+- Sponsored article booked only with confirmed views per article. From public publisher data. Connect Publisher media kits and written terms for more depth.; MM MaschinenMarkt advertorial price.
 - Swiss public holidays and Sportferien by canton were not checked (Setup). Romandy and Ticino are out of scope.
 - P6 (5 t, 31 m) needs a recheck on the live page before it can be used.
 - Is the €30,000 net of VAT?

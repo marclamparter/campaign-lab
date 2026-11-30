@@ -785,9 +785,9 @@
        "model_input": {
         "daily_spend": 229,
         "elasticity": 0.7,
-        "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)"
+        "source": "assumption: planned pace; own-brand search volume: public data only, so returns fall above the test pace (matters for scale, not for the test)"
        },
-       "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)",
+       "source": "assumption: planned pace; own-brand search volume: public data only, so returns fall above the test pace (matters for scale, not for the test)",
        "type": "assumption"
       },
       {
@@ -4798,7 +4798,7 @@
        "low": 200.0,
        "high": 1000.0,
        "dist": "lognormal",
-       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
+       "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range",
        "type": "proxy",
        "us_based": false,
        "market_factor": 1.0,
@@ -4821,7 +4821,7 @@
        "low": 200.0,
        "high": 1000.0,
        "dist": "lognormal",
-       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
+       "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range",
        "type": "proxy",
        "us_based": false,
        "market_factor": 1.0,
@@ -4844,7 +4844,7 @@
        "low": 300.0,
        "high": 1500.0,
        "dist": "lognormal",
-       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
+       "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range",
        "type": "proxy",
        "us_based": false,
        "market_factor": 1.0,

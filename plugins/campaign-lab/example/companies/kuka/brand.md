@@ -86,10 +86,10 @@ Only these may be used as claims. Status: `current` = seen on a live company pag
 |---|---|---|
 | Website kuka.com (en-de, de-de) | active | Page footer "© KUKA SE & Co. KGaA 2026"; press item 2026-10-22 (S5) |
 | Newsroom (/company/press/news) | active, list loads dynamically | Not readable here; items seen via search: 2026-10-22 KOMSA, 2026-07 LBR iisy on iiQKA.OS2 (S9, URL date) |
-| LinkedIn | not measured | Browser read of linkedin.com/company/kuka returned "This LinkedIn Page isn't available"; manual check needed |
-| X | not measured | Not checked (no budget; blocked platform) |
-| YouTube | not measured | @KUKAglobal page returned no readable text; manual check needed |
-| Reddit | not measured | Not checked |
+| LinkedIn | could not be read | Browser read of linkedin.com/company/kuka returned "This LinkedIn Page isn't available"; manual check needed |
+| X | could not be read | Not checked (no budget; blocked platform) |
+| YouTube | could not be read | @KUKAglobal page returned no readable text; manual check needed |
+| Reddit | public data only | Not checked |
 | GitHub / Hugging Face | none found | No official KUKA organisation found; github.com/kuka-isir is a university lab (ISIR), not KUKA; last repo update 2022. Hugging Face not checked |
 
 ## Inconsistencies

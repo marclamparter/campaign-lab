@@ -189,7 +189,7 @@ Not used: P6 (unclear), P11 and P12 (unclear), the inferred USP "from the robot 
 - [NEED: legal review of the consent line, the privacy URL and the article label (UWG, Swiss UWG, GDPR).]
 - [NEED: facts from KUKA for the article body; Konradin views per article before booking; Konradin's image spec.]
 - [NEED: rights for the product photos in VISUAL 1 to 3.]
-- MISSING: search volume for the keywords (04-F4). Match types and bids are for the media planner.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - New asset **to create:** the hero and benefit copy on the existing German linear-units page.
 - The quotes in the brand file were read through a summarising fetch. Re-check P1, P2 and P5 on the live pages before launch (brand.md method note).
 - The idea bank is empty (KUKA's first run); I considered no banked hooks.

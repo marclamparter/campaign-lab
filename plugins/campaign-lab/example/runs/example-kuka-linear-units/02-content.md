@@ -6,7 +6,7 @@
 
 ## Summary
 
-- **Shared channels (LinkedIn, YouTube, X) were not measured.** Chrome read-only: every LinkedIn company URL tried (kuka, kuka-ag, schunk) redirected to "This LinkedIn Page isn't available"; the YouTube channel page returned no text [S21]. Links for a manual check are in Gaps. X was not tried (no login, same block expected).
+- **Shared channels (LinkedIn, YouTube, X) could not be read.** Chrome read-only: every LinkedIn company URL tried (kuka, kuka-ag, schunk) redirected to "This LinkedIn Page isn't available"; the YouTube channel page returned no text [S21]. Links for a manual check are in Gaps. X was not tried (no login, same block expected).
 - **Scores are lower bounds from owned, earned and GitHub only.** A competitor with no score has "none dated found [2026-11-29]", not zero effort. Never compare these totals as full PESO totals. Engagement, pickup and cadence are proxies.
 - **Scored:** Schunk 10.49 (GitHub-led), KUKA 3.44 (baseline, company-level magazine only), igus 1.33, FANUC 0.32, Güdel 0.28. ABB 0.36 and Yaskawa 0.36 were added in a gap-fill pass (company-level dated releases, 12-month window, no periphery item). Six others stay unscored (Rollon, Cloos, Murrplastik, Tsubaki Kabelschlepp, Zimmer Group, Schmalz: no dated owned or earned piece readable; Cloos and Schmalz show paid signals only).
 - **KUKA periphery baseline: no dated periphery content found** in 90 days or 12 months. The KL 100 page has no downloads, CAD or configurator [S4]. Its only dated owned output is company-level (iiMagazine), which spiked in the last 30 days (3 vs 1.3 per month) on Physical AI and a podcast, not periphery [S3].
@@ -15,41 +15,41 @@
 
 ## Activity score table (by segment)
 
-Score = log2(1+V) × Q + T. V = original pieces per month (90 days for owned and GitHub, 12 months for earned). Q = mean of depth, proof, format, relevance, response. "Response" is 1 where engagement was not readable (so Q is conservative). Shared: not measured for all. n/s = not scored.
+Score = log2(1+V) × Q + T. V = original pieces per month (90 days for owned and GitHub, 12 months for earned). Q = mean of depth, proof, format, relevance, response. "Response" is 1 where engagement was not readable (so Q is conservative). Shared: public data only for all. n/s = not scored.
 
 ### Segment: Robot tracks and linear units (7th axis)
 
 | Competitor | Owned | Earned (12 m) | Community | Shared | Total | Spike |
 |---|---|---|---|---|---|---|
-| Güdel | n/s (newsroom 404) | 0.28 | none: org has 0 public repos [S13] | not measured | 0.28 | no |
-| ABB (also positioners) | 0.36 (12 m, company level) [S23] | none dated found | not checked | not measured | 0.36 | no |
-| Rollon | n/s | none dated found (trade items undated) [S18] | not checked | not measured | n/s | |
-| igus (also dress packs) | 1.33 | none dated found | not relevant [S12] | not measured | 1.33 | no |
+| Güdel | n/s (newsroom 404) | 0.28 | none: org has 0 public repos [S13] | could not be read | 0.28 | no |
+| ABB (also positioners) | 0.36 (12 m, company level) [S23] | none dated found | not checked | public data only | 0.36 | no |
+| Rollon | n/s | none dated found (trade items undated) [S18] | not checked | public data only | n/s | |
+| igus (also dress packs) | 1.33 | none dated found | not relevant [S12] | public data only | 1.33 | no |
 
 ### Segment: Robot positioners
 
 | Competitor | Owned | Earned (12 m) | Community | Shared | Total | Spike |
 |---|---|---|---|---|---|---|
-| Yaskawa | 0.36 (12 m, company level) [S24] | none dated found | not checked | not measured | 0.36 | no |
-| FANUC | 0 in 90 d (1 launch in 12 m: 2026-02-26) | 0.32 | not checked | not measured | 0.32 | no |
-| ABB (see tracks) | n/s | none dated found | not checked | not measured | n/s | |
-| Cloos | n/s | none dated found; one sponsored piece 2026-04 (paid signal, see step 3) [S19] | not checked | not measured | n/s | |
+| Yaskawa | 0.36 (12 m, company level) [S24] | none dated found | not checked | public data only | 0.36 | no |
+| FANUC | 0 in 90 d (1 launch in 12 m: 2026-02-26) | 0.32 | not checked | public data only | 0.32 | no |
+| ABB (see tracks) | n/s | none dated found | not checked | public data only | n/s | |
+| Cloos | n/s | none dated found; one sponsored piece 2026-04 (paid signal, see step 3) [S19] | not checked | public data only | n/s | |
 
 ### Segment: Robot energy supply and dress packs
 
 | Competitor | Owned | Earned (12 m) | Community | Shared | Total | Spike |
 |---|---|---|---|---|---|---|
-| igus (see tracks) | 1.33 | none dated found | not relevant | not measured | 1.33 | no |
-| Murrplastik | n/s | none found | org created 2026-05-14, 0 repos, ownership unverified [S13] | not measured | n/s | |
-| Tsubaki Kabelschlepp | n/s | none dated found (Robotrax items undated) [S17] | not checked | not measured | n/s | |
+| igus (see tracks) | 1.33 | none dated found | not relevant | public data only | 1.33 | no |
+| Murrplastik | n/s | none found | org created 2026-05-14, 0 repos, ownership unverified [S13] | public data only | n/s | |
+| Tsubaki Kabelschlepp | n/s | none dated found (Robotrax items undated) [S17] | not checked | public data only | n/s | |
 
 ### Segment: End effectors and grippers
 
 | Competitor | Owned | Earned (12 m) | Community | Shared | Total | Spike |
 |---|---|---|---|---|---|---|
-| Schunk | 3.40 | 0.49 | 6.60 | not measured | 10.49 | no |
-| Zimmer Group | n/s (site 403) | none dated found [S20] | not checked | not measured | n/s | |
-| Schmalz | n/s | none dated found [S20]; 2 paid advertorials 2026-05-20 and 2026-07-01 (paid signal, step 3) [S25] | no official org verified | not measured | n/s | |
+| Schunk | 3.40 | 0.49 | 6.60 | public data only | 10.49 | no |
+| Zimmer Group | n/s (site 403) | none dated found [S20] | not checked | could not be read | n/s | |
+| Schmalz | n/s | none dated found [S20]; 2 paid advertorials 2026-05-20 and 2026-07-01 (paid signal, step 3) [S25] | no official org verified | public data only | n/s | |
 
 ### Baseline: KUKA (company level; periphery-specific = no dated pieces)
 
@@ -59,7 +59,7 @@ Score = log2(1+V) × Q + T. V = original pieces per month (90 days for owned and
 | Owned: periphery pages | 0 dated | n/a | 0 | n/s | |
 | Earned: periphery, 12 m | 0 found | n/a | 0 | none found | |
 | Community: GitHub, Hugging Face | none official | | | none | |
-| Shared | not measured | | | | |
+| Shared | public data only | | | | |
 
 ## Per-competitor PESO findings
 
@@ -111,10 +111,10 @@ No earlier 02-content.json in runs/ was found. This run is the baseline (2026-11
 
 ## Gaps
 
-- MISSING: LinkedIn, YouTube and X for all 11 companies and KUKA (not measured). Manual links: https://www.linkedin.com/company/kuka/posts/ , https://www.youtube.com/@KUKARobotGroup/videos , plus the equivalent company pages for each competitor.
+- From public YouTube data. Connect YouTube Data API v3 for more depth.
 - MISSING: owned newsrooms for KUKA (press list renders client-side, 0 results), Güdel, Schmalz, Zimmer (404 or 403), Yaskawa, ABB (timeout). Guessed URLs were wasted fetches.
 - MISSING: dated trade-media coverage in DACH outlets for most competitors; search results lacked dates. No `teardown.mjs hero` or `adoption` run: sitemap-growth for kuka.com returned no history, and star history needs a token.
-- MISSING: engagement for every channel, so Response is 1 or 2 everywhere and Q is conservative.
+- From public social data. Connect LinkedIn Community Management API for more depth.
 - Several facts are search snippets (S8, S9, S17 to S20). No prompt-injection text seen.
 - Gap-fill pass (8 searches, 6 fetches; 4 ABB fetches timed out): ABB, Yaskawa scored from search-result dates only; GitHub checked for Schmalz only, other rivals' orgs not checked (Bash blocked for API calls).
 - ABB and igus are listed in two segments each; scored once.

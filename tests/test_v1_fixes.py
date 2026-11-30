@@ -298,15 +298,38 @@ class PreviewAgentsWording(unittest.TestCase):
         readme = open(os.path.join(REPO, "README.md"), encoding="utf-8").read()
         self.assertIn("## Connect your tools", readme)
         self.assertIn("From public <source> data. Connect <tool> for more depth.", readme)
-        # the examples' step files: no gap the wording would still change, no "unread" or "not measured" left
-        for p in glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "[0-9]*.json")):
-            if ".evidence" in p:
-                continue
-            raw = open(p, encoding="utf-8").read()
-            self.assertNotRegex(raw, r"\b(unread|not measured)\b", p)
-            for g in json.loads(raw).get("gaps") or []:
-                self.assertEqual(wording.phrase(g, rows), g, p)
         self.assertIn("worded(b, x)", open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read())
+
+    def test_W1_every_shipped_file_and_page_text_is_worded(self):
+        """Every shipped example file (json and md, raw files too) and every page file is already worded by
+        scripts/wording.py: running it changes nothing, and "unread" / "not measured" appear nowhere (fix W1, 1.0.5)."""
+        sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
+        import wording
+        rows = wording.load_rows(PLUGIN)
+        files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True) if p.endswith((".json", ".md"))]
+        self.assertGreater(len(files), 100)
+        pages = [os.path.join(PLUGIN, "dashboard", d, f) for d, f in (("v7-publish", "index.html"), ("v7-publish", "v7.js"),
+                 ("v7-publish", "v4.js"), ("v7-publish", "app.js"), ("v7-publish", "markdown.js"), ("template", "index.html"))]
+        for p in files + pages:
+            raw = open(p, encoding="utf-8").read()
+            self.assertNotRegex(raw, r"(?i)\bunread\b|\bnot measured\b", p)
+            self.assertEqual(wording.reword_file(p, rows), raw, "%s: run scripts/wording.py on it" % os.path.relpath(p, PLUGIN))
+
+    def test_W1_built_page_text_is_worded(self):
+        """What the page shows: every text in the datasets built from both examples."""
+        sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
+        import wording
+        rows = wording.load_rows(PLUGIN)
+        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT, env=env(),
+                           capture_output=True, text=True)
+        if r.returncode and "Overlap test" not in r.stdout + r.stderr:
+            self.fail(r.stdout + r.stderr)
+        data = glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json"))
+        self.assertGreater(len(data), 20)
+        for p in data:
+            raw = open(p, encoding="utf-8").read()
+            self.assertNotRegex(raw, r"(?i)\bunread\b|\bnot measured\b", p)
+            self.assertEqual(wording.reword_file(p, rows), raw, os.path.basename(p))
 
 
 class PageCheckFixes(unittest.TestCase):

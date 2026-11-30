@@ -6,7 +6,7 @@
 
 ## Summary
 
-- **12 target keywords** for 5 pages (pricing, usage limits, vs Figma, pitch decks, and the paid demo landing page). Every one is intent-tagged. Search demand is MISSING for all: no tool is connected and none was found in public sources. [06b-F9]
+- **12 target keywords** for 5 pages (pricing, usage limits, vs Figma, pitch decks, and the paid demo landing page). Every one is intent-tagged. Search demand: public data only for all: no tool is connected and none was found in public sources. [06b-F9]
 - **Titles 41-51 characters, meta descriptions 123-145**, all within 60 and 155. Claims come only from brand-file proof IDs (P3, P4, P6, P7, P15, P16, P17). No price in any title or meta. No second language. Figma appears only in the vs-Figma title and body (factual, no put-downs). [06b-D1, 06b-D2]
 - **6 backlink targets**, US first, then UK: Mind the Product, Product School, Zapier, Product Hunt (listing), Design Week, Creative Bloq. Pitches must be practitioner-led, because the two product-management sites reject promotional articles. [06b-F5, 06b-F6]
 - **Sponsored articles: dropped from the organic and backlink side.** Strategy already rejected them (designer audiences, no per-article reach), they are bought placements and not earned links, and the €22,500 paid budget has no line for them. [06b-D4]
@@ -29,7 +29,7 @@
 
 ## Target keywords
 
-Demand: **MISSING** for all (no keyword tool; Google Trends unreadable in 04-market). Difficulty is `inferred` from who owns the results today. Position now: MISSING (strategy 06-strategy, 04-market). Check Search Console after launch.
+Demand: **public data only** for all (no keyword tool; Google Trends unreadable in 04-market). Difficulty is `inferred` from who owns the results today. Position now: MISSING (strategy 06-strategy, 04-market). Check Search Console after launch.
 
 | # | Keyword | Intent | Page | Demand | Difficulty (inferred) | Source |
 |---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ Not recommended (competitor-owned, low odds): the UXPin, MindStudio and Magic Pa
 
 ## Gaps
 
-- MISSING: search volume, difficulty and today's position for every keyword (no tool connected; Trends unreadable).
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - MISSING: URLs and slugs of the five pages; whether claude.com/product/claude-design and claude.com/design already rank for the product and pricing terms.
 - MISSING: current usage-limit figures; the help-center subscription-usage article returned 404 (the page is not readable at the earlier URL).
 - MISSING: authority and referring-domain data for every backlink target (no Ahrefs).

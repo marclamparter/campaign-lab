@@ -41,7 +41,107 @@ def phrase(line, rows):
     return "From public %s data. Connect %s for more depth." % (row["public"], row["tool"]) if row else line
 
 
-if __name__ == "__main__":  # self-check
+CLAUSE = re.compile(r"(\s*\|\s*|;\s+)")  # table cells and clauses
+SENTENCE = re.compile(r"((?<=[.!?])\s+)")
+GAP_LINE = re.compile(r"^(\s*(?:[-*]\s+|\d+\.\s+)?)((?:MISSING:|\[NEED:).*)$")
+INLINE_OLD = re.compile(r"\s*\b(?:were |was |are |is |stays |remains? )?(?:not measured|unread)\b", re.I)
+INLINE_MISSING = re.compile(r"\s*\b(?:were |was |are |is |stays |remains? )?missing\b(?!:)", re.I)
+
+
+def clause(c, rows, failed=False):
+    """One clause or table cell, worded by the W1 rule; failed: its table row names a failure in another cell."""
+    if not re.search(r"\b(unread|not measured|missing)\b", c, re.I):
+        return c
+    old_c = c
+    if re.match(r"\s*(MISSING:|\[NEED:)", c) and phrase(c, rows) != c:
+        return phrase(c, rows)
+    if failed or FAILURE.search(c):  # a real failure, said plainly
+        c = re.sub(r"\b(?:were |was |are |is )?(?:not measured|unread)\b", "could not be read", c, flags=re.I)
+        return re.sub(r"^(\W*)could", r"\1Could", c) if re.match(r"\W*Not measured", old_c) else c
+    if c.strip().lower() in ("not measured", "unread"):
+        return c.replace(c.strip(), "public data only")
+    def sub(m):  # "X not measured" -> "X: public data only"; at the clause start or after a label: no extra colon
+        before = c[:m.start()].rstrip()
+        if not before or before[-1] == "(" or (before[-1] == "*" and not before.rstrip("*").endswith(":")):
+            return "public data only"  # clause start, "(" or an opening "**"
+        return " public data only" if before[-1] in ":,*" else ": public data only"
+    c = INLINE_OLD.sub(sub, c)
+    if any(r["public"] and r["re"].search(c) for r in rows):  # missing only where a public stand-in exists
+        c = INLINE_MISSING.sub(sub, c)
+    return c
+
+
+def reword(text, rows):
+    """A whole text (a Markdown report, a JSON string value) worded by the W1 rule, line by line, clause by clause.
+    Running it twice changes nothing more (tests/test_v1_fixes.py checks every shipped file is already worded)."""
+    out = []
+    for line in text.split("\n"):
+        m = GAP_LINE.match(line)
+        if m and "|" not in m.group(2) and phrase(m.group(2), rows) != m.group(2):
+            out.append(m.group(1) + phrase(m.group(2), rows))
+            continue
+        if line.lstrip().startswith("|"):  # a table row: the failure reason may sit in another cell
+            parts = [line]
+        else:  # prose: a failure named anywhere in the sentence covers its clauses
+            parts = SENTENCE.split(line)
+        done = []
+        for k, sent in enumerate(parts):
+            if k % 2:
+                done.append(sent)
+                continue
+            failed = bool(FAILURE.search(sent))
+            done.append("".join(p if i % 2 else clause(p, rows, failed) for i, p in enumerate(CLAUSE.split(sent))))
+        out.append("".join(done))
+    return "\n".join(out)
+
+
+def reword_file(path, rows):
+    """The file's text worded by W1: a Markdown or text file line by line, a JSON file string value by string value
+    (edited in place, so its layout stays as it is). Returns the new text; the caller decides whether to write it."""
+    import json
+    raw = open(path, encoding="utf-8").read()
+    if not path.endswith(".json"):
+        return reword(raw, rows)
+    new, seen = raw, set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+        elif isinstance(x, str) and x not in seen:
+            seen.add(x)
+            w = reword(x, rows)
+            if w != x:
+                nonlocal new
+                for enc in (json.dumps(x, ensure_ascii=False), json.dumps(x)):
+                    if enc in new:
+                        new = new.replace(enc, json.dumps(w, ensure_ascii=False))
+                        break
+    walk(json.loads(raw))
+    json.loads(new)  # still valid JSON
+    return new
+
+
+def load_rows(plugin):
+    import os
+    return parse(open(os.path.join(plugin, "reference", "data-sources.md"), encoding="utf-8").read())
+
+
+if __name__ == "__main__" and len(__import__("sys").argv) > 1:  # python3 wording.py <file>...: reword the files in place
+    import os
+    import sys
+    ROWS = load_rows(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    changed = 0
+    for f in sys.argv[1:]:
+        new = reword_file(f, ROWS)
+        if new != open(f, encoding="utf-8").read():
+            open(f, "w", encoding="utf-8").write(new)
+            changed += 1
+    print("%d of %d files reworded" % (changed, len(sys.argv) - 1))
+elif __name__ == "__main__":  # self-check
     T = """| Gap | Matches | Would close it | Status | Public data |
 |---|---|---|---|---|
 | Search | search volume; keyword | Google Ads Keyword Planner API; Semrush | not connected | Google search |
@@ -52,4 +152,21 @@ if __name__ == "__main__":  # self-check
     assert phrase("MISSING: keyword volumes; the tool page returned 404", R).startswith("MISSING")  # a failure stays
     assert phrase("MISSING: deal value and gross margin", R) == "MISSING: deal value and gross margin"  # no public stand-in
     assert phrase("Reach 12,000", R) == "Reach 12,000"
+    assert reword("| term | de | not measured | autocomplete |", R) == "| term | de | public data only | autocomplete |"
+    assert reword("Keyword volumes are MISSING; titles fine.", R) == "Keyword volumes: public data only; titles fine."
+    assert reword("Deal value MISSING.", R) == "Deal value MISSING."  # no public stand-in: as written
+    assert reword("Reddit not measured (blocked).", R) == "Reddit could not be read (blocked)."
+    assert reword("| Reddit | not measured | blocked for agents |", R) == "| Reddit | could not be read | blocked for agents |"
+    assert reword("limited by search volume (MISSING), not rivals", R) == "limited by search volume (public data only), not rivals"
+    assert reword("- **Shared:** not measured", R) == "- **Shared:** public data only"
+    assert reword("Keyword demand: **MISSING** for all", R) == "Keyword demand: **public data only** for all"
+    assert reword("channels it could not reach are not measured", R) == "channels it could not reach could not be read"
+    assert reword("- MISSING: Reddit not measured (blocked for agents).", R) == "- MISSING: Reddit could not be read (blocked for agents)."
+    assert reword("Owned is fine; not measured.", R) == "Owned is fine; public data only."
+    assert reword("Newsroom returns 403; not measured.", R) == "Newsroom returns 403; could not be read."
+    assert reword("- Not measured: X, Reddit (blocked).", R) == "- Could not be read: X, Reddit (blocked)."
+    assert reword("Keyword volumes (placeholders, MISSING in research)", R) == "Keyword volumes (placeholders, public data only in research)"
+    assert reword("- MISSING: keyword search volumes", R) == "- From public Google search data. Connect Google Ads Keyword Planner API for more depth."
+    for t in ("Keyword volumes are MISSING; titles fine.", "| a | not measured |", "Reddit not measured (blocked)."):
+        assert reword(reword(t, R), R) == reword(t, R)
     print("ok")
