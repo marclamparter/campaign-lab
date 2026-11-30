@@ -1,4 +1,4 @@
-# Mock-up: checkpoint 2 with a challenger (proposal, not built)
+# Mock-up: checkpoint 2 with a challenger (built in 1.1.0-dev.5: rules.md V45–V49)
 
 **What changes.** A new agent, the **challenger** (Opus, at most 15 turns, no web search), runs after the strategist and before checkpoint 2. It reads only the run's own files: `06-strategy.json`, `04-market.json`, `01-competitors.json`, `03-ads.json`, `05-brand.json` and `ideas.md`. It does two things:
 

@@ -211,7 +211,8 @@ def checkpoint_after(col, key):
             return str(x["n"])
         if x["kind"] in ("script", "subscript"):
             continue
-        if x["kind"] == "agent" and ((me.get("wave") and x.get("wave")) or (me.get("loop") and x.get("loop") == me.get("loop"))):
+        if x["kind"] == "agent" and ((me.get("wave") and x.get("wave")) or (me.get("loop") and x.get("loop") == me.get("loop"))
+                                     or x.get("reviews") == key):  # V49: the challenger reviews the strategy
             continue
         return None
     return None

@@ -213,6 +213,36 @@ def verify_scope(run):
     return {"round": k + 1, "recheck": recheck, "carry": carry}
 
 
+def challenge_problems(d):
+    """V45/V48: 06a-challenge.json. 'follows': one line, no options. 'contradicts': 1-2 contradictions with finding
+    IDs and 1-2 bolder options, each saying what it changes and with a cost per result from the research."""
+    fix = "FIX: 06a-challenge.json "
+    v = d.get("verdict")
+    if v not in ("follows", "contradicts"):
+        return [fix + "data.verdict must be 'follows' or 'contradicts'."]
+    opts = d.get("options") or []
+    if v == "follows":
+        p = [] if str(d.get("follows_line") or "").strip() and "\n" not in d["follows_line"] else \
+            [fix + "verdict 'follows' needs follows_line: one line, why the plan already follows the evidence."]
+        return p + ([fix + "verdict 'follows' adds no options (rules.md, V48)."] if opts or d.get("contradictions") else [])
+    p = []
+    cons = d.get("contradictions") or []
+    if not cons or not all(isinstance(c, dict) and c.get("based_on") for c in cons):
+        p.append(fix + "verdict 'contradicts' needs contradictions, each with the finding IDs it rests on (based_on).")
+    if not 1 <= len(opts) <= 2:
+        p.append(fix + "verdict 'contradicts' needs 1 or 2 bolder options (rules.md, V45).")
+    for i, o in enumerate(opts):
+        o = o if isinstance(o, dict) else {}
+        if o.get("id") != "bolder-%d" % (i + 1):
+            p.append(fix + "options[%d].id must be 'bolder-%d'." % (i, i + 1))
+        if not set(o.get("changes") or []) & {"channels", "offer", "hook"}:
+            p.append(fix + "options[%d] must change channels, offer or hook ('changes')." % i)
+        c = o.get("cost_per_result") or {}
+        if c.get("low") is None or not c.get("unit") or not c.get("based_on"):
+            p.append(fix + "options[%d] needs cost_per_result with low, high, unit and the finding IDs (based_on)." % i)
+    return p
+
+
 def checkpoint_problems(run):
     """V31: the checkpoint text saved in state.json (each showing's summary) is in plain words: never MISSING,
     "couldn't be read", "unreadable" or "growth". Run as `cl-check-step <run> checkpoint` before asking."""
@@ -276,6 +306,8 @@ def check(run, step, need_report=False):
         if step == "07-verify":
             problems += offer_trace_problems(run, doc["data"])
             problems += constants_problems(doc["data"])
+        if step == "06a-challenge":
+            problems += challenge_problems(doc["data"])
         if version(st["plugin_version"]) >= CHECKS_FROM:
             problems += new_run_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")

@@ -106,7 +106,9 @@ Before any research, five short screens, asked word for word from `${CLAUDE_PLUG
 
     Output: `06-strategy.md`.
 
-    **Checkpoint 2 — Strategy approval.**
+6a. **Challenger** — reads only this run's files, flags where the plan contradicts its own research, and proposes 1–2 bolder options (channels, offer, hook) with their cost per result, or says in one line that the plan follows the evidence. Output: `06a-challenge.md`.
+
+    **Checkpoint 2 — Strategy approval:** the plan and the bolder options side by side; approve the plan, take bolder 1 or 2, or type changes.
 
 6b. **SEO specialist** (organic and mixed runs only) — target keywords, page titles, meta descriptions and backlink targets (site, why, how: guest post, PR or listing). Output: `06b-seo.md`. The copywriter uses its keywords.
 
@@ -202,7 +204,7 @@ Reuse existing skills where they fit: Anthropic's Marketing plugin and vetted co
 
 ## Agents, skill and script
 
-- **12 agents** in `${CLAUDE_PLUGIN_ROOT}/agents/`: competitor scout, content analyst, ads analyst, market researcher, brand auditor, strategist, SEO specialist (`seo`), copywriter, verifier, media planner, simulator, monitor.
+- **13 agents** in `${CLAUDE_PLUGIN_ROOT}/agents/`: competitor scout, content analyst, ads analyst, market researcher, brand auditor, strategist, challenger, SEO specialist (`seo`), copywriter, verifier, media planner, simulator, monitor.
 - **1 coordinator skill**, `/campaign-lab:run`: starts the agents in order, runs all four checkpoints, writes the final recommendation and the wrap-up. It is not an agent.
 - **Commands** (`bin/`, plain code in `scripts/`): `cl-check-step` (the coordinator checks each agent's JSON after every pass), `cl-connect` (connections: status, key lines, webhook sends), `cl-simulate` (the simulator runs it), `cl-merge` (the coordinator merges wave-1 rows into the inputs file), `cl-build` (builds a run's dashboard data files), `cl-dashboard` (builds every run's data and the v7 page), `cl-setup` (sets up a project), `cl-teardown` (competitor teardown); `scripts/lab_map.py` reads the lab's shape from the agent files, the lab map and the playbook for the dashboard.
 
@@ -233,7 +235,7 @@ Reuse existing skills where they fit: Anthropic's Marketing plugin and vetted co
 ## Models and token use
 
 - Building and changing the system: Opus.
-- Strategist and copywriter: Opus.
+- Strategist, challenger and copywriter: Opus.
 - Competitor scout, content analyst, ads analyst, market researcher, brand auditor, SEO specialist, media planner, simulator: Sonnet.
 - Verifier, monitor and weekly market watch scans: Haiku.
 - Fable only when a hard problem is stuck, and only after asking the user.
@@ -338,7 +340,17 @@ From the Perplexity Search API run (2026-11-30, 91 min, rating 4). The builder, 
 - **V43. The day-by-day chart gets its room back when the window widens.** The room kept under the chart for its notes follows the notes' current height both ways (it only grew before), so a window widened after a narrow one draws the full chart. Why: after 400 px the KUKA chart stayed 153 px tall at 1000 px and "New visitors" ran into "€0"; on a busy machine the collision test caught it 3 to 6 times in 8, a flaky-looking failure that was a real bug (V21).
 - **V44. A fast test suite, same tests.** `python3 -m pytest` runs the suite in parallel (pytest-xdist, a whole file per worker, `pytest.ini`); every page check is a tab of one shared Chrome per process over the DevTools pipe (`dashboard/v7-publish/browser.py`, same viewport and virtual-time budget as the command line; `CL_CHROME_PER_CHECK=1` starts one Chrome per check as before); the test project's dashboard is built once per process and the full layout check runs once (`tests/_lab.py` `build`); the collision sweep loads each page once and widens it through every width, all runs side by side; the page's fonts are self-hosted and inlined (`dashboard/v7-publish/fonts/`, SIL OFL), so no check waits on the network. `python3 -m unittest discover -s tests` still runs the same tests. Dev tools: `requirements-dev.txt`. Why: the suite took over 3 minutes, and one Chrome start and one font fetch per check were most of it.
 
-**Proposed, not applied (approval first):** a challenger agent before checkpoint 2 (mock-up: `docs/challenger-checkpoint-mockup.md`) and the remaining time fixes in `docs/run-time-analysis.md` (a budget line at checkpoints, more checks before the verifier). **Parked for 1.2:** an organic sign-up forecast (organic leads per month for a sign-up product).
+## Challenger (1.1)
+
+Built from the mock-up (`docs/challenger-checkpoint-mockup.md`) after the user approved it. Tests: `tests/test_challenger.py`, names starting with the ID.
+
+- **V45. A challenger between the strategist and checkpoint 2.** `agents/challenger.md` reads only this run's files (no web tools; the guard lets it write only `06a-challenge.*`), flags each choice the plan makes that its own research contradicts (with the finding's ID) and proposes 1–2 bolder options that change channels, offer or hook, each with its cost per result from the research. `cl-check-step` checks the shape. Why: at checkpoint 2 of the Perplexity run the user had to replace the plan's Google Search pick with the research's cheaper channels by hand.
+- **V46. Opus, at most 10 turns, timed like every agent.** So the run stays near its time target; its pass is recorded in `steps.06a-challenge.passes` (V41).
+- **V47. Checkpoint 2 shows the plan and the bolder options side by side** (channels and split, offer, hook, cost per result, why bolder, risk) and asks `questions.json` → `challenge`: Approve the plan, Take bolder 1, Take bolder 2, or Other. A bolder pick goes to the strategist's narrow pass.
+- **V48. If the plan already follows the evidence,** the challenger says so in one line and adds no options (checked); the checkpoint then asks its usual question.
+- **V49. It appears in Architecture and the step rail on its own** (agent file and `lab:` line, with its skills; `"reviews": "06-strategy"` keeps the strategist decided by checkpoint 2). Runs made before it keep their rail without it.
+
+**Proposed, not applied (approval first):** the remaining time fixes in `docs/run-time-analysis.md` (a budget line at checkpoints, more checks before the verifier). **Parked for 1.2:** an organic sign-up forecast (organic leads per month for a sign-up product).
 
 ## Mobile layout (1.0.7)
 

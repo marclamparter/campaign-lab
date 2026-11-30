@@ -155,6 +155,8 @@ def make_run(base, mutate=None):
             extra = {"data": REC_DATA}
         if key == "07-verify":
             extra = {"data": {"verdict": "ready"}}
+        if key == "06a-challenge":  # V48: the plan follows its research, one line, no options
+            extra = {"data": {"verdict": "follows", "follows_line": "The plan follows the research.", "contradictions": [], "options": []}}
         if key == "07-copy":
             extra = {"data": {"copy": STD_COPY}}
         docs[key] = step_doc(key, bd.AGENTS[key], extra)

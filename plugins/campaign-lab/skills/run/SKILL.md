@@ -50,7 +50,7 @@ Write it at the start, and rewrite the whole file (it is small) every time a ste
    "01-competitors": {"status": "pending|running|done|blocked|failed|skipped", "attempts": 0,
                       "finished": null, "note": "", "output": null, "verdict": null, "stale": null},
    "04-market": {}, "05-brand": {}, "02-content": {}, "03-ads": {}, "inputs-merge": {},
-   "checkpoint-1": {}, "06-strategy": {}, "checkpoint-2": {}, "06b-seo": {}, "07-copy": {}, "07-verify": {}, "checkpoint-3": {},
+   "checkpoint-1": {}, "06-strategy": {}, "06a-challenge": {}, "checkpoint-2": {}, "06b-seo": {}, "07-copy": {}, "07-verify": {}, "checkpoint-3": {},
    "08-media-plan": {}, "checkpoint-4": {}, "08-simulation": {}, "09-monitor": {}, "10-recommendation": {}, "wrap-up": {}},
  "verify_rounds": 0,
  "elapsed": {"machine_seconds": 0, "limit_seconds": 2100},
@@ -181,6 +181,7 @@ Start each agent with the Agent tool, `subagent_type` = the agent's name. Caps c
 | 4 | `market-researcher` | Demand, buyer language, channels, timing, cost per MQL by channel | Focus; latest `04-market.json` |
 | 5 | `brand-auditor` | Current brand file, proof points and every existing offer | Current brand file |
 | 6 | `strategist` | One campaign proposal for the focus | `companies/<company>/ideas.md`, `01`–`05` JSON, checkpoint 1 notes |
+| 6a | `challenger` | Where the plan contradicts its research; 1–2 bolder options, or one line that it follows | `06-strategy`, `01`–`05` JSON, `companies/<company>/ideas.md`; this run's files only, at most 10 turns |
 | 7 | `copywriter` | Variants A/B, landing page, CTAs, the content offer | `companies/<company>/ideas.md`, `06-strategy`, checkpoint 2 notes; on rework `07-verify.json` |
 | 7v | `verifier` | Trace every claim; ready or rework | `07-copy`, `06-strategy`, `01`–`05` |
 | 8a | `media-planner` | Costs and 2–3 budget options | `06`, `04`, `07` JSON, checkpoint 3 notes |
@@ -214,6 +215,8 @@ Corrections to the inputs file: you apply them with Edit, only what the user sai
 
 Summary: the campaign in five lines (goal, audience and role, message, channel and format, offer), then the strategist's budget flag (`budget_flag`: is the Setup budget small for the company's size and the competitors' activity, and why) said plainly when it is raised, then hook, CTA, timing, success criteria, stop rules, the target or ceiling with its status, the alternative considered, and the defaults the strategist set (its `to_confirm` list; never asked as questions). Channels (V33): show the research's channels with their cost per result next to the pick; for every Google or LinkedIn pick, the strategist's reason it beats the cheaper research channels (`06-strategy.json` → `data.channel_why`). Platform learning budgets (V36) that shaped the mix are said in the channel line.
 
+**Plan and challenge side by side (V47).** From `06a-challenge.json`: if its verdict is `follows`, show its one line under the plan and ask the usual checkpoint question. If it is `contradicts`, show where the plan contradicts its own research (each with its finding ID), then one table with the plan and each bolder option as columns (channels and split, offer, hook, cost per result from the research, why bolder, risk), and ask `questions.json` → `challenge` instead of the usual checkpoint question: **Approve the plan**, **Take bolder 1**, **Take bolder 2** (only the options written), or Other. Record the pick in the showing's `answer.option` (`approve`, `bolder-1`, `bolder-2`, or `approve_with_changes` for Other). A bolder pick goes to the strategist's narrow pass (step 6 above): Goal: make the picked option the plan, from `06a-challenge.json` → `options[<n>]`; no new research.
+
 Changes typed in Other go to the copywriter and media planner, and to the strategist's narrow pass (step 6 above).
 
 ### Copy and verification loop (before checkpoint 3)
@@ -241,7 +244,7 @@ Approve takes the planner's pick; Other names another option by its letter, a ch
 
 ## Phases 2 and 3: agent order
 
-- **Phase 2:** `strategist` → checkpoint 2 → `seo` (organic and mixed runs only: target keywords, page titles, meta descriptions, backlink targets in `06b-seo`; in a paid run set `06b-seo` to `skipped`) → copy and verification loop (the copywriter reads `06b-seo.json` and writes the SEO copy) → checkpoint 3.
+- **Phase 2:** `strategist` → `challenger` (V45: this run's files only, at most 10 turns, its pass timed like every agent's, V41) → checkpoint 2 → `seo` (organic and mixed runs only: target keywords, page titles, meta descriptions, backlink targets in `06b-seo`; in a paid run set `06b-seo` to `skipped`) → copy and verification loop (the copywriter reads `06b-seo.json` and writes the SEO copy) → checkpoint 3.
 - **Phase 3:** `media-planner` → checkpoint 4 → `simulator` (brief names the chosen option) → `monitor`. After the simulator and after the monitor, check `meta.runs` in their raw output against the level's number (or `setup.sim_runs`); a mismatch re-runs that step with the right `--runs`. These run without asking, except for a blocked or failed step.
 
 ## Step 10: final recommendation
@@ -373,7 +376,7 @@ Outside a run or between steps, "add our HubSpot data", "send results to Slack" 
 
 The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN_ROOT}/scripts/lab_map.py` reads it together with each agent's `lab:` frontmatter line (step, phase, wave, loop, outputs, one-line summary), the phase headings in `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, the checkpoint headings above, the metrics table in `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md` §2a and the run sizes and time limits in `${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`. The dashboard draws its rail, Architecture picture, console and labels from that, so a change made here or in those files shows on the next build.
 
-- **Setup screens** live in `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`, not here: the one source of every question's text (Setup, checkpoints, the final rating), read by you and by the dashboard. Fill the placeholders: `{company_option}` "Last run: <company>" (no own run yet: "Example: Anthropic"), `{type}` the campaign type picked on screen 2 (Other keeps the first type's list), `{suggested}` its recommended metrics from playbook §2a without any "not simulated yet" metric, `{result}`, `{cap1}`, `{cap2}` from `types`, `{quick_runs}` and `{full_runs}` from `effort-levels.md`, `{n}`, `{name}`, `{approve}` and `{pick}` at checkpoints, `{gating_pick}`, `{gating_why}`, `{gating_other}` and `{gating_other_why}` at checkpoint 3 (from `07-copy.json` → `data.offer`). An option `{"each": "<list>"}` stands for one option per item: `types` (the campaign types in playbook §2a) or `products` (up to 2 product names from the inputs file).
+- **Setup screens** live in `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`, not here: the one source of every question's text (Setup, checkpoints, the final rating), read by you and by the dashboard. Fill the placeholders: `{company_option}` "Last run: <company>" (no own run yet: "Example: Anthropic"), `{type}` the campaign type picked on screen 2 (Other keeps the first type's list), `{suggested}` its recommended metrics from playbook §2a without any "not simulated yet" metric, `{result}`, `{cap1}`, `{cap2}` from `types`, `{quick_runs}` and `{full_runs}` from `effort-levels.md`, `{n}`, `{name}`, `{approve}` and `{pick}` at checkpoints, `{bolder_1}` and `{bolder_2}` at checkpoint 2 (each bolder option's name and what it changes, from `06a-challenge.json`; an option the challenger did not write is left out), `{gating_pick}`, `{gating_why}`, `{gating_other}` and `{gating_other_why}` at checkpoint 3 (from `07-copy.json` → `data.offer`). An option `{"each": "<list>"}` stands for one option per item: `types` (the campaign types in playbook §2a) or `products` (up to 2 product names from the inputs file).
 - **flow** places what is not an agent: scripts, checkpoints and coordinator steps, each `after` a step file or another item (`end`: after the phase's last item). An item after an agent that runs in a wave comes after all waves.
 - **rail**: every agent is a step on the front page, in step order, then the final recommendation; here only the chart its pop-up draws and the story card it feeds. A new agent gets a step without an entry.
 - **dashboard** `mode`: `plugin` keeps the console and adds a copy button for `/campaign-lab:run` and a "Needs the plugin: Install" link (the plugin's `homepage` in `.claude-plugin/plugin.json` + `#install`), and "Run in Claude Code" copies it too; `app` leaves the console as the app will have it. `preview_popup` (plugin mode only): `true` also opens a preview of the Setup questions and the four checkpoints (from `reference/questions.json`; nothing is saved or run); `false` is the 1.0.3 behaviour, the console only copies.
@@ -393,7 +396,7 @@ The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN
   "flow": [
     {"key": "inputs-merge", "kind": "script", "name": "Inputs merge", "after": "05-brand"},
     {"key": "checkpoint-1", "kind": "checkpoint", "n": 1, "after": "inputs-merge"},
-    {"key": "checkpoint-2", "kind": "checkpoint", "n": 2, "after": "06-strategy"},
+    {"key": "checkpoint-2", "kind": "checkpoint", "n": 2, "after": "06a-challenge"},
     {"key": "checkpoint-3", "kind": "checkpoint", "n": 3, "after": "07-verify"},
     {"key": "checkpoint-4", "kind": "checkpoint", "n": 4, "after": "08-media-plan"},
     {"key": "simulate", "kind": "subscript", "name": "simulate.py", "summary": "Monte Carlo, {quick_runs} (quick) or {full_runs} (full) runs", "after": "08-simulation"},

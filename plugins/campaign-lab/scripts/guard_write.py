@@ -37,6 +37,8 @@ ALLOWED_PATHS = {
                       "runs/*/05-brand.evidence.json"],
     "strategist": ["runs/*/06-strategy.md", "runs/*/06-strategy.json",
                    "runs/*/06-strategy.evidence.json"],
+    "challenger": ["runs/*/06a-challenge.md", "runs/*/06a-challenge.json",
+                   "runs/*/06a-challenge.evidence.json"],
     "seo": ["runs/*/06b-seo.md", "runs/*/06b-seo.json", "runs/*/06b-seo.evidence.json"],
     "copywriter": ["runs/*/07-copy.md", "runs/*/07-copy.json",
                    "runs/*/07-copy.evidence.json"],

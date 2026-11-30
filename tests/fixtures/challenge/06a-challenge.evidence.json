@@ -1,0 +1,15 @@
+{
+ "step": "06a-challenge",
+ "findings": [
+  {
+   "id": "06a-F1",
+   "text": "The plan picks Google Search over cheaper research channels.",
+   "sources": [
+    {
+     "id": "S1",
+     "quote": "TLDR AI €51"
+    }
+   ]
+  }
+ ]
+}

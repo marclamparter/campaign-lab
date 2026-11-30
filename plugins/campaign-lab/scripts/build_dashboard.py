@@ -2194,6 +2194,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     for spec in RAIL:
         if spec.get("modes") and (f.get("mode") or "paid") not in spec["modes"] + ["research"]:
             continue  # e.g. the SEO step in a paid run: it does not run there
+        if spec["lab"] not in (st.get("steps") or {}) and not docs.get(spec["lab"]):
+            continue  # a step added after this run was made (e.g. the challenger, V49): not part of this run
         key = spec["key"]
         r = {"key": key, "name": spec["name"], "chart": spec["chart"], "lab": spec["lab"],
              "files": [{"step": k, "sources": (steps_by_key.get(k) or {}).get("sources_count")}
@@ -2277,6 +2279,19 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
             how_f = "06-strategy.json headline" if s6.get("headline") else "06-strategy.json first summary bullet"
             suggest, how_s = data("06-strategy").get("message"), "06-strategy.json data.message"
             why_f, why_s = "no headline or summary in 06-strategy.json", "no message in 06-strategy.json"
+        elif step_file == "06a-challenge":  # V45/V48: the verdict, then the first bolder option
+            ch = data("06a-challenge")
+            cons, opts = ch.get("contradictions") or [], ch.get("options") or []
+            if ch.get("verdict") == "follows":
+                found, how_f = ch.get("follows_line"), "06a-challenge.json follows_line"
+                suggest, how_s = "Keep the plan", "verdict follows: no bolder options"
+            elif ch.get("verdict") == "contradicts":
+                found = "%d choice%s the research doesn't back" % (len(cons), "" if len(cons) == 1 else "s")
+                how_f = "count of 06a-challenge.json contradictions"
+                if opts:
+                    suggest = "Bolder 1: %s" % opts[0].get("name")
+                    how_s = "06a-challenge.json options[0].name"
+            why_f, why_s = "no verdict in 06a-challenge.json", "no bolder option in 06a-challenge.json"
         elif step_file == "07-verify":
             v = data("07-verify")
             cnt = v.get("counts") or {}
