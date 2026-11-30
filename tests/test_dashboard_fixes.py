@@ -69,7 +69,7 @@ class Built(unittest.TestCase):
         self.assertEqual(f["formats"], ["Single image ads", "Search ads"])
         chosen = [o for o in self.ds("kuka", "v3_options") if o["chosen"]][0]
         self.assertNotIn("Sponsored", chosen["short"])
-        self.assertEqual(self.ds("claude", "front")["channels"], ["Google", "LinkedIn"])
+        self.assertEqual(self.ds("claude", "front")["channels"], ["Google", "LinkedIn", "SEO"])  # V53: every channel the option runs
 
     def test_D7_awareness_rail_names_no_mql(self):
         for r in self.ds("kuka", "rail"):

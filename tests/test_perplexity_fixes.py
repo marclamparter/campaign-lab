@@ -48,10 +48,10 @@ class Dashboard(unittest.TestCase):
         for r in ex:
             st = json.load(open(os.path.join(PROJECT, r["folder"], "state.json"), encoding="utf-8"))
             kind = st["setup"]["campaign_type"].replace("_", " ")
-            self.assertRegex(r["short_name"], r"^Example · \S.* \(%s\)$" % re.escape(kind), r)
-            self.assertIn(lab_map.example_label(PROJECT, st), r["short_name"])
-        self.assertIn("Example · Perplexity Search API (lead gen)", [r["short_name"] for r in ex])
-        self.assertIn('"Example · <Company> <Product> (<campaign type>)"', read(PLUGIN, "reference", "rules.md"))
+            self.assertRegex(r["short_name"], r"^Example · \S.* \(%s, (quick|full)\)$" % re.escape(kind), r)
+            self.assertEqual(lab_map.run_label(PROJECT, st, r["n"]), r["short_name"])
+        self.assertIn("Example · Perplexity Search API (lead gen, quick)", [r["short_name"] for r in ex])
+        self.assertIn('"<prefix> · <Company> <Product> (<campaign type>, quick|full)"', read(PLUGIN, "reference", "rules.md"))
 
     def test_V24_definitions_with_the_key_metric_never_custom(self):
         f = row("front")[0]
@@ -127,9 +127,8 @@ p.id='r';p.textContent=JSON.stringify([at360,h.__keyH,k?k.offsetHeight+6:null]);
     def test_V31_checkpoint_text_in_plain_words(self):
         text = " ".join(" ".join(s["summary"]) for r in row("checkpoints") for s in r["showings"])
         self.assertFalse(wording.CHECKPOINT_BAD.search(text), wording.CHECKPOINT_BAD.search(text))
-        self.assertIn("Goal Lead gen", text)
-        # the check the coordinator runs before asking: it still sees the run's own (older) text
-        self.assertTrue(any("'growth'" in p for p in check_step.checkpoint_problems(PPLX)))
+        self.assertEqual(wording.checkpoint_line("Goal growth, 56 days", [], "Lead gen"), "Goal Lead gen, 56 days")
+        self.assertEqual(check_step.checkpoint_problems(PPLX), [])  # the shipped run's own text passes the check
         self.assertIn("cl-check-step <run> checkpoint", read(PLUGIN, "skills", "run", "SKILL.md"))
 
 

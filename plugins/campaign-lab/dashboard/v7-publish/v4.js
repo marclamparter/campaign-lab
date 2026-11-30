@@ -170,11 +170,14 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     // x axis: dates
     var step = 7; while (x(step) - x(0) < 48 && step < span) step += 7;  // L1: date labels never touch
     var tickIdx = []; for (var ti = 0; ti < span; ti += step) tickIdx.push(ti);
-    tickIdx.filter(function (i) { return i < span && x(span) - x(i) >= 45; }).forEach(function (i) {
+    var placed = [add(s, "text", { x: x(span), y: mBot + 16, "text-anchor": "end", fill: C.ink, "font-size": 10.5, "font-weight": 600 }, date(end)).getBBox()];
+    tickIdx.filter(function (i) { return i < span; }).forEach(function (i) {
+      var t = add(s, "text", { x: x(i), y: mBot + 16, "text-anchor": i ? "middle" : "start", fill: C.muted, "font-size": 10.5 }, date(new Date(+start + i * DAY))), b = t.getBBox();
+      // V52: a date label at least 6 px from every other (measured, so "22 Mar" never runs into the end date "28 Mar")
+      if (placed.some(function (p) { return b.x < p.x + p.width + 6 && p.x < b.x + b.width + 6; })) { s.removeChild(t); return; }
+      placed.push(b);
       add(s, "line", { x1: x(i), x2: x(i), y1: mBot, y2: mBot + 4, stroke: C.muted });
-      add(s, "text", { x: x(i), y: mBot + 16, "text-anchor": i ? "middle" : "start", fill: C.muted, "font-size": 10.5 }, date(new Date(+start + i * DAY)));
     });
-    add(s, "text", { x: x(span), y: mBot + 16, "text-anchor": "end", fill: C.ink, "font-size": 10.5, "font-weight": 600 }, date(end));
     add(s, "text", { x: x(restartIdx) + 3, y: mBot + 28, fill: C.muted, "font-size": 10 }, narrow || !hasP ? "" : "restart " + date(utc(cal.restart)));
 
     // hover: a guide line and the day's numbers
@@ -220,8 +223,8 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     // v6: each option's name on its own line, the bar below it, values on the name line (never over a bar); L1: .cl-kv rows
     var w = host.clientWidth || 420, L = 4, R = w - 6, max = (f.range_max || 2000) * 1.04;
     var x = function (v) { return L + (R - L) * Math.min(v, max) / max; };
-    var ticks = [0, 500, 1000, 1500, 2000].filter(function (t) { return t <= max; }), gap = x(ticks[1]) - x(0);
-    if (gap < 46) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });
+    var ticks = [0, 500, 1000, 1500, 2000].filter(function (t) { return t <= max; });
+    while (ticks.length > 2 && x(ticks[1]) - x(ticks[0]) < 46) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });  // V52: labels 46 px apart, never touching
     var box = h("div", "cl-kv-list"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Cost per MQL range per option against the target and ceiling");
     var top = strip(w, 14, "Ceiling"); add(top, "text", { x: Math.min(x(f.ceiling_value) + 4, w - 70), y: 10, fill: C.ink, "font-size": 10, "font-weight": 600 }, money(f.ceiling_value) + " ceiling");
     box.appendChild(top);

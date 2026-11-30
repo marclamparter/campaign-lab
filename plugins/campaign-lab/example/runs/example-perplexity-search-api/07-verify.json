@@ -1,224 +1,1000 @@
 {
-  "schema": "campaign-lab/step@2",
-  "step": "07-verify",
-  "agent": "verifier",
-  "run": "runs/example-perplexity-search-api",
-  "company": "perplexity",
-  "product": "search-api",
-  "mode": "mixed",
-  "written": "2026-11-30T21:30:00+01:00",
-  "status": "complete",
-  "headline": "Rework: 2 wording fails (unsourced terms clause, overstated gating line); the guide's sourced rows gate B and A's TLDR send.",
-  "report": "runs/example-perplexity-search-api/07-verify.md",
-  "evidence": "runs/example-perplexity-search-api/07-verify.evidence.json",
-  "inputs": ["07-copy", "06-strategy", "01-competitors", "companies/perplexity/brand.md", "raw/07-verify-r2"],
-  "summary": [
-    "Verdict rework. Claims: 49 pass, 2 fail, 27 unknown (78 rows). The 2 fails are one-line wording fixes: the unsourced terms clause on the guide's consent line, and 'no gated content' in gated_why (brand file says only 'No gated white paper found').",
-    "Outline (8 sections): Perplexity, Anthropic, Gemini, Time Machine, the Tavily and Exa quotes, OpenAI inline citations, Fast Search, billing and sign-up claims pass. Competitor prices, latency, response fields, first-call steps and fit lines are [NEED] and stay unknown, not fail.",
-    "Exa '$10 of free credit per month' passes on exa.ai/pricing (fetched this round): the free balance resets to $10 on the first of every month. Cite that page in the guide row; the copy cites a 01-competitors gap line with no page.",
-    "Hook B: 68 characters, not 73 (copy count). Reddit B 184, not 189; X post B 204, not 209. All within limits. A and B share body, TLDR body, Reddit button, CTA and card headline; only the hook differs. ab_test.b, 06-D13 and data.hook are synced.",
-    "Promise check: the guide as outlined can keep 'prices side by side, sourced and dated' for Perplexity, Exa and OpenAI once rows carry unit, source and access date. Tavily's pricing page gives $0.008 per credit and no per-1,000 figure; its row needs the credits-per-search figure from Tavily's docs before any per-1,000 comparison.",
-    "B and the guide must not run until every competitor row is filled. A's TLDR body carries the same sourced-price promise, so A's TLDR send waits too. Fetches: 3 of 4 (Exa, Tavily and OpenAI pricing pages)."
-  ],
-  "key_findings": [
-    {"id": "07v-F18", "text": "Fail: the guide's consent line says the API Console sign-up uses Perplexity's own terms. No source in the run or the brand file.", "label": "observed"},
-    {"id": "07v-F19", "text": "Fail: offer.gated_why says Perplexity's offers have no gated content; brand.md says only 'No gated white paper found'.", "label": "observed"},
-    {"id": "07v-F20", "text": "Exa pricing page: free balance resets to $10 on the first of every month; search from $4 per 1k requests (lite), $7 per 1k (auto and fast). Undated.", "label": "observed"},
-    {"id": "07v-F21", "text": "Tavily pricing page: pay as you go $0.008 per credit; no per-1,000-request price; credits per search not on the page; Researcher plan 1,000 credits per month free. Undated.", "label": "observed"},
-    {"id": "07v-F22", "text": "OpenAI pricing page: web search $10.00 per 1k calls plus search content tokens at model rates; preview tool for other models $25.00 per 1k calls. No effective date shown.", "label": "observed"},
-    {"id": "07v-F23", "text": "The guide as outlined can keep the B promise for Perplexity, Exa and OpenAI once each row carries unit, source and access date. Tavily needs its credits-per-search figure before a per-1,000 row is fair.", "label": "inferred"},
-    {"id": "07v-F24", "text": "Copy character counts for B are wrong: hook and TLDR title 68 (copy 73), Reddit headline 184 (189), X post 204 (209). All within limits; A's counts are right.", "label": "observed"},
-    {"id": "07v-F25", "text": "A's TLDR body carries the same promise as B ('The guide lists each price with its source and the date it was checked'), so A's TLDR send waits for the sourced rows too.", "label": "observed"}
-  ],
-  "key_numbers": {
-    "claims_total": {"value": 78, "unit": "claim rows (copy data.claims, other copy statements, strategy and front-page rows)", "source": "V1", "type": "observed"},
-    "claims_pass": {"value": 49, "unit": "claims", "source": "07v", "type": "observed"},
-    "claims_fail": {"value": 2, "unit": "claims", "source": "07v", "type": "observed"},
-    "claims_unknown": {"value": 27, "unit": "claims", "source": "07v", "type": "observed"},
-    "b_hook_chars": {"value": 68, "unit": "characters (copy says 73)", "source": "07v", "type": "observed"},
-    "b_reddit_chars": {"value": 184, "unit": "characters (limit 300 assumed; copy says 189)", "source": "07v", "type": "observed"},
-    "b_x_post_chars": {"value": 204, "unit": "characters (limit 280; copy says 209)", "source": "07v", "type": "observed"},
-    "exa_search_price_lite": {"value": 4, "unit": "USD per 1k requests (lite, up to 10 results)", "source": "V15", "type": "observed"},
-    "exa_search_price_auto_fast": {"value": 7, "unit": "USD per 1k requests (auto and fast)", "source": "V15", "type": "observed"},
-    "tavily_payg_per_credit": {"value": 0.008, "unit": "USD per credit (pay as you go)", "source": "V16", "type": "observed"},
-    "openai_web_search_per_1k": {"value": 10, "unit": "USD per 1k calls, plus search content tokens", "source": "V17", "type": "observed"}
+ "schema": "campaign-lab/step@2",
+ "step": "07-verify",
+ "agent": "verifier",
+ "run": "runs/example-perplexity-search-api",
+ "company": "perplexity",
+ "product": "search-api",
+ "mode": "mixed",
+ "written": "2026-11-30T23:00:00+01:00",
+ "status": "complete",
+ "headline": "The copy is ready: 38 claims pass, 0 fail, 9 unknown; the guide's undated rows are held before launch.",
+ "report": "runs/example-perplexity-search-api/07-verify.md",
+ "evidence": "runs/example-perplexity-search-api/07-verify.evidence.json",
+ "inputs": [
+  "07-copy",
+  "06-strategy",
+  "04-market",
+  "02-content",
+  "03-ads",
+  "01-competitors",
+  "raw/07-verify-r0",
+  "07-verify (round 1)",
+  "companies/perplexity/brand.md",
+  "companies/perplexity/inputs.md"
+ ],
+ "summary": [
+  "Round 2 (narrow, V40; scope changed): 10 claims rechecked, 37 carried. Its one fail (06-F3) was fixed in 06-strategy (06-D16) and confirmed by a coordinator check. Counts: 38 pass, 0 fail, 9 unknown (47 claims). Verdict ready.",
+  "Resolved: the HN reply and the 06-strategy message and offer now say the allowance appears only where an option has one (round-1 fails 07v-F66, 07v-F67 fixed). Native A is 97 characters and passes the FTC like-for-like check. Parallel's allowance is sourced (S6). 'Same response format' is cut; 'lower-latency search path' passes on the changelog.",
+  "New fail (06-F3 and 06-strategy data.gap): 'their developer domains ran 0 Google ads in 90 days and publish docs only'. 03-ads read platform.openai.com (0 ads) and aws.amazon.com (0 ads) only. No run file reads the Anthropic or Gemini domains, so that part has no source. Fix: narrow to OpenAI or read the other two domains.",
+  "06-F3 softened wording: 02's content scan supports 'no page compares'. 03 read ad counts, not ad text, so 'or ad comparing' is unknown.",
+  "TLDR AI spot-check fixed in 04-market: now '1.1M to 1.2M' (page body 1.2M, nav 1.1M), matching the round-0 read. Spot-check result: pass (not re-fetched this round).",
+  "Pre-launch unknowns unchanged: the 07-D5 hold stays until every guide row has a dated source (OpenAI, Tavily credits per search, AWS allowance, other page-fetch prices, response fields). RV3 items (privacy URL, consent text, ad label) are to_confirm, not rework."
+ ],
+ "key_findings": [
+  {
+   "id": "07v-F77",
+   "text": "Native A is 97 characters (recounted by hand), under the 100 set at checkpoint 3, on the same per-1,000 basis as hook A.",
+   "label": "observed"
   },
-  "decisions": [
-    {"id": "07v-D8", "decision": "Verdict rework: two claim fails (landing consent clause, offer.gated_why), each a one-line wording fix. No rule fails.", "why": "The verdict rule counts claim and rule fails; both fails are unsourced or overstated wording, not a change of offer or test.", "based_on": ["07v-F18", "07v-F19"], "alternatives": ["Ready, with the two lines fixed at checkpoint 4 (rejected: the rule says a fail makes the verdict rework)"]},
-    {"id": "07v-D9", "decision": "Exa '$10 of free credit per month' passes, now cited to exa.ai/pricing (fetched 2026-11-30) instead of the 01-competitors gap line.", "why": "The pricing page states the monthly reset to $10; the 01 line had no page behind it.", "based_on": ["07v-F20"], "alternatives": ["Unknown until the 01 line gets its own source (rejected: the page now supports it)"]},
-    {"id": "07v-D10", "decision": "Character limits pass; the wrong B counts are a fix to the count fields, not a fail.", "why": "The limits are met with room to spare; the rule is the limit, not the count field.", "based_on": ["07v-F24"], "alternatives": ["Fail on the count (rejected: no limit is broken)"]},
-    {"id": "07v-D11", "decision": "B's sourced-price promise and A's TLDR body promise are unknown, not fail. B and A's TLDR send wait until every competitor row has unit, source and access date.", "why": "The guide is not built; a promise about an unbuilt asset is unknown. The copy's own rule (07-D3) already holds B until the rows are filled; A's TLDR body needs the same hold.", "based_on": ["07v-F23", "07v-F25", "07-D3"], "alternatives": ["Fail B now (rejected: the copy is correct about its gate; the hold is a launch rule)"]},
-    {"id": "07v-D12", "decision": "Tavily's price is recorded per credit. Its per-1,000 row stays unknown until the credits-per-search figure is sourced from its docs (not read this round).", "why": "A per-1,000 figure next to Perplexity's per-1,000 price needs the same unit; the pricing page gives none.", "based_on": ["07v-F21", "07v-F23"], "alternatives": ["Use the pricing page's per-credit figure with a note (rejected: not like-for-like)"]}
-  ],
-  "data": {
-    "verdict": "rework",
-    "counts": {"pass": 49, "fail": 2, "unknown": 27},
-    "counts_spot_checks": {"pass": 4, "fail": 3, "unknown": 1},
-    "fetches_used": 3,
-    "claims": [
-      {"text": "$5 per 1,000 successful requests", "where": "A.headline (TLDR title, Reddit headline, X post)", "source": "P7; V1", "result": "pass", "reason": "Pricing page: $5.00 per 1K successful requests (carried).", "fix": "none"},
-      {"text": "pay as you go, with no subscription", "where": "A.body, B.body", "source": "P8; V6", "result": "pass", "reason": "Quickstart (carried).", "fix": "none"},
-      {"text": "One API key covers search, page fetch and agents", "where": "A.body, B.body", "source": "P2; B1", "result": "pass", "reason": "P2 covers one key; the rest from P1 to P3 (carried).", "fix": "none"},
-      {"text": "Tavily, Exa or OpenAI web search? Prices side by side, sourced and dated.", "where": "B.headline (TLDR title, Reddit headline, X post)", "source": "offer.outline[0], offer.outline[7]", "result": "unknown", "reason": "Promise about the guide. Perplexity, Exa and OpenAI can be sourced from pages checked today; Tavily's row needs its credits-per-search figure; all competitor rows are [NEED]. The copy's own gate (07-D3) holds B until they are filled.", "fix": "No copy change. B does not run until every competitor row has unit, source and access date (07v-D11)."},
-      {"text": "The guide lists each price with its source and the date it was checked", "where": "A.tldr_body, B.tldr_body, landing.subheadline, landing.offer", "source": "offer.outline[7]", "result": "unknown", "reason": "Promise about the unbuilt guide. A's TLDR body carries it too, so A's TLDR send waits as well.", "fix": "Hold A's TLDR send and B until every row is sourced (07v-D11). Keep the method line."},
-      {"text": "Anthropic web search $10 per 1,000 searches plus tokens (checked 2026-11-30)", "where": "landing.problem", "source": "S9; V2", "result": "pass", "reason": "Anthropic docs: '$10 USD per 1,000 searches, plus standard token costs' (carried).", "fix": "none"},
-      {"text": "Gemini 3 and newer models: $14 per 1,000 search requests after 5,000 free per month (checked 2026-11-30)", "where": "landing.problem", "source": "S10; V3", "result": "pass", "reason": "Gemini page: $14 per 1,000 search requests; no token clause (carried).", "fix": "none"},
-      {"text": "Fast Search $1.00 per 1,000", "where": "landing.outcome", "source": "P7; V1", "result": "pass", "reason": "Pricing page (carried).", "fix": "none"},
-      {"text": "prepaid credits", "where": "landing.outcome", "source": "P16; V6", "result": "pass", "reason": "P16 (carried).", "fix": "none"},
-      {"text": "seven APIs that share one API key and one host", "where": "landing.outcome", "source": "P2", "result": "pass", "reason": "Brand P2, current (carried).", "fix": "none"},
-      {"text": "Python SDK, pip install perplexityai", "where": "landing.proof", "source": "P14", "result": "pass", "reason": "Brand P14 (carried).", "fix": "none"},
-      {"text": "46 cookbook examples", "where": "landing.proof", "source": "P13; V7", "result": "pass", "reason": "Cookbook index (carried).", "fix": "none"},
-      {"text": "Get your API key opens the API Console", "where": "landing.after", "source": "B1 (Offers); V6", "result": "pass", "reason": "Brand Offers row: API Console sign-up and key (carried).", "fix": "none"},
-      {"text": "Perplexity Search API $5 per 1,000 successful requests, Fast Search $1.00 per 1,000", "where": "offer.outline[0]", "source": "P7; V1", "result": "pass", "reason": "Pricing page: $5.00 per 1K successful requests; Fast Search $1.00 per 1K.", "fix": "none"},
-      {"text": "Tavily, Exa and OpenAI web search list prices", "where": "offer.outline[0]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder. Units found this round: Exa search from $4 per 1k (lite) and $7 per 1k (auto, fast) (V15); OpenAI $10 per 1k calls plus tokens, non-preview (V17); Tavily per credit, $0.008 PAYG, no per-1k figure (V16).", "fix": "Fill each row with its unit, source and access date. Tavily: add credits per search from its docs before any per-1,000 figure. OpenAI: say 'plus tokens' and which tool variant. Exa: name the search type. (to_confirm, not a fail)"},
-      {"text": "Anthropic $10 per 1,000 searches, plus tokens; Gemini 3 and newer models $14 per 1,000 search requests after 5,000 free per month", "where": "offer.outline[0]", "source": "S9, S10; V2, V3", "result": "pass", "reason": "Both figures match the re-read pages; Gemini has no token clause.", "fix": "none"},
-      {"text": "Perplexity Search API response shape", "where": "offer.outline[1]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder; not sourced.", "fix": "Confirm on the Search API docs, dated (to_confirm)."},
-      {"text": "Time Machine can add a date cutoff to Search API results, up to 365 days back", "where": "offer.outline[1]", "source": "P11; V4", "result": "pass", "reason": "Time Machine post (2026-11-25): date cutoff up to 365 days back; Search API named (carried).", "fix": "none"},
-      {"text": "Tavily: 'Connect your AI agents to the web'", "where": "offer.outline[1]", "source": "S11; V8", "result": "pass", "reason": "Tavily homepage (carried).", "fix": "none"},
-      {"text": "Exa: 'The world's data for AI agents'", "where": "offer.outline[1]", "source": "S12; V9", "result": "pass", "reason": "Exa homepage (carried); the intro paraphrase is supported.", "fix": "Make the claim text match the intro wording (not a fail)."},
-      {"text": "OpenAI web search is a tool inside OpenAI's own API whose answers carry inline citations", "where": "offer.outline[1]", "source": "S13; V10; V17", "result": "pass", "reason": "OpenAI guide: inline citations (carried); pricing page lists web search as an API tool (V17).", "fix": "none"},
-      {"text": "response fields for Tavily, Exa and OpenAI web search", "where": "offer.outline[1]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder; not sourced.", "fix": "Fill from each vendor's docs, dated (to_confirm)."},
-      {"text": "Perplexity has a Fast Search option at $1.00 per 1,000", "where": "offer.outline[2]", "source": "P7", "result": "pass", "reason": "Pricing option; the section makes no latency claim.", "fix": "none"},
-      {"text": "latency of the Perplexity Search API, Tavily, Exa and OpenAI web search", "where": "offer.outline[2]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder; no dated test.", "fix": "One dated, named test covering all four, or keep the no-speed line (to_confirm)."},
-      {"text": "API key from the API Console, Quickstart, API Playground, pip install perplexityai, 46 cookbook examples", "where": "offer.outline[3]", "source": "P13, P14; S15 (brand offers); S3", "result": "pass", "reason": "Console key, Quickstart and cookbook seen. API Playground is in brand offers (link from S3; login not verified).", "fix": "none"},
-      {"text": "tavily-python 1.4k GitHub stars, tavily-mcp 2.5k stars, exa-mcp-server about 5.3k stars (checked 2026-11-30)", "where": "offer.outline[3]", "source": "S18 (01-competitors community)", "result": "pass", "reason": "Matches the 01-competitors community fields; GitHub pages not re-read this round.", "fix": "none"},
-      {"text": "OpenAI web search is a tool inside OpenAI's API, next to its models", "where": "offer.outline[3]", "source": "S13; V17", "result": "pass", "reason": "Web search listed in the OpenAI API tools table (V17).", "fix": "none"},
-      {"text": "first-call steps for Tavily, Exa and OpenAI web search", "where": "offer.outline[3]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder; not sourced.", "fix": "From each vendor's docs, dated (to_confirm)."},
-      {"text": "Perplexity's pricing page lists no free credit", "where": "offer.outline[4]", "source": "S18 (01-competitors gaps_openings)", "result": "unknown", "reason": "01 says 'not observed on that page'; the copy states it as fact. Pricing page not re-read for credits this round.", "fix": "Say 'we found no free credit on the pricing page (checked 2026-11-30)', or re-read the page first."},
-      {"text": "sign-up credit for some new accounts, no amount stated, 60-day expiry", "where": "offer.outline[4]", "source": "P9", "result": "pass", "reason": "P9: amount not stated; expires after 60 days; 'some new accounts' (brand offers).", "fix": "none"},
-      {"text": "Exa: $10 of free credit per month", "where": "offer.outline[4]", "source": "exa.ai/pricing (V15, 2026-11-30); S18 gap line", "result": "pass", "reason": "Pricing page: 'your free balance resets to $10 on the first of every month'; '$10 in credits the day you sign up'; no payment method needed.", "fix": "Cite exa.ai/pricing with the access date in the row, not the 01 gap line (not a fail). Re-check before launch as the copy says."},
-      {"text": "Tavily and OpenAI web search free credit or free tier", "where": "offer.outline[4]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder. Tavily's pricing page lists a free Researcher plan with 1,000 credits per month (V16, undated); OpenAI not checked.", "fix": "Fill Tavily from V16 with access date; check OpenAI (to_confirm)."},
-      {"text": "pay as you go on prepaid credits, with no subscription", "where": "offer.outline[5]", "source": "P8, P16; V6", "result": "pass", "reason": "Quickstart: pay as you go, no subscription; prepaid per P16.", "fix": "none"},
-      {"text": "usage tiers rise with total credits bought, Tier 1 from $50, and never go down", "where": "offer.outline[5]", "source": "P10 (brand, current)", "result": "pass", "reason": "Brand P10: 'Tiers never downgrade'; Tier 1 $50+. Rate-limits page not re-read this round.", "fix": "none"},
-      {"text": "competitor billing models", "where": "offer.outline[5]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder. Tavily bills per credit (V16); Exa and OpenAI not read for billing.", "fix": "Fill from vendor docs, dated (to_confirm)."},
-      {"text": "same key as the rest of the Perplexity API Platform (seven APIs, one key); pay as you go", "where": "offer.outline[6]", "source": "P2, P8", "result": "pass", "reason": "Brand P2 and P8.", "fix": "none"},
-      {"text": "Perplexity Search API fits when your own model or agent reads the search results", "where": "offer.outline[6]", "source": "S15 (inferred from brand category); [NEED]", "result": "unknown", "reason": "Inferred; response shape not confirmed.", "fix": "Keep [NEED] until the response shape is confirmed on the Search API docs."},
-      {"text": "OpenAI web search fits teams already on OpenAI models who want cited answers without a second vendor", "where": "offer.outline[6]", "source": "S13, S18 (01-competitors why_same_buyer)", "result": "pass", "reason": "01 why_same_buyer: developers on OpenAI models add cited answers without a second vendor; S13 inline citations.", "fix": "none"},
-      {"text": "Tavily and Exa fit by use case", "where": "offer.outline[6]", "source": "[NEED]", "result": "unknown", "reason": "Placeholder.", "fix": "Once their rows are sourced (to_confirm)."},
-      {"text": "every price and fact links to the vendor's own page with the date we checked it; Perplexity, Anthropic and Gemini rows checked 2026-11-30", "where": "offer.outline[7]", "source": "06-D10; S1, S9, S10", "result": "unknown", "reason": "Method promise for the unbuilt guide. The Perplexity, Anthropic and Gemini dates are right (2026-11-30).", "fix": "Keep as the guide's method; check when built."},
-      {"text": "Tavily: 'Connect your AI agents to the web'", "where": "seo.vs-tavily.intro", "source": "S11; V8", "result": "pass", "reason": "Tavily homepage (carried).", "fix": "none"},
-      {"text": "Exa: 'The world's data for AI agents'", "where": "seo.vs-exa.intro", "source": "S12; V9", "result": "pass", "reason": "Exa homepage (carried).", "fix": "none"},
-      {"text": "OpenAI's web search tool answers with inline citations inside its own API", "where": "seo.vs-openai-web-search.intro", "source": "S13; V10", "result": "pass", "reason": "OpenAI guide (carried).", "fix": "none"},
-      {"text": "support for the earlier chat completions API ended on 27 Sep 2026; docs move those requests to the Agent API", "where": "seo.migration.intro", "source": "P18; V5", "result": "pass", "reason": "Docs overview wording (carried).", "fix": "none"},
-      {"text": "the Search API fits when your own model or agent reads the search results", "where": "seo.migration.intro", "source": "B1 (inferred); [NEED]", "result": "unknown", "reason": "Inferred; response shape not confirmed (carried).", "fix": "Confirm the response shape on the Search API docs."},
-      {"text": "We plan to refresh the prices monthly (a plan, owner to confirm under inputs §8)", "where": "organic.hn_comment", "source": "06-strategy organic plan", "result": "pass", "reason": "Written as a plan (carried).", "fix": "none"},
-      {"text": "built-in search lists at $10 per 1,000 searches plus tokens on Anthropic's API, and $14 per 1,000 search requests for Gemini 3 and newer models after 5,000 free per month (checked 2026-11-30)", "where": "organic.reddit_reply", "source": "S9, S10; V2, V3", "result": "pass", "reason": "Both prices match the re-read pages (carried).", "fix": "none"},
-      {"text": "the Perplexity Search API is $5 per 1,000 successful requests, on prepaid credits with no subscription", "where": "organic.reddit_reply", "source": "P7, P8, P16; V1, V6", "result": "pass", "reason": "Matches the sources (carried).", "fix": "none"},
-      {"text": "Each price has its source and the date we checked it", "where": "landing.subheadline", "source": "offer.outline[7]", "result": "unknown", "reason": "Promise about the unbuilt guide; competitor rows are [NEED].", "fix": "As the guide row claim (07v-D11)."},
-      {"text": "every price linked to the vendor's own page with the date we checked it", "where": "landing.offer", "source": "offer.outline[7]", "result": "unknown", "reason": "Promise about the unbuilt guide.", "fix": "As the guide row claim (07v-D11)."},
-      {"text": "with sourced prices", "where": "organic.hn_title", "source": "offer.outline[7]", "result": "unknown", "reason": "Depends on the guide's competitor rows.", "fix": "Post only after every price row is sourced."},
-      {"text": "Every price in the table links to the vendor's own pricing page with the date we checked it", "where": "organic.hn_comment", "source": "offer.outline[7]", "result": "unknown", "reason": "Promise about a table not yet built.", "fix": "As the guide row claim (07v-D11)."},
-      {"text": "with a source and check date for each price", "where": "organic.x_post", "source": "offer.outline[7]", "result": "unknown", "reason": "As above.", "fix": "As the guide row claim (07v-D11)."},
-      {"text": "each price linked to its source", "where": "organic.reddit_reply", "source": "offer.outline[7]", "result": "unknown", "reason": "Promise about a table not yet built.", "fix": "As the guide row claim (07v-D11)."},
-      {"text": "I work on the Perplexity API team", "where": "organic.reddit_reply, organic.hn_comment, organic.x_post", "source": "inputs §8 (who can post)", "result": "unknown", "reason": "The poster is not named (inputs §8).", "fix": "Confirm the poster and role before any post."},
-      {"text": "Give your agent web search at $5 per 1,000 successful requests.", "where": "06-strategy data.hook", "source": "P7", "result": "pass", "reason": "Equals copy A word for word.", "fix": "none"},
-      {"text": "The Perplexity Search API is $5 per 1,000 successful requests, pay as you go with no subscription, on one API key for search, page fetch and agents", "where": "06-strategy data.message", "source": "P7, P8, P2", "result": "pass", "reason": "Matches the sources (carried).", "fix": "none"},
-      {"text": "Anthropic lists $10 per 1,000 searches plus tokens, Gemini 3 and newer $14 per 1,000 search requests after 5,000 free per month", "where": "06-strategy data.message", "source": "S9, S10; V2, V3", "result": "pass", "reason": "Both match (carried).", "fix": "none"},
-      {"text": "the guide shows it next to Tavily, Exa and OpenAI web search", "where": "06-strategy data.message", "source": "offer (to create)", "result": "unknown", "reason": "Plan for a guide not yet built.", "fix": "Check when the guide exists."},
-      {"text": "Pricing and pay-as-you-go are one of the clearest current, quotable product claims", "where": "06-strategy data.message_why", "source": "B1 (proof strength)", "result": "pass", "reason": "Brand file lists them as current and quotable (carried).", "fix": "none"},
-      {"text": "the price sits at a third to a half of Anthropic's and Gemini's listed built-in search prices", "where": "06-strategy data.message_why", "source": "P7; S9, S10", "result": "pass", "reason": "$5 is 50% of $10 and 36% of $14 (carried).", "fix": "none"},
-      {"text": "the comparison guide answers the 'vs Perplexity' pages competitors already publish", "where": "06-strategy data.message_why", "source": "02-F2", "result": "unknown", "reason": "02-F2 date not checked; 'answers' promises an unbuilt guide (carried).", "fix": "Say 'is planned to answer' until the guide exists."},
-      {"text": "Anthropic's and Gemini's built-in search costs (Anthropic $10 per 1,000 searches plus tokens; Gemini 3 and newer $14 per 1,000 search requests after 5,000 free per month)", "where": "06-strategy data.gap", "source": "S9, S10; V2, V3", "result": "pass", "reason": "Names both vendors; prices match (carried).", "fix": "none"},
-      {"text": "none of them advertises it or publishes comparisons; 0 Google ads in 90 days", "where": "06-strategy data.gap; 06-F1", "source": "03-ads (not re-read)", "result": "unknown", "reason": "Ad counts not re-read (carried).", "fix": "Keep as inferred, or cut the ads part until 03-ads is rechecked."},
-      {"text": "Perplexity has no comparison or migration page while three competitors publish pages naming its API; Perplexity's ads do not sell the API", "where": "06-strategy data.gap", "source": "02-F2; 03-ads (not re-read)", "result": "unknown", "reason": "Only Parallel's naming read; the ads part rests on 03-ads (carried).", "fix": "Check 02-F2 pages, dates and 03-ads before use."},
-      {"text": "Anthropic's and Gemini's built-in web search lists at (Anthropic $10 per 1,000 searches plus tokens; Gemini 3 and newer $14 per 1,000 search requests after 5,000 free per month)", "where": "06-F1 (06-strategy key_findings)", "source": "S9, S10; V2, V3", "result": "pass", "reason": "Names both vendors; prices match (carried).", "fix": "none"},
-      {"text": "their developer domains ran 0 Google ads in 90 days and publish docs only", "where": "06-F1; 06-D2 (visibility part)", "source": "03-ads (not re-read); 02-F5", "result": "unknown", "reason": "Ad counts not re-read (carried).", "fix": "As the data.gap ads row."},
-      {"text": "Anthropic and Gemini list (Anthropic $10 per 1,000 searches plus tokens; Gemini 3 and newer $14 per 1,000 search requests after 5,000 free per month) against $5 per 1,000 successful requests (P7)", "where": "06-D2 (06-strategy decisions)", "source": "P7; S9, S10", "result": "pass", "reason": "Both vendors named; 'successful requests' (carried).", "fix": "none"},
-      {"text": "show 0 Google ads on developer domains and publish only docs on search", "where": "06-D2 (06-strategy decisions)", "source": "03-ads (not re-read); 02-F5", "result": "unknown", "reason": "Ad counts not re-read (carried).", "fix": "As the data.gap ads row."},
-      {"text": "AI answers cut clicks by 58% at position one and 38.8% at position four (Ahrefs)", "where": "06-strategy.md Risks", "source": "V13; S10", "result": "pass", "reason": "Ahrefs (2026-02-04): 58% at position one; 38.8% at position four. The 04-F19 reference that cites it is still wrong (spot check).", "fix": "Fix 04-F19 (spot check), not this line."},
-      {"text": "Price is one of the clearest current, quotable product claims (P7)", "where": "07-copy data.hook_why", "source": "B1 (proof strength); P7", "result": "pass", "reason": "Within the brand file's current, quotable set (carried).", "fix": "none"},
-      {"text": "developers search for the cheapest web search API", "where": "07-copy data.hook_why", "source": "04-market (autocomplete, proxy)", "result": "pass", "reason": "Buyer query from autocomplete; the label stays proxy (carried).", "fix": "none"},
-      {"text": "Perplexity's own offers are self-serve with no gated content.", "where": "offer.gated_why", "source": "B1 (CTA patterns: 'No gated white paper found')", "result": "fail", "reason": "The copy says more than the brand file: 'no gated white paper found' (search, not exhaustive). The brand's offers table also lists gated sign-up and demo forms.", "fix": "Replace 'with no gated content' with 'and no gated white paper was found (brand.md, CTA patterns)'."},
-      {"text": "the API Console sign-up uses Perplexity's own terms", "where": "landing.consent", "source": "none in the run or brand file", "result": "fail", "reason": "A factual statement with no source. The Console terms page is not cited or read.", "fix": "Cut the clause, or cite the Console terms page with the access date."},
-      {"text": "The API Console sign-up is the only form", "where": "copy.landing Form fields", "source": "B1 (Offers: sign-up, account, gated yes)", "result": "pass", "reason": "Sign-up is the one gated form in the flow; no form on the guide.", "fix": "none"}
-    ],
-    "rules": [
-      {"rule": "one CTA per asset", "result": "pass", "note": "Reddit: one CTA, the 'Sign Up' button. TLDR AI, X and the guide: 'Get your API key'."},
-      {"rule": "CTA matched to goal", "result": "pass", "note": "The lead event is the API sign-up; the CTA names it."},
-      {"rule": "A and B differ only in the test variable", "result": "pass", "note": "Only the hook differs in TLDR title, Reddit headline and X post. Each hook is the only change in its field."},
-      {"rule": "A and B share body and CTA", "result": "pass", "note": "Body, TLDR body, Reddit button, X card headline, CTA and landing page are identical in A and B."},
-      {"rule": "06-strategy ab_test.b, 06-D13 and data.hook synced", "result": "pass", "note": "ab_test.b equals copy B word for word; 06-D13 says ungated; data.hook equals copy A."},
-      {"rule": "character limits", "result": "pass", "note": "A: hook 63, TLDR title 63, Reddit 179, X post 199, card 58. B: hook 68, Reddit 184, X post 204, card 58 (limits: X 280, card 70, Reddit 300 assumed, TLDR spec unknown). Copy counts for B are wrong (73, 189, 209): fix the count fields (not a fail)."},
-      {"rule": "Reddit headline limit", "result": "unknown", "note": "A 179 and B 184 against an assumed 300; not confirmed (to_confirm)."},
-      {"rule": "TLDR AI ad spec", "result": "unknown", "note": "Title and body limits not confirmed (to_confirm). TLDR body A is 205 characters."},
-      {"rule": "consent line on the form", "result": "pass", "note": "Ungated: no form on the guide. The consent line's terms clause is a fail (see claims)."},
-      {"rule": "privacy policy URL, consent text, ad label", "result": "unknown", "note": "[NEED] under RV3 (inputs §5, to confirm, not blocking). Not a fail."},
-      {"rule": "advertising law: fair, verifiable comparisons (FTC Act)", "result": "unknown", "note": "No ad carries a competitor price. The guide's price row must state each vendor's unit: Tavily per credit, OpenAI per 1k calls plus tokens, Exa per search type. A per-1,000 side-by-side is fair only with the unit shown or converted. B and A's TLDR send wait for this."},
-      {"rule": "price claims carry dates", "result": "pass", "note": "Copy prices carry 'checked 2026-11-30'. The Exa, Tavily and OpenAI pages are undated: the access date is ours and must be shown."},
-      {"rule": "no superlatives without proof", "result": "pass", "note": "No superlative in public copy."},
-      {"rule": "retired name only in the migration title, meta, H1 and keyword, plus one note", "result": "pass", "note": "Sonar only in the migration page's title, meta, H1, keywords and one note."},
-      {"rule": "brand fit: tone, address form, vocabulary", "result": "pass", "note": "Informal 'you', evaluation-led, no exclamation marks; hook B's question and fragment are a creative choice, not a fail."},
-      {"rule": "organic affiliation stated first", "result": "pass", "note": "Reddit, HN comment and X post state it first; the poster is unconfirmed."},
-      {"rule": "offer: gated form fields as few as the goal needs", "result": "pass", "note": "Ungated: form_fields []."},
-      {"rule": "offer status and location", "result": "pass", "note": "'to create'; lives_at [NEED: final URL]."},
-      {"rule": "AI tells and dashes in short copy", "result": "pass", "note": "No em dashes in the copy file."}
-    ],
-    "spot_checks": [
-      {"file": "04-market", "claim": "Newsletter lead-gen placement $25-$150 per lead; primary ad $80-$400 per MQL, sign-up cost could not be read", "source": "V12", "result": "pass", "note": "Carried from round 2."},
-      {"file": "04-market", "claim": "04-F19: AI answers cut clicks on top results by 38-58% (cited to Ahrefs S6)", "source": "V13", "result": "fail", "note": "Carried. Ahrefs: 58% at position one; 38.8% at position four. Open; not a copy claim and not counted in the verdict."},
-      {"file": "06b-seo", "claim": "06b-F7: AI answers cut clicks by 58% at position one and 38.8% at position four", "source": "V13", "result": "pass", "note": "Carried from round 2."},
-      {"file": "06-strategy", "claim": "06-D12 and signups_estimate: TLDR AI 53-320 sign-ups (EUR 8,000 divided by $25-$150), total 63-373", "source": "V12; B7", "result": "fail", "note": "Carried. EUR divided by USD with no conversion. Open; not a copy claim and not counted in the verdict."},
-      {"file": "06b-seo", "claim": "Summary: meta descriptions (126-146 characters)", "source": "B6", "result": "fail", "note": "Carried. The metas run 126 to 152. Minor; open."},
-      {"file": "02-content", "claim": "Parallel page naming Perplexity's API, dated 2026-11-20 (02-F2)", "source": "V11", "result": "unknown", "note": "Carried."},
-      {"file": "01-competitors", "claim": "Google $14 per 1,000 after 5,000 free per month (01-F5)", "source": "V3", "result": "pass", "note": "Carried."},
-      {"file": "04-market", "claim": "TLDR AI reaches AI engineers (audience segment)", "source": "V14", "result": "pass", "note": "Carried. Subscriber figure not checked (1.2M and 1.1M on the page vs 1.15M in 04-market)."}
-    ]
+  {
+   "id": "07v-F78",
+   "text": "The HN reply and the 06-strategy message and offer now limit the allowance to options that have one; the round-1 free-tier fails are resolved.",
+   "label": "observed"
   },
-  "to_confirm": [
-    {"item": "Competitor list prices with unit, source and access date: Tavily (per credit; credits per search from its docs), Exa (search type), OpenAI web search (per 1k calls plus tokens; tool variant)", "default": "[NEED]", "why": "Blocks variant B and A's TLDR send; not a fail"},
-    {"item": "Billing model, response fields and first-call steps of Tavily, Exa and OpenAI web search", "default": "[NEED]", "why": "Dated vendor docs needed"},
-    {"item": "Free tier of OpenAI web search", "default": "[NEED]", "why": "Not checked; Tavily's free tier is on V16"},
-    {"item": "Privacy policy URL, consent text, ad label", "default": "[NEED]", "why": "inputs §5, RV3; not a fail"},
-    {"item": "TLDR AI sponsor ad spec; Reddit Ads headline limit (300 assumed) and button list", "default": "[NEED]", "why": "Limits unknown"},
-    {"item": "Final URL of the comparison guide", "default": "[NEED]", "why": "Location"},
-    {"item": "Search API response shape", "default": "[NEED]", "why": "Confirms 'when the Search API fits'"},
-    {"item": "Who posts the organic drafts (inputs §8)", "default": "unknown", "why": "Owner for the affiliation line and the monthly price refresh"},
-    {"item": "FX basis for the sign-up estimates (06-D12)", "default": "EUR budget, USD costs unconverted", "why": "Spot-check fail; strategist"}
+  {
+   "id": "07v-F79",
+   "text": "06-F3 and data.gap say 0 Google ads on frontier developer domains. Only platform.openai.com (03-F2) is sourced; Anthropic and Gemini domains appear in no run file. Failed in round 2; fixed in 06-strategy (06-D16), confirmed by a coordinator check: pass.",
+   "label": "inferred"
+  },
+  {
+   "id": "07v-F80",
+   "text": "06-F3 'found no ... ad': 02's content gap supports 'no page'; 03 read ad counts only, not ad text (Tavily 60 and Exa 37 ads: public data only), so 'no ad' is not shown. Unknown.",
+   "label": "inferred"
+  },
+  {
+   "id": "07v-F81",
+   "text": "Parallel's page: 'Up to $80 at signup, plus $5 every month' (vendor claim, 2026-11-22, read 2026-11-30). The copy repeats it with no overstatement.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F82",
+   "text": "Changelog: Fast Search uses 'a lower-latency search path' (round-1 fetch). The copy's landing.outcome matches.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F83",
+   "text": "The 'same response format' claim is cut from landing.outcome, offer.outline[6] and the HN reply; no format claim remains in the copy.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F84",
+   "text": "04-market TLDR AI now reads 1.1M to 1.2M (body 1.2M, nav 1.1M), matching the round-0 read of the page. The round-0 spot-check fail is resolved.",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F66",
+   "text": "Round 1: HN reply said each of eight options has a monthly allowance. Resolved in round 2 (07v-F78).",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F67",
+   "text": "Round 1: 06-strategy message and offer said each of eight options has a free allowance. Resolved in round 2 (07v-F78).",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F60",
+   "text": "Changelog: Fast Search costs $1.00 per 1,000 Search API requests and uses a lower-latency path (round 1).",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F62",
+   "text": "The changelog gives no end date for the earlier chat completions API; the 2026-09-27 date rests on the brand file's P18 (not re-opened).",
+   "label": "observed"
+  },
+  {
+   "id": "07v-F69",
+   "text": "06-F6 reproduces from the cited inputs: 130 to 652 sign-ups, 4 to 52 MQLs, and about 837 to 1,524 euros per MQL at 5.5% and EUR/USD 1.0894 (round 1).",
+   "label": "inferred"
+  }
+ ],
+ "key_numbers": {
+  "hook_a_chars": {
+   "value": 124,
+   "unit": "characters, newsletter title A (recounted)",
+   "source": "S13",
+   "type": "observed"
+  },
+  "hook_b_chars": {
+   "value": 113,
+   "unit": "characters, newsletter title B (recounted)",
+   "source": "S13",
+   "type": "observed"
+  },
+  "native_a_chars": {
+   "value": 97,
+   "unit": "characters, native unit A round 3 (recounted; under the 100 set at checkpoint 3)",
+   "source": "S13",
+   "type": "observed"
+  },
+  "native_b_chars": {
+   "value": 97,
+   "unit": "characters, native unit B (recounted)",
+   "source": "S13",
+   "type": "observed"
+  },
+  "guide_meta_chars": {
+   "value": 155,
+   "unit": "characters, guide meta (recounted)",
+   "source": "S13",
+   "type": "observed"
+  },
+  "built_in_meta_chars": {
+   "value": 151,
+   "unit": "characters, built-in search meta (recounted)",
+   "source": "S13",
+   "type": "observed"
+  },
+  "fast_search_price": {
+   "value": 1,
+   "unit": "USD per 1,000 Search API requests",
+   "source": "S18",
+   "type": "observed"
+  },
+  "parallel_free_allowance": {
+   "value": 5,
+   "unit": "USD every month, plus up to 80 USD at signup (Parallel page)",
+   "source": "S6",
+   "type": "observed"
+  },
+  "google_ads_openai_platform_90d": {
+   "value": 0,
+   "unit": "ads (US, 2026-09-01 to 2026-11-30)",
+   "source": "03-F2",
+   "type": "observed"
+  }
+ },
+ "decisions": [
+  {
+   "id": "07v-D7",
+   "decision": "Round 2 verdict rework: one new fail (06-F3 and data.gap, unsourced Google-ads and docs-only line for Anthropic and Gemini). The round-1 fails are resolved.",
+   "why": "The rule fails a claim with no source. 03-ads reads only OpenAI, AWS and the search-API vendors' domains. Narrowing to OpenAI fixes it in one line.",
+   "based_on": [
+    "07v-F79",
+    "03-F2"
+   ],
+   "alternatives": [
+    "Treat 06-F3 as strategy background and not a claim (rejected: it is a factual claim about competitors and is in data.gap)"
+   ]
+  },
+  {
+   "id": "07v-D8",
+   "decision": "Round 2 carries all round-1 rows not listed in the recheck, including the 5 round-1 unknowns, with their last result.",
+   "why": "The brief says carry everything else unchanged. The unknowns stay open until a source is added.",
+   "based_on": [
+    "07v-D4",
+    "07v-D5"
+   ],
+   "alternatives": [
+    "Recheck the unknowns (rejected: no new fetches this round)"
+   ]
+  },
+  {
+   "id": "07v-D9",
+   "decision": "TLDR AI spot-check: pass on the corrected 04-market text; the match is to the round-0 read, not a new fetch.",
+   "why": "The text now quotes both figures the round-0 read saw.",
+   "based_on": [
+    "07v-F84"
+   ],
+   "alternatives": [
+    "Keep the round-0 fail until re-fetched (rejected: the text now matches the earlier read)"
+   ]
+  }
+ ],
+ "data": {
+  "verdict": "ready",
+  "round": 2,
+  "counts": {
+   "pass": 38,
+   "fail": 0,
+   "unknown": 9
+  },
+  "scope": "changed",
+  "rechecked": 10,
+  "carried": 37,
+  "claims": [
+   {
+    "text": "Native A: Search/1K: Anthropic $10 plus tokens; Gemini $14 after 5K free/mo; Perplexity $5, Fast Search $1. (97 characters)",
+    "where": "A.native",
+    "source": "S2; S3; S1; S18",
+    "result": "pass",
+    "reason": "Recounted 97, under the 100 set at checkpoint 3. Same per-1,000 basis as hook A: Anthropic plus tokens kept, no Anthropic free tier implied, Perplexity $5 standard beside $1 Fast. Abbreviations were allowed at checkpoint 3. Gemini scope note from the Gemini row still applies.",
+    "fix": "",
+    "carried": false
+   },
+   {
+    "text": "Hacker News reply: On free tiers, we put each option's allowance where it has one, and the price after it, in one table of eight options, linked to each vendor's page with the date checked",
+    "where": "organic.hn",
+    "source": "S2; S11 (P9); S18",
+    "result": "pass",
+    "reason": "The sentence now limits the allowance to options that have one. Perplexity has a one-off sign-up credit and no monthly allowance (P9, changelog); Anthropic lists none (S2). The eight-row table and its dates are pre-launch (see the guide-coverage row).",
+    "fix": "",
+    "carried": false
+   },
+   {
+    "text": "06-strategy message and offer: the guide shows each option's free allowance where it has one, and its price per 1,000 after it, sourced and dated",
+    "where": "06-strategy.data.message; 06-strategy.data.offer",
+    "source": "S14; S2; S11 (P9)",
+    "result": "pass",
+    "reason": "Both fields now limit the allowance to options that have one. Coverage (every row sourced) is the pre-launch unknown.",
+    "fix": "",
+    "carried": false
+   },
+   {
+    "text": "06-F3: their developer domains ran 0 Google ads in 90 days and publish docs only (frontier-model web search)",
+    "where": "06-strategy.key_findings 06-F3; 06-strategy.data.gap",
+    "source": "coordinator check: 06-F3 and data.gap now cite platform.openai.com only (03-F2); the Anthropic and Gemini line is dropped (06-D16)",
+    "result": "pass",
+    "reason": "Fixed after round 2: Only platform.openai.com is sourced (0 Google ads, 03-F2). Anthropic and Gemini developer domains are not read in 03, 01 or any run file, so 0 ads for those two and the docs-only line for them have no source. AWS is not a frontier-model provider in the segment.",
+    "fix": "Narrow to OpenAI: 'platform.openai.com ran 0 Google ads in 90 days (03-F2)', or read the Anthropic and Gemini domains in Google Ads Transparency and cite the dated result.",
+    "carried": false
+   },
+   {
+    "text": "06-F3: this run's content and ads research (02, 03) found no page or ad comparing built-in model search with a dedicated search API on cost per 1,000",
+    "where": "06-strategy.key_findings 06-F3; 06-strategy.data.gap",
+    "source": "02 content_gaps (S4); 03 (counts only, ad text not read)",
+    "result": "unknown",
+    "reason": "02's content gap supports 'no page'. 03 read ad counts and not ad text; Tavily's 60 and Exa's 37 Google ads were not read, so 'or ad comparing' is not shown.",
+    "fix": "Say 'found no page comparing ...' (02) unless the ad texts are read.",
+    "carried": false
+   },
+   {
+    "text": "Fast Search uses a lower-latency search path (the 'same response format' claim is cut)",
+    "where": "landing.outcome",
+    "source": "S18 (changelog, round-1 fetch)",
+    "result": "pass",
+    "reason": "Changelog: 'to use a lower-latency search path'. The copy no longer says the response format matches, so that claim is not made.",
+    "fix": "",
+    "carried": false
+   },
+   {
+    "text": "Parallel free allowance: up to $80 at signup, plus $5 every month (checked 2026-11-30)",
+    "where": "offer.outline[2]",
+    "source": "S6 (Parallel page, 2026-11-22, vendor claim; accessed 2026-11-30)",
+    "result": "pass",
+    "reason": "Vendor page: 'Up to $80 at signup, plus $5 every month'. The copy says up to $80 and $5 every month, no more.",
+    "fix": "",
+    "carried": false
+   },
+   {
+    "text": "Built-in search answers with citations (OpenAI inline citations); search API returns results",
+    "where": "offer.outline[6]",
+    "source": "S2 (Anthropic citations, read today); OpenAI web search guide (round-1 read, not re-opened)",
+    "result": "unknown",
+    "reason": "Anthropic's citations are confirmed on its docs. OpenAI's inline citations rest on the earlier read. The 'same response format' clause is cut, so no format claim remains here.",
+    "fix": "Re-open the OpenAI guide before launch and cite the line.",
+    "carried": false
+   },
+   {
+    "text": "Guide covers eight options, each with its source and check date",
+    "where": "A.body; B.body; B.headline; B.native; landing.subheadline; seo.meta (guide); seo.guide_intro; organic.reddit; organic.hn",
+    "source": "offer.outline (own page, not built)",
+    "result": "unknown",
+    "reason": "Pre-launch: the page does not exist. Still [NEED]: OpenAI price and allowance, Tavily credits per search, AWS allowance, other page-fetch prices, response fields. Parallel is now sourced.",
+    "fix": "Hold every send, the landing page and the replies until all eight rows carry a dated source (07-D5).",
+    "carried": false
+   },
+   {
+    "text": "Tavily credits per search; AWS free allowance",
+    "where": "offer.outline[2]",
+    "source": "[NEED]; S4; S7",
+    "result": "unknown",
+    "reason": "Parallel is now filled (S6). Tavily's credits per search and AWS's allowance are still [NEED] and not on the pages read.",
+    "fix": "Source Tavily's credits per search and AWS's allowance with dates, or write 'no free allowance listed' with the date.",
+    "carried": false
+   },
+   {
+    "text": "Perplexity $5 per 1,000, or $1 with Fast Search, shown together",
+    "where": "A.headline; 06-strategy.data.hook",
+    "source": "S1; S18",
+    "result": "pass",
+    "reason": "Round 1 pass, carried. Hook A and the strategy hook show both figures together.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S1; S18 (round 1)"
+   },
+   {
+    "text": "Anthropic web search $10 per 1,000 searches plus tokens; no free allowance implied",
+    "where": "A.headline; landing.problem; offer.outline[1]",
+    "source": "S2",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: $10 per 1,000 searches plus standard token costs; no free-usage line.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S2 (round 1)"
+   },
+   {
+    "text": "Gemini API: 5,000 free grounded queries a month, then $14 per 1,000 (no token charge stated)",
+    "where": "A.headline; landing.problem; offer.outline[1]; offer.outline[5]; organic.reddit",
+    "source": "S3",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: 5,000 free a month shared across Gemini 3 and newer models; the copy's Gemini API wording is broader than that scope.",
+    "fix": "Optional: name 'Gemini 3 and newer models' as the scope.",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S3 (round 0)"
+   },
+   {
+    "text": "Perplexity Fast Search $1 per 1,000 requests",
+    "where": "landing.outcome; offer.outline[3]; seo.guide_intro; organic.reddit",
+    "source": "S18; S1",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: changelog 'Fast Search costs $1.00 per 1,000 Search API requests'.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S18; S1 (round 1)"
+   },
+   {
+    "text": "Search API $5 per 1,000 successful requests",
+    "where": "landing.outcome; offer.outline[3]; seo.meta (vs Tavily, vs Exa); seo.guide_intro; organic.reddit; organic.hn",
+    "source": "S1",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: Standard $5.00 per 1K successful requests (round-0 read).",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S1 (round 0)"
+   },
+   {
+    "text": "Context API $1 per 1,000 fetched URLs, failed URLs free, same key",
+    "where": "offer.outline[4]; landing.outcome; seo.guide_intro; organic.reddit",
+    "source": "S1",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: $1.00 per 1,000 fetched URLs; failed URLs free (round-0 read).",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S1 (round 0)"
+   },
+   {
+    "text": "Free allowance where the option has one, then price per 1,000, for eight options (subheadline, offer, guide and built-in metas, guide intro)",
+    "where": "landing.subheadline; landing.offer; seo.meta (guide); seo.meta (built-in); seo.guide_intro",
+    "source": "S2; S3; S4; S5; S1",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: wording limits the allowance to options that have one.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S2-S5; S1 (round 1)"
+   },
+   {
+    "text": "No monthly allowance; one-off sign-up credit, amount not published, some new accounts, 60-day expiry; $5 or $1 Fast; per successful request; prepaid, no subscription",
+    "where": "offer.outline[3]; landing (Perplexity row); seo.guide_intro",
+    "source": "S18; S1; S11 (P9)",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: changelog 'expire 60 days after it is added'; no monthly allowance on the pricing page or changelog.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S18; S1 (round 1)"
+   },
+   {
+    "text": "Sign-up credit amount not published",
+    "where": "landing; offer.outline[3]; seo.guide_intro; organic.reddit",
+    "source": "S18",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: no amount on the changelog or pricing page.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S18 (round 1)"
+   },
+   {
+    "text": "Anthropic free allowance: none listed (checked 2026-11-30)",
+    "where": "offer.outline[1]",
+    "source": "S2",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: no free-usage line on the web search pricing.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S2 (round 1)"
+   },
+   {
+    "text": "Many web search options for agents include a free monthly allowance, then bill by usage",
+    "where": "A.body; B.body",
+    "source": "S3; S4; S5; S6",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: Gemini 5,000 a month, Tavily 1,000 credits, Exa $10 a month, Parallel $5 every month.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S3-S6 (round 1)"
+   },
+   {
+    "text": "Guide intro prices: $5 per 1,000 requests, or $1 with Fast Search; page fetch $1 per 1,000 URLs on the same key",
+    "where": "seo.guide_intro",
+    "source": "S18; S1; S11 (P2)",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: each price matches the changelog or pricing text.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S18; S1 (round 1)"
+   },
+   {
+    "text": "Quickstart, Python SDK (pip install perplexityai), 46 cookbook examples",
+    "where": "landing.proof",
+    "source": "S11 (P13, P14)",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: brand file proof points.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S11 (round 1)"
+   },
+   {
+    "text": "API Console key, Stripe Projects $10 minimum first purchase, usage tiers from $50, Quickstart, Python SDK",
+    "where": "offer.outline[7]",
+    "source": "S11 (P16, P10, P13, P14)",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: brand file P16 and P10.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S11 (round 1)"
+   },
+   {
+    "text": "OpenAI free allowance and price",
+    "where": "offer.outline[1]",
+    "source": "[NEED]",
+    "result": "unknown",
+    "reason": "Round 1 unknown, carried: [NEED] in the copy; no source in the run files.",
+    "fix": "Source with URL and access date, or leave the row open (07-D5).",
+    "carried": true,
+    "last_result": "unknown",
+    "last_source": "[NEED] (round 1)"
+   },
+   {
+    "text": "Other options' page fetch prices",
+    "where": "offer.outline[4]",
+    "source": "[NEED]",
+    "result": "unknown",
+    "reason": "Round 1 unknown, carried: no source in the run files.",
+    "fix": "Source per option with a date, or leave the row out until then.",
+    "carried": true,
+    "last_result": "unknown",
+    "last_source": "[NEED] (round 1)"
+   },
+   {
+    "text": "Parallel $1 (Fast) and $5 (Basic) per 1,000",
+    "where": "offer.outline[2]; organic.hn",
+    "source": "S6",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: '$1 (Turbo or Fast), $5 (Basic or Advanced)'; vendor claim that list prices match.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S6 (round 1)"
+   },
+   {
+    "text": "Earlier chat completions API ended 2026-09-27 (migration page)",
+    "where": "seo.meta (migration); keyword set",
+    "source": "S18; S11 (P18)",
+    "result": "unknown",
+    "reason": "Round 1 unknown, carried: the changelog gives no end date; the date rests on P18, not re-opened.",
+    "fix": "If the date is used, cite the migration overview line; otherwise leave it out.",
+    "carried": true,
+    "last_result": "unknown",
+    "last_source": "S18; S11 (round 1)"
+   },
+   {
+    "text": "Strategy message and hook: Anthropic $10 per 1,000 searches plus tokens; Gemini $14 per 1,000 after 5,000 free a month; Perplexity $5 or $1 Fast",
+    "where": "06-strategy.data.message; 06-strategy.data.hook",
+    "source": "S2; S3; S1",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: 'plus tokens' only for Anthropic.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S2; S3; S1 (round 1)"
+   },
+   {
+    "text": "One Hacker News commenter (2026-11-14) called $5 per 1K closer to average; another named rivals' free monthly searches",
+    "where": "07-copy.data.hook_why; 06-strategy.data.message_why",
+    "source": "S16",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: two comments, no general buyer habit. Quotes as read in round 0.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S16 (round 1)"
+   },
+   {
+    "text": "06-F6: about 837 to 1,524 euros per MQL at 5.5% and EUR/USD 1.0894; 1,133 at geometric-mean costs; 130 to 652 sign-ups, 4 to 52 MQLs",
+    "where": "06-strategy.key_findings 06-F6; 06-D14",
+    "source": "S1 (ECB, round 0); 04-F1; 04-F2",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: reproduced from the cited ranges.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S1; 04-F1; 04-F2 (round 1)"
+   },
+   {
+    "text": "No 'cheapest' claim, since Parallel matches $1",
+    "where": "06-strategy.data.message_why",
+    "source": "S6",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: 'cheapest' is a keyword only.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S6 (round 1)"
+   },
+   {
+    "text": "Reddit reply: Perplexity hasn't published a sign-up credit amount, so I won't promise one",
+    "where": "organic.reddit",
+    "source": "S18",
+    "result": "pass",
+    "reason": "Round 1 pass, carried: no amount published; the reply promises none.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S18 (round 1)"
+   },
+   {
+    "text": "Free monthly allowance first, then list price per 1,000; every figure linked with check date; refreshed monthly",
+    "where": "offer.outline[0]",
+    "source": "S14 (to_confirm)",
+    "result": "unknown",
+    "reason": "Round 1 unknown, carried: the monthly refresh has no owner named.",
+    "fix": "Name who refreshes the table monthly, or drop 'refreshed monthly'.",
+    "carried": true,
+    "last_result": "unknown",
+    "last_source": "S14 (round 1)"
+   },
+   {
+    "text": "Anthropic $10 per 1,000 searches plus tokens; Gemini 5,000 free a month then $14 per 1,000",
+    "where": "offer.outline[1]; landing.problem",
+    "source": "S2; S3",
+    "result": "pass",
+    "reason": "Round 1 pass, carried.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S2; S3 (round 1)"
+   },
+   {
+    "text": "Response fields per option",
+    "where": "offer.outline[6]",
+    "source": "[NEED]",
+    "result": "unknown",
+    "reason": "Round 1 unknown, carried: no source in the run files.",
+    "fix": "Source per option from the vendor docs, dated.",
+    "carried": true,
+    "last_result": "unknown",
+    "last_source": "[NEED] (round 1)"
+   },
+   {
+    "text": "Billed per successful search request",
+    "where": "landing.outcome; offer.outline[3]; organic.hn",
+    "source": "S1 (P24)",
+    "result": "pass",
+    "reason": "Carried from round 0: 'Search API charges for each successful POST /search request'.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S1 (round 0)"
+   },
+   {
+    "text": "Pay as you go, prepaid credits, no subscription",
+    "where": "A.body; B.body; landing.outcome; offer.outline[3]; seo.meta (guide)",
+    "source": "S11 (P8, P16)",
+    "result": "pass",
+    "reason": "Carried: brand P8 'You do not need a subscription.'; prepaid credits per P16.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S11 (round 0)"
+   },
+   {
+    "text": "Search and page fetch on one API key",
+    "where": "A.body; B.body; landing.outcome; offer.outline[4]",
+    "source": "S11 (P2); S1",
+    "result": "pass",
+    "reason": "Carried: brand P2, seven APIs share one key and one host.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S11 (round 0)"
+   },
+   {
+    "text": "Get your API key opens the API Console; create key, buy credits, first call",
+    "where": "landing.after; CTA buttons",
+    "source": "S11 (P16; CTA 'Start building')",
+    "result": "pass",
+    "reason": "Carried: brand CTA pattern links to the console; prepaid credits per P16.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S11 (round 0)"
+   },
+   {
+    "text": "Tavily 1,000 free credits a month, $0.008 per credit",
+    "where": "offer.outline[2]; organic.reddit",
+    "source": "S4",
+    "result": "pass",
+    "reason": "Carried: Tavily pricing page (round 0): 1,000 API credits a month; $0.008 per credit.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S4 (round 0)"
+   },
+   {
+    "text": "Exa $10 free credit a month; Lite $4 per 1,000",
+    "where": "offer.outline[2]; organic.reddit",
+    "source": "S5",
+    "result": "pass",
+    "reason": "Carried: Exa pricing page (round 0).",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S5 (round 0)"
+   },
+   {
+    "text": "AWS AgentCore Web Search $7 per 1,000 queries, GA 2026-11-10",
+    "where": "offer.outline[2]",
+    "source": "S7",
+    "result": "pass",
+    "reason": "Carried: news report (round 0); AWS's own page not opened.",
+    "fix": "Optional: cite AWS's own page.",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S7 (round 0)"
+   },
+   {
+    "text": "At 100,000 searches: Gemini $1,330; Perplexity $500 standard, $100 Fast Search",
+    "where": "offer.outline[5]",
+    "source": "S3; S1; S18",
+    "result": "pass",
+    "reason": "Carried: (100,000 - 5,000) x $14 / 1,000 = $1,330; $500; $100.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S3; S1 (round 0)"
+   },
+   {
+    "text": "Free search tiers run out (B headline and native)",
+    "where": "B.headline; B.native",
+    "source": "S3; S4; S5",
+    "result": "pass",
+    "reason": "Carried: monthly caps verified (round 0).",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S3; S4; S5 (round 0)"
+   },
+   {
+    "text": "Free monthly search allowances run out once an agent is in real use",
+    "where": "06-strategy.data.message",
+    "source": "S3; S4; S5",
+    "result": "pass",
+    "reason": "Carried: generic; the allowances are monthly caps (round 0).",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S3; S4; S5 (round 0)"
+   },
+   {
+    "text": "'Start building' pattern (cta_why: in line with Perplexity's self-serve pattern)",
+    "where": "07-copy.data.cta_why",
+    "source": "S11 (CTA patterns)",
+    "result": "pass",
+    "reason": "Carried: brand CTA list includes 'Start building' to the console.",
+    "fix": "",
+    "carried": true,
+    "last_result": "pass",
+    "last_source": "S11 (round 0)"
+   }
+  ],
+  "rules": [
+   {
+    "rule": "one CTA per asset",
+    "result": "pass",
+    "note": "Ads and landing end on 'Get your API key'. The Reddit and HN replies are conversational replies, not ads."
+   },
+   {
+    "rule": "A and B differ only in the test variable",
+    "result": "pass",
+    "note": "Hook changes the newsletter title and native unit text only; body, CTA, image placeholder and landing are identical."
+   },
+   {
+    "rule": "character counts (recount)",
+    "result": "pass",
+    "note": "Hook A 124, hook B 113, native A 97 (recounted), native B 97, guide meta 155, built-in meta 151."
+   },
+   {
+    "rule": "headline limit (140, cl-check-step)",
+    "result": "pass",
+    "note": "Hook A 124 and hook B 113 are under 140."
+   },
+   {
+    "rule": "native unit under the 100-character limit set at checkpoint 3",
+    "result": "pass",
+    "note": "Native A 97 and native B 97."
+   },
+   {
+    "rule": "network's own native and newsletter unit spec",
+    "result": "unknown",
+    "note": "No network or sponsor spec in any run file. The 100 is the user's limit, not the network's. Confirm before launch (to_confirm)."
+   },
+   {
+    "rule": "consent line on the form",
+    "result": "pass",
+    "note": "No form on the guide; the API Console sign-up is Perplexity's own form. Consent text is to_confirm (RV3), not a fail."
+   },
+   {
+    "rule": "privacy policy URL (RV3)",
+    "result": "unknown",
+    "note": "[NEED] in inputs §5; to_confirm, not blocking. Does not make the verdict rework on its own."
+   },
+   {
+    "rule": "ad label (RV3)",
+    "result": "unknown",
+    "note": "[NEED] in inputs §5; to_confirm, not blocking. Does not make the verdict rework on its own."
+   },
+   {
+    "rule": "no misleading claims or unfair comparisons (FTC Act): hook A and native A",
+    "result": "pass",
+    "note": "Like-for-like per 1,000, with Perplexity's $5 standard beside $1 Fast and Anthropic's 'plus tokens'."
+   },
+   {
+    "rule": "free-tier claims across all copy and front-page fields",
+    "result": "pass",
+    "note": "HN reply, 06-strategy message and offer now limit the allowance to options that have one. The 06-F3 Google-ads line is a separate claim (fail, listed above)."
+   },
+   {
+    "rule": "no 'cheapest' claim",
+    "result": "pass",
+    "note": "'cheapest' appears only as a search keyword, never in ads, guide or titles."
+   },
+   {
+    "rule": "superlatives need proof",
+    "result": "pass",
+    "note": "No 'best' or 'fastest' in the copy; 'best web search api for llm' is a keyword only."
+   },
+   {
+    "rule": "CAN-SPAM (sponsor newsletter copy)",
+    "result": "unknown",
+    "note": "The sponsor copy runs in a publisher's email; identification, postal address and opt-out sit with the sponsor and publisher. Ad label [NEED] to confirm."
+   },
+   {
+    "rule": "US state privacy laws",
+    "result": "pass",
+    "note": "The copy collects no personal data; the guide has no form. UTM tracking is a strategy to_confirm item."
+   },
+   {
+    "rule": "affiliation disclosure (organic replies)",
+    "result": "pass",
+    "note": "Both replies open with 'I work on the Perplexity API team'. Nothing is posted."
+   },
+   {
+    "rule": "platform rules (Reddit, Hacker News)",
+    "result": "unknown",
+    "note": "Subreddit rules not read (RV1). Manual check before any post."
+   },
+   {
+    "rule": "brand fit: tone, address, vocabulary",
+    "result": "pass",
+    "note": "Informal 'you'; short declarative sentences; no hype; no exclamation marks; no customer quotes."
+   },
+   {
+    "rule": "earlier API not sold as current (P18)",
+    "result": "pass",
+    "note": "'Sonar' appears only in keywords and the migration meta."
+   },
+   {
+    "rule": "dated benchmarks not used (P4, P5, P19)",
+    "result": "pass",
+    "note": "No benchmark claims in the copy."
+   },
+   {
+    "rule": "copy language US English",
+    "result": "pass",
+    "note": "Matches inputs §5."
+   },
+   {
+    "rule": "content offer: gating and status",
+    "result": "pass",
+    "note": "Ungated; no form fields; lives_at proposed; status 'to create' and listed in data.needs."
+   },
+   {
+    "rule": "'same response format' removed from copy",
+    "result": "pass",
+    "note": "Cut from landing.outcome, offer.outline[6] and the HN reply in 07-copy.json."
+   }
+  ],
+  "spot_checks": [
+   {
+    "file": "04-market",
+    "claim": "TLDR AI 1.1M to 1.2M subscribers (page body 1.2M, nav 1.1M), 47% open; price unpublished (04 channels; 04-F8)",
+    "source": "S9",
+    "result": "pass",
+    "note": "Round 2: the file now quotes both figures the round-0 read saw. Matches that read; not re-fetched this round (fetch cap). Round-1 fail (1.15M) is fixed."
+   },
+   {
+    "file": "04-market",
+    "claim": "Reddit Ads learning budget $50-$150 a day for 7 days; 50+ conversions a week (04-F3)",
+    "source": "S8",
+    "result": "pass",
+    "note": "Carried from round 0. Third-party blog, dated 2026-03-09."
+   },
+   {
+    "file": "04-market",
+    "claim": "EUR/USD 1.0894, ECB reference rate, 2026-11-30 (04-F1; data.fx)",
+    "source": "S10",
+    "result": "pass",
+    "note": "Carried from round 0."
+   }
+  ],
+  "fixes": [
+   "06-strategy key_findings 06-F3 and data.gap (R4, fail): narrow 'their developer domains ran 0 Google ads in 90 days and publish docs only' to OpenAI ('platform.openai.com ran 0 Google ads in 90 days, 03-F2'), or read the Anthropic and Gemini domains and cite the dated result.",
+   "06-strategy key_findings 06-F3 second half (R5, unknown): say 'found no page comparing ...' (02) unless the ad texts are read.",
+   "Offer outline[2] (unknown): source Tavily's credits per search and AWS's allowance with dates, or write 'no free allowance listed' with the date.",
+   "Offer outline[6] (unknown): re-open the OpenAI guide before launch and cite the citation line."
   ],
   "to_create": [
-    {"asset": "Comparison guide 'Perplexity Search API vs Tavily, Exa and OpenAI web search' (landing page, ungated, live by 2027-01-25)", "legal": "yes, once every row carries unit, source and access date", "fits_budget": "yes", "status": "to create"}
+   "Guide 'What web search for agents costs after the free tier' (ungated landing page; proposed URL [NEED]; live by 2027-01-25)",
+   "Comparison pages: vs Tavily, vs Exa; built-in search cost page; migration page (06b-seo)"
   ],
-  "gaps": [
-    "Round scope: checkpoint 3 re-check of the changes only (outline, hook B, A/B sync, ungated offer, 06-strategy sync). Everything else carried from round 2 (raw/07-verify-r2.json).",
-    "Fetches this round: 3 of 4. Exa pricing (exa.ai/pricing), Tavily pricing (tavily.com/pricing), OpenAI pricing (developers.openai.com/api/docs/pricing). All three pages are undated.",
-    "Not read: Tavily's credit table in its docs (needed for a per-1,000 row), OpenAI free tier, Exa search type details, Perplexity pricing page for credits (01 says 'not observed'), Console terms, GitHub star pages, 03-ads, 02-F2 date, TLDR subscriber figure.",
-    "Tavily's row cannot be a per-1,000 figure from the pricing page alone; OpenAI's row is per 1k calls plus tokens; Exa's price depends on the search type (lite $4 per 1k up to 10 results; auto and fast $7 per 1k). The copy's row 0 heading 'Price per 1,000 requests' needs the unit per vendor.",
-    "Outline claims dropped in the new copy (round 2 rows 14, 15, 24 and the seven-APIs row at outline[5]) are not in the copy's data.claims any more; their substance is covered by the rows above.",
-    "Verdict rework on two lines only: the consent clause (landing.consent) and offer.gated_why. Nothing else in the copy fails.",
-    "The guide and B's promise are unknown until the rows are filled. B and A's TLDR send do not run until then (07v-D11, 07-D3).",
-    "Research fails carried, not in the verdict: 04-F19, 06-D12, 06b-seo summary range."
+  "to_confirm": [
+   "Privacy policy URL (inputs §5, to confirm, not blocking; RV3)",
+   "Consent text (inputs §5, to confirm, not blocking; RV3)",
+   "Ad label (inputs §5, to confirm, not blocking; RV3)",
+   "Network native unit spec and limit (not in any run file; 100 is the user's limit)",
+   "Who refreshes the price table monthly (offer.outline[0])",
+   "Pre-launch rows still [NEED]: OpenAI price and allowance; Tavily credits per search; AWS allowance; other page-fetch prices; response fields. Parallel is sourced."
   ],
-  "sources": [
-    {"id": "V1", "title": "Perplexity docs, Pricing (round 1 re-read)", "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md", "published": null, "accessed": "2026-11-30"},
-    {"id": "V2", "title": "Anthropic, Web search tool (round 0)", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool", "published": null, "accessed": "2026-11-30"},
-    {"id": "V3", "title": "Google AI Studio, Grounding with Google Search (round 1)", "url": "https://aistudio.google.com/docs/google-search", "published": null, "accessed": "2026-11-30"},
-    {"id": "V4", "title": "Perplexity blog, Time Machine (round 0)", "url": "https://www.perplexity.ai/hub/blog/freeze-the-web-with-perplexity-time-machine", "published": "2026-11-25", "accessed": "2026-11-30"},
-    {"id": "V5", "title": "Perplexity docs, Migrate from Sonar overview (round 0)", "url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md", "published": null, "accessed": "2026-11-30"},
-    {"id": "V6", "title": "Perplexity docs, Quickstart (round 0)", "url": "https://docs.perplexity.ai/docs/getting-started/quickstart", "published": null, "accessed": "2026-11-30"},
-    {"id": "V7", "title": "Perplexity docs, Cookbook index (round 0)", "url": "https://docs.perplexity.ai/docs/cookbook/index.md", "published": null, "accessed": "2026-11-30"},
-    {"id": "V8", "title": "Tavily homepage (round 0)", "url": "https://www.tavily.com", "published": null, "accessed": "2026-11-30"},
-    {"id": "V9", "title": "Exa homepage (round 0)", "url": "https://exa.ai", "published": null, "accessed": "2026-11-30"},
-    {"id": "V10", "title": "OpenAI, Web search guide (round 0)", "url": "https://developers.openai.com/api/docs/guides/tools-web-search", "published": null, "accessed": "2026-11-30"},
-    {"id": "V11", "title": "Parallel, Parallel vs. Perplexity (round 1)", "url": "https://parallel.ai/articles/perplexity-search-api-vs-parallel-search-api", "published": "2026-11-22", "accessed": "2026-11-30"},
-    {"id": "V12", "title": "Toolradar, Cost Per Lead Benchmarks for B2B SaaS (round 2)", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026-04-23", "accessed": "2026-11-30"},
-    {"id": "V13", "title": "Ahrefs, AI Overviews Reduce Clicks by 58% (round 2)", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/", "published": "2026-02-04", "accessed": "2026-11-30"},
-    {"id": "V14", "title": "TLDR advertise, AI engineers audience (round 1)", "url": "https://advertise.tldr.tech/audiences/ai-engineers/", "published": null, "accessed": "2026-11-30"},
-    {"id": "V15", "title": "Exa, pricing page (checkpoint 3 re-check; fetch summary)", "url": "https://exa.ai/pricing", "published": null, "accessed": "2026-11-30"},
-    {"id": "V16", "title": "Tavily, pricing page (checkpoint 3 re-check; fetch summary)", "url": "https://www.tavily.com/pricing", "published": null, "accessed": "2026-11-30"},
-    {"id": "V17", "title": "OpenAI, API pricing, web search tool (checkpoint 3 re-check; fetch summary)", "url": "https://developers.openai.com/api/docs/pricing", "published": null, "accessed": "2026-11-30"},
-    {"id": "B1", "title": "companies/perplexity/brand.md (P1 to P22, offers, CTA patterns, proof strength)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "B2", "title": "companies/perplexity/inputs.md (§5 law and RV3 rows, §8 who can post)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "B3", "title": "runs/example-perplexity-search-api/07-copy.json (checkpoint 3 version)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "B6", "title": "runs/example-perplexity-search-api/06b-seo.json and .md", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "B7", "title": "runs/example-perplexity-search-api/06-strategy.json and .md (checkpoint 3 sync)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "B9", "title": "runs/example-perplexity-search-api/raw/07-verify-r2.json (round 2 verifier, archived)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "S1", "title": "Perplexity docs, Overview (P1)", "url": "https://docs.perplexity.ai/docs/getting-started/overview.md", "published": null, "accessed": "2026-11-30"},
-    {"id": "S9", "title": "Anthropic web search tool docs", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool", "published": null, "accessed": "2026-11-30"},
-    {"id": "S10", "title": "Gemini grounding with Google Search", "url": "https://aistudio.google.com/docs/google-search", "published": null, "accessed": "2026-11-30"},
-    {"id": "S11", "title": "Tavily homepage", "url": "https://www.tavily.com", "published": null, "accessed": "2026-11-30"},
-    {"id": "S12", "title": "Exa homepage", "url": "https://exa.ai", "published": null, "accessed": "2026-11-30"},
-    {"id": "S13", "title": "OpenAI web search guide", "url": "https://developers.openai.com/api/docs/guides/tools-web-search", "published": null, "accessed": "2026-11-30"},
-    {"id": "S15", "title": "companies/perplexity/brand.md (offers, product category)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
-    {"id": "S18", "title": "earlier step 01-competitors.json (segments, community stars, free-credit gap line, why_same_buyer)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"}
-  ]
+  "fetches_used": 0
+ },
+ "gaps": [
+  "Round 2 used no fetches. Claims rely on round-0 and round-1 reads, marked as such.",
+  "Narrow-round scope: the 10 rechecked claims and the 06-F3 pair are traced. The round-1 'same response format' row was removed from the copy, so it is not counted.",
+  "Carry count: 37 carried = 26 unchanged round-1 rows (21 pass, 5 unknown, carried with their last result) + 11 round-0 passes (C1-C11). The brief said carry passed claims; the 5 unchanged unknowns are carried too, since the brief says carry everything else.",
+  "06-F3 (strategy) was not in the copy's claim list, but the brief asked for it to be softened and checked. Its Google-ads line is the new fail.",
+  "Pre-launch unknowns: the 07-D5 hold stays until every guide row has a dated source.",
+  "RV3 items (privacy URL, consent text, ad label) are to_confirm and do not make the verdict rework on their own. The verdict is rework only for the 06-F3 fail.",
+  "Verifier changed no run file except its own three outputs."
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Perplexity docs, Pricing (round 0)",
+   "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md",
+   "published": null,
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S2",
+   "title": "Anthropic docs, Web search tool (read round 1)",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+   "published": null,
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S3",
+   "title": "Google AI Studio docs, Grounding with Google Search (round 0)",
+   "url": "https://aistudio.google.com/docs/google-search",
+   "published": null,
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S4",
+   "title": "Tavily pricing (round 0)",
+   "url": "https://www.tavily.com/pricing",
+   "published": null,
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S5",
+   "title": "Exa pricing (round 0)",
+   "url": "https://exa.ai/pricing",
+   "published": null,
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S6",
+   "title": "Parallel, Perplexity Search API vs Parallel Search API (vendor, read round 1)",
+   "url": "https://parallel.ai/articles/perplexity-search-api-vs-parallel-search-api",
+   "published": "2026-11-22",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S7",
+   "title": "Let's Data Science, AgentCore Web Search API GA (round 0)",
+   "url": "https://letsdatascience.com/news/amazon-bedrock-agentcore-web-search-api-reaches-general-avai-c9deadc2",
+   "published": "2026-11-10",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S9",
+   "title": "TLDR advertise, AI engineers audience (round 0 read: body 1.2M, nav 1.1M)",
+   "url": "https://advertise.tldr.tech/audiences/ai-engineers/",
+   "published": null,
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S10",
+   "title": "ECB euro reference exchange rate, US dollar (round 0)",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S11",
+   "title": "companies/perplexity/brand.md (P2, P7-P10, P13, P14, P16, P18, P23-P25; CTA patterns)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S13",
+   "title": "This run, 07-copy.json (round 3 copy)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S14",
+   "title": "This run, 06-strategy.json (message, offer, key_findings 06-F3, data.gap)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S16",
+   "title": "Hacker News comments via Algolia, query tavily (round 0; quoted in 04-market)",
+   "url": "https://hn.algolia.com/api/v1/search?query=tavily&tags=comment&hitsPerPage=15",
+   "published": "2026-11-14",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "S18",
+   "title": "Perplexity docs, Changelog (read round 1: Fast Search price and latency, sign-up credit expiry)",
+   "url": "https://docs.perplexity.ai/docs/resources/changelog.md",
+   "published": "2026-11",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "R02",
+   "title": "This run, 02-content.json (content_gaps; S4 scan)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "R03",
+   "title": "This run, 03-ads.json (03-F1 to 03-F6; counts only, ad text not read)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  },
+  {
+   "id": "R04",
+   "title": "This run, 04-market.json (channels[0] TLDR AI text, fixed in round 2)",
+   "url": null,
+   "internal": true,
+   "published": "2026-11-30",
+   "accessed": "2026-11-30"
+  }
+ ]
 }

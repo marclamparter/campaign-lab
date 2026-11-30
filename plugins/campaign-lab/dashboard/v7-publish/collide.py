@@ -75,7 +75,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       Array.prototype.forEach.call(rg.getClientRects(), function (r) {
         var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
         if (b.r - b.l > 1 && b.b - b.t > 1) {
-          out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40) });
+          out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40), svg: el.closest('svg') ? (el.closest('text') || el) : null });  // V52: the chart label (one SVG <text>, its tspans included)
           // V13: part of the text shows and part is cut off, with no "…": clipped (scrolled-away text is not)
           var cutX = Math.max(0, c.l - r.left) + Math.max(0, r.right - c.r), cutY = Math.max(0, c.t - r.top) + Math.max(0, r.bottom - c.b);
           var scrolled = c.scrollT != null && (r.top < c.scrollT || r.bottom > c.scrollB);
@@ -87,6 +87,9 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       var v = el.tagName === 'SELECT' ? (el.selectedOptions[0] || {}).text : el.value;
       if (!v || !v.trim() || el.type === 'hidden' || el.type === 'checkbox' || (skip && el.closest(skip)) || !shown(el)) return;
       var c = clip(el.parentElement || el), r = el.getBoundingClientRect(); id++;
+      var fb = el.parentElement.getBoundingClientRect(), fs = win.getComputedStyle(el.parentElement);  // V51: a field (and a select's arrow) stays inside its box
+      var out_ = Math.max(fb.left + parseFloat(fs.borderLeftWidth) - r.left, r.right - fb.right + parseFloat(fs.borderRightWidth));
+      if (out_ > 0.5) cuts.push(v.trim().slice(0, 40) + ' (field ' + (el.name || el.id) + ' ' + Math.round(out_) + 'px outside its box)');
       var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
       if (b.r - b.l > 1 && b.b - b.t > 1) out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: v.trim().slice(0, 40) });
     });
@@ -127,9 +130,24 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     var t = (root.innerText || ''), m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
     if (m && !seen['w|' + layer + m[0]]) { seen['w|' + layer + m[0]] = 1; fails.push({ w: w, layer: layer, a: 'forbidden word', b: m[0].trim(), px: [0, 0] }); }
   }
+  function cards(root) {  // V55: SVG text stays inside the card (the smallest drawn rect) its start sits on
+    root.querySelectorAll('svg text').forEach(function (t) {
+      if (!t.textContent.trim() || !shown(t)) return;
+      var tb = t.getBoundingClientRect(); if (tb.width < 1) return;
+      var px = tb.left + 1, py = tb.top + tb.height / 2, best = null, area = 1e12;
+      t.ownerSVGElement.querySelectorAll('rect').forEach(function (r) {
+        if (r.getAttribute('fill') === 'transparent' || r.getAttribute('fill') === 'none' && !r.getAttribute('stroke')) return;
+        var rb = r.getBoundingClientRect();
+        if (rb.width < 20 || rb.height < 10 || px < rb.left || px > rb.right || py < rb.top || py > rb.bottom) return;
+        if (rb.width * rb.height < area) { area = rb.width * rb.height; best = rb; }
+      });
+      if (best && tb.right > best.right + 1) cuts.push(t.textContent.trim().slice(0, 40) + ' (runs ' + Math.round(tb.right - best.right) + 'px out of its card)');
+    });
+  }
   function check(layer, root, skip, w) {
     cuts = [];
     var bx = boxes(root, skip);
+    if (layer === 'architecture' || layer === 'agent' || layer === 'skill') cards(root);
     cuts.forEach(function (c) { var k = 'cut|' + layer + c.replace(/ \(cut.*/, ''); if (!seen[k]) { seen[k] = 1; fails.push({ w: w, layer: layer, a: 'clipped text', b: c, px: [0, 0] }); } });
     if (layer !== 'page' && layer !== 'console' && root.scrollWidth > root.clientWidth + 1 && !seen['sx|' + layer]) {  // V13: no sideways scroll in a pop-up
       seen['sx|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'sideways scroll', b: root.scrollWidth + 'px in ' + root.clientWidth + 'px', px: [0, 0] });
@@ -146,7 +164,8 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
         var a = bx[i], b = bx[j];
         if (a.id === b.id) continue;
         var ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
-        if (ox > %(slack)s && oy > %(slack)s) {
+        // V52: chart labels (SVG text) on one line must not touch either: less than 2 px apart counts ("22 Mar28 Mar")
+        if ((ox > %(slack)s || (a.svg && b.svg && a.svg !== b.svg && ox > -2)) && oy > %(slack)s) {
           var k = layer + '|' + a.s + '|' + b.s;
           if (!seen[k]) { seen[k] = 1; fails.push({ w: w, layer: layer, a: a.s, b: b.s, px: [Math.round(ox), Math.round(oy)] }); }
         }

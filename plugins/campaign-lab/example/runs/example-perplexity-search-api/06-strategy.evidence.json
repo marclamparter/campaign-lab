@@ -2,92 +2,27 @@
   "schema": "campaign-lab/evidence@1",
   "step": "06-strategy",
   "run": "runs/example-perplexity-search-api",
-  "written": "2026-11-30T22:15:00+01:00",
+  "written": "2026-11-30T19:30:00+01:00",
   "findings": [
-    {"id": "06-F1",
-     "text": "Anthropic's and Gemini's built-in web search lists at (Anthropic $10 per 1,000 searches plus tokens; Gemini 3 and newer $14 per 1,000 search requests after 5,000 free per month), and their developer domains ran 0 Google ads in 90 days and publish docs only: a price and visibility gap.",
-     "label": "inferred",
-     "evidence": [
-       {"source": "S1", "quote": "$10 per 1,000 searches", "quote_by": "vendor", "snippet_unverified": true},
-       {"source": "S2", "quote": "5,000 free per month then $14 per 1,000", "quote_by": "vendor", "snippet_unverified": true},
-       {"source": "S17", "quote": "no ads found", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["01-F5", "03-F4", "02-F5"],
-     "section": "8. The gap"},
-    {"id": "06-F2",
-     "text": "Only newsletter lead-gen placements and in-IDE ads reach the €667-€1,333 ceiling near their mid-range; Google dev-niche ($1,250-$10,000) and LinkedIn ($1,000-$6,667) derived cost per MQL sit above it.",
-     "label": "inferred",
-     "evidence": [],
-     "upstream": ["04-F16", "04-F17", "04-F15"],
-     "section": "4. Channel and format"},
-    {"id": "06-F3",
-     "text": "Parallel, Exa and You.com publish pages naming Perplexity's API and Perplexity has none: comparison and migration searches go to competitors' pages.",
-     "label": "inferred",
-     "evidence": [
-       {"source": "S12", "quote": "Perplexity Search API vs Parallel Search API", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "S13", "quote": "/versus/perplexity", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["02-F2", "04-F1"],
-     "section": "4. Channel and format"},
-    {"id": "06-F4",
-     "text": "Perplexity's own paid ads sell Computer and the consumer app; none promotes the Search API, so developer demand is not bought today.",
-     "label": "inferred",
-     "evidence": [],
-     "upstream": ["03-F1", "03-F6"],
-     "section": "4. Channel and format"},
-    {"id": "06-F5",
-     "text": "No 2026 developer newsletter sponsorship found for any of the 11 companies (not exhaustive), while newsletters carry the lowest published cost per sign-up after in-IDE ads.",
-     "label": "inferred",
-     "evidence": [
-       {"source": "S7", "quote": "lead-gen placement $25-150", "quote_by": "vendor", "snippet_unverified": true},
-       {"source": "S11", "quote": "AI engineers audience", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["03-F7", "04-F16"],
-     "section": "4. Channel and format"},
-    {"id": "06-F6",
-     "text": "Message claims used: Search API $5 per 1,000 successful requests and Fast Search $1 per 1,000 (P7), no subscription (P8), seven APIs on one key (P2), prepaid credits (P16); dated and unclear proof points excluded.",
-     "label": "observed",
-     "evidence": [
-       {"source": "S3", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "S4", "quote": "You do not need a subscription.", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "S5", "quote": "seven APIs that share one API key and one host", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["05-D2", "05-F5"],
-     "section": "3. Message"},
-    {"id": "06-F7",
-     "text": "Washington's Birthday (2027-02-15) falls in week 3; HumanX (2027-03-08 to 03-10) and NVIDIA GTC (2027-03-15 to 03-18) fall inside the paid window.",
-     "label": "observed",
-     "evidence": [
-       {"source": "S14", "quote": "Washington's Birthday", "quote_by": "editorial", "snippet_unverified": false},
-       {"source": "S15", "quote": "HumanX, Las Vegas", "quote_by": "editorial", "snippet_unverified": false}
-     ],
-     "upstream": ["04-market calendar"],
-     "section": "7. Timing"},
-    {"id": "06-F8",
-     "text": "Organic downside: AI answers cut clicks by 58% at position one and 38.8% at position four (Ahrefs).",
-     "label": "observed",
-     "evidence": [
-       {"source": "S10", "quote": "AI Overviews Reduce Clicks by 58%", "quote_by": "editorial", "snippet_unverified": false}
-     ],
-     "upstream": ["04-F19"],
-     "section": "Risks and assumptions"},
-    {"id": "06-F9",
-     "text": "Sign-up-to-credit-purchase rate 3-8% is a general free-to-paid proxy (developer median 5%), public data only for this API.",
-     "label": "assumption",
-     "evidence": [
-       {"source": "S9", "quote": "free-to-paid conversion", "quote_by": "analyst", "snippet_unverified": false}
-     ],
-     "upstream": ["04-F15"],
-     "section": "Risks and assumptions"},
-    {"id": "06-F10",
-     "text": "On 04-market cost-per-sign-up ranges, 30 sign-ups cost $750-$4,500 in TLDR AI (newsletter lead-gen placement basis; no per-sign-up figure exists for its primary slots), $4,500-$24,000 on Reddit and $15,000-$75,000 on X: with €18,000 split three ways only TLDR AI reaches the playbook floor, and only on the lead-gen basis. This is why X ads were dropped at checkpoint 4 (06-D14).",
-     "label": "inferred",
-     "evidence": [
-       {"source": "S7", "quote": "Reddit $150-800; X $500-2,500; newsletter lead-gen $25-150 per lead", "quote_by": "vendor", "snippet_unverified": true},
-       {"source": "S7", "quote": "Mid-tier newsletter Primary Ad: $80-$400 per MQL", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["04-F16", "07v-F8"],
-     "section": "4. Channel and format; Gaps"}
+    {"id": "06-F1", "text": "Only newsletters ($25-$150, €23-€138 per sign-up), native developer networks ($50-$150, €46-€138) and in-IDE ($18-$29, €17-€27) have a low end under the €40-€107 per sign-up the €1,333 ceiling allows; Reddit, X and Google do not.", "label": "inferred",
+     "evidence": [{"source": "S5", "quote": "a lead is someone who signed up for a demo, trial", "quote_by": "editorial", "snippet_unverified": false}, {"source": "S1", "quote": "30 | 1.0894", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": ["04-F1", "04-F2", "04-D3"], "section": "Channel and format"},
+    {"id": "06-F2", "text": "Reddit at €7,000 buys about 10-51 sign-ups in 56 days against a 50+ conversions a week learning need, so paid Reddit cannot leave learning on this budget.", "label": "inferred",
+     "evidence": [{"source": "S8", "quote": "$50-$150 a day for 7 days", "quote_by": "editorial", "snippet_unverified": false}],
+     "upstream": ["04-F3", "04-F5"], "section": "Channel and format"},
+    {"id": "06-F3", "text": "Frontier-model web search lists at $10 per 1,000 plus tokens (Anthropic) to $14 per 1,000 after 5,000 free a month (Gemini, no token charge); platform.openai.com ran 0 Google ads in 90 days (03-F2); this run's content and ads research (02, 03) found no page comparing built-in model search with a dedicated search API on cost per 1,000.", "label": "inferred",
+     "evidence": [{"source": "S2", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["01-competitors (Anthropic S14, Google S15)", "03-F2", "02-F6", "02-content content_gaps"], "section": "The gap"},
+    {"id": "06-F4", "text": "Against search APIs price does not separate Perplexity: Parallel matches $1 and $5, Exa Lite is $4, and HN developers call $5 per 1K 'closer to average'.", "label": "inferred",
+     "evidence": [{"source": "S9", "quote": "The $5 per 1k is not expensive, I'd say it's closer to average.", "quote_by": "buyer", "snippet_unverified": false}],
+     "upstream": ["01-F3", "01-F4", "04-F6"], "section": "The gap"},
+    {"id": "06-F5", "text": "TLDR AI's price is unpublished and one secondary source says 'up to $18,000'; a single send could take most of the paid budget, so sends are bought one at a time against a rate card.", "label": "inferred",
+     "evidence": [], "upstream": ["04-F8"], "section": "Channel and format"},
+    {"id": "06-F6", "text": "Rough, not simulated: €18,000 across newsletters (€12,000 / €23-€138 = 87-522) and native networks (€6,000 / €46-€138 = 43-130) gives about 130-652 sign-ups and 4-52 MQLs at 3-8% ($25-$150 and $50-$150 at EUR/USD 1.0894). Cost per MQL at 5.5% depends on the midpoint: sign-up-range midpoints 304.5 + 86.5 = 391 sign-ups, 21.5 MQLs, €18,000 / 21.5 = €837; arithmetic-mean costs ($87.50 = €80.32, $100 = €91.79) give 149.4 + 65.4 = 214.8 sign-ups, 11.8 MQLs, €1,524; geometric-mean costs (√(25×150) = $61.24 = €56.21, √(50×150) = $86.60 = €79.50) give 213.5 + 75.5 = 289.0 sign-ups, 15.9 MQLs, €1,133 (the earlier €1,125 rounded MQLs to 16). Range about €837-€1,524; above the €1,333 ceiling in the arithmetic-mean case.", "label": "inferred",
+     "evidence": [{"source": "S1", "quote": "30 | 1.0894", "quote_by": "none", "snippet_unverified": false}], "upstream": ["04-F1", "04-F2", "04-market cost_per_mql", "06-D4", "07-verify gaps[3]"], "section": "Success criteria"}
   ],
-  "decisions": ["06-D1", "06-D2", "06-D3", "06-D4", "06-D5", "06-D6", "06-D7", "06-D8", "06-D9", "06-D10", "06-D11", "06-D12", "06-D13", "06-D14"]
+  "decisions": ["06-D1", "06-D2", "06-D3", "06-D4", "06-D5", "06-D6", "06-D7", "06-D8", "06-D9", "06-D10", "06-D11", "06-D12", "06-D13", "06-D14", "06-D15", "06-D16"],
+  "upstream_verify_round2": {"round": 2, "file": "runs/example-perplexity-search-api/07-verify.json", "findings": ["remaining fail on data.message, data.offer"], "changed": ["message", "offer", "06-D7", "06-F3", "gap"], "decisions": ["06-D15"], "checkpoint": {"checkpoint": 3, "note": "approve, ungated"}},
+  "upstream_verify": {"round": 1, "file": "runs/example-perplexity-search-api/07-verify.json", "findings": ["07v-F28", "07v-F31", "07v-F32", "gaps[3]"], "changed": ["message", "hook", "ab_test.a", "ab_test.why_b", "message_why", "summary", "06-F3", "06-F6", "06-D2", "06-D7", "gap"], "decisions": ["06-D12", "06-D13", "06-D14"]},
+  "upstream_checkpoint": {"checkpoint": 2, "note": "Take bolder 1", "option": "runs/example-perplexity-search-api/06a-challenge.json data.options[0]", "findings": ["06a-F1", "06a-F2"], "changed": ["offer", "hook", "message", "ab_test", "message_why", "gaps", "to_confirm", "06-D7"], "decision": "06-D11"}
 }

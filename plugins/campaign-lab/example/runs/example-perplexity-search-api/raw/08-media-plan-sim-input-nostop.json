@@ -1,0 +1,74 @@
+{
+  "goal": "growth",
+  "mode": "paid",
+  "currency": "EUR",
+  "ceiling": {"cost_per_mql": 1333, "cpl": 107},
+  "hourly_rate": {"low": 75, "high": 75, "source": "assumption (06-D8 default; inputs section 8 MISSING)", "type": "assumption"},
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+  "assumptions": {
+    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S6 OpenView free-to-paid proxy (3-8%)", "type": "assumption"}
+  },
+  "options": [
+    {
+      "id": "approved-mix", "kind": "paid", "label": "Approved mix, no stop rules",
+      "team": {"hours_per_week": {"low": 3, "high": 5, "source": "assumption 06-strategy"}},
+      "mix": [
+        {"id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 11000, "days": 56, "audience_size": 1150000,
+         "assumptions": {
+           "price_per_placement": {"low": 2000, "high": 6500, "source": "assumption (unpublished)", "us_based": true, "market_factor": 1.0},
+           "impressions_per_placement": {"low": 440000, "high": 564000, "source": "S1 TLDR page"},
+           "ctr": {"low": 0.004, "high": 0.015, "source": "S4 Idlen 0.8-1.5%, low end assumption"},
+           "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption"}},
+         "saturation": {"daily_spend": 400, "elasticity": 0.7, "source": "assumption"},
+         "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption"}},
+        {"id": "neuron", "channel": "the-neuron", "buying": "flat", "budget": 3000, "days": 56, "audience_size": 700000,
+         "assumptions": {
+           "price_per_placement": {"low": 1200, "high": 4500, "source": "assumption (unpublished)", "us_based": true, "market_factor": 1.0},
+           "impressions_per_placement": {"low": 280000, "high": 340000, "source": "S3 Dupple"},
+           "ctr": {"low": 0.003, "high": 0.01, "source": "assumption"},
+           "click_to_lead": {"low": 0.003, "high": 0.02, "source": "assumption"}},
+         "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption"}},
+        {"id": "ethicalads", "channel": "ethicalads", "buying": "cpm", "budget": 6000, "days": 56, "audience_size": 1000000,
+         "assumptions": {
+           "cpm": {"low": 4.3, "high": 6.6, "source": "S2 EthicalAds", "us_based": true, "market_factor": 1.0},
+           "ctr": {"low": 0.0008, "high": 0.003, "source": "S3 Dupple"},
+           "click_to_lead": {"low": 0.01, "high": 0.04, "source": "assumption"}},
+         "saturation": {"daily_spend": 200, "elasticity": 0.8, "source": "assumption"},
+         "fatigue": {"basis": "days", "half_life": 21, "floor": 0.6, "source": "assumption"}}
+      ]
+    },
+    {
+      "id": "tldr-weighted", "kind": "paid", "label": "TLDR-weighted, no stop rules",
+      "team": {"hours_per_week": {"low": 3, "high": 5, "source": "assumption 06-strategy"}},
+      "mix": [
+        {"id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 16000, "days": 56, "audience_size": 1150000,
+         "assumptions": {
+           "price_per_placement": {"low": 2000, "high": 6500, "source": "assumption (unpublished)", "us_based": true, "market_factor": 1.0},
+           "impressions_per_placement": {"low": 440000, "high": 564000, "source": "S1 TLDR page"},
+           "ctr": {"low": 0.004, "high": 0.015, "source": "S4 Idlen"},
+           "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption"}},
+         "saturation": {"daily_spend": 400, "elasticity": 0.7, "source": "assumption"},
+         "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption"}},
+        {"id": "ethicalads", "channel": "ethicalads", "buying": "cpm", "budget": 4000, "days": 56, "audience_size": 1000000,
+         "assumptions": {
+           "cpm": {"low": 4.3, "high": 6.6, "source": "S2 EthicalAds", "us_based": true, "market_factor": 1.0},
+           "ctr": {"low": 0.0008, "high": 0.003, "source": "S3 Dupple"},
+           "click_to_lead": {"low": 0.01, "high": 0.04, "source": "assumption"}},
+         "saturation": {"daily_spend": 200, "elasticity": 0.8, "source": "assumption"},
+         "fatigue": {"basis": "days", "half_life": 21, "floor": 0.6, "source": "assumption"}}
+      ]
+    },
+    {
+      "id": "tldr-only", "kind": "paid", "label": "TLDR AI only, no stop rules",
+      "team": {"hours_per_week": {"low": 3, "high": 5, "source": "assumption 06-strategy"}},
+      "channel": "tldr-ai", "buying": "flat", "budget": 20000, "days": 56, "audience_size": 1150000,
+      "assumptions": {
+        "price_per_placement": {"low": 2000, "high": 6500, "source": "assumption (unpublished)", "us_based": true, "market_factor": 1.0},
+        "impressions_per_placement": {"low": 440000, "high": 564000, "source": "S1 TLDR page"},
+        "ctr": {"low": 0.004, "high": 0.015, "source": "S4 Idlen"},
+        "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption"}},
+      "saturation": {"daily_spend": 400, "elasticity": 0.7, "source": "assumption"},
+      "fatigue": {"basis": "days", "half_life": 28, "floor": 0.6, "source": "assumption"}
+    }
+  ]
+}

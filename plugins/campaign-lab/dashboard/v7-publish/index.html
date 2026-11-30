@@ -197,6 +197,7 @@
   .cl-close { all: unset; cursor: pointer; position: absolute; top: 16px; right: 22px; font-size: 22px; color: var(--cl-muted); }
   .cl-close:focus-visible { outline: 2px solid var(--cl-accent); }
   .cl-close:focus:not(:focus-visible), .cl-dlg:focus { outline: none; }  /* V6: a ring only for keyboard use */
+  [tabindex]:focus:not(:focus-visible), [role="button"]:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }  /* V56: a card a pop-up returns to after a mouse close shows no ring */
   .cl-dlg .d-title { font-family: var(--cl-serif); font-weight: 500; font-size: 28px; margin: 0 0 16px; }
   .d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-bottom: 1px solid var(--cl-line); padding-bottom: 18px; }
   .d-label { font-size: 12.5px; color: var(--cl-muted); margin: 0 0 3px; }
@@ -458,7 +459,7 @@
   .v4-f:focus-within { border-color: var(--cl-accent); box-shadow: 0 0 0 2px var(--cl-band); }
   .v4-f span { font-size: 10.5px; color: var(--cl-muted); line-height: 1.1; }
   .v4-f :is(input, select) { all: unset; font-family: var(--cl-sans); font-size: 13.5px; color: var(--cl-ink); line-height: 1.3; min-width: 0; text-overflow: ellipsis; }
-  .v4-f.w-run { flex: 0 0 116px; } .v4-f.w-run select { cursor: pointer; padding-right: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(45deg, transparent 50%, var(--cl-muted) 50%) right 5px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--cl-muted) 50%) right 0 center / 5px 5px no-repeat; } .v4-f.w-target { flex: 0 0 190px; } .v4-f.w-product { flex: 0 0 110px; } .v4-f.w-runs { flex: 0 0 128px; } .v4-f.w-time { flex: 1 1 260px; }
+  .v4-f.w-run { flex: 0 0 116px; } .v4-f.w-run select { cursor: pointer; box-sizing: border-box; padding-right: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(45deg, transparent 50%, var(--cl-muted) 50%) right 5px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--cl-muted) 50%) right 0 center / 5px 5px no-repeat; } .v4-f.w-target { flex: 0 0 190px; } .v4-f.w-product { flex: 0 0 110px; } .v4-f.w-runs { flex: 0 0 128px; } .v4-f.w-time { flex: 1 1 260px; }
   .v4-f.w-type { flex: 0 0 140px; } .v4-f.w-mode { flex: 0 0 110px; } .v4-f.w-metric { flex: 0 0 150px; } .v4-f.w-aud { flex: 1 1 300px; } .v4-f.w-budget { flex: 0 0 200px; } .v4-f span .v7-src { font-size: inherit; }
   .v4-sdk { color: var(--cl-accent); font-weight: 600; margin-right: 8px; }
   .v4-howto-btn { margin: 12px 0 0 4px; align-self: flex-start; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--cl-accent); background: transparent; border: 1.5px solid var(--cl-accent); border-radius: 8px; padding: 5px 12px; cursor: pointer; }

@@ -182,6 +182,29 @@ def passes_problems(st):
     return out
 
 
+VERIFY_FROM = (1, 1, 0, 6)  # V54: from 1.1.0 on, the verifier file and the run state agree
+
+
+def verify_problems(run, st):
+    """V54: 07-verify.json and state.json agree: steps.07-verify.verdict is the file's data.verdict, and a fix confirmed
+    after the verifier's last pass is written into 07-verify.json (claims, counts, verdict), never left as a stale note."""
+    s = (st.get("steps") or {}).get("07-verify") or {}
+    if version(st.get("plugin_version")) < VERIFY_FROM or s.get("status") != "done":
+        return []
+    try:
+        d = json.load(open(os.path.join(run, "07-verify.json"), encoding="utf-8")).get("data") or {}
+    except (OSError, ValueError):
+        return ["FIX: 07-verify.json could not be opened; the step is done in state.json (rules.md, V54)."]
+    out = []
+    if s.get("verdict") != d.get("verdict"):
+        out.append("FIX: state.json steps.07-verify.verdict is %r, 07-verify.json data.verdict is %r: update 07-verify.json "
+                   "(the claims you checked, counts, verdict), not a note (rules.md, V54)." % (s.get("verdict"), d.get("verdict")))
+    if s.get("stale"):
+        out.append("FIX: state.json steps.07-verify has a stale note: write the check into 07-verify.json and clear "
+                   "'stale' (rules.md, V54).")
+    return out
+
+
 def verify_scope(run):
     """V40: what a rework verifier round checks again. Claims (07-copy.json data.claims) whose text is new since the
     last round's copy (raw/07-copy-r<k>.json) or that the last verify did not pass are rechecked; the rest carry
@@ -261,7 +284,7 @@ def checkpoint_problems(run):
                     out.append("FIX: checkpoint %s, showing %s says %r in %r: say the campaign type's name (Lead gen), "
                                "'From public <source> data. Connect <tool> for more depth.' or 'Not found: …' (rules.md, V31)."
                                % (n, s.get("n"), m.group(0), line))
-    return out + passes_problems(st)
+    return out + passes_problems(st) + verify_problems(run, st)
 
 
 def check(run, step, need_report=False):

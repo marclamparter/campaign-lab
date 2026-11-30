@@ -6,9 +6,9 @@
  "company": "perplexity",
  "product": "search-api",
  "mode": "mixed",
- "written": "2026-11-30T21:00:00+01:00",
+ "written": "2026-11-30T19:37:22+01:00",
  "status": "complete",
- "headline": "Run TLDR AI €11k + Reddit €7k for 56 days: about 19 MQLs at €882 each (P50), under the ceiling in 67% of runs.",
+ "headline": "Run TLDR AI €14k + EthicalAds €4k for 56 days: about 15 MQLs at €1,195 each (P50); under the ceiling in 52% of runs.",
  "report": "runs/example-perplexity-search-api/10-recommendation.md",
  "evidence": "runs/example-perplexity-search-api/10-recommendation.evidence.json",
  "inputs": [
@@ -19,50 +19,51 @@
   "09-monitor"
  ],
  "summary": [
-  "Paid test: TLDR AI €11,000 and Reddit €7,000, €2,000 reserve on day 28, 56 days from 2027-02-01; X organic only.",
-  "Expected: 368 sign-ups (129–874), €46 per sign-up (€19–€118), 19 MQLs (5–51), €882 per MQL (€321–€2,500).",
-  "Under the €1,333 ceiling (assumption) in 67% of runs; TLDR AI carries the result, Reddit usually pauses by day 16.",
-  "Organic for 12 months (about €41,400 in time and tools): comparison and migration pages, backlinks, developer presence.",
-  "Before launch: sourced competitor prices, the TLDR AI rate card, tracking of credit purchases."
+  "Paid test: TLDR AI €14,000 and an EthicalAds probe €4,000, €2,000 reserve on day 28, 56 days from 2027-02-01.",
+  "Expected (P10/P50/P90): 69/286/770 sign-ups at €24/€65/€174; 3/15/47 MQLs at €400/€1,195/€3,979.",
+  "Under the €1,333 ceiling (assumption) in 52% of runs: close to a coin flip; TLDR AI's unpublished price decides most of it.",
+  "Offer: ungated guide 'What web search for agents costs after the free tier', leading to Get your API key; hook A vs B.",
+  "Before launch: TLDR AI rate card, sourced guide rows, credit-purchase tracking; organic 12 months costs €38,700–42,600."
  ],
  "key_findings": [
   {
    "id": "10-F1",
-   "text": "Chosen tldr-weighted: 368 sign-ups (129–874) at €46 each (€19–€118), 19 MQLs (5–51) at €882 per MQL (€321–€2,500), P10/P50/P90.",
+   "text": "tldr-weighted: 286 sign-ups (69–770) at €65 each (€24–€174), 15 MQLs (3–47) at €1,195 per MQL (€400–€3,979), P10/P50/P90.",
    "label": "simulated"
   },
   {
    "id": "10-F2",
-   "text": "Cost per MQL is under the €1,333 ceiling (assumption) in 67% of runs; the media plan's point estimate was €1,430, 38–46% above the simulation.",
+   "text": "Cost per MQL is under the €1,333 ceiling (assumption) in 52% of runs; 1.3% of runs give no MQL.",
    "label": "simulated"
   },
   {
    "id": "10-F3",
-   "text": "Reddit's stop rule fires in 68% of runs (day 16 at P50), so median spend is €15,000 and TLDR AI carries the result.",
+   "text": "EthicalAds' stop rule fires in 74% of runs (day 27 at P50); TLDR AI's in 26% (day 34), so TLDR AI carries the result.",
    "label": "simulated"
   },
   {
    "id": "10-F4",
-   "text": "The result rests most on TLDR AI's click-to-sign-up and click rates and on the share of sign-ups that buy credits; none is measured for this API.",
+   "text": "The result rests most on TLDR AI's click-to-sign-up rate, its slot price (unpublished) and its click rate.",
    "label": "simulated"
   },
   {
    "id": "10-F5",
-   "text": "Organic costs about €41,400 over 12 months in team time and tools; its sign-ups are not forecast because search volumes and reach are unknown.",
-   "label": "simulated"
+   "text": "Organic costs €38,700–42,600 over 12 months; its sign-ups are not forecast (no search volumes or reach data).",
+   "label": "assumption"
   },
   {
    "id": "10-F6",
-   "text": "Variant B, A's TLDR AI send and the guide cannot run until Tavily, Exa and OpenAI price rows are sourced and dated.",
+   "text": "No send can go live until the guide's unsourced rows (OpenAI, Tavily per search, AWS allowance, page-fetch prices) are sourced and dated.",
    "label": "inferred"
   }
  ],
  "key_numbers": {
   "cost_per_mql": {
    "value": {
-    "p10": 321,
-    "p50": 882,
-    "p90": 2500
+    "p10": 400,
+    "p50": 1195,
+    "p90": 3979,
+    "undefined_share": 0.013
    },
    "unit": "€ per MQL",
    "source": "raw/08-sim-output.json",
@@ -70,16 +71,16 @@
   },
   "cost_per_signup": {
    "value": {
-    "p10": 18.75,
-    "p50": 45.87,
-    "p90": 118
+    "p10": 24.12,
+    "p50": 65.03,
+    "p90": 174
    },
    "unit": "€ per sign-up",
    "source": "raw/08-sim-output.json",
    "type": "simulated"
   },
   "prob_under_ceiling": {
-   "value": 0.6736,
+   "value": 0.5245,
    "unit": "share of runs under €1,333 per MQL",
    "source": "raw/08-sim-output.json",
    "type": "simulated"
@@ -88,99 +89,92 @@
  "decisions": [
   {
    "id": "10-D1",
-   "decision": "Recommend option tldr-weighted (TLDR AI €11,000, Reddit €7,000, €2,000 day-28 reserve, 56 days from 2027-02-01) with hook A first.",
-   "why": "It has the lowest simulated cost per MQL and the most sign-ups of the three options, and the user chose it at checkpoint 4.",
+   "decision": "Recommend tldr-weighted (TLDR AI €14,000, EthicalAds €4,000, €2,000 day-28 reserve, 56 days from 2027-02-01), hook A and B alternating.",
+   "why": "Passes the ceiling at P50 (€1,195), the user chose it at checkpoint 4, and it reads a second channel at low risk: the EthicalAds probe stops itself in most runs.",
    "based_on": [
     "08s-F1",
+    "08s-F3",
     "08s-F4",
     "09-F1",
-    "08m-D6"
+    "08m-D2"
    ],
    "alternatives": [
-    "approved-split (€989 per MQL P50)",
-    "reddit-read (€1,012 per MQL P50)"
+    "tldr-only (€1,176 per MQL P50)",
+    "approved-mix (€1,408 P50, fails the ceiling)"
    ]
   },
   {
    "id": "10-D2",
-   "decision": "Judge the test on cost per sign-up first (gate €67, outer €110) and treat cost per MQL as a low-confidence range.",
-   "why": "The user set this at checkpoint 1; the credit-purchase rate is a proxy, so cost per MQL is the least certain number.",
+   "decision": "Judge the test on cost per sign-up first (gate €67, outer €107) and treat cost per MQL as a low-confidence range.",
+   "why": "Checkpoint 1 rule; the credit-purchase rate is a 3–8% proxy, so cost per MQL is the least certain number.",
    "based_on": [
-    "04-F15",
-    "08m-D4"
+    "04-F2",
+    "06-D14"
    ]
   },
   {
    "id": "10-D3",
-   "decision": "Make sourced competitor prices and the TLDR AI rate card launch conditions.",
-   "why": "Hook B and the guide promise sourced, dated prices, and the TLDR AI budget rests on an assumed slot price.",
+   "decision": "Book TLDR AI only after its rate card: above about €6,500 a send, drop to secondary slots or another newsletter.",
+   "why": "Slot price is the second-largest driver; above that price every option fails the ceiling.",
    "based_on": [
-    "07-F7",
-    "08m-F6"
+    "08s-F5",
+    "08m-F3"
+   ]
+  },
+  {
+   "id": "10-D4",
+   "decision": "Hold every send until the guide's comparison rows are sourced and dated.",
+   "why": "Both variants promise eight sourced rows (FTC Act).",
+   "based_on": [
+    "07-D5",
+    "07-F3"
    ]
   }
  ],
  "data": {
   "goal": "growth",
-  "goal_label": "Lead gen",
   "company": "perplexity",
   "product": "search-api",
   "mode": "mixed",
   "option": "tldr-weighted",
-  "channel": "TLDR AI newsletter + Reddit Ads (paid); comparison and migration pages, backlinks, Reddit/Hacker News/X presence (organic)",
-  "audience": "US AI engineers and developers building agents and LLM apps; the engineer who picks the search API and creates the key",
-  "offer": "Ungated comparison guide 'Perplexity Search API vs Tavily, Exa and OpenAI web search' leading to 'Get your API key' (to create)",
+  "channel": "TLDR AI newsletter (paid) + EthicalAds probe (paid); free-tier guide, SEO articles, backlinks, Reddit and Hacker News replies (organic)",
+  "audience": "US AI engineers building agents and LLM apps; the engineer who picks the search API and creates the key",
+  "offer": "Ungated guide 'What web search for agents costs after the free tier' (to create), leading to Get your API key",
   "budget": {
    "total": 20000,
    "daily": 357,
    "days": 56,
    "currency": "EUR"
   },
-  "split": {
-   "tldr_ai": 11000,
-   "reddit": 7000,
-   "x": 0,
-   "reserve": 2000
-  },
   "expected": {
-   "signups": {
-    "p10": 129,
-    "p50": 368,
-    "p90": 874
+   "leads": {
+    "p10": 69,
+    "p50": 286,
+    "p90": 770
    },
-   "cost_per_signup": {
-    "p10": 18.75,
-    "p50": 45.87,
-    "p90": 118
+   "cost_per_lead": {
+    "p10": 24,
+    "p50": 65,
+    "p90": 174
    },
    "mqls": {
-    "p10": 5,
-    "p50": 19,
-    "p90": 51
+    "p10": 3,
+    "p50": 15,
+    "p90": 47
    },
    "cost_per_mql": {
-    "p10": 321,
-    "p50": 882,
-    "p90": 2500
-   },
-   "prob_under_ceiling": 0.6736,
-   "spend": {
-    "p10": 15000,
-    "p50": 15000,
-    "p90": 20000
-   },
-   "organic_cost_12m": {
-    "p10": 39833,
-    "p50": 41432,
-    "p90": 43187
+    "p10": 400,
+    "p50": 1195,
+    "p90": 3979
    }
   },
   "target_cost_per_mql": {
-   "low": 667,
+   "low": null,
    "high": 1333,
    "status": "assumption"
   },
   "passes_ceiling": true,
+  "prob_under_ceiling": 0.5245,
   "deal_breakeven": {
    "status": "missing",
    "missing_inputs": [
@@ -189,67 +183,69 @@
    ],
    "cost_basis": "spend",
    "campaign_cost": {
-    "p50": 15000,
+    "p50": 17929,
     "p90": 20000
    },
    "deal_value": "not found",
    "gross_margin": "not found",
    "deals_to_break_even": "not found",
    "deal_value_for_one_deal": "not found",
-   "formula": "deals = campaign cost ÷ (deal value × gross margin); one-deal value = campaign cost ÷ gross margin"
+   "source": "companies/perplexity/inputs.md §9"
   },
-  "cheaper_options": [],
+  "cheaper_options": [
+   {
+    "option": "tldr-only",
+    "why": "Its P50 (€1,176) is only €19 lower and its chance under the ceiling about the same (53% vs 52%), but it puts all €20,000 on TLDR AI's unpublished rate card; tldr-weighted also reads a second channel, whose probe stops itself in 74% of runs. The user chose tldr-weighted at checkpoint 4."
+   }
+  ],
   "scale_budget": {
-   "starts": "2027-04-28",
+   "months": 3,
    "hold_total": 32100,
    "step_total": 55500,
    "gates": [
     "cost per sign-up ≤ €67 on 100+ sign-ups",
     "cost per MQL ≤ €1,333 on 15+ MQLs",
-    "credit purchase ≥ 3% of sign-ups",
-    "lead quality accepted by Perplexity",
-    "steps of at most 30%"
+    "credit-purchase rate ≥ 3% on 100+ sign-ups",
+    "Perplexity accepts lead quality"
+   ],
+   "based_on": [
+    "08m-D2"
    ]
   },
   "top_sensitivities": [
-   "TLDR AI click-to-sign-up rate (rho -0.60)",
-   "TLDR AI click rate (rho -0.47)",
-   "Sign-up-to-credit-purchase rate (rho -0.37)"
+   "TLDR AI click-to-sign-up rate (Spearman −0.55)",
+   "TLDR AI slot price, unpublished (+0.43)",
+   "TLDR AI click rate (−0.42)"
   ],
   "stop_rules": [
-   "No next TLDR AI slot above €150 per sign-up (7 days after send)",
-   "Pause a Reddit ad set at €800 with 0 sign-ups",
-   "Pause Reddit above €150 per sign-up after €2,000 or 14 days (fires in 68% of runs, day 16 at P50)",
-   "Day 28: release the €2,000 reserve only to a channel under €67 per sign-up (outer limit €110)",
-   "No scale if cost per MQL is above €1,333 or credit purchase below 3% at the 2027-04-27 read"
+   "Don't book the next TLDR AI send if the last one cost over €107 per sign-up (7 days after the send)",
+   "Pause EthicalAds at a 7-day rolling cost over €107 per sign-up after €1,500 spent, or €500 and no sign-ups",
+   "Day 28: release the €2,000 reserve only to a channel under €67 per sign-up; no changes 2027-02-13 to 02-16",
+   "No scale-up above €1,333 per MQL or under 3% credit purchases at the 2027-04-27 read"
   ],
   "to_confirm": [
-   "Ceiling €667–€1,333 per MQL (assumption from the €20,000 floor; no deal value)",
-   "Sign-up-to-credit-purchase rate (3–8% proxy; drives cost per MQL)",
-   "TLDR AI rate card: slot prices, formats and click rate before booking (plan assumes €2,000–€3,500 per slot)",
-   "Tavily, Exa and OpenAI web search list prices with access dates (variant B, A's TLDR AI send and the guide wait on them)",
-   "What a Search API response returns; competitor response fields, speed and first-call steps for the guide",
-   "Exchange rate €1 = $1.0894 (ECB, 2026-11-30): confirm on the ECB page",
-   "Tracking: API sign-up as the conversion; credit purchase joined by account ID (read to 2027-04-27)",
-   "Who accepts an MQL (marketing or sales) and lead quality",
-   "Hourly rate (€75), organic hours (about 10 a week), tools (€300 a month), paid hours (3–4 a week)",
-   "Who can post on Reddit, Hacker News and X (one developer-relations engineer assumed, affiliation disclosed)",
-   "Reddit pause on 2027-02-16 falls in the Washington's Birthday no-change window: confirm safety pauses are exempt",
-   "Reddit headline limit and button list; TLDR AI ad spec",
-   "Comparison guide final URL and live date (2027-01-25)",
-   "No sign-up credit in copy; competitor names in titles under the FTC Act",
-   "Privacy policy URL, consent text, ad label (not blocking)",
-   "Budget is media only, net of tax",
-   "Hook A is a statement and B a question: the test reads the hook as a whole",
-   "Deal value and gross margin (break-even shows the formula only)"
+   "Max cost per MQL €1,333 (Setup value, assumption until Perplexity confirms)",
+   "TLDR AI rate card: assumed €2,000–6,500 per send; above about €6,500 every option fails",
+   "Sign-up-to-credit-purchase rate: 3–8% proxy, public data only for this API",
+   "Deal value and gross margin (inputs §9): not found, so break-even shows the formula only",
+   "Guide rows without a dated source: OpenAI allowance and price, Tavily credits per search, AWS allowance, other options' page-fetch prices, response fields (launch hold 07-D5)",
+   "Final guide URL; guide live by 2027-01-25; monthly price refresh owner",
+   "Privacy policy URL, consent text, ad label (inputs §5)",
+   "Organic: €75/h, 9–10 h/week for 12 months, €300/month tools; who can post (blog, docs, one developer-relations engineer)",
+   "Paid campaign time: 3–5 h/week",
+   "EthicalAds targeting: its US tier also covers CA, UK, AU, NZ, IE",
+   "Native network text limit: under 100 characters (A 97, B 97); no network spec published",
+   "Tracking: UTM per placement, Console sign-up as conversion, credit purchase joined by account ID, 30-day window",
+   "Budget basis: €20,000 is media only, net of tax",
+   "Competitor prices and allowances: only sourced, dated figures, refreshed monthly; no 'cheapest'; no competitor brand bidding"
   ],
   "checkpoints": {
    "1": {
-    "decision": "Approve with changes (renamed to Perplexity Search API; MQL = sign-up that buys credits)",
+    "decision": "Approve with changes",
     "showings": 1
    },
    "2": {
-    "decision": "Approve with changes (TLDR AI, Reddit, X; comparison guide offer)",
+    "decision": "Take bolder 1",
     "showings": 1
    },
    "3": {
@@ -257,7 +253,7 @@
     "showings": 1
    },
    "4": {
-    "decision": "Approve tldr-weighted with X's €2,000 moved to Reddit",
+    "decision": "Approve option tldr-weighted",
     "showings": 1
    }
   },
@@ -266,64 +262,47 @@
    "research": {
     "findings": [
      {
-      "text": "Parallel, Exa and You.com publish comparison pages naming Perplexity's API; Perplexity publishes none, so the comparison searches go to competitors.",
+      "text": "The €1,333 ceiling allows about €40–107 per sign-up: newsletters and native networks fit; Reddit, X and crowded Google don't.",
       "based_on": [
-       "01-F6",
-       "02-F2"
+       "04-F2"
       ]
      },
      {
-      "text": "Developers search for the cheapest web search API for LLMs and 'tavily vs perplexity': demand for both price and comparison.",
+      "text": "Developers call $5 per 1,000 'closer to average' and name rivals' free monthly searches.",
       "based_on": [
-       "04-F1"
+       "04-F6"
       ]
      },
      {
-      "text": "Newsletter lead-gen placements have the lowest cost per sign-up of the channels researched; X and crowded search cost far more.",
+      "text": "Rivals publish free allowances (Exa $10 a month, Tavily 1,000 credits); Perplexity's sign-up credit has no stated amount.",
       "based_on": [
-       "04-F16"
+       "01-F4",
+       "05-F5"
       ]
      }
     ],
-    "partial": "Content, ads and brand research were partial: LinkedIn, X, Reddit and YouTube pages and the LinkedIn ad library could not be read, and the homepage was unreadable."
+    "partial": "Content and ads were partial (quick scope: 5 of 11 competitors rechecked; LinkedIn and ad texts from public data only); the simulation is partial (organic costed, not simulated)."
    },
    "copy": {
     "recommend": {
      "for_option": "tldr-weighted",
      "piece": "variant A",
      "languages": {
-      "main": "en",
+      "main": "en-US",
       "second": null
      },
      "main": {
-      "headline": "Give your agent web search at $5 per 1,000 successful requests.",
-      "body": "The Perplexity Search API is pay as you go, with no subscription. One API key covers search, page fetch and agents.",
+      "headline": "Web search per 1,000: Anthropic $10 plus tokens; Gemini $14 after 5,000 free a month; Perplexity $5, or $1 with Fast Search.",
+      "body": "Many web search options for agents include a free monthly allowance, then bill by usage. Our guide shows the allowance and the price per 1,000 after it for eight options, from model vendors' built-in search to dedicated search APIs, each with its source and the date we checked it. The Perplexity Search API is pay as you go, with search and page fetch on one API key. Get your API key.",
       "cta": "Get your API key"
      },
      "second": null
     },
     "based_on": [
-     "07-F1",
-     "07-F5",
+     "07-F2",
      "10-D1"
     ]
    }
   }
- },
- "gaps": [
-  "Combined paid + organic cost per MQL not simulated (script limit).",
-  "Organic sign-ups not forecast: search volumes, reach per post and referral visits: public data only.",
-  "Deal value and gross margin: connect HubSpot for your deal values: break-even shows the formula only.",
-  "The simulation spends the reserve from day 1; the day-28 release is not modelled."
- ],
- "sources": [
-  {
-   "id": "S1",
-   "title": "Simulation output (raw/08-sim-output.json, raw/09-daily-*.json)",
-   "url": null,
-   "published": "2026-11-30",
-   "accessed": "2026-11-30",
-   "internal": true
-  }
- ]
+ }
 }

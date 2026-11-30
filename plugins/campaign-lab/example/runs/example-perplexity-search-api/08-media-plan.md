@@ -1,136 +1,109 @@
-# 08 Media plan: Perplexity Search API, mixed run
+# Media plan (step 8)
 
-Step: 08-media-plan | Agent: media-planner | Run: runs/example-perplexity-search-api | Written: 2026-11-30 | Status: complete
+- Agent: media-planner. Run: runs/example-perplexity-search-api. Written: 2026-11-30. Status: complete. Mode: mixed.
 
 ## Summary
 
-- **One rate everywhere:** €1 = $1.0894, ECB euro foreign exchange reference rate, 2026-11-30 [S1]. A dollar figure is divided by 1.0894. The rate is stated here once and used in every table, so the 06-D12 mix-up (€ budget divided by $ cost per lead) cannot recur.
-- **Typical cost per sign-up (bottom-up, the user's first basis):** TLDR AI €51, Reddit €233, X €1,020. Cost per MQL (sign-up that buys credits, 4.9% typical rate, low confidence): €1,040, €4,750, €20,800.
-- **Ceiling (€667-€1,333 per MQL, assumption), paid part:** TLDR AI passes at the typical outcome. Reddit and X fail even at their best case. All three options fail on the blended paid figure at the typical outcome; the chosen option is closest (€1,430, band €1,170-€1,750, about 7% over; inside the ceiling at a 6% credit-purchase rate).
-- **Floor:** the chosen option's two paid channels need €4,830 at best-case costs and €8,520 at typical costs against €18,000 of media. TLDR AI is a read (about 255 sign-ups). Reddit at €7,000 reaches 30 sign-ups only at its typical cost (floor €6,990; 51 at best case, 10 at high case): a first signal that borders on a read. X has no paid spend.
-- **Chosen at checkpoint 4 (user, 2026-11-30):** option `tldr-weighted` with one change, X's €2,000 moved to Reddit: **TLDR AI €11,000 + Reddit €7,000 + X ads €0 + €2,000 reserve on day 28**, total €20,000, 56 days from 2027-02-01, with 10 h/week organic for 12 months. X stays organic only. Paid part €21,800-€22,400 with hours; combined €62,450-€65,000. Expected 104 / 285 / 616 sign-ups, 3 / 14 / 49 MQLs, €70 per sign-up and €1,430 per MQL typical.
-- **Day-28 rule, decided:** release the €2,000 reserve only to a channel at or under **€67 per sign-up**; **€110** is the outer limit (08m-D4).
-- **Biggest unknown:** TLDR AI does not publish prices. The plan assumes €2,000-€3,500 per slot (an effective CPM of €3.5-€6.5); vendor data for developer newsletters is €32-€55. Get the media kit before booking.
-- **Plain statement:** to pass the ceiling at the typical outcome the budget would have to sit almost entirely in TLDR AI (€1,040 per MQL), which breaks the approved three-channel mix. The mix is kept as instructed.
+- One rate: €1 = $1.0894 (ECB, 2026-11-30) [S1]. Native pick: EthicalAds, the only network with a published CPM and minimum; Carbon and daily.dev are quote-only [S2, S3]. Second newsletter: The Neuron (no price found for it or The Rundown AI) [S9].
+- Every channel's learning budget is funded: newsletters and EthicalAds have no learning phase; the only minimum is EthicalAds' $1,000 (€918).
+- Simulated (2,000 runs, P10 / P50 / P90): the recommended TLDR-weighted option gives €427 / €1,281 / €3,881 per MQL with stop rules, 51% of runs under the €1,333 ceiling. It is a coin flip, not a pass. The approved mix fails at P50 (€1,408, 48%).
+- EthicalAds alone simulates at €71 / €174 / €456 per sign-up, above the €107 limit at P50; it stays as a €4,000 probe that its stop rule can end.
+- TLDR AI's price is unpublished; the plan assumes €2,000-€6,500 a slot. At the vendor CPM one send would cost €16,000-€27,000. Get the rate card before booking.
+- Organic (12 months, 9-10 h/week) costs €38,700-€42,600 and is not forecast; combined with media and paid hours it is €60,500-€65,600.
 
-## Currency
+## Platform rules (current)
 
-One rate: **€1 = $1.0894** (ECB euro foreign exchange reference rate for 2026-11-30, from the ECB daily file [S1], read through a page summary; older 2026 snippets showed 1.11-1.13, so confirm on the ECB page before launch). Rule: USD ÷ 1.0894 = EUR. Source dollar ranges are shown in brackets only to trace the figure.
+Checked 2026-11-30. TLDR AI formats reused from the run of the same day (under 30 days) [S10].
 
-## Platform rules (current, checked 2026-11-30)
+- **EthicalAds:** CPM only, $1,000 minimum buy, 10% off at $3,000+, 15% at $25,000+; prices updated quarterly; Q4 2026: AI/ML US tier $7.50, all developers $5.25, custom niche $8.00 [S2] (observed: "per thousand impressions (CPM) with a $1,000 minimum ad buy"). The US tier includes CA, UK, AU, NZ and IE; US-only reach is not stated.
+- **Carbon Ads:** no public CPM; quoted per campaign, paid up front; planning guide about 1M+ impressions a month for about three months; a competitor blog's $5,000 a month minimum is unconfirmed [S3].
+- **daily.dev:** quoted per company after a call; sources conflict ($8-$20 CPM, $5,000 a month) [S3].
+- **TLDR AI:** Quick Links, Secondary, Primary; at most 3 advertisers per newsletter; no price [S4].
 
-| Platform | Rule | Confidence | Source |
-|---|---|---|---|
-| TLDR AI | Quick Links (bottom, up to 30 words, 1 CTA), Secondary (middle, up to 50 words, 2 CTAs), Primary (top, logo, up to 100 words, 3 CTAs). 1.1-1.2M subscribers, 47% open rate. Price, click rate, minimum spend, lead time: not published ("request a media kit"). | Official page, fetched | [S2] |
-| Reddit Ads | Minimum $5 a day per campaign (about €4.6). Recommended daily budget at least 3 times CPA per ad group. Auctions can overspend a day by up to 20%. One report of $20 a day and $620 lifetime for Max Campaigns, unconfirmed. | Third-party reports; Reddit's own help page not returned | [S3] |
-| X Ads | No minimum budget or spend; set competitive bids and budgets. | Official pricing help via search result (fetch returned 403) | [S4] |
+## Cost ranges (EUR, low / typical / high)
 
-Effect on the plan: Reddit's daily budget of €89-€161 is far above the $5 minimum but well below 3 times a €233 CPA (about €700 a day), so Reddit stays in learning and its read is a first signal. X has no minimum, but at €36-€54 a day it cannot reach 30 sign-ups.
+| Channel | Price or CPM | CTR | Click to sign-up | Cost per sign-up (simulated P10 / P50 / P90) | Vendor cross-check |
+|---|---|---|---|---|---|
+| TLDR AI (flat) | €2,000 / €3,600 / €6,500 a slot (assumption); effective CPM €3.5 / €7.2 / €14.8 on 440-564k opens [S4, S5] | 0.4 / 0.8 / 1.5% [S6] | 0.5 / 1.2 / 3% (assumption) | €22 / €65 / €209 | $25-$150 per sign-up [S7] |
+| The Neuron (flat) | €1,200 / €2,300 / €4,500 (assumption) on 280-340k opens [S3] | 0.3 / 0.55 / 1.0% (assumption) | 0.3 / 0.8 / 2% (assumption) | hand check about €165 | none |
+| EthicalAds (CPM) | €4.3 / €5.4 / €6.6 [S2] | 0.08 / 0.14 / 0.30% (network 0.12%, seller [S3]) | 1 / 2 / 4% (assumption) | €71 / €174 / €456 | $50-$150 per lead [S6] |
 
-## Cost ranges (US vendor data, no market adjustment; market is US)
-
-Low / typical / high, in €. Cost per sign-up and per MQL are built bottom-up from the same ranges as `data.channels` (the simulator's input); the vendor figure is a top-down cross-check.
-
-| Metric | TLDR AI (flat) | Reddit Ads (CPC) | X Ads (CPC) |
-|---|---|---|---|
-| Price per slot | €2,000 / €2,650 / €3,500 (assumption) | n/a | n/a |
-| Impressions per slot (opens) | 540,000 / 552,000 / 564,000 (claim) | n/a | n/a |
-| Effective CPM | €3.5 / €4.8 / €6.5 (vendor €32-€55) | €7.3 / €10.1 / €13.8 [$8-$15] | €23 / €32 / €41 [$25-$45] |
-| CPC | about €0.5-€0.7 (derived) | €0.55 / €1.43 / €3.70 [$0.60-$4.00] | €1.9 / €3.95 / €8.2 (CPM ÷ CTR) |
-| CTR | 0.4% / 0.8% / 1.5% (per open) | 0.3% / 0.7% / 1.2% | 0.5% / 0.8% / 1.2% |
-| Click to sign-up | 0.5% / 1.2% / 3% | 0.25% / 0.61% / 1.5% | 0.15% / 0.39% / 1.0% |
-| **Cost per sign-up** | **€23 / €51 / €138** [$25-$150] | **€138 / €233 / €734** [$150-$800] | **€459 / €1,020 / €2,295** [$500-$2,500] |
-| Sign-up to credit purchase | 3% / 4.9% / 8% (OpenView developer median 5%, proxy) | same | same |
-| **Cost per MQL (low confidence)** | **€288 / €1,040 / €4,600** | **€1,725 / €4,750 / €24,467** | **€5,738 / €20,800 / €76,500** |
-
-Sources: Idlen (2026-01-20) [S6], Toolradar (2026-04-23) [S5], daily.dev (2026-10-29) [S7], Webtonic and Directive for Reddit CPC (2026-07) [S8], Refine Labs (2026-04-01) [S9], OpenView/Lenny's (2023-08-01) [S10], Dupple for TLDR AI size and open rate [S11]. daily.dev's Reddit CPM $25-$45 is not used (same figures as its X row). The Toolradar newsletter primary-ad $80-$400 is per Toolradar MQL (demo, trial or content sign-up), not per sign-up, and is not used.
+Lead to MQL: 3 / 4.9 / 8% (free-to-paid proxy [S8]; credit purchases: public data only). Cost per MQL = cost per sign-up ÷ that rate; all US vendor or seller data, no market adjustment (market is US). Per-sign-up rows are model inputs; per-MQL rows from sources with another definition are not used.
 
 ## Ceiling (worked)
 
-- Target cost per MQL €667-€1,333 (assumption, 04-D1; not from deal value). Implied max cost per sign-up = target × rate: €20-€107 across 3-8%, **€33-€67 at the typical 5%**.
-- Per channel, typical: TLDR AI €51 ÷ 4.9% = €1,040 (passes). Reddit €233 ÷ 4.9% = €4,750 (fails; best case €138 ÷ 8% = €1,725 still above). X €1,020 ÷ 4.9% = €20,800 (fails; best case €5,738).
-- Blended by option (media, typical; band = 4-6% rate): TLDR-weighted as chosen (Reddit €7,000, no X ads; 285 sign-ups × 4.9% = 14.0 MQLs, €20,000 ÷ 14.0) €1,430 (€1,170-€1,750), approved split €1,780 (€1,460-€2,190), Reddit-read €1,880 (€1,540-€2,300). None passes at the typical outcome; TLDR-weighted overlaps the ceiling at a 6% credit-purchase rate.
-- The day-28 gate of €110 per sign-up equals €2,200 per MQL at 5%, above the ceiling. A gate that matches the ceiling is €67 per sign-up. Recommended gate: €67, outer limit €110 as approved.
-- Pipeline check: none (no confirmed deal value). Break-even:: connect HubSpot for your deal values deal value and margin; formula deals = cost ÷ (deal value × gross margin).
+- Ceiling €1,333 per MQL (assumption until confirmed, inputs §2). Implied max cost per sign-up = €1,333 × 3-8% = €40-€107; gate €67 at 5%.
+- P50 cost per MQL against it: recommended €1,281 (passes by 4%), TLDR AI only €1,250, approved mix €1,408 (fails by 6%). With 41-51% of runs under the ceiling, no option is assured.
+- Pipeline check: not shown (no confirmed deal values). Break-even:: connect HubSpot for your deal values deal value and gross margin; deals = campaign cost ÷ (deal value × gross margin).
 
 ## Floor (worked)
 
-30 sign-ups × cost per sign-up: TLDR AI €690-€4,140 (typical €1,530); Reddit €4,140-€22,020 (typical €6,990); X €13,770-€68,850 (typical €30,600). All three together need €18,600 at best-case costs and about €39,000 at typical costs (applies to approved-split and reddit-read). **Chosen option, two paid channels:** €4,830 best case, €8,520 typical, €26,160 high, against €18,000 of media before the reserve. **Which channel can be read:** TLDR AI yes (about 255 sign-ups with the reserve; one send gives about 52 at typical cost, so the hook test can alternate sends); **Reddit at €7,000 (€125 a day): about 30 sign-ups at typical €233 (floor €6,990), 51 at best case, 10 at high case, so a first signal bordering on a read, not a firm one; about 1.5 MQLs; €125 a day is far below 3 times CPA (about €700), so it stays in learning;** a firm read needs €9,000 or more. X: no paid spend (organic only). No option reaches 30 MQLs (typical 11-14; 15 is a first signal). Judge the test on cost per sign-up first, as the user asked.
+- 30 sign-ups cost: TLDR AI €1,950 at P50 (€6,270 at P90); EthicalAds €5,220 at P50 (€2,130 at P10, €13,680 at P90).
+- EthicalAds at €4,000 gives about 23 sign-ups (first signal); at €6,000 about 34 (reaches 30 at P50). No option reaches 30 MQLs (P50 11-15, P90 33-53).
+- Minimum buy: EthicalAds €918 (funded). TLDR AI and The Neuron: none beyond one slot.
 
-## Budget options (paid €20,000 over 56 days from 2027-02-01, plus organic)
+## Budget options
 
-| | **TLDR-weighted (CHOSEN, with X's €2,000 moved to Reddit)** | Approved split (not chosen) | Reddit-read (not chosen) |
+All €20,000, 56 days from 2027-02-01 (€357 a day), 10% ring-fenced for the hook A/B. Reserve (€2,000, day 28) is folded into TLDR AI in the simulation (approximation). Cost per MQL in €, with stop rules (without in brackets).
+
+| Option | Split | Sign-ups P10 / P50 / P90 | Cost per sign-up P50 | MQLs P10 / P50 / P90 | Cost per MQL P10 / P50 / P90 | Under €1,333 | Floor |
+|---|---|---|---|---|---|---|---|
+| approved-mix | TLDR AI €9,000, Neuron €3,000, EthicalAds €6,000, reserve €2,000 | 72 / 226 / 568 | €74 (€83) | 3 / 11 / 33 | 524 / 1,408 / 3,798 (606 / 1,538 / 4,000) | 48% (41%) | sign-ups yes, MQLs no |
+| **tldr-weighted (recommended)** | TLDR AI €14,000, EthicalAds €4,000, reserve €2,000 | 65 / 274 / 741 | €67 (€71) | 3 / 14 / 44 | 427 / 1,281 / 3,881 (465 / 1,333 / 5,000) | 51% (47%) | TLDR yes, EthicalAds first signal |
+| tldr-only | TLDR AI €18,000, reserve €2,000 | 58 / 294 / 881 | €68 (€68) | 2 / 15 / 52 | 373 / 1,250 / 4,048 (377 / 1,250 / 5,000) | 51% (51%) | yes |
+
+Stop rules (all): do not book the next newsletter send if the previous one is above €107 per sign-up 7 days after; pause EthicalAds at a 7-day rolling cost per sign-up above €107 after €1,500 spent, or €500 and 0 sign-ups; day 28 release the reserve to a channel at or under €67 (outer limit €107), else keep it; frequency cap 3 a week; no changes 2027-02-13 to 2027-02-16. Scale a channel only at €67 or less on 100+ sign-ups, in steps of at most 30%. The stop rules cut P50 spend to €15,714 and €17,929 in the first two options and fired on TLDR AI in about 29% of runs; the chance under the ceiling changed by 4-7 points, so the point estimate alone would have misled (learnings 2026-11-30).
+
+Why tldr-weighted: it matches TLDR AI only on P50 (€1,281 against €1,250) and keeps one native read, while no price is published for either. If the TLDR rate card comes back above €6,500 a slot, the plan fails whichever option is chosen.
+
+### Mixed view (paid, organic, combined)
+
+| Part | Cost | Result |
+|---|---|---|
+| Paid media | €20,000 | 14 MQLs at P50 (3-44) |
+| Paid team hours, 3-5 h/week × 8 weeks × €75 | €1,800-€3,000 (simulated P50 €2,324) | included in total cost per MQL €1,380-€1,401 for the TLDR-only option |
+| Organic, 12 months: 9-10 h/week × €75 + €300/month | €38,700-€42,600 | not forecast; to match €1,333 alone it needs 29-32 MQLs, about 590-650 sign-ups (49-54 a month) at 4.9% |
+| Combined | €60,500-€65,600 | needs 45-49 MQLs at €1,333; paid gives 14 at P50, so organic would have to supply about 31-35 |
+
+Organic: company blog guide and 2 SEO articles a month, backlinks (0.5-1 a month, 8-17 h each, fee: public data only), Reddit and Hacker News replies (disclosed). Reach, volumes and referral visits are not found, so no sign-up forecast. Downside: AI answers cut clicks 38-58% [S11]. Review points at months 3, 6, 9, 12 as in 06-strategy. Ceiling decides the paid part only; the combined figure is information (playbook 6a).
+
+## Scale budget (3 months, if the test passes)
+
+Hold €10,700 a month = €32,100; steps of at most 30% = €13,900, €18,100, €23,500 = €55,500. Mostly TLDR AI (assumed cap 4-6 sends a month, not found); EthicalAds only if it passed its gate. Gates: cost per sign-up at or under €67 (limit €107) on 100+ sign-ups; cost per MQL at or under €1,333 on 15+ MQLs read at 30 days; sign-up to credit purchase 3%+; sales accept quality; no step in Washington's Birthday week; a failed channel's money moves or stops.
+
+## Comparison
+
+| Channel | Effective CPM | Sign-up P50 | MQL P50 |
 |---|---|---|---|
-| Split: TLDR / Reddit / X ads / reserve | €11,000 / €7,000 / €0 / €2,000 (X organic only) | €8,000 / €7,000 / €3,000 / €2,000 | €7,000 / €9,000 / €2,000 / €2,000 |
-| Total, days, daily | €20,000, 56, €357 (Reddit €125, X €0) | €20,000, 56, €357 (Reddit €125, X €54) | €20,000, 56, €357 (Reddit €161, X €36) |
-| TLDR AI sends | 4 (weeks of 02-08, 02-22, 03-08, 03-22) | 3 (02-08, 03-08, 03-22) | 2-3 |
-| Expected sign-ups (low / typical / high) | 104 / 285 / 616 | 83 / 229 / 492 | 78 / 217 / 460 |
-| Expected MQLs (low / typical / high) | 3 / 14 / 49 | 3 / 11 / 39 | 2 / 11 / 37 |
-| Cost per sign-up, blended | €32 / €70 / €192 | €41 / €87 / €241 | €43 / €92 / €256 |
-| Cost per MQL, media (typical; band) | €1,430 (€1,170-€1,750) | €1,780 (€1,460-€2,190) | €1,880 (€1,540-€2,300) |
-| Ceiling €1,333 at typical | no, about 7% over (cost per MQL with team hours about €1,580) | no, about 34% over | no, about 41% over |
-| Floor (30 sign-ups) | yes (TLDR AI about 255; Reddit about 30 at typical only, a first signal) | yes (TLDR AI; Reddit borderline) | yes (TLDR AI and Reddit) |
-| 30 MQLs | no | no | no |
-| Paid team hours per week | 3-4 | 3-5 | 4-5 |
-| Organic hours per week (10 h assumed capacity) | 9.5-10 | 9.5-10 | 5.5-6.5 (lean) |
-| Total hours per week (15 assumed capacity) | 13-14, fits | 12.5-15, fits at the edge | 9.5-11.5, fits |
-| Paid money + hours (8 weeks × €75) | €21,800-€22,400 | €21,800-€23,000 | €22,400-€23,000 |
-| Organic, 12 months (hours × €75 + €300/month tools) | €40,650-€42,600 | €40,650-€42,600 | €25,050-€28,950 |
-| **Total cost, money + hours** | **€62,450-€65,000** | €62,450-€65,600 | €47,450-€51,950 |
-| Months | paid 2, organic 12, credit read to 2027-04-27 | same | same |
+| TLDR AI | €7.2 assumed (vendor €32-€55) | €65 | €1,222 (part, simulated) |
+| The Neuron | about €7.3 assumed | about €165 (hand check) | about €3,400 |
+| EthicalAds | €5.4 | €174 | €2,000 (undefined in 34% of runs) |
 
-- **Why the choice:** the user chose tldr-weighted and moved X's €2,000 to Reddit because X ads could not reach the floor (about 2 sign-ups). It puts the most money where a sign-up is cheapest, and is the closest option to the ceiling; its TLDR AI read (about 255 sign-ups) is decision-grade and Reddit rises from about 21 to about 30 sign-ups (first signal bordering on a read). Paid hours stay 3-4 a week and organic 9.5-10 (X organic kept), so cost with hours is €21,800-€22,400 and combined €62,450-€65,000; the other two options are unchanged and not chosen.
-- **Honest limit:** the pick passes only if TLDR AI performs at the bottom-up €51 per sign-up and the slot price stays near €2,650. If TLDR AI quotes several times that, fewer slots are bought and every option gets worse. If the user wants to pass the ceiling, the change is to drop Reddit and X and put €18,000 into TLDR AI (€1,040 per MQL typical); that is not offered as an option because it breaks the approved mix.
-- A/B: 10% of the paid budget (€2,000) is ring-fenced for the hook test (alternate TLDR AI sends, two Reddit ads per ad set); volume is likely too small to call a winner by day 56.
-- Stop rules (all options): skip the next TLDR AI slot if the last send is above €150 per sign-up 7 days after; pause a Reddit ad set at €800 and 0 sign-ups, or above €150 per sign-up after €2,000 or 14 days; (approved-split and reddit-read only: pause X at €1,000 and 0 sign-ups, or above €150 after €1,500); frequency cap 3 per user per week on Reddit; day 28: release the €2,000 reserve only to a channel at or under €67 per sign-up (outer limit €110, decided); no budget changes 2027-02-13 to 2027-02-16 (Washington's Birthday); no scale if cost per MQL is above €1,333 or sign-up to credit purchase is under 3% at the 2027-04-27 read.
-- Scale when: a channel is at or under €67 per sign-up on 100 sign-ups; steps of at most 30%.
-
-### Organic plans (hours × €75, 12 months, review points)
-
-- **O-plan (pick and approved split):** guide, three comparison pages, migration guide, 2 SEO articles a month (8-12 h each), backlinks 2 h/week (0.5-1 link a month, 8-17 h per link; 7 targets in 06b-seo; fee per link: public data only), Reddit and X replies by one developer-relations engineer, one Hacker News submission. 9.5-10 h/week, €37,050-€39,000 hours + €3,600 tools.
-- **O-lean (Reddit-read):** the same pages built in months 1-3, then monthly price refresh, backlinks 1 h/week, community 2 h/week. 5.5-6.5 h/week, €21,450-€25,350 + €3,600.
-- **Not forecast:** search volumes, reach per Reddit, X and Hacker News post, referral visits per link, social reach loss: public data only. Downside click loss on informational queries: 38%-58% [S12]. To match the ceiling the organic plan would need about 410-640 sign-ups over 12 months (34-53 a month); organic is judged on its own measures (pages indexed, rankings, referring domains, UTM sign-ups), the combined figure is information only.
-- Review points: month 3 (indexed, backlinks, UTM sign-ups), month 6 (sign-ups per hour by activity; cut the weakest), month 9 (rankings up to 4 places; AI-answer loss), month 12 (organic cost per MQL on total cost).
-
-## 3-month scale budget (only if the test passes; from 2027-04-28)
-
-| Scenario | Month 1 | Month 2 | Month 3 | Total |
-|---|---|---|---|---|
-| Hold (test run-rate, about €10,700 a month) | €10,700 | €10,700 | €10,700 | €32,100 |
-| Steps of at most 30% | €13,900 | €18,100 | €23,500 | €55,500 |
-
-Totals unchanged by the checkpoint 4 choice (same €20,000 over 56 days run-rate). Per channel: TLDR AI 65-80%, Reddit 20-35%, no X ads. Gates that release each step: cost per sign-up at or under €67 (€110 outer limit) on at least 100 sign-ups; cost per MQL at or under €1,333 on at least 15 MQLs (read 30 days after); sign-up to credit purchase at least 3% on at least 100 sign-ups; lead quality accepted by Perplexity; each step at most 30% above the month before; a channel that fails its gate loses its money. Capacity (TLDR AI sends a month, assumed 4-6; Reddit and X audience sizes) is `assumption` or: public data only.
-
-## Comparison and gaps between bottom-up and vendor figures
-
-| Channel | Bottom-up | Top-down (vendor) | Difference | Flag |
-|---|---|---|---|---|
-| TLDR AI effective CPM | €4.8 | €32-€55 (geometric mean about €43) | about 9 times | Yes: slot price is the biggest unknown |
-| TLDR AI cost per MQL | €1,040 | €1,140 | -9% | No |
-| Reddit cost per MQL | €4,750 | €6,360 | -25% | Yes, borderline; both above ceiling |
-| X cost per MQL | €20,800 | €20,900 | 0% | No |
-
-Segment check: the competitor segment (OpenAI, Anthropic, Google, xAI) is light on Google (0 ads on developer domains in 90 days, 06-F1, 03-F4); presence on Reddit, X and TLDR AI: public data only (RV1) and no developer newsletter sponsorship was found for any of the 11 companies (06-F5): possibly light, manual check.
+Segment check: frontier-model APIs showed 0 Google ads on their developer domains (03-F2); their presence in newsletters or EthicalAds: public data only (manual check).
 
 ## Assumptions
 
-Rate €1 = $1.0894 [S1]; TLDR slot €2,000-€3,500 (implied by 06-D4); opens 540,000-564,000 (publisher claim); click and sign-up rates as in the table; sign-up to credit purchase 3-8% (free-to-paid proxy, could not be read); €75/h, organic 10 h/week, paid 3-5 h/week, tools €300/month (06-D8 defaults, inputs §8 could not be read); capacity 15 h/week combined. Reserve of €2,000 modelled as added to TLDR AI at day 28 (the simulator has no sign-up gate). All benchmarks are US vendor data.
+TLDR AI slot €2,000-€6,500 (unpublished); Neuron €1,200-€4,500; opens 440-564k and 280-340k (publisher claims); TLDR CTR 0.4-1.5%, click to sign-up 0.5-3%; EthicalAds CTR 0.08-0.30%, click to sign-up 1-4%; lead to MQL 3-8%; €75/h; organic 9-10 h/week; paid 3-5 h/week; tools €300/month; saturation and fatigue values are assumptions. The top three drivers of cost per MQL are click-to-sign-up, CTR and the TLDR AI price; firm them up with the rate card and the first send.
+
+Assumption gaps: TLDR AI assumed CPM €7.2 against vendor €32-€55 (gap far above 25%); EthicalAds simulated €174 per sign-up against vendor €80 (+118%; seller CTR 0.12% against the vendor 0.8-1.5%); TLDR AI sign-up €65 against €56 and cost per MQL €1,281 against €1,143 are within 25%.
 
 ## Gaps
 
-Could not be read: TLDR AI prices, click rate, lead time; official Reddit minimum page (third-party only); X page fetched 403; search volumes and organic reach; deal value and margin; TLDR AI sends a month and Reddit/X audience sizes. Whole-slot rounding can cost one TLDR slot (about 52 sign-ups). The ECB figure was read through a page summary.
+- Connect HubSpot for your deal values.
+- The day-28 reserve is not simulated as a gate; stop rules use a cumulative 7-day approximation of the rolling figure.
+- The raw simulation files were read in part; per-part figures are those of the parts shown. The option-level ceiling check for the approved mix (€1,425) differs from the comparison table (€1,408).
+- From public data only; no ad account is connected.
 
 ## Sources
 
-1. ECB euro foreign exchange reference rates, daily file, USD 1.0894, 2026-11-30, accessed 2026-11-30. https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml [S1]
-2. TLDR advertise, AI engineers audience, undated, accessed 2026-11-30. https://advertise.tldr.tech/audiences/ai-engineers/ [S2]
-3. Single Grain, Reddit Ads cost and budget (third-party), 2026, accessed 2026-11-30. https://www.singlegrain.com/blog-posts/reddit-ads-cost-budget/ [S3]
-4. X Ads pricing help, undated, accessed 2026-11-30 (search result; fetch 403). https://business.x.com/en/help/overview/ads-pricing [S4]
-5. Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026, 2026-04-23. https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas [S5]
-6. Idlen, Developer Advertising Benchmarks 2026, 2026-01-20. https://www.idlen.io/blog/developer-advertising-benchmarks-2026/ [S6]
-7. daily.dev, Developer Paid Media Benchmarks 2026, 2026-10-29. https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/ [S7]
-8. Webtonic and Directive Consulting, Reddit CPC (benchmarks/channels.md), 2026-07 [S8]
-9. Refine Labs Q1 2026 (benchmarks/channels.md), 2026-04-01 [S9]
-10. Lenny's Newsletter with OpenView, free-to-paid, 2023-08-01. https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion [S10]
-11. Dupple, Best Tech Newsletters to Advertise In, 2026-04-24. https://dupple.com/learn/best-tech-newsletters-to-advertise-in.md [S11]
-12. Ahrefs, AI Overviews Reduce Clicks by 58%, 2026-02-04. https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/ [S12]
+1. S1 ECB euro reference rate, US dollar, 2026-11-30, accessed 2026-11-30.
+2. S2 EthicalAds, advertiser pricing (Q4 2026), https://www.ethicalads.io/advertisers/pricing/, undated, accessed 2026-11-30.
+3. S3 Dupple, Developer Advertising Channels Compared, https://dupple.com/learn/developer-advertising-channels-compared, 2026-11-11, accessed 2026-11-30.
+4. S4 TLDR advertise, AI engineers, https://advertise.tldr.tech/audiences/ai-engineers/, undated, accessed 2026-11-30.
+5. S5 Dupple, Best Tech Newsletters to Advertise In, 2026-04-24, accessed 2026-11-30.
+6. S6 Idlen, Developer Advertising Benchmarks 2026, 2026-01-20, accessed 2026-11-30.
+7. S7 Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026, 2026-04-23, accessed 2026-11-30.
+8. S8 Lenny's Newsletter with OpenView, free-to-paid conversion, 2023-08-01, accessed 2026-11-30.
+9. S9 Search results on TLDR, Rundown AI and Neuron sponsorship prices (snippets), https://dupple.com/learn/newsletter-advertising-cost-2026, 2026-04-23, accessed 2026-11-30.
+10. S10 earlier internal run (08-media-plan.json, 2026-11-30).
+11. S11 Ahrefs, AI Overviews Reduce Clicks by 58%, 2026-02-04, accessed 2026-11-30.

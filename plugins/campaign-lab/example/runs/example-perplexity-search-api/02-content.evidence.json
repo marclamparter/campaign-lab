@@ -1,47 +1,40 @@
 {
   "schema": "campaign-lab/evidence@1",
   "step": "02-content",
-  "product": "search-api",
   "run": "runs/example-perplexity-search-api",
-  "written": "2026-11-30T17:00:00+01:00",
+  "written": "2026-11-30T18:00:00+01:00",
   "findings": [
-    {"id": "02-F1", "text": "Perplexity published 6 developer posts in November against 8 in 90 days (2.25x average): spike.", "label": "observed", "evidence": [
-      {"source": "S1", "quote": "Freeze the web with Perplexity Time Machine", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S1", "quote": "Introducing Perplexity's Monitor API", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Per-competitor PESO findings"},
-    {"id": "02-F2", "text": "Parallel, Exa and You.com publish pages naming Perplexity's API; Perplexity has none of its own among 9 developer posts.", "label": "observed", "evidence": [
-      {"source": "S9", "quote": "Tavily vs Perplexity API for AI Agents: Results, Answers, and Credit Models", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S8", "quote": "Perplexity Sonar vs. Parallel (and what replaces Sonar)", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S16", "quote": "Exa vs Perplexity API: /versus/perplexity", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S1", "quote": "none of the nine listed developer posts is a comparison", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Alternatives and vs content"},
-    {"id": "02-F3", "text": "Exa MCP server 5,284 stars, Tavily MCP 2,507, Brave MCP 1.6k; Perplexity SDK 86 stars, no MCP repo with stars seen.", "label": "observed", "evidence": [
-      {"source": "S27", "quote": "stars: 5284, forks: 415, last_push 2026-11-21", "quote_by": "none", "snippet_unverified": false},
-      {"source": "S28", "quote": "stars: 2507, forks: 316, last_push 2026-11-18", "quote_by": "none", "snippet_unverified": false},
-      {"source": "S3", "quote": "stars: 86, forks: 37, last_push 2026-11-25", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Community and developer"},
-    {"id": "02-F4", "text": "Exa published 13 blog posts Sep to Nov 2026, including $100M annualized revenue and Exa 3.0.", "label": "observed", "evidence": [
-      {"source": "S6", "quote": "Exa Crosses $100M in Annualized Revenue", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S6", "quote": "Introducing Exa 3.0", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Per-competitor PESO findings"},
-    {"id": "02-F5", "text": "Frontier-model vendors: 0 to 4 web-search-related docs entries in 90 days each; no blog content found.", "label": "observed", "evidence": [
-      {"source": "S12", "quote": "web_fetch now only fetches URLs that already appeared in the session", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S13", "quote": "it searches a dedicated index of medical sources", "quote_by": "vendor", "snippet_unverified": false},
-      {"source": "S14", "quote": "google_search(queries)", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Activity score table"},
-    {"id": "02-F6", "text": "Perplexity has 31 Hugging Face models and 5 datasets; Tavily and Parallel one dataset each; others none found.", "label": "observed", "evidence": [
-      {"source": "S4", "quote": "perplexity-ai/pplx-decider-v1.1-27b", "quote_by": "none", "snippet_unverified": false},
-      {"source": "S29", "quote": "Tavily/tavily-company-search-benchmark", "quote_by": "none", "snippet_unverified": false},
-      {"source": "S30", "quote": "parallel-web/pws-decisions-benchmark", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Community and developer"},
-    {"id": "02-F7", "text": "Perplexity's benchmarks compare Agent API with its retired tiers (Sonar was retired on 27 Sep 2026); Tavily publishes a named customer story.", "label": "inferred", "evidence": [
-      {"source": "S5", "quote": "How Astelia Uses Tavily for Vulnerability Analysis at the Speed of Disclosure", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["01-F4"], "section": "Content gaps"},
-    {"id": "02-F8", "text": "You.com published 8 posts between 2026-11-12 and 2026-11-19, five of them MCP setup guides or launches; baseline unknown.", "label": "observed", "evidence": [
-      {"source": "S9", "quote": "How to Add Web Search to OpenCode With the You.com MCP Server", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Per-competitor PESO findings"},
-    {"id": "02-F9", "text": "Perplexity changelog has 65 entries Aug to Nov 2026 (6, 15, 19, 25 per month).", "label": "observed", "evidence": [
-      {"source": "S2", "quote": "Orchestrator API: general availability", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Per-competitor PESO findings"},
-    {"id": "02-F10", "text": "Exa raised $250M (2026-05-20); Tavily acquired by Nebius (2026-02-10); Parallel Series B (April 2026); You.com Series C 2025-09-03 is outside the 12-month window.", "label": "observed", "evidence": [
-      {"source": "S31", "quote": "Exa Raises $250 Million for AI-Powered Search Infrastructure", "quote_by": "editorial", "snippet_unverified": true},
-      {"source": "S33", "quote": "agreement to acquire Tavily", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["01-F2", "01-F3"], "section": "Per-competitor PESO findings"},
-    {"id": "02-F11", "text": "Kagi blog Sep to Nov has four posts, none on the API.", "label": "observed", "evidence": [
-      {"source": "S11", "quote": "Kagi Mail is here (Public Beta)", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Per-competitor PESO findings"},
-    {"id": "02-F12", "text": "Third parties (Linkup, Valyu, Firecrawl, cloro) publish Perplexity API alternatives content; the retired product name outlives the retirement.", "label": "inferred", "evidence": [
-      {"source": "S19", "quote": "Why Developers are Choosing the Linkup API Over Perplexity Sonar", "quote_by": "vendor", "snippet_unverified": true},
-      {"source": "S17", "quote": "Perplexity Sonar Alternatives for Developers 2026", "quote_by": "vendor", "snippet_unverified": true}], "upstream": ["01-F1"], "section": "Alternatives and vs content"}
+    {"id": "02-F1", "text": "Perplexity's developer activity is unchanged since the baseline: latest post 2026-11-25, no versus content, perplexity-py 86 stars.", "label": "observed",
+     "evidence": [
+       {"source": "S5", "quote": "Freeze the web with Perplexity Time Machine", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S9", "quote": "86 stars", "quote_by": "none", "snippet_unverified": false}],
+     "upstream": [], "section": "Per-competitor PESO findings (changes only)"},
+    {"id": "02-F2", "text": "Amazon Bedrock AgentCore Web Search went GA as a direct API on 2026-11-10 at $7 per 1,000 queries; activity score 5.5 with a launch spike, low confidence.", "label": "proxy",
+     "evidence": [
+       {"source": "S6", "quote": "search the web with a single API call", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S12", "quote": "Introducing the Web Search API on Amazon Bedrock AgentCore", "quote_by": "vendor", "snippet_unverified": true}],
+     "upstream": [], "section": "Activity score table (by segment)"},
+    {"id": "02-F3", "text": "Exa remains the most active search-API publisher: 12 posts in 90 days, newest 2026-11-23, score 10.1.", "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "Exa Search, now in the EU", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Activity score table (by segment)"},
+    {"id": "02-F4", "text": "Tavily's baseline spike is not confirmed: 2 dated posts in the last 30 days against a 2.33 monthly average.", "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "Europe's agents need web search that stays in the EU", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Per-competitor PESO findings (changes only)"},
+    {"id": "02-F5", "text": "Brave published two Search API posts in the last 30 days (scraping, x402 payments) and runs MCP, skills and CLI repos.", "label": "observed",
+     "evidence": [
+       {"source": "S3", "quote": "The Brave Search API now accepts agentic payments via the x402 protocol", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S10", "quote": "Official skills for using Brave Search API with AI coding agents.", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Community and developer"},
+    {"id": "02-F6", "text": "OpenAI's only web search changelog entry in the window is 2026-11-24 (medical index); nothing since.", "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "it searches a dedicated index of medical sources", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": [], "section": "Per-competitor PESO findings (changes only)"},
+    {"id": "02-F7", "text": "Score changes against the baseline for Exa, Tavily and Brave come mainly from recounts and trend re-reads, not new activity.", "label": "inferred",
+     "evidence": [
+       {"source": "S14", "quote": "baseline volumes: Exa 4.33, Tavily 2.33, Brave 0.67 per month", "quote_by": "analyst", "snippet_unverified": false}],
+     "upstream": [], "section": "Changes since baseline"}
   ],
   "decisions": ["02-D1", "02-D2", "02-D3"]
 }

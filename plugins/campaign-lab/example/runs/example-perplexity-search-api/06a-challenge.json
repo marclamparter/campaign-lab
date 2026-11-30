@@ -1,0 +1,66 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06a-challenge",
+  "agent": "challenger",
+  "run": "runs/example-perplexity-search-api",
+  "company": "perplexity",
+  "product": "search-api",
+  "mode": "mixed",
+  "written": "2026-11-30T19:45:00+01:00",
+  "status": "complete",
+  "headline": "Channels and budget follow the research; the hook leads on a $5 price buyers call average and the offer ignores the free tiers they compare.",
+  "report": "runs/example-perplexity-search-api/06a-challenge.md",
+  "evidence": "runs/example-perplexity-search-api/06a-challenge.evidence.json",
+  "inputs": ["06-strategy", "01-competitors", "02-content", "03-ads", "04-market", "05-brand"],
+  "summary": [
+    "Verdict: contradicts, on hook and offer only. Channels (newsletters €12,000, native €6,000, €2,000 reserve), Reddit/X/Google/LinkedIn rejections, 56 days and the budget flag all follow 04-F2, 04-F5 and 04-F9.",
+    "Hook A 'web search at $5 per 1,000' leads with a price Hacker News developers call 'closer to average' and that Parallel matches (04-F6, 01-F3); the plan itself says price does not separate Perplexity from search APIs (06-F4).",
+    "The offer compares list prices per 1,000 only, while buyers compare free monthly allowances first (04-F6, 01-F4); even the plan's chosen segment has one (Gemini API: 5,000 free queries a month before $14 per 1,000).",
+    "One bolder option, 'Free allowance first': same channels and split, guide and hook rebuilt around free allowances, then price after them, with Fast Search $1 per 1,000 (P23) and one key (P2).",
+    "Its cost per sign-up is the research's reported range, €23-€138 (newsletter row, $25-$150, 04-F2), not simulated; main risk: Perplexity's own sign-up credit has no published amount (05-F5)."
+  ],
+  "key_findings": [
+    {"id": "06a-F1", "text": "Hook A leads with '$5 per 1,000', which buyers call 'closer to average' (04-F6) and Parallel matches (01-F3); only against frontier-model search does $5 separate, and hook A does not name that comparison.", "label": "inferred"},
+    {"id": "06a-F2", "text": "Offer and both hooks are silent on free monthly allowances, the comparison buyers make first (04-F6; Exa $10, Tavily 1,000 credits, 01-F4); Gemini API in the plan's own segment gives 5,000 free queries a month.", "label": "inferred"},
+    {"id": "06a-F3", "text": "Channel mix, split, reserve rule, 56-day duration and budget flag follow the run's findings (04-F2, 04-F5, 04-F8, 04-F9, 03-F1).", "label": "inferred"},
+    {"id": "06a-F4", "text": "Option bolder-1 keeps the plan's channels, so its cost per sign-up is the same reported range, €23-€138 ($25-$150, newsletter row, 04-F2); not simulated.", "label": "inferred"}
+  ],
+  "key_numbers": {
+    "bolder1_cost_per_signup": {"low": 23, "high": 138, "unit": "EUR per sign-up (reported newsletter row $25-$150 at 1.0894)", "source": "04-F2", "type": "proxy"}
+  },
+  "decisions": [
+    {"id": "06a-D1", "decision": "Verdict contradicts on hook and offer; one option only, changing offer and hook, channels unchanged.", "why": "The channel choices follow the research, so a channel option would be a preference; in-IDE from day 1 is already the strategist's stated alternative and rests on single-vendor data the research labels very low confidence.", "based_on": ["06a-F1", "06a-F2", "06a-F3"], "alternatives": ["Second option: newsletters + in-IDE from day 1 (already the plan's alternative)"]}
+  ],
+  "data": {
+    "verdict": "contradicts",
+    "follows_line": null,
+    "contradictions": [
+      {"choice": "hook", "plan": "Give your agent web search at $5 per 1,000 successful requests.", "finding": "HN developers: 'The $5 per 1k is not expensive, I'd say it's closer to average' and rank 'Exa and tavily #1'; Parallel says its $1 and $5 tiers match Perplexity; the plan's own 06-F4 says price does not separate Perplexity from search APIs.", "based_on": ["04-F6", "01-F3", "06-F4"]},
+      {"choice": "offer", "plan": "Ungated guide 'Web search for agents: cost per 1,000 queries, eight options side by side', list prices only; no free allowance shown.", "finding": "Buyers compare against 'a few thousand searches free per month' (Exa $10 a month, Tavily 1,000 credits a month); Gemini API, in the plan's chosen segment, gives 5,000 free queries a month before $14 per 1,000; 04 demand gap names the free-credit message.", "based_on": ["04-F6", "01-F4", "05-F5"]}
+    ],
+    "options": [
+      {"id": "bolder-1", "name": "Free allowance first", "changes": ["offer", "hook"],
+       "channels": [{"channel": "AI newsletters (TLDR AI first, then The Rundown AI or The Neuron)", "budget": 12000}, {"channel": "Native developer networks (daily.dev, EthicalAds or Carbon)", "budget": 6000}, {"channel": "Day-28 reserve (plan's rule)", "budget": 2000}],
+       "offer": "Ungated guide 'What web search for agents costs after the free tier': each of the eight options' free monthly allowance, then price per 1,000 after it, sourced and dated, plus Perplexity's one-key total for search ($5, or $1 Fast Search) and page fetch ($1 per 1,000 URLs); leads to 'Get your API key'.",
+       "hook": "Past the free tier, built-in model search lists at $10-$14 per 1,000 plus tokens. Perplexity: $1 with Fast Search, search and page fetch on one key.",
+       "cost_per_result": {"low": 23, "high": 138, "unit": "per sign-up", "currency": "EUR", "based_on": ["04-F2"]},
+       "why_bolder": "Meets the buyer's real first comparison, free allowances, head-on instead of leading with a price they call average, and leads on the $1 Fast Search point (P23), under Exa Lite $4 and AWS $7 (01-F4, 01-F2), with one key as the difference (P2, P25).",
+       "risk": "Perplexity's sign-up credit has no published amount (05-F5, P9), so the guide shows Perplexity without a free allowance next to rivals that have one; Fast Search is matched by Parallel at $1 (01-F3), so no 'cheapest' claim; cost range is a reported benchmark, not simulated, and TLDR AI's price is still unpublished (04-F8)."}
+    ]
+  },
+  "gaps": [
+    "Option cost is the research's reported newsletter row ($25-$150 per sign-up); the native row is per lead ($50-$150, Idlen) and is not used as a per-sign-up input.",
+    "No effect size for a free-allowance hook versus a price hook exists in the run; the A/B in the plan would measure it.",
+    "Not found: Perplexity sign-up credit amount (05-F5)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "This run, 06-strategy.json (strategist)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S2", "title": "This run, 04-market.json (market researcher)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S3", "title": "This run, 01-competitors.json (competitor scout)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S4", "title": "This run, 05-brand.json (brand auditor)", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S5", "title": "This run, 03-ads.json and 02-content.json", "url": null, "internal": true, "published": "2026-11-30", "accessed": "2026-11-30"},
+    {"id": "S6", "title": "Hacker News comments via Algolia search, query tavily (from 04-market S2)", "url": "https://hn.algolia.com/api/v1/search?query=tavily&tags=comment&hitsPerPage=15", "published": "2026-11-14", "accessed": "2026-11-30"},
+    {"id": "S7", "title": "Gemini grounding with Google Search (from 01-competitors S15)", "url": "https://aistudio.google.com/docs/google-search", "published": null, "accessed": "2026-11-30"},
+    {"id": "S8", "title": "Toolradar, Cost Per Lead Benchmarks for B2B SaaS 2026 (from 04-market S14)", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026-04-23", "accessed": "2026-11-30"}
+  ]
+}

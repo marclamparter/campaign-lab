@@ -1,148 +1,155 @@
-# Monitor (simulated): 09 · perplexity / Perplexity Search API
+# 09 Monitor (simulated): Perplexity Search API, lead gen, mixed run
 
-- **Step:** 09-monitor (day-by-day play-out, 56 days from 2027-02-01)
-- **Agent:** monitor
+- **Step:** 09-monitor (monitor, simulated)
 - **Run folder:** runs/example-perplexity-search-api
 - **Date written:** 2026-11-30
-- **Mode:** mixed (paid day by day; organic by month, cost and hours only)
-- **Simulation runs:** 5,000 (seed 42), `cl-simulate --daily` for each option and for the chosen option's two parts
-- **Status:** partial (the two non-chosen options are summary-level only; part-level A/B and stop-rule play-out not run for them)
+- **Status:** complete (paid part simulated day by day; organic read by month, not simulated)
+- **Runs:** 2,000 per option (seed 42, same as the simulator)
 
 ## Summary
 
-- **Chosen tldr-weighted, whole-mix paid play-out (raw/09-daily-tldr-weighted.json):** spend €15,000 at P50 (€15,000–€20,000), 368 sign-ups (129–874), 19 MQLs (5–51), €45.87 per sign-up, **€882 per MQL (€321–€2,500)**. Under the €1,333 ceiling at P50; under it in 67% of runs.
-- **Reddit is the risk.** The stop rule (cost per sign-up above €150 for 3 days from day 14) pauses Reddit in 68% of runs, on day 16 at P50 (day 19 at P90). In those runs Reddit spends €2,000 of €7,000. Day 16 is 2027-02-16, inside the Washington's Birthday freeze.
-- **A/B:** the simulator tests CTR only. TLDR AI calls a CTR winner on day 7 in 61% of runs; Reddit in 16% by day 7 and 46% by day 56. The agreed winner metric, cost per sign-up, is not simulated, so **no winner is called**.
-- **Fatigue:** TLDR AI warns on day 30 in every run; Reddit warns on day 20 in every run and ends at 0.70 of its CTR (the refresh line).
-- **Day-28 reserve gate (€67 per sign-up, €110 outer limit):** flagged above €67 in 22% of TLDR AI runs and 26% of Reddit runs. The simulator spends the reserve from day 1, which is a gap (below).
-- **Organic (O-plan, 12 months):** €41,432 at P50 (€39,833–€43,187), 9.7 h a week against 10 h. **Organic sign-ups and MQLs are not simulated** (search volumes, reach per post and referral visits: public data only), so there is no organic cost per MQL.
+- **Headline basis (mixed run):** the whole-mix paid play-out for tldr-weighted (`raw/09-daily-tldr-weighted.json`). At day 56 the P50 is 286 sign-ups, 15 MQLs, €17,929 spent and **€1,195 per MQL (P10 €400, P90 €3,979)**. 52% of runs are under the €1,333 ceiling, so the pass is close to a coin flip.
+- **Weekly path:** by day 28 (2027-02-28) the P50 is 158 sign-ups and 8 MQLs at €1,241 per MQL; the cost per MQL moves between €1,164 and €1,250 from day 21 to day 49.
+- **Stop rules:** the EthicalAds cost-per-sign-up rule fires in 74% of runs (P50 day 27). The TLDR AI rule fires in 26% of runs (day 34). Neither fires in the 2027-02-13 to 02-16 freeze.
+- **A/B:** no winner called. The agreed winning metric is cost per sign-up, which cl-simulate does not model; the simulator's CTR call (B, P50 day 7, 81% of runs by day 56) is a leading read only.
+- **Fatigue:** EthicalAds crosses the 0.85 warn band on day 16 and the 0.70 refresh band on day 44 in every run. TLDR AI crosses 0.85 on day 20 and does not reach 0.70 in the window.
+- **Day-28 reserve (€2,000):** decided on 2027-02-28. The simulator folds the reserve into TLDR AI from day 1, so this decision is not simulated.
+- **Comparison (tldr-only, one channel):** P50 €1,176 per MQL (P10 €357, P90 €4,048), 53% under the ceiling. On the total-cost basis (with 3-5 h/week paid time) the P50 is €1,292 per MQL (08-simulation).
 
 ## Per option
 
-### tldr-weighted (chosen): TLDR AI €11,000, Reddit €7,000, X €0, reserve €2,000 on day 28
+### tldr-weighted (chosen; whole-mix paid play-out)
 
-**Weekly view (whole mix, paid, P50; P10–P90 in brackets)**
+Daily file: `raw/09-daily-tldr-weighted.json`. Parts: `raw/09-daily-tldr-weighted-tldr-ai.json` (A/B, TLDR AI stop rule, fatigue) and `raw/09-daily-tldr-weighted-ethicalads.json` (EthicalAds stop rule, fatigue). The mix file has no paths; the paths below are per part.
 
-| Day | Date | Spend | Impressions | Sign-ups | MQL | Cost per sign-up | Cost per MQL |
-|---|---|---|---|---|---|---|---|
-| 7 | 2027-02-07 | €2,500 | 445,920 (327,994–656,918) | 54 (20–125) | 3 (0–8) | €46.30 | €833 (€312–€2,500) |
-| 14 | 2027-02-14 | €5,000 | 892,076 (–1,314,275) | 104 (41–246) | 5 (1–15) | €48.08 | €833 (€333–€2,500) |
-| 21 | 2027-02-21 | €6,875 (€6,875–€7,500) | – | 153 (57–359) | 8 (2–21) | €46.88 | €859 (€327–€2,857) |
-| 28 | 2027-02-28 | €8,500 (€8,500–€10,000) | 1,669,995 (1,174,394–2,512,547) | – | 10 (3–28) | €46.20 | €850 (€323–€2,833) |
-| 36 | 2027-03-08 | €10,357 (€10,357–€12,857) | 2,097,486 (1,460,279–3,197,653) | 248 (89–587) | 13 (3–35) | €45.83 | – |
-| 43 | 2027-03-15 | €11,982 (€11,982–€15,357) | 2,468,279 (1,703,932–3,787,859) | 290 (104–686) | 15 (4–41) | €45.66 | €856 (€321–€2,560) |
-| 51 | 2027-03-23 | €13,839 (€13,839–€18,214) | – | – | 17 (5–48) | – | €867 (€320–€2,602) |
-| 56 | 2027-03-28 | €15,000 (€15,000–€20,000) | 3,153,056 (2,159,407–4,888,112) | 368 (129–874) | 19 (5–51) | €45.87 | €882 (€321–€2,500) |
+**Weekly view (P50; P10-P90 in brackets; per-metric percentiles, not one run)**
 
-A dash means that row was not read from the daily file; the full per-day rows are in raw/09-daily-tldr-weighted.json. Spend stays flat at €232 a day for TLDR AI (€13,000 in total, reserve included) and at €125 a day for Reddit until it pauses.
+| Day | Date | Spend | Sign-ups | MQLs | Cost per sign-up | Cost per MQL |
+|---|---|---|---|---|---|---|
+| 7 | 2027-02-07 | €2,500 | 43 (15-118) | 2 (0-8) | €58 (€21-€167) | €833 (€313-€2,500) |
+| 14 | 2027-02-14 | €5,000 | 83 (31-226) | 4 (1-14) | €60 (€22-€161) | €1,000 (€333-€5,000) |
+| 21 | 2027-02-21 | €7,500 | 122 (45-331) | 6 (1-20) | €61 (€23-€167) | €1,250 (€357-€3,750) |
+| 28 | 2027-02-28 | €9,929 (€9,929-€10,000) | 158 (57-427) | 8 (2-26) | €63 (€23-€174) | €1,241 (€382-€4,964) |
+| 35 | 2027-03-07 | €11,929 (€11,643-€12,500) | 191 (67-518) | 10 (2-32) | €63 (€23-€174) | €1,193 (€385-€4,071) |
+| 42 | 2027-03-14 | €13,929 (€11,643-€15,000) | 224 (68-607) | 11 (3-37) | €63 (€24-€174) | €1,164 (€387-€4,238) |
+| 49 | 2027-03-21 | €15,929 (€11,643-€17,500) | 256 (69-690) | 13 (3-41) | €64 (€24-€174) | €1,225 (€398-€3,982) |
+| 56 | 2027-03-28 | €17,929 (€11,643-€20,000) | 286 (69-770) | 15 (3-47) | €65 (€24-€174) | €1,195 (€400-€3,979) |
 
-**Key days (paths, P10 / P50 / P90 by total MQL)**
+The P10 spend stays at €11,643 from about day 34: in 10% of runs the EthicalAds and TLDR AI spend has already stopped by then.
 
-- **P10 path (186 sign-ups, 4 MQL, €3,250 per MQL):** Reddit pauses on day 16 after €2,000. The TLDR AI cost-per-sign-up flag at €67 fires on day 48 (cumulative). No TLDR AI pause; cost per sign-up ends at €70.
-- **P50 path (301 TLDR AI sign-ups, 17 MQL, €765 per MQL):** Reddit does not pause (cumulative cost per sign-up €86–€96 from day 16 to day 30). Reddit fatigue warns on day 20. The Reddit flag at €67 fires on day 28 (cumulative €94.59). The A/B winner is called on day 9 for Reddit (B).
-- **P90 path (1,216 TLDR AI sign-ups, 49 MQL, €265 per MQL):** no pause, no flag; the hook winner is B.
-- P10 and P90 diverge mainly on Reddit (P10 pauses, P90 spends to €7,000) and on sign-up volume (TLDR AI 186 to 1,216).
+**Key days**
+- **Day 1 (2027-02-01):** launch. Day 1 cost per MQL is undefined in 66% of runs (no MQL yet).
+- **Day 8 (2027-02-08):** TLDR AI send 1.
+- **Day 15 (2027-02-15):** first 7-day read of send 1 (inside the freeze; read only).
+- **Day 16 (2027-02-16):** EthicalAds warn band (0.85) in every run.
+- **Day 20 (2027-02-20):** TLDR AI warn band in every run.
+- **Day 22 (2027-02-22):** TLDR AI send 2, if send 1 was under €107.
+- **Day 27 (2027-02-27):** EthicalAds stop rule fires in the median run; the channel is paused from day 28.
+- **Day 28 (2027-02-28):** day-28 review, reserve decision.
+- **Day 34 (2027-03-06):** TLDR AI stop rule fires in the median run (26% of runs).
+- **Day 44 (2027-03-16):** EthicalAds 0.70 refresh band in every run.
+- **Day 56 (2027-03-28):** window ends; credit-purchase read continues to 2027-04-27.
 
-**A/B (CTR, simulator's metric; not the agreed winner)**
+**Paths per part (3 runs ranked by total MQL)**
+- *TLDR AI, P50 path:* A/B called B on day 7; fatigue warn on day 20.
+- *TLDR AI, P10 path:* A/B called B on day 56 (the last look); the path has few MQLs.
+- *EthicalAds, P50 path:* 43 sign-ups, 1 MQL, €4,000 cost per MQL (the path runs out of spend at its stop day 27); fatigue refresh on day 44.
+- *Whole-mix paths:* not produced by the simulator for a mix. The single-channel comparison paths (tldr-only) are P10 136 sign-ups / 2 MQL (€7,500 per MQL), P50 191 / 16 (€1,250), P90 1,170 / 55 (€364). They diverge from the per-metric percentiles above; the P10 path is much worse than the per-metric P10.
 
-| Part | Impressions needed per variant | Sample reached | Winner called | Day called |
+### tldr-only (comparison)
+
+Daily file: `raw/09-daily-tldr-only.json`.
+
+- **Day 56 (P50):** €1,176 per MQL (P10 €357, P90 €4,048), 309 sign-ups, €20,000 spent; cost per sign-up about €65. Total-cost basis (with paid hours) €1,292 per MQL at P50 (08-simulation). Weekly values for this option are in the daily file, not repeated here.
+- **A/B:** CTR call B on day 7 (P50) in 84% of runs by day 56; the cost-per-sign-up winner is not simulated.
+- **Fatigue:** TLDR AI warn band on day 20 in every run; refresh band (0.70) not reached in the window.
+- **Stop rule:** TLDR AI cost-per-sign-up rule fires in 29% of runs, day 34 at P10, P50 and P90.
+
+## A/B result
+
+| Option | Part tested | Variable / winning metric (agreed) | Simulated call | Result |
 |---|---|---|---|---|
-| TLDR AI | 47,741 (20% lift on a 0.90% CTR) | 100% of runs | 84% of runs (correct 99.9%) | Day 7 in 61% of runs; day 56 for the rest |
-| Reddit | 61,353 (20% lift on a 0.70% CTR) | 74% of runs | 46% of runs | Day 7 in 16%; day 28 in 32%; day 56 in 46% |
+| tldr-weighted | TLDR AI hook | Hook, cost per sign-up (guardrail: sign-up-to-credit-purchase) | CTR only: B on day 7 (P50 and P10), day 56 (P90); called in 81% of runs; needed 48,271 impressions per variant (P50 reached 1,046,644) | **No winner on the agreed metric.** Not enough data to call on cost per sign-up by day 56 in this simulator; the CTR call is a leading read. The credit-purchase guardrail is not simulated. |
+| tldr-only | TLDR AI hook | Same | CTR only: B on day 7 (P50), called in 84% of runs | Same |
 
-- **Winner: none.** The agreed metric is cost per sign-up, with credit-purchase rate as the guardrail. The simulator does not run that test, so **not enough data to call on cost per sign-up by day 28** (and Reddit reaches only about 10 sign-ups by day 56 in the median run). Its CTR call (B on TLDR AI, day 7) is information only.
-- The first TLDR AI send is in the week of 2027-02-08, so the day-7 CTR call reads the first send alone. Judge the hook on the send-level reads.
+The CTR result is a leading read: B shows a higher click-through rate in most runs, but a higher CTR does not establish a lower cost per sign-up. The real read should use the sign-up count per variant after the 7-day read of each send.
 
-**Fatigue**
+## Ad fatigue
 
-| Part | Band | Day | Action |
+| Option part | Warn 0.85 | Refresh 0.70 | Action |
 |---|---|---|---|
-| Reddit | warn (CTR multiplier below 0.85) | 20 (2027-02-20), all runs | Brief a new Reddit post or hook, live before the day-28 gate. Keep the cap of 3 impressions per user per week. |
-| Reddit | refresh (below 0.70) | not crossed in the band rule; ends at 0.70 | Refresh before any scale |
-| TLDR AI | warn | 30 (2027-03-02), all runs | Refresh the creative for the next send; keep the winning hook |
-| TLDR AI | refresh | not reached (ends at 0.78) | None |
+| EthicalAds | Day 16 (all runs) | Day 44 (all runs) | Prepare new creative on day 16; refresh by day 44 or cut spend |
+| TLDR AI | Day 20 (all runs) | Not reached (ends at 0.70 on day 56) | Prepare a new hook for send 3 on day 20; no refresh inside the window |
 
-**Stop rules (share of runs and the day they fire; path days in brackets)**
+Each fatigue band is a model input (half-life 21 days EthicalAds, 28 days TLDR AI). The simulator does not model a creative refresh after the band, so the ends above assume none.
 
-| Rule (plain words) | Share of runs | Day P50 (P90) | Triggered in paths (P10 / P50 / P90) |
+## Stop rules triggered
+
+| Rule (plain words) | P10 | P50 | P90 | Share of runs |
+|---|---|---|---|---|
+| EthicalAds: cost per sign-up above €107 for 7 days, from day 21 | day 27 | day 27 | day 32 | 74% |
+| TLDR AI: cost per sign-up above €107 for 7 days, from day 28 | day 34 | day 34 | day 36 | 26% |
+| TLDR AI only (comparison): cost per sign-up above €107 for 7 days, from day 28 | day 34 | day 34 | day 34 | 29% |
+
+Rules from 06 that the simulator does not model as written:
+- **Do not book the next newsletter send** after one above €107 (per send, first read on day 15). The simulator only gates from day 28, so the real rule acts about two weeks earlier than the simulated stop.
+- **Native network pause:** €107 per sign-up after €1,500 spent, or €500 with no sign-ups. The simulator uses a cumulative rule from day 21.
+- **No scale:** cost per MQL above €1,333 or credit purchase below 3% at the 2027-04-27 read (after the window).
+
+## Manager actions
+
+Weekly review, with the freeze window 2027-02-13 to 02-16 (no changes; reads only). Budget changes are at most 30% at a time.
+
+| Day | Date | What the manager sees | What they do |
 |---|---|---|---|
-| Reddit: cost per sign-up above €150 for 3 days from day 14, pause Reddit | 68% | 16 (19) | P10: day 16, pause after €2,000. P50: no. P90: no. |
-| TLDR AI: cost per sign-up above €150 for 3 days from day 14, do not book the next slot | 7% | 16 (28) | None |
-| Day 28 reserve gate: cost per sign-up above €67 (flag) | TLDR AI 22%, Reddit 26% | 28 | TLDR AI path P10: day 48. Reddit path P50: day 28. |
-| Day 28 outer limit: cost per sign-up above €110 (flag) | TLDR AI 6.5%, Reddit 14% | 28 (40 / 41) | Not in paths |
-| Reddit: €800 spent with no sign-up, pause | not modelled | – | – |
-| Cost per MQL above €1,333 for 5 days with at least 5 MQLs, pause and review lead quality | not simulated as a stop rule | – | P50 stays at €833–€893 from day 7 to day 56; P90 is €2,500 at day 56 |
+| 7 | 2027-02-07 | Send 1 not yet read; hook CTR and sign-up counts from the first days | Check tracking (UTM, Console sign-up); if the CTR is under the P10 path (0.46%), change the hook before send 2 |
+| 15 | 2027-02-15 | 7-day read of send 1 | Cost per sign-up above €107: do not book send 2 (2027-02-22). Read only in the freeze |
+| 16 | 2027-02-16 | EthicalAds warn band in every run | Prepare new EthicalAds creative |
+| 20 | 2027-02-20 | TLDR AI warn band in every run | Prepare the new TLDR AI hook for send 3 |
+| 21-27 | 2027-02-21 to 02-27 | EthicalAds 7-day cost per sign-up | Pause EthicalAds when above €107 for 7 days (median run: day 27) |
+| 28 | 2027-02-28 | Day-28 review | Release €2,000 reserve: in-IDE probe if send 1 was read; else the channel under €67 per sign-up; never above €107; else keep |
+| 34 | 2027-03-06 | TLDR AI 7-day cost per sign-up | Pause send 3 (2027-03-08) if send 2 read above €107 (median run) |
+| 44 | 2027-03-16 | EthicalAds 0.70 refresh band | Refresh the creative, or cut EthicalAds spend |
+| 56 | 2027-03-28 | Window ends; cost per MQL P50 about €1,195 | Continue reads to 2027-04-27; no scale before the credit-purchase read; if cost per MQL is above €1,333 for 5 days after the first 30 credit-purchase reads, pause and review the lead-to-MQL rate with Sales |
 
-**Manager actions (chosen option)**
+Trigger points in the 08 summary (for reference):
+- TLDR AI CTR below 0.46% by day 7 (P10): change the hook.
+- Under 11 TLDR AI sign-ups by day 7, or under 23 by day 14 (P10): check tracking and the landing page before touching budget.
+- Cost per MQL above €1,333 for 5 days after the first 30 credit-purchase reads: pause.
 
-| Day | Date | Action |
+## Organic, by month (costed, not simulated)
+
+Organic has no daily mode. Leading indicators only: no organic MQL forecast. Cost €38,700-€42,600 over 12 months (9-10 h/week at €75/h plus €300/month tools; defaults, inputs §8 not found). The downside (AI answers cut clicks 38-58%) is a parameter, not a forecast.
+
+| Month | What the team sees | What the team does |
 |---|---|---|
-| 1 | 2027-02-01 | Launch TLDR AI (first send week of 2027-02-08) and Reddit at about €125 a day to the comparison guide. Hold the €2,000 reserve. UTM per channel and the Console sign-up event live. |
-| 7 | 2027-02-07 | Read TLDR AI CTR and sign-ups. Below 0.46% CTR: change the hook (triggers 1). Under 14 sign-ups: check tracking and the landing page before touching budget. |
-| 13 to 16 | 2027-02-13 to 02-16 | Freeze: no budget changes. Stop rules still run. |
-| 16 | 2027-02-16 | Reddit pauses under the stop rule in 68% of runs. This is a safety action; confirm with the user that it is exempt from the freeze. Do not book the next TLDR AI slot if the last send cost more than €150 per sign-up (7% of runs). |
-| 20 | 2027-02-20 | Reddit fatigue warning: brief a new Reddit hook, live by day 28. |
-| 28 | 2027-02-28 | **Reserve gate (user rule):** release the €2,000 only to a channel under €67 per sign-up. TLDR AI is flagged above €67 in 22% of runs, so the gate passes in about 78%. Reddit is flagged in 26% of runs that are still live; in the 68% that paused on day 16 there is no Reddit spend to add to. Above €110 on both: keep the reserve. Change at most 30% at a time. |
-| 30 | 2027-03-02 | TLDR AI fatigue warning: refresh the creative for the next send. |
-| 56 | 2027-03-28 | Paid ends. Read cost per MQL and the credit-purchase rate to 2027-04-27. No scale unless cost per MQL is under the ceiling and sign-up-to-credit-purchase is at least 3%. |
+| 1 | Guide live 2027-01-25; first articles not yet indexed | Check indexing of the guide and the first two articles |
+| 3 | Guide and first 6 articles indexed; own-brand price and key terms; organic sign-ups by UTM | Fix indexing or titles before writing new pages |
+| 6 | Sign-ups per hour by activity (articles, backlinks, Reddit, Hacker News) | Cut the lowest-yield activity; move hours to the best |
+| 9 | Comparison terms up to four places; AI-answer click loss checked | Refresh prices; drop terms with no movement |
+| 12 | Organic cost per MQL on total cost against €1,333 | Keep, cut or hand over to paid |
 
-**Trigger points (from the simulator, tldr-weighted):** sign-ups below 14 by day 7 or below 29 by day 14 (check tracking and the landing page); TLDR AI cumulative CTR below 0.46% by day 7 (change the hook); Reddit or TLDR AI cost per sign-up above €150 after day 14 (pause or skip the slot); day 28 gate as above.
+Leading indicators at any month: pages indexed, rankings on the 7 keywords, referring domains to the guide, organic and community sign-ups (UTM), Hacker News and Reddit replies with upvotes, returning visitors to the guide and pricing. These are not MQLs.
 
-### approved-split (not chosen): TLDR AI €8,000, Reddit €7,000, X €3,000, reserve €2,000
+## Lessons (proposed for learnings.md; the coordinator writes them)
 
-- Whole-mix summary only (raw/09-daily-approved-split.json): cost per MQL **€367 / €989 / €2,976**; 15 MQL at P50 (4–39); 282 sign-ups at P50; spend €12,857 at P50 (€17,857 at P90).
-- A/B and stop-rule shares: not read. Part-level daily files were not run for this option in this step.
-- Organic and cost are as in the summary below.
-
-### reddit-read (not chosen): TLDR AI €7,000, Reddit €9,000, X €2,000, reserve €2,000
-
-- Whole-mix summary only (raw/09-daily-reddit-read.json): cost per MQL **€394 / €1,012 / €3,036**; 14 MQL at P50 (3–37); 266 sign-ups at P50; spend €12,143 at P50.
-- A/B and stop-rule shares: not read.
-
-## Organic by month (O-plan, cost and hours only)
-
-Organic is simulated as cost and hours only. Sign-ups, MQLs and the downside are not simulated: search volumes, reach per post and referral visits: public data only, so the model's visits are zero.
-
-| Month | Cumulative cost, P50 (P10–P90) | What the team sees and does |
-|---|---|---|
-| 1 | €3,453 (€3,319–€3,599) | Pages and posts start. Hours about 42 a month (9.7 h a week). No visits in the model. |
-| 2 | €6,905 (€6,639–€7,198) | Keep cadence. Check the Reddit and Hacker News replies are disclosed and on topic. |
-| 3 | €10,358 (€9,958–€10,797) | **Review point (06-strategy):** guide, migration guide and three comparison pages indexed and in the top 10 for their terms; backlinks earned. Fix indexing or titles before writing new pages. Model shows no visits, so this check is the only signal. |
-| 4 | €13,811 (€13,278–€14,396) | Keep cadence. |
-| 5 | €17,263 (€16,597–€17,995) | Keep cadence. |
-| 6 | €20,716 (€19,916–€21,594) | **Review point:** sign-ups per hour by activity (pages, backlinks, Reddit, Hacker News, X). Cut the lowest; move its hours to the best. |
-| 7 | €24,168 (€23,236–€25,192) | Keep cadence. |
-| 8 | €27,621 (€26,555–€28,791) | Keep cadence. |
-| 9 | €31,074 (€29,875–€32,390) | **Review point:** rankings up to four places on comparison terms; AI-answer click loss checked. Refresh comparison pages with new list prices. |
-| 10 | €34,526 (€33,194–€35,989) | Keep cadence. |
-| 11 | €37,979 (€36,514–€39,588) | Keep cadence. |
-| 12 | €41,432 (€39,833–€43,187) | **Review point:** organic cost per MQL on total cost against the ceiling (not computable in this run: no MQL). Keep, cut, or hand over to paid. |
-
-Hours: 9.7 a week at P50 (9.3–10.2), against 10 a week capacity; over capacity in 20% of runs. O-lean (12 months, cost only): €25,838 (€24,279–€27,629). Per-month O-lean values were not read.
-
-## Lessons for learnings.md (proposed, not written)
-
-- A 3-day streak on cumulative cost per sign-up fires in 68% of Reddit runs, on a channel with about one sign-up a day. Consider a 7-day rolling rule before it pauses a channel.
-- The simulator's winner metric (CTR) differs from the agreed one (cost per sign-up). Add a sign-up-level A/B to cl-simulate, or name the winner metric at Setup.
-- A reserve held for a day-28 gate is spent from day 1 in the simulator. Add a start day or a hold per part.
-- Organic triggers cannot fire when volumes and reach are missing (visits are zero). Put missing volumes on the checkpoint list before the run.
+1. The simulator cannot call an A/B winner on cost per sign-up. For sign-up campaigns, either name CTR as the simulated test metric or model the sign-up step.
+2. A stop rule gated after day 28 acts too late for newsletter sends bought one at a time. Gate per send where the buying unit is one send.
 
 ## Gaps
 
-- **Winner metric:** cost per sign-up (guardrail: credit-purchase rate) is not simulated; the A/B calls are on CTR.
-- **Reserve:** the input spends the €2,000 in TLDR AI from day 1 (TLDR budget €13,000). The media plan (08m-D4) says it is modelled as released at day 28; that is not what was run. The gate itself is only flagged, not played out.
-- **Mix:** the TLDR AI spend is a flat daily pace, not slots (sends of €2,000 to €3,500 not modelled). Slot prices are unpublished.
-- **Reddit learning:** the media plan notes Reddit's daily budget guidance (about 3× cost per sign-up, about €700 a day) is far above the €125 a day planned, so Reddit stays in learning. The simulator does not model learning.
-- **Strategy rules not simulated:** the Reddit €800-with-no-sign-up pause, and the frequency cap.
-- **Stop rules and freeze:** the Reddit pause on 2027-02-16 falls inside the freeze; to confirm with the user.
-- **Market factors:** the US benchmark warnings stand (no market factor on TLDR AI price, impressions or CTR, or Reddit CPC and CTR).
-- **Other two options:** part-level A/B, fatigue and stop-rule shares not read.
-- **Organic:** sign-ups, MQLs, downside and leading indicators not simulated (volumes, reach, referral visits not found). Hourly rate €75 and capacity 10 h are defaults (inputs §8 not found).
-- **Break-even:** deal value and gross margin: connect HubSpot for your deal values (inputs §9); no break-even figure is shown.
-- **Model simplifications:** one draw per assumption per run, no seasonality, no creative refresh after fatigue, no slot-level sends.
+- From public Google search data. Connect Google Ads Keyword Planner API for more depth.
+- Connect HubSpot for your deal values.
+- The cost-per-sign-up A/B winner and the sign-up-to-credit-purchase guardrail are not simulated.
+- The reserve is folded into TLDR AI from day 1, so spend before day 28 is overstated; the day-28 decision is not simulated.
+- Per-metric percentiles are not one run; the paths are per part.
+- US-based benchmarks used with no market adjustment; TLDR AI slot price (€2,000-€6,500) is an unpublished assumption; lead-to-MQL 3-8% is a proxy, so cost per MQL is low confidence.
+- The model is simple on purpose: one draw per assumption per run, no seasonality, no creative refresh after a fatigue band.
 
 ## Sources
 
-1. Simulator output, this run (internal, no URL): raw/09-daily-tldr-weighted.json (whole mix), raw/09-daily-tldr-weighted-tldr-ai.json and raw/09-daily-tldr-weighted-reddit.json (parts), raw/09-daily-approved-split.json, raw/09-daily-reddit-read.json, raw/08-sim-output-organic.json. Date: 2026-11-30.
-2. Upstream steps: 08-simulation.json (summary, ceiling, options), 08-media-plan.json (costs, reserve and gate rules), 06-strategy.json (stop rules, A/B metric, freeze, organic review points), raw/08-sim-input.json (inputs, unchanged), state.json (launch date, holidays).
-3. Playbook §5 and §6 (testing and paid budget rules) and §6a (organic rules). Date: current version in the plugin.
+1. `raw/09-daily-tldr-weighted.json` (cl-simulate v1.5, daily, 2,000 runs, seed 42): whole-mix per-day percentiles; internal (this run), 2026-11-30.
+2. `raw/09-daily-tldr-weighted-tldr-ai.json` and `raw/09-daily-tldr-weighted-ethicalads.json`: part play-outs, paths, A/B, stop rules, fatigue; internal, 2026-11-30.
+3. `raw/09-daily-tldr-only.json`: comparison play-out; internal, 2026-11-30.
+4. `raw/08-sim-output.json` and `08-simulation.json`: summary, sensitivity, organic costing; internal, 2026-11-30.
+5. `06-strategy.json`: stop rules, A/B metric, timing, reserve rule; internal, 2026-11-30.

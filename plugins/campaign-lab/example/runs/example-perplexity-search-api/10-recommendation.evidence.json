@@ -2,72 +2,70 @@
  "schema": "campaign-lab/evidence@1",
  "step": "10-recommendation",
  "run": "runs/example-perplexity-search-api",
- "written": "2026-11-30T21:00:00+01:00",
+ "written": "2026-11-30T19:37:22+01:00",
  "findings": [
   {
    "id": "10-F1",
-   "text": "Chosen tldr-weighted: 368 sign-ups (129–874) at €46 each (€19–€118), 19 MQLs (5–51) at €882 per MQL (€321–€2,500), P10/P50/P90.",
+   "text": "tldr-weighted: 286 sign-ups (69–770) at €65 each (€24–€174), 15 MQLs (3–47) at €1,195 per MQL (€400–€3,979), P10/P50/P90.",
    "label": "simulated",
    "evidence": [],
    "upstream": [
     "08s-F1",
+    "08s-F2",
     "09-F1"
    ],
    "section": "What it is expected to deliver"
   },
   {
    "id": "10-F2",
-   "text": "Cost per MQL is under the €1,333 ceiling (assumption) in 67% of runs; the media plan's point estimate was €1,430, 38–46% above the simulation.",
+   "text": "Cost per MQL is under the €1,333 ceiling (assumption) in 52% of runs; 1.3% of runs give no MQL.",
    "label": "simulated",
    "evidence": [],
    "upstream": [
-    "08s-F1",
-    "08s-F3",
-    "08m-F10"
+    "08s-F1"
    ],
    "section": "What it is expected to deliver"
   },
   {
    "id": "10-F3",
-   "text": "Reddit's stop rule fires in 68% of runs (day 16 at P50), so median spend is €15,000 and TLDR AI carries the result.",
+   "text": "EthicalAds' stop rule fires in 74% of runs (day 27 at P50); TLDR AI's in 26% (day 34), so TLDR AI carries the result.",
    "label": "simulated",
    "evidence": [],
    "upstream": [
-    "08s-F2",
+    "08s-F4",
     "09-F2"
    ],
    "section": "Stop rules and trigger points"
   },
   {
    "id": "10-F4",
-   "text": "The result rests most on TLDR AI's click-to-sign-up and click rates and on the share of sign-ups that buy credits; none is measured for this API.",
+   "text": "The result rests most on TLDR AI's click-to-sign-up rate, its slot price (unpublished) and its click rate.",
    "label": "simulated",
    "evidence": [],
    "upstream": [
-    "08s-F4",
-    "04-F15"
+    "08s-F5"
    ],
    "section": "Risks and assumptions"
   },
   {
    "id": "10-F5",
-   "text": "Organic costs about €41,400 over 12 months in team time and tools; its sign-ups are not forecast because search volumes and reach are unknown.",
-   "label": "simulated",
+   "text": "Organic costs €38,700–42,600 over 12 months; its sign-ups are not forecast (no search volumes or reach data).",
+   "label": "assumption",
    "evidence": [],
    "upstream": [
-    "08s-F5",
-    "08m-D5"
+    "08s-F6",
+    "08m-F8"
    ],
    "section": "What it is expected to deliver"
   },
   {
    "id": "10-F6",
-   "text": "Variant B, A's TLDR AI send and the guide cannot run until Tavily, Exa and OpenAI price rows are sourced and dated.",
+   "text": "No send can go live until the guide's unsourced rows (OpenAI, Tavily per search, AWS allowance, page-fetch prices) are sourced and dated.",
    "label": "inferred",
    "evidence": [],
    "upstream": [
-    "07-F2",
-    "07-F7"
+    "07-F3",
+    "07-D5"
    ],
    "section": "Before launch"
   }
@@ -75,6 +73,8 @@
  "decisions": [
   "10-D1",
   "10-D2",
-  "10-D3"
- ]
+  "10-D3",
+  "10-D4"
+ ],
+ "sources": []
 }

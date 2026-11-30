@@ -11,7 +11,7 @@ In the plugin:
   reference/playbook.md             §2a: campaign types table and the full metric list
   reference/effort-levels.md        simulation runs and time limits per run size
 In the project:
-  runs/*/state.json                 the runs the dashboard shows (schema 2), with dashboard.short_name
+  runs/*/state.json                 the runs the dashboard shows (schema 2), labelled by run_label (V50)
 
 Usage: python3 scripts/lab_map.py [project-root]   prints the lab map as JSON (checks it on the way).
 build_dashboard.py imports load() and writes it as the `lab` dataset.
@@ -168,27 +168,28 @@ def read_runs(root):
         if not st.get("schema"):
             continue
         folder = os.path.relpath(os.path.dirname(path), root)
-        name = (example_label(root, st) if st.get("example") else None) or \
-            (st.get("dashboard") or {}).get("short_name") or st.get("name") or folder
         n = ("example" if not examples else "example-%d" % (len(examples) + 1)) if st.get("example") else str(i)
+        name = run_label(root, st, n)
         (examples if st.get("example") else out).append({"n": n, "folder": folder, "short_name": name})
     return examples + out
 
 
-def example_label(root, st):
-    """V22: an example's Run-dropdown label, "Example · <Company> <Product> (<campaign type>)", from the company's
-    inputs file (company name, product line without its bracket; the company once) and the run's campaign type; None if one is missing."""
+def run_label(root, st, n):
+    """V50: the one function for every Run-dropdown label: "<prefix> · <Company> <Product> (<campaign type>, quick|full)",
+    prefix "Example" for a shipped example, else the run's number n. Company and product line from the company's inputs
+    file (bracket dropped, the company named once), else the run's own company and product; the type and the run size
+    (state.json effort) from the run."""
     p = os.path.join(root, "companies", st.get("company") or "-", "inputs.md")
     text = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     company = re.search(r"^\| Company name \| ([^|]+?) \|", text, re.M)
     product = re.search(r"^\| %s \| ([^|]+?) \|" % re.escape(st.get("product") or "-"), text, re.M)
-    kind = ((st.get("setup") or {}).get("campaign_type") or "").replace("_", " ")
-    if not (company and product and kind):
-        return None
-    company, product = company.group(1), re.sub(r"\s*\(.*?\)", "", product.group(1)).strip()
+    company = company.group(1) if company else str(st.get("company") or "company not set").replace("-", " ").title()
+    product = re.sub(r"\s*\(.*?\)", "", product.group(1)).strip() if product else str(st.get("product") or "").replace("-", " ")
     if not product.startswith(company + " "):  # "Perplexity Search API" already names its company
-        product = company + " " + product
-    return "Example · %s (%s)" % (product, kind)
+        product = (company + " " + product).strip()
+    kind = ((st.get("setup") or {}).get("campaign_type") or "type not set").replace("_", " ")
+    size = st.get("effort") or "size not set"
+    return "%s · %s (%s, %s)" % ("Example" if st.get("example") else n, product, kind, size)
 
 
 def default_run(runs):
@@ -329,6 +330,18 @@ def arrow(cx, y1, y2):
 LINE, SOFT, MUTED, INK, GREEN = "#DDE3DC", "#AAB5AE", "#66766F", "#1C2B26", "#2E6B57"
 
 
+def wrap(s, width, px=6.1):
+    """V55: a card's summary in lines that fit its width (11.5 px sans, about 6.1 px a character on average)."""
+    lines, cur = [], ""
+    for word in s.split():
+        if cur and (len(cur) + 1 + len(word)) * px > width:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = (cur + " " + word).strip()
+    return lines + [cur] if cur else lines or [""]
+
+
 def chip_rows(skills, width):
     """Skill chips (outline pills) laid out in rows inside an agent box: [(row, x_offset, name, chip_width)]."""
     out, row, cx = [], 0, 0
@@ -423,7 +436,9 @@ def svg(lab):
             chips = chip_rows(it.get("skills") or [], w - 28) if k == "agent" else []
             extra = (max(r for r, *_ in chips) + 1) * 20 + 4 if chips else 0
             details = it.get("details") or []  # V14: lines that belong to a box (the wrap-up's files) sit inside it
-            h = {"agent": 58 + extra, "coordinator": 58 + (18 * len(details) + 4 if details else 0), "script": 38, "subscript": 50,
+            summ = wrap(fill(it.get("summary") or ""), w - 28) if k in ("agent", "coordinator") else []
+            more = 15 * (len(summ) - 1) if summ else 0  # V55: every summary line inside its card
+            h = {"agent": 58 + extra + more, "coordinator": 58 + more + (18 * len(details) + 4 if details else 0), "script": 38, "subscript": 50,
                  "checkpoint": 44}.get(k) or \
                 fail("flow item %s has an unknown kind %s" % (it.get("key"), k))
             if k in ("agent", "coordinator"):
@@ -432,12 +447,13 @@ def svg(lab):
                 if k == "agent" and it.get("model"):
                     out.append(text(x + w - 14, top + 17, it["model"], 10.5, MUTED, anchor="end"))
                 out.append(text(x + 14, top + 35, it.get("label") or it["name"], 13.5, INK, "600"))
-                out.append(text(x + 14, top + 50, fill(it["summary"]), 11.5, MUTED))
+                for li, line in enumerate(summ):
+                    out.append(text(x + 14, top + 50 + 15 * li, line, 11.5, MUTED))
                 if k == "agent":  # a click opens the agent's back end (v7.js, "v7-agent"); the chips sit above this layer
                     out.append('<rect x="%d" y="%d" width="%d" height="%d" fill="transparent" data-agent="%s" role="button" tabindex="0" '
                                'aria-label="%s: back end" style="cursor:pointer"/>' % (x, top, w, h, escape(it["name"]), escape(it.get("label") or it["name"])))
                     for r, ox, sk, cw in chips:  # V14: skill chips, outline style; a click shows what the skill does
-                        cy = top + 62 + 20 * r
+                        cy = top + 62 + more + 20 * r
                         out.append('<g class="arch-chip" data-skill="%s" role="button" tabindex="0" aria-label="Skill %s" style="cursor:pointer">'
                                    '<rect x="%d" y="%d" width="%d" height="16" rx="8" fill="#FFFFFF" stroke="%s" stroke-width=".75"/>%s</g>'
                                    % (escape(sk), escape(sk), x + 14 + ox, cy, cw, SOFT, text(x + 14 + ox + 7, cy + 11.5, sk, 10, MUTED)))
@@ -466,7 +482,7 @@ def svg(lab):
                 loop_mids.append(top + 29)
             y = top + h
             for di, d in enumerate(details):  # inside the box, under its summary
-                dy = top + 72 + 18 * di
+                dy = top + 72 + more + 18 * di
                 if any(p.startswith("**") for p in d):
                     spans = "".join('<tspan font-weight="600">%s</tspan>' % escape(p.strip("*"), False) if p.startswith("**")
                                     else '<tspan fill="%s">%s</tspan>' % (MUTED, escape(p, False)) for p in d)

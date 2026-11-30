@@ -1,0 +1,4104 @@
+{
+ "meta": {
+  "script": "scripts/simulate.py",
+  "version": "1.5",
+  "runs": 2000,
+  "seed": 42,
+  "input": "runs/example-perplexity-search-api/raw/08-media-plan-sim-input-nostop.json",
+  "goal": "growth",
+  "generated": "2026-11-30",
+  "currency": "EUR",
+  "channel_mode": "paid",
+  "label": "simulated",
+  "notes": [
+   "Ranges are P10/P50/P90 over the simulated runs, not forecasts.",
+   "Growth is measured up to the MQL: cost per MQL is the main metric.",
+   "Every assumption is listed with its source and stays an assumption until confirmed.",
+   "Break-even view: Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them."
+  ],
+  "mode": "summary"
+ },
+ "ceiling": {
+  "cost_per_mql": 1333,
+  "cpl": 107
+ },
+ "comparison": [
+  {
+   "metric": "spend",
+   "approved-mix": {
+    "p10": 20000,
+    "p50": 20000,
+    "p90": 20000
+   },
+   "tldr-weighted": {
+    "p10": 20000,
+    "p50": 20000,
+    "p90": 20000
+   },
+   "tldr-only": {
+    "p10": 20000,
+    "p50": 20000,
+    "p90": 20000
+   }
+  },
+  {
+   "metric": "clicks",
+   "approved-mix": {
+    "p10": 8215,
+    "p50": 15190,
+    "p90": 28720
+   },
+   "tldr-weighted": {
+    "p10": 7864,
+    "p50": 17228,
+    "p90": 37881
+   },
+   "tldr-only": {
+    "p10": 8226,
+    "p50": 19138,
+    "p90": 43548
+   }
+  },
+  {
+   "metric": "leads",
+   "approved-mix": {
+    "p10": 110,
+    "p50": 240,
+    "p90": 583
+   },
+   "tldr-weighted": {
+    "p10": 100,
+    "p50": 282,
+    "p90": 743
+   },
+   "tldr-only": {
+    "p10": 89.9,
+    "p50": 293,
+    "p90": 891
+   }
+  },
+  {
+   "metric": "cpl",
+   "approved-mix": {
+    "p10": 34.29,
+    "p50": 83.33,
+    "p90": 182
+   },
+   "tldr-weighted": {
+    "p10": 26.92,
+    "p50": 71.05,
+    "p90": 200
+   },
+   "tldr-only": {
+    "p10": 22.44,
+    "p50": 68.26,
+    "p90": 222
+   }
+  },
+  {
+   "metric": "mql",
+   "approved-mix": {
+    "p10": 5.0,
+    "p50": 13.0,
+    "p90": 33.0
+   },
+   "tldr-weighted": {
+    "p10": 4.0,
+    "p50": 15.0,
+    "p90": 43.0
+   },
+   "tldr-only": {
+    "p10": 4.0,
+    "p50": 16.0,
+    "p90": 53.0
+   }
+  },
+  {
+   "metric": "cost_per_mql",
+   "approved-mix": {
+    "p10": 606,
+    "p50": 1538,
+    "p90": 4000,
+    "undefined_share": 0.0025
+   },
+   "tldr-weighted": {
+    "p10": 465,
+    "p50": 1333,
+    "p90": 5000,
+    "undefined_share": 0.004
+   },
+   "tldr-only": {
+    "p10": 377,
+    "p50": 1250,
+    "p90": 5000,
+    "undefined_share": 0.0075
+   }
+  }
+ ],
+ "options": [
+  {
+   "id": "approved-mix",
+   "kind": "paid",
+   "label": "Approved mix, no stop rules",
+   "channel": "tldr-ai + the-neuron + ethicalads",
+   "buying": "mix",
+   "budget": 20000.0,
+   "days": 56,
+   "daily_budget": 357,
+   "main_metric": "cost_per_mql",
+   "results": {
+    "spend": {
+     "p10": 20000,
+     "p50": 20000,
+     "p90": 20000
+    },
+    "impressions": {
+     "p10": 2335095,
+     "p50": 3156821,
+     "p90": 4471748
+    },
+    "clicks": {
+     "p10": 8215,
+     "p50": 15190,
+     "p90": 28720
+    },
+    "ctr": {
+     "p10": 0.002942,
+     "p50": 0.004811,
+     "p90": 0.007767
+    },
+    "cpc": {
+     "p10": 0.6964,
+     "p50": 1.32,
+     "p90": 2.43
+    },
+    "cpm": {
+     "p10": 4.47,
+     "p50": 6.34,
+     "p90": 8.56
+    },
+    "leads": {
+     "p10": 110,
+     "p50": 240,
+     "p90": 583
+    },
+    "cpl": {
+     "p10": 34.29,
+     "p50": 83.33,
+     "p90": 182
+    },
+    "mql": {
+     "p10": 5.0,
+     "p50": 13.0,
+     "p90": 33.0
+    },
+    "cost_per_mql": {
+     "p10": 606,
+     "p50": 1538,
+     "p90": 4000,
+     "undefined_share": 0.0025
+    }
+   },
+   "note": "Channel mix: each channel runs with its own budget and assumptions; results are added up per run. No synergy between channels is modelled.",
+   "mix": [
+    {
+     "id": "approved-mix/tldr-ai",
+     "kind": "paid",
+     "label": "",
+     "channel": "tldr-ai",
+     "buying": "flat",
+     "budget": 11000,
+     "days": 56,
+     "daily_budget": 196,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 11000,
+       "p50": 11000,
+       "p90": 11000
+      },
+      "impressions": {
+       "p10": 836199,
+       "p50": 1535414,
+       "p90": 2822214
+      },
+      "clicks": {
+       "p10": 4527,
+       "p50": 10718,
+       "p90": 24664
+      },
+      "ctr": {
+       "p10": 0.003672,
+       "p50": 0.007198,
+       "p90": 0.01239
+      },
+      "cpc": {
+       "p10": 0.446,
+       "p50": 1.03,
+       "p90": 2.43
+      },
+      "cpm": {
+       "p10": 3.9,
+       "p50": 7.16,
+       "p90": 13.15
+      },
+      "reach": {
+       "p10": 594211,
+       "p50": 847411,
+       "p90": 1051168
+      },
+      "frequency": {
+       "p10": 1.41,
+       "p50": 1.81,
+       "p90": 2.68
+      },
+      "leads": {
+       "p10": 49.0,
+       "p50": 170,
+       "p90": 497
+      },
+      "cpl": {
+       "p10": 22.13,
+       "p50": 64.9,
+       "p90": 224
+      },
+      "mql": {
+       "p10": 2.0,
+       "p50": 9.0,
+       "p90": 29.0
+      },
+      "cost_per_mql": {
+       "p10": 379,
+       "p50": 1222,
+       "p90": 5500,
+       "undefined_share": 0.03
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 1333,
+       "p50": 1222,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.5045
+      },
+      "cpl": {
+       "ceiling": 107,
+       "p50": 64.9,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.704
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 20.0,
+         "p50": 20.0,
+         "p90": 20.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.7025,
+       "p50": 0.7025,
+       "p90": 0.7025
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.5,
+        "swing_p50": -3155,
+        "p50_at_low": 3667,
+        "p50_at_high": 512,
+        "effect": "cost_per_mql P50 moves by -3155 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.45,
+        "swing_p50": -2171,
+        "p50_at_low": 2750,
+        "p50_at_high": 579,
+        "effect": "cost_per_mql P50 moves by -2171 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "price_per_placement",
+        "spearman": 0.423,
+        "swing_p50": 2171,
+        "p50_at_low": 579,
+        "p50_at_high": 2750,
+        "effect": "cost_per_mql P50 moves by 2171 between the low and high decile of price_per_placement"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.314,
+        "swing_p50": -1553,
+        "p50_at_low": 2200,
+        "p50_at_high": 647,
+        "effect": "cost_per_mql P50 moves by -1553 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "impressions_per_placement",
+        "spearman": -0.069,
+        "swing_p50": -275,
+        "p50_at_low": 1375,
+        "p50_at_high": 1100,
+        "effect": "cost_per_mql P50 moves by -275 between the low and high decile of impressions_per_placement"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.004334,
+        "p50": 0.008558,
+        "p90": 0.0147
+       },
+       "if": "ctr < 0.004334 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.3754,
+        "p50": 0.8575,
+        "p90": 2.05
+       },
+       "if": "cpc > 2.05 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 7.0,
+        "p50": 24.0,
+        "p90": 74.0
+       },
+       "if": "leads < 7.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 18.58,
+        "p50": 55.0,
+        "p90": 196,
+        "undefined_share": 0.0015
+       },
+       "if": "cpl > 196 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 5.0
+       },
+       "if": "mql < 0.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 229,
+        "p50": 687,
+        "p90": 1375,
+        "undefined_share": 0.318
+       },
+       "if": "cost_per_mql > 1375 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.004207,
+        "p50": 0.008297,
+        "p90": 0.01425
+       },
+       "if": "ctr < 0.004207 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.3879,
+        "p50": 0.8884,
+        "p90": 2.09
+       },
+       "if": "cpc > 2.09 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 14.0,
+        "p50": 48.0,
+        "p90": 142
+       },
+       "if": "leads < 14.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 19.37,
+        "p50": 57.29,
+        "p90": 196
+       },
+       "if": "cpl > 196 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 9.0
+       },
+       "if": "mql < 0.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 275,
+        "p50": 917,
+        "p90": 2750,
+        "undefined_share": 0.1715
+       },
+       "if": "cost_per_mql > 2750 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.003985,
+        "p50": 0.00785,
+        "p90": 0.01353
+       },
+       "if": "ctr < 0.003985 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.4094,
+        "p50": 0.9367,
+        "p90": 2.22
+       },
+       "if": "cpc > 2.22 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 27.0,
+        "p50": 92.0,
+        "p90": 271
+       },
+       "if": "leads < 27.0 by day 28",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 20.29,
+        "p50": 59.78,
+        "p90": 204
+       },
+       "if": "cpl > 204 by day 28",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 1.0,
+        "p50": 5.0,
+        "p90": 16.0
+       },
+       "if": "mql < 1.0 by day 28",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 324,
+        "p50": 1100,
+        "p90": 5500,
+        "undefined_share": 0.077
+       },
+       "if": "cost_per_mql > 5500 by day 28",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.003672,
+        "p50": 0.007198,
+        "p90": 0.01239
+       },
+       "if": "ctr < 0.003672 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.446,
+        "p50": 1.03,
+        "p90": 2.43
+       },
+       "if": "cpc > 2.43 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 49.0,
+        "p50": 170,
+        "p90": 497
+       },
+       "if": "leads < 49.0 by day 56",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 22.13,
+        "p50": 64.9,
+        "p90": 224
+       },
+       "if": "cpl > 224 by day 56",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 2.0,
+        "p50": 9.0,
+        "p90": 29.0
+       },
+       "if": "mql < 2.0 by day 56",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 379,
+        "p50": 1222,
+        "p90": 5500,
+        "undefined_share": 0.03
+       },
+       "if": "cost_per_mql > 5500 by day 56",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 14.0,
+        "p50": 48.0,
+        "p90": 142
+       },
+       "if": "leads > 142 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "lead_to_mql",
+       "low": 0.03,
+       "high": 0.08,
+       "dist": "beta",
+       "source": "S6 OpenView free-to-paid proxy (3-8%)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "price_per_placement",
+       "low": 2000.0,
+       "high": 6500.0,
+       "dist": "lognormal",
+       "source": "assumption (unpublished)",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0
+      },
+      {
+       "name": "impressions_per_placement",
+       "low": 440000.0,
+       "high": 564000.0,
+       "dist": "lognormal",
+       "source": "S1 TLDR page",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.004,
+       "high": 0.015,
+       "dist": "beta",
+       "source": "S4 Idlen 0.8-1.5%, low end assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.005,
+       "high": 0.03,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 400,
+        "elasticity": 0.7,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 28,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "price_per_placement: US-based benchmark with no local-market adjustment (market_factor)."
+     ],
+     "share": 0.55,
+     "start_day": 1
+    },
+    {
+     "id": "approved-mix/neuron",
+     "kind": "paid",
+     "label": "",
+     "channel": "the-neuron",
+     "buying": "flat",
+     "budget": 3000,
+     "days": 56,
+     "daily_budget": 53.57,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 3000,
+       "p50": 3000,
+       "p90": 3000
+      },
+      "impressions": {
+       "p10": 205048,
+       "p50": 396022,
+       "p90": 789189
+      },
+      "clicks": {
+       "p10": 810,
+       "p50": 1951,
+       "p90": 4596
+      },
+      "ctr": {
+       "p10": 0.002732,
+       "p50": 0.005106,
+       "p90": 0.008316
+      },
+      "cpc": {
+       "p10": 0.6527,
+       "p50": 1.54,
+       "p90": 3.7
+      },
+      "cpm": {
+       "p10": 3.8,
+       "p50": 7.58,
+       "p90": 14.63
+      },
+      "reach": {
+       "p10": 177746,
+       "p50": 302445,
+       "p90": 473291
+      },
+      "frequency": {
+       "p10": 1.15,
+       "p50": 1.31,
+       "p90": 1.67
+      },
+      "leads": {
+       "p10": 5.0,
+       "p50": 19.0,
+       "p90": 61.0
+      },
+      "cpl": {
+       "p10": 49.18,
+       "p50": 158,
+       "p90": 600,
+       "undefined_share": 0.007
+      },
+      "mql": {
+       "p10": 0.0,
+       "p50": 1.0,
+       "p90": 4.0
+      },
+      "cost_per_mql": {
+       "p10": 600,
+       "p50": 1500,
+       "p90": 3000,
+       "undefined_share": 0.387
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 1333,
+       "p50": 3000,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.2125
+      },
+      "cpl": {
+       "ceiling": 107,
+       "p50": 158,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.349
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 20.0,
+         "p50": 20.0,
+         "p90": 20.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.7025,
+       "p50": 0.7025,
+       "p90": 0.7025
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "price_per_placement",
+        "spearman": 0.324,
+        "swing_p50": 2000,
+        "p50_at_low": 1000,
+        "p50_at_high": 3000,
+        "effect": "cost_per_mql P50 moves by 2000 between the low and high decile of price_per_placement"
+       },
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.322,
+        "swing_p50": -2000,
+        "p50_at_low": 3000,
+        "p50_at_high": 1000,
+        "effect": "cost_per_mql P50 moves by -2000 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.247,
+        "swing_p50": -2000,
+        "p50_at_low": 3000,
+        "p50_at_high": 1000,
+        "effect": "cost_per_mql P50 moves by -2000 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.222,
+        "swing_p50": -1500,
+        "p50_at_low": 3000,
+        "p50_at_high": 1500,
+        "effect": "cost_per_mql P50 moves by -1500 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "impressions_per_placement",
+        "spearman": -0.058,
+        "swing_p50": 0.0,
+        "p50_at_low": 1500,
+        "p50_at_high": 1500,
+        "effect": "cost_per_mql P50 moves by 0.0 between the low and high decile of impressions_per_placement"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.003219,
+        "p50": 0.006042,
+        "p90": 0.009832
+       },
+       "if": "ctr < 0.003219 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.5498,
+        "p50": 1.29,
+        "p90": 3.18
+       },
+       "if": "cpc > 3.18 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 0.0,
+        "p50": 3.0,
+        "p90": 10.0
+       },
+       "if": "leads < 0.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 37.5,
+        "p50": 125,
+        "p90": 375,
+        "undefined_share": 0.143
+       },
+       "if": "cpl > 375 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 187,
+        "p50": 375,
+        "p90": 375,
+        "undefined_share": 0.8155
+       },
+       "if": "cost_per_mql > 375 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.00313,
+        "p50": 0.005863,
+        "p90": 0.009573
+       },
+       "if": "ctr < 0.00313 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.5666,
+        "p50": 1.34,
+        "p90": 3.32
+       },
+       "if": "cpc > 3.32 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 1.0,
+        "p50": 6.0,
+        "p90": 18.0
+       },
+       "if": "leads < 1.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 41.67,
+        "p50": 125,
+        "p90": 375,
+        "undefined_share": 0.061
+       },
+       "if": "cpl > 375 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 250,
+        "p50": 750,
+        "p90": 750,
+        "undefined_share": 0.701
+       },
+       "if": "cost_per_mql > 750 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002977,
+        "p50": 0.005554,
+        "p90": 0.009093
+       },
+       "if": "ctr < 0.002977 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.599,
+        "p50": 1.41,
+        "p90": 3.42
+       },
+       "if": "cpc > 3.42 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 3.0,
+        "p50": 11.0,
+        "p90": 33.0
+       },
+       "if": "leads < 3.0 by day 28",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 45.45,
+        "p50": 136,
+        "p90": 500,
+        "undefined_share": 0.022
+       },
+       "if": "cpl > 500 by day 28",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 3.0
+       },
+       "if": "mql < 0.0 by day 28",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 375,
+        "p50": 1500,
+        "p90": 1500,
+        "undefined_share": 0.542
+       },
+       "if": "cost_per_mql > 1500 by day 28",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.002732,
+        "p50": 0.005106,
+        "p90": 0.008316
+       },
+       "if": "ctr < 0.002732 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.6527,
+        "p50": 1.54,
+        "p90": 3.7
+       },
+       "if": "cpc > 3.7 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 5.0,
+        "p50": 19.0,
+        "p90": 61.0
+       },
+       "if": "leads < 5.0 by day 56",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 49.18,
+        "p50": 158,
+        "p90": 600,
+        "undefined_share": 0.007
+       },
+       "if": "cpl > 600 by day 56",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 4.0
+       },
+       "if": "mql < 0.0 by day 56",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 600,
+        "p50": 1500,
+        "p90": 3000,
+        "undefined_share": 0.387
+       },
+       "if": "cost_per_mql > 3000 by day 56",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 1.0,
+        "p50": 6.0,
+        "p90": 18.0
+       },
+       "if": "leads > 18.0 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "lead_to_mql",
+       "low": 0.03,
+       "high": 0.08,
+       "dist": "beta",
+       "source": "S6 OpenView free-to-paid proxy (3-8%)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "price_per_placement",
+       "low": 1200.0,
+       "high": 4500.0,
+       "dist": "lognormal",
+       "source": "assumption (unpublished)",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0
+      },
+      {
+       "name": "impressions_per_placement",
+       "low": 280000.0,
+       "high": 340000.0,
+       "dist": "lognormal",
+       "source": "S3 Dupple",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.003,
+       "high": 0.01,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.003,
+       "high": 0.02,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 28,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "price_per_placement: US-based benchmark with no local-market adjustment (market_factor).",
+      "no saturation input: no diminishing returns modelled."
+     ],
+     "share": 0.15,
+     "start_day": 1
+    },
+    {
+     "id": "approved-mix/ethicalads",
+     "kind": "paid",
+     "label": "",
+     "channel": "ethicalads",
+     "buying": "cpm",
+     "budget": 6000,
+     "days": 56,
+     "daily_budget": 107,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 6000,
+       "p50": 6000,
+       "p90": 6000
+      },
+      "impressions": {
+       "p10": 916246,
+       "p50": 1126407,
+       "p90": 1384655
+      },
+      "clicks": {
+       "p10": 765,
+       "p50": 1562,
+       "p90": 2851
+      },
+      "ctr": {
+       "p10": 0.0007031,
+       "p50": 0.001381,
+       "p90": 0.002376
+      },
+      "cpc": {
+       "p10": 2.1,
+       "p50": 3.84,
+       "p90": 7.84
+      },
+      "cpm": {
+       "p10": 4.33,
+       "p50": 5.33,
+       "p90": 6.55
+      },
+      "reach": {
+       "p10": 599982,
+       "p50": 675804,
+       "p90": 749590
+      },
+      "frequency": {
+       "p10": 1.53,
+       "p50": 1.67,
+       "p90": 1.85
+      },
+      "leads": {
+       "p10": 12.0,
+       "p50": 35.0,
+       "p90": 81.0
+      },
+      "cpl": {
+       "p10": 74.07,
+       "p50": 171,
+       "p90": 500,
+       "undefined_share": 0.0005
+      },
+      "mql": {
+       "p10": 0.0,
+       "p50": 2.0,
+       "p90": 5.0
+      },
+      "cost_per_mql": {
+       "p10": 1000,
+       "p50": 3000,
+       "p90": 6000,
+       "undefined_share": 0.225
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 1333,
+       "p50": 3000,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.1455
+      },
+      "cpl": {
+       "ceiling": 107,
+       "p50": 171,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.25
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 21,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 16.0,
+         "p50": 16.0,
+         "p90": 16.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 44.0,
+         "p50": 44.0,
+         "p90": 44.0
+        }
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.6651,
+       "p50": 0.6651,
+       "p90": 0.6651
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.381,
+        "swing_p50": -4500,
+        "p50_at_low": 6000,
+        "p50_at_high": 1500,
+        "effect": "cost_per_mql P50 moves by -4500 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.351,
+        "swing_p50": -4500,
+        "p50_at_low": 6000,
+        "p50_at_high": 1500,
+        "effect": "cost_per_mql P50 moves by -4500 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.287,
+        "swing_p50": -4000,
+        "p50_at_low": 6000,
+        "p50_at_high": 2000,
+        "effect": "cost_per_mql P50 moves by -4000 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "cpm",
+        "spearman": 0.15,
+        "swing_p50": 1000,
+        "p50_at_low": 2000,
+        "p50_at_high": 3000,
+        "effect": "cost_per_mql P50 moves by 1000 between the low and high decile of cpm"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0008473,
+        "p50": 0.001697,
+        "p90": 0.002928
+       },
+       "if": "ctr < 0.0008473 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.71,
+        "p50": 3.14,
+        "p90": 6.58
+       },
+       "if": "cpc > 6.58 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 1.0,
+        "p50": 5.0,
+        "p90": 13.0
+       },
+       "if": "leads < 1.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 57.69,
+        "p50": 150,
+        "p90": 375,
+        "undefined_share": 0.0425
+       },
+       "if": "cpl > 375 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 375,
+        "p50": 750,
+        "p90": 750,
+        "undefined_share": 0.7325
+       },
+       "if": "cost_per_mql > 750 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0008119,
+        "p50": 0.001636,
+        "p90": 0.002819
+       },
+       "if": "ctr < 0.0008119 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.79,
+        "p50": 3.26,
+        "p90": 6.76
+       },
+       "if": "cpc > 6.76 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 3.0,
+        "p50": 10.0,
+        "p90": 25.0
+       },
+       "if": "leads < 3.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 60.0,
+        "p50": 150,
+        "p90": 500,
+        "undefined_share": 0.01
+       },
+       "if": "cpl > 500 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "if": "mql < 0.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 500,
+        "p50": 1500,
+        "p90": 1500,
+        "undefined_share": 0.5745
+       },
+       "if": "cost_per_mql > 1500 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.00077,
+        "p50": 0.001527,
+        "p90": 0.002627
+       },
+       "if": "ctr < 0.00077 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.91,
+        "p50": 3.47,
+        "p90": 7.16
+       },
+       "if": "cpc > 7.16 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 6.0,
+        "p50": 19.0,
+        "p90": 46.0
+       },
+       "if": "leads < 6.0 by day 28",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 65.22,
+        "p50": 158,
+        "p90": 500,
+        "undefined_share": 0.001
+       },
+       "if": "cpl > 500 by day 28",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 3.0
+       },
+       "if": "mql < 0.0 by day 28",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 750,
+        "p50": 1500,
+        "p90": 3000,
+        "undefined_share": 0.3965
+       },
+       "if": "cost_per_mql > 3000 by day 28",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0007031,
+        "p50": 0.001381,
+        "p90": 0.002376
+       },
+       "if": "ctr < 0.0007031 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.1,
+        "p50": 3.84,
+        "p90": 7.84
+       },
+       "if": "cpc > 7.84 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 12.0,
+        "p50": 35.0,
+        "p90": 81.0
+       },
+       "if": "leads < 12.0 by day 56",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 74.07,
+        "p50": 171,
+        "p90": 500,
+        "undefined_share": 0.0005
+       },
+       "if": "cpl > 500 by day 56",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 5.0
+       },
+       "if": "mql < 0.0 by day 56",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 1000,
+        "p50": 3000,
+        "p90": 6000,
+        "undefined_share": 0.225
+       },
+       "if": "cost_per_mql > 6000 by day 56",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 3.0,
+        "p50": 10.0,
+        "p90": 25.0
+       },
+       "if": "leads > 25.0 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "lead_to_mql",
+       "low": 0.03,
+       "high": 0.08,
+       "dist": "beta",
+       "source": "S6 OpenView free-to-paid proxy (3-8%)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "cpm",
+       "low": 4.3,
+       "high": 6.6,
+       "dist": "lognormal",
+       "source": "S2 EthicalAds",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.0008,
+       "high": 0.003,
+       "dist": "beta",
+       "source": "S3 Dupple",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.01,
+       "high": 0.04,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 200,
+        "elasticity": 0.8,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 21,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "cpm: US-based benchmark with no local-market adjustment (market_factor)."
+     ],
+     "share": 0.3,
+     "start_day": 1
+    }
+   ],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 1333,
+     "p50": 1538,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.406
+    },
+    "cpl": {
+     "ceiling": 107,
+     "p50": 83.33,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.6585
+    }
+   },
+   "stop_rules": [],
+   "fatigue": null,
+   "ab": null,
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": [
+     {
+      "assumption": "tldr-ai.click_to_lead",
+      "spearman": -0.473,
+      "swing_p50": -2088,
+      "p50_at_low": 2857,
+      "p50_at_high": 769,
+      "effect": "cost_per_mql P50 moves by -2088 between the low and high decile of tldr-ai.click_to_lead"
+     },
+     {
+      "assumption": "tldr-ai.ctr",
+      "spearman": -0.42,
+      "swing_p50": -1649,
+      "p50_at_low": 2500,
+      "p50_at_high": 851,
+      "effect": "cost_per_mql P50 moves by -1649 between the low and high decile of tldr-ai.ctr"
+     },
+     {
+      "assumption": "tldr-ai.price_per_placement",
+      "spearman": 0.403,
+      "swing_p50": 1667,
+      "p50_at_low": 833,
+      "p50_at_high": 2500,
+      "effect": "cost_per_mql P50 moves by 1667 between the low and high decile of tldr-ai.price_per_placement"
+     },
+     {
+      "assumption": "tldr-ai.lead_to_mql",
+      "spearman": -0.319,
+      "swing_p50": -1591,
+      "p50_at_low": 2500,
+      "p50_at_high": 909,
+      "effect": "cost_per_mql P50 moves by -1591 between the low and high decile of tldr-ai.lead_to_mql"
+     },
+     {
+      "assumption": "neuron.click_to_lead",
+      "spearman": -0.127,
+      "swing_p50": -642,
+      "p50_at_low": 1818,
+      "p50_at_high": 1176,
+      "effect": "cost_per_mql P50 moves by -642 between the low and high decile of neuron.click_to_lead"
+     },
+     {
+      "assumption": "ethicalads.click_to_lead",
+      "spearman": -0.123,
+      "swing_p50": -568,
+      "p50_at_low": 1818,
+      "p50_at_high": 1250,
+      "effect": "cost_per_mql P50 moves by -568 between the low and high decile of ethicalads.click_to_lead"
+     },
+     {
+      "assumption": "ethicalads.ctr",
+      "spearman": -0.107,
+      "swing_p50": -390,
+      "p50_at_low": 1818,
+      "p50_at_high": 1429,
+      "effect": "cost_per_mql P50 moves by -390 between the low and high decile of ethicalads.ctr"
+     },
+     {
+      "assumption": "neuron.lead_to_mql",
+      "spearman": -0.095,
+      "swing_p50": -390,
+      "p50_at_low": 1818,
+      "p50_at_high": 1429,
+      "effect": "cost_per_mql P50 moves by -390 between the low and high decile of neuron.lead_to_mql"
+     },
+     {
+      "assumption": "ethicalads.cpm",
+      "spearman": 0.086,
+      "swing_p50": 152,
+      "p50_at_low": 1667,
+      "p50_at_high": 1818,
+      "effect": "cost_per_mql P50 moves by 152 between the low and high decile of ethicalads.cpm"
+     },
+     {
+      "assumption": "tldr-ai.impressions_per_placement",
+      "spearman": -0.072,
+      "swing_p50": -333,
+      "p50_at_low": 1667,
+      "p50_at_high": 1333,
+      "effect": "cost_per_mql P50 moves by -333 between the low and high decile of tldr-ai.impressions_per_placement"
+     },
+     {
+      "assumption": "neuron.ctr",
+      "spearman": -0.066,
+      "swing_p50": -333,
+      "p50_at_low": 1667,
+      "p50_at_high": 1333,
+      "effect": "cost_per_mql P50 moves by -333 between the low and high decile of neuron.ctr"
+     },
+     {
+      "assumption": "neuron.price_per_placement",
+      "spearman": 0.062,
+      "swing_p50": 238,
+      "p50_at_low": 1429,
+      "p50_at_high": 1667,
+      "effect": "cost_per_mql P50 moves by 238 between the low and high decile of neuron.price_per_placement"
+     },
+     {
+      "assumption": "ethicalads.lead_to_mql",
+      "spearman": -0.054,
+      "swing_p50": -238,
+      "p50_at_low": 1667,
+      "p50_at_high": 1429,
+      "effect": "cost_per_mql P50 moves by -238 between the low and high decile of ethicalads.lead_to_mql"
+     },
+     {
+      "assumption": "neuron.impressions_per_placement",
+      "spearman": -0.044,
+      "swing_p50": -204,
+      "p50_at_low": 1742,
+      "p50_at_high": 1538,
+      "effect": "cost_per_mql P50 moves by -204 between the low and high decile of neuron.impressions_per_placement"
+     }
+    ]
+   },
+   "triggers": [],
+   "assumptions": [
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S6 OpenView free-to-paid proxy (3-8%)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "price_per_placement",
+     "low": 2000.0,
+     "high": 6500.0,
+     "dist": "lognormal",
+     "source": "assumption (unpublished)",
+     "type": "assumption",
+     "us_based": true,
+     "market_factor": 1.0,
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "impressions_per_placement",
+     "low": 440000.0,
+     "high": 564000.0,
+     "dist": "lognormal",
+     "source": "S1 TLDR page",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "ctr",
+     "low": 0.004,
+     "high": 0.015,
+     "dist": "beta",
+     "source": "S4 Idlen 0.8-1.5%, low end assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.005,
+     "high": 0.03,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 400,
+      "elasticity": 0.7,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "approved-mix/tldr-ai"
+    },
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S6 OpenView free-to-paid proxy (3-8%)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/neuron"
+    },
+    {
+     "name": "price_per_placement",
+     "low": 1200.0,
+     "high": 4500.0,
+     "dist": "lognormal",
+     "source": "assumption (unpublished)",
+     "type": "assumption",
+     "us_based": true,
+     "market_factor": 1.0,
+     "part": "approved-mix/neuron"
+    },
+    {
+     "name": "impressions_per_placement",
+     "low": 280000.0,
+     "high": 340000.0,
+     "dist": "lognormal",
+     "source": "S3 Dupple",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/neuron"
+    },
+    {
+     "name": "ctr",
+     "low": 0.003,
+     "high": 0.01,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/neuron"
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.003,
+     "high": 0.02,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/neuron"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "approved-mix/neuron"
+    },
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S6 OpenView free-to-paid proxy (3-8%)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/ethicalads"
+    },
+    {
+     "name": "cpm",
+     "low": 4.3,
+     "high": 6.6,
+     "dist": "lognormal",
+     "source": "S2 EthicalAds",
+     "type": "assumption",
+     "us_based": true,
+     "market_factor": 1.0,
+     "part": "approved-mix/ethicalads"
+    },
+    {
+     "name": "ctr",
+     "low": 0.0008,
+     "high": 0.003,
+     "dist": "beta",
+     "source": "S3 Dupple",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/ethicalads"
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.01,
+     "high": 0.04,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "approved-mix/ethicalads"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 200,
+      "elasticity": 0.8,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "approved-mix/ethicalads"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 21,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "approved-mix/ethicalads"
+    }
+   ],
+   "warnings": [
+    "approved-mix/tldr-ai: price_per_placement: US-based benchmark with no local-market adjustment (market_factor).",
+    "approved-mix/neuron: price_per_placement: US-based benchmark with no local-market adjustment (market_factor).",
+    "approved-mix/neuron: no saturation input: no diminishing returns modelled.",
+    "approved-mix/ethicalads: cpm: US-based benchmark with no local-market adjustment (market_factor).",
+    "combined = the channels added up per run; no synergy between them is modelled."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "spend",
+    "campaign_cost": {
+     "p50": 20000,
+     "p90": 20000
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  },
+  {
+   "id": "tldr-weighted",
+   "kind": "paid",
+   "label": "TLDR-weighted, no stop rules",
+   "channel": "tldr-ai + ethicalads",
+   "buying": "mix",
+   "budget": 20000.0,
+   "days": 56,
+   "daily_budget": 357,
+   "main_metric": "cost_per_mql",
+   "results": {
+    "spend": {
+     "p10": 20000,
+     "p50": 20000,
+     "p90": 20000
+    },
+    "impressions": {
+     "p10": 1972428,
+     "p50": 3020384,
+     "p90": 4833274
+    },
+    "clicks": {
+     "p10": 7864,
+     "p50": 17228,
+     "p90": 37881
+    },
+    "ctr": {
+     "p10": 0.003101,
+     "p50": 0.005738,
+     "p90": 0.009741
+    },
+    "cpc": {
+     "p10": 0.528,
+     "p50": 1.16,
+     "p90": 2.54
+    },
+    "cpm": {
+     "p10": 4.14,
+     "p50": 6.62,
+     "p90": 10.14
+    },
+    "leads": {
+     "p10": 100,
+     "p50": 282,
+     "p90": 743
+    },
+    "cpl": {
+     "p10": 26.92,
+     "p50": 71.05,
+     "p90": 200
+    },
+    "mql": {
+     "p10": 4.0,
+     "p50": 15.0,
+     "p90": 43.0
+    },
+    "cost_per_mql": {
+     "p10": 465,
+     "p50": 1333,
+     "p90": 5000,
+     "undefined_share": 0.004
+    }
+   },
+   "note": "Channel mix: each channel runs with its own budget and assumptions; results are added up per run. No synergy between channels is modelled.",
+   "mix": [
+    {
+     "id": "tldr-weighted/tldr-ai",
+     "kind": "paid",
+     "label": "",
+     "channel": "tldr-ai",
+     "buying": "flat",
+     "budget": 16000,
+     "days": 56,
+     "daily_budget": 286,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 16000,
+       "p50": 16000,
+       "p90": 16000
+      },
+      "impressions": {
+       "p10": 1226890,
+       "p50": 2259757,
+       "p90": 4097484
+      },
+      "clicks": {
+       "p10": 6682,
+       "p50": 16053,
+       "p90": 36741
+      },
+      "ctr": {
+       "p10": 0.003764,
+       "p50": 0.007279,
+       "p90": 0.01265
+      },
+      "cpc": {
+       "p10": 0.4355,
+       "p50": 0.9967,
+       "p90": 2.39
+      },
+      "cpm": {
+       "p10": 3.9,
+       "p50": 7.08,
+       "p90": 13.04
+      },
+      "reach": {
+       "p10": 754300,
+       "p50": 988822,
+       "p90": 1117394
+      },
+      "frequency": {
+       "p10": 1.63,
+       "p50": 2.29,
+       "p90": 3.67
+      },
+      "leads": {
+       "p10": 73.9,
+       "p50": 252,
+       "p90": 710
+      },
+      "cpl": {
+       "p10": 22.53,
+       "p50": 63.62,
+       "p90": 217
+      },
+      "mql": {
+       "p10": 3.0,
+       "p50": 13.0,
+       "p90": 41.1
+      },
+      "cost_per_mql": {
+       "p10": 381,
+       "p50": 1231,
+       "p90": 5333,
+       "undefined_share": 0.0155
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 1333,
+       "p50": 1231,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.519
+      },
+      "cpl": {
+       "ceiling": 107,
+       "p50": 63.62,
+       "passes_p50": true,
+       "prob_under_ceiling": 0.716
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 20.0,
+         "p50": 20.0,
+         "p90": 20.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 0.0,
+        "day": null
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.7025,
+       "p50": 0.7025,
+       "p90": 0.7025
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.56,
+        "swing_p50": -3484,
+        "p50_at_low": 4000,
+        "p50_at_high": 516,
+        "effect": "cost_per_mql P50 moves by -3484 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.439,
+        "swing_p50": -1971,
+        "p50_at_low": 2667,
+        "p50_at_high": 696,
+        "effect": "cost_per_mql P50 moves by -1971 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "price_per_placement",
+        "spearman": 0.42,
+        "swing_p50": 1693,
+        "p50_at_low": 593,
+        "p50_at_high": 2286,
+        "effect": "cost_per_mql P50 moves by 1693 between the low and high decile of price_per_placement"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.367,
+        "swing_p50": -1590,
+        "p50_at_low": 2286,
+        "p50_at_high": 696,
+        "effect": "cost_per_mql P50 moves by -1590 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "impressions_per_placement",
+        "spearman": -0.083,
+        "swing_p50": -164,
+        "p50_at_low": 1231,
+        "p50_at_high": 1067,
+        "effect": "cost_per_mql P50 moves by -164 between the low and high decile of impressions_per_placement"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.004474,
+        "p50": 0.008624,
+        "p90": 0.01494
+       },
+       "if": "ctr < 0.004474 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.367,
+        "p50": 0.8428,
+        "p90": 2.01
+       },
+       "if": "cpc > 2.01 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 11.0,
+        "p50": 37.0,
+        "p90": 106
+       },
+       "if": "leads < 11.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 18.78,
+        "p50": 54.05,
+        "p90": 182,
+        "undefined_share": 0.002
+       },
+       "if": "cpl > 182 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 2.0,
+        "p90": 7.0
+       },
+       "if": "mql < 0.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 250,
+        "p50": 667,
+        "p90": 2000,
+        "undefined_share": 0.2285
+       },
+       "if": "cost_per_mql > 2000 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.004329,
+        "p50": 0.008375,
+        "p90": 0.01449
+       },
+       "if": "ctr < 0.004329 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.3781,
+        "p50": 0.8688,
+        "p90": 2.08
+       },
+       "if": "cpc > 2.08 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 20.0,
+        "p50": 73.0,
+        "p90": 204
+       },
+       "if": "leads < 20.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 19.6,
+        "p50": 54.79,
+        "p90": 200
+       },
+       "if": "cpl > 200 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 4.0,
+        "p90": 12.0
+       },
+       "if": "mql < 0.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 308,
+        "p50": 1000,
+        "p90": 4000,
+        "undefined_share": 0.1135
+       },
+       "if": "cost_per_mql > 4000 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.004107,
+        "p50": 0.007914,
+        "p90": 0.01378
+       },
+       "if": "ctr < 0.004107 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.4004,
+        "p50": 0.9136,
+        "p90": 2.18
+       },
+       "if": "cpc > 2.18 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 41.0,
+        "p50": 137,
+        "p90": 384
+       },
+       "if": "leads < 41.0 by day 28",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 20.81,
+        "p50": 58.39,
+        "p90": 195
+       },
+       "if": "cpl > 195 by day 28",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 1.0,
+        "p50": 7.0,
+        "p90": 24.0
+       },
+       "if": "mql < 1.0 by day 28",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 333,
+        "p50": 1143,
+        "p90": 4000,
+        "undefined_share": 0.044
+       },
+       "if": "cost_per_mql > 4000 by day 28",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.003764,
+        "p50": 0.007279,
+        "p90": 0.01265
+       },
+       "if": "ctr < 0.003764 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 0.4355,
+        "p50": 0.9967,
+        "p90": 2.39
+       },
+       "if": "cpc > 2.39 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 73.9,
+        "p50": 252,
+        "p90": 710
+       },
+       "if": "leads < 73.9 by day 56",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 22.53,
+        "p50": 63.62,
+        "p90": 217
+       },
+       "if": "cpl > 217 by day 56",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 3.0,
+        "p50": 13.0,
+        "p90": 41.1
+       },
+       "if": "mql < 3.0 by day 56",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 381,
+        "p50": 1231,
+        "p90": 5333,
+        "undefined_share": 0.0155
+       },
+       "if": "cost_per_mql > 5333 by day 56",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 20.0,
+        "p50": 73.0,
+        "p90": 204
+       },
+       "if": "leads > 204 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "lead_to_mql",
+       "low": 0.03,
+       "high": 0.08,
+       "dist": "beta",
+       "source": "S6 OpenView free-to-paid proxy (3-8%)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "price_per_placement",
+       "low": 2000.0,
+       "high": 6500.0,
+       "dist": "lognormal",
+       "source": "assumption (unpublished)",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0
+      },
+      {
+       "name": "impressions_per_placement",
+       "low": 440000.0,
+       "high": 564000.0,
+       "dist": "lognormal",
+       "source": "S1 TLDR page",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.004,
+       "high": 0.015,
+       "dist": "beta",
+       "source": "S4 Idlen",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.005,
+       "high": 0.03,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 400,
+        "elasticity": 0.7,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 28,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "price_per_placement: US-based benchmark with no local-market adjustment (market_factor)."
+     ],
+     "share": 0.8,
+     "start_day": 1
+    },
+    {
+     "id": "tldr-weighted/ethicalads",
+     "kind": "paid",
+     "label": "",
+     "channel": "ethicalads",
+     "buying": "cpm",
+     "budget": 4000,
+     "days": 56,
+     "daily_budget": 71.43,
+     "main_metric": "cost_per_mql",
+     "results": {
+      "spend": {
+       "p10": 4000,
+       "p50": 4000,
+       "p90": 4000
+      },
+      "impressions": {
+       "p10": 605554,
+       "p50": 749650,
+       "p90": 927086
+      },
+      "clicks": {
+       "p10": 530,
+       "p50": 1058,
+       "p90": 1914
+      },
+      "ctr": {
+       "p10": 0.0007182,
+       "p50": 0.001416,
+       "p90": 0.002472
+      },
+      "cpc": {
+       "p10": 2.09,
+       "p50": 3.78,
+       "p90": 7.55
+      },
+      "cpm": {
+       "p10": 4.31,
+       "p50": 5.34,
+       "p90": 6.61
+      },
+      "reach": {
+       "p10": 454228,
+       "p50": 527468,
+       "p90": 604295
+      },
+      "frequency": {
+       "p10": 1.33,
+       "p50": 1.42,
+       "p90": 1.53
+      },
+      "leads": {
+       "p10": 8.0,
+       "p50": 23.0,
+       "p90": 56.0
+      },
+      "cpl": {
+       "p10": 71.43,
+       "p50": 174,
+       "p90": 456,
+       "undefined_share": 0.0005
+      },
+      "mql": {
+       "p10": 0.0,
+       "p50": 1.0,
+       "p90": 4.0
+      },
+      "cost_per_mql": {
+       "p10": 1000,
+       "p50": 2000,
+       "p90": 4000,
+       "undefined_share": 0.34
+      }
+     },
+     "pipeline_view": null,
+     "ceiling_check": {
+      "cost_per_mql": {
+       "ceiling": 1333,
+       "p50": 4000,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.12
+      },
+      "cpl": {
+       "ceiling": 107,
+       "p50": 174,
+       "passes_p50": false,
+       "prob_under_ceiling": 0.254
+      }
+     },
+     "stop_rules": [],
+     "fatigue": {
+      "basis": "days",
+      "half_life": 21,
+      "floor": 0.6,
+      "source": "assumption",
+      "bands": [
+       {
+        "ctr_multiplier_below": 0.85,
+        "meaning": "warn: CTR down, prepare new creative",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 16.0,
+         "p50": 16.0,
+         "p90": 16.0
+        }
+       },
+       {
+        "ctr_multiplier_below": 0.7,
+        "meaning": "refresh creative or widen audience now",
+        "share_runs": 1.0,
+        "day": {
+         "p10": 44.0,
+         "p50": 44.0,
+         "p90": 44.0
+        }
+       }
+      ],
+      "final_ctr_multiplier": {
+       "p10": 0.6651,
+       "p50": 0.6651,
+       "p90": 0.6651
+      }
+     },
+     "ab": null,
+     "sensitivity": {
+      "target": "cost_per_mql",
+      "ranked": [
+       {
+        "assumption": "click_to_lead",
+        "spearman": -0.348,
+        "swing_p50": -2667,
+        "p50_at_low": 4000,
+        "p50_at_high": 1333,
+        "effect": "cost_per_mql P50 moves by -2667 between the low and high decile of click_to_lead"
+       },
+       {
+        "assumption": "ctr",
+        "spearman": -0.304,
+        "swing_p50": -2667,
+        "p50_at_low": 4000,
+        "p50_at_high": 1333,
+        "effect": "cost_per_mql P50 moves by -2667 between the low and high decile of ctr"
+       },
+       {
+        "assumption": "lead_to_mql",
+        "spearman": -0.25,
+        "swing_p50": -2667,
+        "p50_at_low": 4000,
+        "p50_at_high": 1333,
+        "effect": "cost_per_mql P50 moves by -2667 between the low and high decile of lead_to_mql"
+       },
+       {
+        "assumption": "cpm",
+        "spearman": 0.125,
+        "swing_p50": 2000,
+        "p50_at_low": 2000,
+        "p50_at_high": 4000,
+        "effect": "cost_per_mql P50 moves by 2000 between the low and high decile of cpm"
+       }
+      ]
+     },
+     "triggers": [
+      {
+       "day": 7,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0008649,
+        "p50": 0.001747,
+        "p90": 0.003067
+       },
+       "if": "ctr < 0.0008649 by day 7",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.71,
+        "p50": 3.09,
+        "p90": 6.25
+       },
+       "if": "cpc > 6.25 by day 7",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 1.0,
+        "p50": 3.0,
+        "p90": 10.0
+       },
+       "if": "leads < 1.0 by day 7",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 50.0,
+        "p50": 125,
+        "p90": 500,
+        "undefined_share": 0.0805
+       },
+       "if": "cpl > 500 by day 7",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by day 7",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 7,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 250,
+        "p50": 500,
+        "p90": 500,
+        "undefined_share": 0.808
+       },
+       "if": "cost_per_mql > 500 by day 7",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.000837,
+        "p50": 0.001673,
+        "p90": 0.002945
+       },
+       "if": "ctr < 0.000837 by day 14",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.77,
+        "p50": 3.21,
+        "p90": 6.41
+       },
+       "if": "cpc > 6.41 by day 14",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 2.0,
+        "p50": 7.0,
+        "p90": 18.0
+       },
+       "if": "leads < 2.0 by day 14",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 55.56,
+        "p50": 143,
+        "p90": 500,
+        "undefined_share": 0.026
+       },
+       "if": "cpl > 500 by day 14",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 1.0
+       },
+       "if": "mql < 0.0 by day 14",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 500,
+        "p50": 1000,
+        "p90": 1000,
+        "undefined_share": 0.6735
+       },
+       "if": "cost_per_mql > 1000 by day 14",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0007939,
+        "p50": 0.001568,
+        "p90": 0.002736
+       },
+       "if": "ctr < 0.0007939 by day 28",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 1.89,
+        "p50": 3.41,
+        "p90": 6.9
+       },
+       "if": "cpc > 6.9 by day 28",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 4.0,
+        "p50": 13.0,
+        "p90": 32.0
+       },
+       "if": "leads < 4.0 by day 28",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 62.5,
+        "p50": 154,
+        "p90": 500,
+        "undefined_share": 0.0065
+       },
+       "if": "cpl > 500 by day 28",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 2.0
+       },
+       "if": "mql < 0.0 by day 28",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 28,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 667,
+        "p50": 2000,
+        "p90": 2000,
+        "undefined_share": 0.515
+       },
+       "if": "cost_per_mql > 2000 by day 28",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative ctr",
+       "expected": {
+        "p10": 0.0007182,
+        "p50": 0.001416,
+        "p90": 0.002472
+       },
+       "if": "ctr < 0.0007182 by day 56",
+       "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpc",
+       "expected": {
+        "p10": 2.09,
+        "p50": 3.78,
+        "p90": 7.55
+       },
+       "if": "cpc > 7.55 by day 56",
+       "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 8.0,
+        "p50": 23.0,
+        "p90": 56.0
+       },
+       "if": "leads < 8.0 by day 56",
+       "then": "Below P10: check tracking and landing page before touching budget."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cpl",
+       "expected": {
+        "p10": 71.43,
+        "p50": 174,
+        "p90": 456,
+        "undefined_share": 0.0005
+       },
+       "if": "cpl > 456 by day 56",
+       "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative mql",
+       "expected": {
+        "p10": 0.0,
+        "p50": 1.0,
+        "p90": 4.0
+       },
+       "if": "mql < 0.0 by day 56",
+       "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+      },
+      {
+       "day": 56,
+       "metric": "cumulative cost_per_mql",
+       "expected": {
+        "p10": 1000,
+        "p50": 2000,
+        "p90": 4000,
+        "undefined_share": 0.34
+       },
+       "if": "cost_per_mql > 4000 by day 56",
+       "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+      },
+      {
+       "day": 14,
+       "metric": "cumulative leads",
+       "expected": {
+        "p10": 2.0,
+        "p50": 7.0,
+        "p90": 18.0
+       },
+       "if": "leads > 18.0 by day 14",
+       "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+      }
+     ],
+     "assumptions": [
+      {
+       "name": "lead_to_mql",
+       "low": 0.03,
+       "high": 0.08,
+       "dist": "beta",
+       "source": "S6 OpenView free-to-paid proxy (3-8%)",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "cpm",
+       "low": 4.3,
+       "high": 6.6,
+       "dist": "lognormal",
+       "source": "S2 EthicalAds",
+       "type": "assumption",
+       "us_based": true,
+       "market_factor": 1.0
+      },
+      {
+       "name": "ctr",
+       "low": 0.0008,
+       "high": 0.003,
+       "dist": "beta",
+       "source": "S3 Dupple",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "click_to_lead",
+       "low": 0.01,
+       "high": 0.04,
+       "dist": "beta",
+       "source": "assumption",
+       "type": "assumption",
+       "us_based": false,
+       "market_factor": 1.0
+      },
+      {
+       "name": "saturation",
+       "model_input": {
+        "daily_spend": 200,
+        "elasticity": 0.8,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      },
+      {
+       "name": "fatigue",
+       "model_input": {
+        "basis": "days",
+        "half_life": 21,
+        "floor": 0.6,
+        "source": "assumption"
+       },
+       "source": "assumption",
+       "type": "assumption"
+      }
+     ],
+     "warnings": [
+      "cpm: US-based benchmark with no local-market adjustment (market_factor)."
+     ],
+     "share": 0.2,
+     "start_day": 1
+    }
+   ],
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 1333,
+     "p50": 1333,
+     "passes_p50": false,
+     "prob_under_ceiling": 0.473
+    },
+    "cpl": {
+     "ceiling": 107,
+     "p50": 71.05,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.696
+    }
+   },
+   "stop_rules": [],
+   "fatigue": null,
+   "ab": null,
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": [
+     {
+      "assumption": "tldr-ai.click_to_lead",
+      "spearman": -0.559,
+      "swing_p50": -3394,
+      "p50_at_low": 4000,
+      "p50_at_high": 606,
+      "effect": "cost_per_mql P50 moves by -3394 between the low and high decile of tldr-ai.click_to_lead"
+     },
+     {
+      "assumption": "tldr-ai.ctr",
+      "spearman": -0.438,
+      "swing_p50": -2087,
+      "p50_at_low": 2857,
+      "p50_at_high": 770,
+      "effect": "cost_per_mql P50 moves by -2087 between the low and high decile of tldr-ai.ctr"
+     },
+     {
+      "assumption": "tldr-ai.price_per_placement",
+      "spearman": 0.424,
+      "swing_p50": 1810,
+      "p50_at_low": 690,
+      "p50_at_high": 2500,
+      "effect": "cost_per_mql P50 moves by 1810 between the low and high decile of tldr-ai.price_per_placement"
+     },
+     {
+      "assumption": "tldr-ai.lead_to_mql",
+      "spearman": -0.375,
+      "swing_p50": -1667,
+      "p50_at_low": 2500,
+      "p50_at_high": 833,
+      "effect": "cost_per_mql P50 moves by -1667 between the low and high decile of tldr-ai.lead_to_mql"
+     },
+     {
+      "assumption": "ethicalads.click_to_lead",
+      "spearman": -0.101,
+      "swing_p50": -417,
+      "p50_at_low": 1667,
+      "p50_at_high": 1250,
+      "effect": "cost_per_mql P50 moves by -417 between the low and high decile of ethicalads.click_to_lead"
+     },
+     {
+      "assumption": "tldr-ai.impressions_per_placement",
+      "spearman": -0.083,
+      "swing_p50": -252,
+      "p50_at_low": 1429,
+      "p50_at_high": 1176,
+      "effect": "cost_per_mql P50 moves by -252 between the low and high decile of tldr-ai.impressions_per_placement"
+     },
+     {
+      "assumption": "ethicalads.ctr",
+      "spearman": -0.059,
+      "swing_p50": -490,
+      "p50_at_low": 1667,
+      "p50_at_high": 1176,
+      "effect": "cost_per_mql P50 moves by -490 between the low and high decile of ethicalads.ctr"
+     },
+     {
+      "assumption": "ethicalads.lead_to_mql",
+      "spearman": -0.057,
+      "swing_p50": -137,
+      "p50_at_low": 1429,
+      "p50_at_high": 1292,
+      "effect": "cost_per_mql P50 moves by -137 between the low and high decile of ethicalads.lead_to_mql"
+     },
+     {
+      "assumption": "ethicalads.cpm",
+      "spearman": 0.003,
+      "swing_p50": 41.67,
+      "p50_at_low": 1250,
+      "p50_at_high": 1292,
+      "effect": "cost_per_mql P50 moves by 41.67 between the low and high decile of ethicalads.cpm"
+     }
+    ]
+   },
+   "triggers": [],
+   "assumptions": [
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S6 OpenView free-to-paid proxy (3-8%)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "price_per_placement",
+     "low": 2000.0,
+     "high": 6500.0,
+     "dist": "lognormal",
+     "source": "assumption (unpublished)",
+     "type": "assumption",
+     "us_based": true,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "impressions_per_placement",
+     "low": 440000.0,
+     "high": 564000.0,
+     "dist": "lognormal",
+     "source": "S1 TLDR page",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "ctr",
+     "low": 0.004,
+     "high": 0.015,
+     "dist": "beta",
+     "source": "S4 Idlen",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.005,
+     "high": 0.03,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 400,
+      "elasticity": 0.7,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "tldr-weighted/tldr-ai"
+    },
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S6 OpenView free-to-paid proxy (3-8%)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/ethicalads"
+    },
+    {
+     "name": "cpm",
+     "low": 4.3,
+     "high": 6.6,
+     "dist": "lognormal",
+     "source": "S2 EthicalAds",
+     "type": "assumption",
+     "us_based": true,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/ethicalads"
+    },
+    {
+     "name": "ctr",
+     "low": 0.0008,
+     "high": 0.003,
+     "dist": "beta",
+     "source": "S3 Dupple",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/ethicalads"
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.01,
+     "high": 0.04,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0,
+     "part": "tldr-weighted/ethicalads"
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 200,
+      "elasticity": 0.8,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "tldr-weighted/ethicalads"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 21,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption",
+     "part": "tldr-weighted/ethicalads"
+    }
+   ],
+   "warnings": [
+    "tldr-weighted/tldr-ai: price_per_placement: US-based benchmark with no local-market adjustment (market_factor).",
+    "tldr-weighted/ethicalads: cpm: US-based benchmark with no local-market adjustment (market_factor).",
+    "combined = the channels added up per run; no synergy between them is modelled."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "spend",
+    "campaign_cost": {
+     "p50": 20000,
+     "p90": 20000
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  },
+  {
+   "id": "tldr-only",
+   "kind": "paid",
+   "label": "TLDR AI only, no stop rules",
+   "channel": "tldr-ai",
+   "buying": "flat",
+   "budget": 20000,
+   "days": 56,
+   "daily_budget": 357,
+   "main_metric": "cost_per_mql",
+   "results": {
+    "spend": {
+     "p10": 20000,
+     "p50": 20000,
+     "p90": 20000
+    },
+    "impressions": {
+     "p10": 1519449,
+     "p50": 2776064,
+     "p90": 5052686
+    },
+    "clicks": {
+     "p10": 8226,
+     "p50": 19138,
+     "p90": 43548
+    },
+    "ctr": {
+     "p10": 0.00371,
+     "p50": 0.007208,
+     "p90": 0.01221
+    },
+    "cpc": {
+     "p10": 0.4593,
+     "p50": 1.05,
+     "p90": 2.43
+    },
+    "cpm": {
+     "p10": 3.96,
+     "p50": 7.2,
+     "p90": 13.16
+    },
+    "reach": {
+     "p10": 843181,
+     "p50": 1047121,
+     "p90": 1135791
+    },
+    "frequency": {
+     "p10": 1.8,
+     "p50": 2.65,
+     "p90": 4.45
+    },
+    "leads": {
+     "p10": 89.9,
+     "p50": 293,
+     "p90": 891
+    },
+    "cpl": {
+     "p10": 22.44,
+     "p50": 68.26,
+     "p90": 222
+    },
+    "mql": {
+     "p10": 4.0,
+     "p50": 16.0,
+     "p90": 53.0
+    },
+    "cost_per_mql": {
+     "p10": 377,
+     "p50": 1250,
+     "p90": 5000,
+     "undefined_share": 0.0075
+    },
+    "team_hours": {
+     "p10": 24.16,
+     "p50": 31.14,
+     "p90": 40.03
+    },
+    "team_cost": {
+     "p10": 1812,
+     "p50": 2335,
+     "p90": 3002
+    },
+    "total_cost": {
+     "p10": 21812,
+     "p50": 22335,
+     "p90": 23002
+    },
+    "cost_per_mql_total": {
+     "p10": 416,
+     "p50": 1401,
+     "p90": 5623,
+     "undefined_share": 0.0075
+    }
+   },
+   "pipeline_view": null,
+   "ceiling_check": {
+    "cost_per_mql": {
+     "ceiling": 1333,
+     "p50": 1250,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.508
+    },
+    "cpl": {
+     "ceiling": 107,
+     "p50": 68.26,
+     "passes_p50": true,
+     "prob_under_ceiling": 0.6965
+    }
+   },
+   "stop_rules": [],
+   "fatigue": {
+    "basis": "days",
+    "half_life": 28,
+    "floor": 0.6,
+    "source": "assumption",
+    "bands": [
+     {
+      "ctr_multiplier_below": 0.85,
+      "meaning": "warn: CTR down, prepare new creative",
+      "share_runs": 1.0,
+      "day": {
+       "p10": 20.0,
+       "p50": 20.0,
+       "p90": 20.0
+      }
+     },
+     {
+      "ctr_multiplier_below": 0.7,
+      "meaning": "refresh creative or widen audience now",
+      "share_runs": 0.0,
+      "day": null
+     }
+    ],
+    "final_ctr_multiplier": {
+     "p10": 0.7025,
+     "p50": 0.7025,
+     "p90": 0.7025
+    }
+   },
+   "ab": null,
+   "sensitivity": {
+    "target": "cost_per_mql",
+    "ranked": [
+     {
+      "assumption": "click_to_lead",
+      "spearman": -0.578,
+      "swing_p50": -3474,
+      "p50_at_low": 4000,
+      "p50_at_high": 526,
+      "effect": "cost_per_mql P50 moves by -3474 between the low and high decile of click_to_lead"
+     },
+     {
+      "assumption": "ctr",
+      "spearman": -0.459,
+      "swing_p50": -2251,
+      "p50_at_low": 2857,
+      "p50_at_high": 606,
+      "effect": "cost_per_mql P50 moves by -2251 between the low and high decile of ctr"
+     },
+     {
+      "assumption": "price_per_placement",
+      "spearman": 0.442,
+      "swing_p50": 2344,
+      "p50_at_low": 513,
+      "p50_at_high": 2857,
+      "effect": "cost_per_mql P50 moves by 2344 between the low and high decile of price_per_placement"
+     },
+     {
+      "assumption": "lead_to_mql",
+      "spearman": -0.33,
+      "swing_p50": -1810,
+      "p50_at_low": 2500,
+      "p50_at_high": 690,
+      "effect": "cost_per_mql P50 moves by -1810 between the low and high decile of lead_to_mql"
+     },
+     {
+      "assumption": "impressions_per_placement",
+      "spearman": -0.075,
+      "swing_p50": -556,
+      "p50_at_low": 1667,
+      "p50_at_high": 1111,
+      "effect": "cost_per_mql P50 moves by -556 between the low and high decile of impressions_per_placement"
+     },
+     {
+      "assumption": "team.hours_per_week",
+      "spearman": 0.003,
+      "swing_p50": 0.0,
+      "p50_at_low": 1250,
+      "p50_at_high": 1250,
+      "effect": "cost_per_mql P50 moves by 0.0 between the low and high decile of team.hours_per_week"
+     }
+    ]
+   },
+   "triggers": [
+    {
+     "day": 7,
+     "metric": "cumulative ctr",
+     "expected": {
+      "p10": 0.00442,
+      "p50": 0.00855,
+      "p90": 0.01453
+     },
+     "if": "ctr < 0.00442 by day 7",
+     "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+    },
+    {
+     "day": 7,
+     "metric": "cumulative cpc",
+     "expected": {
+      "p10": 0.386,
+      "p50": 0.877,
+      "p90": 2.06
+     },
+     "if": "cpc > 2.06 by day 7",
+     "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+    },
+    {
+     "day": 7,
+     "metric": "cumulative leads",
+     "expected": {
+      "p10": 12.0,
+      "p50": 44.0,
+      "p90": 131
+     },
+     "if": "leads < 12.0 by day 7",
+     "then": "Below P10: check tracking and landing page before touching budget."
+    },
+    {
+     "day": 7,
+     "metric": "cumulative cpl",
+     "expected": {
+      "p10": 19.08,
+      "p50": 56.82,
+      "p90": 208,
+      "undefined_share": 0.0005
+     },
+     "if": "cpl > 208 by day 7",
+     "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+    },
+    {
+     "day": 7,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 0.0,
+      "p50": 2.0,
+      "p90": 9.0
+     },
+     "if": "mql < 0.0 by day 7",
+     "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+    },
+    {
+     "day": 7,
+     "metric": "cumulative cost_per_mql",
+     "expected": {
+      "p10": 278,
+      "p50": 833,
+      "p90": 2500,
+      "undefined_share": 0.1795
+     },
+     "if": "cost_per_mql > 2500 by day 7",
+     "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative ctr",
+     "expected": {
+      "p10": 0.004285,
+      "p50": 0.008309,
+      "p90": 0.01409
+     },
+     "if": "ctr < 0.004285 by day 14",
+     "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative cpc",
+     "expected": {
+      "p10": 0.3987,
+      "p50": 0.9039,
+      "p90": 2.12
+     },
+     "if": "cpc > 2.12 by day 14",
+     "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative leads",
+     "expected": {
+      "p10": 25.0,
+      "p50": 85.0,
+      "p90": 254
+     },
+     "if": "leads < 25.0 by day 14",
+     "then": "Below P10: check tracking and landing page before touching budget."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative cpl",
+     "expected": {
+      "p10": 19.68,
+      "p50": 58.82,
+      "p90": 200
+     },
+     "if": "cpl > 200 by day 14",
+     "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 1.0,
+      "p50": 4.0,
+      "p90": 16.0
+     },
+     "if": "mql < 1.0 by day 14",
+     "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative cost_per_mql",
+     "expected": {
+      "p10": 294,
+      "p50": 1000,
+      "p90": 5000,
+      "undefined_share": 0.0815
+     },
+     "if": "cost_per_mql > 5000 by day 14",
+     "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+    },
+    {
+     "day": 28,
+     "metric": "cumulative ctr",
+     "expected": {
+      "p10": 0.004046,
+      "p50": 0.007872,
+      "p90": 0.01331
+     },
+     "if": "ctr < 0.004046 by day 28",
+     "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+    },
+    {
+     "day": 28,
+     "metric": "cumulative cpc",
+     "expected": {
+      "p10": 0.4206,
+      "p50": 0.9598,
+      "p90": 2.24
+     },
+     "if": "cpc > 2.24 by day 28",
+     "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+    },
+    {
+     "day": 28,
+     "metric": "cumulative leads",
+     "expected": {
+      "p10": 49.0,
+      "p50": 162,
+      "p90": 484
+     },
+     "if": "leads < 49.0 by day 28",
+     "then": "Below P10: check tracking and landing page before touching budget."
+    },
+    {
+     "day": 28,
+     "metric": "cumulative cpl",
+     "expected": {
+      "p10": 20.66,
+      "p50": 61.92,
+      "p90": 204
+     },
+     "if": "cpl > 204 by day 28",
+     "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+    },
+    {
+     "day": 28,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 2.0,
+      "p50": 9.0,
+      "p90": 29.0
+     },
+     "if": "mql < 2.0 by day 28",
+     "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+    },
+    {
+     "day": 28,
+     "metric": "cumulative cost_per_mql",
+     "expected": {
+      "p10": 345,
+      "p50": 1111,
+      "p90": 5000,
+      "undefined_share": 0.0325
+     },
+     "if": "cost_per_mql > 5000 by day 28",
+     "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+    },
+    {
+     "day": 56,
+     "metric": "cumulative ctr",
+     "expected": {
+      "p10": 0.00371,
+      "p50": 0.007208,
+      "p90": 0.01221
+     },
+     "if": "ctr < 0.00371 by day 56",
+     "then": "Below P10: the hook is weaker than planned. Switch to the stronger variant or a new hook."
+    },
+    {
+     "day": 56,
+     "metric": "cumulative cpc",
+     "expected": {
+      "p10": 0.4593,
+      "p50": 1.05,
+      "p90": 2.43
+     },
+     "if": "cpc > 2.43 by day 56",
+     "then": "Above P90: clicks cost more than planned. Narrow keywords or audience, check relevance."
+    },
+    {
+     "day": 56,
+     "metric": "cumulative leads",
+     "expected": {
+      "p10": 89.9,
+      "p50": 293,
+      "p90": 891
+     },
+     "if": "leads < 89.9 by day 56",
+     "then": "Below P10: check tracking and landing page before touching budget."
+    },
+    {
+     "day": 56,
+     "metric": "cumulative cpl",
+     "expected": {
+      "p10": 22.44,
+      "p50": 68.26,
+      "p90": 222
+     },
+     "if": "cpl > 222 by day 56",
+     "then": "Above P90: check landing page, form and lead tracking; if also above the ceiling, apply the stop rule."
+    },
+    {
+     "day": 56,
+     "metric": "cumulative mql",
+     "expected": {
+      "p10": 4.0,
+      "p50": 16.0,
+      "p90": 53.0
+     },
+     "if": "mql < 4.0 by day 56",
+     "then": "Below P10: leads are not qualifying. Check targeting, offer and form questions."
+    },
+    {
+     "day": 56,
+     "metric": "cumulative cost_per_mql",
+     "expected": {
+      "p10": 377,
+      "p50": 1250,
+      "p90": 5000,
+      "undefined_share": 0.0075
+     },
+     "if": "cost_per_mql > 5000 by day 56",
+     "then": "Above P90: check lead quality and targeting; if also above the target cost per MQL, apply the stop rule."
+    },
+    {
+     "day": 14,
+     "metric": "cumulative leads",
+     "expected": {
+      "p10": 25.0,
+      "p50": 85.0,
+      "p90": 254
+     },
+     "if": "leads > 254 by day 14",
+     "then": "Above P90: if Sales confirms lead quality, scale by at most 30%."
+    }
+   ],
+   "assumptions": [
+    {
+     "name": "lead_to_mql",
+     "low": 0.03,
+     "high": 0.08,
+     "dist": "beta",
+     "source": "S6 OpenView free-to-paid proxy (3-8%)",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "price_per_placement",
+     "low": 2000.0,
+     "high": 6500.0,
+     "dist": "lognormal",
+     "source": "assumption (unpublished)",
+     "type": "assumption",
+     "us_based": true,
+     "market_factor": 1.0
+    },
+    {
+     "name": "impressions_per_placement",
+     "low": 440000.0,
+     "high": 564000.0,
+     "dist": "lognormal",
+     "source": "S1 TLDR page",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "ctr",
+     "low": 0.004,
+     "high": 0.015,
+     "dist": "beta",
+     "source": "S4 Idlen",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "click_to_lead",
+     "low": 0.005,
+     "high": 0.03,
+     "dist": "beta",
+     "source": "assumption",
+     "type": "assumption",
+     "us_based": false,
+     "market_factor": 1.0
+    },
+    {
+     "name": "saturation",
+     "model_input": {
+      "daily_spend": 400,
+      "elasticity": 0.7,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption"
+    },
+    {
+     "name": "fatigue",
+     "model_input": {
+      "basis": "days",
+      "half_life": 28,
+      "floor": 0.6,
+      "source": "assumption"
+     },
+     "source": "assumption",
+     "type": "assumption"
+    }
+   ],
+   "warnings": [
+    "price_per_placement: US-based benchmark with no local-market adjustment (market_factor).",
+    "hourly_rate: single value 75.0 - no uncertainty modelled. Prefer a range."
+   ],
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 22335,
+     "p90": 23002
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   }
+  }
+ ]
+}

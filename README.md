@@ -59,7 +59,7 @@ Setup copies three finished example runs into your project:
 - **KUKA, robot linear units** (awareness, DACH, paid LinkedIn and Google Search): `runs/example-kuka-linear-units/`, company folder `companies/kuka/`. It shows how an awareness run differs: no MQL fields, a ceiling per new visitor, CPM and reach targets.
 - **Perplexity, Search API** (lead gen, US, mixed: TLDR AI newsletter and Reddit ads plus organic comparison pages): `runs/example-perplexity-search-api/`, company folder `companies/perplexity/`. A lead is an API sign-up; an MQL is a sign-up that buys credits.
 
-Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen)", "Example · KUKA Robot periphery (awareness)" and "Example · Perplexity Search API (lead gen)"; your own runs are added as 1, 2, 3 ….
+Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen, full)", "Example · KUKA Robot periphery (awareness, full)" and "Example · Perplexity Search API (lead gen, quick)"; your own runs are added as "1 · <Company> <Product> (<type>, quick|full)", 2, 3 ….
 
 ## A run
 

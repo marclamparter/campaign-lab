@@ -2,181 +2,22 @@
   "schema": "campaign-lab/evidence@1",
   "step": "07-verify",
   "run": "runs/example-perplexity-search-api",
-  "written": "2026-11-30T21:30:00+01:00",
+  "written": "2026-11-30T23:00:00+01:00",
   "findings": [
-    {"id": "07v-F1",
-     "text": "Gemini claim matches the cited page: $14 per 1,000 search requests, Gemini 3 and newer, 5,000 free per month shared; tokens not stated. Unchanged in round 2.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V3", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Copy claims"},
-    {"id": "07v-F4",
-     "text": "Pricing page: Search API $5.00 per 1K successful requests, charged per successful request; Fast Search $1.00 per 1K; no token billing on the Search API. Carried from round 1.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V1", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Copy claims"},
-    {"id": "07v-F6",
-     "text": "Reddit has one CTA: the 'Sign Up' button. The copy is unchanged, so the round 1 result stands.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "Sign Up", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Rules check"},
-    {"id": "07v-F7",
-     "text": "Resolved: 06-strategy message_why, data.gap, 06-F1 and 06-D2 now name Anthropic and Gemini only, and say successful requests on the $5 price. The price parts pass; the 0 Google ads parts stay unknown.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B7", "quote": "Anthropic's and Gemini's listed built-in search prices", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["06-F1", "06-D2"],
-     "section": "Claim trace (front page)"},
-    {"id": "07v-F8",
-     "text": "Resolved: 04-market labels the newsletter primary ad $80-$400 as per MQL and leaves its sign-up cost could not be read. The lead-gen placement $25-$150 per lead matches Toolradar. The source's lead is a demo, trial or content sign-up, so using it for an API sign-up is a proxy.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V12", "quote": "$25-$150 per lead (pay-per-outcome)", "quote_by": "editorial", "snippet_unverified": false},
-       {"source": "V12", "quote": "$80-$400 per MQL", "quote_by": "editorial", "snippet_unverified": false}
-     ],
-     "upstream": ["04-F16"],
-     "section": "Research spot-check"},
-    {"id": "07v-F9",
-     "text": "Resolved: 06b-F7 reads 58% at position one and 38.8% at position four (Ahrefs, 2026-02-04). No 38% figure applies to top results.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V13", "quote": "reduce the organic click-through rate for position one content by 58%", "quote_by": "editorial", "snippet_unverified": false}
-     ],
-     "upstream": ["06b-F7"],
-     "section": "Research spot-check"},
-    {"id": "07v-F10",
-     "text": "Resolved: all five metas use successful requests and count 126 to 152 characters (limit 155): 147, 141, 138, 152, 126 (recounted by hand).",
-     "label": "observed",
-     "evidence": [
-       {"source": "B6", "quote": "$5 per 1,000 successful requests, pay as you go.", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["06b-D3"],
-     "section": "Metas"},
-    {"id": "07v-F12",
-     "text": "Parallel names Perplexity's search API on the 06-strategy source page (last updated 2026-11-22). The 02-F2 page and its 2026-11-20 date were not opened in round 2.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V11", "quote": "Parallel vs. Perplexity", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["02-F2"],
-     "section": "Research spot-check"},
-    {"id": "07v-F13",
-     "text": "Open (research fail): 04-F19, its summary line and ai_answer_click_loss say AI answers cut clicks on top results by 38-58%, citing Ahrefs (S6). Ahrefs gives 58% for position one and 38.8% for position four; no 38% figure applies to top results.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V13", "quote": "reduce the organic click-through rate for position one content by 58%", "quote_by": "editorial", "snippet_unverified": false},
-       {"source": "B8", "quote": "AI answers cut clicks on top results by 38-58% (downside).", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["04-F19"],
-     "section": "Key findings"},
-    {"id": "07v-F14",
-     "text": "Open (research fail): 06-D12 and signups_estimate give TLDR AI 53-320 sign-ups by dividing EUR 8,000 by USD per-lead costs ($25-$150) with no conversion; the 63-373 total inherits it. The result moves with the EUR/USD rate, which the run does not source.",
-     "label": "inferred",
-     "evidence": [
-       {"source": "V12", "quote": "$25-$150 per lead (pay-per-outcome)", "quote_by": "editorial", "snippet_unverified": false},
-       {"source": "B7", "quote": "USD ranges not converted", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["06-D12", "04-F16"],
-     "section": "Budget"},
-    {"id": "07v-F15",
-     "text": "Open (minor): the 06b-seo summary says meta descriptions are 126-146 characters; the set runs 126 to 152 (the OpenAI meta is 152).",
-     "label": "observed",
-     "evidence": [
-       {"source": "B6", "quote": "meta descriptions (126-146 characters)", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Summary"},
-    {"id": "07v-F16",
-     "text": "Outside round 2 scope: the 06-strategy stop rules give an implied max cost per sign-up of €33-€107 (ceiling × lead-to-MQL rate). That uses 5% and 8%; the assumption is 3% to 8%, which gives €20 at the low end. Owner to check.",
-     "label": "inferred",
-     "evidence": [
-       {"source": "B7", "quote": "Implied max cost per sign-up = ceiling × lead-to-MQL rate: €33-€107", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["06-D6"],
-     "section": "Stop rules"},
-    {"id": "07v-F17",
-     "text": "TLDR AI audience: 'AI & ML Engineers' is on the page. The subscriber figure on the same page reads 1.2M (card) and 1.1M (navigation); 04-market and 06-strategy use 1.15M and 47% open, which were not re-read in round 2.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V14", "quote": "AI & ML Engineers", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["04-F1"],
-     "section": "Research spot-check"},
-    {"id": "07v-F18",
-     "text": "Fail: the guide's consent line says the API Console sign-up uses Perplexity's own terms. No source is cited in the run or the brand file, and the Console terms page was not read.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "the API Console sign-up uses Perplexity's own terms", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Landing page"},
-    {"id": "07v-F19",
-     "text": "Fail: offer.gated_why says Perplexity's own offers are self-serve with no gated content. The brand file says only 'No gated white paper found' (search, not exhaustive).",
-     "label": "observed",
-     "evidence": [
-       {"source": "B1", "quote": "No gated white paper found", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Content offer"},
-    {"id": "07v-F20",
-     "text": "Exa pricing page: the free balance resets to $10 on the first of every month, and $10 in credits is given on sign-up with no payment method. Search from $4 per 1k requests (lite, up to 10 results); $7 per 1k (auto and fast). The page shows no date.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V15", "quote": "your free balance resets to $10 on the first of every month", "quote_by": "vendor", "snippet_unverified": true}
-     ],
-     "upstream": [],
-     "section": "Competitor sourcing (checkpoint 3)"},
-    {"id": "07v-F21",
-     "text": "Tavily pricing page: pay as you go is $0.008 per credit; no per-1,000-request price is shown; credits per search are in the docs (not read). Researcher plan: 1,000 API credits per month, free. No date shown beyond the copyright year.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V16", "quote": "Pay As You Go: $0.008 per credit", "quote_by": "vendor", "snippet_unverified": true}
-     ],
-     "upstream": [],
-     "section": "Competitor sourcing (checkpoint 3)"},
-    {"id": "07v-F22",
-     "text": "OpenAI pricing page: web search is $10.00 per 1k calls, plus search content tokens at the model's rates (non-preview tool); the preview tool for other models is $25.00 per 1k calls. No effective date shown.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V17", "quote": "$10.00 / 1k calls", "quote_by": "vendor", "snippet_unverified": true}
-     ],
-     "upstream": [],
-     "section": "Competitor sourcing (checkpoint 3)"},
-    {"id": "07v-F23",
-     "text": "The guide as outlined can keep the B promise for Perplexity, Exa and OpenAI once each row carries unit, source and access date. Tavily's row needs its credits-per-search figure from its docs before a per-1,000 comparison is fair. B and the guide wait until every row is filled.",
-     "label": "inferred",
-     "evidence": [
-       {"source": "V15", "quote": "$7 per 1k requests", "quote_by": "vendor", "snippet_unverified": true},
-       {"source": "V16", "quote": "$0.008 per credit", "quote_by": "vendor", "snippet_unverified": true},
-       {"source": "V17", "quote": "$10.00 / 1k calls", "quote_by": "vendor", "snippet_unverified": true}
-     ],
-     "upstream": ["07-D3", "07-D9"],
-     "section": "Hook B and the guide"},
-    {"id": "07v-F24",
-     "text": "Copy character counts for B are wrong: hook and TLDR title 68 (copy says 73), Reddit headline 184 (copy 189), X post 204 (copy 209). All within limits; A's counts (63, 179, 199) are right.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "Give your agent web search at $5 per 1,000 successful requests.", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["07-D10"],
-     "section": "Character limits"},
-    {"id": "07v-F25",
-     "text": "A's TLDR body carries the promise 'The guide lists each price with its source and the date it was checked', so A's TLDR send waits for the sourced rows as well as B.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "The guide lists each price with its source and the date it was checked", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["07-D3"],
-     "section": "Variants A and B"}
+    {"id": "07v-F77", "text": "Native A is 97 characters (recounted by hand), under the 100 set at checkpoint 3, on the same per-1,000 basis as hook A.", "label": "observed", "evidence": [{"source": "S13", "quote": "Search/1K: Anthropic $10 plus tokens; Gemini $14 after 5K free/mo; Perplexity $5, Fast Search $1.", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F78", "text": "The HN reply and the 06-strategy message and offer now limit the allowance to options that have one; the round-1 free-tier fails are resolved.", "label": "observed", "evidence": [{"source": "S13", "quote": "On free tiers, we put each option's allowance where it has one, and the price after it", "quote_by": "none", "snippet_unverified": false}, {"source": "S14", "quote": "the guide shows each option's free allowance where it has one", "quote_by": "none", "snippet_unverified": false}], "upstream": ["07v-F66", "07v-F67"], "section": "Claim trace"},
+    {"id": "07v-F79", "text": "06-F3 and data.gap say 0 Google ads on frontier developer domains. Only platform.openai.com (03-F2) is sourced; Anthropic and Gemini domains appear in no run file. Fail.", "label": "inferred", "evidence": [{"source": "R03", "quote": "platform.openai.com shows 0", "quote_by": "none", "snippet_unverified": false}, {"source": "S14", "quote": "0 Google ads on their developer domains", "quote_by": "none", "snippet_unverified": false}], "upstream": ["03-F2"], "section": "Claim trace"},
+    {"id": "07v-F80", "text": "06-F3 'found no ... ad': 02's content gap supports 'no page'; 03 read ad counts only, not ad text (Tavily 60 and Exa 37 ads: public data only), so 'no ad' is not shown. Unknown.", "label": "inferred", "evidence": [{"source": "R02", "quote": "nobody compares cost per 1,000 queries of built-in model search against a dedicated search API", "quote_by": "none", "snippet_unverified": false}, {"source": "R03", "quote": "text and run length manual", "quote_by": "none", "snippet_unverified": false}], "upstream": ["03-D1"], "section": "Claim trace"},
+    {"id": "07v-F81", "text": "Parallel's page: 'Up to $80 at signup, plus $5 every month' (vendor claim, 2026-11-22, read 2026-11-30). The copy repeats it with no overstatement.", "label": "observed", "evidence": [{"source": "S6", "quote": "Up to $80 at signup, plus $5 every month", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["07v-F65"], "section": "Claim trace"},
+    {"id": "07v-F82", "text": "Changelog: Fast Search uses 'a lower-latency search path' (round-1 fetch). The copy's landing.outcome matches.", "label": "observed", "evidence": [{"source": "S18", "quote": "to use a lower-latency search path", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["07v-F60"], "section": "Claim trace"},
+    {"id": "07v-F83", "text": "The 'same response format' claim is cut from landing.outcome, offer.outline[6] and the HN reply; no format claim remains in the copy.", "label": "observed", "evidence": [{"source": "S13", "quote": "landing.outcome: The Perplexity Search API is $5 per 1,000 requests, or $1 per 1,000 with Fast Search, which uses a lower-latency search path.", "quote_by": "none", "snippet_unverified": false}], "upstream": ["07v-D5"], "section": "Claim trace"},
+    {"id": "07v-F84", "text": "04-market TLDR AI now reads 1.1M to 1.2M (body 1.2M, nav 1.1M), matching the round-0 read of the page. The round-0 spot-check fail is resolved.", "label": "observed", "evidence": [{"source": "R04", "quote": "TLDR AI 1.1M to 1.2M subscribers (page body shows \"1.2M subscribers\", nav menu \"1.1M subscribers\")", "quote_by": "none", "snippet_unverified": false}, {"source": "S9", "quote": "round-0 read: body 1.2M, nav 1.1M", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Spot check"},
+    {"id": "07v-F66", "text": "Round 1: the HN reply said each of eight options has a monthly allowance. Resolved in round 2 (07v-F78).", "label": "observed", "evidence": [], "upstream": ["07v-F29"], "section": "Claim trace"},
+    {"id": "07v-F67", "text": "Round 1: 06-strategy message and offer said each of eight options has a free allowance. Resolved in round 2 (07v-F78).", "label": "observed", "evidence": [], "upstream": ["07v-F29"], "section": "Claim trace"},
+    {"id": "07v-F60", "text": "Changelog: Fast Search costs $1.00 per 1,000 Search API requests and uses a lower-latency path (round 1).", "label": "observed", "evidence": [{"source": "S18", "quote": "Fast Search costs $1.00 per 1,000 Search API requests or web_search invocations", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F62", "text": "The changelog gives no end date for the earlier chat completions API; the 2026-09-27 date rests on the brand file's P18 (not re-opened).", "label": "observed", "evidence": [{"source": "S18", "quote": "Sonar Chat Completions is now", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["companies/perplexity/brand.md P18"], "section": "Claim trace"},
+    {"id": "07v-F65", "text": "Parallel's page lists a free allowance: up to $80 at signup, plus $5 every month (round 1).", "label": "observed", "evidence": [{"source": "S6", "quote": "Up to $80 at signup, plus $5 every month", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F69", "text": "06-F6 reproduces from the cited inputs: 130 to 652 sign-ups, 4 to 52 MQLs, and about 837 to 1,524 euros per MQL at 5.5% and EUR/USD 1.0894 (round 1).", "label": "inferred", "evidence": [{"source": "S14", "quote": "about €837-€1,524 per MQL depending on the midpoint", "quote_by": "none", "snippet_unverified": false}], "upstream": ["04-F1", "04-F2", "06-D14"], "section": "Claim trace"}
   ],
-  "decisions": ["07v-D1", "07v-D2", "07v-D3", "07v-D4", "07v-D5", "07v-D6", "07v-D7", "07v-D8", "07v-D9", "07v-D10", "07v-D11", "07v-D12"]
+  "decisions": ["07v-D7", "07v-D8", "07v-D9"]
 }

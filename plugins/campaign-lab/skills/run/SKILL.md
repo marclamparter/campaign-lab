@@ -67,7 +67,7 @@ Every step key starts with `{"status": "pending", "attempts": 0, "finished": nul
 **One status source.** `state.json` is the only status any reader trusts: you, a resumed run, the dashboard and the inbox page.
 
 - `status` is where the step is in the workflow. `output` is the agent's own `status` (`complete|partial|blocked`), copied from its JSON when the step finishes. `verdict` is set for `07-verify` only (`ready|rework`, from `data.verdict`).
-- If you change or check a step's output after the agent finished (a fix confirmed by a file search, an inbox change), update `output` / `verdict` here and set `stale: {"since": "<date-time>", "reason": "..."}` on the step whose file no longer matches. Do not edit the agent's file.
+- If you change or check a step's output after the agent finished (a fix confirmed by a file search, an inbox change), update `output` / `verdict` here and set `stale: {"since": "<date-time>", "reason": "..."}` on the step whose file no longer matches. Do not edit the agent's file. **Except `07-verify` (V54):** a fix you confirm after the verifier's last pass goes into `07-verify.json` and `.md` themselves (each claim you checked: `result` and a `source` starting "coordinator check:", then `counts`, `verdict`, headline and summary), and `steps.07-verify.verdict` is copied from the file, with no `stale` note; `cl-check-step <run> checkpoint` fails when the two differ.
 - `waiting_at` is the checkpoint key (`"checkpoint-2"`) while the run status is `waiting_for_user`, else `null`.
 - `dashboard` and `inbox` are written empty at the start; the dashboard and inbox modes fill them.
 - `company` and `product` are set at the start and never change. A state file without `company` was written before company folders: read its company from the old `brand/<company>-brand.md` path in `05-brand.json` (`data.brand_file`), and don't rewrite the file.
@@ -224,7 +224,7 @@ Changes typed in Other go to the copywriter and media planner, and to the strate
 1. Run `copywriter`, then `verifier`.
 2. If `07-verify.json` → `data.verdict` is `rework` and `verify_rounds` is below the level's limit (quick run 1, full run 2; `effort-levels.md`, Time limits), whatever the machine time: copy the current `07-copy.*` and `07-verify.*` to `raw/` with a round suffix (`raw/07-copy-r0.md` …), add 1 to `verify_rounds`, run `copywriter` with `07-verify.json` named in its brief, then `verifier` again as a **narrow round (V40)**: run `cl-check-step <run> verify-scope` and put its `recheck` and `carry` lists in the verifier's brief (Boundaries: recheck only those claims and the rules the copy change touches, no new research spot-check, at most 10 turns). Research fails the verifier found go to that research agent as a narrow pass at the same time as the copywriter, never as an extra round.
 3. After the last allowed rework round, go to checkpoint 3 even if fails remain, and list them first. `unknown` results never trigger rework; list them at the checkpoint.
-4. Any fix made after the verifier's last pass is followed by an update of `07-verify.json`: a short verifier re-run, or a recorded coordinator check that changes the verdict, so the status file always matches the approved copy.
+4. Any fix made after the verifier's last pass is followed by an update of `07-verify.json` and `.md` (V54): a short verifier re-run, or a coordinator check written into the file (the claims checked, counts, verdict), so the verifier file and `state.json` always match the approved copy.
 
 ### Checkpoint 3: copy approval
 

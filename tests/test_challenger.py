@@ -1,5 +1,5 @@
-"""V45-V49: the challenger between the strategist and checkpoint 2 (rules.md, "Challenger (1.1)"). The run with a
-challenge is the Perplexity example plus tests/fixtures/challenge/ (a fixture built from the mock-up, never shipped)."""
+"""V45-V49: the challenger between the strategist and checkpoint 2 (rules.md, "Challenger (1.1)"). The shipped Perplexity
+example ran the challenger; tests/fixtures/challenge/ (built from the mock-up) is the shape check's good input."""
 import copy
 import json
 import os
@@ -29,7 +29,7 @@ def frontmatter():
 
 
 class Built:
-    """A project with the Perplexity example and the fixture challenge, built once."""
+    """A project with the shipped examples (the Perplexity one ran the challenger), built once."""
     data = None
 
     @classmethod
@@ -40,17 +40,6 @@ class Built:
             env = dict(os.environ, CLAUDE_PROJECT_DIR=proj, CL_SKIP_LAYOUT_CHECKS="1")
             os.makedirs(proj)
             subprocess.run([sys.executable, os.path.join(SCRIPTS, "setup_project.py")], env=env, check=True, capture_output=True)
-            run = os.path.join(proj, "runs", "example-perplexity-search-api")
-            for f in os.listdir(FIX):
-                shutil.copy(os.path.join(FIX, f), run)
-            st = json.load(open(os.path.join(run, "state.json"), encoding="utf-8"))
-            steps = list(st["steps"].items())
-            i = [k for k, _ in steps].index("checkpoint-2")
-            steps.insert(i, ("06a-challenge", {"status": "done", "attempts": 1, "finished": "2026-11-30", "note": "", "output": "complete",
-                                               "verdict": None, "stale": None,
-                                               "passes": [{"started": "a", "ended": "b", "seconds": 240, "why": "first"}]}))
-            st["steps"] = dict(steps)
-            json.dump(st, open(os.path.join(run, "state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
             r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=proj, env=env,
                                capture_output=True, text=True)
             assert r.returncode == 0, r.stdout + r.stderr
@@ -124,8 +113,8 @@ class Challenger(unittest.TestCase):
         rows = {r["key"]: r for r in d["rail"] if r["cl_run"] == Built.n}
         self.assertEqual(rows["challenger"]["decided_by"], "Checkpoint 2")
         self.assertEqual(rows["strategist"]["decided_by"], "Checkpoint 2")
-        self.assertEqual(rows["challenger"]["found"], "3 choices the research doesn't back")
-        self.assertEqual(rows["challenger"]["suggest"], "Bolder 1: Where the audience reads")
+        self.assertEqual(rows["challenger"]["found"], "2 choices the research doesn't back")
+        self.assertEqual(rows["challenger"]["suggest"], "Bolder 1: Free allowance first")
         old = [r["key"] for r in d["rail"] if r["cl_run"] == "example"]  # a run made before the challenger
         self.assertNotIn("challenger", old)
         self.assertIn("strategist", old)

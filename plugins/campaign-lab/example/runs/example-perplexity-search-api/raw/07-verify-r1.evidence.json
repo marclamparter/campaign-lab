@@ -2,119 +2,25 @@
   "schema": "campaign-lab/evidence@1",
   "step": "07-verify",
   "run": "runs/example-perplexity-search-api",
-  "written": "2026-11-30T20:30:00+01:00",
+  "written": "2026-11-30T22:30:00+01:00",
   "findings": [
-    {"id": "07v-F1",
-     "text": "Gemini claim now matches the cited page: $14 per 1,000 search requests, Gemini 3 and newer, 5,000 free per month shared; tokens not stated.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V3", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "V3", "quote": "5,000 free search requests per month", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Claim trace table, rows 6 and 7 (fetch summary; the page does not state tokens for Gemini)"},
-    {"id": "07v-F2",
-     "text": "The price basis is 'successful requests' for the Search API (P7). Copy price lines and 06-strategy data.message and data.hook now use it; 06-D2 still drops it.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B1", "quote": "Standard: $5.00 per 1K successful requests", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["07v-F4"],
-     "section": "What changed since round 0"},
-    {"id": "07v-F3",
-     "text": "'Only current, quotable' is removed; pricing sits inside the brand file's current, quotable set.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B1", "quote": "Pricing, docs and tooling are current and quotable", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "What changed since round 0"},
-    {"id": "07v-F4",
-     "text": "Pricing page re-read: Search API $5.00 per 1K requests, charged per successful request; Fast Search $1.00 per 1K; no token billing on the Search API.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V1", "quote": "Search API charges for each successful POST /search request", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "V1", "quote": "no token billing", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Claim trace table, rows 1, 8, 16"},
-    {"id": "07v-F5",
-     "text": "Migration 'support ended on 27 Sep 2026' is stated by the docs; the brand file notes that sync requests still work.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V5", "quote": "Sonar Chat Completions support ended on September 27, 2026", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Claim trace table, row 28"},
-    {"id": "07v-F6",
-     "text": "The Reddit asset has one CTA now (the 'Sign Up' button). The button list is still unconfirmed.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "Sign Up", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Rules check, one CTA per asset"},
-    {"id": "07v-F7",
-     "text": "'Model vendors' built-in search' is written for two vendors with a sourced price (Anthropic, Gemini) in 06-strategy message_why, data.gap, 06-F1 and 06-D2; 06-D2 also drops 'successful requests'.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "a third to a half of model vendors' listed built-in search", "quote_by": "none", "snippet_unverified": false},
-       {"source": "V3", "quote": "$14 per 1,000 search requests", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "V2", "quote": "$10 USD per 1,000 searches, plus standard token costs", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": ["07v-F1"],
-     "section": "Claim trace table, rows 47, 52 to 54"},
-    {"id": "07v-F8",
-     "text": "The newsletter primary-ad range ($80-$400) is labelled per MQL in the source, but 04-market and the TLDR AI assumption use it as cost per sign-up.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V12", "quote": "Mid-tier newsletter Primary Ad: $80-$400 per MQL", "quote_by": "editorial", "snippet_unverified": false},
-       {"source": "V12", "quote": "Lead Generation placement (CPL): $25-$150 per lead", "quote_by": "editorial", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Research spot check, row 1"},
-    {"id": "07v-F9",
-     "text": "Ahrefs: AI Overviews cut clicks by 58% for position one (2026-02-04); 38.8% is the position-four figure. 06b-F7 says 38-58% on top results.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V13", "quote": "reduce the organic click-through rate for position one content by 58%", "quote_by": "editorial", "snippet_unverified": false},
-       {"source": "V13", "quote": "position four impact of -38.8%", "quote_by": "editorial", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Research spot check, row 3"},
-    {"id": "07v-F10",
-     "text": "06b-seo.json metas still read '$5 per 1,000 requests' and the guide meta says 'features'; the copy supersedes them (07-D6).",
-     "label": "observed",
-     "evidence": [
-       {"source": "B4", "quote": "$5 per 1,000 requests, pay as you go.", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": ["07v-F2"],
-     "section": "Gaps"},
-    {"id": "07v-F11",
-     "text": "The OpenAI meta is 152 characters (the copy states 154); the limit is 155, so it passes either way.",
-     "label": "observed",
-     "evidence": [
-       {"source": "B3", "quote": "Perplexity Search API vs OpenAI web search: list prices, setup and API differences, with dated sources.", "quote_by": "none", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Rules check, character limits"},
-    {"id": "07v-F12",
-     "text": "Parallel names Perplexity's search API on the 06-strategy source page, last updated 2026-11-22; the 02-F2 page and its 2026-11-20 date were not opened.",
-     "label": "observed",
-     "evidence": [
-       {"source": "V11", "quote": "Parallel vs. Perplexity", "quote_by": "vendor", "snippet_unverified": false},
-       {"source": "V11", "quote": "Last updated November 22, 2026.", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Research spot check, row 2"},
-    {"id": "07v-F13",
-     "text": "TLDR AI audience 'AI & ML Engineers' is listed; the same page shows 1.2M and 1.1M subscribers in two places (not used in copy).",
-     "label": "observed",
-     "evidence": [
-       {"source": "V14", "quote": "AI & ML Engineers", "quote_by": "vendor", "snippet_unverified": false}
-     ],
-     "upstream": [],
-     "section": "Research spot check, row 5"}
+    {"id": "07v-F60", "text": "Changelog: Fast Search costs $1.00 per 1,000 Search API requests and uses a lower-latency path; the page does not say the response format is the same.", "label": "observed", "evidence": [{"source": "S18", "quote": "Fast Search costs $1.00 per 1,000 Search API requests or web_search invocations", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S18", "quote": "to use a lower-latency search path", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F61", "text": "Sign-up credits: amount not on the changelog; they expire 60 days after they are added.", "label": "observed", "evidence": [{"source": "S18", "quote": "It expires 60 days after it is added", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F62", "text": "The changelog gives no end date for the earlier chat completions API; the 2026-09-27 date rests on the brand file's P18 (migration overview, not re-opened).", "label": "observed", "evidence": [{"source": "S18", "quote": "Sonar Chat Completions is now", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["companies/perplexity/brand.md P18"], "section": "Claim trace"},
+    {"id": "07v-F63", "text": "Anthropic web search: $10 per 1,000 searches plus standard token costs; no free-usage line on the page.", "label": "observed", "evidence": [{"source": "S2", "quote": "web search costs $10 USD per 1,000 searches, plus standard token costs", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F64", "text": "Parallel list prices: $1 (Turbo or Fast) and $5 (Basic or Advanced) per 1,000; the page says they match Perplexity's list prices (vendor claim).", "label": "observed", "evidence": [{"source": "S6", "quote": "Search list prices match at $1 and $5 per 1,000 requests", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F65", "text": "Parallel's page lists a free allowance: up to $80 at signup, plus $5 every month. This fills the Parallel [NEED] in the guide.", "label": "observed", "evidence": [{"source": "S6", "quote": "Up to $80 at signup, plus $5 every month", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F66", "text": "The HN reply's free-tier sentence says each of eight options has a monthly allowance; Perplexity has none and Anthropic lists none. Fail (free-tier rule across all copy).", "label": "inferred", "evidence": [{"source": "S13", "quote": "each of eight options' monthly allowance and the price after it", "quote_by": "none", "snippet_unverified": false}, {"source": "S11", "quote": "Sign-up credit amount not published, some new accounts, 60-day expiry", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["07v-F29"], "section": "Claim trace"},
+    {"id": "07v-F67", "text": "06-strategy message and offer say the guide shows each of eight options' free allowance and its price after it. The guide will show one only where the option has one. Fail (front-page field).", "label": "inferred", "evidence": [{"source": "S14", "quote": "the guide shows each of eight options' free allowance and its price after it", "quote_by": "none", "snippet_unverified": false}], "upstream": ["07v-F29"], "section": "Claim trace"},
+    {"id": "07v-F68", "text": "Hook A and native A now state Anthropic, Gemini and Perplexity per 1,000 on one basis, with no Anthropic free tier implied; the FTC comparison check passes.", "label": "observed", "evidence": [{"source": "S13", "quote": "Anthropic $10 per 1,000 searches plus tokens; Gemini $14 after 5,000 free a month", "quote_by": "none", "snippet_unverified": false}, {"source": "S2", "quote": "plus standard token costs", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["07v-F28"], "section": "Claim trace"},
+    {"id": "07v-F69", "text": "06-F6 reproduces from the cited inputs: 130 to 652 sign-ups, 4 to 52 MQLs, and about €837 to €1,524 per MQL at 5.5% and EUR/USD 1.0894 (midpoint, arithmetic-mean and geometric-mean cases).", "label": "inferred", "evidence": [{"source": "S14", "quote": "about €837-€1,524 per MQL depending on the midpoint", "quote_by": "none", "snippet_unverified": false}, {"source": "S10", "quote": "1.0894", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["04-F1", "04-F2", "06-D14"], "section": "Claim trace"},
+    {"id": "07v-F70", "text": "The hook_why and message_why wording names two Hacker News comments (2026-11-14), not a general buyer habit. The quotes are as read in round 0 and were not re-fetched this round.", "label": "observed", "evidence": [{"source": "S16", "quote": "closer to average", "quote_by": "buyer", "snippet_unverified": true}, {"source": "S16", "quote": "a few thousand searches free per month", "quote_by": "buyer", "snippet_unverified": true}], "upstream": ["04-market buyer_language"], "section": "Claim trace"},
+    {"id": "07v-F71", "text": "Gemini's free allowance is shared across Gemini 3 and newer models; the copy says 'Gemini API'. Round 0 passed it; the optional scope fix stands.", "label": "observed", "evidence": [{"source": "S3", "quote": "5,000 free search requests per month shared across all Gemini 3 and newer models", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F72", "text": "Perplexity has no monthly allowance: prepaid credits and a one-off sign-up credit with no published amount.", "label": "inferred", "evidence": [{"source": "S18", "quote": "Sign-up credits don't unlock the Agent API", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S1", "quote": "Sign-up credit or free tier: Not on page", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Claim trace"},
+    {"id": "07v-F73", "text": "Character counts recounted and matching: hook A 124, hook B 113, native A 120, native B 97, guide meta 155, built-in meta 151.", "label": "observed", "evidence": [{"source": "S13", "quote": "char_counts", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Rules check"},
+    {"id": "07v-F74", "text": "Native unit limit: 100 characters is an assumption; no network spec in any run file. Native A (120) is over it, native B (97) under it.", "label": "assumption", "evidence": [], "upstream": [], "section": "Rules check"},
+    {"id": "07v-F75", "text": "Free-tier rule across all copy: the HN reply still says each of eight options has a monthly allowance. Fail.", "label": "inferred", "evidence": [{"source": "S13", "quote": "each of eight options' monthly allowance", "quote_by": "none", "snippet_unverified": false}], "upstream": ["07v-F66"], "section": "Rules check"},
+    {"id": "07v-F76", "text": "Pre-launch rows unchanged: OpenAI allowance and price; Tavily credits per search; AWS allowance; other page-fetch prices; response fields per option. The 07-D5 hold stays. Parallel's allowance is now sourced (07v-F65).", "label": "observed", "evidence": [{"source": "S13", "quote": "Guide covers eight options, each with source and check date", "quote_by": "none", "snippet_unverified": false}], "upstream": ["07-D5", "07v-F65"], "section": "Claim trace"}
   ],
-  "decisions": ["07v-D1", "07v-D2", "07v-D3", "07v-D4", "07v-D5"]
+  "decisions": ["07v-D4", "07v-D5", "07v-D6"]
 }

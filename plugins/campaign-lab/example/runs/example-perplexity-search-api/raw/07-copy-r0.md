@@ -1,229 +1,207 @@
-# 07 Copy: Perplexity Search API, US, mixed, Lead gen
+# 07 Copy: Perplexity Search API, "Free allowance first"
 
-- Step: 07-copy · Agent: copywriter · Run: runs/example-perplexity-search-api · Written: 2026-11-30T17:50+01:00 · Status: complete · Round 1
-- Company: perplexity · Product: search-api (Perplexity Search API on the Perplexity API Platform) · Mode: mixed · Goal: Lead gen
-- Language: US English, informal "you", no second language (inputs §5 default, 06-strategy to_confirm). Ad law: FTC Act (assumption).
-- Note: Sonar was retired on 27 Sep 2026 (P18). In this copy the old name appears only in the migration guide's title, meta, H1 and keywords.
+- **Step:** 07-copy
+- **Agent:** copywriter
+- **Run:** runs/example-perplexity-search-api
+- **Written:** 2026-11-30T20:40:00+01:00
+- **Status:** complete
+- **Round:** 1
+- **Language:** US English (inputs §5, confirmed at checkpoint 1); no second market language
 
 ## Summary
 
-- **Test:** hook only. A (price-led) "Give your agent web search at $5 per 1,000 successful requests." vs B (comparison-led) "Compare the Perplexity Search API with Tavily, Exa and OpenAI web search." Body, CTA, card headline and landing page are the same in TLDR AI, Reddit and X.
-- **Price wording:** every price line uses P7 as written: **$5 per 1,000 successful requests**. The copy makes no sign-up credit, benchmark or customer claim.
-- **Offer:** the comparison guide (to create) is the landing page and ends on **Get your API key**. **Recommendation: ungated** (why below). The user decides at checkpoint 3.
-- **Blocker for B:** no run file has a dated list price for Tavily, Exa or OpenAI web search. The guide's rows say [NEED], and variant B should not launch until they are filled.
-- **SEO:** titles, metas (reworded to "successful requests"), H1s and intros for the guide, three comparison pages and the migration guide. The migration intro says when the Search API fits and when Perplexity's docs point to the Agent API.
-- **Organic:** drafts for Reddit, Hacker News and X, written for a developer-relations engineer (role to confirm) who states the affiliation in the first line.
-
-## Idea bank
-
-`companies/perplexity/ideas.md` has no entries yet (first run). No banked hook was considered.
+- The A/B test changes only the hook. Both hooks are statements of about the same length. A (118 characters) leads on price after the free tier: "Past the free tier, Anthropic and Gemini web search list at $10-$14 per 1,000. Perplexity Fast Search is $1 per 1,000." B (113 characters) leads on the comparison and gives no Perplexity price: "Free search tiers run out. See what web search for agents costs after them, for eight options with dated sources." The body, CTA and landing page are the same in both.
+- Hook A names Anthropic and Gemini where the strategy said "built-in model search". Only those two prices are sourced ($10 per 1,000 searches plus tokens; $14 per 1,000 after 5,000 free a month). OpenAI and xAI have no sourced price, so the unnamed line would claim more than the sources show (FTC Act) [S10][S11].
+- The landing page is the ungated guide "What web search for agents costs after the free tier" (to create). It has 8 sections and covers 8 options. Perplexity's row says "sign-up credit: amount not published" and implies no free tier. Its CTA is "Get your API key".
+- Several guide rows have no dated source in any run file: OpenAI's price and allowance, the free allowances of Anthropic, Parallel and AWS, and Tavily's credits per search. They are `[NEED]`. Both paid variants promise all eight rows, so no send or native unit goes live until every row has a dated source.
+- The SEO copy (keywords, five titles, five metas, guide H1 and intro) comes from 06b-seo. "Sonar" appears only on the migration page. "Cheapest" is a target keyword and never appears in the copy.
+- The organic drafts are a Reddit reply and a Hacker News reply, written for a developer-relations engineer. Each states the affiliation in its first sentence and promises no sign-up credit.
 
 ## Test variable and hypothesis
 
-- **Variable:** hook (06-strategy `ab_test`). Both hooks are one imperative sentence (63 and 73 characters). Only the angle changes: price vs comparison. Everything after the hook is identical.
-- **Change from the strategy's B wording:** "Perplexity Search API vs Tavily, Exa and OpenAI web search: list prices side by side." was a title with a colon reveal, a different sentence form from A's statement, which would make an unfair test. The new B keeps the angle as an imperative sentence.
-- **Hypothesis (can lose):** on Reddit (two ads per ad set) and TLDR AI (alternate sends), A gets a lower **cost per API sign-up** than B, and its sign-up-to-credit-purchase rate is no lower than B's (guardrail). X runs both as a probe. Volume will probably be too small to call a winner by day 56, so the result is directional.
-- **Why these hooks (hook_why):** price is the product's only current claim we can quote (P7), and developers type "cheapest web search api for llm" [S19]. B tests whether the comparison developers already search for ("tavily vs perplexity", 06b-F1) brings better sign-ups.
+- **Variable:** hook (06-strategy `ab_test.variable`). It changes in the newsletter title and the native unit text. Everything else stays the same: the newsletter body, CTA, image placeholder and landing page.
+- **Hypothesis:** among US AI engineers on TLDR AI (alternate sends) and a native developer network (paired units), hook A gets a lower cost per API sign-up than hook B. A's sign-up-to-credit-purchase rate is no lower than B's. The read is 7 days after each send and on the native network's 7-day rolling figure. If volume is too small to call by day 56, the result is directional only (playbook §5).
+- **Why these two (hook_why):** buyers call $5 per 1K "closer to average" and compare free monthly searches first [S17]. A therefore starts after the free tier, where built-in search is $10-$14 and Fast Search is $1 (P23). B tests whether the neutral free-tier comparison alone gets cheaper sign-ups (06-D11, 06a-F2).
+- **Form:** both hooks are statements of similar length (118 vs 113) and differ in angle only, a preference on record from earlier checkpoints.
 
-## Variant A (price-led)
+## Variant A (price after the free tier)
 
-| Field | Text | Chars | Limit |
-|---|---|---|---|
-| Hook | Give your agent web search at $5 per 1,000 successful requests. | 63 | |
-| Body (all channels) | The Perplexity Search API is pay as you go, with no subscription. One API key covers search, page fetch and agents. | 115 | |
-| **TLDR AI** title | Give your agent web search at $5 per 1,000 successful requests. | 63 | [NEED: TLDR AI spec] |
-| TLDR AI body | The Perplexity Search API is pay as you go, with no subscription. One API key covers search, page fetch and agents. The guide lists each price with its source and the date it was checked. Get your API key. | 205 | [NEED: TLDR AI spec] |
-| TLDR AI label | [NEED: ad label] (TLDR usually adds its own sponsor marker) | | |
-| **Reddit** headline | Give your agent web search at $5 per 1,000 successful requests. The Perplexity Search API is pay as you go, with no subscription. One API key covers search, page fetch and agents. Get your API key. | 197 | 300 (assumption, [NEED: confirm]) |
-| Reddit button | Sign Up (Reddit fixed list; assumption) | 7 | fixed list |
-| **X** post text | Give your agent web search at $5 per 1,000 successful requests.⏎⏎The Perplexity Search API is pay as you go, with no subscription. One API key covers search, page fetch and agents.⏎⏎Get your API key. | 199 | 280 [S20] |
-| X card headline | Perplexity Search API vs Tavily, Exa and OpenAI web search | 58 | 70 [S20] |
-| CTA | Get your API key | 16 | |
+| Field | Text | Characters |
+|---|---|---|
+| Newsletter title (TLDR AI; The Rundown AI or The Neuron) | Past the free tier, Anthropic and Gemini web search list at $10-$14 per 1,000. Perplexity Fast Search is $1 per 1,000. | 118 |
+| Newsletter body (shared) | Many web search options for agents include a free monthly allowance, then bill by usage. Our guide shows the allowance and the price per 1,000 after it for eight options, from model vendors' built-in search to dedicated search APIs, each with its source and the date we checked it. The Perplexity Search API is pay as you go, with search and page fetch on one API key. Get your API key. | 386 |
+| Native unit text (daily.dev, EthicalAds or Carbon) | Past free tiers, Anthropic and Gemini search list at $10-$14 per 1,000. Perplexity Fast Search: $1. | 99 |
+| CTA | Get your API key | 16 |
+| Ad label | [NEED: ad label] (inputs §5, to confirm) | |
 
-## Variant B (comparison-led)
+## Variant B (free-tier comparison)
 
-| Field | Text | Chars | Limit |
-|---|---|---|---|
-| Hook | Compare the Perplexity Search API with Tavily, Exa and OpenAI web search. | 73 | |
-| Body (all channels) | same as A | 115 | |
-| **TLDR AI** title | Compare the Perplexity Search API with Tavily, Exa and OpenAI web search. | 73 | [NEED: TLDR AI spec] |
-| TLDR AI body | same as A | 205 | |
-| **Reddit** headline | Compare the Perplexity Search API with Tavily, Exa and OpenAI web search. The Perplexity Search API is pay as you go, with no subscription. One API key covers search, page fetch and agents. Get your API key. | 207 | 300 (assumption) |
-| Reddit button | Sign Up | 7 | |
-| **X** post text | Compare the Perplexity Search API with Tavily, Exa and OpenAI web search.⏎⏎(body as A)⏎⏎Get your API key. | 209 | 280 |
-| X card headline | Perplexity Search API vs Tavily, Exa and OpenAI web search | 58 | 70 |
-| CTA | Get your API key | 16 | |
+| Field | Text | Characters |
+|---|---|---|
+| Newsletter title | Free search tiers run out. See what web search for agents costs after them, for eight options with dated sources. | 113 |
+| Newsletter body (shared) | same as A | 386 |
+| Native unit text | Free search tiers run out. See what eight web search options cost after them, with dated sources. | 97 |
+| CTA | Get your API key | 16 |
+| Ad label | [NEED: ad label] | |
 
-Run notes: in TLDR AI, A goes on the first send (week of 2027-02-08) and B on the second (2027-03-08), and the third send repeats whichever hook has the lower cost per sign-up so far. B launches only once the guide's Tavily, Exa and OpenAI rows have sourced prices (07-D3). All clicks go to the guide with UTM per channel and variant. Counts are hand-counted; ⏎ = one line break (1 character).
+Limits: no newsletter or native network publishes a spec in any run file. `[NEED: TLDR AI, The Rundown AI / The Neuron sponsor spec]` and `[NEED: native network text limit]`. The native text stays under 100 characters as an assumption. Counts are by hand, so the verifier should recount.
 
-## Landing page (the comparison guide, ungated)
+## Landing page (the guide, ungated)
 
-- **Headline (H1):** Perplexity Search API vs Tavily, Exa and OpenAI web search (58)
-- **Subheadline:** List prices, billing and setup for four ways to add web search to your agent, each price with its source and the date we checked it. (132)
-- **Problem:** To give an agent current web data, you add a search API or turn on your model vendor's built-in search. On Anthropic's API that search is listed at $10 per 1,000 searches; on the Gemini API at $14 per 1,000 after 5,000 free per month. Both bill tokens on top (checked 2026-11-30). [S9, S10]
-- **Outcome:** The Perplexity Search API costs $5 per 1,000 successful requests, or $1.00 per 1,000 with Fast Search (P7). You buy prepaid credits and need no subscription (P16, P8). The same key works across the seven APIs on the Perplexity API Platform, which share one key and one host (P2).
-- **Proof:** Start from the Quickstart, the Python SDK (`pip install perplexityai`, P14) or one of 46 cookbook examples (P13). No customer quote or benchmark is used (P15 unclear; P4, P5, P19 dated).
-- **Offer:** The full comparison below: list prices, billing and first-call setup for each option, every price linked to the vendor's own page with the date we checked it.
-- **Body:** the guide sections in "Content offer" below.
-- **After the click:** Get your API key opens the API Console. Create your key, buy credits, then run your first search call from the Quickstart. (No sign-up credit is promised, P9.)
-- **Form fields:** none on the guide. The API Console sign-up is the only form (existing).
-- **Privacy and consent:** footer link "Privacy policy" [NEED: privacy policy URL]. There is no consent line because the guide has no form.
-- **CTA (top, after the price table, at the end):** Get your API key
-- **Differentiation:** the only price line written against competitors is aimed at the strategist's segment (frontier-model APIs with built-in search). Tavily and Exa appear only in the guide title and as sourced rows.
+- **Headline:** What web search for agents costs after the free tier
+- **Subheadline:** Free monthly allowance, then price per 1,000, for eight options: OpenAI, Anthropic and Gemini built-in search, Tavily, Exa, Parallel, Amazon Bedrock AgentCore Web Search and the Perplexity Search API. Each figure links to its source with the date we checked it.
+- **Problem:** A free monthly allowance covers your first searches. After it, the price per 1,000 sets the bill. On the Gemini API, grounding with Google Search gives 5,000 free queries a month, then costs $14 per 1,000. On Anthropic's API, web search is $10 per 1,000 searches, plus tokens (checked 2026-11-30). [S11][S10]
+- **Outcome:** The Perplexity Search API is $5 per 1,000 requests, or $1 per 1,000 with Fast Search, which keeps the same response format at lower latency. You are billed for each successful search request. Page fetch through the Context API is $1 per 1,000 fetched URLs, and failed URLs are free. Search and page fetch run on one API key, on prepaid credits, with no subscription. (P7, P23, P24, P25, P2, P16, P8)
+- **Perplexity's free allowance, stated plainly:** Perplexity has not published a sign-up credit amount, so its row shows none. (P9)
+- **Proof:** Start from the Quickstart, the Python SDK (`pip install perplexityai`) or one of 46 cookbook examples. (P13, P14)
+- **Offer:** the full guide below, eight sections, free to read with no form. Each price links to the vendor's own page.
+- **After the click:** Get your API key opens the API Console. Create your key, buy credits, then run your first search from the Quickstart.
+- **Form fields:** none on the guide. The API Console sign-up is the only form.
+- **Privacy and consent:** footer link "Privacy policy" [NEED: privacy policy URL] (inputs §5, to confirm, not blocking).
+- **CTA:** Get your API key
 
-### If the user chooses gated instead
-
-- Form: Work email only, plus [NEED: consent text] and [NEED: privacy policy URL]. Button on the guide page: "Send me the guide".
-- Ads end "Get the comparison guide" instead of "Get your API key". The landing page shows the outline and the form. The full guide and "Get your API key" move to the thank-you page and the delivery email.
-- Organic posts and backlinks point to the open comparison pages only (gated content cannot rank or go on Hacker News).
-- The lead counted stays the API sign-up (inputs §1); emails from the form are a separate, non-lead list.
-- A middle option: gate the guide behind the API Console sign-up itself. The form is then the lead event, but readers must create an account before they see any price.
+"Free to read" refers to Perplexity's own guide page, which has no form. "failed URLs are free" is P25's own wording.
 
 ## Content offer (C1)
 
-- **Title:** Perplexity Search API vs Tavily, Exa and OpenAI web search
+- **Title:** What web search for agents costs after the free tier
 - **Format:** guide
-- **Outline:**
-  0. Who this is for: developers adding current web data to an agent or LLM app, choosing between a search API and a model vendor's built-in search tool. [S18]
-  1. How we compared: list prices from each vendor's own pricing page, each with its link and the date we checked it. No accuracy or speed claims. (06-D10)
-  2. Price table: Perplexity Search API $5 per 1,000 successful requests, Fast Search $1.00 per 1,000 (P7). Tavily, Exa and OpenAI web search: [NEED: list price, source URL and access date for each].
-  3. Built-in search on other model APIs, for reference: Anthropic $10 per 1,000 searches, Gemini API $14 per 1,000 after 5,000 free per month, both plus tokens (checked 2026-11-30). [S9, S10]
-  4. Billing: the Perplexity Search API is pay as you go with prepaid credits and no subscription (P8, P16). [NEED: billing model of Tavily, Exa and OpenAI web search, sourced and dated].
-  5. One key: the Perplexity API Platform is seven APIs that share one API key and one host (P2). Time Machine adds a date cutoff to the Search API, up to 365 days back (P11).
-  6. Setup: Quickstart, Python SDK (`pip install perplexityai`) and 46 cookbook examples (P13, P14). [NEED: first-call steps for Tavily, Exa and OpenAI web search from their docs].
-  7. Questions to ask before you choose: queries per month, whether you need search results or generated answers, and which model you already pay for.
-  8. Get your API key: create the key in the API Console, buy credits and run your first search call from the Quickstart.
-- **Gated:** no (recommended). **Why:** the lead is the API sign-up, which is already a form. A gate adds a second form before it and collects emails that are not leads under inputs §1. It also blocks what the organic plan relies on: ranking, backlinks to the price table and a normal Hacker News submission (Show HN excludes landing pages, 06b-F8). Perplexity's offers are self-serve, and no gated content was found (brand.md CTA patterns). Developers reading a comparison want the prices without a form first.
-- **Form fields:** none (gated alternative: Work email).
-- **Lives at:** a new landing page on perplexity.ai, proposed path /api-platform/search-api-comparison [NEED: final URL]. It goes live by 2027-01-25, as the paid landing page.
-- **Status:** to create (listed in `data.needs`).
+- **Outline (8 sections):**
+  1. How to read this guide: the free monthly allowance first, then the list price per 1,000 after it. Every figure links to the vendor's page with the date we checked it (first check 2026-11-30, refreshed monthly).
+  2. Built-in search in model APIs. Anthropic: $10 per 1,000 searches, plus tokens; free allowance [NEED]. Gemini API: 5,000 free grounded queries a month, then $14 per 1,000. OpenAI: [NEED: free allowance and price per 1,000, source URL and access date].
+  3. Search APIs for agents. Tavily: 1,000 free credits a month, then $0.008 per credit [NEED: credits per search request]. Exa: $10 of free credit a month; Lite search $4 per 1,000. Parallel: $1 per 1,000 (Fast) and $5 per 1,000 (Basic); free allowance [NEED]. Amazon Bedrock AgentCore Web Search: $7 per 1,000 queries, generally available since 2026-11-10; free allowance [NEED].
+  4. Perplexity Search API. Sign-up credit: amount not published (some new accounts; expires after 60 days). After that: $5 per 1,000 requests, or $1 with Fast Search, billed per successful request, pay as you go on prepaid credits with no subscription.
+  5. Page fetch. Perplexity Context API: $1 per 1,000 fetched URLs, failed URLs free, on the same key as search. Other options: [NEED: page fetch or extract price per option, dated].
+  6. What a month costs at 10,000, 100,000 and 1 million searches, past each free allowance. Each figure is worked from the list prices above, with the formula shown. Example at 100,000: Gemini API (100,000 − 5,000) × $14 / 1,000 = $1,330; Perplexity Search API $500 standard, $100 with Fast Search. Rows with a [NEED] stay blank until sourced.
+  7. What each request returns. Built-in search answers with citations inside the model vendor's API (OpenAI: inline citations). A search API returns results for your own model to read. Perplexity's Fast Search keeps the standard response format. [NEED: response fields per option from their docs, dated]
+  8. Get your API key. Create a key in the API Console, buy credits (the Stripe Projects route needs a $10 minimum first purchase; usage tiers start at $50 purchased), then make your first search call from the Quickstart or the Python SDK.
+- **Gated:** no (ungated).
+- **Why ungated (recommendation for checkpoint 3):** the lead is the API sign-up, which is already a form. A gate would put a second form in front of the one that counts. An open page can rank for its 14 keywords, earn backlinks to the price table and be submitted to Hacker News (06b-seo). It also matches Perplexity's self-serve pattern, since no gated asset was found (brand.md, CTA patterns). The user chose ungated for the earlier guide (ideas.md). **If gated instead** (work email): the run would get an email list for later nurture, which needs consent text and CAN-SPAM-compliant follow-up. Paid clicks would hit a form before "Get your API key", and the page could not rank or go on Hacker News. The sign-up count this test is judged on would likely drop.
+- **Form fields:** none.
+- **Lives at:** new landing page on perplexity.ai, proposed `/api-platform/web-search-cost-after-free-tier` [NEED: final URL]. Live by 2027-01-25.
+- **Status:** to create (listed in needs).
 
 ## CTA buttons
 
-| Use | Text |
-|---|---|
-| Main (ads, guide, all three placements on the page) | Get your API key |
-| Option 1 | Create your API key |
-| Option 2 | Get your Perplexity API key |
+- **Main:** Get your API key (lead = API sign-up with a key; Perplexity's own pattern is "Start building" to the console)
+- **Option 1:** Create your API key
+- **Option 2:** Get a Perplexity API key
 
-Why (cta_why): the lead is an API sign-up with a key, so the button names that action. This follows Perplexity's self-serve "Start building" pattern, and the guide sits between the click and the key.
+## SEO copy (from 06b-seo)
 
-## SEO copy (organic pages, from 06b-seo)
+**Keywords by page:**
+- Guide: free web search api for llm; search api pricing per 1000 requests; cheapest web search api for llm (keyword only, never in copy); best web search api for llm; search api for ai agents; how to add web search to llm; perplexity api pricing (supporting)
+- vs Tavily: tavily vs perplexity; perplexity api vs tavily
+- vs Exa: exa vs perplexity api
+- Built-in search: llm api with web search and citations; openai web search api alternative
+- Migration: perplexity search api vs sonar; migrate from sonar
 
-### Keywords
+**Page titles:**
 
-| Page | Keywords |
-|---|---|
-| Guide | best web search api for llm; search api for ai agents; cheapest web search api for llm; search api pricing per 1000 requests; how to add web search to llm; perplexity api pricing (supporting) |
-| vs Tavily | tavily vs perplexity; perplexity api vs tavily |
-| vs Exa | exa vs perplexity api |
-| vs OpenAI web search | perplexity vs openai web search; openai web search api alternative |
-| Migration guide | perplexity search api vs sonar; perplexity sonar api; migrate from sonar |
-
-### Titles and meta descriptions (final wording)
-
-| Page | Title (chars) | Meta description (chars) |
+| Page | Title | Characters |
 |---|---|---|
-| Guide | Perplexity Search API vs Tavily, Exa and OpenAI Web Search (58) | Compare list prices and setup of the Perplexity Search API with Tavily, Exa and OpenAI web search. $5 per 1,000 successful requests, pay as you go. (147) |
-| vs Tavily | Perplexity Search API vs Tavily: Price and Setup Compared (57) | Perplexity Search API vs Tavily: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go. (141) |
-| vs Exa | Perplexity Search API vs Exa: Price and Setup Compared (54) | Perplexity Search API vs Exa: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go. (138) |
-| vs OpenAI web search | Perplexity Search API vs OpenAI Web Search: Compared (52) | Perplexity Search API vs OpenAI web search: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go. (152) |
-| Migration guide | Migrating from Sonar to the Perplexity Search API (49) | Moving off Sonar? See how requests change, what replaces it on the Perplexity API Platform and what to test before you switch. (126) |
+| Guide | What Web Search for Agents Costs After the Free Tier | 52 |
+| vs Tavily | Perplexity Search API vs Tavily: Price and Setup Compared | 57 |
+| vs Exa | Perplexity Search API vs Exa: Price and Setup Compared | 54 |
+| Built-in search | Built-in LLM Web Search vs a Search API: Cost per 1,000 | 55 |
+| Migration | Migrating from Sonar to the Perplexity Search API | 49 |
 
-Change from 06b-seo: "requests" became "successful requests" (P7). To stay within 155 characters, the guide meta dropped "features".
+**Meta descriptions:**
 
-### H1s and intros
+| Page | Meta | Characters |
+|---|---|---|
+| Guide | Free monthly allowance, then price per 1,000, for 8 web search options: Perplexity, OpenAI, Anthropic, Gemini, Tavily, Exa, Parallel, AWS. | 138 |
+| vs Tavily | Perplexity Search API vs Tavily: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go. | 141 |
+| vs Exa | Perplexity Search API vs Exa: list prices, setup and API differences, with dated sources. $5 per 1,000 successful requests, pay as you go. | 138 |
+| Built-in search | What OpenAI, Anthropic and Gemini charge per 1,000 web searches, against a dedicated search API. Free tier included, sources dated. | 131 |
+| Migration | Moving off Sonar? See how requests change, what replaces it on the Perplexity API Platform and what to test before you switch. | 126 |
 
-- **Guide.** H1: Perplexity Search API vs Tavily, Exa and OpenAI web search. Intro: List prices, billing and setup for four ways to add web search to your agent, each price with its source and the date we checked it. The Perplexity Search API is $5 per 1,000 successful requests, pay as you go.
-- **vs Tavily.** H1: Perplexity Search API vs Tavily. Intro: Tavily sells web search for developers who want to connect AI agents to the web [S11]. This page puts its published price, [NEED: Tavily list price, source URL and access date], next to the Perplexity Search API at $5 per 1,000 successful requests, then compares billing and the steps to a first call.
-- **vs Exa.** H1: Perplexity Search API vs Exa. Intro: Exa sells search built for AI agents [S12]. This page puts its published price, [NEED: Exa list price, source URL and access date], next to the Perplexity Search API at $5 per 1,000 successful requests, then compares billing and the steps to a first call.
-- **vs OpenAI web search.** H1: Perplexity Search API vs OpenAI web search. Intro: OpenAI's web search is a tool inside its own API that answers with inline citations [S13]. This page puts its published price, [NEED: OpenAI web search list price, source URL and access date], next to the Perplexity Search API at $5 per 1,000 successful requests, and shows what changes when search and model come from different vendors.
-- **Migration guide.** H1: Migrating from Sonar to the Perplexity Search API. Intro: Support for Perplexity's earlier chat completions API ended on 27 Sep 2026, and Perplexity's docs move those requests to the Agent API (P18). If your app used the generated answers, start with the Agent API. If your own model or agent reads the search results and writes the answer, the Perplexity Search API fits, at $5 per 1,000 successful requests. This guide shows how to tell which case you are in, how requests change and what to test before you switch. (The "when the Search API fits" line is inferred from the brand file's product category: [NEED: confirm on the Search API docs what a response returns].)
+Counts are 06b-seo's. The built-in-search page goes live only once OpenAI's row is sourced.
 
-## Organic drafts (Reddit, Hacker News, X)
+**Guide H1:** What web search for agents costs after the free tier
 
-These are drafts for a developer-relations engineer to adapt; this role is the 06-D8 default, and inputs §8 still has "who can post" as unknown. Nothing is posted. The affiliation is stated first, and a link goes in only where it answers the question.
+**Guide intro:** This guide lists the free monthly allowance of eight web search options for agents, then what each charges per 1,000 requests after it. It covers OpenAI, Anthropic and Gemini built-in search, Tavily, Exa, Parallel, Amazon Bedrock AgentCore Web Search and the Perplexity Search API. Every figure links to the vendor's own page with the date we checked it. Perplexity has not published a sign-up credit amount, so its row shows no allowance. Its prices are $5 per 1,000 requests, or $1 with Fast Search, and page fetch costs $1 per 1,000 URLs on the same key.
 
-- **Reddit reply** (in a "which search API for my agent" thread): Disclosure: I work on the Perplexity API team. If your agent only needs search results for its own model to read, the Perplexity Search API is $5 per 1,000 successful requests, on prepaid credits with no subscription. For comparison, the built-in search tools list at $10 per 1,000 on Anthropic's API and $14 per 1,000 on the Gemini API after 5,000 free per month, plus tokens (checked 2026-11-30). We are putting Tavily, Exa and OpenAI web search in the same table, each price linked to its source: [link to guide]. If you share your expected queries per month, I can work out the cost on each.
-- **Hacker News title** (normal submission, not Show HN; 79 of 80 characters, limit assumed): Perplexity Search API vs Tavily, Exa and OpenAI web search, with sourced prices
-- **Hacker News first comment:** I work on Perplexity's API team and helped write this. Every price in the table links to the vendor's own pricing page with the date we checked it, and we refresh the prices monthly. If a vendor's page reads differently to you, say where and we will fix the row.
-- **X post** (developer-relations engineer, 227 of 280 with the link counted as 23): I work on the Perplexity API team. We put the Perplexity Search API's list price, $5 per 1,000 successful requests, next to Tavily, Exa and OpenAI web search, with a source and check date for each price. [link]
+## Organic drafts (nothing is posted)
 
-Timing: the Reddit and X posts and the Hacker News submission go out only after the guide's [NEED] price rows are filled, because the posts point people to that table.
+Written for one developer-relations engineer (06-D8 default; who can post is to confirm, inputs §8). The affiliation comes first. Prices are as checked on 2026-11-30.
+
+**Reddit reply** (in a "which search API for my agent" thread):
+> Disclosure: I work on the Perplexity API team. If free tiers are your first filter, these are the published ones I know of. The Gemini API gives 5,000 free grounded queries a month, then charges $14 per 1,000. Tavily gives 1,000 free credits a month, and Exa gives $10 of credit a month (all checked 2026-11-30). Perplexity hasn't published a sign-up credit amount, so I won't promise one. Our Search API is $5 per 1,000 requests, or $1 with Fast Search, and page fetch is $1 per 1,000 URLs on the same key. We put eight options in one table, each price linked to its source with the check date: [link to guide]. If you share your expected searches per month, I can work out the cost on each.
+
+**Hacker News reply** (in a thread comparing search APIs on price):
+> I work on Perplexity's API team. $5 per 1K is our standard rate, and Parallel lists the same $1 and $5 tiers, so price alone won't settle it. Fast Search is $1 per 1K with the same response format, and you're billed per successful request. On free tiers, we put each of eight options' monthly allowance and the price after it in one table, linked to each vendor's page with the date checked: [link to guide]. If a row reads differently on the vendor's page, say which and we'll fix it.
 
 ## Visual placeholders
 
-- [VISUAL: X website card image showing the guide's price table header with the Perplexity Search API row ($5 per 1,000 successful requests) and empty rows for the other vendors until filled, 1200x628 px, 1.91:1]
-- [VISUAL: Reddit promoted post image, the same price-table crop, 1200x628 px (assumption, confirm Reddit spec)]
-- [VISUAL: TLDR AI: none, text-only sponsor slot (assumption, [NEED: TLDR AI spec])]
-- [VISUAL: guide hero, a code block with `pip install perplexityai` and a first search call, 1440x600 px]
-- [VISUAL: guide price table, rendered as an HTML table (not an image) so it can be cited and indexed, full width]
-- [VISUAL: migration guide, before and after code panels, 2 columns, 1440 px wide]
+- [VISUAL: native unit image, a cropped row of the guide's price table (free allowance | price per 1,000 after it), no competitor logos, size per network spec [NEED: daily.dev / EthicalAds / Carbon image size]]. Same image for A and B.
+- [VISUAL: newsletter, text-only if the slot allows; otherwise the Perplexity API Platform logo, size per sponsor spec [NEED]]
+- [VISUAL: guide hero, the eight-row table preview with "checked 2026-11-30" visible, 1200×630 for the page and the social card]
+- [VISUAL: section 6, a bar chart of the monthly cost at 100,000 searches per option, drawn from the table only, blank bars for [NEED] rows]
 
 ## Claim map
 
-| # | Claim | Location | Source |
-|---|---|---|---|
-| 1 | $5 per 1,000 successful requests | A hook (TLDR title, Reddit headline, X post), guide, SEO metas and intros, organic | P7 [S1] |
-| 2 | Pay as you go, no subscription | A/B body, guide outcome, offer.outline[4] | P8 [S2] |
-| 3 | One API key covers search, page fetch and agents | A/B body | P2 [S3] |
-| 4 | Compare with Tavily, Exa and OpenAI web search | B hook | offer.outline[2], depends on [NEED] prices |
-| 5 | The guide lists each price with its source and date | TLDR body | offer.outline[1] (method, 06-D10) |
-| 6 | Anthropic web search $10 per 1,000 searches plus tokens, checked 2026-11-30 | landing.problem, offer.outline[3], Reddit reply | S9 (via 01-F5) |
-| 7 | Gemini API $14 per 1,000 after 5,000 free per month plus tokens, checked 2026-11-30 | landing.problem, offer.outline[3], Reddit reply | S10 (via 01-F5) |
-| 8 | Fast Search $1.00 per 1,000 | landing.outcome, offer.outline[2] | P7 [S1] |
-| 9 | Prepaid credits | landing.outcome, offer.outline[4], offer.outline[8] | P16 [S4] |
-| 10 | Seven APIs share one key and one host | landing.outcome, offer.outline[5] | P2 [S3] |
-| 11 | Python SDK, pip install perplexityai | landing.proof, offer.outline[6] | P14 [S6] |
-| 12 | 46 cookbook examples | landing.proof, offer.outline[6] | P13 [S5] |
-| 13 | Time Machine date cutoff on the Search API, up to 365 days | offer.outline[5] | P11 [S7] |
-| 14 | Get your API key opens the API Console | landing.after, offer.outline[8] | brand.md offers [S15, S8] |
-| 15 | Search API vs model vendor's built-in search | offer.outline[0] | S18 (01-competitors segments) |
-| 16 | Tavily, Exa, OpenAI web search list prices | offer.outline[2], vs-page intros | [NEED] |
-| 17 | Competitor billing models and setup steps | offer.outline[4], offer.outline[6] | [NEED] |
-| 18 | Tavily connects AI agents to the web | vs-Tavily intro | S11 ("Connect your AI agents to the web") |
-| 19 | Exa: search built for AI agents | vs-Exa intro | S12 ("The world's data for AI agents") |
-| 20 | OpenAI web search is a tool in its API that answers with inline citations | vs-OpenAI intro | S13 |
-| 21 | Earlier chat completions API support ended 27 Sep 2026; docs move requests to the Agent API | migration intro | P18 [S15] |
-| 22 | Search API fits when your own model reads the results | migration intro | inferred from brand.md category [S15]; [NEED: confirm] |
-| 23 | Prices refreshed monthly | HN first comment | 06-strategy organic plan [S16] |
-
-The offer title makes no factual claim. It names three competitors because the user approved this title at checkpoint 2, and the guide compares only sourced list prices (FTC Act, fair comparison).
+| Claim | Location | Source |
+|---|---|---|
+| Anthropic web search $10 per 1,000 searches (plus tokens) | A.title, A.native, landing.problem, offer.outline[1] | S10 (01-competitors S14) |
+| Gemini API: 5,000 free queries a month, then $14 per 1,000 | A.title, A.native, landing.problem, offer.outline[1], offer.outline[5], organic.reddit | S11 (01-competitors S15) |
+| Perplexity Fast Search $1 per 1,000 | A.title, A.native, landing.outcome, offer.outline[3], seo.guide_intro, organic | P23 |
+| Search API $5 per 1,000 (successful) requests | landing.outcome, offer.outline[3], offer.outline[5], seo metas, seo.guide_intro, organic | P7 |
+| Billed per successful request | landing.outcome, offer.outline[3], organic.hn | P24 |
+| Fast Search keeps the same response format, lower latency | landing.outcome, offer.outline[6], organic.hn | P23 |
+| Page fetch (Context API) $1 per 1,000 fetched URLs, failed URLs free | landing.outcome, offer.outline[4], seo.guide_intro, organic.reddit | P25 |
+| Search and page fetch on one API key | body (A, B), landing.outcome, offer.outline[4] | P2, P25 |
+| Pay as you go, no subscription, prepaid credits | body (A, B), landing.outcome, offer.outline[3], seo metas | P8, P16 |
+| Many options include a free monthly allowance | body (A, B) | S11, S12, S13 (Gemini, Tavily, Exa); S17 buyer quote |
+| Guide covers eight options, each with source and check date | body (A, B), B.title, B.native, landing.subheadline, seo meta, seo.guide_intro | offer.outline (own page; launches only when every row is sourced) |
+| Sign-up credit: amount not published; some new accounts; 60-day expiry | landing, offer.outline[3], seo.guide_intro, organic.reddit | P9 |
+| Tavily 1,000 free credits a month, $0.008 per credit | offer.outline[2], organic.reddit | S12 (01-competitors S28) |
+| Exa $10 free credit a month, Lite $4 per 1,000 | offer.outline[2], organic.reddit | S13 (01-competitors S29) |
+| Parallel $1 (Fast) and $5 (Basic) per 1,000, matching Perplexity's | offer.outline[2], organic.hn | S14 (01-competitors S32, vendor claim) |
+| AWS AgentCore Web Search $7 per 1,000 queries, GA 2026-11-10 | offer.outline[2] | S15 (01-competitors S30) |
+| OpenAI built-in search answers with inline citations | offer.outline[6] | S16 (01-competitors S13) |
+| Cost at 100,000 searches: Gemini $1,330, Perplexity $500 / $100 | offer.outline[5] | arithmetic from S11, P7, P23 |
+| Quickstart, Python SDK `pip install perplexityai`, 46 cookbook examples | landing.proof | P13, P14 |
+| Get your API key opens the API Console; create key, buy credits, first call | landing.after, offer.outline[7] | S23 (API Platform page "Start building", brand.md offers) |
+| Stripe Projects $10 minimum first purchase; usage tiers from $50 | offer.outline[7] | P16, P10 |
+| Prices refreshed monthly | offer.outline[0] | S19 (06-strategy to_confirm: a plan, to confirm) |
+| OpenAI price and allowance; Anthropic, Parallel, AWS allowances; Tavily credits per search; other page-fetch prices; response fields | offer.outline[1], [2], [4], [6] | [NEED] |
 
 ## Gaps
 
-- Not found: [NEED: Tavily, Exa and OpenAI web search list prices, each with source URL and access date]. This step did no web research, and no run file has them (06-strategy gaps). The guide's rows, the vs-page intros and variant B depend on them.
-- Not found: [NEED: billing model and first-call steps for Tavily, Exa and OpenAI web search, from their docs, dated].
-- Not found: [NEED: confirm on the Search API docs what a response returns], so the migration guide's "when the Search API fits" line can be sourced and not inferred.
-- Could not be read: [NEED: privacy policy URL], [NEED: ad label], and [NEED: consent text] (only if gated). These are inputs §5 items to confirm, not blocking (RV3).
-- Not found: [NEED: TLDR AI sponsor ad spec]. [NEED: confirm the Reddit Ads headline limit (300 assumed) and button list]. Neither is in the skill references.
-- Not found: [NEED: final URL of the comparison guide].
-- Character counts were done by hand (this agent has no script tool), so the verifier should recount.
-- "Who can post" (inputs §8) is unknown. The organic drafts assume a developer-relations engineer (06-D8 default).
-- From public Reddit and X data (RV1): subreddit names and community rules are not read, so these are a manual check before any post.
-- The idea bank is empty.
+- `[NEED: OpenAI web search free allowance and price per 1,000, source URL and access date]`. The run files have only its citation behaviour (S16).
+- `[NEED: free allowance of Anthropic web search, Parallel and Amazon Bedrock AgentCore Web Search]` and `[NEED: Tavily credits per basic search request]`. The guide promises eight rows in both variants, so no send goes out before they are filled. Re-check every price before launch, since allowances change often (06-strategy to_confirm).
+- `[NEED: page fetch or extract price per option]` and `[NEED: response fields per option from their docs]` for sections 5 and 7.
+- `[NEED: TLDR AI and second-newsletter sponsor spec]` and `[NEED: native network text and image spec]`. The counts above are by hand.
+- `[NEED: privacy policy URL]` and `[NEED: ad label]`. Both are in inputs §5 as "to confirm, not blocking" and go to to_confirm (RV3). The guide has no form, so no consent text is needed.
+- Hook A uses Fast Search ($1) against built-in standard search. Fast Search keeps the same response format (P23), and the landing page gives the $5 standard rate next to it. The verifier should confirm this is a fair comparison under the FTC Act. Built-in search returns a model answer while a search API returns results, and section 7 of the guide says so.
+- Idea bank, banked hooks considered: "Web search for your agent: $5 per 1,000 requests, pay as you go" was not used, because buyers call $5 average (06a-F1) and the strategy does not name it. "Campaign sign-up credit" was not used, because the amount is not published (P9). The MCP-server hook was not used, because that is product work.
+- Who can post (inputs §8) is unknown, so the organic drafts assume the developer-relations engineer default (06-D8).
+- 06-strategy.md and 05-brand.json were not re-read. The strategy JSON and brand.md hold the same content.
 
 ## Sources
 
-1. [S1] Perplexity docs, Pricing (P7), https://docs.perplexity.ai/docs/getting-started/pricing.md (undated, accessed 2026-11-30)
-2. [S2] Perplexity docs, Quickstart (P8), https://docs.perplexity.ai/docs/getting-started/quickstart (undated, 2026-11-30)
-3. [S3] Perplexity docs home (P2), https://docs.perplexity.ai/home (undated, 2026-11-30)
-4. [S4] Perplexity docs, Stripe Projects (P16), https://docs.perplexity.ai/docs/getting-started/integrations/stripe-projects.md (undated, 2026-11-30)
-5. [S5] Perplexity docs, Cookbook (P13), https://docs.perplexity.ai/docs/cookbook/index.md (undated, 2026-11-30)
-6. [S6] perplexity-py repository (P14), https://github.com/perplexityai/perplexity-py (undated, 2026-11-30)
-7. [S7] Perplexity blog index (P11), https://www.perplexity.ai/hub/blog (2026-11-25, 2026-11-30)
-8. [S8] Perplexity API Platform page, https://www.perplexity.ai/api-platform (undated, 2026-11-30)
-9. [S9] Anthropic web search tool docs, https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool (undated, 2026-11-30)
-10. [S10] Gemini grounding with Google Search, https://aistudio.google.com/docs/google-search (undated, 2026-11-30)
-11. [S11] Tavily homepage, https://www.tavily.com (undated, 2026-11-30)
-12. [S12] Exa homepage, https://exa.ai (undated, 2026-11-30)
-13. [S13] OpenAI web search guide, https://developers.openai.com/api/docs/guides/tools-web-search (undated, 2026-11-30)
-14. [S14] Perplexity docs, Overview (P1), https://docs.perplexity.ai/docs/getting-started/overview.md (undated, 2026-11-30)
-15. [S15] companies/perplexity/brand.md (proof points, offers, P18) (internal, 2026-11-30)
-16. [S16] earlier step 06-strategy.json (internal, 2026-11-30)
-17. [S17] earlier step 06b-seo.json (internal, 2026-11-30)
-18. [S18] earlier step 01-competitors.json (internal, 2026-11-30)
-19. [S19] earlier step 04-market.json, buyer_language (internal, 2026-11-30)
-20. [S20] marketingskills ad-creative v2.13.5, platform specs (X), https://github.com/coreyhaines31/marketingskills/tree/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/skills/ad-creative (2026-11-20, 2026-11-30)
-21. [S21] Reddit Ads headline limit, assumption not checked this run (internal)
-22. [S22] Hacker News, Show HN guidelines (via 06b-seo), https://news.ycombinator.com/showhn.html (undated, 2026-11-30)
+1. S1 Perplexity docs, Pricing (P7, P23, P24), https://docs.perplexity.ai/docs/getting-started/pricing.md, undated, accessed 2026-11-30
+2. S2 Perplexity docs, Changelog (P9, P23, P25), https://docs.perplexity.ai/docs/resources/changelog.md, Nov 2026, accessed 2026-11-30
+3. S3 Perplexity docs home (P2), https://docs.perplexity.ai/home, undated, accessed 2026-11-30
+4. S4 Perplexity docs, Quickstart (P8), https://docs.perplexity.ai/docs/getting-started/quickstart, undated, accessed 2026-11-30
+5. S5 Perplexity docs, Stripe Projects (P16), https://docs.perplexity.ai/docs/getting-started/integrations/stripe-projects.md, undated, accessed 2026-11-30
+6. S6 Perplexity docs, Rate limits and usage tiers (P10), https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md, undated, accessed 2026-11-30
+7. S7 Perplexity docs, Cookbook (P13), https://docs.perplexity.ai/docs/cookbook/index.md, undated, accessed 2026-11-30
+8. S8 perplexity-py repository (P14), https://github.com/perplexityai/perplexity-py, undated, accessed 2026-11-30
+9. S9 Perplexity docs, Migrate from Sonar overview (P18), https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md, undated, accessed 2026-11-30
+10. S10 Anthropic web search tool docs, https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool, undated, accessed 2026-11-30
+11. S11 Gemini grounding with Google Search, https://aistudio.google.com/docs/google-search, undated, accessed 2026-11-30
+12. S12 Tavily pricing, https://www.tavily.com/pricing, undated, accessed 2026-11-30
+13. S13 Exa pricing, https://exa.ai/pricing, undated, accessed 2026-11-30
+14. S14 Parallel, Perplexity Search API vs Parallel Search API, https://parallel.ai/articles/perplexity-search-api-vs-parallel-search-api, 2026-11-22, accessed 2026-11-30
+15. S15 Let's Data Science, Amazon Bedrock AgentCore Web Search API reaches general availability, https://letsdatascience.com/news/amazon-bedrock-agentcore-web-search-api-reaches-general-avai-c9deadc2, 2026-11-10, accessed 2026-11-30
+16. S16 OpenAI web search guide, https://developers.openai.com/api/docs/guides/tools-web-search, undated, accessed 2026-11-30
+17. S17 Hacker News comments via Algolia, query tavily, https://hn.algolia.com/api/v1/search?query=tavily&tags=comment&hitsPerPage=15, 2026-11-14, accessed 2026-11-30
+18. S18 companies/perplexity/brand.md (proof points P1–P25, offers, CTA patterns), internal, 2026-11-30
+19. S19 This run, 06-strategy.json (ab_test, offer, to_confirm, organic), internal, 2026-11-30
+20. S20 This run, 06b-seo.json (keywords, titles, metas), internal, 2026-11-30
+21. S21 This run, 06a-challenge.json (bolder-1), internal, 2026-11-30
+22. S22 earlier internal run (07-copy.json, format and verified wording reference), internal, 2026-11-30
+23. S23 Perplexity API Platform page ("Start building", API Console), https://www.perplexity.ai/api-platform, undated, accessed 2026-11-30
+24. S24 Hacker News, Show HN guidelines (via 06b-seo), https://news.ycombinator.com/showhn.html, undated, accessed 2026-11-30

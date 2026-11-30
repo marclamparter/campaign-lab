@@ -1916,18 +1916,23 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         else:
             f[k] = None
             missing(f, k, "06-strategy.json has no data.%s (a list of one or more names)" % k)
-    # Fix D3: the card and labels follow the chosen option's own data: keep only the strategist's channels
-    # (and their formats, same place in the list) that the chosen simulated option runs.
+    # Fix D3 / V53: the card lists every channel the chosen simulated option runs ("TLDR AI newsletter + EthicalAds"),
+    # each under the strategist's name and format where the strategy has it (first word), else the option's own name.
     sim_chosen = next((o for o in data("08-simulation").get("options") or [] if o.get("chosen")), None) or {}
     och = str(sim_chosen.get("channel") or "")
-    if f.get("channels") and och:
-        keep = [i for i, c in enumerate(f["channels"]) if re.search(r"\b%s\b" % re.escape(c.split()[0]), och, re.I)]
-        if keep and len(keep) < len(f["channels"]):
-            fm = f.get("formats") or []
-            f["channels"] = [f["channels"][i] for i in keep]
-            f["formats"] = [fm[i] for i in keep if i < len(fm)] or None
-            derived(f, "channels", "06-strategy.json data.channels that the chosen option runs (08-simulation.json "
-                                   "options[chosen].channel: %s)" % och)
+    if och and f.get("channels"):  # a strategy without channels keeps "not in this run" (never guessed)
+        sch, sfm, names, fmts = f.get("channels") or [], f.get("formats") or [], [], []
+        for part in [p for p in re.split(r"\s*\+\s*", och) if p.strip()]:
+            i = next((i for i, c in enumerate(sch) if re.search(r"\b%s\b" % re.escape(c.split()[0]), part, re.I)), None)
+            name = sch[i] if i is not None else part.strip()
+            if name not in names:
+                names.append(name)
+                if i is not None and i < len(sfm):
+                    fmts.append((sfm[i], name))
+        # a channel the strategy names no format for: each format says its channel, so none reads as the other's
+        f["channels"] = names
+        f["formats"] = [m if len(fmts) == len(names) else "%s (%s)" % (m, c) for m, c in fmts] or None
+        derived(f, "channels", "08-simulation.json options[chosen].channel (%s), named as in 06-strategy.json data.channels" % och)
     # Where the budget and the max cost came from (header "Budget" note): Setup (state.json setup.budget),
     # the budget choice at checkpoint 4, or the inputs file (the simulation's ceiling source).
     sb = ((st.get("setup") or {}).get("budget") or {})

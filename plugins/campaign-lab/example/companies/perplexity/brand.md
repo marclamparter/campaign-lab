@@ -1,6 +1,6 @@
 # Perplexity: brand file
 
-Last updated: 2026-11-30 (run `runs/example-perplexity-search-api`, first audit, full run, public research only). Written by the brand auditor (step 5).
+Last updated: 2026-11-30 (run `runs/example-perplexity-search-api`, quick update of the 2026-11-30 audit from `the earlier full run (2026-11-30)`, public research only). Written by the brand auditor (step 5).
 
 This is the only source of claims about the company for the copywriter and verifier. Cite proof points by ID (P1, P2, ...). Do not use anything marked `dated` or `unclear` without the stated fix. Readers use the **Brand** section plus the section of the run's product.
 
@@ -66,16 +66,16 @@ Speaks to developers and AI engineers building research agents, in-product answe
 - **Category:** search-grounded AI API for developers: web search, page fetch and LLM agents behind one key. The earlier API for this use case was retired 2026-09-27 and is now served by the Agent API and Search API [S7], [S15]. Source: [S2], [S3].
 - **Positioning:** for developers who need current, cited web answers inside their product or agent, one API key that searches the web, reads pages and reasons over them: "Real-time, web-wide research and Q&A capabilities for your products." (P1, P2, P3). The earlier API's name is retired (P18).
 - **USP:** one key and one bill for search, page fetch and model calls, with accuracy per dollar that Perplexity's own benchmarks put ahead of every tier of the earlier API (P2, P4, P5, P6). Vendor-published benchmarks, no independent check; P4 and P5 are dated and the comparison matters only to existing users of the earlier API.
-- **Against competitors (inferred):** Inferred from 01-competitors (2026-11-30), by segment. (1) Search and grounding APIs for agents (Tavily, Exa, Parallel): they sell ranked web results or content for an agent to reason over, and their visible developer hook is open-source MCP servers (Exa about 5.3k stars, Tavily 2.5k); Perplexity's platform bundles search, page fetch and model calls behind one key, with no product-specific MCP repo seen. (2) Frontier-model APIs with built-in web search (OpenAI, Anthropic, Google Gemini API, xAI): the search tool sits inside the model vendor's own API, listed at $10 to $14 per 1,000 searches plus tokens (Anthropic $10, Google $14 after 5,000 free per month), against Perplexity's Search API at about $5 per 1,000. (3) AI search engines' developer APIs (Brave, You.com, Kagi): search engines selling a search or answer API; Brave is the closest like-for-like with its own index and cited Answers, and You.com and Brave offer free sign-up credits that Perplexity's pricing page does not mention. Independent benchmark caveat: AIMultiple (2026-11-10) ranked Parallel top and did not test Perplexity's earlier API. That API has ended, so compare the Agent API and Search API.
+- **Against competitors (inferred):** Inferred, from 01-competitors (run 2, 2026-11-30), 11 competitors in 3 segments. (1) Search and grounding APIs for agents (Tavily, Exa, Parallel, Amazon Bedrock AgentCore Web Search): same developer buyer and a like-for-like search call; price does not separate them, since Parallel says its $1 and $5 per 1,000 tiers match Perplexity's list prices (01-F3, vendor claim), Exa Lite is $4 per 1,000 (01-F4) and Amazon's new Web Search API (GA 2026-11-10) is $7 per 1,000 queries (01-F2, S30); Perplexity's difference is one key and one bill for search, page fetch and model calls (see USP, inferred). (2) Frontier-model APIs with built-in web search (OpenAI, Anthropic, Google (Gemini API), xAI): search is a tool inside the model vendor's API, with Anthropic at $10 and Google at $14 per 1,000 plus tokens (01-competitors S14, S15) against Perplexity's $5.00 per 1,000 requests (P7); Perplexity is a search-first API not tied to one model. (3) AI search engines' developer APIs (Brave, You.com, Kagi): closest in offering (own-index search and cited answers), so the difference is the Agent API and page fetch behind the same key, which is inferred and not shown by any competitor evidence; Kagi has the lowest confidence (pricing and docs only). Only the competitor findings and Perplexity's own proof points are used; no claim of superiority is made.
 - **Audience:** developers and AI engineers; product teams adding answers or research to an app; teams migrating off the earlier API. Industries and company size are not stated by Perplexity (named logos in P15 are unclear). Roles inferred from the docs and cookbook (agents, RAG, monitoring, data enrichment, coding agents).
 - **Core messages:**
     - One API key for web search, page fetch and agents (P1, P2, P3).
     - Higher accuracy at lower cost per request than the earlier API's tiers (dated, P4, P5); effort levels you can tune and that improve over time (P6).
     - Pay as you go: no subscription, buy credits, usage tiers rise with total credits purchased (P8, P7, P10, P16).
-    - Fresh, controllable web data: Fast Search at $1.00 per 1K requests, date cutoff with Time Machine (P7, P11).
+    - Fresh, controllable web data: Fast Search at $1.00 per 1K requests, date cutoff with Time Machine (P23, P7, P11).
     - Quick to start: quickstart, 46 cookbook examples, Python SDK (P13, P14).
 - **Proof strength:** mixed. Pricing, docs and tooling are current and quotable, but the performance claims are vendor benchmarks against the earlier API (retired 27 Sep 2026, dated P4, P5), no customer quote or case study exists (P15 unclear), the sign-up credit has no stated amount and the startup credit is unconfirmed (P20). MQL risk: an MQL is a sign-up that buys credits (a lead is an API sign-up with an API key), and sign-up credits alone do not unlock the Agent API (P9), so the purchase step needs a clear path (P16, P10).
-- **Last checked:** 2026-11-30, run example-perplexity-search-api (full audit, first run).
+- **Last checked:** 2026-11-30, run example-perplexity-search-api (quick update: pricing page, changelog, developer resources list and console re-read; blog, GitHub, Hugging Face and docs pages not re-checked, see the earlier full audit in the earlier full run (2026-11-30)).
 
 ## Proof points
 
@@ -89,7 +89,7 @@ Only these may be used as claims. Status: `current` = seen on a live company pag
 | P4 | search-api | Agent API `low` beats the earlier API (retired 27 Sep 2026) deep-research tier on BrowseComp (48.67% vs 29.10%) and DSQA (64.90% vs 48.94%) at 1-2% of the cost per request; vendor-published | "1-2%" of its per-request cost (tool) | S8 | 2026-11-30 | dated |
 | P5 | search-api | Agent API `xhigh` 85.33% on BrowseComp, against the earlier API (retired 27 Sep 2026); vendor-published | "nearly three times the best Sonar model" (tool) | S8 | 2026-11-30 | dated |
 | P6 | search-api | Effort levels are re-evaluated and updated (2026-11-05) | "Perplexity evaluates and updates each level over time to deliver the best research at, or below, its current cost." (tool) | S17 | 2026-11-05 | current |
-| P7 | search-api | Search API $5.00 per 1K successful requests; Fast Search $1.00 per 1K | "Standard: $5.00 per 1K successful requests" (tool) | S4 | 2026-11-30 | current |
+| P7 | search-api | Search API standard $5.00 per 1K successful requests (the Fast Search rate is P23) | "Standard: $5.00 per 1K successful requests" (tool) | S4 | 2026-11-30 | current |
 | P8 | search-api | Pay as you go, no subscription | "You do not need a subscription." | S6 | 2026-11-30 | current |
 | P9 | search-api | Sign-up credits do not unlock the Agent API, Orchestrator or batch; expire after 60 days; amount not stated | "Sign-up credits alone do not unlock the Agent API." | S9 | 2026-11 | current |
 | P10 | search-api | Usage tiers by total credits purchased: Tier 0 $0, Tier 1 $50+, Tier 2 $250+, Tier 3 $500+, Tier 4 $1,000+, Tier 5 $5,000+; tiers never downgrade | "Tiers never downgrade." (tool) | S11 | 2026-11-30 | current |
@@ -105,10 +105,13 @@ Only these may be used as claims. Status: `current` = seen on a live company pag
 | P20 | search-api | "Perplexity for Startups": $5,000 API credits plus six months Enterprise Pro, via startup partners (2025 reports); perplexity.ai/startups does not mention it | not on Perplexity's own page | S27, S28 | 2025-04 | unclear |
 | P21 | all | GitHub org: 63 public repos; SPACE 2,166 stars, numbat 1,187, pplx-kernels 622, search_evals 282 | "Sandboxes for running agent and user code in isolation" (tool) | S20 | 2026-11-30 | current |
 | P22 | all | Hugging Face `perplexity-ai`: 31 models, 5 datasets; Decider and embedding models | model list (tool) | S21 | 2026-11-30 | current |
+| P23 | search-api | Search API with Fast Search: $1.00 per 1K requests (`search_type: "fast"`), next to the $5.00 standard; same response format, lower latency. Not new: the changelog dates Fast Search to Sep 2026 | "Search API with Fast Search: $1.00 per 1K requests" (tool, pricing page); "Fast Search costs $1.00 per 1,000 Search API requests." (tool, changelog) | S4, S9 | 2026-11-30 (feature since 2026-09) | current |
+| P24 | search-api | Billing is per successful `POST /search` request, not per query in the request | "Search API charges for each successful `POST /search` request" (tool) | S4 | 2026-11-30 | current |
+| P25 | search-api | Context API: $1.00 per 1,000 fetched URLs, failed URLs free (Nov 2026) | "$1.00 per 1,000 fetched URLs" (tool) | S9 | 2026-11 | current |
 
 ## Existing offers and lead magnets (developers)
 
-All English (copy language English, no second language assumed), so no language gap. Also in `05-brand.json` → `data.offers`.
+All English. Inputs §5 leaves the main copy language as not found for the US market; English is assumed, so `language_gap` is null on every offer (F2) until the company confirms the copy language. All 16 offers re-listed in `05-brand.json` → `data.offers` (last seen 2026-11-30); Fast Search is a price point of the pay-as-you-go offer (P23), not a separate offer. Checked this run: pricing page, changelog, console landing page (shows only the title, so the sign-up credit and Playground gating stay unverified). The other offers keep their earlier check; not re-opened.
 
 | Offer | Type | Link | Gated | Note |
 |---|---|---|---|---|
@@ -157,7 +160,14 @@ Hackathon: no current hackathon found on Perplexity's own channels. A 2025 hacka
 
 ## Changes since last audit
 
-First audit; the baseline file was the empty template. Nothing to compare.
+Run example-perplexity-search-api (quick scope, same day as the audit):
+
+- **Fast Search at $1.00 per 1K requests next to the $5.00 standard: confirmed on the pricing page, but not new.** The changelog lists Fast Search from Sep 2026 and says the Agent API presets `low` to `xhigh` moved to it in Oct 2026 [S9]. The earlier audit had the $1.00 figure inside P7 without its own quote; it is now P23 with the exact wording. Not added as an offer: it is a price point of the pay-as-you-go offer.
+- Added P24 (billing per successful request) and P25 (Context API $1.00 per 1,000 URLs).
+- No developer post after 2026-11-25; no other change found. The competitor line is reset to pending (RV5).
+- Unchanged: P1 to P22, the Brand section, channel presence, and the sign-up credit terms (P9).
+
+Earlier, first audit: the baseline file was the empty template. Nothing to compare.
 
 Checkpoint 1 (2026-11-30): product renamed to Perplexity Search API (slug `search-api`); P4 and P5 marked dated (benchmarks against the earlier API); MQL redefined as a sign-up that buys credits; competitor line filled.
 
@@ -171,6 +181,8 @@ Checkpoint 1 (2026-11-30): product renamed to Perplexity Search API (slug `searc
 - Startup program: terms current as of 2026 unknown; Agent Build Night date unknown.
 - Whether the sign-up credit works on the Search API (it does not unlock Agent, Orchestrator or batch) is not stated; relevant to the MQL definition (a sign-up that buys credits).
 - GitHub and Hugging Face commit and release dates for the SDK and cookbook repos not shown.
+- Run 2 (quick): copy language not set in inputs §5 (English assumed); console sign-up page text not readable by the fetch tool; date Fast Search was added known only to the month (Sep 2026).
+
 ## Sources
 
 S1 Overview, https://docs.perplexity.ai/docs/getting-started/overview.md (undated, 2026-11-30)
