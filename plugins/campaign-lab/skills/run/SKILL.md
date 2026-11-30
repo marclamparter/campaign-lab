@@ -60,7 +60,7 @@ Write it at the start, and rewrite the whole file (it is small) every time a ste
  "inbox": {"last_read": null, "open": 0, "in_progress": 0, "answered": 0, "applied": 0}}
 ```
 
-`elapsed.limit_seconds` is 2100 for a quick run and 3600 for a full run (`effort-levels.md`, Time limits); it is a target shown at checkpoints, never a cut-off. `machine_seconds` is agent and script run time only: when a step finishes, add the time from its `running` to its `done` / `blocked` / `failed` (for a parallel wave, the wave's wall time once). Time waiting for the user at a checkpoint never counts. A state file without `elapsed` was written before time limits: read it as unknown and add the key only when the run next changes.
+`elapsed.limit_seconds` is 2100 for a quick run and 3600 for a full run (`effort-levels.md`, Time limits); it is a target shown at checkpoints, never a cut-off. `machine_seconds` is agent and script run time only: when a step finishes, add the time from its `running` to its `done` / `blocked` / `failed` (for a parallel wave, the wave's wall time once). **Every agent pass is recorded (V41)** in `steps.<step>.passes`: `[{"started": "<date-time>", "ended": "<date-time>", "seconds": 0, "why": "first|rework|checkpoint|retry|narrow|rename"}]`, so a run past its target shows which passes cost the time. `cl-check-step <run> checkpoint` fails a finished step without them. Time waiting for the user at a checkpoint never counts. A state file without `elapsed` was written before time limits: read it as unknown and add the key only when the run next changes.
 
 Every step key starts with `{"status": "pending", "attempts": 0, "finished": null, "note": "", "output": null, "verdict": null, "stale": null}`; every checkpoint with `{"status": "pending", "showings": []}`.
 
@@ -219,7 +219,7 @@ Changes typed in Other go to the copywriter and media planner, and to the strate
 ### Copy and verification loop (before checkpoint 3)
 
 1. Run `copywriter`, then `verifier`.
-2. If `07-verify.json` → `data.verdict` is `rework` and `verify_rounds` is below the level's limit (quick run 1, full run 2; `effort-levels.md`, Time limits), whatever the machine time: copy the current `07-copy.*` and `07-verify.*` to `raw/` with a round suffix (`raw/07-copy-r0.md` …), add 1 to `verify_rounds`, run `copywriter` with `07-verify.json` named in its brief, then `verifier` again.
+2. If `07-verify.json` → `data.verdict` is `rework` and `verify_rounds` is below the level's limit (quick run 1, full run 2; `effort-levels.md`, Time limits), whatever the machine time: copy the current `07-copy.*` and `07-verify.*` to `raw/` with a round suffix (`raw/07-copy-r0.md` …), add 1 to `verify_rounds`, run `copywriter` with `07-verify.json` named in its brief, then `verifier` again as a **narrow round (V40)**: run `cl-check-step <run> verify-scope` and put its `recheck` and `carry` lists in the verifier's brief (Boundaries: recheck only those claims and the rules the copy change touches, no new research spot-check, at most 10 turns). Research fails the verifier found go to that research agent as a narrow pass at the same time as the copywriter, never as an extra round.
 3. After the last allowed rework round, go to checkpoint 3 even if fails remain, and list them first. `unknown` results never trigger rework; list them at the checkpoint.
 4. Any fix made after the verifier's last pass is followed by an update of `07-verify.json`: a short verifier re-run, or a recorded coordinator check that changes the verdict, so the status file always matches the approved copy.
 

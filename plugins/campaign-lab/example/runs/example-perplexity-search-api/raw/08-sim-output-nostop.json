@@ -609,7 +609,7 @@
        "low": 0.03,
        "high": 0.08,
        "dist": "beta",
-       "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+       "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0
@@ -1114,7 +1114,7 @@
        "low": 0.03,
        "high": 0.08,
        "dist": "beta",
-       "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+       "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0
@@ -1289,7 +1289,7 @@
      "low": 0.03,
      "high": 0.08,
      "dist": "beta",
-     "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+     "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1356,7 +1356,7 @@
      "low": 0.03,
      "high": 0.08,
      "dist": "beta",
-     "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+     "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1446,12 +1446,12 @@
      "p50": 20000,
      "p90": 20000
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   }
  ]

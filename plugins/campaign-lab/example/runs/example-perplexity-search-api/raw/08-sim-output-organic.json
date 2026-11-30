@@ -575,7 +575,7 @@
    },
    "downside": {
     "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
-    "source": "not found",
+    "source": "MISSING",
     "results": {
      "total_cost": {
       "p10": 39833,
@@ -718,7 +718,7 @@
      "low": 75.0,
      "high": 75.0,
      "dist": "lognormal",
-     "source": "assumption, 06-D8 default; inputs §8 not found",
+     "source": "assumption, 06-D8 default; inputs §8 MISSING",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0
@@ -738,7 +738,7 @@
      "low": 0.03,
      "high": 0.08,
      "dist": "beta",
-     "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+     "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0
@@ -780,7 +780,7 @@
      "low": 1.0,
      "high": 2.0,
      "dist": "lognormal",
-     "source": "PLACEHOLDER near zero: reach per post not found (04-market gaps); output not a forecast",
+     "source": "PLACEHOLDER near zero: reach per post MISSING (04-market gaps); output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -792,7 +792,7 @@
      "low": 0.0001,
      "high": 0.0002,
      "dist": "beta",
-     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "source": "PLACEHOLDER near zero: MISSING; output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -816,7 +816,7 @@
      "low": 1.0,
      "high": 2.0,
      "dist": "lognormal",
-     "source": "PLACEHOLDER near zero: reach per post not found (04-market gaps); output not a forecast",
+     "source": "PLACEHOLDER near zero: reach per post MISSING (04-market gaps); output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -828,7 +828,7 @@
      "low": 0.0001,
      "high": 0.0002,
      "dist": "beta",
-     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "source": "PLACEHOLDER near zero: MISSING; output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -863,12 +863,12 @@
      "p50": 41432,
      "p90": 43187
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   },
   {
@@ -1352,7 +1352,7 @@
    },
    "downside": {
     "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
-    "source": "not found",
+    "source": "MISSING",
     "results": {
      "total_cost": {
       "p10": 24279,
@@ -1519,7 +1519,7 @@
      "low": 75.0,
      "high": 75.0,
      "dist": "lognormal",
-     "source": "assumption, 06-D8 default; inputs §8 not found",
+     "source": "assumption, 06-D8 default; inputs §8 MISSING",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0
@@ -1539,7 +1539,7 @@
      "low": 0.03,
      "high": 0.08,
      "dist": "beta",
-     "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)",
+     "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0
@@ -1581,7 +1581,7 @@
      "low": 1.0,
      "high": 2.0,
      "dist": "lognormal",
-     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "source": "PLACEHOLDER near zero: MISSING; output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1593,7 +1593,7 @@
      "low": 0.0001,
      "high": 0.0002,
      "dist": "beta",
-     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "source": "PLACEHOLDER near zero: MISSING; output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1617,7 +1617,7 @@
      "low": 1.0,
      "high": 2.0,
      "dist": "lognormal",
-     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "source": "PLACEHOLDER near zero: MISSING; output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1629,7 +1629,7 @@
      "low": 0.0001,
      "high": 0.0002,
      "dist": "beta",
-     "source": "PLACEHOLDER near zero: not found; output not a forecast",
+     "source": "PLACEHOLDER near zero: MISSING; output not a forecast",
      "type": "assumption",
      "us_based": false,
      "market_factor": 1.0,
@@ -1664,12 +1664,12 @@
      "p50": 25838,
      "p90": 27629
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   }
  ]

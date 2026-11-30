@@ -206,9 +206,10 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var ff = front();  // below the playbook floor: said once, at the line's right end
     if (ff.below_floor && ff.mql_floor) key.appendChild(h("span", "plain v8-floor", "Below the " + ff.mql_floor + "-MQL floor: a test, not proof yet."));
     host.appendChild(key);
-    // V11: notes that wrap (a phone) need more than the 30 px kept for them: redraw once with a shorter chart, never spill
-    var kh = key.offsetHeight + 6;
-    if (kh > (host.__keyH || 30)) { host.__keyH = kh; setTimeout(function () { dash.draw("v3-timeline"); }, 0); }
+    // V11: notes that wrap (a phone) need more than the 30 px kept for them: redraw once with a shorter chart, never spill.
+    // V43: the room follows the notes both ways, so a window widened after a narrow one gets its full chart back
+    var kh = Math.max(30, key.offsetHeight + 6);
+    if (Math.abs(kh - (host.__keyH || 30)) > 1) { host.__keyH = kh; setTimeout(function () { dash.draw("v3-timeline"); }, 0); }
   });
 
   /* ------------------------------------------------ cost per MQL by option (short names) */

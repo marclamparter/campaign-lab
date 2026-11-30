@@ -14,3 +14,6 @@ AGENTS.md
 /runs/
 /dashboard/
 secrets.local.env
+
+# pytest-testmon data (tools/test_affected.py)
+.testmondata*

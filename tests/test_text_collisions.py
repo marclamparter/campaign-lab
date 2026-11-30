@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _lab  # noqa: E402
 from _lab import PLUGIN, PROJECT, env  # noqa: E402
 
 V7 = os.path.join(PLUGIN, "dashboard", "v7-publish")
@@ -23,7 +24,7 @@ import collide  # noqa: E402
 class TextCollisions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        r = subprocess.run([sys.executable, os.path.join(V7, "make.py")], cwd=PROJECT, env=env(), capture_output=True, text=True)
+        r = _lab.build()
         assert r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr
         cls.preview = os.path.join(PROJECT, "dashboard", "preview.html")
         cls.runs = collide.runs(open(cls.preview, encoding="utf-8").read())
@@ -32,7 +33,7 @@ class TextCollisions(unittest.TestCase):
         self.assertEqual(len(self.runs), 3)  # V22: three examples
         self.assertEqual(len(collide.WIDTHS), 40)
         self.assertEqual((collide.WIDTHS[0], collide.WIDTHS[-1]), (360, 1920))
-        fails = [m for r in self.runs for m in collide.check(self.preview, r)]
+        fails = collide.check_all(self.preview, self.runs)  # every run, side by side
         self.assertEqual(fails, [], "\n".join(fails[:20]))
 
     def test_L1_the_probe_sees_overlaps_and_words(self):

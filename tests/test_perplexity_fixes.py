@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 
+import _lab  # noqa: E402
 from _lab import PLUGIN, PROJECT, SCRIPTS, env  # noqa: E402
 import build_dashboard  # noqa: E402
 import check_step  # noqa: E402
@@ -28,8 +29,7 @@ def read(*p):
 def built():
     """The test project's dashboard data, built once (layout checks run in V29's own test)."""
     if not hasattr(built, "data"):
-        r = subprocess.run([sys.executable, os.path.join(DASH, "make.py")], capture_output=True, text=True,
-                           env=dict(env(), CL_SKIP_LAYOUT_CHECKS="1"))
+        r = _lab.build()
         assert r.returncode == 0, r.stdout + r.stderr
         d = os.path.join(PROJECT, "dashboard", "data")
         built.data = {f[:-5]: json.loads(read(d, f)) for f in os.listdir(d)}
@@ -102,6 +102,27 @@ class Dashboard(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as f:
                 f.write(page.replace("<head>", "<head>" + overlap.WATCH, 1).replace("</body>", overlap.PROBE, 1))
             self.assertIsNone(overlap.measure(path, built.n, 1000, 900))
+
+    def test_V43_chart_gets_its_room_back_when_the_window_widens(self):
+        sys.path.insert(0, DASH)
+        import overlap
+        if not os.path.exists(overlap.CHROME):
+            self.skipTest("Chrome not found")
+        built()
+        probe = """<html><body style="margin:0"><iframe id="f" src="file://%s?run=example-3" style="width:360px;height:900px;border:0"></iframe>
+<script>var f=document.getElementById('f');setTimeout(function(){var d=f.contentDocument,h=d.querySelector('[data-draw="v3-timeline"]');
+var at360=h.__keyH;f.style.width='1000px';setTimeout(function(){void d.body.offsetHeight;f.contentWindow.dash.draw('v3-timeline')},300);setTimeout(function(){var k=h.querySelector('.v3-key'),p=document.createElement('pre');
+p.id='r';p.textContent=JSON.stringify([at360,h.__keyH,k?k.offsetHeight+6:null]);document.body.appendChild(p)},1500)},4000)</script></body></html>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "grow.html")
+            open(path, "w", encoding="utf-8").write(probe % os.path.join(PROJECT, "dashboard", "preview.html"))
+            out = overlap.chrome([overlap.CHROME, "--headless=new", "--allow-file-access-from-files", "--window-size=1100,900",
+                                  "--virtual-time-budget=9000", "--dump-dom", "file://" + path]) or ""
+        m = re.search(r'<pre id="r">(.*?)</pre>', out)
+        self.assertTrue(m, "probe did not run")
+        at360, at1000, key = json.loads(m.group(1))
+        self.assertGreater(at360, at1000)  # the notes wrap more at 360 px than at 1000 px
+        self.assertEqual(at1000, max(30, key))  # the room kept for them follows the current width
 
     def test_V31_checkpoint_text_in_plain_words(self):
         text = " ".join(" ".join(s["summary"]) for r in row("checkpoints") for s in r["showings"])
@@ -193,6 +214,49 @@ class Agents(unittest.TestCase):
         self.assertEqual(turns("simulator"), 35)
         self.assertEqual(turns("media-planner"), 35)
         self.assertIn('"paid": {"mix": [...]}', read(PLUGIN, "agents", "simulator.md"))
+
+    def test_V40_rework_round_checks_only_what_changed(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, "raw"))
+        w = lambda p, x: json.dump({"data": x}, open(os.path.join(d, p), "w"))
+        w("raw/07-copy-r0.json", {"claims": [{"text": "same"}, {"text": "was failed"}, {"text": "old wording"}]})
+        w("raw/07-verify-r0.json", {"claims": [{"text": "same", "result": "pass", "source": "P1"},
+                                               {"text": "was failed", "result": "fail"}, {"text": "old wording", "result": "pass"}]})
+        w("07-copy.json", {"claims": [{"text": "same"}, {"text": "was failed"}, {"text": "new wording"}]})
+        s = check_step.verify_scope(d)
+        self.assertEqual(s["round"], 1)
+        self.assertEqual(s["recheck"], ["was failed", "new wording"])
+        self.assertEqual(s["carry"], [{"text": "same", "result": "pass", "source": "P1"}])
+        self.assertEqual(check_step.main([d, "verify-scope"]), 0)
+        real = check_step.verify_scope(PPLX)  # the Perplexity run: round 2 rechecks part of the claims, not all
+        self.assertTrue(real["recheck"] and real["carry"])
+        self.assertIn("narrow round (V40)", read(PLUGIN, "skills", "run", "SKILL.md"))
+        self.assertIn("## Narrow round (V40)", read(PLUGIN, "agents", "verifier.md"))
+
+    def test_V41_every_agent_pass_is_timed(self):
+        st = {"plugin_version": "1.1.0-dev.4", "steps": {"01-competitors": {"status": "done"},
+                                                         "checkpoint-1": {"status": "done"}, "02-content": {"status": "pending"}}}
+        self.assertEqual(len(check_step.passes_problems(st)), 1)
+        st["steps"]["01-competitors"]["passes"] = [{"started": "a", "ended": "b", "seconds": 300, "why": "first"}]
+        self.assertFalse(check_step.passes_problems(st))
+        st["steps"]["01-competitors"]["passes"].append({"started": "a", "ended": "b", "seconds": 60, "why": "because"})
+        self.assertEqual(len(check_step.passes_problems(st)), 1)
+        self.assertFalse(check_step.passes_problems(dict(st, plugin_version="1.1.0-dev.3")))  # older runs: none
+        self.assertIn("Every agent pass is recorded (V41)", read(PLUGIN, "skills", "run", "SKILL.md"))
+
+    def test_V42_cl_simulate_reruns_every_example_input(self):
+        """Machine files are never reworded, so every example's simulator input still runs (V42)."""
+        import glob
+        import simulate
+        inputs = sorted(glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "raw", "08-sim-input*.json")))
+        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 3)
+        for p in inputs:
+            out = simulate.run(p, runs=1000, seed=42)
+            self.assertTrue(out["options"], p)
+            shipped = json.loads(read(p.replace("08-sim-input", "08-sim-output")))
+            self.assertEqual([o["id"] for o in out["options"]], [o["id"] for o in shipped["options"]], p)
+        self.assertTrue(wording.is_machine(inputs[0]))
 
     def test_proposals_and_parked_items_are_written_down(self):
         rules = read(PLUGIN, "reference", "rules.md")

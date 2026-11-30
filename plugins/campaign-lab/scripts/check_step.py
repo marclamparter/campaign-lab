@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one step's JSON after every agent pass (plain code, standard library only).
 
-Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation  (or: checkpoint)
+Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation  (or: checkpoint, verify-scope)
         python3 scripts/check_step.py --hook                  (PostToolUse hook: the tool call on stdin)
 
 The /campaign-lab coordinator runs it after every pass of an agent: the first run, a rework, a resumed
@@ -155,6 +155,64 @@ def new_run_problems(run, step, doc, st):
     return p
 
 
+PASSES_FROM = (1, 1, 0, 4)  # V41: runs from 1.1.0-dev.4 on record every agent pass with its time
+PASS_WHY = ("first", "rework", "checkpoint", "retry", "narrow", "rename")
+
+
+def passes_problems(st):
+    """V41: every step that has run lists its passes in state.json (steps.<step>.passes), each with started,
+    ended, seconds and why; elapsed.machine_seconds is their sum (a parallel wave counted once)."""
+    if version(st.get("plugin_version")) < PASSES_FROM:
+        return []
+    out = []
+    for key, s in (st.get("steps") or {}).items():
+        if not isinstance(s, dict) or key.startswith("checkpoint") or key in ("setup", "inputs-merge", "wrap-up") \
+                or s.get("status") not in ("done", "blocked", "failed"):
+            continue
+        ps = s.get("passes")
+        if not isinstance(ps, list) or not ps:
+            out.append("FIX: state.json steps.%s has no 'passes': record each agent pass as {started, ended, seconds, "
+                       "why} (rules.md, V41)." % key)
+            continue
+        for i, x in enumerate(ps):
+            if not (isinstance(x, dict) and x.get("started") and x.get("ended") and isinstance(x.get("seconds"), (int, float))
+                    and x.get("why") in PASS_WHY):
+                out.append("FIX: state.json steps.%s.passes[%d] needs started, ended, seconds and why (one of %s) "
+                           "(rules.md, V41)." % (key, i, ", ".join(PASS_WHY)))
+    return out
+
+
+def verify_scope(run):
+    """V40: what a rework verifier round checks again. Claims (07-copy.json data.claims) whose text is new since the
+    last round's copy (raw/07-copy-r<k>.json) or that the last verify did not pass are rechecked; the rest carry
+    over with their last result. Returns {"round", "recheck": [texts], "carry": [{text, result, source}]}."""
+    import glob
+
+    def load(p):
+        try:
+            return json.load(open(p, encoding="utf-8")).get("data") or {}
+        except (OSError, ValueError):
+            return {}
+    rounds = sorted(glob.glob(os.path.join(run, "raw", "07-copy-r*.json")),
+                    key=lambda p: int(re.search(r"-r(\d+)\.json$", p).group(1)) if re.search(r"-r(\d+)\.json$", p) else -1)
+    rounds = [p for p in rounds if re.search(r"-r\d+\.json$", p)]
+    now = [c.get("text") for c in load(os.path.join(run, "07-copy.json")).get("claims") or [] if isinstance(c, dict)]
+    if not rounds:
+        return {"round": 0, "recheck": now, "carry": []}
+    k = int(re.search(r"-r(\d+)\.json$", rounds[-1]).group(1))
+    before = {c.get("text") for c in load(rounds[-1]).get("claims") or [] if isinstance(c, dict)}
+    last = {c.get("text"): c for c in load(os.path.join(run, "raw", "07-verify-r%d.json" % k)).get("claims") or []
+            if isinstance(c, dict)}
+    recheck, carry = [], []
+    for t in now:
+        old = last.get(t)
+        if t in before and old and old.get("result") == "pass":
+            carry.append({"text": t, "result": "pass", "source": old.get("source")})
+        else:
+            recheck.append(t)
+    return {"round": k + 1, "recheck": recheck, "carry": carry}
+
+
 def checkpoint_problems(run):
     """V31: the checkpoint text saved in state.json (each showing's summary) is in plain words: never MISSING,
     "couldn't be read", "unreadable" or "growth". Run as `cl-check-step <run> checkpoint` before asking."""
@@ -173,7 +231,7 @@ def checkpoint_problems(run):
                     out.append("FIX: checkpoint %s, showing %s says %r in %r: say the campaign type's name (Lead gen), "
                                "'From public <source> data. Connect <tool> for more depth.' or 'Not found: …' (rules.md, V31)."
                                % (n, s.get("n"), m.group(0), line))
-    return out
+    return out + passes_problems(st)
 
 
 def check(run, step, need_report=False):
@@ -267,6 +325,9 @@ def main(argv=None):
     if len(argv) != 2:
         print(__doc__.strip().splitlines()[2])  # the usage line
         return 2
+    if argv[1] == "verify-scope":  # V40: what the next verifier round rechecks (JSON for its brief)
+        print(json.dumps(verify_scope(argv[0]), ensure_ascii=False, indent=1))
+        return 0
     if argv[1] == "checkpoint":
         problems, warnings = checkpoint_problems(argv[0]), []
     else:

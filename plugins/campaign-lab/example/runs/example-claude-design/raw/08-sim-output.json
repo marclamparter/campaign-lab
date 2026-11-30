@@ -752,7 +752,7 @@
        "low": 2.03,
        "high": 5.01,
        "dist": "lognormal",
-       "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC not found; US non-brand $8.50-14.00 is far higher)",
+       "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING; US non-brand $8.50-14.00 is far higher)",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -763,7 +763,7 @@
        "low": 0.02,
        "high": 0.06,
        "dist": "beta",
-       "source": "assumption: own-brand CTR not found; in CPC buying it only sets impressions and fatigue, not cost per MQL",
+       "source": "assumption: own-brand CTR MISSING; in CPC buying it only sets impressions and fatigue, not cost per MQL",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -785,9 +785,9 @@
        "model_input": {
         "daily_spend": 229,
         "elasticity": 0.7,
-        "source": "assumption: planned pace; own-brand search volume: public data only, so returns fall above the test pace (matters for scale, not for the test)"
+        "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)"
        },
-       "source": "assumption: planned pace; own-brand search volume: public data only, so returns fall above the test pace (matters for scale, not for the test)",
+       "source": "assumption: planned pace; own-brand search volume MISSING, so returns fall above the test pace (matters for scale, not for the test)",
        "type": "assumption"
       },
       {
@@ -1113,7 +1113,7 @@
      },
      "downside": {
       "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
-      "source": "not found",
+      "source": "MISSING",
       "results": {
        "total_cost": {
         "p10": 4143,
@@ -1378,7 +1378,7 @@
        "low": 0.002,
        "high": 0.008,
        "dist": "beta",
-       "source": "assumption: not found in research",
+       "source": "assumption: MISSING in research",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -1611,12 +1611,12 @@
      "p50": 20072,
      "p90": 21361
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   },
   {
@@ -2221,7 +2221,7 @@
        "low": 0.01,
        "high": 0.05,
        "dist": "beta",
-       "source": "assumption: blend of own-brand search (not found) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only",
+       "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -2562,7 +2562,7 @@
      },
      "downside": {
       "label": "downside: algorithm updates or AI answers cut clicks at the same ranking",
-      "source": "not found",
+      "source": "MISSING",
       "results": {
        "total_cost": {
         "p10": 4147,
@@ -2827,7 +2827,7 @@
        "low": 0.002,
        "high": 0.008,
        "dist": "beta",
-       "source": "assumption: not found in research",
+       "source": "assumption: MISSING in research",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -3053,12 +3053,12 @@
      "p50": 29474,
      "p90": 30834
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   },
   {
@@ -3662,7 +3662,7 @@
        "low": 0.01,
        "high": 0.05,
        "dist": "beta",
-       "source": "assumption: blend of own-brand search (not found) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only",
+       "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -4742,7 +4742,7 @@
        "low": 0.002,
        "high": 0.008,
        "dist": "beta",
-       "source": "assumption: not found in research",
+       "source": "assumption: MISSING in research",
        "type": "assumption",
        "us_based": false,
        "market_factor": 1.0,
@@ -4798,7 +4798,7 @@
        "low": 200.0,
        "high": 1000.0,
        "dist": "lognormal",
-       "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range",
+       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
        "type": "proxy",
        "us_based": false,
        "market_factor": 1.0,
@@ -4821,7 +4821,7 @@
        "low": 200.0,
        "high": 1000.0,
        "dist": "lognormal",
-       "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range",
+       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
        "type": "proxy",
        "us_based": false,
        "market_factor": 1.0,
@@ -4844,7 +4844,7 @@
        "low": 300.0,
        "high": 1500.0,
        "dist": "lognormal",
-       "source": "assumption: public data only (no keyword tool, 04-market.json); placeholder range",
+       "source": "assumption: MISSING (no keyword tool, 04-market.json); placeholder range",
        "type": "proxy",
        "us_based": false,
        "market_factor": 1.0,
@@ -5145,12 +5145,12 @@
      "p50": 51111,
      "p90": 55452
     },
-    "deal_value": "not found",
-    "gross_margin": "not found",
-    "gross_profit_per_deal": "not found",
-    "deals_exact": "not found",
-    "deals_to_break_even": "not found",
-    "deal_value_for_one_deal": "not found"
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
    }
   }
  ]

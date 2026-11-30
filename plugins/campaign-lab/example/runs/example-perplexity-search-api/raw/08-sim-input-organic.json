@@ -3,13 +3,13 @@
   "mode": "organic",
   "currency": "EUR",
   "ceiling": {"cost_per_mql": 1333},
-  "hourly_rate": {"low": 75, "high": 75, "source": "assumption, 06-D8 default; inputs §8 not found", "type": "assumption"},
+  "hourly_rate": {"low": 75, "high": 75, "source": "assumption, 06-D8 default; inputs §8 MISSING", "type": "assumption"},
   "capacity_hours_per_week": 10,
   "assumptions": {
     "click_to_lead": {"low": 0.005, "high": 0.03, "source": "assumption (as TLDR AI click to sign-up); only used by the near-zero placeholder reach"},
-    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)", "type": "assumption"}
+    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)", "type": "assumption"}
   },
-  "deal_breakeven": {"deal_value": "not found", "gross_margin": "not found"},
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
   "options": [
     {
       "id": "o-plan", "kind": "organic", "label": "O-plan (tldr-weighted and approved-split): comparison pages, backlinks, Reddit, Hacker News, X presence; 12 months",
@@ -19,12 +19,12 @@
       "accounts": [
         {"id": "devrel-reddit", "type": "personal", "role": "engineer", "platform": "reddit", "posts_per_week": 2,
          "hours_per_post": {"low": 0.5, "high": 0.75, "source": "08-media-plan.json"},
-         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: reach per post not found (04-market gaps); output not a forecast"},
-         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: not found; output not a forecast"}},
+         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: reach per post MISSING (04-market gaps); output not a forecast"},
+         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: MISSING; output not a forecast"}},
         {"id": "devrel-x", "type": "personal", "role": "engineer", "platform": "x", "posts_per_week": 2,
          "hours_per_post": {"low": 0.25, "high": 0.5, "source": "08-media-plan.json"},
-         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: reach per post not found (04-market gaps); output not a forecast"},
-         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: not found; output not a forecast"}}
+         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: reach per post MISSING (04-market gaps); output not a forecast"},
+         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: MISSING; output not a forecast"}}
       ]
     },
     {
@@ -35,12 +35,12 @@
       "accounts": [
         {"id": "devrel-reddit", "type": "personal", "role": "engineer", "platform": "reddit", "posts_per_week": 2,
          "hours_per_post": {"low": 0.5, "high": 0.75, "source": "08-media-plan.json"},
-         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: not found; output not a forecast"},
-         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: not found; output not a forecast"}},
+         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: MISSING; output not a forecast"},
+         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: MISSING; output not a forecast"}},
         {"id": "devrel-x", "type": "personal", "role": "engineer", "platform": "x", "posts_per_week": 2,
          "hours_per_post": {"low": 0.25, "high": 0.5, "source": "08-media-plan.json"},
-         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: not found; output not a forecast"},
-         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: not found; output not a forecast"}}
+         "impressions_per_post": {"low": 1, "high": 2, "source": "PLACEHOLDER near zero: MISSING; output not a forecast"},
+         "click_rate": {"low": 0.0001, "high": 0.0002, "source": "PLACEHOLDER near zero: MISSING; output not a forecast"}}
       ]
     }
   ]

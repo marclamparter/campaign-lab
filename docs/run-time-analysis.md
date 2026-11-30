@@ -28,7 +28,7 @@ The Perplexity Search API run was a full run with a 60-minute target. It used **
 - **V39.** One combined simulation replaces several separate runs, and the simulator has 35 turns, so there is no turn-limit retry.
 - **V37.** The simulated ranges are known at checkpoint 4, so a change there needs a single simulation pass.
 
-## Proposed (not applied)
+## Proposed (1 and 2 applied as V40 and V41; 3 and 4 not applied)
 
 1. **A narrow second verifier round.** After round 1, the verifier rechecks only the claims that changed since its last pass, plus any fails it found, with at most 10 turns. Today every round rechecks all 70 to 80 claims. Research fails the verifier finds go to that research agent as a narrow pass that runs at the same time as the copywriter, so they no longer add a whole round.
 2. **Time per pass in `state.json`.** Each pass would record `steps.<step>.passes: [{"started", "ended", "why": "first|rework|checkpoint|rename|retry"}]`. The next analysis can then measure minutes instead of counting passes, and every checkpoint's time line can name the step that ran long.

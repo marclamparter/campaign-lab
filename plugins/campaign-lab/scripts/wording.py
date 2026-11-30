@@ -162,6 +162,15 @@ def checkpoint_line(line, rows, type_label):
     return re.sub(r"\bgrowth\b", type_label.lower(), line, flags=re.I)
 
 
+def is_machine(path):
+    """V42: a machine file (what a script reads or writes: simulator inputs and outputs, day-by-day play-outs,
+    connections, merge records) is never reworded. In a run these are the files in raw/ other than a step's round
+    archive (raw/07-copy-r0.md …), which people read."""
+    import os
+    parts = path.replace(os.sep, "/").split("/")
+    return "raw" in parts[:-1] and not re.match(r"^\d\d[a-z]?-[a-z]+-r\d+\.", parts[-1])
+
+
 def load_rows(plugin):
     import os
     return parse(open(os.path.join(plugin, "reference", "data-sources.md"), encoding="utf-8").read())
@@ -173,6 +182,8 @@ if __name__ == "__main__" and len(__import__("sys").argv) > 1:  # python3 wordin
     ROWS = load_rows(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     changed = 0
     for f in sys.argv[1:]:
+        if is_machine(f):  # V42: only text people read
+            continue
         new = reword_file(f, ROWS)
         if new != open(f, encoding="utf-8").read():
             open(f, "w", encoding="utf-8").write(new)
@@ -212,4 +223,6 @@ elif __name__ == "__main__":  # self-check
     assert not CHECKPOINT_BAD.search(checkpoint_line("Reddit couldn't be read, MISSING volumes, growth run", R, "Lead gen"))
     for t in ("Keyword volumes are MISSING; titles fine.", "| a | not measured |", "Reddit not measured (blocked)."):
         assert reword(reword(t, R), R) == reword(t, R)
+    assert is_machine("runs/r/raw/08-sim-input.json") and is_machine("runs/r/raw/09-daily-A.json")
+    assert not is_machine("runs/r/raw/07-copy-r0.md") and not is_machine("runs/r/08-simulation.json")
     print("ok")

@@ -60,7 +60,17 @@ def awareness_runs(page):
 def chrome(cmd, tries=2, timeout=None):
     """Chrome's stdout, or None if it timed out on every try. A hung Chrome is closed with all its helpers and the
     load is tried once more: a stalled browser (e.g. a slow font fetch holding its virtual clock) is a fault of the
-    machine running the check, not of the page."""
+    machine running the check, not of the page. A --dump-dom load runs as a tab of this process's one shared Chrome
+    (browser.py); CL_CHROME_PER_CHECK=1 starts a Chrome per check as before."""
+    import browser
+    for _ in range(tries):
+        out = browser.dump(cmd, timeout or TIMEOUT)
+        if out is False:
+            break  # not a --dump-dom load, or shared Chrome switched off: start Chrome below
+        if out is not None:
+            return out
+    else:
+        return None
     for _ in range(tries):
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, start_new_session=True)
         try:

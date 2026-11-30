@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))  # the plugin
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 sys.path.insert(0, HERE)
 import lab_map  # noqa: E402
+import build_dashboard  # noqa: E402
 import paths  # noqa: E402
 PROJECT = paths.project()
 OUT = os.path.join(PROJECT, "dashboard")
@@ -127,11 +128,9 @@ window.dash = (function () {
     doc = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
            "<title>Campaign Lab v7 preview</title>"
-           "<link href=\"https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500"
-           "&family=Instrument+Sans:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
-           "<style>body{margin:0;background:#FAFBF9}</style></head><body>\n"
+           "<style>%s\nbody{margin:0;background:#FAFBF9}</style></head><body>\n"
            "<script type=\"application/json\" id=\"cl-preview-data\">%s</script>\n%s"
-           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (blob, shim, body))
+           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (build_dashboard.font_faces(), blob, shim, body))
     with open(os.path.join(OUT, "preview.html"), "w", encoding="utf-8") as f:
         f.write(doc)
 

@@ -153,6 +153,11 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       }
     }
   }
+  var redraw = function () {  // the charts the page redraws on resize (v4.js redrawNames)
+    void doc.body.offsetHeight;
+    if (win.dash) ['v3-timeline', 'v3-options', 'v3-sens', 'rb-mql', 'rb-cpm'].forEach(function (n) { try { win.dash.draw(n); } catch (e) {} });
+    void doc.body.offsetHeight;
+  };
   var closeAll = function () {
     doc.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
     doc.querySelectorAll('[popover]').forEach(function (p) { try { p.hidePopover(); } catch (e) {} });
@@ -177,6 +182,9 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     var w = widths[wi];
     f.style.width = w + 'px';
     await frame(); await sleep(250);
+    // the page redraws its charts after a resize through timers and a ResizeObserver, which needs a rendered frame;
+    // on a busy machine that frame comes late, so run the same redraws now (twice: the first can resize a box)
+    for (var pass = 0; pass < 2; pass++) { redraw(); await frame(); }
     var sw = doc.documentElement.scrollWidth;  // no sideways scroll either
     if (sw > w + 1 && !seen['scroll' + w]) { seen['scroll' + w] = 1; fails.push({ w: w, layer: 'page', a: 'page width ' + sw + 'px', b: 'window ' + w + 'px', px: [sw - w, 0] }); }
     for (var si = 0; si < states.length; si++) {
@@ -224,8 +232,15 @@ def check(preview, run, widths=WIDTHS, timeout=600):
             for x in d["fails"]]
 
 
+def check_all(preview, run_list, widths=WIDTHS):
+    """check() for several runs side by side (each in its own window of the shared Chrome); messages in run order."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=len(run_list) or 1) as pool:
+        return [m for ms in pool.map(lambda r: check(preview, r, widths), run_list) for m in ms]
+
+
 if __name__ == "__main__":  # python3 collide.py <preview.html>
     page = sys.argv[1]
-    fails = [m for r in runs(open(page, encoding="utf-8").read()) for m in check(page, r)]
+    fails = check_all(page, runs(open(page, encoding="utf-8").read()))
     print("\n".join(fails) or "no text overlaps")
     sys.exit(1 if fails else 0)

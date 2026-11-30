@@ -31,21 +31,26 @@ class InputsFile(unittest.TestCase):
     AGENTS = ["competitor-scout", "content-analyst", "ads-analyst", "market-researcher", "brand-auditor",
               "strategist", "seo", "copywriter", "verifier", "media-planner", "simulator", "monitor"]
 
+    def matrix(self, calls):
+        """Run the hook for every (agent, path, tool) side by side (each still its own process); results in order."""
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            return list(zip(calls, pool.map(lambda c: write(c[0], c[1], c[2]), calls)))
+
     def test_no_agent_may_write_inputs_file(self):
-        for agent in self.AGENTS:
-            for tool in ("Write", "Edit", "MultiEdit"):
-                with self.subTest(agent=agent, tool=tool):
-                    self.assertEqual(write(agent, "companies/acme/inputs.md", tool), 2)
-                    self.assertEqual(write(agent, "companies/acme/inputs.md", tool), 2)
-                    self.assertEqual(write(agent, "companies/_template/inputs.md", tool), 2)
+        calls = [(agent, path, tool) for agent in self.AGENTS for tool in ("Write", "Edit", "MultiEdit")
+                 for path in ("companies/acme/inputs.md", "companies/acme/inputs.md", "companies/_template/inputs.md")]
+        for (agent, path, tool), code in self.matrix(calls):
+            with self.subTest(agent=agent, tool=tool, path=path):
+                self.assertEqual(code, 2)
 
     def test_no_agent_may_write_idea_bank(self):
         """companies/<company>/ideas.md is appended by the coordinator at wrap-up, never by an agent."""
-        for agent in self.AGENTS:
-            for tool in ("Write", "Edit"):
-                with self.subTest(agent=agent, tool=tool):
-                    self.assertEqual(write(agent, "companies/acme/ideas.md", tool), 2)
-                    self.assertEqual(write(agent, "companies/_template/ideas.md", tool), 2)
+        calls = [(agent, path, tool) for agent in self.AGENTS for tool in ("Write", "Edit")
+                 for path in ("companies/acme/ideas.md", "companies/_template/ideas.md")]
+        for (agent, path, tool), code in self.matrix(calls):
+            with self.subTest(agent=agent, tool=tool, path=path):
+                self.assertEqual(code, 2)
 
     def test_absolute_and_dotted_paths_also_blocked(self):
         self.assertEqual(write("brand-auditor", os.path.join(ROOT, "companies", "acme", "inputs.md")), 2)

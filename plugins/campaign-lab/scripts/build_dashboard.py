@@ -2678,6 +2678,16 @@ def worded(b, line):
     return wording.phrase(line, b._wording)
 
 
+def font_faces():
+    """The page's two fonts as @font-face rules with the font files inlined (dashboard/v7-publish/fonts/), so a
+    preview needs no network: tests load it many times, and a font fetch held the headless clock."""
+    import base64
+    d = os.path.join(ROOT, "dashboard", "v7-publish", "fonts")
+    css = open(os.path.join(d, "fonts.css"), encoding="utf-8").read()
+    return re.sub(r"url\(([\w.-]+\.woff2)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode(
+        open(os.path.join(d, m.group(1)), "rb").read()).decode("ascii"), css)
+
+
 def scrub(b, value):
     """Every string value (never a key) worded by W1/W2, through worded()'s rows."""
     if isinstance(value, dict):
@@ -3372,11 +3382,9 @@ window.dash = (function () {
            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
            "<title>Campaign Lab preview</title>"
            # Preview only: the v2 fonts and page colour that the dashboard's own tokens give it there.
-           "<link href=\"https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500"
-           "&family=Instrument+Sans:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
-           "<style>body{margin:0;background:#FAFBF9}</style></head><body>\n"
+           "<style>%s\nbody{margin:0;background:#FAFBF9}</style></head><body>\n"
            "<script type=\"application/json\" id=\"cl-preview-data\">%s</script>\n%s"
-           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (blob, shim, page))
+           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (font_faces(), blob, shim, page))
     with open(os.path.join(out_dir, "preview.html"), "w", encoding="utf-8") as f:
         f.write(doc)
 

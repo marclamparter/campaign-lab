@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 
+import _lab  # noqa: E402
 from _lab import PLUGIN, PROJECT, SCRIPTS, env  # noqa: E402,F401
 
 SCRIPT = os.path.join(SCRIPTS, "build_dashboard.py")
@@ -169,8 +170,7 @@ class LayoutShift(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         try:
             # A light build (the page only): this test measures the fixed and the broken page itself, 2 Chrome loads
-            r = subprocess.run([sys.executable, os.path.join(PAGE, "make.py")], capture_output=True, text=True,
-                               env=dict(env(), CL_SKIP_LAYOUT_CHECKS="1"), timeout=600)
+            r = _lab.build()
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             page = read(PROJECT, "dashboard", "preview.html")
             watch = lambda p: p.replace("<head>", "<head>" + overlap.WATCH, 1).replace("</body>", overlap.PROBE, 1)

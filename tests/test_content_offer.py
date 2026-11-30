@@ -100,8 +100,9 @@ class ContentOffer(unittest.TestCase):
         doc = json.load(open(copy, encoding="utf-8"))
         doc["data"]["offer"] = OFFER
         json.dump(doc, open(copy, "w", encoding="utf-8"))
-        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=proj, env=env,
-                           capture_output=True, text=True)
+        # light build: this test accepts a layout-check failure anyway, and checks the page itself below
+        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=proj,
+                           env=dict(env, CL_SKIP_LAYOUT_CHECKS="1"), capture_output=True, text=True)
         self.assertTrue(r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr)
         front = json.load(open(os.path.join(proj, "dashboard", "data", "front.json"), encoding="utf-8"))
         kuka = [f for f in front if f["cl_run"] == "example-2"][0]

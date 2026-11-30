@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 
+import _lab  # noqa: E402
 from _lab import REPO, PLUGIN, PROJECT, SCRIPTS, FIXTURES, env  # noqa: E402,F401
 import check_step  # noqa: E402
 import lab_map  # noqa: E402
@@ -218,7 +219,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 40)):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 45)):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -301,12 +302,13 @@ class PreviewAgentsWording(unittest.TestCase):
         self.assertIn("worded(b, x)", open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read())
 
     def test_W1_every_shipped_file_and_page_text_is_worded(self):
-        """Every shipped example file (json and md, raw files too) and every page file is already worded by
-        scripts/wording.py: running it changes nothing, and "unread" / "not measured" appear nowhere (fix W1, 1.0.5)."""
+        """Every shipped example file people read (json and md; never a machine file, V42) and every page file is already
+        worded by scripts/wording.py: running it changes nothing, and "unread" / "not measured" appear nowhere (W1, 1.0.5)."""
         sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
         import wording
         rows = wording.load_rows(PLUGIN)
-        files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True) if p.endswith((".json", ".md"))]
+        files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True)
+                 if p.endswith((".json", ".md")) and not wording.is_machine(p)]
         self.assertGreater(len(files), 100)
         pages = [os.path.join(PLUGIN, "dashboard", d, "index.html") for d in ("v7-publish", "template")]  # rendered text: test_text_collisions
         for p in files + pages:
@@ -316,19 +318,23 @@ class PreviewAgentsWording(unittest.TestCase):
 
     def test_W2_no_forbidden_word_anywhere_shipped(self):
         """Plain text search, no wording function: MISSING (any case of the word in capitals), unread and not measured
-        appear in no shipped example file (every file, any type) and in no built dashboard text."""
+        appear in no shipped example file people read (any type; machine files keep the simulator's own sentinels, V42)
+        and in no built dashboard text."""
+        sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
+        import wording
         bad = re.compile(r"\bMISSING\b|(?i:\bunread\b|\bnot measured\b)")
         hits = []
         for root, _, names in os.walk(os.path.join(PLUGIN, "example")):
             for n in names:
                 p = os.path.join(root, n)
+                if wording.is_machine(p):
+                    continue
                 try:
                     text = open(p, encoding="utf-8").read()
                 except UnicodeDecodeError:
                     continue
                 hits += ["%s: %s" % (os.path.relpath(p, PLUGIN), m.group(0)) for m in bad.finditer(text)][:3]
-        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT, env=env(),
-                           capture_output=True, text=True)
+        r = _lab.build()
         self.assertTrue(r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr)
         for p in glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json")):
             text = open(p, encoding="utf-8").read()
@@ -343,8 +349,7 @@ class PreviewAgentsWording(unittest.TestCase):
         sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
         import wording
         rows = wording.load_rows(PLUGIN)
-        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT, env=env(),
-                           capture_output=True, text=True)
+        r = _lab.build()
         if r.returncode and "Overlap test" not in r.stdout + r.stderr:
             self.fail(r.stdout + r.stderr)
         data = glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json"))

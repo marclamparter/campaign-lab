@@ -3,11 +3,11 @@
   "mode": "paid",
   "currency": "EUR",
   "ceiling": {"cost_per_mql": 1333, "cpl": 67},
-  "hourly_rate": {"low": 75, "high": 75, "source": "assumption, 06-D8 default; inputs §8 not found", "type": "assumption"},
+  "hourly_rate": {"low": 75, "high": 75, "source": "assumption, 06-D8 default; inputs §8 MISSING", "type": "assumption"},
   "assumptions": {
-    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S10 08-media-plan.json (free-to-paid proxy; public data only)", "type": "assumption"}
+    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "S10 08-media-plan.json (free-to-paid proxy; not measured)", "type": "assumption"}
   },
-  "deal_breakeven": {"deal_value": "not found", "gross_margin": "not found"},
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
   "options": [
     {
       "id": "tldr-weighted-nostop", "kind": "paid", "label": "tldr-weighted without stop rules (variant)",

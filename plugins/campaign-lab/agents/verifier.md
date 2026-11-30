@@ -39,6 +39,10 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/referen
 3. **Rules:** one CTA per asset and matched to the goal; A and B differ only in the test variable; character limits met; consent line on the form (data protection law from inputs file §5, e.g. GDPR); no misleading claims or unfair competitor comparisons (advertising law from inputs file §5, e.g. the FTC Act in the US, the UWG in Germany); no superlatives without proof.
 4. **Research spot-check:** pick 5 claims from 01–05 (favour ones the strategy relies on). Open the source (WebFetch) and check the quote and date. `pass`, `fail` or `unknown`.
 
+## Narrow round (V40)
+
+In a rework round the brief gives you `recheck` (claims new or changed since the last round, or not passed then) and `carry` (claims unchanged and passed). Trace only the `recheck` claims and the rules the copy change touches; copy each `carry` claim into your `claims` with its last result and source and `"carried": true`; skip the research spot-check (keep the last round's). Set `data.scope` to `"changed"` (a full round: `"all"`). At most 10 turns.
+
 ## Rules
 
 - Report only. Suggest a fix in one line per `fail`, changing only what breaks the fact, law or brand rule; the copywriter makes the change.
@@ -55,7 +59,8 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/referen
 {"verdict": "ready|rework", "counts": {"pass": 0, "fail": 0, "unknown": 0},
  "claims": [{"text": "...", "where": "A.body", "source": "P1", "result": "pass|fail|unknown", "reason": "...", "fix": "..."}],
  "rules": [{"rule": "one CTA per asset", "result": "pass|fail|unknown", "note": "..."}],
- "spot_checks": [{"file": "04-market", "claim": "...", "source": "S3", "result": "pass|fail|unknown", "note": "..."}]}
+ "spot_checks": [{"file": "04-market", "claim": "...", "source": "S3", "result": "pass|fail|unknown", "note": "..."}],
+ "scope": "all|changed"}
 ```
 
 Verdict is `rework` if any claim or rule is `fail`.
