@@ -7,3 +7,4 @@ This repository is the Campaign Lab Claude Code plugin and its marketplace, noth
 - No company data here: `companies/` and `runs/` live in a Campaign Lab project (set up with `/campaign-lab:setup`), and `.gitignore` blocks them. The one shipped example is `plugins/campaign-lab/example/`.
 - Changes to rules, playbook, agents or skills are proposed and applied only after approval (rules.md, Self-learning).
 - Check a change with `python3 -m unittest discover -s tests` (runs against a temporary project) and `claude plugin validate plugins/campaign-lab`.
+- A release: set the version in `plugins/campaign-lab/.claude-plugin/plugin.json`, run `python3 tools/build_demo.py` (rebuilds the public demo, `docs/demo/index.html`), then the tests and validate above, commit, tag `campaign-lab--v<version>`, push main and the tag (rules.md, V9).

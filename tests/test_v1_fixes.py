@@ -218,7 +218,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
