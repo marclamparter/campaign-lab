@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Text never overlaps (rules.md, fix L1): a generic collision check over every visible text box on the page.
+
+For each run in preview.html, one headless Chrome load holds the page in a frame and, at every width from 360 to
+1920 px in 40 px steps, measures the client boxes of every visible text node (clipped to any ancestor that hides
+overflow, so a label cut with "…" counts only as far as it shows) and compares every pair. Layers are checked on
+their own: the page, the console, and each pop-up while it is open (the preview, Architecture, an agent, a step,
+the confirm dialog and every popover). Two boxes from different text nodes that overlap by more than 1.5 px both
+ways are a failure. Plain code, standard library only; used by tests/test_text_collisions.py.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from overlap import CHROME, runs  # noqa: E402
+
+WIDTHS = list(range(360, 1921, 40))
+HEIGHT = 900
+SLACK = 1.5  # px: sub-pixel touching is not an overlap
+
+PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(src)s" style="border:0;width:%(w0)spx;height:%(h)spx"></iframe>
+<script>
+(async function () { try {
+  var f = document.getElementById('f'), widths = %(widths)s, fails = [], seen = {}, counted = 0, per = {};
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var frame = async function () { await sleep(150); if (f.contentDocument) void f.contentDocument.body.offsetHeight; };  // timers, not frames: headless virtual time
+  await new Promise(function (r) { if (f.contentDocument && f.contentDocument.readyState === 'complete') r(); else f.onload = r; });
+  await sleep(2500);
+  var doc = f.contentDocument, win = f.contentWindow;
+  function shown(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      var cs = win.getComputedStyle(n);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse' || +cs.opacity === 0) return false;
+      if (n.tagName === 'DIALOG' && !n.open) return false;
+      if (n.hasAttribute('popover') && !n.matches(':popover-open')) return false;
+    }
+    return true;
+  }
+  function clip(el) {  // the visible part: intersect with every ancestor that hides overflow
+    var c = { l: -1e9, t: -1e9, r: 1e9, b: 1e9 };
+    for (var n = el; n && n.nodeType === 1 && n !== doc.documentElement; n = n.parentElement) {
+      var cs = win.getComputedStyle(n);
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.textOverflow === 'ellipsis') {
+        var b = n.getBoundingClientRect();
+        if (cs.overflowX !== 'visible') { c.l = Math.max(c.l, b.left); c.r = Math.min(c.r, b.right); }
+        if (cs.overflowY !== 'visible') { c.t = Math.max(c.t, b.top); c.b = Math.min(c.b, b.bottom); }
+      }
+      if (n.tagName === 'DIALOG' || n.hasAttribute('popover')) break;
+    }
+    return c;
+  }
+  function boxes(root, skip) {
+    var out = [], tw = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT), t, id = 0;
+    while ((t = tw.nextNode())) {
+      if (!t.nodeValue.trim()) continue;
+      var el = t.parentElement;
+      if (!el || /^(SCRIPT|STYLE|TITLE|OPTION|TEXTAREA|NOSCRIPT)$/.test(el.tagName)) continue;
+      if (skip && el.closest(skip)) continue;
+      if (!shown(el)) continue;
+      var c = clip(el), rg = doc.createRange(); rg.selectNodeContents(t); id++;
+      Array.prototype.forEach.call(rg.getClientRects(), function (r) {
+        var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
+        if (b.r - b.l > 1 && b.b - b.t > 1) out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40) });
+      });
+    }
+    root.querySelectorAll('input, select').forEach(function (el) {  // field values are no text nodes: the field's box
+      var v = el.tagName === 'SELECT' ? (el.selectedOptions[0] || {}).text : el.value;
+      if (!v || !v.trim() || el.type === 'hidden' || el.type === 'checkbox' || (skip && el.closest(skip)) || !shown(el)) return;
+      var c = clip(el.parentElement || el), r = el.getBoundingClientRect(); id++;
+      var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
+      if (b.r - b.l > 1 && b.b - b.t > 1) out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: v.trim().slice(0, 40) });
+    });
+    return out;
+  }
+  function words(layer, root, w) {  // W2: never MISSING, unread or not measured in what the page shows
+    var t = (root.innerText || ''), m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
+    if (m && !seen['w|' + layer + m[0]]) { seen['w|' + layer + m[0]] = 1; fails.push({ w: w, layer: layer, a: 'forbidden word', b: m[0].trim(), px: [0, 0] }); }
+  }
+  function check(layer, root, skip, w) {
+    var bx = boxes(root, skip).sort(function (a, b) { return a.t - b.t; }); counted += bx.length; per[layer] = (per[layer] || 0) + bx.length;
+    for (var i = 0; i < bx.length; i++) {
+      for (var j = i + 1; j < bx.length && bx[j].t < bx[i].b - %(slack)s; j++) {
+        var a = bx[i], b = bx[j];
+        if (a.id === b.id) continue;
+        var ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+        if (ox > %(slack)s && oy > %(slack)s) {
+          var k = layer + '|' + a.s + '|' + b.s;
+          if (!seen[k]) { seen[k] = 1; fails.push({ w: w, layer: layer, a: a.s, b: b.s, px: [Math.round(ox), Math.round(oy)] }); }
+        }
+      }
+    }
+  }
+  var closeAll = function () {
+    doc.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
+    doc.querySelectorAll('[popover]').forEach(function (p) { try { p.hidePopover(); } catch (e) {} });
+    var co = doc.getElementById('co'); if (co) co.classList.remove('open', 'min');
+  };
+  var click = function (sel) { var e = doc.querySelector(sel); if (e) e.dispatchEvent(new win.MouseEvent('click', { bubbles: true })); return !!e; };
+  var states = [
+    ['page', null],
+    ['preview', function () { return click('#co-send'); }],
+    ['architecture', function () { return click('#open-arch'); }],
+    ['agent', function () { click('#open-arch'); return click('[data-agent]'); }],
+    ['step', function () { return click('.cl-step'); }],
+    ['confirm', function () { return click('#open-confirm'); }]
+  ];
+  doc.querySelectorAll('[popover][id]').forEach(function (p) {
+    states.push(['popover ' + p.id, function () { try { p.showPopover(); return true; } catch (e) { return false; } }]);
+  });
+  for (var wi = 0; wi < widths.length; wi++) {
+    var w = widths[wi];
+    f.style.width = w + 'px';
+    await frame(); await sleep(250);
+    var sw = doc.documentElement.scrollWidth;  // no sideways scroll either
+    if (sw > w + 1 && !seen['scroll' + w]) { seen['scroll' + w] = 1; fails.push({ w: w, layer: 'page', a: 'page width ' + sw + 'px', b: 'window ' + w + 'px', px: [sw - w, 0] }); }
+    for (var si = 0; si < states.length; si++) {
+      closeAll(); await frame();
+      var name = states[si][0], open = states[si][1];
+      if (open && !open()) continue;
+      await frame();
+      if (name === 'page') { check('page', doc.body, 'dialog, [popover], .co', w); check('console', doc.getElementById('co') || doc.body, null, w); words('page', doc.body, w); }
+      else if (name === 'preview') { check('preview', doc.getElementById('co'), null, w); words('preview', doc.getElementById('co'), w); }
+      else {
+        var top = doc.querySelectorAll('dialog[open]'), pop = doc.querySelector('[popover]:popover-open');
+        var layer = pop || top[top.length - 1];
+        if (layer) { check(name, layer, null, w); words(name, layer, w); }
+      }
+    }
+  }
+  closeAll();
+  var p = document.createElement('pre'); p.id = 'cl-collide'; p.textContent = JSON.stringify({ widths: widths.length, states: states.length, boxes: counted, per: per, fails: fails });
+  document.body.appendChild(p);
+  } catch (e) { var q = document.createElement('pre'); q.id = 'cl-collide-err'; q.textContent = String(e && e.stack || e); document.body.appendChild(q); }
+})();
+</script></body></html>"""
+
+
+def check(preview, run, widths=WIDTHS, timeout=600):
+    """Failure messages for one run (empty = no text overlaps anywhere)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "collide-%s.html" % run)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(PROBE % {"src": "file://%s?run=%s" % (os.path.abspath(preview), run), "w0": widths[0], "h": HEIGHT,
+                             "widths": json.dumps(widths), "slack": SLACK})
+        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
+                              "--window-size=1960,%d" % HEIGHT, "--virtual-time-budget=%d" % (len(widths) * 20000),
+                              "--dump-dom", "file://" + path], capture_output=True, text=True, timeout=timeout).stdout
+    m = re.search(r'<pre id="cl-collide">(.*?)</pre>', out, re.S)
+    if not m:
+        e = re.search(r'<pre id="cl-collide-err">(.*?)</pre>', out, re.S)
+        return ["run %s: the collision probe did not finish%s" % (run, ": " + e.group(1)[:300] if e else "")]
+    d = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+    if not d.get("boxes"):
+        return ["run %s: the probe measured no text (page not loaded?)" % run]
+    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] == "forbidden word" else
+            "run %s at %dpx, %s: %r overlaps %r by %dx%dpx" % (run, x["w"], x["layer"], x["a"], x["b"], x["px"][0], x["px"][1])
+            for x in d["fails"]]
+
+
+if __name__ == "__main__":  # python3 collide.py <preview.html>
+    page = sys.argv[1]
+    fails = [m for r in runs(open(page, encoding="utf-8").read()) for m in check(page, r)]
+    print("\n".join(fails) or "no text overlaps")
+    sys.exit(1 if fails else 0)

@@ -18,13 +18,13 @@ Sources S1, S2, S3, S4, S5, S6, S7, S8 (was S12), S23 (was S9); Smashing prices;
 
 | Term | Lang | Country | Trend | Proxy source |
 |---|---|---|---|---|
-| Claude Design | en | US | MISSING (Trends not readable) | launch 2026-04-17 [S1]; comparison pages cluster Apr-May 2026 [S24] |
-| Claude Design vs Figma | en | US | MISSING | 5+ vendor pages dated Apr 2026 [S24] |
-| Claude Design alternatives | en | US | MISSING | vendor lists Apr 23, May 19 2026 [S24] |
-| Claude Design usage limits | en | US | MISSING | recurring review theme [S6, S17] |
-| AI pitch deck generator | en | US | MISSING | use case named by Anthropic [S1] |
+| Claude Design | en | US | could not be read (Trends not readable) | launch 2026-04-17 [S1]; comparison pages cluster Apr-May 2026 [S24] |
+| Claude Design vs Figma | en | US | not found | 5+ vendor pages dated Apr 2026 [S24] |
+| Claude Design alternatives | en | US | not found | vendor lists Apr 23, May 19 2026 [S24] |
+| Claude Design usage limits | en | US | not found | recurring review theme [S6, S17] |
+| AI pitch deck generator | en | US | not found | use case named by Anthropic [S1] |
 
-UK: same English terms; UK-specific demand MISSING. Google Trends was not readable (manual check: https://trends.google.com/trends/explore?date=today%2012-m&geo=US&q=claude%20design,figma%20ai,ai%20pitch%20deck and the same with geo=GB). A keyword tool lists the broad term "claude" at 37.2M monthly searches (snippet): not usable for the product (04-F14).
+UK: same English terms; UK-specific demand not found. Google Trends was not readable (manual check: https://trends.google.com/trends/explore?date=today%2012-m&geo=US&q=claude%20design,figma%20ai,ai%20pitch%20deck and the same with geo=GB). A keyword tool lists the broad term "claude" at 37.2M monthly searches (snippet): not usable for the product (04-F14).
 
 ## Buyer language by role
 
@@ -55,10 +55,10 @@ Reddit: could not be read (blocked for agents). Manual read: https://www.reddit.
 
 | Outlet | Format | Price | Reach | Effective CPM |
 |---|---|---|---|---|
-| Smashing Magazine | sponsored article; newsletter | EUR 5,000; EUR 1,500 [S4] | 514K page views/month site-wide; 175,000 subscribers | MISSING (no opens) |
-| UX Design Weekly | sponsored link + image, one email | $500 per issue [S14] | 35,000+ subscribers | list $14.29 per 1,000 subscribers (derived); effective MISSING (no opens) |
-| Hack Design | featured newsletter placement | MISSING (contact) [S15] | 400,000+ subscribers, 20% open rate (site-stated; about 80,000 opens, derived) | MISSING |
-| Creative Bloq | advertising | MISSING (page returned 404) | MISSING | MISSING |
+| Smashing Magazine | sponsored article; newsletter | EUR 5,000; EUR 1,500 [S4] | 514K page views/month site-wide; 175,000 subscribers | could not be read (no opens) |
+| UX Design Weekly | sponsored link + image, one email | $500 per issue [S14] | 35,000+ subscribers | list $14.29 per 1,000 subscribers (derived); effective could not be read (no opens) |
+| Hack Design | featured newsletter placement | could not be read (contact) [S15] | 400,000+ subscribers, 20% open rate (site-stated; about 80,000 opens, derived) | could not be read |
+| Creative Bloq | advertising | could not be read (page returned 404) | could not be read | could not be read |
 
 Sponsored articles priced: Smashing only. UX Design Weekly sells a link, not an article. Never estimate a price.
 
@@ -86,10 +86,10 @@ Added to benchmarks/channels.md: Google and LinkedIn B2B SaaS (US), funnel rates
 |---|---|---|---|---|---|
 | Google Ads non-brand | $500-972 | $180-350 | 36% | derived | S9 (2026-04-01), S11 |
 | LinkedIn Ads | $508-911 | $193-346 | 38% | derived | S10 (2026-11-13), S11 |
-| Google Ads | $80-300 | MISSING | MISSING | reported, top-down | S8 (undated) |
-| LinkedIn Ads | $250-1,500 | MISSING | MISSING | reported, top-down | S8 (undated) |
+| Google Ads | $80-300 | not found | not found | reported, top-down | S8 (undated) |
+| LinkedIn Ads | $250-1,500 | could not be read | could not be read | reported, top-down | S8 (undated) |
 
-Cross-check on Google: CPC $8.50-14.00 divided by 2.5-4.0% landing-page conversion gives CPL $212-560 [S9], consistent with the reported $180-350. Against the target €100-200: both derived ranges fail by several times; only own-brand terms (cheaper clicks, higher conversion [S13]) could come near, and no brand CPC figure was read on a page. A demo request from the target profile may already count as an MQL, so lead-to-MQL could be higher than 36-38% for this definition (assumption, unverified); at 100% the Google range is still $180-350. UK: MISSING for B2B SaaS; one non-SaaS source gives UK average Google CPC about £0.95 and B2B services £3.00-6.00 (2024 data) [S20]. EU row from run 1 (Google €80-150, LinkedIn €120-180) is out of scope.
+Cross-check on Google: CPC $8.50-14.00 divided by 2.5-4.0% landing-page conversion gives CPL $212-560 [S9], consistent with the reported $180-350. Against the target €100-200: both derived ranges fail by several times; only own-brand terms (cheaper clicks, higher conversion [S13]) could come near, and no brand CPC figure was read on a page. A demo request from the target profile may already count as an MQL, so lead-to-MQL could be higher than 36-38% for this definition (assumption, unverified); at 100% the Google range is still $180-350. UK: not found for B2B SaaS; one non-SaaS source gives UK average Google CPC about £0.95 and B2B services £3.00-6.00 (2024 data) [S20]. EU row from run 1 (Google €80-150, LinkedIn €120-180) is out of scope.
 
 Bottom-up is the main figure; vendor ranges are top-down cross-checks (learnings 2026-11-28).
 
@@ -103,12 +103,12 @@ Bottom-up is the main figure; vendor ranges are top-down cross-checks (learnings
 
 | Term | Intent | Volume | Difficulty (inferred) | Position today | Source |
 |---|---|---|---|---|---|
-| Claude Design | product | MISSING | easy | not checked | S1 |
-| Claude Design pricing | price | MISSING | easy | not checked | S17 |
-| Claude Design vs Figma | solution | MISSING | hard (vendor pages hold results) | not checked | S24 |
-| Claude Design alternatives | solution | MISSING | hard | not checked | S24 |
-| Claude Design usage limit | informational | MISSING | moderate | not checked | S6, S17 |
-| AI pitch deck generator | solution | MISSING | hard | not checked | S1 |
+| Claude Design | product | not found | easy | not checked | S1 |
+| Claude Design pricing | price | not found | easy | not checked | S17 |
+| Claude Design vs Figma | solution | not found | hard (vendor pages hold results) | not checked | S24 |
+| Claude Design alternatives | solution | not found | hard | not checked | S24 |
+| Claude Design usage limit | informational | not found | moderate | not checked | S6, S17 |
+| AI pitch deck generator | solution | not found | hard | not checked | S1 |
 
 What would fill volumes: a keyword-tool export (Ahrefs, Semrush) for US and GB.
 
@@ -119,7 +119,7 @@ What would fill volumes: a keyword-tool export (Ahrefs, Semrush) for US and GB.
 | AI answer present | 3.6% | 1.4% | 0.8% | 0.5% | 0.3% | 0.3% | 0.2% | 0.2% | 0.1% | 0.1% |
 | No AI answer | 22.6% | 10.2% | 5.8% | 3.7% | 2.5% | 1.8% | 1.3% | 0.9% | 0.7% | 0.5% |
 
-Other studies disagree (one gives 27.6% at position 1; Ahrefs desktop 1.6% with an AI Overview vs 3.9% without for informational keywords [S5]). UK-specific CTR MISSING.
+Other studies disagree (one gives 27.6% at position 1; Ahrefs desktop 1.6% with an AI Overview vs 3.9% without for informational keywords [S5]). UK-specific CTR not found.
 
 ## Click loss (downside)
 
@@ -127,7 +127,7 @@ Other studies disagree (one gives 27.6% at position 1; Ahrefs desktop 1.6% with 
 
 ## Competitors' organic presence
 
-UXPin, Magic Patterns, Anima, uxpilot and MindStudio each publish "vs Figma" or "alternatives" pages dated Apr-May 2026 [S24] (proxy, snippet-level). Figma and Canva: could not be read (tools paywalled). Blog cadence and founder posting: MISSING.
+UXPin, Magic Patterns, Anima, uxpilot and MindStudio each publish "vs Figma" or "alternatives" pages dated Apr-May 2026 [S24] (proxy, snippet-level). Figma and Canva: could not be read (tools paywalled). Blog cadence and founder posting: not found.
 
 ## Reach per post by account type [S19]
 
@@ -139,10 +139,10 @@ Filled: bottom-up CPC, CPL and lead-to-MQL; demo-form rates; CTR 1-10; second ne
 
 ## Gaps
 
-- MISSING: search volumes (no export or connected tool); Google Trends (not readable); Reddit (blocked).
+- Could not be read: search volumes (no export or connected tool); Google Trends (not readable); Reddit (blocked).
 - From public benchmark data. Connect LinkedIn Marketing API for more depth.
 - From public publisher data. Connect Publisher media kits and written terms for more depth.
-- MISSING: current rankings; Figma and Canva organic presence.
+- Not found: current rankings; Figma and Canva organic presence.
 - Snippet-only (unverified): Config and SXSW dates.
 - Possible conflict: the Whitehat search snippet claimed UK LinkedIn CPL £185-350; the page did not contain it, so it is not used.
 

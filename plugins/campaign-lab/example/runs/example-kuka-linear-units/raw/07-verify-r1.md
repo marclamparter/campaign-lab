@@ -96,14 +96,14 @@ Counts: 4 pass, 0 fail, 1 unknown.
 
 ## Gaps
 
-- [NEED: German version of the linear-units brochure. Only "KUKA Linear units EN - pdf, 1,1 MB" is listed on the page (S2, round 2). The copy keeps "(Englisch)".]
-- [NEED: confirm the brochure is ungated (row 8). The page shows no form fields, but the download target is not readable.]
-- [NEED: German linear-units page URL. The language selector points to `/de-de/produkte-leistungen/robotersysteme/roboterperipherie/lineareinheiten` (fetch summary, not opened). KUKA to confirm, then use it for final URLs and UTMs.]
-- [NEED: privacy URL and legal review of the consent line (GDPR, UWG DE/AT, Swiss UWG).]
-- [NEED: Konradin's article label, current price list, views per article and article facts (rules 5 and 6).]
-- [NEED: LinkedIn job-title options and German preset labels, checked in Campaign Manager (row 15; "Mehr erfahren").]
-- [NEED: analytics tool that reads the UTMs and counts new visitors (no GA4).]
-- [NEED: KUKA's confirmed follow-up text after the consultation form.]
+- Not found: [NEED: German version of the linear-units brochure. Only "KUKA Linear units EN - pdf, 1,1 MB" is listed on the page (S2, round 2). The copy keeps "(Englisch)".]
+- Could not be read: [NEED: confirm the brochure is ungated (row 8). The page shows no form fields, but the download target is not readable.]
+- Not found: [NEED: German linear-units page URL. The language selector points to `/de-de/produkte-leistungen/robotersysteme/roboterperipherie/lineareinheiten` (fetch summary, not opened). KUKA to confirm, then use it for final URLs and UTMs.]
+- Not found: [NEED: privacy URL and legal review of the consent line (GDPR, UWG DE/AT, Swiss UWG).]
+- Not found: [NEED: Konradin's article label, current price list, views per article and article facts (rules 5 and 6).]
+- Not found: [NEED: LinkedIn job-title options and German preset labels, checked in Campaign Manager (row 15; "Mehr erfahren").]
+- Not found: [NEED: analytics tool that reads the UTMs and counts new visitors (no GA4).]
+- Not found: [NEED: KUKA's confirmed follow-up text after the consultation form.]
 - For the strategist: 06-strategy.md still names GA4 in §9 (line 111), §11 (lines 136, 146) and the law line (152). The JSON and the copy use UTM plus platform data. Front-page fields are clean.
 - For the research owners: 04-market data.channels "why" still reads "Buyers read Automationspraxis, MM MaschinenMarkt, VDI-Z; pre-fair issues". It no longer reaches the 06 front-page fields, but readership is unsourced. Source it or drop it.
 - Not re-traced this round: 06 data.timing (LogiMAT 16 to 18 March comes from one search snippet, S12 in 04-market); the MM calendar was read for one outlet (row 17).

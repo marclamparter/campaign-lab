@@ -87,8 +87,8 @@
     "manual_check_links": ["https://www.linkedin.com/company/kuka/posts/", "https://www.youtube.com/@KUKARobotGroup/videos"]
   },
   "gaps": [
-    "MISSING: LinkedIn, YouTube, X for all companies (could not be read; Chrome returned 'page isn't available' or no text)",
-    "MISSING: owned newsrooms for KUKA, Güdel, Schmalz, Zimmer, Yaskawa, ABB (client-side render, 403, 404 or timeout)",
+    "Could not be read: LinkedIn, YouTube, X for all companies (could not be read; Chrome returned 'page isn't available' or no text)",
+    "Could not be read: owned newsrooms for KUKA, Güdel, Schmalz, Zimmer, Yaskawa, ABB (client-side render, 403, 404 or timeout)",
     "From public social data. Connect LinkedIn Community Management API for more depth.",
     "Several facts are search snippets (S8, S9, S17-S20)"
   ],

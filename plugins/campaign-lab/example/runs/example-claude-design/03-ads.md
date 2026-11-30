@@ -41,7 +41,7 @@ LinkedIn counts are name or keyword matches for the last 90 days, all countries 
 
 ## Longest-running ads
 
-Run length is a proxy for performance, and I read dates for only two ads: Anthropic Claude Design video (2026-04-17 to 2026-06-30, 74 days) [S7] and a Bolt job ad (2026-05-22 to 2026-11-28, 190 days, not a product ad) [S15]. The Anthropic ad ended outside the 90-day window yet was listed; treat the filter as loose. Competitor product ads: MISSING run length.
+Run length is a proxy for performance, and I read dates for only two ads: Anthropic Claude Design video (2026-04-17 to 2026-06-30, 74 days) [S7] and a Bolt job ad (2026-05-22 to 2026-11-28, 190 days, not a product ad) [S15]. The Anthropic ad ended outside the 90-day window yet was listed; treat the filter as loose. Competitor product ads: not found run length.
 
 ## Sponsored trade media
 
@@ -68,8 +68,8 @@ New: Adobe and Bolt reads; Lovable Google ~2K; v0.app 0; Stitch Google 0; Anthro
 ## Gaps
 
 - From public ad library data. Connect Meta Ad Library API for more depth.
-- MISSING: first-seen date and run length for competitor ads (Google shows only "Last shown"; LinkedIn detail pages not opened for Figma, Canva, Adobe, Bolt, Lovable in the retry); 30-day new-ad counts except Figma UK 242 (30-day window, not "new").
-- MISSING: ad text for Google ads (Figma, Canva, Lovable, Bolt, Anthropic): creative text not extractable from the page. Manual check: open the creative links from the domain pages above.
+- Not found: first-seen date and run length for competitor ads (Google shows only "Last shown"; LinkedIn detail pages not opened for Figma, Canva, Adobe, Bolt, Lovable in the retry); 30-day new-ad counts except Figma UK 242 (30-day window, not "new").
+- Not found: ad text for Google ads (Figma, Canva, Lovable, Bolt, Anthropic): creative text not extractable from the page. Manual check: open the creative links from the domain pages above.
 - Adobe Express on Google not isolated (express.adobe.com returned 0, but the product runs on adobe.com).
 - LinkedIn counts are name matches and include look-alike advertisers; Bolt.new counts as one account.
 - Meta excluded by instruction. Sponsored trade media: one search only.

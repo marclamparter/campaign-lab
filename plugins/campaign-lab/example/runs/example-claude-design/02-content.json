@@ -83,11 +83,11 @@
   },
   "gaps": [
     "From public YouTube data. Connect YouTube Data API v3 for more depth.",
-    "MISSING: Reddit could not be read (blocked); subreddit links in the report for a manual read.",
-    "MISSING: LinkedIn volume for all seven; Adobe Express page read failed (shared browser tab navigated by another agent).",
-    "MISSING: Canva owned blog and newsroom (403); earned counts are search snippets.",
-    "MISSING: Bolt 90-day volume (Load more); trend assumed 0.",
-    "MISSING: US versus UK split of competitor content; all content is global English."
+    "Could not be read: Reddit could not be read (blocked); subreddit links in the report for a manual read.",
+    "Could not be read: LinkedIn volume for all seven; Adobe Express page read failed (shared browser tab navigated by another agent).",
+    "Could not be read: Canva owned blog and newsroom (403); earned counts are search snippets.",
+    "Not found: Bolt 90-day volume (Load more); trend assumed 0.",
+    "Not found: US versus UK split of competitor content; all content is global English."
   ],
   "sources": [
     {"id": "S1", "title": "Figma blog", "url": "https://www.figma.com/blog/", "published": "undated", "accessed": "2026-11-28"},

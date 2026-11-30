@@ -16,7 +16,7 @@
 
 ## Options compared (P10 / P50 / P90)
 
-Cost per MQL on the total-cost basis (media + paid team hours + organic hours at €60/h; organic tools MISSING, not counted) [S6]:
+Cost per MQL on the total-cost basis (media + paid team hours + organic hours at €60/h; organic tools not found, not counted) [S6]:
 
 | Metric | A: Google US + page organic 6 mo | B: Google + LinkedIn UK + page organic 6 mo | C (chosen): B paid + 12-month SEO and page |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Monthly curve, organic C (P50 unless stated) [S6]:
 
 (Months 3-5, 7-8, 10-11 are in `raw/08-sim-output.json` `per_month`.) Month under the €450 ceiling: never in 12 months at P50; 0% of runs are under €450 at month 12.
 
-Keywords, C (volume placeholders; MISSING in research): Claude Design pricing (price, new page, target 3) 43 visits over 12 months (11–158); Claude Design usage limit (informational, target 3) 43 (12–157); Claude Design vs Figma (solution, target 10) 7 (1–23). "AI pitch deck generator" was left out: the SEO step gives no forecast for it.
+Keywords, C (volume placeholders; not found in research): Claude Design pricing (price, new page, target 3) 43 visits over 12 months (11–158); Claude Design usage limit (informational, target 3) 43 (12–157); Claude Design vs Figma (solution, target 10) 7 (1–23). "AI pitch deck generator" was left out: the SEO step gives no forecast for it.
 
 **Downside, C (AI-answer click loss 34.5%–84%, sourced S10, S11):** organic SEO visits 38 (9–137), visits 207 (90–463), MQL 1 (0–5), cost per MQL €13,379 (€5,157–€29,040); combined C €777 per MQL (€378–€2,923), 16.4% of runs under €450. The base curve already spans CTR with and without an AI answer, so the downside partly double counts; read it as a floor. Option A and B have no SEO, so there is no sourced downside for them; the script reports it equal to the base.
 
@@ -76,10 +76,10 @@ Paid P50 sits inside the €300–€450 band. Under €300 only in about one ru
 
 ## Break-even (assumption)
 
-Deal value and gross margin are MISSING in `companies/anthropic/inputs.md` §9, so no number is given. Formulas, on total cost (gross profit, not revenue, not ROI; never changes the ceiling check) [S6]:
+Deal value and gross margin: connect HubSpot for your deal values in `companies/anthropic/inputs.md` §9, so no number is given. Formulas, on total cost (gross profit, not revenue, not ROI; never changes the ceiling check) [S6]:
 
-- Deals to break even = ceil(campaign cost ÷ (deal value × gross margin)): deal value MISSING, gross margin MISSING.
-- Deal value at which one deal pays back = campaign cost ÷ gross margin: gross margin MISSING.
+- Deals to break even = ceil(campaign cost ÷ (deal value × gross margin)): deal value: connect HubSpot for your deal values, gross margin not found.
+- Deal value at which one deal pays back = campaign cost ÷ gross margin: gross margin: connect HubSpot for your deal values.
 - Campaign cost to use (total cost, P50 / P90): A €20,072 / €21,361; B €29,474 / €30,834; C €51,111 / €55,452. Paid only, with hours: A €15,278 / €15,914; B €24,627 / €25,397.
 - The media plan's list-price check (Team plan 2–5 seats about €442–€1,380 a year at an unsourced 0.92 rate) is an inference, not an input of this model: at 100% margin B's paid cost of about €24,900 needs 19–57 such deals [S1].
 
@@ -99,7 +99,7 @@ Not shown: no confirmed deal values.
 | A | Paid lead-to-MQL | €751 | €378 | −€373 |
 | B | Paid click-to-lead (paid part only) | €742 | €179 | −€563 |
 
-For B only the paid part's driver is cited here; its combined drivers are in the raw output. What would firm them up: a landing-page test for click-to-lead (the single biggest driver, a vendor median: public data only for Anthropic); the first week's Google Ads CPC (US own-brand CPC is MISSING and US non-brand is $8.50–$14.00, about €460–€894 per MQL bottom-up in the media plan); sales feedback on the lead-to-MQL share. In the organic part, impressions per post, CTR level and keyword volume dominate (swings of €6,300–€7,600 on organic cost per MQL), all unsourced or placeholders. Diminishing returns: saturation is set at the planned daily pace (€229 Google, €231 LinkedIn UK) so it does not bind in the test; it matters in the scale budget, where the media plan assumes a 15%–30% cost uplift at the cap (assumption).
+For B only the paid part's driver is cited here; its combined drivers are in the raw output. What would firm them up: a landing-page test for click-to-lead (the single biggest driver, a vendor median: public data only for Anthropic); the first week's Google Ads CPC (US own-brand CPC is not found and US non-brand is $8.50–$14.00, about €460–€894 per MQL bottom-up in the media plan); sales feedback on the lead-to-MQL share. In the organic part, impressions per post, CTR level and keyword volume dominate (swings of €6,300–€7,600 on organic cost per MQL), all unsourced or placeholders. Diminishing returns: saturation is set at the planned daily pace (€229 Google, €231 LinkedIn UK) so it does not bind in the test; it matters in the scale budget, where the media plan assumes a 15%–30% cost uplift at the cap (assumption).
 
 ## A/B sample size
 
@@ -120,11 +120,11 @@ From the Google part of option A (same pace as B/C Google) [S6]:
 
 | Name | Range (P10–P90) | Source |
 |---|---|---|
-| Google CPC | €2.03–€5.01 | S1 (EU generic B2B rows applied to US own-brand terms; US own-brand CPC MISSING, US non-brand far higher) |
-| Google CTR | 2%–6% | assumption, MISSING; sets impressions and fatigue only |
+| Google CPC | €2.03–€5.01 | S1 (EU generic B2B rows applied to US own-brand terms; US own-brand CPC not found, US non-brand far higher) |
+| Google CTR | 2%–6% | assumption, not found; sets impressions and fatigue only |
 | Google click-to-lead | 1%–3% | S8 via S1; US-based, no market factor needed (US market) |
 | Google lead-to-MQL | 36%–60% | S9 via S1 (36% low sourced), high assumption |
-| LinkedIn UK CPC | €4–€11 | S1 (UK MISSING; EU low, US high); US-based, no UK factor |
+| LinkedIn UK CPC | €4–€11 | S1 (UK not found; EU low, US high); US-based, no UK factor |
 | LinkedIn UK CTR | 0.38%–0.78% | S1 (US); flagged US-based |
 | LinkedIn UK click-to-lead | 3%–10% | S1 (US Lead Gen Forms); flagged US-based |
 | LinkedIn UK lead-to-MQL | 30%–50% | S9 via S1 (38%), range assumed |
@@ -135,15 +135,15 @@ From the Google part of option A (same pace as B/C Google) [S6]:
 | Hourly rate | €60 | S5 §8, given by the user |
 | Organic hours per post / article / other | 1–1.5 h / 8–12 h / 0.5–1 h (A, B) and 1.5–2 h (C) | assumption, no source |
 | Company-page impressions per post | 150–659 | high: S12 (median, region not stated); low assumption |
-| Company-page click rate | 0.2%–0.8% | assumption, MISSING |
+| Company-page click rate | 0.2%–0.8% | assumption, not found |
 | SEO CTR by position (3, 10) | 0.8%–5.8%, 0.1%–0.5% | S4 via S10 (US-weighted; low with AI answer, high without) |
 | SEO ramp midpoint | month 7–9 | S1 (assumption) |
-| Keyword volume per month | 200–1,000 (pricing, usage limit), 300–1,500 (vs Figma) | placeholder assumption, MISSING in S3, S4 |
+| Keyword volume per month | 200–1,000 (pricing, usage limit), 300–1,500 (vs Figma) | placeholder assumption, could not be read in S3, S4 |
 | Organic click-to-lead | 1%–3%; pricing 2%–5%; usage limit 0.2%–1% | S8 for the shared range; keyword values assumption |
 | Organic lead-to-MQL | 30%–50% | S9 (SEO 41%), range assumed |
 | AI-answer click loss (downside) | 34.5%–84% | S4, S10, S11 |
 | Ceiling | €300–€450 (script ceiling €450, cost per lead €270) | S5 §2, assumption |
-| Deal value, gross margin | MISSING | S5 §9 |
+| Deal value, gross margin | not found | S5 §9 |
 
 ## Gaps
 
@@ -151,7 +151,7 @@ From the Google part of option A (same pace as B/C Google) [S6]:
 - Approximation of the stop rules (script supports pause or flag only, on cumulative values): "0 MQL at €1,350" is "0 MQL after day 7" (pause); "trim 30% from day 21 with 10 MQL" is a flag on cost per MQL above €450 for 14 days; the trailing 14-day window is cumulative; "max CPC €6" and "CPL above €270 after 30 requests" are flags. Pause and flag are counted, never applied as a 30% cut. No run without stop rules was made, so their effect on the results is not isolated.
 - The model has no seasonality, one draw per run for each assumption, no creative refresh after fatigue, and no synergy between paid and organic (the strategy's "organic plus paid lowers cost per lead" stays a labelled claim).
 - Organic keyword volumes, click rates and impressions per post are placeholders or unsourced; the organic part's absolute numbers are low confidence. The SEO CTR table already spans AI-answer and no-AI cases, so the downside is partly double counted. Targets 3 and 3 for new pages are flagged by the script as ambitious (plan 5–10 first); the SEO step treats strategy targets as upper bounds.
-- No tools or production cost (MISSING), no social reach loss, no sourced downside for page-only organic (A, B); the 3 option lines for A/B carry the base as downside.
+- No tools or production cost (not found), no social reach loss, no sourced downside for page-only organic (A, B); the 3 option lines for A/B carry the base as downside.
 - US-based benchmarks used for LinkedIn UK without a UK factor (none sourced); USD to EUR 0.92 is an unsourced assumption carried from the media plan; Google non-brand US CPC would put cost per MQL above the ceiling (€460–€894).
 - Option B's combined sensitivity and ceiling probability, and option C's paid-part cost with hours, were not read out for this report; they are in the raw output.
 - Connections: HubSpot and Google Ads / LinkedIn Campaign Manager not connected, public research used for all rates; Meta excluded as a channel.

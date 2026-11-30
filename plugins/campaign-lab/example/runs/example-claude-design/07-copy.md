@@ -227,11 +227,11 @@ Change: landing meta rewritten from 06b-seo's "See Claude Design on your team's 
 - **"Decks" (07v-C2): kept at checkpoint 3**, backed by the PPTX export claim (P7). The live product page does not say decks; both hooks depend on it.
 
 - To create: the team-demo landing page, form, sales contact step and the live demo itself. [NEED: sales confirms offer, contact step and UK demo staffing]
-- [NEED: final landing URL on claude.com] and whether the page is noindex.
-- Assumptions flagged for legal review: consent text and lawful basis (UK GDPR), unsubscribe mechanism, US privacy, UK and US advertising law (MISSING in inputs §5).
+- Not found: [NEED: final landing URL on claude.com] and whether the page is noindex.
+- Assumptions flagged for legal review: consent text and lawful basis (UK GDPR), unsubscribe mechanism, US privacy, UK and US advertising law (not found in inputs §5).
 - vs-Figma page: source every Figma statement before the page is written.
-- [NEED: Anthropic names the role behind the guest-post byline "Claude Design product team, Anthropic"].
-- [NEED: re-check] brand quotes (P3, P6, P7, P16, P17) on the live page before launch; pages change often. Partner quote P13 is undated.
+- Not found: [NEED: Anthropic names the role behind the guest-post byline "Claude Design product team, Anthropic"].
+- Not found: [NEED: re-check] brand quotes (P3, P6, P7, P16, P17) on the live page before launch; pages change often. Partner quote P13 is undated.
 - Assumption: privacy URL https://www.anthropic.com/legal/privacy.
 - Landing quote P16 keeps US "color"; LinkedIn copy has no spelling-sensitive word.
 - C2 "decks" rests on P7 exports (PPTX, Google Slides) and the earlier verifier's page read (07v-F9), not on a brand-file quote; "one-pagers" is quoted from the help center [S3]. The brand auditor could add a proof point for output types. "Mockup" left out: not in any quote.

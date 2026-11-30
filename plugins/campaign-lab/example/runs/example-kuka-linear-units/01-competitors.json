@@ -94,11 +94,11 @@
   },
   "gaps": [
     "From public social data. Connect LinkedIn Community Management API for more depth.",
-    "MISSING: ad evidence (step 3)",
-    "MISSING: independent overview for positioners and dress packs",
-    "MISSING: DACH presence for ABB, Rollon, Tsubaki Kabelschlepp; igus HQ inferred",
+    "Not found: ad evidence (step 3)",
+    "Not found: independent overview for positioners and dress packs",
+    "Not found: DACH presence for ABB, Rollon, Tsubaki Kabelschlepp; igus HQ inferred",
     "Several fetches blocked (403, 404, 410, timeout); some facts are search snippets, unverified",
-    "MISSING: KUKA safety and cell components and gripper sub-pages not found on kuka.com"
+    "Not found: KUKA safety and cell components and gripper sub-pages not found on kuka.com"
   ],
   "sources": [
     {"id": "S1", "title": "KUKA, Robot periphery", "url": "https://www.kuka.com/en-de/products/robot-systems/robot-periphery", "published": null, "accessed": "2026-11-29"},

@@ -24,7 +24,7 @@
     {"id": "06-F1", "text": "Own-brand Google search (Claude Design terms) simulated at €128/328/857 per MQL (P10/P50/P90) in the earlier run.", "label": "simulated"},
     {"id": "06-F2", "text": "Bottom-up non-brand US: Google $500–972, LinkedIn $508–911 per MQL, about €460–894 and €467–838 at an assumed 0.92 rate.", "label": "inferred"},
     {"id": "06-F3", "text": "A 2–5 seat Team plan lists at about $480–1,500 a year ($20–25 per seat per month).", "label": "inferred"},
-    {"id": "06-F4", "text": "LinkedIn UK builds to about €288 per MQL from EU rows (earlier run); UK SaaS benchmarks are MISSING this run.", "label": "inferred"},
+    {"id": "06-F4", "text": "LinkedIn UK builds to about €288 per MQL from EU rows (earlier run); UK SaaS benchmarks are not found this run.", "label": "inferred"},
     {"id": "06-F5", "text": "No competitor ad or content sells on-brand output from your own design system to non-designers; vs-Figma and alternatives results are owned by third-party vendors.", "label": "inferred"},
     {"id": "06-F6", "text": "Standalone claude.ai/design closes 2026-12-14, before the 2027-01-15 launch.", "label": "observed"},
     {"id": "06-F7", "text": "The earlier recommendation uses the same Google and LinkedIn accounts, Claude Design terms, PM audience, CTA and launch date.", "label": "observed"},
@@ -106,7 +106,7 @@
       {"name": "linkedin_uk_cost_per_mql_eur", "value": {"low": 288, "high": 288}, "source": "S10"},
       {"name": "usd_to_eur", "value": {"low": 0.92, "high": 0.92}, "source": "assumption (earlier run)"},
       {"name": "paid_hours_per_week", "value": {"low": 3, "high": 5}, "source": "assumption"},
-      {"name": "claude_design_search_volume", "value": {"low": null, "high": null}, "source": "MISSING"}
+      {"name": "claude_design_search_volume", "value": {"low": null, "high": null}, "source": "not found"}
     ],
     "budget": {"paid_media": 22500, "parts": [{"part": "Google Search US, Claude Design terms", "budget": 13500, "days": 59, "daily": 229}, {"part": "LinkedIn Lead Gen UK", "budget": 9000, "days": 39, "daily": 231}], "paid_hours_cost": {"low": 1800, "high": 3000}, "organic_time_cost": {"low": 24960, "high": 31200}, "currency": "EUR"},
     "budget_flag": {"small": false, "why": "Each part is sized to its floor at the €450 ceiling; own-brand delivery is limited by search volume (public data only), not competitor budgets; competitor activity is ad counts, not spend; visibility next to Figma on LinkedIn UK (242 ads in 30 days) is a noted risk.", "based_on": ["03-F4", "01-F2", "06-F1", "06-F4"]},
@@ -150,14 +150,14 @@
     }
   },
   "gaps": [
-    "[NEED: approval] ceiling €300–450 per MQL, assumption until Anthropic confirms",
-    "[NEED: decision] this plan replaces the earlier €18,000 recommendation; approve one",
+    "Not found: [NEED: approval] ceiling €300–450 per MQL, assumption until Anthropic confirms",
+    "Not found: [NEED: decision] this plan replaces the earlier €18,000 recommendation; approve one",
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
-    "MISSING: sourced USD to EUR rate (0.92 assumed)",
+    "Not found: sourced USD to EUR rate (0.92 assumed)",
     "From public benchmark data. Connect LinkedIn Marketing API for more depth.",
-    "MISSING: deal value and gross margin (inputs §9)",
-    "MISSING: SEO current positions; organic tools budget; personal-profile posting rights",
-    "MISSING: US privacy and UK/US advertising law; legal review of form and vs-Figma page",
+    "Connect HubSpot for your deal values.",
+    "Not found: SEO current positions; organic tools budget; personal-profile posting rights",
+    "Not found: US privacy and UK/US advertising law; legal review of form and vs-Figma page",
     "To create: Design-specific demo form; sales capacity for about 50–114 US requests plus UK"
   ],
   "sources": [

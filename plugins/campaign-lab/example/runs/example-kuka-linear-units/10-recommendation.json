@@ -72,7 +72,7 @@
   },
   {
    "id": "10-F6",
-   "text": "Break-even cannot be computed: deal value and gross margin MISSING (inputs §9).",
+   "text": "Break-even cannot be computed: deal value and gross margin: connect HubSpot for your deal values (inputs §9).",
    "label": "assumption",
    "upstream": [
     "08s-F7"
@@ -209,7 +209,7 @@
     "Blended and scaled-channel cost per new visitor <= €12 over the last 14 days",
     "At least 1,500 new visitors counted via UTM in the test window",
     "Frequency below 3 per member per 7 days, else widen audience first",
-    "Google scaled only while limited by budget, not volume (capacity MISSING until measured)",
+    "Google scaled only while limited by budget, not volume (capacity not found until measured)",
     "KUKA confirms brochure and consultation path; sales accepts request quality"
    ],
    "capacity": "assumption: LinkedIn reachable pool about 105,000; month 3 needs audience expansion"

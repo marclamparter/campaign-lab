@@ -13,7 +13,7 @@
     {"id": "06-F3", "text": "A 2–5 seat Team plan lists at about $480–1,500 a year (standard seat $20 annual, $25 monthly).", "label": "inferred",
      "evidence": [{"source": "S8", "quote": "Team standard seat \"$20\" annual, \"$25\" monthly", "quote_by": "vendor", "snippet_unverified": false}],
      "upstream": ["05-brand P11"], "section": "Proposed ceiling cost per MQL"},
-    {"id": "06-F4", "text": "LinkedIn UK builds to about €288 per MQL (CPL €75 ÷ 26%) from EU rows in the earlier run; UK SaaS benchmarks are MISSING in this run.", "label": "inferred",
+    {"id": "06-F4", "text": "LinkedIn UK builds to about €288 per MQL (CPL €75 ÷ 26%) from EU rows in the earlier run; UK SaaS benchmarks are not found in this run.", "label": "inferred",
      "evidence": [{"source": "S10", "quote": "LinkedIn UK builds to about EUR 288 per MQL (CPL 75 / 26%)", "quote_by": "none", "snippet_unverified": false}],
      "upstream": ["04-market gaps"], "section": "Proposed ceiling cost per MQL"},
     {"id": "06-F5", "text": "No competitor ad or content sells on-brand output from the buyer's own design system to non-designers; vs-Figma and alternatives pages are owned by third-party vendors, no Anthropic page found.", "label": "inferred",

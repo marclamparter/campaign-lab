@@ -10,7 +10,7 @@
 - CPM (simulated, combined) P50 €48.96 for C, inside the €30–60 target; P90 €66.15 is under the €70 maximum. A and B P90 (€75.19, €73.97) are over €70 [08s-F3].
 - LinkedIn reach is capped by the audience pool: P50 about 103,000 of an assumed 105,000 reachable members, frequency about 4.0 over 56 days for C's main LinkedIn part. The strategy's reach target 40,000–100,000 and frequency 6–12 cannot both hold for a pool this size [08s-F4].
 - Biggest drivers: Google CPC, LinkedIn CPM, LinkedIn CTR. All three are unmeasured for DACH industrial [08s-F5].
-- Break-even: deal value and gross margin MISSING; formula only [08s-F7].
+- Break-even: deal value and gross margin: connect HubSpot for your deal values; formula only [08s-F7].
 
 ## Options compared (simulated, P10 / P50 / P90)
 
@@ -68,16 +68,16 @@ Awareness path: impressions, then clicks (combined CTR 0.39% / 0.52% / 0.74% inc
 The €7,000 held to day 28 is modelled as a third part, LinkedIn, €7,000 over 28 days (€250 a day) with `start_day` 29, added to the LinkedIn main part and Google. **This is an approximation**, per the learnings lesson on staged plans:
 - cl-simulate takes a start day per part but has no gate. The release rule (to Google while cost per new visitor is at or under €12 and Google is budget-limited, else LinkedIn) is not modelled; the flex always goes to LinkedIn, the media plan's default.
 - The flex part runs its own random draws and shares the audience pool only by reach bounds, not jointly with the main part, so LinkedIn reach and frequency for C are approximate.
-- A scenario with flex released to Google (capacity range €2,000–8,000, typical €4,500) was not run: Google CPC is the largest driver and the capacity of linear-unit terms is MISSING.
+- A scenario with flex released to Google (capacity range €2,000–8,000, typical €4,500) was not run: Google CPC is the largest driver and the capacity of linear-unit terms could not be read.
 
 ## Break-even (assumption)
 
-Deal value and gross margin are MISSING in inputs §9; nothing is filled in. Formula (gross profit, not revenue and not ROI):
+Deal value and gross margin: connect HubSpot for your deal values in inputs §9; nothing is filled in. Formula (gross profit, not revenue and not ROI):
 
 - deals to break even = campaign cost / (deal value x gross margin), rounded up
 - deal value at which one deal pays it back = campaign cost / gross margin
 - Campaign cost (spend basis, from the script): C €30,000 (P50 and P90), B €30,000, A €25,500 modelled (the article is not in the model).
-- Deals: MISSING. Deal value for one deal: MISSING. Status: missing. It never changes the ceiling check.
+- Deals: not found. Deal value for one deal:: connect HubSpot for your deal values. Status: missing. It never changes the ceiling check.
 
 ## Pipeline view
 
@@ -124,13 +124,13 @@ Strategy sets cost per new visitor as the winning metric with CTR as tie-break; 
 | Fatigue LinkedIn | frequency, half-life 4, floor 0.6 | assumption | assumption |
 | Fatigue Google | days, half-life 40, floor 0.9 | assumption | assumption |
 | A/B lift of variant B | 0.9-1.3 | assumption | assumption |
-| Deal value, gross margin | MISSING | inputs §9 | missing |
+| Deal value, gross margin | not found | inputs §9 | missing |
 
 ## Gaps
 
 - From public benchmark data. Connect LinkedIn Marketing API for more depth.
 - Flex gate approximated (see above); the script gives no combined reach or frequency (channels are added up per run, people overlap). Cost per new visitor, its ceiling check and the chance under €12 are simulated by cl-simulate 1.5.
-- Option A's €4,500 article is not modelled (visitors not counted, views MISSING); A is shown on its €25,500 of modelled spend only, so its cost per new visitor is not like for like with B and C.
+- Option A's €4,500 article is not modelled (visitors not counted, views could not be read); A is shown on its €25,500 of modelled spend only, so its cost per new visitor is not like for like with B and C.
 - Google reach is indicative only (audience size is a placeholder).
 - Model limits: one draw per assumption per run, Poisson impressions, Binomial clicks, no seasonality (Easter weeks, fairs), no creative refresh after fatigue, CPM-based new visitors from the clicks of that part only, no overlap between LinkedIn parts and Google.
 - Ranges are P10-P90 of simulated runs, not forecasts; P50 is the typical outcome.

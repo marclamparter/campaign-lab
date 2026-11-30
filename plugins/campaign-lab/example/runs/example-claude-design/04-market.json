@@ -38,17 +38,17 @@
   },
   "decisions": [
     {"id": "04-D1", "decision": "Show cost per MQL bottom-up (CPL / lead-to-MQL) as the main figure and keep vendor top-down ranges as a cross-check.", "why": "Learnings 2026-11-28: top-down ranges hid the click-to-lead rate and understated cost.", "based_on": ["04-F1", "04-F3", "04-F5"], "alternatives": ["vendor ranges only"]},
-    {"id": "04-D2", "decision": "Do not give search volumes or trend directions; mark them MISSING.", "why": "No source with volumes was reachable and Google Trends was not readable; autocomplete and comparison-page dates are only proxies.", "based_on": ["04-F14"], "alternatives": []}
+    {"id": "04-D2", "decision": "Do not give search volumes or trend directions; mark them not found.", "why": "No source with volumes was reachable and Google Trends was not readable; autocomplete and comparison-page dates are only proxies.", "based_on": ["04-F14"], "alternatives": []}
   ],
   "data": {
     "connections": [{"source": "Meta", "status": "excluded"}, {"source": "Google Ads / GA4 / HubSpot / SEO tool", "status": "not connected: public research"}],
     "reused": ["run1 S1, S2, S3, S4, S6, S7, S12, S9 (sources); Smashing prices; run1 US reported cost per MQL rows; CTR Ahrefs table"],
     "demand": [
-      {"term": "Claude Design", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING: Trends not readable; launched 2026-04-17, comparison pages cluster Apr-May 2026", "type": "proxy", "sources": ["S1", "S24"]},
-      {"term": "Claude Design vs Figma", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING volume; at least 5 vendor comparison pages dated Apr 2026", "type": "proxy", "sources": ["S24"]},
-      {"term": "Claude Design alternatives", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING volume; vendor lists dated Apr 23 and May 19, 2026", "type": "proxy", "sources": ["S24"]},
-      {"term": "Claude Design usage limits", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING volume; recurring theme in reviews", "type": "proxy", "sources": ["S6", "S17"]},
-      {"term": "AI pitch deck generator", "lang": "en", "country": "US", "trend": null, "index_note": "MISSING; use case named by Anthropic", "type": "proxy", "sources": ["S1"]}
+      {"term": "Claude Design", "lang": "en", "country": "US", "trend": null, "index_note": "Could not be read: Trends not readable; launched 2026-04-17, comparison pages cluster Apr-May 2026", "type": "proxy", "sources": ["S1", "S24"]},
+      {"term": "Claude Design vs Figma", "lang": "en", "country": "US", "trend": null, "index_note": "not found volume; at least 5 vendor comparison pages dated Apr 2026", "type": "proxy", "sources": ["S24"]},
+      {"term": "Claude Design alternatives", "lang": "en", "country": "US", "trend": null, "index_note": "not found volume; vendor lists dated Apr 23 and May 19, 2026", "type": "proxy", "sources": ["S24"]},
+      {"term": "Claude Design usage limits", "lang": "en", "country": "US", "trend": null, "index_note": "not found volume; recurring theme in reviews", "type": "proxy", "sources": ["S6", "S17"]},
+      {"term": "AI pitch deck generator", "lang": "en", "country": "US", "trend": null, "index_note": "not found; use case named by Anthropic", "type": "proxy", "sources": ["S1"]}
     ],
     "buyer_language": [
       {"role": "practitioner (HN commenter)", "quote": "Kinda impressive, but also design output is pretty boring.", "theme": "output quality (buyer)", "sources": ["S16"]},
@@ -126,13 +126,13 @@
   },
   "gaps": [
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
-    "MISSING: Google Trends (not readable); manual check link saved in the md",
-    "MISSING: Reddit (blocked for agents); subreddit links saved in the md",
+    "Could not be read: Google Trends (not readable); manual check link saved in the md",
+    "Could not be read: Reddit (blocked for agents); subreddit links saved in the md",
     "From public benchmark data. Connect LinkedIn Marketing API for more depth.",
     "From public benchmark data. Connect Google Analytics 4 Data API for more depth.",
     "From public publisher data. Connect Publisher media kits and written terms for more depth.",
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.; Figma and Canva organic presence (paywalled tools)",
-    "MISSING: UK and US conference dates beyond SXSW and Config (snippets only)"
+    "Not found: UK and US conference dates beyond SXSW and Config (snippets only)"
   ],
   "sources": [
     {"id": "S1", "title": "Introducing Claude Design by Anthropic Labs", "url": "https://www.anthropic.com/news/claude-design-anthropic-labs", "published": "2026-04-17", "accessed": "2026-11-28"},

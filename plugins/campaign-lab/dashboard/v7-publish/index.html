@@ -657,6 +657,20 @@
     .cl-main.v4 > :last-child { margin-bottom: 24px; }
     .cl-page .cl-front .cl-main.v4 > .co { width: auto; margin: 16px 16px 24px; }  /* the console's 100% width would add the side margins */
   }
+  /* L1: the one pattern for every label + value row. The value never shrinks; the label wraps to a second line,
+     or (.one) ends with "…" and shows the full text on hover. Text never overlaps (tests/test_text_collisions.py). */
+  .cl-kv { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 11.5px; line-height: 1.3; color: var(--cl-muted); }
+  .cl-kv > .cl-kv-l { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .cl-kv > .cl-kv-v { flex: 0 0 auto; white-space: nowrap; font-weight: 600; }
+  .cl-kv.one > .cl-kv-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-kv.on, [data-draw="v3-sens"] .cl-kv { color: var(--cl-ink); } .cl-kv.on > .cl-kv-l { font-weight: 600; }
+  .cl-kv-list { display: flex; flex-direction: column; }
+  /* L1 for the input fields: a field is never narrower than its label on one line; the rows wrap instead. */
+  .cl-page .v4-f { min-width: min-content; } .cl-page .v4-f > span { white-space: nowrap; }
+  .cl-page .v4-f > input, .cl-page .v4-f > select { width: 100%; max-width: 100%; }  /* a % width: the field's minimum is its label, not its value */
+  @container (max-width: 1300px) { .cl-page .v4-row { flex-wrap: wrap; } }
+  .cl-kv-list > .cl-strip { display: block; margin: 2px 0 6px; overflow: visible; }
+  .cl-kv-bar { height: 6px; margin: 3px 0 9px; } .cl-kv-bar > i { display: block; height: 6px; border-radius: 3px; background: var(--cl-bar); } .cl-kv-bar > i.top { background: var(--cl-accent); }
 </style>
 <div class="cl-page" id="cl-page">
   <div class="cl-front" id="front">
@@ -741,7 +755,7 @@
 
       <details class="cl-faq" id="faq">
         <summary>Questions about this recommendation</summary>
-        <p class="cl-sub">Every answer is built from this run's files; hover a line to see which. <span data-goal="growth">MISSING</span><span data-goal="awareness" hidden>"Not in this run"</span> where the run lacks it.</p>
+        <p class="cl-sub">Every answer is built from this run's files; hover a line to see which. "Not in this run" where the run lacks it.</p>
         <div data-draw="faq-list" data-source="faq"></div>
       </details>
 

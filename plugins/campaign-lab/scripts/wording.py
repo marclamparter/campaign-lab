@@ -38,7 +38,9 @@ def phrase(line, rows):
     if not (PREFIX.match(line) or OLD_WORDS.search(line)):
         return line
     row = next((r for r in rows if r["public"] and r["re"].search(line)), None)
-    return "From public %s data. Connect %s for more depth." % (row["public"], row["tool"]) if row else line
+    if not row:
+        return line
+    return row["public"] if row["public"].startswith("Connect") else "From public %s data. Connect %s for more depth." % (row["public"], row["tool"])
 
 
 CLAUSE = re.compile(r"(\s*\|\s*|;\s+)")  # table cells and clauses
@@ -48,26 +50,43 @@ INLINE_OLD = re.compile(r"\s*\b(?:were |was |are |is |stays |remains? )?(?:not m
 INLINE_MISSING = re.compile(r"\s*\b(?:were |was |are |is |stays |remains? )?missing\b(?!:)", re.I)
 
 
+def gap(text, rows):
+    """A whole gap line (MISSING: / [NEED: / Not measured:) as the page says it (W2: the word MISSING never shows)."""
+    w = phrase(text, rows)
+    if w != text and not FAILURE.search(text):
+        return w
+    body = re.sub(r"\s*\b(?:were |was |are |is )?(?:not measured|unread)\b", "", PREFIX.sub("", text), flags=re.I).strip()
+    return ("Could not be read: " if FAILURE.search(text) else "Not found: ") + body
+
+
 def clause(c, rows, failed=False):
     """One clause or table cell, worded by the W1 rule; failed: its table row names a failure in another cell."""
     if not re.search(r"\b(unread|not measured|missing)\b", c, re.I):
         return c
     old_c = c
-    if re.match(r"\s*(MISSING:|\[NEED:)", c) and phrase(c, rows) != c:
-        return phrase(c, rows)
+    m = re.match(r"(\s*)((?:MISSING:|\[NEED:).*)$", c, re.S)
+    if m:
+        return m.group(1) + gap(m.group(2), rows)
+    deal = next((r["public"] for r in rows if r["public"] and r["public"].startswith("Connect") and r["re"].search(c)), None)
+    if deal and "MISSING" in c:  # no public stand-in: say what to connect
+        return re.sub(r"\s*\b(?:stays |is |are |remains? )?MISSING\b", ": " + deal[0].lower() + deal[1:-1], c, count=1).replace("MISSING", "not found")
     if failed or FAILURE.search(c):  # a real failure, said plainly
+        c = re.sub(r"\b(?:were |was |are |is )?MISSING\b", "could not be read", c)
         c = re.sub(r"\b(?:were |was |are |is )?(?:not measured|unread)\b", "could not be read", c, flags=re.I)
         return re.sub(r"^(\W*)could", r"\1Could", c) if re.match(r"\W*Not measured", old_c) else c
     if c.strip().lower() in ("not measured", "unread"):
         return c.replace(c.strip(), "public data only")
+    if c.strip() == "MISSING":
+        return c.replace("MISSING", "not found")
     def sub(m):  # "X not measured" -> "X: public data only"; at the clause start or after a label: no extra colon
         before = c[:m.start()].rstrip()
         if not before or before[-1] == "(" or (before[-1] == "*" and not before.rstrip("*").endswith(":")):
             return "public data only"  # clause start, "(" or an opening "**"
         return " public data only" if before[-1] in ":,*" else ": public data only"
     c = INLINE_OLD.sub(sub, c)
-    if any(r["public"] and r["re"].search(c) for r in rows):  # missing only where a public stand-in exists
+    if any(r["public"] and not r["public"].startswith("Connect") and r["re"].search(c) for r in rows):  # a public stand-in exists
         c = INLINE_MISSING.sub(sub, c)
+    c = re.sub(r"\bMISSING\b", "not found", c)  # W2: never the word MISSING
     return c
 
 
@@ -77,8 +96,8 @@ def reword(text, rows):
     out = []
     for line in text.split("\n"):
         m = GAP_LINE.match(line)
-        if m and "|" not in m.group(2) and phrase(m.group(2), rows) != m.group(2):
-            out.append(m.group(1) + phrase(m.group(2), rows))
+        if m and "|" not in m.group(2):
+            out.append(m.group(1) + gap(m.group(2), rows))
             continue
         if line.lstrip().startswith("|"):  # a table row: the failure reason may sit in another cell
             parts = [line]
@@ -90,7 +109,10 @@ def reword(text, rows):
                 done.append(sent)
                 continue
             failed = bool(FAILURE.search(sent))
-            done.append("".join(p if i % 2 else clause(p, rows, failed) for i, p in enumerate(CLAUSE.split(sent))))
+            new = "".join(p if i % 2 else clause(p, rows, failed) for i, p in enumerate(CLAUSE.split(sent)))
+            if new != sent and len(parts) > 1 and k:  # a sentence that now starts with a lower-case phrase
+                new = re.sub(r"^(\s*)(not found|public data only|could not be read)", lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], new)
+            done.append(new)
         out.append("".join(done))
     return "\n".join(out)
 
@@ -145,23 +167,26 @@ elif __name__ == "__main__":  # self-check
     T = """| Gap | Matches | Would close it | Status | Public data |
 |---|---|---|---|---|
 | Search | search volume; keyword | Google Ads Keyword Planner API; Semrush | not connected | Google search |
-| Deals | deal value | HubSpot API (deals) | not connected | — |"""
+| Deals | deal value | HubSpot API (deals) | not connected | Connect HubSpot for your deal values. |"""
     R = parse(T)
     assert phrase("MISSING: keyword search volumes (04-F4)", R) == \
         "From public Google search data. Connect Google Ads Keyword Planner API for more depth."
     assert phrase("MISSING: keyword volumes; the tool page returned 404", R).startswith("MISSING")  # a failure stays
-    assert phrase("MISSING: deal value and gross margin", R) == "MISSING: deal value and gross margin"  # no public stand-in
+    assert phrase("MISSING: deal value and gross margin", R) == "Connect HubSpot for your deal values."
     assert phrase("Reach 12,000", R) == "Reach 12,000"
     assert reword("| term | de | not measured | autocomplete |", R) == "| term | de | public data only | autocomplete |"
     assert reword("Keyword volumes are MISSING; titles fine.", R) == "Keyword volumes: public data only; titles fine."
-    assert reword("Deal value MISSING.", R) == "Deal value MISSING."  # no public stand-in: as written
+    assert reword("Deal value MISSING.", R) == "Deal value: connect HubSpot for your deal values."
     assert reword("Reddit not measured (blocked).", R) == "Reddit could not be read (blocked)."
     assert reword("| Reddit | not measured | blocked for agents |", R) == "| Reddit | could not be read | blocked for agents |"
     assert reword("limited by search volume (MISSING), not rivals", R) == "limited by search volume (public data only), not rivals"
     assert reword("- **Shared:** not measured", R) == "- **Shared:** public data only"
     assert reword("Keyword demand: **MISSING** for all", R) == "Keyword demand: **public data only** for all"
     assert reword("channels it could not reach are not measured", R) == "channels it could not reach could not be read"
-    assert reword("- MISSING: Reddit not measured (blocked for agents).", R) == "- MISSING: Reddit could not be read (blocked for agents)."
+    assert reword("- MISSING: Reddit not measured (blocked for agents).", R) == "- Could not be read: Reddit (blocked for agents)."
+    assert reword("- MISSING: US advertising law (inputs §5)", R) == "- Not found: US advertising law (inputs §5)"
+    assert reword("MISSING", R) == "not found"
+    assert reword("Hover a line. MISSING where the run lacks it.", R) == "Hover a line. Not found where the run lacks it."
     assert reword("Owned is fine; not measured.", R) == "Owned is fine; public data only."
     assert reword("Newsroom returns 403; not measured.", R) == "Newsroom returns 403; could not be read."
     assert reword("- Not measured: X, Reddit (blocked).", R) == "- Could not be read: X, Reddit (blocked)."

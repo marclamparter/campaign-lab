@@ -13,7 +13,7 @@
 - **Brand-file quotes hold on the live page:** P3, P4, P6, P8, P13, P15, P16 and P17 were found word for word. Offer, pricing and export wording is current except Netlify (07v-C9).
 - **Open facts (unknown, not fails):** "decks" as a Claude Design output (07v-C2): the April launch post says it, the live product page does not, and it lists Claude Slides as a separate product. Netlify (07v-C9): not on the live connector list. The consent sentence about form data (07v-C17): the privacy policy has no section on demo or form data.
 - **A/B isolation holds:** only the hook differs. The earlier run's fails are not repeated (no "sales material", no "uploads", no admin lock, no usage allowance, no post paragraph 3 difference).
-- **Law:** US and UK advertising law are MISSING in inputs §5, so those rules are unknown by instruction. UK GDPR: the consent line is present; the notice's coverage and the lawful basis need legal review.
+- **Law:** US and UK advertising law are not found in inputs §5, so those rules are unknown by instruction. UK GDPR: the consent line is present; the notice's coverage and the lawful basis need legal review.
 
 ## Fix for the copywriter (fails only)
 
@@ -48,7 +48,7 @@ Result key: pass, fail, unknown. "Where" uses the copy's field names. Source IDs
 | 07v-C21 | Is Claude Design free (keyword); Free included | Pricing keyword, SEO pricing page | Pricing page [S4] | pass | Pricing page lists Claude Design on Free. | none |
 | 07v-C22 | Claude Design vs Figma: how they differ for teams (SEO title, meta, H1) | SEO vs-Figma page | None for Figma | unknown | The Claude Design side is sourced (P3, P6). 'How they differ' implies a difference from Figma, and no Figma statement is written or sourced. The copy's own note says every Figma statement needs a source. | Before the page is written, every Figma statement needs a Figma source. Keep no Figma claim without one. |
 | 07v-C23 | Help link: 'Set up your design system in Claude Design' (inline, landing outcome 1) | Landing outcome 1 | Brand file offers list [S11] | unknown | Listed as current in the brand file. Not opened this round. | Open the article before launch. No copy change. |
-| 07v-C24 | See how limits apply on Free, Pro and Team plans (usage-limits meta) | SEO usage-limits meta | Help center [S3]; pricing [S4] | pass | The meta promises an explanation of limits, with no figure. The help center confirms the shared limits. The page must not state numbers (usage figures MISSING). | none |
+| 07v-C24 | See how limits apply on Free, Pro and Team plans (usage-limits meta) | SEO usage-limits meta | Help center [S3]; pricing [S4] | pass | The meta promises an explanation of limits, with no figure. The help center confirms the shared limits. The page must not state numbers (usage figures not found). | none |
 | 07v-C25 | Claude Design for teams (H3, keyword) | H3, keyword | P4 [S1]; pricing [S4] | pass | Claude Design is in every plan, and the Team plan covers 2 to 150 seats. | none |
 
 Counts: pass 17, fail 1 (07v-C15), unknown 7 (07v-C2, C9, C14, C17, C19, C22, C23).
@@ -81,8 +81,8 @@ Brand file used: companies/anthropic/brand.md, Brand and Products sections.
 | R8 No unfair competitor comparison | unknown | Ad text names no competitor (pass). The vs-Figma page has no Figma statement yet and no Figma source (07v-C22). |
 | R9 No competitor named in ad text | pass | Figma appears only in keywords (grep of 07-copy.md). Canva is not in ad text. |
 | R10 No superlatives without proof | pass | No superlatives. 'every plan' and 'any element' are the sourced wording (P4, P16). |
-| R11 Advertising law (UK) | unknown | MISSING in inputs §5. No UK rule is sourced in the run. Unknown by instruction. |
-| R12 Advertising law (US) | unknown | MISSING in inputs §5. Unknown by instruction. |
+| R11 Advertising law (UK) | unknown | not found in inputs §5. No UK rule is sourced in the run. Unknown by instruction. |
+| R12 Advertising law (US) | unknown | not found in inputs §5. Unknown by instruction. |
 | R13 No customer proof (standing rule) | unknown | The only quote is a partner quote (Vercel, P13), labelled partner, not a customer. The rule's scope for partner quotes needs the user's answer. |
 | R14 No usage allowance claims (standing rule) | pass | P15 is used with no figure and no weekly allowance. |
 | R15 Figma never in ad text (standing rule) | pass | Keywords and the SEO page only. |
@@ -111,8 +111,8 @@ Result: 5 pass, 0 fail, 0 unknown.
 
 ## Gaps
 
-- MISSING: US and UK advertising law (inputs §5). Rules R11 and R12 stay unknown.
-- MISSING: unsubscribe mechanism (07v-C19); form-data processing notice and lawful basis (07v-C17, R6b).
+- Not found: US and UK advertising law (inputs §5). Rules R11 and R12 stay unknown.
+- Not found: unsubscribe mechanism (07v-C19); form-data processing notice and lawful basis (07v-C17, R6b).
 - NEED: decks check on the live page or with Anthropic (07v-C2); Netlify (07v-C9).
 - NEED: sales confirms the demo offer, the contact step and UK staffing (To create).
 - NEED: landing final URL on claude.com; the landing page is not built, so R1 and R2 cannot be fully checked.

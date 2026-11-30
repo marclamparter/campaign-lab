@@ -82,8 +82,8 @@
 | No unfair competitor comparison | unknown | No competitor in ad text; vs-Figma page has no sourced Figma statement (row 22). |
 | No competitor named in ad text | pass | Figma only in keywords and the vs-Figma SEO copy. Canva not in copy. |
 | No superlatives without proof | pass | None. |
-| Advertising law (UK) | unknown | MISSING in inputs §5. Assumption flagged for legal review; not checked. |
-| Advertising law (US) | unknown | MISSING in inputs §5. Assumption flagged for legal review; not checked. |
+| Advertising law (UK) | unknown | not found in inputs §5. Assumption flagged for legal review; not checked. |
+| Advertising law (US) | unknown | not found in inputs §5. Assumption flagged for legal review; not checked. |
 | No customer proof (standing) | pass | User ruling R13 at checkpoint 3: the only quote is a partner quote, labelled as such. |
 | No usage allowance claim (standing) | pass | P15, no figure. |
 | Ads never name Figma (standing) | pass | Keywords and SEO only. |

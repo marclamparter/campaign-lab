@@ -20,7 +20,7 @@
     "LinkedIn UK CTR multiplier falls below 0.85 on its day 18 (2027-03-04) in every run: new creative. Google shows no fatigue band in 59 days.",
     "A/B hook test not callable: needs 10,298 clicks per variant, about 1,937 expected (711–3,250).",
     "Organic C (leading indicators, not MQLs): 104 SEO visits (33–325) and 286 visits (131–616) in 12 months; organic MQL 2 (0–6), reported only.",
-    "Combined €770 per MQL (€376–€2,786) on total cost, reported and not used to fail C; break-even MISSING."
+    "Combined €770 per MQL (€376–€2,786) on total cost, reported and not used to fail C; break-even could not be read."
   ],
   "key_findings": [
     {"id": "09-F1", "text": "C paid part, main run (strategy-organic parts.paid): €341 per MQL typical (€165–€804); 65 MQL (12–135) on €22,500; 65% of runs under €450.", "label": "simulated"},
@@ -146,10 +146,10 @@
     ]
   },
   "gaps": [
-    "MISSING: whole-mix day-by-day file (script refuses parts of different lengths); per-channel files used.",
+    "Could not be read: whole-mix day-by-day file (script refuses parts of different lengths); per-channel files used.",
     "Approximation: each part starts on day 1 in the script; LinkedIn UK calendar day = script day + 31; the day-30 gate is not modelled; US holidays (01-18, 02-15) not modelled.",
     "Not read in full: A and B path event logs; C's organic month 3, 9 and 12 triggers from the simulator organic block (summary figures used).",
-    "MISSING: deal value and gross margin (inputs §9); break-even not computed.",
+    "Connect HubSpot for your deal values.",
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "Not modelled: LinkedIn frequency rule; creative refresh after fatigue; paid and organic synergy (a claim, not modelled)."
   ],

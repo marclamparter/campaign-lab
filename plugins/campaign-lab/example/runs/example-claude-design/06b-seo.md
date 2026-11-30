@@ -2,7 +2,7 @@
 
 - Step: 06b-seo · Agent: seo · Run: runs/example-claude-design · Written: 2026-11-28 · Status: complete
 - Company: anthropic · Product: claude-design · Mode: mixed · Goal: growth (lead gen)
-- Connections: Search Console, GA4, Ahrefs not connected: public research only. Volumes, difficulty and today's positions are MISSING.
+- Connections: Search Console, GA4, Ahrefs not connected: public research only. Volumes, difficulty and today's positions are not found.
 
 ## Summary
 
@@ -29,28 +29,28 @@
 
 ## Target keywords
 
-Demand: **public data only** for all (no keyword tool; Google Trends unreadable in 04-market). Difficulty is `inferred` from who owns the results today. Position now: MISSING (strategy 06-strategy, 04-market). Check Search Console after launch.
+Demand: **public data only** for all (no keyword tool; Google Trends unreadable in 04-market). Difficulty is `inferred` from who owns the results today. Position now: not found (strategy 06-strategy, 04-market). Check Search Console after launch.
 
 | # | Keyword | Intent | Page | Demand | Difficulty (inferred) | Source |
 |---|---|---|---|---|---|---|
-| 1 | Claude Design pricing | price | pricing page | MISSING | easy: own brand, but existing pages may already rank | S6, S18 |
-| 2 | Claude Design team plan | price | pricing page | MISSING | easy to moderate | S6, S18 |
-| 3 | is Claude Design free | price | pricing page | MISSING | easy: P4 says Free is included | S18 |
-| 4 | Claude Design usage limit | informational | usage-limits page | MISSING | moderate: review sites answer today | S6 |
-| 5 | Claude Design weekly limit | informational | usage-limits page | MISSING | moderate; page must correct the old weekly-allowance idea (P15) | S6 |
-| 6 | Claude Design vs Figma | solution | vs-Figma page | MISSING | hard: UXPin, MindStudio, Builder.io hold it | S1, S3 |
-| 7 | Claude Design vs Figma Make | solution | vs-Figma page | MISSING | hard: Magic Patterns holds it | S2 |
-| 8 | AI pitch deck generator | solution | pitch-deck page | MISSING | hard: vendor roundups (Hebbia, presentations.ai) | S4 |
-| 9 | AI presentation maker for product managers | solution | pitch-deck page | MISSING | hard: Prezi guide and similar | S5 |
-| 10 | on-brand AI presentation | solution | pitch-deck page | MISSING | unknown: phrase not seen in results; the gap in 06-strategy | S19 |
-| 11 | Claude Design | product | existing product page | MISSING | easy: own brand | S7 |
-| 12 | Claude Design for teams | product | demo landing page (paid) and product page | MISSING | easy | S7 |
+| 1 | Claude Design pricing | price | pricing page | not found | easy: own brand, but existing pages may already rank | S6, S18 |
+| 2 | Claude Design team plan | price | pricing page | not found | easy to moderate | S6, S18 |
+| 3 | is Claude Design free | price | pricing page | not found | easy: P4 says Free is included | S18 |
+| 4 | Claude Design usage limit | informational | usage-limits page | not found | moderate: review sites answer today | S6 |
+| 5 | Claude Design weekly limit | informational | usage-limits page | not found | moderate; page must correct the old weekly-allowance idea (P15) | S6 |
+| 6 | Claude Design vs Figma | solution | vs-Figma page | not found | hard: UXPin, MindStudio, Builder.io hold it | S1, S3 |
+| 7 | Claude Design vs Figma Make | solution | vs-Figma page | not found | hard: Magic Patterns holds it | S2 |
+| 8 | AI pitch deck generator | solution | pitch-deck page | not found | hard: vendor roundups (Hebbia, presentations.ai) | S4 |
+| 9 | AI presentation maker for product managers | solution | pitch-deck page | not found | hard: Prezi guide and similar | S5 |
+| 10 | on-brand AI presentation | solution | pitch-deck page | not found | unknown: phrase not seen in results; the gap in 06-strategy | S19 |
+| 11 | Claude Design | product | existing product page | not found | easy: own brand | S7 |
+| 12 | Claude Design for teams | product | demo landing page (paid) and product page | not found | easy | S7 |
 
 Order of work (intent beats volume, playbook §6a): pricing, then usage limits (both published in January so the paid ad groups can land on them from February), then vs Figma, then the pitch-deck page. [06b-D1]
 
 ### Ranking expectations (conservative)
 
-- No page is ranked today as far as known (positions MISSING). A new page going straight to the top 3 is a big jump (playbook §6a): plan on it only for the pricing page, and only if Anthropic's own pricing pages do not already hold the spot. Verify before forecasting.
+- No page is ranked today as far as known (positions not found). A new page going straight to the top 3 is a big jump (playbook §6a): plan on it only for the pricing page, and only if Anthropic's own pricing pages do not already hold the spot. Verify before forecasting.
 - vs Figma: plan for top 10 within 12 months at best. Page-one CTR at positions 6 to 10 is 0.1-1.8% (0.3-1.8% at position 6, 0.1-0.5% at position 10, with and without an AI answer). [S16]
 - Pitch-deck page: hard term; no ranking forecast. Its value is as a landing page for paid and as a link magnet. [06b-D3]
 - Downside: AI answers cut clicks by 34.5-84%; position 1 CTR is 3.6% with an AI answer vs 22.6% without. [S16, S17]
@@ -76,16 +76,16 @@ Notes:
 
 ## Backlink targets
 
-Order: US-relevant first, then UK. No personal data: only public sites and roles. Authority numbers are MISSING (no Ahrefs). "Odds" are a judgement, `inferred`.
+Order: US-relevant first, then UK. No personal data: only public sites and roles. Authority numbers are not found (no Ahrefs). "Odds" are a judgement, `inferred`.
 
 | Site | Why (audience, relevance, authority) | How | Source |
 |---|---|---|---|
-| Mind the Product | Product-management community: the role the strategy targets. Takes practitioner articles 1,000-1,500 words, first slot for confirmed guest posts is January 2027, review about 4 weeks. Rejects articles written to advertise a product; content marketers and SEO specialists are excluded. Authority MISSING. | guest post: a practitioner-led piece (for example, how a product team keeps decks and one-pagers on brand without waiting for a designer); product named in passing only. Submit by mid-December 2026 to fit January. Author must be a practitioner role. | S8 |
-| Product School blog | Product-manager audience. 1,200-2,000 words, original; rejects "merely self-promotional" content; the pitch must say whether links or products are promoted; pays select contributors. Authority MISSING. | guest post: pitch by email to the address on the page, with the pitch-deck angle (on-brand decks from a design system). Declare the product link | S9 |
-| Zapier blog (Claude Design guide) | Already ranks for the Claude Design search; broad software-buyer readers. A guide that is out of date (Dec 14 change, plans, limits) loses readers. Authority MISSING. | PR: send the editors the current facts and the pricing, usage-limits and vs-Figma pages as references; ask them to link where they cite. Odds unknown | S12 |
+| Mind the Product | Product-management community: the role the strategy targets. Takes practitioner articles 1,000-1,500 words, first slot for confirmed guest posts is January 2027, review about 4 weeks. Rejects articles written to advertise a product; content marketers and SEO specialists are excluded. Authority could not be read. | guest post: a practitioner-led piece (for example, how a product team keeps decks and one-pagers on brand without waiting for a designer); product named in passing only. Submit by mid-December 2026 to fit January. Author must be a practitioner role. | S8 |
+| Product School blog | Product-manager audience. 1,200-2,000 words, original; rejects "merely self-promotional" content; the pitch must say whether links or products are promoted; pays select contributors. Authority not found. | guest post: pitch by email to the address on the page, with the pitch-deck angle (on-brand decks from a design system). Declare the product link | S9 |
+| Zapier blog (Claude Design guide) | Already ranks for the Claude Design search; broad software-buyer readers. A guide that is out of date (Dec 14 change, plans, limits) loses readers. Authority not found. | PR: send the editors the current facts and the pricing, usage-limits and vs-Figma pages as references; ask them to link where they cite. Odds unknown | S12 |
 | Product Hunt | Product listings for Claude Design already exist (third-party pages seen). A verified official listing is where buyers compare tools. Link type (follow or nofollow) unverified. | listing: claim or confirm the official listing, link to the product page, and answer review questions on usage limits factually | S11 |
 | Design Week (UK) | UK design trade title; its submission page takes launches and projects by email with a 2-3 line overview. The title closed in 2023 and relaunched, so the contact must be re-checked. Snippet only, unverified. | PR: UK-angled news pitch tied to the LinkedIn UK phase (February), for example UK teams building on-brand decks | S10 |
-| Creative Bloq | Design and creative news with an AI tools section and an AI Week; reaches creative and marketing readers. Pitch route not verified. Authority MISSING. | PR: factual news or study pitch; no sponsored content | S13 |
+| Creative Bloq | Design and creative news with an AI tools section and an AI Week; reaches creative and marketing readers. Pitch route not verified. Authority not found. | PR: factual news or study pitch; no sponsored content | S13 |
 
 Not recommended (competitor-owned, low odds): the UXPin, MindStudio and Magic Patterns vs pages. Update requests to vendors who sell competing tools are unlikely to succeed. Revisit only if the vs-Figma page ranks.
 
@@ -101,12 +101,12 @@ Not recommended (competitor-owned, low odds): the UXPin, MindStudio and Magic Pa
 ## Gaps
 
 - From public Google search data. Connect Google Ads Keyword Planner API for more depth.
-- MISSING: URLs and slugs of the five pages; whether claude.com/product/claude-design and claude.com/design already rank for the product and pricing terms.
-- MISSING: current usage-limit figures; the help-center subscription-usage article returned 404 (the page is not readable at the earlier URL).
-- MISSING: authority and referring-domain data for every backlink target (no Ahrefs).
-- MISSING: whether Design Week, Creative Bloq and Zapier accept the proposed routes; current Design Week contact; whether Product Hunt links are followed.
-- [NEED: legal] review of the vs-Figma page and the demo form (06-strategy gaps).
-- [NEED: decision] who is the practitioner author for Mind the Product and Product School (company page only, no personal profiles in the plan: personal posting is not planned, so the author is a named role to be agreed).
+- Not found: URLs and slugs of the five pages; whether claude.com/product/claude-design and claude.com/design already rank for the product and pricing terms.
+- Could not be read: current usage-limit figures; the help-center subscription-usage article returned 404 (the page is not readable at the earlier URL).
+- Not found: authority and referring-domain data for every backlink target (no Ahrefs).
+- Not found: whether Design Week, Creative Bloq and Zapier accept the proposed routes; current Design Week contact; whether Product Hunt links are followed.
+- Not found: [NEED: legal] review of the vs-Figma page and the demo form (06-strategy gaps).
+- Not found: [NEED: decision] who is the practitioner author for Mind the Product and Product School (company page only, no personal profiles in the plan: personal posting is not planned, so the author is a named role to be agreed).
 - Not read in full: the SERPs of the target terms (search result lists only, titles and snippets).
 
 ## Sources

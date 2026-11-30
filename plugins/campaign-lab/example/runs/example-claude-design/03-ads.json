@@ -94,8 +94,8 @@
   "gaps": [
     "Retry 2026-11-28 filled: Google UK counts Figma ~400, Canva ~5K, Lovable ~2K [S23-S25]; LinkedIn Figma UK last 30 days 242 [S26]. LinkedIn filter works as countries=GB.",
     "From public ad library data. Connect Meta Ad Library API for more depth.",
-    "MISSING: first-seen and run length for competitor ads (Google shows only Last shown; LinkedIn detail pages not opened); 30-day new ads.",
-    "MISSING: Google ad text (not extractable from the creative page; Google creative pages show only Last shown and format). Adobe Express not isolated on Google.",
+    "Not found: first-seen and run length for competitor ads (Google shows only Last shown; LinkedIn detail pages not opened); 30-day new ads.",
+    "Not found: Google ad text (not extractable from the creative page; Google creative pages show only Last shown and format). Adobe Express not isolated on Google.",
     "Meta excluded; sponsored trade media searched once, nothing found."
   ],
   "sources": [

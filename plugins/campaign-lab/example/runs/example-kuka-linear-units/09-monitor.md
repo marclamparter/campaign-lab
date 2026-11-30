@@ -94,7 +94,7 @@ Week 1 school holidays (AT, CH), Easter 26–29 March, LogiMAT 16–18 March and
 - The Google part (C/google) was not read in this pass; no Google stop rule is set.
 - Flex is an approximation (no gate).
 - CPM, cost-per-new-visitor and frequency stop rules are manual checks.
-- MISSING: deal value and gross margin (break-even not shown).
+- Connect HubSpot for your deal values.
 
 ## Sources
 1. runs/example-kuka-linear-units/raw/09-daily-C.json (cl-simulate daily, 5,000 runs, seed 42), simulated.

@@ -4,8 +4,8 @@
   "currency": "EUR",
   "ceiling": {"cost_per_new_visitor": 12},
   "deal_breakeven": {
-    "deal_value": "MISSING",
-    "gross_margin": "MISSING"
+    "deal_value": "not found",
+    "gross_margin": "not found"
   },
   "assumptions": {},
   "options": [

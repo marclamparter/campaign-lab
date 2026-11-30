@@ -37,7 +37,7 @@
   },
   {
    "id": "08m-F2",
-   "text": "Google Search bottom-up cost per new visitor is €1.6 / €4.4 / €11.7; spend capacity on linear-unit terms is unknown (volume MISSING).",
+   "text": "Google Search bottom-up cost per new visitor is €1.6 / €4.4 / €11.7; spend capacity on linear-unit terms is unknown (volume not found).",
    "label": "inferred"
   },
   {
@@ -191,7 +191,7 @@
     "channel": "Sponsored article",
     "budget": 4500,
     "share": 0.15,
-    "why": "Only with confirmed views; visitors not counted (views MISSING)."
+    "why": "Only with confirmed views; visitors not counted (views not found)."
    },
    {
     "option": "B",
@@ -236,7 +236,7 @@
     "price_low": 3000,
     "currency": "EUR",
     "reach": null,
-    "reach_basis": "views per article MISSING; newsletter 4,259 recipients",
+    "reach_basis": "views per article not found; newsletter 4,259 recipients",
     "why": "Trade-media presence before fairs; only if views are confirmed.",
     "sources": [
      "S9",
@@ -546,7 +546,7 @@
     "Blended and scaled-channel cost per new visitor <= €12 over the last 14 days",
     "At least 1,500 new visitors counted via UTM in the test window",
     "Frequency below 3 per member per 7 days, else widen audience first",
-    "Google scaled only while limited by budget, not volume (capacity MISSING until measured)",
+    "Google scaled only while limited by budget, not volume (capacity not found until measured)",
     "KUKA confirms brochure and consultation path; sales accepts request quality"
    ],
    "capacity": "assumption: LinkedIn reachable pool about 105,000; month 3 needs audience expansion"
@@ -651,7 +651,7 @@
    },
    {
     "name": "article_views",
-    "value": "MISSING",
+    "value": "not found",
     "source": "Konradin to confirm"
    },
    {

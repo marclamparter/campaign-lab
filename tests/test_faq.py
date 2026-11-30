@@ -214,7 +214,7 @@ class SyntheticFaq(unittest.TestCase):
         # The rule line is not run data: it is always there, sourced to rules.md.
         self.assertEqual(q["why_mql"][0]["from"], ["rules.md, Purpose and Simulation rules"])
         self.assertEqual([r["text"] for r in q["reliability"]],
-                         ["No MISSING or NEED gaps recorded in this run's step files."])
+                         ["No gaps recorded in this run's step files."])
 
 
 if __name__ == "__main__":

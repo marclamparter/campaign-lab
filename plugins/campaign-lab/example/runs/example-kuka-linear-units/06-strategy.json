@@ -44,7 +44,7 @@
   },
   {
    "id": "06-F3",
-   "text": "Typed demand exists: 'linearachse roboter' autocompletes with kuka and abb; volume MISSING.",
+   "text": "Typed demand exists: 'linearachse roboter' autocompletes with kuka and abb; volume not found.",
    "label": "proxy"
   },
   {
@@ -59,7 +59,7 @@
   },
   {
    "id": "06-F7",
-   "text": "Automationspraxis Sponsored Article PLUS costs €3,000–4,500 plus VAT; per-article reach MISSING.",
+   "text": "Automationspraxis Sponsored Article PLUS costs €3,000–4,500 plus VAT; per-article reach could not be read.",
    "label": "proxy"
   }
  ],
@@ -273,7 +273,7 @@
     },
     {
      "mix": "Sponsored articles only",
-     "why_not": "Per-article reach MISSING; RobotX-Radar newsletter about 4,259 recipients, too small for 56 days."
+     "why_not": "Per-article reach not found; RobotX-Radar newsletter about 4,259 recipients, too small for 56 days."
     },
     {
      "mix": "LinkedIn + Google Display/YouTube",
@@ -516,7 +516,7 @@
    },
    {
     "channel": "MM MaschinenMarkt advertorial",
-    "why_not": "Strong reach (684,891 page impressions a month) but price MISSING.",
+    "why_not": "Strong reach (684,891 page impressions a month) but price not found.",
     "based_on": [
      "04-F6"
     ]
@@ -536,7 +536,7 @@
   "Assumed (checkpoint 2): no manual ad-library checks or LinkedIn forecast, so the gap holds for Google only and DACH LinkedIn CPM/CPC stays unreconciled",
   "Assumed (checkpoint 2): new visitors counted via UTM + platform data, no web analytics tool",
   "Assumed (checkpoint 2): 50+ staff, engineer role; brochure ungated (assumption, checkpoint 2; confirm on the live page) and in German (assumption, confirm with KUKA), no CAD; €30,000 net of VAT",
-  "Assumed (checkpoint 2): sponsored article booked only with confirmed views per article; MM MaschinenMarkt advertorial price MISSING",
+  "Assumed (checkpoint 2): sponsored article booked only with confirmed views per article; MM MaschinenMarkt advertorial price not found",
   "Swiss holidays and Sportferien by canton not checked; P6 needs recheck",
   "Idea bank has no lines yet (first KUKA run)"
  ],

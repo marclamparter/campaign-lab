@@ -74,10 +74,10 @@
     inp.title = more.length ? [main].concat(more).join(", ") : main;
   });
   dash.draw("v8-mix", function (el) {  // the media plan's budget split per channel and the sponsored sites it picked
-    var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "MISSING" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };
+    var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "not in this run" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };
     var split = (m.split || []).map(function (s) { return "<li><b>" + esc(s.channel) + "</b>: " + money(s.budget) + (s.share != null ? " (" + Math.round(s.share * 100) + "%)" : "") + (s.why ? " · " + esc(s.why) : "") + "</li>"; });
     var sites = (m.sites || []).map(function (s) {
-      return "<li><b>" + esc(s.site) + "</b>: " + money(s.price, s.currency) + " per article · reach " + (s.reach == null ? "MISSING" : Math.round(s.reach).toLocaleString("en-US") + (s.reach_basis ? " " + esc(s.reach_basis) : "")) + (s.why ? " · " + esc(s.why) : "") + "</li>";
+      return "<li><b>" + esc(s.site) + "</b>: " + money(s.price, s.currency) + " per article · reach " + (s.reach == null ? "not in this run" : Math.round(s.reach).toLocaleString("en-US") + (s.reach_basis ? " " + esc(s.reach_basis) : "")) + (s.why ? " · " + esc(s.why) : "") + "</li>";
     });
     el.innerHTML = (split.length ? "<p>Budget split</p><ul>" + split.join("") + "</ul>" : "") + (sites.length ? "<p>Sponsored sites</p><ul>" + sites.join("") + "</ul>" : "") || "—";
   });
@@ -107,7 +107,7 @@
     var plain = function (t) { return String(t || "").replace(/^Existing\s+/i, "").split(/\s+\(|,/)[0]; };
     var aw = f.goal === "awareness";
     // Channel and Format: only the strategist's fields (front.channels / front.formats), never guessed
-    var platform = (f.channels || []).join(" + ") || "MISSING", format = (f.formats || []).join(" + ") || "MISSING";
+    var platform = (f.channels || []).join(" + ") || "not in this run", format = (f.formats || []).join(" + ") || "not in this run";
     var parts = [
       // a channel mix (e.g. LinkedIn + Sponsored articles): "more" opens the sites, prices and budget split
       ["Channel", f.channel_mix ? "<span class=\"v7-clamp\" title=\"" + esc(platform) + "\">" + esc(platform) + "</span><button type=\"button\" class=\"v7-more\" popovertarget=\"pop-mix\">more</button>" : esc(platform)],
@@ -237,7 +237,7 @@
   function screens() {
     var f = front(), L = lab(), tp = type(), rs = L.run_sizes || {};
     var all = (dash.data("front").data || []).map(function (r) { return r.product_name; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).slice(0, 2);
-    var vals = { company: f.company || "MISSING", company_option: f.example ? "Example: " + (f.company_name || f.company) : "Last run: " + (f.company_name || f.company || "MISSING"), type: tp.name, suggested: (tp.suggested || []).join(", "), groups: L.groups_text || "",
+    var vals = { company: f.company || "not in this run", company_option: f.example ? "Example: " + (f.company_name || f.company) : "Last run: " + (f.company_name || f.company || "not in this run"), type: tp.name, suggested: (tp.suggested || []).join(", "), groups: L.groups_text || "",
                  revenue_note: f.breakeven_status === "confirmed" ? "" : (L.revenue_note || ""), result: tp.result || "",
                  cap1: (tp.caps || [])[0] || "", cap2: (tp.caps || [])[1] || "", quick_runs: rs.quick || "", full_runs: rs.full || "" };
     function fill(s) { return s == null ? s : String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in vals ? vals[k] : m; }); }

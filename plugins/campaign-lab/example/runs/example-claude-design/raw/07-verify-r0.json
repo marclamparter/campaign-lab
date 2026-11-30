@@ -17,7 +17,7 @@
     "Claims 25 traced: 17 pass, 1 fail, 7 unknown. Rules 22: 14 pass, 1 fail, 7 unknown. Spot-checks 5: 5 pass.",
     "Brand quotes P3, P4, P6, P8, P13, P15, P16, P17 found word for word on the live pages; Netlify (P7) is not on the live connector list.",
     "Open, not fails: 'decks' is only in the April launch post (live page silent; Claude Slides is separate); consent sentence on form data has no privacy-policy section; unsubscribe unchecked.",
-    "A/B differ only in the hook; no earlier-run fail repeats. US and UK advertising law MISSING in inputs §5, so those rules are unknown by instruction."
+    "A/B differ only in the hook; no earlier-run fail repeats. US and UK advertising law not found in inputs §5, so those rules are unknown by instruction."
   ],
   "key_findings": [
     {"id": "07v-F1", "text": "The live product page carries the brand file's P3, P6, P16 and P17 wording word for word.", "label": "observed"},
@@ -80,8 +80,8 @@
       {"rule": "no unfair competitor comparison", "result": "unknown", "note": "Ad text names no competitor; vs-Figma page has no sourced Figma statement (07v-C22)."},
       {"rule": "no competitor named in ad text", "result": "pass", "note": "Figma only in keywords; grep of 07-copy.md."},
       {"rule": "no superlatives without proof", "result": "pass", "note": "None found; sourced wording only."},
-      {"rule": "advertising law (UK)", "result": "unknown", "note": "MISSING in inputs §5; not checked by instruction."},
-      {"rule": "advertising law (US)", "result": "unknown", "note": "MISSING in inputs §5; not checked by instruction."},
+      {"rule": "advertising law (UK)", "result": "unknown", "note": "not found in inputs §5; not checked by instruction."},
+      {"rule": "advertising law (US)", "result": "unknown", "note": "not found in inputs §5; not checked by instruction."},
       {"rule": "no customer proof (standing)", "result": "unknown", "note": "Only quote is a partner endorsement (P13); user to say whether partner quotes count."},
       {"rule": "no usage allowance claims (standing)", "result": "pass", "note": "P15 with no figure; no weekly allowance."},
       {"rule": "ads never name Figma (standing)", "result": "pass", "note": "Keywords and SEO page only."},
@@ -102,8 +102,8 @@
     "to_create": ["team-demo landing page on claude.com (final URL NEED)", "demo request form", "sales contact step", "live demo", "privacy notice covering demo requests (legal)", "unsubscribe link"]
   },
   "gaps": [
-    "MISSING: US and UK advertising law (inputs §5); R11 and R12 unknown.",
-    "MISSING: unsubscribe mechanism; form-data processing notice; lawful basis (07v-C17, C19).",
+    "Not found: US and UK advertising law (inputs §5); R11 and R12 unknown.",
+    "Not found: unsubscribe mechanism; form-data processing notice; lawful basis (07v-C17, C19).",
     "NEED: decks on the live page or from Anthropic (07v-C2); Netlify (07v-C9).",
     "NEED: sales confirms demo offer, contact step and UK staffing; landing final URL.",
     "NEED: Figma source for each Figma statement on the vs-Figma page (07v-C22).",

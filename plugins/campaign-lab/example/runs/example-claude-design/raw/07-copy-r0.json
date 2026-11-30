@@ -60,7 +60,7 @@
       {"text": "PMs need a visual before a designer is free", "where": "landing sub and problem", "source": "S4 (buyer language, inferred)"},
       {"text": "Privacy Policy link and rights", "where": "consent lines", "source": "S6 (assumption)"}
     ],
-    "needs": ["[NEED: sales confirms demo offer, contact step and UK demo staffing]", "[NEED: final landing URL on claude.com]", "[NEED: legal review of consent and lawful basis (UK GDPR); US privacy and UK/US advertising law MISSING]", "[NEED: source for every Figma statement on the vs-Figma page]", "[NEED: re-check P3, P6, P7, P16, P17 wording on the live page before launch]", "To create: team-demo landing page, form, contact step, live demo"],
+    "needs": ["Not found: [NEED: sales confirms demo offer, contact step and UK demo staffing]", "Not found: [NEED: final landing URL on claude.com]", "Not found: [NEED: legal review of consent and lawful basis (UK GDPR); US privacy and UK/US advertising law not found]", "Not found: [NEED: source for every Figma statement on the vs-Figma page]", "Not found: [NEED: re-check P3, P6, P7, P16, P17 wording on the live page before launch]", "To create: team-demo landing page, form, contact step, live demo"],
     "round": 1,
     "hook_why": {"text": "PMs want on-brand visuals without waiting for a designer, and no competitor ad sells decks from the buyer's own design system; A tests 'built from your design system', B 'on brand from the first version', the strategy's two angles in the same form.", "based_on": ["06-D3", "06-F5", "04-F10", "P6", "P3"]},
     "cta_why": {"text": "A demo request is the MQL event in the approved plan, and the form records role, company size, country and team size so sales can qualify it.", "based_on": ["06-D2", "06-D5"]},
@@ -85,7 +85,7 @@
         {"label": "Headlines (H2-H13 shared; H14 pricing group only)", "main": "Book a team demo\nClaude Design for teams\nIncluded in every Claude plan\nUse your real components\nStart by describing a visual\nComment on any element\nLinks private by default\nExport to PPTX or PDF\nExport to Google Slides\nHand off to Claude Code\nSee Claude Design live\nClaude Design by Anthropic\nClaude Design plans for teams", "second": null},
         {"label": "Descriptions (D2-D4)", "main": "Book a live team demo of Claude Design with Anthropic's sales team.\nExport to PDF, PPTX or Google Slides, or hand off to Claude Code.\nClaude Design comes with every Claude plan, Free included.", "second": null},
         {"label": "Paths", "main": "/claude-design\n/team-demo", "second": null},
-        {"label": "Final URL", "main": "[NEED: team-demo landing page on claude.com]; never claude.ai/design", "second": null}]},
+        {"label": "Final URL", "main": "Not found: [NEED: team-demo landing page on claude.com]; never claude.ai/design", "second": null}]},
       {"id": "linkedin-form", "name": "LinkedIn UK Lead Gen Form ad (shared parts)", "group": "ads", "fields": [
         {"label": "Headline", "main": "Book a team demo of Claude Design", "second": null},
         {"label": "Description", "main": "A live demo of Claude Design for your team, run by Anthropic's sales team.", "second": null},
@@ -126,8 +126,8 @@
   },
   "gaps": [
     "To create: team-demo landing page, form, sales contact step and the live demo; no length, scope or response time in copy.",
-    "[NEED: final landing URL]; [NEED: sales confirms offer and UK demo staffing].",
-    "[NEED: legal review] UK GDPR consent and lawful basis; US privacy and UK/US advertising law MISSING in inputs §5; Figma sources for the vs-Figma page.",
+    "Not found: [NEED: final landing URL]; [NEED: sales confirms offer and UK demo staffing].",
+    "Not found: [NEED: legal review] UK GDPR consent and lawful basis; US privacy and UK/US advertising law not found in inputs §5; Figma sources for the vs-Figma page.",
     "Assumption: privacy URL https://www.anthropic.com/legal/privacy.",
     "'Decks' rests on P7 exports and the earlier verifier's page read, not a brand-file quote; brand auditor could add an output-type proof point.",
     "Banked hook 'From rough idea to working prototype' considered and not used ('prototype' not on the product page)."

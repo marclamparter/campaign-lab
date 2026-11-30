@@ -70,15 +70,15 @@
       {"text": "Broschüre ohne Formular", "where": "landing.after_click", "source": "assumption (checkpoint 2), to confirm on the live page"}
     ],
     "needs": [
-      "[NEED: German version of the linear-units brochure; only EN listed, so copy says Englisch]",
-      "[NEED: German linear-units page URL for final URLs and UTMs]",
-      "[NEED: KUKA confirms the brochure is ungated on the live page (checkpoint 2 assumption)]",
-      "[NEED: analytics tool that reads UTMs and counts new visitors (no GA4)]",
-      "[NEED: German LinkedIn CTA preset labels]",
-      "[NEED: privacy URL and legal review of the consent line; Konradin article label]",
-      "[NEED: article body facts from KUKA; Konradin views per article; image spec]",
-      "[NEED: KUKA's confirmed follow-up text after the consultation form]",
-      "[NEED: image rights for VISUAL 1–3]",
+      "Not found: [NEED: German version of the linear-units brochure; only EN listed, so copy says Englisch]",
+      "Not found: [NEED: German linear-units page URL for final URLs and UTMs]",
+      "Not found: [NEED: KUKA confirms the brochure is ungated on the live page (checkpoint 2 assumption)]",
+      "Not found: [NEED: analytics tool that reads UTMs and counts new visitors (no GA4)]",
+      "Not found: [NEED: German LinkedIn CTA preset labels]",
+      "Not found: [NEED: privacy URL and legal review of the consent line; Konradin article label]",
+      "Not found: [NEED: article body facts from KUKA; Konradin views per article; image spec]",
+      "Not found: [NEED: KUKA's confirmed follow-up text after the consultation form]",
+      "Not found: [NEED: image rights for VISUAL 1–3]",
       "to create: hero and benefit copy on the existing German linear-units page"
     ],
     "round": 1,
@@ -145,10 +145,10 @@
     }
   },
   "gaps": [
-    "[NEED: German brochure version; German linear-units URL; brochure ungated confirmed on the live page]",
-    "[NEED: analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
-    "[NEED: privacy URL and legal review of consent; article label; article body facts; Konradin views and image spec; photo rights]",
-    "[NEED: KUKA follow-up text after the consultation form]",
+    "Not found: [NEED: German brochure version; German linear-units URL; brochure ungated confirmed on the live page]",
+    "Not found: [NEED: analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
+    "Not found: [NEED: privacy URL and legal review of consent; article label; article body facts; Konradin views and image spec; photo rights]",
+    "Not found: [NEED: KUKA follow-up text after the consultation form]",
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "Strategist items from 07-verify (06 channel_why trade-media readership; LinkedIn job-title targeting) are outside the copy",
     "Idea bank empty (first KUKA run); no banked hooks considered"

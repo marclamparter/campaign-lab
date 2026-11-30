@@ -102,7 +102,7 @@
      "text": "The demo offer, sales contact step and UK staffing are to create and not confirmed by sales.",
      "label": "assumption",
      "evidence": [
-       {"source": "S13", "quote": "[NEED: sales confirms demo offer, contact step and UK demo staffing]", "quote_by": "none", "snippet_unverified": false}
+       {"source": "S13", "quote": "Not found: [NEED: sales confirms demo offer, contact step and UK demo staffing]", "quote_by": "none", "snippet_unverified": false}
      ],
      "upstream": ["06-D5"],
      "section": "Claim trace"},

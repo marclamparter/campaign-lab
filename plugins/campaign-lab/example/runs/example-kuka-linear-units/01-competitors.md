@@ -59,7 +59,7 @@ Observed: FMI says KUKA, ABB, FANUC and Yaskawa Motoman are "robot suppliers tha
 
 ## Method check
 
-Overview source: Future Market Insights, "Industrial Robot Linear Track Systems Market, Key Players", updated 2026-09-25, https://www.futuremarketinsights.com/reports/industrial-robot-linear-track-systems-market/companies [S4]. It covers one of four segments. For grippers, a second source: MarketsandMarkets "Robot End Effector Companies", March 2023 [S5]. No independent overview found for positioners or dress packs (`MISSING`).
+Overview source: Future Market Insights, "Industrial Robot Linear Track Systems Market, Key Players", updated 2026-09-25, https://www.futuremarketinsights.com/reports/industrial-robot-linear-track-systems-market/companies [S4]. It covers one of four segments. For grippers, a second source: MarketsandMarkets "Robot End Effector Companies", March 2023 [S5]. No independent overview found for positioners or dress packs (`not found`).
 
 | Name | Decision | Reason |
 |---|---|---|
@@ -120,11 +120,11 @@ None: first KUKA run, no baseline.
 ## Gaps (missing data)
 
 - From public YouTube data. Connect YouTube Data API v3 for more depth.
-- MISSING: ad evidence (step 3).
-- MISSING: independent overview for positioners and dress packs; FMI covers tracks only.
-- MISSING: DACH presence for ABB, Rollon, igus (HQ inferred), Tsubaki Kabelschlepp.
+- Not found: ad evidence (step 3).
+- Not found: independent overview for positioners and dress packs; FMI covers tracks only.
+- Not found: DACH presence for ABB, Rollon, igus (HQ inferred), Tsubaki Kabelschlepp.
 - Blocked or failed fetches: computer-automation.de, industrial-production.de, automate.org (403); ABB product pages (timeout); Zimmer (403); Cloos, Rollon and Schunk pages (404/410). Facts from them are search snippets, labelled unverified.
-- MISSING: KUKA safety and cell components and grippers sub-pages; kuka.com pages show only positioners, linear units, energy supply and a mention of end effectors.
+- Not found: KUKA safety and cell components and grippers sub-pages; kuka.com pages show only positioners, linear units, energy supply and a mention of end effectors.
 - Hugging Face and GitHub not checked for non-Schunk competitors.
 - No prompt injection seen.
 

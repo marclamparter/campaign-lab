@@ -5,7 +5,7 @@ The business inputs every Campaign Lab run for this company starts from. The str
 - **Every value is an assumption until the company confirms it.** When a value is confirmed, change its status to `confirmed — <who/where>, <date>` and keep the old value in the change log.
 - **Who edits what:** no agent edits this file. The business inputs (profile, sections 1–5, 8 and 9) change only with the user's approval, at a checkpoint or at setup. Sections 6 and 7 are filled by the `/campaign-lab` coordinator after wave 1, by merging the brand auditor's `05-brand.json` and the market researcher's `04-market.json` with `scripts/merge_inputs.py`.
 - **Confirmed rows are never overwritten.** A table row that contains the word `confirmed` (e.g. in its status) is left exactly as it is by the merge; only the user changes it.
-- **Deal values:** Campaign Lab measures up to the MQL. Deal value and gross margin go in section 9. The break-even view uses them even as assumptions (labelled so); pipeline value and ROI are shown only once the company confirms them. Until a value is given it stays `MISSING`.
+- **Deal values:** Campaign Lab measures up to the MQL. Deal value and gross margin go in section 9. The break-even view uses them even as assumptions (labelled so); pipeline value and ROI are shown only once the company confirms them. Until a value is given it stays `not found`.
 
 Last updated: 2026-11-28 (merge from runs/example-claude-design)
 
@@ -39,7 +39,7 @@ Open questions for the company: which company sizes and industries count, whethe
 
 | Value | Status | Source |
 |---|---|---|
-| €300–450 per MQL (first test; pays off only if demos convert to deals larger than a 2–5 seat Team plan, ~$480–1,500/yr; deal value MISSING) | assumption — proposed by the strategist, approved by the user at checkpoint 2, 2026-11-28 (run2) | runs/example-claude-design/06-strategy.json |
+| €300–450 per MQL (first test; pays off only if demos convert to deals larger than a 2–5 seat Team plan, ~$480–1,500/yr; deal value: connect HubSpot for your deal values) | assumption — proposed by the strategist, approved by the user at checkpoint 2, 2026-11-28 (run2) | runs/example-claude-design/06-strategy.json |
 
 This range is the **ceiling** in playbook §6. A channel whose expected cost per MQL (P50) is above the high end is not recommended.
 
@@ -47,7 +47,7 @@ This range is the **ceiling** in playbook §6. A channel whose expected cost per
 
 | Value | Status | Source |
 |---|---|---|
-| MISSING per test campaign, MISSING weeks | assumption — confirm with the company | Replace with the budget the company approves. The media planner checks it against the floor in playbook §6 (about 30 conversions). |
+| not found per test campaign, not found weeks | assumption — confirm with the company | Replace with the budget the company approves. The media planner checks it against the floor in playbook §6 (about 30 conversions). |
 
 ## 4. Product focus
 
@@ -62,8 +62,8 @@ This range is the **ceiling** in playbook §6. A channel whose expected cost per
 | Markets: US first, then UK | given by the user at Setup, 2026-11-28 | Setup (runs/example-claude-design) |
 | Main copy language: English | assumption — approved by the user at checkpoint 1, 2026-11-28 | 05-brand.json (observed), 04-market.json |
 | Second market language: none | assumption — approved by the user at checkpoint 1, 2026-11-28 | 05-brand.json (no second language observed) |
-| Data protection: GDPR for EU and UK leads; US: MISSING | assumption — approved by the user at checkpoint 1, 2026-11-28 | checkpoint 1 |
-| Advertising law: MISSING (e.g. the FTC Act in the US, the CAP Code in the UK) | assumption — confirm with the company | |
+| Data protection: GDPR for EU and UK leads; US: not found | assumption — approved by the user at checkpoint 1, 2026-11-28 | checkpoint 1 |
+| Advertising law: not found (e.g. the FTC Act in the US, the CAP Code in the UK) | assumption — confirm with the company | |
 
 ## 6. Existing offers and lead magnets
 
@@ -97,10 +97,10 @@ From the **market researcher** (step 4, `04-market.json` → `data.cost_per_mql`
 
 | Channel | Cost per MQL (low–high) | Cost per lead (low–high) | Lead-to-MQL rate used | Region | Derived or reported | Source | Date |
 |---|---|---|---|---|---|---|---|
-| Google Ads | €80–150 | MISSING | MISSING | EU | reported | https://searchlab.nl/en/compare/google-ads-vs-linkedin-ads (earlier internal run (04-market.json) S3) | 2026-03-17 |
-| LinkedIn Ads | €120–180 | MISSING | MISSING | EU | reported | https://searchlab.nl/en/compare/google-ads-vs-linkedin-ads (earlier internal run (04-market.json) S3) | 2026-03-17 |
-| Google Ads | $80–300 | MISSING | MISSING | US | reported | https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas (runs/example-claude-design/04-market.json S8) | undated |
-| LinkedIn Ads | $250–1,500 | MISSING | MISSING | US | reported | https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas (runs/example-claude-design/04-market.json S8) | undated |
+| Google Ads | €80–150 | not found | not found | EU | reported | https://searchlab.nl/en/compare/google-ads-vs-linkedin-ads (earlier internal run (04-market.json) S3) | 2026-03-17 |
+| LinkedIn Ads | €120–180 | not found | not found | EU | reported | https://searchlab.nl/en/compare/google-ads-vs-linkedin-ads (earlier internal run (04-market.json) S3) | 2026-03-17 |
+| Google Ads | $80–300 | not found | not found | US | reported | https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas (runs/example-claude-design/04-market.json S8) | undated |
+| LinkedIn Ads | $250–1,500 | could not be read | could not be read | US | reported | https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas (runs/example-claude-design/04-market.json S8) | undated |
 | Google Ads | $500–972 | $180–350 | 36%–36% | US | derived | https://www.growthspreeofficial.com/blogs/saas-google-ads-benchmarks-2026-cpc-cpl-ctr-conversion-rate-by-vertical (runs/example-claude-design/04-market.json S9) | 2026-04-01 |
 | LinkedIn Ads | $508–911 | $193–346 | 38%–38% | US | derived | https://www.saashero.net/strategy/2026-linkedin-ads-cpa-benchmarks/ (runs/example-claude-design/04-market.json S10) | 2026-11-13 |
 
@@ -112,7 +112,7 @@ Used by the strategist, media planner and simulator when the run's mode is `orga
 |---|---|---|---|
 | Hourly rate (fully loaded internal cost per hour of marketing work) | €60 | given by the user at checkpoint 2, 2026-11-28 | checkpoint 2 |
 | Hours available per week for organic work (writing, posting, replies, SEO) | 10 | given by the user at checkpoint 2, 2026-11-28 | checkpoint 2 |
-| Tools and production per month (SEO tool, scheduling, design, video) | MISSING | assumption — confirm with the company | |
+| Tools and production per month (SEO tool, scheduling, design, video) | not found | assumption — confirm with the company | |
 
 Who can post (roles only, no names):
 
@@ -124,12 +124,12 @@ Who can post (roles only, no names):
 
 ## 9. Deal economics (break-even view)
 
-Used by the simulator's **break-even view** (playbook §6, Ceiling item 6): how many closed deals pay back the campaign cost, and the deal value at which one deal pays it back. Gross profit, not revenue; no win rate, no timing. The view runs on these values even while they are assumptions, and labels them so. **A missing value stays `MISSING`: the view then shows the formula, never a guessed number.** Pipeline value and ROI stay off until the deal value is confirmed (and need win and funnel rates too).
+Used by the simulator's **break-even view** (playbook §6, Ceiling item 6): how many closed deals pay back the campaign cost, and the deal value at which one deal pays it back. Gross profit, not revenue; no win rate, no timing. The view runs on these values even while they are assumptions, and labels them so. **A missing value stays `: connect HubSpot for your deal values`: the view then shows the formula, never a guessed number.** Pipeline value and ROI stay off until the deal value is confirmed (and need win and funnel rates too).
 
 | Input | Value | Status | Source |
 |---|---|---|---|
-| Average deal value (one closed deal, main currency) | MISSING | assumption — confirm with the company |  |
-| Gross margin on a deal (share of deal value) | MISSING | assumption — confirm with the company |  |
+| Average deal value (one closed deal, main currency) | not found | assumption — confirm with the company |  |
+| Gross margin on a deal (share of deal value) | not found | assumption — confirm with the company |  |
 
 ## Change log
 
@@ -141,10 +141,10 @@ Used by the simulator's **break-even view** (playbook §6, Ceiling item 6): how 
 | 2026-11-28 | 6 | Merged earlier internal run (05-brand.json): 2 added | coordinator (merge_inputs.py) |
 | 2026-11-28 | 7 | Merged earlier internal run (04-market.json): 4 added | coordinator (merge_inputs.py) |
 | 2026-11-28 | Profile, Products, 5 | Checkpoint 1: industry, GitHub channel, Claude Design description and segments, markets US then UK/EU, English, no second language, GDPR. Old values: public data only / none | coordinator, user approval at checkpoint 1 |
-| 2026-11-28 | 1, 2, 8 | Checkpoint 2: 2-seat team counts as MQL; target €100–200 per MQL (was MISSING); hourly rate €60, 10 h/week, marketing team posts on company page and blog (were MISSING/unknown) | coordinator, user at checkpoint 2 |
+| 2026-11-28 | 1, 2, 8 | Checkpoint 2: 2-seat team counts as MQL; target €100–200 per MQL (was not found); hourly rate €60, 10 h/week, marketing team posts on company page and blog (were not found/unknown) | coordinator, user at checkpoint 2 |
 | 2026-11-28 | 1, 8 | Checkpoint 2: 2–5 seat teams count as MQL; sales team runs demos; marketing team does the paid-campaign hours (separate from the 10 organic h/week) | coordinator, user at checkpoint 2 |
 | 2026-11-28 | 5 | Setup (run2): markets "US first, then UK" (old value: "US first, then UK and EU", assumption) | coordinator, user at Setup |
-| 2026-11-28 | 2, 4 | Checkpoint 1 (run2): target cost per MQL set to "research decides" (old value: €100–200, assumption from run 1); product focus Claude Design (old value: MISSING) | coordinator, user at checkpoint 1 |
+| 2026-11-28 | 2, 4 | Checkpoint 1 (run2): target cost per MQL set to "research decides" (old value: €100–200, assumption from run 1); product focus Claude Design (old value: not found) | coordinator, user at checkpoint 1 |
 | 2026-11-28 | 2, 8 | Checkpoint 2 (run2): target €300–450 per MQL (old: research decides); personal profiles: no (old: unknown); assumption: sales can handle the demo volume | coordinator, user at checkpoint 2 |
 | 2026-11-28 | 6 | Merged runs/example-claude-design/05-brand.json: 17 added | coordinator (merge_inputs.py) |
 | 2026-11-28 | 7 | Merged runs/example-claude-design/04-market.json: 2 added, 2 updated | coordinator (merge_inputs.py) |

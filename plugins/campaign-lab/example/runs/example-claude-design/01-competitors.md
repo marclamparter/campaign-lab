@@ -94,14 +94,14 @@ GitHub pages read 2026-11-28. Hugging Face not searched (cap).
 | Bolt | github.com/stackblitz, about 4k followers, 52 repos | bolt.new 16.6k stars, last update not shown [S23] |
 | Anthropic (for comparison) | github.com/anthropics, 102k followers, 118 repos | claude-code 157k stars (brand file P12) [S26] |
 
-Hugging Face: none found for any competitor because not searched; recorded as MISSING.
+Hugging Face: none found for any competitor because not searched; recorded as not found.
 
 ## Gaps and openings
 
 Observations only; the strategist decides.
 
 1. **Few competitor LinkedIn ads carry an offer.** 81% (Figma) and 85% (Canva) of their LinkedIn ads have no offer; Figma's trial offers are 1%, Canva lists no demo or trial category, and Vercel's demo ads are 3% [S13, S14, S15]. Tracker snapshot is undated, so this is a proxy.
-2. **Google search around design is crowded and long-lived.** Canva has 109 search ads (longest 51 months), Figma 43 (longest 18 months) [S14, S13]. Ad text was not shown, so which terms they bid on is MISSING.
+2. **Google search around design is crowded and long-lived.** Canva has 109 search ads (longest 51 months), Figma 43 (longest 18 months) [S14, S13]. Ad text was not shown, so which terms they bid on is not found.
 3. **Brand governance is contested, not open.** Adobe offers Brand Check and Extract Brand (beta) [S8]; Canva lists "brand intelligence" in AI 2.0 (snippet) [S9]. Claude Design's admin-lock claim (brand file P6) is not unique.
 4. **Developer community favours Anthropic.** Anthropic's org has 102k followers against 1.1k to 32k for competitors [S26 vs S17 to S23]; Stitch's skills repo (13.8k stars) is the closest rival asset [S20]. Inferred: a developer or "design-to-code" angle is a place Anthropic has reach.
 5. **Enterprise caution.** The analyst quote "larger enterprises will likely give pause" [S1] and Adobe's "Brand Check" [S8] suggest admin and governance proof matters for larger buyers. Inferred.
@@ -128,13 +128,13 @@ Changed:
 
 ## Gaps (missing data)
 
-- MISSING: LinkedIn organic post cadence, X and YouTube activity for every competitor. The Chrome session opened a signed-in LinkedIn page that redirected to Anthropic's own Claude page, not Figma; nothing from it is used (no personal data recorded). Manual links: linkedin.com/company/figma, linkedin.com/company/canva, linkedin.com/company/lovable-dev (handles unverified).
-- MISSING: Reddit could not be read (blocked for agents). Links for a manual read: reddit.com/r/ClaudeAI, reddit.com/r/FigmaDesign, reddit.com/r/lovable (names unverified).
+- Could not be read: LinkedIn organic post cadence, X and YouTube activity for every competitor. The Chrome session opened a signed-in LinkedIn page that redirected to Anthropic's own Claude page, not Figma; nothing from it is used (no personal data recorded). Manual links: linkedin.com/company/figma, linkedin.com/company/canva, linkedin.com/company/lovable-dev (handles unverified).
+- Could not be read: Reddit could not be read (blocked for agents). Links for a manual read: reddit.com/r/ClaudeAI, reddit.com/r/FigmaDesign, reddit.com/r/lovable (names unverified).
 - From public ad library data. Connect Meta Ad Library API for more depth.
-- MISSING: Adobe, Lovable, Stitch, v0 and Bolt paid data (v0 only at Vercel level); earned for v0 and Bolt.
+- Not found: Adobe, Lovable, Stitch, v0 and Bolt paid data (v0 only at Vercel level); earned for v0 and Bolt.
 - From public developer community data. Connect GitHub REST API for more depth.
-- MISSING: independent market ranking or share list for AI design tools; TechTarget is analyst-quoted trade media, not a ranking. Fast Company "design enters its frenemies era" returned 403 and is cited from snippet only [S25].
-- MISSING: Canva newsroom (403), canva.com/ai and lovable.dev not readable; Canva claims from search snippets [S9].
+- Could not be read: independent market ranking or share list for AI design tools; TechTarget is analyst-quoted trade media, not a ranking. Fast Company "design enters its frenemies era" returned 403 and is cited from snippet only [S25].
+- Could not be read: Canva newsroom (403), canva.com/ai and lovable.dev not readable; Canva claims from search snippets [S9].
 - Possible prompt injection: none seen.
 - Time: no time limit hit; caps used: 9 searches, about 24 fetches, 3 browser calls.
 

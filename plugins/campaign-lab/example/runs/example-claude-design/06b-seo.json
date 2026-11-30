@@ -14,7 +14,7 @@
   "inputs": ["02-content", "04-market", "06-strategy"],
   "connections": [{"source": "Search Console, GA4, Ahrefs", "status": "not connected: public research only"}],
   "summary": [
-    "12 target keywords, intent-tagged, for pricing, usage-limits, vs-Figma, pitch-deck and paid demo landing pages; demand MISSING for all, difficulty inferred.",
+    "12 target keywords, intent-tagged, for pricing, usage-limits, vs-Figma, pitch-deck and paid demo landing pages; demand not found for all, difficulty inferred.",
     "Titles 41-51 and metas 123-145 characters; claims only from brand proof IDs; no price in titles; Figma only in the vs-Figma page; no second language.",
     "6 backlink targets, US first then UK: Mind the Product, Product School, Zapier, Product Hunt, Design Week, Creative Bloq; both product sites reject promotional articles.",
     "Sponsored articles dropped from the organic side: rejected in strategy, bought placements are not earned links, no line in the paid budget.",
@@ -41,18 +41,18 @@
   "data": {
     "reused": ["06b-seo.json of earlier internal run: keywords pricing, usage limit, team plan, for teams, vs Figma, Claude Design; landing and vs-Figma titles and metas; no-price rule", "dropped: design-system article, alternatives, weekly-allowance claim, Smashing, UX Design Weekly, DesignRush, LogRocket, UXPilot"],
     "keywords": [
-      {"keyword": "Claude Design pricing", "intent": "price", "page": "pricing", "demand": "MISSING", "source": "S6"},
-      {"keyword": "Claude Design team plan", "intent": "price", "page": "pricing", "demand": "MISSING", "source": "S6"},
-      {"keyword": "is Claude Design free", "intent": "price", "page": "pricing", "demand": "MISSING", "source": "S18"},
-      {"keyword": "Claude Design usage limit", "intent": "informational", "page": "usage-limits", "demand": "MISSING", "source": "S6"},
-      {"keyword": "Claude Design weekly limit", "intent": "informational", "page": "usage-limits", "demand": "MISSING", "source": "S6"},
-      {"keyword": "Claude Design vs Figma", "intent": "solution", "page": "vs-figma", "demand": "MISSING", "source": "S1"},
-      {"keyword": "Claude Design vs Figma Make", "intent": "solution", "page": "vs-figma", "demand": "MISSING", "source": "S2"},
-      {"keyword": "AI pitch deck generator", "intent": "solution", "page": "pitch-decks", "demand": "MISSING", "source": "S4"},
-      {"keyword": "AI presentation maker for product managers", "intent": "solution", "page": "pitch-decks", "demand": "MISSING", "source": "S5"},
-      {"keyword": "on-brand AI presentation", "intent": "solution", "page": "pitch-decks", "demand": "MISSING", "source": "S19"},
-      {"keyword": "Claude Design", "intent": "product", "page": "product page (existing)", "demand": "MISSING", "source": "S7"},
-      {"keyword": "Claude Design for teams", "intent": "product", "page": "landing (paid) and product page", "demand": "MISSING", "source": "S7"}
+      {"keyword": "Claude Design pricing", "intent": "price", "page": "pricing", "demand": "not found", "source": "S6"},
+      {"keyword": "Claude Design team plan", "intent": "price", "page": "pricing", "demand": "not found", "source": "S6"},
+      {"keyword": "is Claude Design free", "intent": "price", "page": "pricing", "demand": "not found", "source": "S18"},
+      {"keyword": "Claude Design usage limit", "intent": "informational", "page": "usage-limits", "demand": "not found", "source": "S6"},
+      {"keyword": "Claude Design weekly limit", "intent": "informational", "page": "usage-limits", "demand": "not found", "source": "S6"},
+      {"keyword": "Claude Design vs Figma", "intent": "solution", "page": "vs-figma", "demand": "not found", "source": "S1"},
+      {"keyword": "Claude Design vs Figma Make", "intent": "solution", "page": "vs-figma", "demand": "not found", "source": "S2"},
+      {"keyword": "AI pitch deck generator", "intent": "solution", "page": "pitch-decks", "demand": "not found", "source": "S4"},
+      {"keyword": "AI presentation maker for product managers", "intent": "solution", "page": "pitch-decks", "demand": "not found", "source": "S5"},
+      {"keyword": "on-brand AI presentation", "intent": "solution", "page": "pitch-decks", "demand": "not found", "source": "S19"},
+      {"keyword": "Claude Design", "intent": "product", "page": "product page (existing)", "demand": "not found", "source": "S7"},
+      {"keyword": "Claude Design for teams", "intent": "product", "page": "landing (paid) and product page", "demand": "not found", "source": "S7"}
     ],
     "page_titles": [
       {"page": "pricing", "main": "Claude Design pricing: plans and what's included", "second": null, "chars": 48},
@@ -80,12 +80,12 @@
   },
   "gaps": [
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
-    "MISSING: URLs and slugs of the five pages; whether existing claude.com pages already rank for product and pricing terms.",
-    "MISSING: usage-limit figures; the help-center usage and pricing article returned 404.",
+    "Not found: URLs and slugs of the five pages; whether existing claude.com pages already rank for product and pricing terms.",
+    "Could not be read: usage-limit figures; the help-center usage and pricing article returned 404.",
     "From public benchmark data. Connect HubSpot API for more depth.",
-    "[NEED: legal] review of the vs-Figma page and the demo form.",
-    "[NEED: decision] practitioner author role for Mind the Product and Product School (no personal profiles in the plan).",
-    "MISSING: SERPs of the target terms were not opened; search result lists only."
+    "Not found: [NEED: legal] review of the vs-Figma page and the demo form.",
+    "Not found: [NEED: decision] practitioner author role for Mind the Product and Product School (no personal profiles in the plan).",
+    "Not found: SERPs of the target terms were not opened; search result lists only."
   ],
   "sources": [
     {"id": "S1", "title": "UXPin: Claude Design vs Figma vs UXPin", "url": "https://www.uxpin.com/studio/ai/claude-design-vs-figma-vs-uxpin/", "published": "2026-04-28", "accessed": "2026-11-28"},

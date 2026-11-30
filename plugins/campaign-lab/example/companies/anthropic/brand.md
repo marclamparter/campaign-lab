@@ -122,12 +122,12 @@ Observed: designers; designers and developers (partner quotes) [S4]; founders, p
 
 ## Gaps
 
-- MISSING: YouTube activity (page gave no text), Reddit (blocked), Instagram and Threads.
-- MISSING: this run's competitor list was not ready; the line uses the earlier run's list (2026-11-28). Re-check when `runs/example-claude-design/01-competitors.json` exists.
-- MISSING: Claude Design adoption numbers, extra-usage price, and plan limits in numbers.
-- MISSING: dates for partner quotes (P13, P14) and a current customer outcome; the only outcome is April 2026.
-- MISSING: admin lock of a design system (P19) not re-read; the admin guide article was not opened.
-- MISSING: LinkedIn and X posting rhythm over 90 days (only the newest posts were visible).
+- Could not be read: YouTube activity (page gave no text), Reddit (blocked), Instagram and Threads.
+- Could not be read: this run's competitor list was not ready; the line uses the earlier run's list (2026-11-28). Re-check when `runs/example-claude-design/01-competitors.json` exists.
+- Not found: Claude Design adoption numbers, extra-usage price, and plan limits in numbers.
+- Not found: dates for partner quotes (P13, P14) and a current customer outcome; the only outcome is April 2026.
+- Could not be read: admin lock of a design system (P19) not re-read; the admin guide article was not opened.
+- Not found: LinkedIn and X posting rhythm over 90 days (only the newest posts were visible).
 - Pages show many fast-moving dates; every proof point needs a re-check before copy.
 
 ## Sources

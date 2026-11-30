@@ -106,7 +106,7 @@
     "changes": ["First KUKA audit."],
     "inconsistencies": ["Employees: About 14,500 vs more than 15,000 on one page."]
   },
-  "gaps": ["From public YouTube data. Connect YouTube Data API v3 for more depth.", "MISSING: periphery case studies, prices, availability", "MISSING: newsroom list"],
+  "gaps": ["From public YouTube data. Connect YouTube Data API v3 for more depth.", "Not found: periphery case studies, prices, availability", "Not found: newsroom list"],
   "sources": [
     {"id": "S1", "title": "KUKA en-de home", "url": "https://www.kuka.com/en-de", "published": "undated", "accessed": "2026-11-29"},
     {"id": "S2", "title": "About KUKA", "url": "https://www.kuka.com/en-de/company/about-kuka", "published": "undated", "accessed": "2026-11-29"},

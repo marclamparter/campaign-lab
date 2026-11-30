@@ -21,7 +21,7 @@
  "summary": [
   "Option C: €22,500 paid (Google US 59 days, LinkedIn UK 39 days gated) + 12-month organic; paid €165/341/804 per MQL, 12/65/135 MQLs.",
   "Paid passes the €300–450 ceiling at P50 (65% of runs under €450); organic judged on visits, indexing and rankings (2 MQLs at P50 in 12 months).",
-  "Pays off only if demos convert to deals larger than a small Team plan; deal value MISSING."
+  "Pays off only if demos convert to deals larger than a small Team plan; deal value: connect HubSpot for your deal values."
  ],
  "key_findings": [
   {
@@ -56,7 +56,7 @@
   },
   {
    "id": "10-F7",
-   "text": "Break-even: deal value and gross margin MISSING; C's campaign cost (total basis) €51,111 P50 / €55,452 P90. With the Team plan at ~$480–1,500 a year, the ceiling pays off only if demos convert to larger deals.",
+   "text": "Break-even: deal value and gross margin: connect HubSpot for your deal values; C's campaign cost (total basis) €51,111 P50 / €55,452 P90. With the Team plan at ~$480–1,500 a year, the ceiling pays off only if demos convert to larger deals.",
    "label": "assumption"
   }
  ],
@@ -134,10 +134,10 @@
     "p50": 51111,
     "p90": 55452
    },
-   "deal_value": "MISSING",
-   "gross_margin": "MISSING",
-   "deals_to_break_even": "MISSING",
-   "deal_value_for_one_deal": "MISSING",
+   "deal_value": "not found",
+   "gross_margin": "not found",
+   "deals_to_break_even": "not found",
+   "deal_value_for_one_deal": "not found",
    "source": "companies/anthropic/inputs.md §9"
   },
   "top_sensitivities": [

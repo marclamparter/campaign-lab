@@ -135,11 +135,11 @@
     ]
   },
   "gaps": [
-    "MISSING: YouTube activity (no readable text) and Reddit (blocked); Instagram and Threads not checked",
-    "MISSING: this run's 01-competitors.json was not ready; competitor line uses the earlier run's list (2026-11-28)",
-    "MISSING: Claude Design adoption numbers, extra-usage price, dated current customer proof",
-    "MISSING: admin lock of a design system not re-read (P19)",
-    "MISSING: 90-day posting rhythm on X and LinkedIn (only newest posts visible)"
+    "Could not be read: YouTube activity (no readable text) and Reddit (blocked); Instagram and Threads not checked",
+    "Could not be read: this run's 01-competitors.json was not ready; competitor line uses the earlier run's list (2026-11-28)",
+    "Not found: Claude Design adoption numbers, extra-usage price, dated current customer proof",
+    "Could not be read: admin lock of a design system not re-read (P19)",
+    "Not found: 90-day posting rhythm on X and LinkedIn (only newest posts visible)"
   ],
   "sources": [
     {"id": "S1", "title": "Anthropic home", "url": "https://www.anthropic.com/", "published": "undated", "accessed": "2026-11-28"},

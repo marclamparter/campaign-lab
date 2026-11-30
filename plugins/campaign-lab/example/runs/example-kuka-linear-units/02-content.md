@@ -112,8 +112,8 @@ No earlier 02-content.json in runs/ was found. This run is the baseline (2026-11
 ## Gaps
 
 - From public YouTube data. Connect YouTube Data API v3 for more depth.
-- MISSING: owned newsrooms for KUKA (press list renders client-side, 0 results), Güdel, Schmalz, Zimmer (404 or 403), Yaskawa, ABB (timeout). Guessed URLs were wasted fetches.
-- MISSING: dated trade-media coverage in DACH outlets for most competitors; search results lacked dates. No `teardown.mjs hero` or `adoption` run: sitemap-growth for kuka.com returned no history, and star history needs a token.
+- Could not be read: owned newsrooms for KUKA (press list renders client-side, 0 results), Güdel, Schmalz, Zimmer (404 or 403), Yaskawa, ABB (timeout). Guessed URLs were wasted fetches.
+- Could not be read: dated trade-media coverage in DACH outlets for most competitors; search results lacked dates. No `teardown.mjs hero` or `adoption` run: sitemap-growth for kuka.com returned no history, and star history needs a token.
 - From public social data. Connect LinkedIn Community Management API for more depth.
 - Several facts are search snippets (S8, S9, S17 to S20). No prompt-injection text seen.
 - Gap-fill pass (8 searches, 6 fetches; 4 ABB fetches timed out): ABB, Yaskawa scored from search-result dates only; GitHub checked for Schmalz only, other rivals' orgs not checked (Bash blocked for API calls).

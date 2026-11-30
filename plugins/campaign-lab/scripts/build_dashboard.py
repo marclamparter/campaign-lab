@@ -1100,11 +1100,11 @@ def breakeven_line(r, chosen, cur):
     r["breakeven_status"] = (db or {}).get("status") or "missing"
     if not db:
         missing(r, "breakeven", "no break-even view in this run's simulation (added 2026-11-21); "
-                                "deal value and gross margin MISSING. Formula: " + BREAKEVEN_FORMULA)
+                                "Connect HubSpot for your deal values (deal value and gross margin). Formula: " + BREAKEVEN_FORMULA)
         return
-    if db.get("status") == "missing" or db.get("deals_to_break_even") == "MISSING":
+    if db.get("status") == "missing" or db.get("deals_to_break_even") in ("MISSING", "not found"):
         names = ", ".join(INPUT_NAMES.get(k, k) for k in db.get("missing_inputs") or []) or "inputs"
-        missing(r, "breakeven", "MISSING %s (inputs file §9). Formula: %s" % (names, BREAKEVEN_FORMULA))
+        missing(r, "breakeven", "Connect HubSpot for your deal values (%s, inputs file §9). Formula: %s" % (names, BREAKEVEN_FORMULA))
         return
     n, v = db["deals_to_break_even"], db["deal_value_for_one_deal"]
     cost = (db.get("campaign_cost") or {}).get("p50")
@@ -1588,7 +1588,7 @@ def plain_line(t, sim_options):
 
 
 # A line about the lab's own files or gaps, not a suggestion for the campaign (Suggest never shows one).
-INTERNAL_NOTE = re.compile(r"\.json\b|\braw/|\bMISSING\b|\bnot produced\b|\bfile\b|\bscript\b|\bgap\b", re.I)
+INTERNAL_NOTE = re.compile(r"\.json\b|\braw/|\bMISSING\b|\bNot found:|\bCould not be read:|\bnot produced\b|\bfile\b|\bscript\b|\bgap\b", re.I)
 STALE = re.compile(r"\bpending\b|\bnot ready\b|\boption not found\b|\bstep not ready\b", re.I)
 
 
@@ -2424,7 +2424,7 @@ FAQ_MAX = 6
 # blocked platforms are recorded as not measured).
 NOT_MEASURED_RE = re.compile(r"block|\b40[34]\b|\b429\b|not reachable|consent redirect|js shell|not measured|"
                              r"not checked", re.I)
-GAP_RE = re.compile(r"^\s*(MISSING:|\[NEED\b)", re.I)
+GAP_RE = re.compile(r"^\s*(MISSING:|\[NEED\b|From public .* data\. Connect|Connect \S+ for your|Could not be read:|Not found:)", re.I)
 NEED_OWNER_RE = re.compile(r"^\s*\[NEED:\s*([^:\]]+?)\s*(?::|\]\s*\S)")
 # Step prefixes as in output-format.md (IDs).
 STEP_PREFIX = {"07-verify": "07v", "08-media-plan": "08m", "08-simulation": "08s"}
@@ -2586,6 +2586,18 @@ def worded(b, line):
         p = p if os.path.exists(p) else os.path.join(ROOT, DATA_SOURCES)
         b._wording = wording.parse(b.read_text(p) or "") if os.path.exists(p) else []
     return wording.phrase(line, b._wording)
+
+
+def scrub(b, value):
+    """Every string value (never a key) worded by W1/W2, through worded()'s rows."""
+    if isinstance(value, dict):
+        return {k: scrub(b, v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [scrub(b, v) for v in value]
+    if isinstance(value, str) and re.search(r"\bMISSING\b|\bunread\b|\bnot measured\b", value, re.I):
+        worded(b, "")  # loads the rows
+        return wording.reword(value, b._wording)
+    return value
 
 
 def read_data_sources(b):
@@ -2832,7 +2844,7 @@ def build_faq(b, st, docs, rec, front, sim_meta, sim_options):
 
     if not gaps:
         if docs and any(d for d in docs.values()):
-            add(q, "No MISSING or NEED gaps recorded in this run's step files.",
+            add(q, "No gaps recorded in this run's step files.",
                 ["%s.json gaps" % k for k in STEP_FILES])
     for row, hits in groups:
         add(q, "%s: %d gap%s (%s), e.g. “%s”. Would close it: %s (%s)."
@@ -3178,6 +3190,8 @@ def build(run_dir, out_dir=None, preview=False):
         "issues": [dict(level="error", **e) for e in b.errors] +
                   [dict(level="warning", **w) for w in b.warnings]}]
 
+    # W1/W2: every text the page shows is worded by scripts/wording.py (never MISSING, unread or not measured).
+    datasets = {name: scrub(b, value) for name, value in datasets.items()}
     # No key may reach a dashboard file: stop before anything is written (the value is never printed).
     leaks = key_leaks(json.dumps(datasets, ensure_ascii=False) + "".join(reports.values()))
     if leaks:

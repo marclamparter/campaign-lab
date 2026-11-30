@@ -218,7 +218,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -308,12 +308,35 @@ class PreviewAgentsWording(unittest.TestCase):
         rows = wording.load_rows(PLUGIN)
         files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True) if p.endswith((".json", ".md"))]
         self.assertGreater(len(files), 100)
-        pages = [os.path.join(PLUGIN, "dashboard", d, f) for d, f in (("v7-publish", "index.html"), ("v7-publish", "v7.js"),
-                 ("v7-publish", "v4.js"), ("v7-publish", "app.js"), ("v7-publish", "markdown.js"), ("template", "index.html"))]
+        pages = [os.path.join(PLUGIN, "dashboard", d, "index.html") for d in ("v7-publish", "template")]  # rendered text: test_text_collisions
         for p in files + pages:
             raw = open(p, encoding="utf-8").read()
             self.assertNotRegex(raw, r"(?i)\bunread\b|\bnot measured\b", p)
             self.assertEqual(wording.reword_file(p, rows), raw, "%s: run scripts/wording.py on it" % os.path.relpath(p, PLUGIN))
+
+    def test_W2_no_forbidden_word_anywhere_shipped(self):
+        """Plain text search, no wording function: MISSING (any case of the word in capitals), unread and not measured
+        appear in no shipped example file (every file, any type) and in no built dashboard text."""
+        bad = re.compile(r"\bMISSING\b|(?i:\bunread\b|\bnot measured\b)")
+        hits = []
+        for root, _, names in os.walk(os.path.join(PLUGIN, "example")):
+            for n in names:
+                p = os.path.join(root, n)
+                try:
+                    text = open(p, encoding="utf-8").read()
+                except UnicodeDecodeError:
+                    continue
+                hits += ["%s: %s" % (os.path.relpath(p, PLUGIN), m.group(0)) for m in bad.finditer(text)][:3]
+        r = subprocess.run([sys.executable, os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py")], cwd=PROJECT, env=env(),
+                           capture_output=True, text=True)
+        self.assertTrue(r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr)
+        for p in glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json")):
+            text = open(p, encoding="utf-8").read()
+            hits += ["dashboard/data/%s: %s" % (os.path.basename(p), m.group(0)) for m in bad.finditer(text)][:3]
+        self.assertEqual(hits, [], "\n".join(hits[:30]))
+        for name in ("index.html",):  # the page's own static text
+            text = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", open(os.path.join(PLUGIN, "dashboard", "v7-publish", name), encoding="utf-8").read(), flags=re.S)
+            self.assertIsNone(bad.search(text), name)
 
     def test_W1_built_page_text_is_worded(self):
         """What the page shows: every text in the datasets built from both examples."""

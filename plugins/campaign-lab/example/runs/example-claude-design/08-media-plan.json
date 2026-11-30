@@ -18,15 +18,15 @@
     "Vendor cost per MQL (top-down) is €115–€175 on Google and €120–€180 on LinkedIn: more than 25% below bottom-up, flagged as assumption gaps and not used to judge options.",
     "Options: A Google only €13,500 + page-only organic 6 months; B Google + LinkedIn UK €22,500 + same organic (pick); C B's paid + the approved 12-month organic (page plus 2 articles a month).",
     "Paid parts pass at €352–€370 per MQL with team hours; organic alone is about €4,700 or more per MQL and fails the ceiling, so only B passes combined (€414–€460, thin) while A (€475–€550) and C (€586–€799) fail.",
-    "Scale budget over 3 months if gates pass: €71,550 expected (Google €35,630, LinkedIn UK €35,920), €35,630 if only Google passes; every cap is an assumption. At 100% margin a €24,900 test needs 19–57 Team-plan deals (2–5 seats): deal value is MISSING."
+    "Scale budget over 3 months if gates pass: €71,550 expected (Google €35,630, LinkedIn UK €35,920), €35,630 if only Google passes; every cap is an assumption. At 100% margin a €24,900 test needs 19–57 Team-plan deals (2–5 seats): deal value: connect HubSpot for your deal values."
   ],
   "key_findings": [
     {"id": "08m-F1", "text": "Google US Claude Design terms, bottom-up: €3.20 CPC ÷ (2% × 48%) = €333 per MQL typical (€113–€1,392); 40 MQLs from €13,500; the earlier simulated P50 was €328.", "label": "inferred"},
-    {"id": "08m-F2", "text": "LinkedIn UK Lead Gen Forms, bottom-up: €7 CPC ÷ (5.9% × 38%) = €312 per MQL typical (€80–€1,222); UK CPC is MISSING; at €9 it is €401, at the US median €10.2 it is €455 (over the ceiling).", "label": "inferred"},
+    {"id": "08m-F2", "text": "LinkedIn UK Lead Gen Forms, bottom-up: €7 CPC ÷ (5.9% × 38%) = €312 per MQL typical (€80–€1,222); UK CPC could not be read; at €9 it is €401, at the US median €10.2 it is €455 (over the ceiling).", "label": "inferred"},
     {"id": "08m-F3", "text": "Vendor top-down cost per MQL ($80–$300 Google US, €120–€180 LinkedIn EU) is 47–52% below the bottom-up typical; flagged, not used to judge options.", "label": "inferred"},
     {"id": "08m-F4", "text": "Option B: paid media €22,500 for about 69 MQLs is €326 per MQL, €352–€370 with 30–50 paid team hours; with 6 months of page-only organic €414–€460 combined.", "label": "inferred"},
     {"id": "08m-F5", "text": "Organic alone fails the ceiling: 12 months of page plus 2 articles a month costs €24,960–€31,200 for about 6 MQLs (2–15), about €4,700 per MQL; the earlier simulation gave P50 €5,020.", "label": "inferred"},
-    {"id": "08m-F6", "text": "At €24,900 paid total cost and 100% gross margin, 19–57 Team-plan deals (2–5 seats, about €440–€1,380 a year) are needed to pay back; that is 28–83% of 69 MQLs. Deal value and margin are MISSING.", "label": "inferred"},
+    {"id": "08m-F6", "text": "At €24,900 paid total cost and 100% gross margin, 19–57 Team-plan deals (2–5 seats, about €440–€1,380 a year) are needed to pay back; that is 28–83% of 69 MQLs. Deal value and margin: connect HubSpot for your deal values.", "label": "inferred"},
     {"id": "08m-F7", "text": "LinkedIn minimum is $10/day and $100 lifetime; Google advises judging over 30 conversions and about 30 days. Both parts sit far above the minimums (€229 and €231 a day).", "label": "observed"},
     {"id": "08m-F8", "text": "Sponsored articles were considered and dropped: Smashing €5,000 has no per-article reach, UX Design Weekly $500 has no open rate, both are designer audiences without role targeting.", "label": "inferred"},
     {"id": "08m-F9", "text": "The competitor segment (Figma, Canva, Adobe) is crowded on LinkedIn UK (242 Figma ads in 30 days) and on Google non-brand; own-brand terms are less contested.", "label": "proxy"}
@@ -52,13 +52,13 @@
       {"channel": "LinkedIn Lead Gen Forms UK", "budget": 9000, "share": 0.4, "why": "Role targeting for product managers; bottom-up €312 per MQL; released only if US has at least 15 MQLs at or under €450 on day 30."}
     ],
     "sponsored_sites": [],
-    "sponsored_articles_considered": {"decision": "dropped", "why": "Smashing €5,000: reach is the whole site's 514,000 monthly page views, not per article, so effective CPM is MISSING; UX Design Weekly $500 per issue to 35,000+ subscribers: open rate MISSING (at Hack Design's stated 20% as a proxy, about $71 per 1,000 opens, about €65); both are designer audiences, no role filter, no lead form; break-even needs about 1,150 clicks for €5,000 and about 104 clicks for $500 at 2% click-to-lead and 48% lead-to-MQL.", "sources": ["S12", "S13", "S14"]},
+    "sponsored_articles_considered": {"decision": "dropped", "why": "Smashing €5,000: reach is the whole site's 514,000 monthly page views, not per article, so effective CPM could not be read; UX Design Weekly $500 per issue to 35,000+ subscribers: open rate could not be read (at Hack Design's stated 20% as a proxy, about $71 per 1,000 opens, about €65); both are designer audiences, no role filter, no lead form; break-even needs about 1,150 clicks for €5,000 and about 104 clicks for $500 at 2% click-to-lead and 48% lead-to-MQL.", "sources": ["S12", "S13", "S14"]},
     "connections": [{"source": "HubSpot", "status": "not connected: public research"}, {"source": "Meta", "status": "excluded as a channel"}],
     "costs": {
       "google_us_claude_design_terms": {
-        "cpc": {"low": 2.03, "typical": 3.2, "high": 5.01, "currency": "EUR", "region": "EU generic B2B rows used for own-brand terms; US own-brand CPC MISSING (US non-brand $8.50–$14.00)", "sources": ["S7", "S8", "S1"]},
+        "cpc": {"low": 2.03, "typical": 3.2, "high": 5.01, "currency": "EUR", "region": "EU generic B2B rows used for own-brand terms; US own-brand CPC not found (US non-brand $8.50–$14.00)", "sources": ["S7", "S8", "S1"]},
         "cpm": {"low": null, "typical": null, "high": null, "note": "not used: search is bought per click"},
-        "ctr": {"low": null, "typical": null, "high": null, "note": "MISSING for own-brand Claude Design terms"},
+        "ctr": {"low": null, "typical": null, "high": null, "note": "not found for own-brand Claude Design terms"},
         "cvr_click_to_lead": {"low": 0.01, "typical": 0.02, "high": 0.03, "region": "US B2B SaaS demo form, visitor to demo, vendor median", "sources": ["S4"]},
         "lead_to_mql": {"low": 0.36, "typical": 0.48, "high": 0.6, "region": "US B2B SaaS; low sourced (PPC 36%), typical and high assumption for demo requests from the target profile", "sources": ["S3"]},
         "cpl": {"low": 68, "typical": 160, "high": 501, "currency": "EUR", "basis": "derived: CPC ÷ click-to-lead"},
@@ -66,7 +66,7 @@
         "cost_per_mql_top_down": {"low": 74, "typical": 175, "high": 276, "currency": "EUR", "region": "US reported $80–$300 at 0.92, not a basis for options", "sources": ["S6"]}
       },
       "linkedin_uk_lgf": {
-        "cpc": {"low": 4, "typical": 7, "high": 11, "currency": "EUR", "region": "UK MISSING; low EU SaaS €4–€5, high US median $11.04 at 0.92; typical is an assumption between them", "sources": ["S7", "S2"]},
+        "cpc": {"low": 4, "typical": 7, "high": 11, "currency": "EUR", "region": "UK not found; low EU SaaS €4–€5, high US median $11.04 at 0.92; typical is an assumption between them", "sources": ["S7", "S2"]},
         "cpm": {"low": 38, "typical": 54, "high": 80, "currency": "EUR", "region": "EU (UK, DE, FR, NL) broad B2B, low confidence", "sources": ["S7"]},
         "ctr": {"low": 0.0038, "typical": 0.0069, "high": 0.0078, "region": "US", "sources": ["S2", "S7"]},
         "cvr_click_to_lead": {"low": 0.03, "typical": 0.059, "high": 0.1, "region": "US-weighted Lead Gen Forms (5.9%); low assumed for demo intent, high from manufacturing LGF 10–18%", "sources": ["S2", "S7"]},
@@ -88,7 +88,7 @@
       "implied_max_cpl_note": "300 × 0.36 to 450 × 0.60; at typical rates Google €144–€216 (48%), LinkedIn €114–€171 (38%); strategy stop rule uses €270 and 36% qualify",
       "expected_cost_per_mql_p50": {"low": 312, "high": 333},
       "passes": true,
-      "passes_note": "Paid parts pass at typical (media €326 blended, €352–€370 with hours). Combined with organic only option B passes (€414–€460); A fails (€475–€550) and C fails (€586–€799). Pays off only if demos convert to deals larger than a 2–5 seat Team plan; deal value MISSING.",
+      "passes_note": "Paid parts pass at typical (media €326 blended, €352–€370 with hours). Combined with organic only option B passes (€414–€460); A fails (€475–€550) and C fails (€586–€799). Pays off only if demos convert to deals larger than a 2–5 seat Team plan; deal value: connect HubSpot for your deal values.",
       "pipeline_check": null
     },
     "floor": {
@@ -163,7 +163,7 @@
       "paid_total_cost_per_mql": {"low": 352, "high": 370},
       "organic_alone_cost_per_mql": {"option_b_6_months": "about €5,460 (assumption, 0–1 MQL)", "option_c_12_months": {"low": 1664, "high": 15600, "typical": 4680}},
       "combined_by_option": {"A": {"low": 475, "high": 550}, "B": {"low": 414, "high": 460}, "C": {"low": 586, "high": 799}},
-      "basis": "total cost = media + paid hours (30–50 h) + organic hours, all at €60/h; tools MISSING"
+      "basis": "total cost = media + paid hours (30–50 h) + organic hours, all at €60/h; tools not found"
     },
     "scale_budget": {
       "months": 3,
@@ -181,16 +181,16 @@
       "gates": [
         "Trailing 14-day cost per MQL at or under €450 in the channel, at least 15 MQLs in the last 30 days",
         "Sales accepts lead quality: at least 36% of demo requests qualify (strategy stop rule)",
-        "Sales confirms demo capacity for the new volume (assumption: sales handles it; MISSING demos per week)",
+        "Sales confirms demo capacity for the new volume (assumption: sales handles it; not found demos per week)",
         "Google: lost impression share to budget above 10% (assumption); if spend stays under 50% of budget, do not add money",
         "LinkedIn: frequency at or under 4 per member in 7 days and CTR not down 30% vs week 1",
-        "Before month 2 money is released: first demo-to-deal data and a deal value from the company (inputs §9 MISSING), because €450 per MQL only pays back on deals larger than a 2–5 seat Team plan"
+        "Before month 2 money is released: first demo-to-deal data and a deal value from the company (inputs §9: connect HubSpot for your deal values), because €450 per MQL only pays back on deals larger than a 2–5 seat Team plan"
       ],
       "paid_hours": {"per_week": {"low": 5, "high": 8}, "status": "assumption, scaled from 3–5 h/week at test pace"},
       "diminishing_returns": {"marginal_cost_uplift_at_cap": {"low": 0.15, "high": 0.3}, "status": "assumption, no source (carried from the earlier plan)"},
-      "sales_capacity": "[NEED: demos per week] expected case about 171–222 MQLs over 3 months, roughly 13–17 a week"
+      "sales_capacity": "Not found: [NEED: demos per week] expected case about 171–222 MQLs over 3 months, roughly 13–17 a week"
     },
-    "break_even": {"deals_to_break_even": "ceil(campaign cost ÷ (deal value × gross margin)); deal value and gross margin MISSING (inputs §9)", "deal_value_for_one_deal": "campaign cost ÷ gross margin; MISSING", "list_price_check": "Team plan 2–5 seats about $480–$1,500 a year (€442–€1,380 at 0.92): at 100% margin the €24,900 option B paid cost needs 19–57 such deals", "type": "inferred"},
+    "break_even": {"deals_to_break_even": "ceil(campaign cost ÷ (deal value × gross margin)); deal value and gross margin: connect HubSpot for your deal values (inputs §9)", "deal_value_for_one_deal": "campaign cost ÷ gross margin; not found", "list_price_check": "Team plan 2–5 seats about $480–$1,500 a year (€442–€1,380 at 0.92): at 100% margin the €24,900 option B paid cost needs 19–57 such deals", "type": "inferred"},
     "segment_check": {"segment": "Design and visual-collaboration platforms (Figma, Canva, Adobe)", "status": "crowded", "detail": "crowded on LinkedIn UK (Figma 242 ads in 30 days) and on Google non-brand; light on own-brand Claude Design terms", "sources": ["03-F4", "01-F2", "S9"]},
     "assumptions": [
       {"name": "cpc_google_eur", "value": {"low": 2.03, "typical": 3.2, "high": 5.01}, "source": "S7, S8"},
@@ -210,9 +210,9 @@
   "gaps": [
     "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "From public benchmark data. Connect HubSpot API for more depth.",
-    "MISSING: deal value and gross margin (inputs §9); break-even deals cannot be computed.",
-    "MISSING: sourced USD to EUR rate (0.92 assumed); organic tools budget; click rate per post; hours per post and article (assumed).",
-    "[NEED: sales confirms demo capacity and UK demo staffing]; [NEED: final landing URL]; legal review of consent and advertising law.",
+    "Could not be read: deal value and gross margin (inputs §9); break-even deals cannot be computed.",
+    "Not found: sourced USD to EUR rate (0.92 assumed); organic tools budget; click rate per post; hours per post and article (assumed).",
+    "Not found: [NEED: sales confirms demo capacity and UK demo staffing]; [NEED: final landing URL]; legal review of consent and advertising law.",
     "Platform rules: LinkedIn and Google minimums not re-opened this run (checked earlier today from help-page snippets); verify before launch."
   ],
   "sources": [

@@ -187,7 +187,8 @@ class PageCode(unittest.TestCase):
         v4 = read(PAGE, "v4.js")
         aw = v4[v4.index("function awarenessOptions"):]
         aw = aw[:aw.index("\n  }\n")]
-        self.assertIn("fitName(name, val, L,", aw)
+        self.assertIn("kv(o.short + (on ? \" ✓\" : \"\"), money(o.p50)", aw)  # L1: one .cl-kv row, "…" and the full name on hover
+        self.assertIn('if (one) l.title = label;', v4)
         ov = read(PAGE, "overlap.py")
         self.assertIn("(1456, 835)", ov)
         self.assertIn("label_clash", ov)

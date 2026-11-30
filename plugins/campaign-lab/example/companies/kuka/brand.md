@@ -103,10 +103,10 @@ First KUKA audit; nothing to compare. Template replaced with full content.
 
 ## Gaps
 
-- MISSING: social posting rhythm (LinkedIn, X, YouTube, Reddit not readable); manual check list: linkedin.com/company/kuka, x.com, youtube.com/@KUKAglobal.
-- MISSING: periphery case studies, prices, availability, KL spec tables beyond summary, brochure direct URL (page shows "KUKA Linear units EN - pdf, 1,1 MB").
-- MISSING: newsroom list of the last 12 months (dynamic page).
-- MISSING: audience roles and company size for periphery.
+- Could not be read: social posting rhythm (LinkedIn, X, YouTube, Reddit not readable); manual check list: linkedin.com/company/kuka, x.com, youtube.com/@KUKAglobal.
+- Not found: periphery case studies, prices, availability, KL spec tables beyond summary, brochure direct URL (page shows "KUKA Linear units EN - pdf, 1,1 MB").
+- Not found: newsroom list of the last 12 months (dynamic page).
+- Not found: audience roles and company size for periphery.
 - Inferred only: USP; roles.
 
 ## Sources

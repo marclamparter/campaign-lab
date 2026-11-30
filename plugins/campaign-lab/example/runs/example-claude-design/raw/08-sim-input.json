@@ -6,7 +6,7 @@
   "ceiling": {"cost_per_mql": 450, "cpl": 270},
   "hourly_rate": {"low": 60, "high": 60, "source": "companies/anthropic/inputs.md §8 (given by the user at checkpoint 2)", "type": "observed"},
   "capacity_hours_per_week": 10,
-  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+  "deal_breakeven": {"deal_value": "not found", "gross_margin": "not found"},
   "assumptions": {
     "click_to_lead": {"low": 0.01, "high": 0.03, "source": "S4 08-media-plan.json (SaaS Hero demo-form median, visitor to demo)", "us_based": true},
     "lead_to_mql": {"low": 0.30, "high": 0.50, "source": "S3 08-media-plan.json (SEO 41% via Prospeo/First Page Sage); range around it is an assumption", "type": "assumption"},
@@ -19,8 +19,8 @@
       "paid": {
         "channel": "Google Search US, Claude Design terms", "buying": "cpc", "budget": 13500, "days": 59,
         "assumptions": {
-          "cpc": {"low": 2.03, "high": 5.01, "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC MISSING; US non-brand $8.50-14.00 is far higher)", "type": "assumption"},
-          "ctr": {"low": 0.02, "high": 0.06, "source": "assumption: own-brand CTR MISSING; in CPC buying it only sets impressions and fatigue, not cost per MQL", "type": "assumption"},
+          "cpc": {"low": 2.03, "high": 5.01, "source": "S7, S8 08-media-plan.json (EU generic B2B rows used for US own-brand terms; US own-brand CPC not found; US non-brand $8.50-14.00 is far higher)", "type": "assumption"},
+          "ctr": {"low": 0.02, "high": 0.06, "source": "assumption: own-brand CTR not found; in CPC buying it only sets impressions and fatigue, not cost per MQL", "type": "assumption"},
           "click_to_lead": {"low": 0.01, "high": 0.03, "source": "S4 08-media-plan.json (US B2B SaaS demo form, vendor median)", "type": "assumption"},
           "lead_to_mql": {"low": 0.36, "high": 0.60, "source": "S3 08-media-plan.json (low: PPC 36%); high is an assumption", "type": "assumption"}
         },
@@ -44,7 +44,7 @@
           {"id": "company-page", "type": "company_page", "posts_per_week": 2,
            "hours_per_post": {"low": 1, "high": 1.5, "source": "assumption, no source (08-media-plan.json)"},
            "impressions_per_post": {"low": 150, "high": 659, "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption"},
-           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: MISSING in research"}}
+           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: not found in research"}}
         ]
       }
     },
@@ -55,7 +55,7 @@
         "channel": "Google Search US + LinkedIn Lead Gen UK (blended approximation)", "buying": "cpc", "budget": 22500, "days": 70,
         "assumptions": {
           "cpc": {"low": 2.53, "high": 6.40, "source": "derived blend (budget / clicks) of Google 2.03-5.01 on EUR 13,500 and LinkedIn UK 4-11 on EUR 9,000; approximation of the two-channel plan", "type": "assumption"},
-          "ctr": {"low": 0.01, "high": 0.05, "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only", "type": "assumption"},
+          "ctr": {"low": 0.01, "high": 0.05, "source": "assumption: blend of own-brand search (not found) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only", "type": "assumption"},
           "click_to_lead": {"low": 0.015, "high": 0.047, "source": "derived blend of Google 1-3% (S4) and LinkedIn Lead Gen Forms 3-10% (S2, S7) weighted by clicks; approximation", "type": "assumption", "us_based": true},
           "lead_to_mql": {"low": 0.33, "high": 0.56, "source": "derived blend of Google 36-60% (S3) and LinkedIn 30-50% (S3) weighted by leads; approximation", "type": "assumption"}
         },
@@ -76,7 +76,7 @@
           {"id": "company-page", "type": "company_page", "posts_per_week": 2,
            "hours_per_post": {"low": 1, "high": 1.5, "source": "assumption, no source (08-media-plan.json)"},
            "impressions_per_post": {"low": 150, "high": 659, "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption"},
-           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: MISSING in research"}}
+           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: not found in research"}}
         ]
       }
     },
@@ -87,7 +87,7 @@
         "channel": "Google Search US + LinkedIn Lead Gen UK (blended approximation)", "buying": "cpc", "budget": 22500, "days": 70,
         "assumptions": {
           "cpc": {"low": 2.53, "high": 6.40, "source": "derived blend (budget / clicks) of Google 2.03-5.01 on EUR 13,500 and LinkedIn UK 4-11 on EUR 9,000; approximation of the two-channel plan", "type": "assumption"},
-          "ctr": {"low": 0.01, "high": 0.05, "source": "assumption: blend of own-brand search (MISSING) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only", "type": "assumption"},
+          "ctr": {"low": 0.01, "high": 0.05, "source": "assumption: blend of own-brand search (not found) and LinkedIn 0.38-0.78% (S2, S7); sets impressions and fatigue only", "type": "assumption"},
           "click_to_lead": {"low": 0.015, "high": 0.047, "source": "derived blend of Google 1-3% (S4) and LinkedIn Lead Gen Forms 3-10% (S2, S7) weighted by clicks; approximation", "type": "assumption", "us_based": true},
           "lead_to_mql": {"low": 0.33, "high": 0.56, "source": "derived blend of Google 36-60% (S3) and LinkedIn 30-50% (S3) weighted by leads; approximation", "type": "assumption"}
         },
@@ -108,7 +108,7 @@
           {"id": "company-page", "type": "company_page", "posts_per_week": 2,
            "hours_per_post": {"low": 1, "high": 1.5, "source": "assumption, no source (08-media-plan.json)"},
            "impressions_per_post": {"low": 150, "high": 659, "source": "high: S15 AuthoredUp median 659 impressions per company-page post (region not stated); low is an assumption"},
-           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: MISSING in research"}}
+           "click_rate": {"low": 0.002, "high": 0.008, "source": "assumption: not found in research"}}
         ],
         "seo": {
           "articles_per_month": 2,

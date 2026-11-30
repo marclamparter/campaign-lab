@@ -14,7 +14,7 @@
 - **Ad fatigue:** LinkedIn UK's CTR multiplier falls below 0.85 on its day 18 (2027-03-04), in every run (fixed fatigue curve). Google does not reach a band in 59 days (multiplier 0.96).
 - **A/B hook test:** no winner can be called. It needs 10,298 clicks per variant; about 1,937 are expected (711–3,250) [S1]. The result is directional only.
 - **Organic C, judged on leading indicators (not MQLs), as the user asked:** over 12 months about 32,000 company-page impressions (15,000–67,000), 104 SEO visits (33–325) and 286 visits in total (131–616). SEO is near zero until month 3 and reaches about 21 visits a month at month 12 [S8]. Organic MQL 2 (0–6), reported only.
-- **Combined (reported, not used to judge C):** €770 per MQL (€376–€2,786) on total cost, 17% of runs under €450 [S1]. Break-even stays MISSING (deal value and margin not in inputs §9).
+- **Combined (reported, not used to judge C):** €770 per MQL (€376–€2,786) on total cost, 17% of runs under €450 [S1]. Break-even: connect HubSpot for your deal values (deal value and margin not in inputs §9).
 
 ## Per option
 
@@ -79,7 +79,7 @@ Note: these rows are per-metric percentiles across runs, not one run. Day number
 - **2027-03-14 (Google day 59):** Google ends. Read its cost per MQL against €450: P50 €346 (€165–€763), about 63% of runs under €450.
 - **2027-03-25 (day 70):** LinkedIn ends. Paid total: about 65 MQL (P50) at €341 per MQL, or €313 on the separate per-channel run (not the headline). Decide on scale only with Sales' view of lead quality (no scale in this run).
 
-**Organic part, C (12 months, leading indicators; cost is time at €60/h, tools MISSING) [S1, S8]**
+**Organic part, C (12 months, leading indicators; cost is time at €60/h, tools not found) [S1, S8]**
 
 | Month (end) | SEO ramp (P50) | SEO visits in month, P50 (P10–P90) | Cumulative organic cost, P50 | Cumulative organic MQL, P50 (P10–P90) | Cumulative cost per MQL |
 |---|---|---|---|---|---|
@@ -121,12 +121,12 @@ Months 3, 4, 5, 7, 8, 10 and 11 are in `raw/08-sim-output.json` per_month. Month
 
 ## Gaps
 
-- **MISSING: whole-mix day-by-day file.** `scripts/simulate.py` refused `--daily base-paid` because the two parts have different lengths (59 and 39 days). Per-channel daily files were written instead: `raw/09-daily-base-paid-google-us.json` and `raw/09-daily-base-paid-linkedin-uk.json`. The headline uses the main run's paid part (strategy-organic parts.paid, €341 per MQL, [S1]), the same model as the daily file [S2].
+- **could not be read: whole-mix day-by-day file.** `scripts/simulate.py` refused `--daily base-paid` because the two parts have different lengths (59 and 39 days). Per-channel daily files were written instead: `raw/09-daily-base-paid-google-us.json` and `raw/09-daily-base-paid-linkedin-uk.json`. The headline uses the main run's paid part (strategy-organic parts.paid, €341 per MQL, [S1]), the same model as the daily file [S2].
 - **Calendar not in the script:** each part starts on day 1, so LinkedIn UK's own day numbers are shifted by 31 days against the calendar. The day-30 gate is not modelled; it is approximated by the blended day-30 pause. Holidays (US 01-18, 02-15; UK 03-26, 03-29) are not modelled; the simulator has no seasonality. The UK holidays fall after the LinkedIn end date.
 - **Not read in full:** A and B path event logs (their P10/P50/P90 stop-rule days are not filled); C's own organic block for months 3, 9 and 12 triggers (figures above come from the simulator summary and strategy review points).
 - **A/B metric approximation:** the simulator tests click-to-lead; the strategy's metric is cost per demo request. Not called, so the difference does not change a result.
 - **Keyword volumes** (placeholders, public data only in research), organic tools cost (public data only), company-page click rate (assumption) and the US own-brand CPC (public data only) drive the organic and paid ranges; treat the organic absolute numbers as low confidence.
-- **Break-even:** MISSING (deal value and gross margin, companies/anthropic/inputs.md §9). Not computed.
+- **Break-even:**: connect HubSpot for your deal values (deal value and gross margin, companies/anthropic/inputs.md §9). Not computed.
 - **Not modelled:** LinkedIn frequency rule; no creative refresh after fatigue; no synergy between paid and organic (the strategy's "organic plus paid lowers cost per lead" stays a claim).
 - **US benchmarks** used for LinkedIn UK without a UK factor; USD to EUR at 0.92 is an unsourced assumption.
 

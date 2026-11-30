@@ -59,16 +59,16 @@ This run sets no MQL target and no cost per MQL target (inputs §2, checkpoint 1
 Mixes weighed:
 - **LinkedIn + sponsored article (draft before checkpoint 2):** replaced when checkpoint 2 asked for a Google Search slice.
 - **LinkedIn only:** viable, but it leaves the pre-fair trade-media moment unused and has no long-form placement for a product with mixed proof.
-- **Sponsored articles only:** per-article reach is MISSING and the RobotX-Radar newsletter has about 4,259 recipients (04-F7), too little for 56 days of reach and frequency.
+- **Sponsored articles only:** per-article reach is not found and the RobotX-Radar newsletter has about 4,259 recipients (04-F7), too little for 56 days of reach and frequency.
 - **LinkedIn + Google Display/YouTube:** CPM in DACH is cheap (€0.40–2.50, 04-F12), but there is no evidence for industrial B2B targeting and the CTR metric is unclear. Kept as a later retargeting add-on.
 
 **Booking rule for the article:** book it only if Konradin states per-article views or newsletter opens. If the effective cost per visit (price ÷ expected clicks) would be above the €12 ceiling, drop the article and move the €4,500 to LinkedIn.
 
 Rejected channels:
-- **Google Search beyond the slice:** it captures existing demand and is weak for awareness (04 channels, "medium"); periphery terms other than linear units show low typed demand (04-F3) and volumes are MISSING (04-F4).
+- **Google Search beyond the slice:** it captures existing demand and is weak for awareness (04 channels, "medium"); periphery terms other than linear units show low typed demand (04-F3) and volumes are not found (04-F4).
 - **Google Display / YouTube:** see above. Retargeting only, later.
 - **Meta, Reddit, X:** no DACH industrial evidence (04 channels, "low").
-- **MM MaschinenMarkt advertorial:** good reach (684,891 page impressions a month, 04-F6), but the price is MISSING. It is an open question, not a pick.
+- **MM MaschinenMarkt advertorial:** good reach (684,891 page impressions a month, 04-F6), but the price is not found. It is an open question, not a pick.
 - **SMM/MSM (CH):** CHF 5,500–8,500, print and online split unclear, Switzerland only (04-F8).
 
 ## 5. Hook and CTA
@@ -98,7 +98,7 @@ No new offer is needed. A CAD or configurator download (igus has both, KUKA has 
 
 - **Rivals are weak in paid search:** on the Google Ads Transparency Center in DE, gudel.com shows 0 ads, igus.com 5 and rollon.com 41. For comparison, schunk.com shows about 300 (grippers) and fanuc.eu about 300 (positioners) (03-F5, 03-F2, 03-F3). abb.com shows about 2,000 ads, but for the whole domain, not robotics (03 data). These are domain-level counts and a proxy for ad presence.
 - **Content is missing:** in the channels checked (owned sites, earned trade media, GitHub; LinkedIn, YouTube and X: public data only; 6 of 11 rivals unscored), no competitor has dated German-language 7th-axis selection content (02 content gaps), and KUKA has no dated periphery content in 12 months (02 summary).
-- **Demand exists:** "linearachse roboter" autocompletes with "kuka" and "abb", and "robot 7th axis" returns rail, track and slide suggestions (04-F2; a proxy, volume MISSING).
+- **Demand exists:** "linearachse roboter" autocompletes with "kuka" and "abb", and "robot 7th axis" returns rail, track and slide suggestions (04-F2; a proxy, volume not found).
 - **Why not the other segments:** positioners are contested by FANUC (about 300 ads, a 2026 launch). Dress-pack terms show almost no typed demand and igus is the active voice there (04-F3, 02-F8). Grippers are not a KUKA sub-line and are the most crowded segment (03-F7).
 - **Not known:** competitor LinkedIn and Meta ads (03-F6). Rivals may be active on LinkedIn.
 
@@ -116,7 +116,7 @@ All metrics come from Setup. Targets are estimates from this run's research. Met
 | Frequency | 6–12 per member over 8 weeks; cap 3 per 7 days | LinkedIn frequency control allows 3–30 per 7 days (04-F13). The agency cadence claims are claims |
 | Sponsored article | views and clicks as reported by Konradin | Ask before booking |
 
-Optional (not a target): consultation requests from campaign traffic, counted as early MQL signals. No pipeline or ROI view, because deal values are MISSING (inputs §9).
+Optional (not a target): consultation requests from campaign traffic, counted as early MQL signals. No pipeline or ROI view, because deal values: connect HubSpot for your deal values (inputs §9).
 
 ## 10. Stop rules
 

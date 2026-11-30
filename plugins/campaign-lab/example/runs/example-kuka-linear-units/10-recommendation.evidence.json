@@ -60,7 +60,7 @@
   },
   {
    "id": "10-F6",
-   "text": "Break-even cannot be computed: deal value and gross margin MISSING (inputs §9).",
+   "text": "Break-even cannot be computed: deal value and gross margin: connect HubSpot for your deal values (inputs §9).",
    "label": "assumption",
    "upstream": [
     "08s-F7"

@@ -52,9 +52,9 @@ No earlier 03-ads.json in runs/. This run is the baseline.
 ## Gaps
 
 - From public ad library data. Connect Meta Ad Library API for more depth.
-- MISSING: Meta Ad Library. A keyword search for "KUKA" in DE returned ~150 results, but the ads read were unrelated (an app advertiser); keyword search is not an advertiser filter. Needs the advertiser page ID.
+- Could not be read: Meta Ad Library. A keyword search for "KUKA" in DE returned ~150 results, but the ads read were unrelated (an app advertiser); keyword search is not an advertiser filter. Needs the advertiser page ID.
 - From public benchmark data. Connect Google Analytics 4 Data API for more depth.
-- MISSING: AT and CH for Güdel, ABB, Rollon, Yaskawa, Cloos, Murrplastik, Kabelschlepp; CH for FANUC, Zimmer, Schmalz.
+- Not found: AT and CH for Güdel, ABB, Rollon, Yaskawa, Cloos, Murrplastik, Kabelschlepp; CH for FANUC, Zimmer, Schmalz.
 - Counts are "Any time", not the 90-day window; the 30-day split was not possible.
 - The ABB count covers all of abb.com. FANUC's AT and DE counts match at ~300 (EU domain), which may not be a country split. igus AT 0 may be an unfinished page load.
 - The browser session showed a signed-in Google account; nothing from it is recorded.

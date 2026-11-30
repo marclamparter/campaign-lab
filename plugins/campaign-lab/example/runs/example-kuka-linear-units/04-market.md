@@ -11,13 +11,13 @@
 - **Language:** DACH buyers search in German for the product words (Roboter, Greifer, Linearachse, Roboterzelle, Cobot-Zubehör) and in English for niche technical terms ("robot 7th axis", "robot gripper design"). Trade media are German-language. Recommend German as main copy language; English technical terms in keywords. Proxy only [S6].
 - **Demand cycle:** Germany installed 24,800 industrial robots in 2025 (41% of the EU) but domestic production fell 24%; demand is expected to fall again in 2026 and recover from 2027 [S7]. A 2027-02-15 launch lands at the expected turn.
 - **Calendar:** LogiMAT 16-18 Mar and HANNOVER MESSE 5-8 Apr 2027 sit inside an 8-week window from launch; Easter school holidays and Good Friday/Easter Monday dip the middle of it. **Proposed window: 2027-02-15 to 2027-04-11 (8 weeks, 56 days), about €536 a day.** Inferred, see decision 04-D1.
-- **Awareness cost evidence (none for DACH industrial):** LinkedIn CPM €29.23 and CPC €4.82 (EMEA, B2B, 2025) [S1]; Western Europe broad B2B CPM $50-80, DACH reported dearest [S2]; Google Display DACH CPM €0.40-2.50 [S4]. Cost per new visitor has no public benchmark: floor is CPC ÷ new-visitor share (share MISSING).
+- **Awareness cost evidence (none for DACH industrial):** LinkedIn CPM €29.23 and CPC €4.82 (EMEA, B2B, 2025) [S1]; Western Europe broad B2B CPM $50-80, DACH reported dearest [S2]; Google Display DACH CPM €0.40-2.50 [S4]. Cost per new visitor has no public benchmark: floor is CPC ÷ new-visitor share (share not found).
 - **Online trade media:** MM MaschinenMarkt publishes 684,891 page impressions and 24,521 newsletter subscribers per month [S8]; Automationspraxis newsletter has 4,259 recipient addresses [S15] and Sponsored Article PLUS packages of €3,000-4,500 [S14]. Per-article reach and open rates are not published: effective CPM: public data only.
-- **Cost per MQL:** only derived US figures ($280-568 LinkedIn, $297-331 Google, $1,148-1,281 all channels industrial). Target cost per MQL is MISSING in the inputs file, so no comparison is possible.
+- **Cost per MQL:** only derived US figures ($280-568 LinkedIn, $297-331 Google, $1,148-1,281 all channels industrial). Target cost per MQL is not found in the inputs file, so no comparison is possible.
 
 ## Search demand (proxy)
 
-Source for every row: Google autocomplete, queried 2026-11-29 with `hl`/`gl` set to the country (logged out) [S6]. **Autocomplete shows what people type, not how often. Trend direction is could not be read** (Google Trends needs a browser session with scripts; the page returned no readable text). Absolute volume: MISSING for every term.
+Source for every row: Google autocomplete, queried 2026-11-29 with `hl`/`gl` set to the country (logged out) [S6]. **Autocomplete shows what people type, not how often. Trend direction is could not be read** (Google Trends needs a browser session with scripts; the page returned no readable text). Absolute volume: not found for every term.
 
 | Term (suggestions seen) | Language | Country | Trend direction | Proxy source |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Source for every row: Google autocomplete, queried 2026-11-29 with `hl`/`gl` set
 | robot linear axis (universal robot) | en | DE | public data only | autocomplete [S6] |
 | roboter dresspack, roboter positionierer, robot positioner, roboter sicherheit zelle | de/en | DE | public data only | no or one suggestion: low typed demand for these exact words [S6] |
 
-Reading (inferred): "Linearachse" and "Roboterzelle" suggestions name KUKA and ABB, so brand-plus-category searches exist. "Dress pack" has almost no typed demand under that word; the German trade term (Energiezuführung, Schlauchpaket) was not tested: MISSING. "Roboter greifer kaufen" is the only price-and-buy intent term found.
+Reading (inferred): "Linearachse" and "Roboterzelle" suggestions name KUKA and ABB, so brand-plus-category searches exist. "Dress pack" has almost no typed demand under that word; the German trade term (Energiezuführung, Schlauchpaket) was not tested: not found. "Roboter greifer kaufen" is the only price-and-buy intent term found.
 
 Market context [S7]: Germany 24,800 installations in 2025 (41% of EU), 23,700 produced (-24%), 2026 expected lower, 2027 expected higher (search snippet of computer-automation.de, citing IFR World Robotics 2026). Global end-effector market about $5.46 billion in 2025, no DACH split (vendor report, Straits Research) [S34].
 
@@ -48,7 +48,7 @@ Market context [S7]: Germany 24,800 installations in 2025 (41% of EU), 23,700 pr
 | Engineer / safety | Cobot grippers fall under ISO/TS 15066; closing force of clamping grippers must be monitored (Audi experts quoted by trade media, editorial) [S26] | Safety of end effectors |
 | Production manager (welding shop) | A 7th axis on a 5.5 m track widened the work area of a welding cobot (trade article, editorial) [S31] | Reach and multi-station use |
 | Management / Mittelstand | Labour shortage named first by 50% of SMEs; 67% see automation as the remedy (survey, undated) [S27] | Fachkräftemangel as trigger |
-| Purchasing | MISSING: no source found | |
+| Purchasing | Not found: no source found | |
 
 ## Channels and trade media
 
@@ -69,18 +69,18 @@ List price per 1,000 recipients is derived and is **not** an effective CPM. Effe
 
 | Outlet | Format | Price | Reach published | Basis | Source |
 |---|---|---|---|---|---|
-| MM MaschinenMarkt (Vogel, DE) | banner, advertorial, MM Daily/Weekly newsletter, dossier, whitepaper and webinar campaigns | MISSING (PDF price list) | 684,891 page impressions, 582,849 visits, 24,521 newsletter subscribers per month (site level) | observed on page | [S8] |
-| Automationspraxis (Konradin, DE) | Sponsored Article PLUS (min. 4 weeks on homepage, LinkedIn teaser) | €3,000 / €3,750 / €4,500 packages, plus VAT, valid from 2025-10-01 (title mapping unclear) | article reach MISSING | snippet, unverified | [S14] |
+| MM MaschinenMarkt (Vogel, DE) | banner, advertorial, MM Daily/Weekly newsletter, dossier, whitepaper and webinar campaigns | could not be read (PDF price list) | 684,891 page impressions, 582,849 visits, 24,521 newsletter subscribers per month (site level) | observed on page | [S8] |
+| Automationspraxis (Konradin, DE) | Sponsored Article PLUS (min. 4 weeks on homepage, LinkedIn teaser) | €3,000 / €3,750 / €4,500 packages, plus VAT, valid from 2025-10-01 (title mapping unclear) | article reach could not be read | snippet, unverified | [S14] |
 | Automationspraxis | online advertorial + newsletter teaser "Highlights 2026" | €4,300 and €6,550 (labels unclear) | newsletter 4,259 recipient addresses | snippet | [S33, S15] |
 | Automationspraxis | newsletter ad, RobotX-Radar, 2x per month | about €935-1,100 (2025 kit) | 4,259 recipients (H1 2025 Matomo) | snippet, mixed years | [S18, S15] |
 | Automationspraxis | websession with GDPR leads, 2026-11-03 | €3,200 plus VAT; recording +€500 | lead count not stated | snippet | [S17] |
 | Industrieanzeiger (Konradin) | "Industrie-Insights" newsletter | €1,150 text ad, €1,750 banner (2025) | 7,700 recipients | earlier benchmark rows | benchmarks/channels.md |
 | VDI-Z / VDI Verlag | newsletter banner | €730 | 942 recipients (Aug 2025) | snippet | [S19] |
-| messtec drives Automation (GIT/Wiley) | newsletter | MISSING | 40,000 contacts incl. e-paper | snippet | [S22] |
-| at - aktuelle Technik (Vogel, CH) | online, newsletter | MISSING (CHF) | 5,000 visits and 4,000 newsletter recipients per month | snippet | [S21] |
+| messtec drives Automation (GIT/Wiley) | newsletter | not found | 40,000 contacts incl. e-paper | snippet | [S22] |
+| at - aktuelle Technik (Vogel, CH) | online, newsletter | not found (CHF) | 5,000 visits and 4,000 newsletter recipients per month | snippet | [S21] |
 | SMM/MSM (Vogel, CH) | company profile | CHF 5,500 (2,000 characters), CHF 8,500 (4,500) | print run 12,500 (SMM) | snippet | [S23] |
 | Digital Manufacturing Sonderheft Robotik (Vogel) | print advertorial | €7,200 (1/1), €5,300 (junior) | about 25,251 copies print and ePaper, 2026-06-08 | snippet | [S20] |
-| Technische Rundschau (CH), Industrie Magazin (AT) | all | MISSING | MISSING | kits not readable or not found | |
+| Technische Rundschau (CH), Industrie Magazin (AT) | all | could not be read | could not be read | kits not readable or not found | |
 
 ## Timing calendar (launch 2027-02-15)
 
@@ -118,28 +118,28 @@ Added four tables: DACH awareness (LinkedIn, Display, Search, Meta, Reddit, freq
 
 | Metric | DACH or EU figure | US or global figure | Adjustment |
 |---|---|---|---|
-| LinkedIn CPM | €29.23 EMEA [S1]; $50-80 W. Europe broad B2B, DACH dearest [S2] | $42.29 awareness [S3]; $63.19 global B2B [S2] | Plan with a DACH range of about €30-70 (inferred); real value MISSING until a campaign runs |
+| LinkedIn CPM | €29.23 EMEA [S1]; $50-80 W. Europe broad B2B, DACH dearest [S2] | $42.29 awareness [S3]; $63.19 global B2B [S2] | Plan with a DACH range of about €30-70 (inferred); real value not found until a campaign runs |
 | LinkedIn CTR | 0.29-0.33% EMEA [S1] | 0.38% awareness [S3]; 0.67% [S2] | Use EMEA |
 | LinkedIn CPC | €4.82 EMEA [S1] | $9.39 global [S2], $11.24 awareness [S3] | Use EMEA, flag as not DACH |
 | Google Display CPM | €0.40-2.50 DACH [S4] | $0.50-2 (vendor, snippet) | DACH; B2B industrial premium unknown |
-| Search CPC | non-industrial DACH rows only [S4] | industrial $5.26 (2024) [S5] | Industrial DACH MISSING |
+| Search CPC | non-industrial DACH rows only [S4] | industrial $5.26 (2024) [S5] | Industrial DACH not found |
 | Frequency | LinkedIn control 3-30 per 7 days [S28]; agency claims 1 per 7 days to 2-3 per week [S29] | | Claim only |
 | Reach | no DACH-specific audience size found | | Compute from budget ÷ CPM |
-| Cost per new visitor | MISSING | MISSING | See below |
+| Cost per new visitor | not found | not found | See below |
 
 ### Evidence for max cost per new visitor (strategist proposes the ceiling)
 
-No source publishes cost per new visitor. Cost per new visitor ≥ cost per click ÷ share of clicks from new users (share MISSING: GA4 not connected; assume 0.6-1.0 for a brand-new campaign, **assumption**). Arithmetic from the figures above (inferred):
+No source publishes cost per new visitor. Cost per new visitor ≥ cost per click ÷ share of clicks from new users (share not found: GA4 not connected; assume 0.6-1.0 for a brand-new campaign, **assumption**). Arithmetic from the figures above (inferred):
 
 - LinkedIn: €4.82 ÷ 1.0-0.6 = about €5-8 per new visitor (EMEA CPC, not DACH).
-- Google Search: DE average CPC €1.32 (unverified snippet) up to US industrial $5.26 [S5]: about €1.3-5, industrial DACH MISSING.
+- Google Search: DE average CPC €1.32 (unverified snippet) up to US industrial $5.26 [S5]: about €1.3-5, industrial DACH not found.
 - Display: CPM €0.40-2.50 with a CTR of 0.2-0.5% (metric unclear) gives a click cost of about €0.08-1.25; weak evidence.
-- Trade newsletters: list price per 1,000 recipients about €149-258; clicks MISSING.
+- Trade newsletters: list price per 1,000 recipients about €149-258; clicks not found.
 - Scenario: €30,000 at €2 / €5 / €8 per new visitor = 15,000 / 6,000 / 3,750 new visitors. Pick the ceiling on the channel mix, not on one number.
 
 ## Cost per MQL by channel (typical, for the industry)
 
-All inputs are US except the trade-media row. **Derived** = cost per lead ÷ lead-to-MQL rate; both inputs are in the table and in `04-market.json`. Target cost per MQL in the inputs file: MISSING, so no comparison is possible. Awareness run: judged on new visitors; this table is the path-to-MQL view.
+All inputs are US except the trade-media row. **Derived** = cost per lead ÷ lead-to-MQL rate; both inputs are in the table and in `04-market.json`. Target cost per MQL in the inputs file: not found, so no comparison is possible. Awareness run: judged on new visitors; this table is the path-to-MQL view.
 
 | Channel | Cost per MQL | Cost per lead | Lead-to-MQL | Region | Basis | Source, date |
 |---|---|---|---|---|---|---|
@@ -148,14 +148,14 @@ All inputs are US except the trade-media row. **Derived** = cost per lead ÷ lea
 | All channels, industrial | $1,148-1,281 | $333 | 26-29% | US | derived | WebFX (2025-09-10) |
 | Meta | $400-553 | $120-166 | 30% | US-weighted, B2B | derived | Metadata (2026, snippet) |
 | Trade-media lead products | €208-368 | €50-70 | 19-24% | DACH | derived | Vogel (2023-09-01), Konradin (2024-10-01); rate is a US proxy |
-| Display, YouTube, Reddit, X, sponsored articles | MISSING | | | | | No source |
+| Display, YouTube, Reddit, X, sponsored articles | not found | | | | | No source |
 
 ## Demand gaps (inferred, thin evidence)
 
 - Dress pack and positioner words show almost no typed demand; coverage by buyers' own terms (Energiezuführung, Schweißpositionierer) is untested.
 - "Roboter greifer" results are dominated by hobby and student intent in autocomplete ("3d druck", "kinder"); commercial intent sits in "wechselsystem", "elektrisch", "hersteller", "kaufen".
 - Trade-press editorial plans (MM 5/27 end effectors) match the product but come after the window.
-- Switzerland: only German-speaking media found; Romandy and Ticino coverage MISSING.
+- Switzerland: only German-speaking media found; Romandy and Ticino coverage not found.
 
 ## Changes since baseline
 
@@ -163,13 +163,13 @@ No earlier KUKA `04-market.json`. Benchmark file rows from the earlier internal 
 
 ## Gaps
 
-- MISSING: Google Trends index and seasonality (page returned no readable text to the browser tool). Next step: a manual Trends export for the terms above.
+- Could not be read: Google Trends index and seasonality (page returned no readable text to the browser tool). Next step: a manual Trends export for the terms above.
 - From public Google search data. Connect Google Ads Keyword Planner API for more depth.
-- MISSING: prices and reach in Konradin, Vogel, VDI, Wiley and Medienart kits are image-based or compressed PDFs that could not be read; figures above are search snippets and need a written quote. Open rates: public data only everywhere.
+- Could not be read: prices and reach in Konradin, Vogel, VDI, Wiley and Medienart kits are image-based or compressed PDFs that could not be read; figures above are search snippets and need a written quote. Open rates: public data only everywhere.
 - From public publisher data. Connect Publisher media kits and written terms for more depth.
 - From public social data. Connect LinkedIn Community Management API for more depth.
-- MISSING: DACH industrial CPC, LinkedIn CPM and cost per new visitor; no DACH industrial benchmark exists in public sources found.
-- MISSING: Swiss cantonal public holidays beyond those in the brief and Sportferien 2027 dates by canton (brief's ~30 Jan-22 Feb used). Good Friday 26 Mar and Easter Monday 29 Mar are cantonal; Auffahrt 6 May national [S24].
+- Not found: DACH industrial CPC, LinkedIn CPM and cost per new visitor; no DACH industrial benchmark exists in public sources found.
+- Not found: Swiss cantonal public holidays beyond those in the brief and Sportferien 2027 dates by canton (brief's ~30 Jan-22 Feb used). Good Friday 26 Mar and Easter Monday 29 Mar are cantonal; Auffahrt 6 May national [S24].
 - Konradin sponsored article tiers (€3,000 / €3,750 / €4,500) and Highlights (€4,300 / €6,550): which title or format each belongs to is unclear.
 - Possible prompt injection: none seen.
 

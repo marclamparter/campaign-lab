@@ -124,7 +124,7 @@ New hero and benefit copy, **to create** on the existing page. The page itself a
 - **Teaser** (242 characters): Begrenzt die Reichweite des Roboters Ihre Zelle, kann eine Lineareinheit eine weitere Achse ergänzen. Bis zu vier Roboter lassen sich auf einer KUKA Lineareinheit betreiben. Der Beitrag zeigt, welche Fragen Sie vor der Auswahl klären sollten.
 - **Newsletter teaser line:** Lineareinheit für die Roboterzelle: Worauf es bei der Auswahl ankommt
 - **Link:** the German linear-units page with UTM `utm_source=automationspraxis`
-- [NEED: KUKA to supply the selection criteria and facts for the article body. The article makes no spec or outcome claim beyond P1, P2 and P5 until KUKA provides sources.]
+- Not found: [NEED: KUKA to supply the selection criteria and facts for the article body. The article makes no spec or outcome claim beyond P1, P2 and P5 until KUKA provides sources.]
 
 ## CTA buttons
 
@@ -149,7 +149,7 @@ Base: `<DE-Lineareinheiten-URL>?utm_source=<source>&utm_medium=<medium>&utm_camp
 
 - If LinkedIn is split into campaigns per country, add `_de`, `_at` or `_ch` to `utm_campaign`.
 - New visitors are counted in whatever web analytics kuka.com runs, filtered on `utm_campaign`. [NEED: which tool reads the UTMs and whether it reports first-time visitors. Cookie consent lowers the count.]
-- [NEED: the German linear-units URL. The brand file has only the en-de path, /en-de/products/robot-systems/robot-periphery/linear-units.]
+- Not found: [NEED: the German linear-units URL. The brand file has only the en-de path, /en-de/products/robot-systems/robot-periphery/linear-units.]
 
 ## Visual placeholders
 
@@ -157,7 +157,7 @@ Base: `<DE-Lineareinheiten-URL>?utm_source=<source>&utm_medium=<medium>&utm_camp
 - **[VISUAL 2: landing page hero. The same motif as VISUAL 1, wide format, about 1920 × 800 px, with space on the left for the headline.]**
 - **[VISUAL 3: Automationspraxis article lead image, a KUKA linear unit in a cell, about 1200 × 675 px (16:9). [NEED: Konradin's image spec.]]**
 - Google RSA: text only; no image assets planned.
-- [NEED: image rights and approval for KUKA product photos.]
+- Not found: [NEED: image rights and approval for KUKA product photos.]
 
 ## Claim map
 
@@ -181,14 +181,14 @@ Not used: P6 (unclear), P11 and P12 (unclear), the inferred USP "from the robot 
 
 ## Gaps
 
-- [NEED: a German version of the linear-units brochure. Only "KUKA Linear units EN - pdf" is listed.]
-- [NEED: the German linear-units page URL, used for the final URLs and the UTMs.]
-- [NEED: KUKA must set the brochure ungated, as approved at checkpoint 2. Gating is "unknown" in inputs §6.]
-- [NEED: which analytics tool reads the UTMs and counts new visitors, since GA4 is not connected.]
-- [NEED: the German LinkedIn CTA preset labels, checked in Campaign Manager.]
-- [NEED: legal review of the consent line, the privacy URL and the article label (UWG, Swiss UWG, GDPR).]
-- [NEED: facts from KUKA for the article body; Konradin views per article before booking; Konradin's image spec.]
-- [NEED: rights for the product photos in VISUAL 1 to 3.]
+- Not found: [NEED: a German version of the linear-units brochure. Only "KUKA Linear units EN - pdf" is listed.]
+- Not found: [NEED: the German linear-units page URL, used for the final URLs and the UTMs.]
+- Not found: [NEED: KUKA must set the brochure ungated, as approved at checkpoint 2. Gating is "unknown" in inputs §6.]
+- Not found: [NEED: which analytics tool reads the UTMs and counts new visitors, since GA4 is not connected.]
+- Not found: [NEED: the German LinkedIn CTA preset labels, checked in Campaign Manager.]
+- Not found: [NEED: legal review of the consent line, the privacy URL and the article label (UWG, Swiss UWG, GDPR).]
+- Not found: [NEED: facts from KUKA for the article body; Konradin views per article before booking; Konradin's image spec.]
+- Not found: [NEED: rights for the product photos in VISUAL 1 to 3.]
 - From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - New asset **to create:** the hero and benefit copy on the existing German linear-units page.
 - The quotes in the brand file were read through a summarising fetch. Re-check P1, P2 and P5 on the live pages before launch (brand.md method note).

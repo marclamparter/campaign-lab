@@ -46,12 +46,17 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   function money(v) { return Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); }
   function kmoney(v) { return v >= 1000 ? "€" + (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k" : "€" + v; }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function fitName(name, val, L, full) {  // shorten a label with "…" until it ends 8px before the value; full text on hover
-    try {
-      var room = val.getBBox().x - L - 8, txt = full;
-      while (name.getComputedTextLength() > room && txt.length > 4) { txt = txt.slice(0, -2).trim(); name.textContent = txt + "…"; }
-      if (txt !== full) { var tt = document.createElementNS(NS, "title"); tt.textContent = full; name.appendChild(tt); }
-    } catch (e) { /* not measurable yet: keep the full name */ }
+  /* L1: every label + value row is one .cl-kv row (index.html): the value never shrinks, the label wraps
+     (or, with one: true, ends with "…" and shows the full text on hover). Text never overlaps. */
+  function kv(label, value, one, cls) {
+    var r = h("div", "cl-kv" + (one ? " one" : "") + (cls ? " " + cls : "")), l = h("span", "cl-kv-l", label);
+    if (one) l.title = label;
+    r.appendChild(l); r.appendChild(h("span", "cl-kv-v", value)); return r;
+  }
+  function strip(w, hgt, label) {  // a bar under a .cl-kv row
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("width", w); s.setAttribute("height", hgt); s.setAttribute("viewBox", "0 0 " + w + " " + hgt);
+    s.setAttribute("role", "img"); s.setAttribute("aria-label", label); s.setAttribute("class", "cl-strip"); return s;
   }
   function svgIn(host, w, hgt, label) {
     var s = document.createElementNS(NS, "svg");
@@ -84,7 +89,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   /* ------------------------------------------------ campaign timeline (09-monitor, cumulative) */
   dash.draw("v3-timeline", function (host) {
     var days = rows("v3_daily"), cal = rows("v3_calendar")[0], f = front();
-    if (!days.length || !cal) { host.textContent = "MISSING day-by-day data (09-monitor)"; return; }
+    if (!days.length || !cal) { host.textContent = "Not in this run: day-by-day data (09-monitor)"; return; }
     var start = utc(cal.start), end = utc(cal.end), DAY = 864e5;
     var span = Math.round((end - start) / DAY) + 1;                 // calendar days shown
     var restartIdx = cal.restart ? Math.round((utc(cal.restart) - start) / DAY) : span;  // index of the restart day
@@ -162,7 +167,8 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     if (far(ym(p10), ym(p50))) add(s, "text", { x: ex, y: ym(p10) + 4, fill: C.muted, "font-size": 10.5 }, "P10 " + n0(p10));
     }
     // x axis: dates
-    var tickIdx = narrow ? [0, 14, 28, 42] : [0, 7, 14, 21, 28, 35, 42, 49];
+    var step = 7; while (x(step) - x(0) < 48 && step < span) step += 7;  // L1: date labels never touch
+    var tickIdx = []; for (var ti = 0; ti < span; ti += step) tickIdx.push(ti);
     tickIdx.filter(function (i) { return i < span && x(span) - x(i) >= 45; }).forEach(function (i) {
       add(s, "line", { x1: x(i), x2: x(i), y1: mBot, y2: mBot + 4, stroke: C.muted });
       add(s, "text", { x: x(i), y: mBot + 16, "text-anchor": i ? "middle" : "start", fill: C.muted, "font-size": 10.5 }, date(new Date(+start + i * DAY)));
@@ -205,74 +211,69 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   dash.draw("v3-options", function (host) {
     var d = rows("v3_options"), f = front();
     if (f.goal === "awareness") { awarenessOptions(host, d); return; }
-    if (!d.length) { host.textContent = "MISSING sim_options"; return; }
-    // v6: each option's name on its own line, the bar below it, values on the name line (never over a bar)
-    var w = host.clientWidth || 420, rh = 34, top = 16, L = 4, R = w - 6;
-    var hgt = top + d.length * rh + 16, max = (f.range_max || 2000) * 1.04;
+    if (!d.length) { host.textContent = "Not in this run: simulated options"; return; }
+    // v6: each option's name on its own line, the bar below it, values on the name line (never over a bar); L1: .cl-kv rows
+    var w = host.clientWidth || 420, L = 4, R = w - 6, max = (f.range_max || 2000) * 1.04;
     var x = function (v) { return L + (R - L) * Math.min(v, max) / max; };
-    var s = svgIn(host, w, hgt, "Cost per MQL range per option against the target and ceiling");
-    var y0 = top, y1 = top + d.length * rh;
     var ticks = [0, 500, 1000, 1500, 2000].filter(function (t) { return t <= max; }), gap = x(ticks[1]) - x(0);
     if (gap < 46) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });
-    ticks.forEach(function (t) { add(s, "text", { x: x(t), y: hgt - 3, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, "€" + t.toLocaleString("en-US")); });
-    add(s, "text", { x: x(f.ceiling_value) + 4, y: 10, fill: C.ink, "font-size": 10, "font-weight": 600 }, money(f.ceiling_value) + " ceiling");
-    d.forEach(function (o, n) {  // beside each bar only
-      var yb = top + n * rh + 23;
+    var box = h("div", "cl-kv-list"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Cost per MQL range per option against the target and ceiling");
+    var top = strip(w, 14, "Ceiling"); add(top, "text", { x: Math.min(x(f.ceiling_value) + 4, w - 70), y: 10, fill: C.ink, "font-size": 10, "font-weight": 600 }, money(f.ceiling_value) + " ceiling");
+    box.appendChild(top);
+    d.forEach(function (o, n) {
+      var on = o.chosen === true, row = kv(o.short + (on ? " ✓" : ""), money(o.p50) + " · " + (o.under_pct == null ? "–" : o.under_pct + "%"), true, on ? "on" : "");
+      var s = strip(w, 16, o.label), yb = 8;
       add(s, "rect", { x: x(f.target_low), y: yb - 7, width: x(f.target_high) - x(f.target_low), height: 14, fill: C.band });
       ticks.forEach(function (t) { add(s, "line", { x1: x(t), x2: x(t), y1: yb - 7, y2: yb + 7, stroke: C.grid }); });
-      add(s, "line", { x1: x(f.ceiling_value), x2: x(f.ceiling_value), y1: yb - 8, y2: yb + 8, stroke: C.ink, "stroke-width": 1.2, "stroke-dasharray": "3 3" });
-    });
-    d.forEach(function (o, n) {
-      var yl = top + n * rh + 11, yb = yl + 12, on = o.chosen === true;
-      var name = add(s, "text", { x: L, y: yl, fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": on ? 600 : 400, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, o.short + (on ? " ✓" : ""));
-      var val = add(s, "text", { x: R, y: yl, "text-anchor": "end", fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": 600, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, money(o.p50) + " · " + (o.under_pct == null ? "–" : o.under_pct + "%"));
-      fitName(name, val, L, o.short + (on ? " ✓" : ""));  // v7: a long name stops before its value
+      add(s, "line", { x1: x(f.ceiling_value), x2: x(f.ceiling_value), y1: 0, y2: 16, stroke: C.ink, "stroke-width": 1.2, "stroke-dasharray": "3 3" });
       add(s, "rect", { x: x(o.p10), y: yb - 2, width: Math.max(2, x(o.p90) - x(o.p10)), height: 4, rx: 2, fill: on ? C.soft : C.bar });
       var c = add(s, "circle", { cx: x(o.p50), cy: yb, r: 5, fill: on ? C.acc : C.muted, stroke: C.panel, "stroke-width": 2 });
       hoverTip(host, c, o.label + ": P10 " + money(o.p10) + ", P50 " + money(o.p50) + ", P90 " + money(o.p90) + "; " + (o.under_pct == null ? "–" : o.under_pct + "%") + " under the ceiling");
+      box.appendChild(row); box.appendChild(s);
     });
+    var ax = strip(w, 14, "Scale");
+    ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, "€" + t.toLocaleString("en-US")); });
+    box.appendChild(ax); host.replaceChildren(box);
   });
 
   /* Awareness runs: options by cost per new visitor, no target or ceiling; one option gets a note. */
   function awarenessOptions(host, d) {
     if (d.length < 2) { host.replaceChildren(h("p", "v3-note", "Only one option was simulated in this run.")); return; }
-    var w = host.clientWidth || 420, rh = 34, top = 6, L = 4, R = w - 6, hgt = top + d.length * rh + 16;
+    var w = host.clientWidth || 420, L = 4, R = w - 6;
     var max = Math.max.apply(null, d.map(function (o) { return o.p90; })) * 1.1;
     var x = function (v) { return L + (R - L) * v / max; };
-    var s = svgIn(host, w, hgt, "Cost per new visitor range per option");
     var step = max > 40 ? 20 : 10; while ((x(step) - x(0)) < 40) step *= 2;
-    for (var t = 0; t <= max; t += step) {
-      for (var n2 = 0; n2 < d.length; n2++) add(s, "line", { x1: x(t), x2: x(t), y1: top + n2 * rh + 16, y2: top + n2 * rh + 30, stroke: C.grid });
-      add(s, "text", { x: x(t), y: hgt - 3, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, "€" + t);
-    }
-    d.forEach(function (o, n) {
-      var yl = top + n * rh + 11, yb = yl + 12, on = o.chosen === true;
-      var name = add(s, "text", { x: L, y: yl, fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": on ? 600 : 400, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, o.short + (on ? " ✓" : ""));
-      var val = add(s, "text", { x: R, y: yl, "text-anchor": "end", fill: on ? C.ink : C.muted, "font-size": 11.5, "font-weight": 600, "paint-order": "stroke", stroke: C.panel, "stroke-width": 3 }, money(o.p50) + " · " + (o.under_pct == null ? "–" : o.under_pct + "%"));
-      fitName(name, val, L, o.short + (on ? " ✓" : ""));  // fix D4: one line, "…" before the value, full name on hover
+    var ticks = []; for (var t = 0; t <= max; t += step) ticks.push(t);
+    var box = h("div", "cl-kv-list"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Cost per new visitor range per option");
+    d.forEach(function (o) {
+      var on = o.chosen === true, row = kv(o.short + (on ? " ✓" : ""), money(o.p50) + " · " + (o.under_pct == null ? "–" : o.under_pct + "%"), true, on ? "on" : "");  // fix D4: one line, "…", full name on hover
+      var s = strip(w, 16, o.label), yb = 8;
+      ticks.forEach(function (t) { add(s, "line", { x1: x(t), x2: x(t), y1: 1, y2: 15, stroke: C.grid }); });
       add(s, "rect", { x: x(o.p10), y: yb - 2, width: Math.max(2, x(o.p90) - x(o.p10)), height: 4, rx: 2, fill: on ? C.soft : C.bar });
       var c = add(s, "circle", { cx: x(o.p50), cy: yb, r: 5, fill: on ? C.acc : C.muted, stroke: C.panel, "stroke-width": 2 });
       hoverTip(host, c, o.label + ": cost per new visitor P10 " + money(o.p10) + ", P50 " + money(o.p50) + ", P90 " + money(o.p90) + "; " + o.new_visitors_p50 + " new visitors (P50)");
+      box.appendChild(row); box.appendChild(s);
     });
+    var ax = strip(w, 14, "Scale");
+    ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, "€" + t); });
+    box.appendChild(ax); host.replaceChildren(box);
   }
 
   /* ------------------------------------------------ sensitivity, compact */
   dash.draw("v3-sens", function (host) {
     var d = rows("front_sens"), f = front();
-    if (!d.length) { host.textContent = "MISSING sensitivity"; return; }
-    // v6: label and value on one line, the bar on the line below
-    var w = host.clientWidth || 420, rh = 32, hgt = d.length * rh + 2, L = 0, R = w - 4;
+    if (!d.length) { host.textContent = "Not in this run: sensitivity"; return; }
+    // v6: label and value on one line, the bar on the line below; L1: a .cl-kv row, the label wraps, the value never shrinks
     var max = Math.max.apply(null, d.map(function (r) { return r.swing; })) * 1.02;
-    var x = function (v) { return (R - L) * v / max; };
     var aw = f.goal === "awareness", unit = function (v) { return aw ? "±" + Math.round(v).toLocaleString("en-US") + " visitors" : "±" + money(v); };
-    var s = svgIn(host, w, hgt, aw ? "Top assumptions by swing in P50 new visitors" : "Top assumptions by swing in P50 cost per MQL");
+    var box = h("div", "cl-kv-list"); box.setAttribute("role", "group"); box.setAttribute("aria-label", aw ? "Top assumptions by swing in P50 new visitors" : "Top assumptions by swing in P50 cost per MQL");
     d.forEach(function (r, n) {
-      var yl = n * rh + 11, yb = yl + 8;
-      add(s, "text", { x: L, y: yl, fill: C.ink, "font-size": 11.5 }, r.label);
-      add(s, "text", { x: R, y: yl, "text-anchor": "end", fill: C.ink, "font-size": 11.5, "font-weight": 600 }, unit(r.swing));
-      var b = add(s, "rect", { x: L, y: yb, width: Math.max(2, x(r.swing)), height: 6, rx: 3, fill: n === 0 ? C.acc : C.bar });
-      hoverTip(host, b, r.label + " (" + r.option_label + "): " + unit(r.swing) + (aw ? " in P50 new visitors" : " in P50 cost per MQL"));
+      var bar = h("div", "cl-kv-bar"), fill = h("i"); fill.style.width = Math.max(1, 100 * r.swing / max) + "%"; if (n === 0) fill.className = "top";
+      bar.appendChild(fill);
+      hoverTip(host, bar, r.label + " (" + r.option_label + "): " + unit(r.swing) + (aw ? " in P50 new visitors" : " in P50 cost per MQL"));
+      box.appendChild(kv(r.label, unit(r.swing))); box.appendChild(bar);
     });
+    host.replaceChildren(box);
     if (f.lead_to_mql_breakeven) {
       var p = h("p", "v3-note", "For " + (d[0].option_label.split(",")[0]) + ". The ceiling fails below about " + Math.round(100 * f.lead_to_mql_breakeven) + "% lead-to-MQL (interpolated).");
       host.appendChild(p);
@@ -301,17 +302,15 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   /* ------------------------------------------------ verdict lines */
   dash.draw("v3-conditions", function (node) {
     var f = front(), c = f.conditions || [];
-    if (!c.length) { node.replaceChildren(h("b", null, "MISSING"), document.createTextNode(" conditions")); return; }
+    if (!c.length) { node.replaceChildren(h("b", null, "Not in this run:"), document.createTextNode(" conditions")); return; }
     node.textContent = c.join(" and ");
     if (f.conditions_from) node.title = "From " + f.conditions_from;
   });
   dash.draw("v3-breakeven", function (node) {
     var f = front();
     if (f.breakeven) { node.textContent = f.breakeven; return; }
-    var why = String((f.missing || {}).breakeven || "").replace(/^MISSING\s*/, "");
-    var short = why.split(". ")[0];
-    node.replaceChildren(h("b", null, "MISSING"), document.createTextNode(" " + short + "."));
-    node.title = why;
+    node.textContent = "Connect HubSpot for your deal values.";  // W2: deal value and margin, never MISSING
+    node.title = String((f.missing || {}).breakeven || "").replace(/^MISSING\s*/, "");
   });
 
   var redrawNames = ["v3-timeline", "v3-options", "v3-sens", "rb-mql", "rb-cpm"], pending;
@@ -348,7 +347,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   });
   dash.draw("v4-conditions", function (ul) {
     var c = front().conditions || [];
-    if (!c.length) { ul.replaceChildren(h("li", "miss", "MISSING conditions")); return; }
+    if (!c.length) { ul.replaceChildren(h("li", "miss", "Not in this run: conditions")); return; }
     ul.replaceChildren.apply(ul, c.map(function (t) { return h("li", null, t); }));
   });
   dash.draw("v4-breakeven", function (node) {
@@ -356,8 +355,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     if (f.breakeven) { node.textContent = f.breakeven; return; }
     if (f.goal === "awareness") { node.className = "sm"; node.textContent = "Deal value and gross margin are not in this run (inputs file §9). Campaign cost €" + (f.budget_total || 0).toLocaleString("en-US") + "."; return; }
     node.className = "sm miss";
-    node.replaceChildren(document.createTextNode("Deal value "), h("b", null, "MISSING"), document.createTextNode(" · gross margin "), h("b", null, "MISSING"),
-      document.createTextNode(" (inputs file §9). Campaign cost €" + (f.budget_total || 0).toLocaleString("en-US") + "."));
+    node.replaceChildren(h("b", null, "Connect HubSpot for your deal values."), document.createTextNode(" Campaign cost €" + (f.budget_total || 0).toLocaleString("en-US") + "."));
     node.title = String((f.missing || {}).breakeven || "").replace(/^MISSING\s*/, "");
   });
   /* Header inputs: pre-filled from the run, typable, saved in this browser only (stage 2 sends them via the SDK). */

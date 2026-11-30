@@ -107,11 +107,11 @@ Compared with Anthropic's own content: no Claude Design newsroom item since 2026
 ## Gaps
 
 - From public YouTube data. Connect YouTube Data API v3 for more depth.
-- MISSING: Reddit could not be read (blocked for agents). Links for a manual read: reddit.com/r/FigmaDesign, reddit.com/r/canva, reddit.com/r/Adobe_Express, reddit.com/r/lovable, reddit.com/r/vercel, reddit.com/r/boltnewbuilders (subreddit names not verified).
-- MISSING: LinkedIn volume for all seven; only Canva's logged-out Top view was read. The Adobe Express page read failed because the shared browser tab was navigated by another agent, so no data was used.
-- MISSING: Canva owned blog and newsroom (403); Canva earned counts are from search snippets.
-- MISSING: 90-day volume for Bolt (page has "Load more"); trend set to 0 as an assumption. Figma and Adobe listings may be partial.
-- MISSING: a US versus UK split; competitor content is global English, so none is attributed to one region.
+- Could not be read: Reddit could not be read (blocked for agents). Links for a manual read: reddit.com/r/FigmaDesign, reddit.com/r/canva, reddit.com/r/Adobe_Express, reddit.com/r/lovable, reddit.com/r/vercel, reddit.com/r/boltnewbuilders (subreddit names not verified).
+- Could not be read: LinkedIn volume for all seven; only Canva's logged-out Top view was read. The Adobe Express page read failed because the shared browser tab was navigated by another agent, so no data was used.
+- Could not be read: Canva owned blog and newsroom (403); Canva earned counts are from search snippets.
+- Not found: 90-day volume for Bolt (page has "Load more"); trend set to 0 as an assumption. Figma and Adobe listings may be partial.
+- Not found: a US versus UK split; competitor content is global English, so none is attributed to one region.
 - Earned counts are partial search samples (about 12 searches), not a full 12-month media list.
 
 ## Sources

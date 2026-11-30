@@ -726,7 +726,7 @@ class BreakevenLine(unittest.TestCase):
             "campaign_cost": {"p50": 3000, "p90": 3000}, "deal_value": "MISSING", "gross_margin": "MISSING",
             "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING"})
         self.assertIsNone(b["breakeven"])
-        self.assertIn("MISSING deal value, gross margin", b["missing"]["breakeven"])
+        self.assertIn("Connect HubSpot for your deal values (deal value, gross margin", b["missing"]["breakeven"])  # W2
         self.assertIn("campaign cost ÷ (deal value × gross margin)", b["missing"]["breakeven"])
 
     def test_run_without_the_view_is_missing(self):

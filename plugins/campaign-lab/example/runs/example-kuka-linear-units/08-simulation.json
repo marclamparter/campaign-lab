@@ -18,7 +18,7 @@
     "Cost per new visitor (simulated, P10 / P50 / P90): C €7.69 / €11.76 / €17.83, B €7.82 / €12.39 / €19.92, A €7.26 / €11.74 / €18.76 on its €25,500 modelled spend (article not modelled).",
     "Chance under the €12 ceiling (simulated): C 52.4%, A 52.8%, B 46.6%. C passes at P50 by about €0.24, roughly even odds; B fails at P50.",
     "LinkedIn reach saturates the assumed 105,000 pool (P50 about 103,000, frequency about 4.0 in C); top drivers Google CPC, LinkedIn CPM, LinkedIn CTR.",
-    "Flex release approximated as a LinkedIn part from day 29 without the gate; break-even MISSING (deal value, gross margin)."
+    "Flex release approximated as a LinkedIn part from day 29 without the gate; break-even: connect HubSpot for your deal values (deal value, gross margin)."
   ],
   "key_findings": [
     {"id": "08s-F1", "text": "P50 cost per new visitor: C €11.76 (52.4% under €12), B €12.39 (46.6%), A €11.74 on €25,500 modelled spend (52.8%, article not modelled); B fails at P50.", "label": "simulated"},
@@ -26,7 +26,7 @@
     {"id": "08s-F3", "text": "C CPM P50 €48.96 and P90 €66.15 stay within the €70 maximum; A and B P90 exceed €70.", "label": "simulated"},
     {"id": "08s-F4", "text": "LinkedIn reach is capped by the assumed pool of 105,000; the strategy's reach 40,000–100,000 and frequency 6–12 targets cannot both hold.", "label": "simulated"},
     {"id": "08s-F5", "text": "Google CPC, LinkedIn CPM and LinkedIn CTR move new visitors most; none is measured for DACH industrial.", "label": "simulated"},
-    {"id": "08s-F7", "text": "Break-even cannot be shown: deal value and gross margin are MISSING in inputs §9.", "label": "assumption"},
+    {"id": "08s-F7", "text": "Break-even cannot be shown: deal value and gross margin: connect HubSpot for your deal values in inputs §9.", "label": "assumption"},
     {"id": "08s-F8", "text": "The hook test can be called on CTR in about 47% of runs (sample reached in 94%); not called on cost per new visitor.", "label": "simulated"}
   ],
   "key_numbers": {
@@ -37,7 +37,7 @@
   },
   "decisions": [
     {"id": "08s-D1", "decision": "Report cost per new visitor and the chance under the €12 ceiling as simulated by cl-simulate 1.5.", "why": "The script now simulates cost per new visitor per run and returns ceiling_check (passes_p50, prob_under_ceiling).", "based_on": ["08s-F1"], "alternatives": []},
-    {"id": "08s-D2", "decision": "Model C's flex as a LinkedIn part with start_day 29, no gate; A's article not modelled.", "why": "The script supports start days but not gates, and article views are MISSING.", "based_on": ["08s-F1"], "alternatives": ["Flex to Google (not run)"]}
+    {"id": "08s-D2", "decision": "Model C's flex as a LinkedIn part with start_day 29, no gate; A's article not modelled.", "why": "The script supports start days but not gates, and article views are not found.", "based_on": ["08s-F1"], "alternatives": ["Flex to Google (not run)"]}
   ],
   "data": {
     "runs": 5000,
@@ -48,17 +48,17 @@
       {"id": "C", "label": "Search-weighted, flex gated (pick)", "channel": "LinkedIn + Google Search", "chosen": true, "budget": 30000, "days": 56, "can_stop": false,
        "results": {"spend": {"p10": 30000, "p50": 30000, "p90": 30000}, "impressions": {"p10": 453532, "p50": 612764, "p90": 838764}, "clicks": {"p10": 2248, "p50": 3220, "p90": 4823}, "cpm": {"p10": 35.77, "p50": 48.96, "p90": 66.15}, "new_visitors": {"p10": 1683, "p50": 2552, "p90": 3901}, "cost_per_new_visitor": {"p10": 7.69, "p50": 11.76, "p90": 17.83}, "reach_linkedin_main": {"p10": 97031, "p50": 102891, "p90": 104736}, "frequency_linkedin_main": {"p10": 2.79, "p50": 3.99, "p90": 6.0}},
        "prob_under_ceiling": 0.5244, "passes_ceiling_p50": true, "variants": [], "pipeline_view": null,
-       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 30000, "p90": 30000}, "deal_value": "MISSING", "gross_margin": "MISSING", "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING", "source": "companies/kuka/inputs.md §9"},
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 30000, "p90": 30000}, "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/kuka/inputs.md §9"},
        "kind": "paid", "months": null, "parts": null, "organic": null},
       {"id": "A", "label": "Approved mix, article gated", "channel": "LinkedIn + Google Search", "chosen": false, "budget": 25500, "days": 56, "can_stop": false,
        "results": {"spend": {"p10": 25500, "p50": 25500, "p90": 25500}, "impressions": {"p10": 339159, "p50": 504863, "p90": 754043}, "clicks": {"p10": 1795, "p50": 2796, "p90": 4347}, "cpm": {"p10": 33.82, "p50": 50.51, "p90": 75.19}, "new_visitors": {"p10": 1359, "p50": 2172, "p90": 3511}, "cost_per_new_visitor": {"p10": 7.26, "p50": 11.74, "p90": 18.76}, "reach_linkedin_main": {"p10": 99239, "p50": 103751, "p90": 104884}, "frequency_linkedin_main": {"p10": 3.07, "p50": 4.49, "p90": 6.81}},
        "prob_under_ceiling": 0.5276, "passes_ceiling_p50": true, "variants": [], "pipeline_view": null,
-       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 25500, "p90": 25500}, "deal_value": "MISSING", "gross_margin": "MISSING", "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING", "source": "companies/kuka/inputs.md §9"},
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 25500, "p90": 25500}, "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/kuka/inputs.md §9"},
        "kind": "paid", "months": null, "parts": null, "organic": null},
       {"id": "B", "label": "No article", "channel": "LinkedIn + Google Search", "chosen": false, "budget": 30000, "days": 56, "can_stop": false,
        "results": {"spend": {"p10": 30000, "p50": 30000, "p90": 30000}, "impressions": {"p10": 405594, "p50": 605719, "p90": 900160}, "clicks": {"p10": 2014, "p50": 3064, "p90": 4733}, "cpm": {"p10": 33.33, "p50": 49.53, "p90": 73.97}, "new_visitors": {"p10": 1506, "p50": 2420, "p90": 3836}, "cost_per_new_visitor": {"p10": 7.82, "p50": 12.39, "p90": 19.92}, "reach_linkedin_main": {"p10": 101937, "p50": 104528, "p90": 104970}, "frequency_linkedin_main": {"p10": 3.64, "p50": 5.43, "p90": 8.17}},
        "prob_under_ceiling": 0.4664, "passes_ceiling_p50": false, "variants": [], "pipeline_view": null,
-       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 30000, "p90": 30000}, "deal_value": "MISSING", "gross_margin": "MISSING", "deals_to_break_even": "MISSING", "deal_value_for_one_deal": "MISSING", "source": "companies/kuka/inputs.md §9"},
+       "deal_breakeven": {"status": "missing", "missing_inputs": ["deal_value", "gross_margin"], "cost_basis": "spend", "campaign_cost": {"p50": 30000, "p90": 30000}, "deal_value": "not found", "gross_margin": "not found", "deals_to_break_even": "not found", "deal_value_for_one_deal": "not found", "source": "companies/kuka/inputs.md §9"},
        "kind": "paid", "months": null, "parts": null, "organic": null}
     ],
     "gap_vs_media_plan": [],
@@ -87,8 +87,8 @@
     "Flex gate not modelled: flex fixed to LinkedIn from day 29 (approximation, learnings lesson); flex to Google not run.",
     "cl-simulate gives no combined reach or frequency (channels are added up per run); cost per new visitor and the chance under the ceiling are simulated (v1.5).",
     "LinkedIn audience range 80,000 / 150,000 / 300,000 not run as scenarios; one effective pool of 105,000 used; Google audience size 500,000 is a placeholder.",
-    "Option A's €4,500 article not modelled (views MISSING).",
-    "MISSING: deal value and gross margin (inputs §9), visitor-to-request rate, DACH industrial CPM/CTR/CPC, Google volume."
+    "Option A's €4,500 article not modelled (views could not be read).",
+    "Connect HubSpot for your deal values."
   ],
   "sources": [
     {"id": "S1", "title": "runs/example-kuka-linear-units/08-media-plan.json", "url": null, "internal": true, "published": "2026-11-29", "accessed": "2026-11-29"},

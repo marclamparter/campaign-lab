@@ -37,7 +37,7 @@ Simulated, 5,000 runs, P10 / P50 / P90. These are estimates, not facts.
   - Organic absolute numbers are low confidence, because keyword volumes: public data only and placeholder ranges were used.
 - **Combined** cost per MQL is €770 at P50, with 16.8% of runs under €450. It is reported, but C is not failed on it, as the user decided.
 - **Key metrics:** leads, cost per lead, MQLs, cost per MQL, CPC and conversion rate are all simulated. Conversion rate (click to lead) is the biggest driver; see section 5.
-- **Break-even (assumption):** deal value and gross margin are MISSING (inputs file §9). Deals = campaign cost ÷ (deal value × gross margin), rounded up. Campaign cost on the total-cost basis is €51,111 at P50 and €55,452 at P90.
+- **Break-even (assumption):** deal value and gross margin: connect HubSpot for your deal values (inputs file §9). Deals = campaign cost ÷ (deal value × gross margin), rounded up. Campaign cost on the total-cost basis is €51,111 at P50 and €55,452 at P90.
 - **Pays off only on larger deals:** a 2–5 seat Team plan lists at about $480–1,500 a year. On the paid basis (€24,900 including hours), 19–57 such deals are needed at 100% margin, which is 28–83% of the MQLs. **The €300–450 ceiling only pays off if demos convert to larger deals** (user at checkpoint 2).
 - No pipeline view: there are no confirmed deal values.
 
@@ -63,7 +63,7 @@ Simulated, 5,000 runs, P10 / P50 / P90. These are estimates, not facts.
 - that sales can handle the demo volume
 - organic hours per post and per article, and company-page click rate
 - that only the company page posts (no personal profiles)
-- tools and production cost (MISSING), deal value and margin (MISSING)
+- tools and production cost (: connect HubSpot for your deal values), deal value and margin (not found)
 
 **Model approximations:**
 - The combined model holds one blended paid block, so the UK start on day 31 and the gate are approximated by the day-30 pause.
@@ -96,7 +96,7 @@ Simulated, 5,000 runs, P10 / P50 / P90. These are estimates, not facts.
 - **Deal value and gross margin:** provide them. The payback case depends on deals larger than a small Team plan.
 - **Demo offer:** build the demo form and contact step (to create). Confirm sales capacity: about 50–114 US requests, plus the UK.
 - **Final landing URL** on claude.com (never claude.ai/design) and the visuals.
-- **Legal review:** UK GDPR consent text and lawful basis, the unsubscribe mechanism, and UK/US advertising law (MISSING). Partner quotes are labelled partner quotes, not customer proof.
+- **Legal review:** UK GDPR consent text and lawful basis, the unsubscribe mechanism, and UK/US advertising law (not found). Partner quotes are labelled partner quotes, not customer proof.
 - **vs-Figma page:** source every Figma statement before it is written. Ads never name Figma.
 - **Guest posts:** byline "Claude Design product team, Anthropic", with the role to be named by Anthropic. The Mind the Product pitch is due by mid-December.
 - **Search data:** search volume for Claude Design terms, the UK LinkedIn PM audience size and current SEO positions.

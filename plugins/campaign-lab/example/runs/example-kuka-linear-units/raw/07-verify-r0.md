@@ -41,7 +41,7 @@ Result key: pass, fail, unknown. Fixes are one line and touch only what breaks t
 | 16 | 06 data.message_why: "no rival publishes dated German 7th-axis selection content" | 06-strategy data.message_why (also 06-F2) | Content gaps [S14]; LinkedIn, YouTube, X could not be read; 6 of 11 rivals unscored [S14] | fail | Absolute claim. The check covered owned and earned channels only. | "In the owned and earned channels checked, no rival publishes dated German 7th-axis selection content." |
 | 17 | 07 data.hook_why: "Engineers who plan robot cells meet the robot's reach first" | copy data.hook_why | None | fail | A buyer-behaviour claim with no source. Same pattern as the lesson in learnings.md (2026-11-28). | Present as the hypothesis: "We test whether reach (P5) or fit (P1) brings new visitors more cheaply." |
 | 18 | 07 data.hook_why: "KUKA's own line message is more reach with linear units" | copy data.hook_why | As row 15 [S1] | fail | Same attribution problem as row 15. | "The brand file's core message for the line is more reach with linear units." |
-| 19 | 06 data.channel_why: "buyers read DACH trade media such as Automationspraxis before trade fairs" | 06-strategy data.channel_why | Media kits [S9, S15]; calendar [S15]; per-article views MISSING [S15] | fail | Media kits show circulation and a pre-fair issue calendar. Nothing shows that the target role reads these titles. | "Trade media publishes issues before the fairs [S15]; readership of the target role is could not be read." |
+| 19 | 06 data.channel_why: "buyers read DACH trade media such as Automationspraxis before trade fairs" | 06-strategy data.channel_why | Media kits [S9, S15]; calendar [S15]; per-article views could not be read [S15] | fail | Media kits show circulation and a pre-fair issue calendar. Nothing shows that the target role reads these titles. | "Trade media publishes issues before the fairs [S15]; readership of the target role is could not be read." |
 | 20 | 06 data.channel_why: "LinkedIn targets engineers and production managers by job title" | 06-strategy data.channel_why | Benchmark articles [S15] | unknown | Platform targeting was not checked in Campaign Manager this run. | Confirm the job-title options in Campaign Manager before booking. |
 | 21 | 06 data.channel_why: LinkedIn "clears its floor at about €455 a day" | 06-strategy data.channel_why; 06-D3 | €25,500 ÷ 56 days [S12]; playbook §6 floor | pass | €25,500 ÷ 56 = €455 a day, above the playbook's under-delivery guide of about $50 a day. | |
 | 22 | 07 data.cta_why: "the consultation is the MQL path" | copy data.cta_why | MQL definition (a), labelled assumption [S7, §1] | pass | Matches the labelled assumption. | |
@@ -91,14 +91,14 @@ Not spot-checked: the Güdel and igus ad counts (03-F5), the Schunk GitHub count
 
 ## Gaps
 
-- [NEED: a German version of the linear-units brochure. Only "KUKA Linear units EN - pdf" is listed [S2]. Rows 8 and 9.]
-- [NEED: the German linear-units URL for the final URLs and UTMs. The brand file has only the en-de path [S1].]
-- [NEED: privacy URL and legal review of the consent line (GDPR, UWG, Swiss UWG).]
-- [NEED: KUKA's follow-up after the consultation form (row 10).]
-- [NEED: KUKA's confirmation that the brochure is ungated (rows 9 and 23).]
-- [NEED: article facts from KUKA, Konradin's label and the current price list (rows 13 and the article label rule; spot-check 5).]
-- [NEED: German LinkedIn preset labels. "Mehr erfahren" was not checked in Campaign Manager.]
-- [NEED: which analytics tool reads the UTMs and counts new visitors (no GA4).]
+- Not found: [NEED: a German version of the linear-units brochure. Only "KUKA Linear units EN - pdf" is listed [S2]. Rows 8 and 9.]
+- Not found: [NEED: the German linear-units URL for the final URLs and UTMs. The brand file has only the en-de path [S1].]
+- Not found: [NEED: privacy URL and legal review of the consent line (GDPR, UWG, Swiss UWG).]
+- Not found: [NEED: KUKA's follow-up after the consultation form (row 10).]
+- Not found: [NEED: KUKA's confirmation that the brochure is ungated (rows 9 and 23).]
+- Not found: [NEED: article facts from KUKA, Konradin's label and the current price list (rows 13 and the article label rule; spot-check 5).]
+- Not found: [NEED: German LinkedIn preset labels. "Mehr erfahren" was not checked in Campaign Manager.]
+- Not found: [NEED: which analytics tool reads the UTMs and counts new visitors (no GA4).]
 - From public ad library data. Connect Meta Ad Library API for more depth.
 - Brand file update for the brand auditor (not a copy fail): P6 now matches the linear-units page ("Up to 5 t", "Can be extended up to 31 meters") [S2]. P1, P2 and P5 match live pages (rows 3, 5, 7, 1).
 

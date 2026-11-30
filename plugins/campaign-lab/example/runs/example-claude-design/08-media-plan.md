@@ -9,7 +9,7 @@
 - **Bottom-up cost per MQL (CPC ÷ click-to-lead ÷ lead-to-MQL):** Google US €333 typical (€113–€1,392); LinkedIn UK €312 typical (€80–€1,222). Both are inside the €300–€450 ceiling (assumption) at typical, not at the high end [08m-F1, 08m-F2].
 - **Vendor figures are lower and are only a cross-check:** €115–€175 Google, €120–€180 LinkedIn. Both differ from bottom-up by more than 25%; flagged below [08m-F3].
 - **Organic fails the ceiling on its own:** 12 months of page plus 2 articles a month is about €4,700 per MQL. Combined cost per MQL: A €475–€550 (fails), B €414–€460 (passes, thin), C €586–€799 (fails) [08m-F5].
-- **Economics:** the €300–€450 ceiling pays back only if demos turn into deals larger than a 2–5 seat Team plan; at 100% margin the €24,900 paid cost needs 19–57 such deals. Deal value is MISSING [08m-F6].
+- **Economics:** the €300–€450 ceiling pays back only if demos turn into deals larger than a 2–5 seat Team plan; at 100% margin the €24,900 paid cost needs 19–57 such deals. Deal value: connect HubSpot for your deal values [08m-F6].
 - **Sponsored articles:** considered, dropped (see Comparison).
 - **Scale budget (3 months, if gates pass):** €71,550 expected, €35,630 if only Google passes; all caps are assumptions.
 
@@ -31,8 +31,8 @@ Typical, low and high per input; `low` is the best case for the advertiser. Curr
 
 | Input | Google US, Claude Design terms | LinkedIn UK Lead Gen Forms |
 |---|---|---|
-| CPC | €2.03 / €3.20 / €5.01 (EU generic B2B rows; US own-brand MISSING; US non-brand $8.50–$14.00) [S7, S1] | €4 / €7 / €11 (EU SaaS €4–€5; US median $11.04; typical is an assumption) [S7, S2] |
-| CPM, CTR | not used; CTR MISSING | €38 / €54 / €80; CTR 0.38% / 0.69% / 0.78% [S7, S2] |
+| CPC | €2.03 / €3.20 / €5.01 (EU generic B2B rows; US own-brand not found; US non-brand $8.50–$14.00) [S7, S1] | €4 / €7 / €11 (EU SaaS €4–€5; US median $11.04; typical is an assumption) [S7, S2] |
+| CPM, CTR | not used; CTR not found | €38 / €54 / €80; CTR 0.38% / 0.69% / 0.78% [S7, S2] |
 | Click-to-lead | 1% / 2% / 3% (demo form, vendor median) [S4] | 3% / 5.9% / 10% (general forms, not demo-specific) [S2, S7] |
 | Lead-to-MQL | 36% / 48% / 60% (36% sourced, rest assumption) [S3] | 30% / 38% / 50% (38% sourced) [S3] |
 | Cost per lead | €68 / €160 / €501 (derived) | €40 / €119 / €367 (derived; US reported $193) |
@@ -45,7 +45,7 @@ The low and high cost per MQL stack all best or all worst inputs, so they are wi
 - Google: €333 vs €175 (+90%). The vendor range states no click-to-lead and mixes brand and non-brand.
 - LinkedIn UK: €312 vs €150 (+108%). The vendor range states no region or lead type.
 
-**Sensitivity (LinkedIn UK):** CPC is the swing input and UK data is MISSING. At €9 (the CPM ÷ CTR implied CPC) cost per MQL is €401; at the US median €10.2 it is €455, over the ceiling. Click-to-lead is the biggest driver for both channels (earlier simulation rank correlation −0.78).
+**Sensitivity (LinkedIn UK):** CPC is the swing input and UK data is not found. At €9 (the CPM ÷ CTR implied CPC) cost per MQL is €401; at the US median €10.2 it is €455, over the ceiling. Click-to-lead is the biggest driver for both channels (earlier simulation rank correlation −0.78).
 
 ## Ceiling (worked)
 
@@ -59,7 +59,7 @@ Target €300–€450 per MQL (assumption, approved at checkpoint 2) [S18]. It 
 | Paid blended, with 30–50 paid hours (€1,800–€3,000) | €352–€370 |
 | Implied max cost per lead | Google €144–€216 (48%), LinkedIn €114–€171 (38%); full span €108–€270; strategy stop rule: CPL above €270 or under 36% qualify |
 
-**Flag:** a 2–5 seat Team plan lists at about $480–$1,500 a year (€442–€1,380). At 100% gross margin (the best case) the option B paid cost of €24,900 needs 19–57 such deals, 28–83% of 69 MQLs [08m-F6]. The ceiling therefore pays off only if sales converts demos into larger deals. Break-even formula: deals = ceil(cost ÷ (deal value × gross margin)); deal value and margin are MISSING (inputs §9). No pipeline check without confirmed values.
+**Flag:** a 2–5 seat Team plan lists at about $480–$1,500 a year (€442–€1,380). At 100% gross margin (the best case) the option B paid cost of €24,900 needs 19–57 such deals, 28–83% of 69 MQLs [08m-F6]. The ceiling therefore pays off only if sales converts demos into larger deals. Break-even formula: deals = ceil(cost ÷ (deal value × gross margin)); deal value and margin: connect HubSpot for your deal values (inputs §9). No pipeline check without confirmed values.
 
 ## Floor (worked)
 
@@ -70,7 +70,7 @@ Target €300–€450 per MQL (assumption, approved at checkpoint 2) [S18]. It 
 
 - Google €13,500 over 59 days reaches 30 MQLs at the ceiling and 40 at typical. 15–20 conversions would be a first signal only.
 - LinkedIn UK €9,000 reaches 29 MQLs at typical and about 20 at the ceiling (first signal). At the low-case rates it gets about 25 leads in 39 days, under the 50 a month LinkedIn wants; the plan stays a learning test.
-- Test budget range (per channel, 30 MQLs): €10,000–€13,500. Inputs §3 test budget is MISSING and Setup says "research", so the strategy's €22,500 is the cap checked here.
+- Test budget range (per channel, 30 MQLs): €10,000–€13,500. Inputs §3 test budget could not be read and Setup says "research", so the strategy's €22,500 is the cap checked here.
 - A/B test ring-fence: 10% of each part (€1,350 Google, €900 LinkedIn). At about 4,260 US clicks the hook test is likely directional only.
 
 ## Budget options
@@ -93,7 +93,7 @@ Stop rules (all options, from strategy 06-D6): pause an ad group or set at €1,
 
 Scale a part when its trailing 14-day cost per MQL is at or under €450 with 15+ MQLs and sales accepts quality; steps of at most 30%, 7 days apart.
 
-**Organic detail.** Hours per post (1–1.5) and per article (8–12) are assumptions; click rate per post and tools cost are MISSING. Company-page median reach is 659 impressions per post [S15]. SEO click loss from AI answers 34.5–84% [S16, S17]; social reach loss MISSING. Organic alone: option C about €4,700 per MQL (range €1,664–€15,600; earlier simulation P50 €5,020); option A/B about €5,460 on an assumed 1 MQL. It fails the ceiling in every option, so organic is judged on leading indicators (impressions, clicks to the demo page, returning visitors) and as landing-page support for paid, not on MQLs, until month 6. Review points: B and A at months 3 and 6 (extend only if combined stays at or under €450); C at months 3, 6, 9 and 12.
+**Organic detail.** Hours per post (1–1.5) and per article (8–12) are assumptions; click rate per post and tools cost are not found. Company-page median reach is 659 impressions per post [S15]. SEO click loss from AI answers 34.5–84% [S16, S17]; social reach loss not found. Organic alone: option C about €4,700 per MQL (range €1,664–€15,600; earlier simulation P50 €5,020); option A/B about €5,460 on an assumed 1 MQL. It fails the ceiling in every option, so organic is judged on leading indicators (impressions, clicks to the demo page, returning visitors) and as landing-page support for paid, not on MQLs, until month 6. Review points: B and A at months 3 and 6 (extend only if combined stays at or under €450); C at months 3, 6, 9 and 12.
 
 **Why B.** It is the only option that passes on both the paid part and the combined total. A leaves the UK untested and fails combined narrowly because 40 MQLs carry the organic cost. C is the strategy as approved, but its 12-month organic adds €25,000–€31,000 for about 6 MQLs and fails combined by 30–75%; if the user wants C for brand or SEO reasons, it must be approved as a leading-indicator investment, not an MQL source.
 
@@ -112,7 +112,7 @@ Per channel in the expected case: Google €8,930 / €11,610 / €15,090 (€35
 Gates for each step:
 1. Trailing 14-day cost per MQL at or under €450 in the channel, with 15+ MQLs in the last 30 days.
 2. Sales accepts lead quality (at least 36% of demo requests qualify).
-3. Sales confirms demo capacity for the new volume (assumed, demos per week MISSING).
+3. Sales confirms demo capacity for the new volume (assumed, demos per week not found).
 4. Google: lost impression share to budget above 10% (assumption); if spend sits under 50% of budget, add nothing.
 5. LinkedIn: frequency at or under 4 per member in 7 days, CTR not down 30%.
 6. Before month 2 money is released: demo-to-deal data and a deal value from the company, because €450 per MQL pays back only on deals larger than a Team plan.
@@ -125,8 +125,8 @@ Considered because the user asked at checkpoint 2. **Dropped.**
 
 | Placement | Price | Reach | Effective CPM | Expected cost per MQL | vs main channels |
 |---|---|---|---|---|---|
-| Smashing sponsored article [S13] | €5,000 | 514,000 monthly page views of the whole site, not per article | MISSING | MISSING; needs about 1,150 clicks (€4.35 each) to reach €450 | Google €333, LinkedIn €312 |
-| UX Design Weekly, one issue [S12] | $500 (about €460) | 35,000+ subscribers, open rate MISSING | about €65 per 1,000 opens if the 20% open rate of Hack Design [S14] applied (proxy) | MISSING; needs about 104 clicks | LinkedIn UK CPM €38–€80 |
+| Smashing sponsored article [S13] | €5,000 | 514,000 monthly page views of the whole site, not per article | could not be read | could not be read; needs about 1,150 clicks (€4.35 each) to reach €450 | Google €333, LinkedIn €312 |
+| UX Design Weekly, one issue [S12] | $500 (about €460) | 35,000+ subscribers, open rate could not be read | about €65 per 1,000 opens if the 20% open rate of Hack Design [S14] applied (proxy) | could not be read; needs about 104 clicks | LinkedIn UK CPM €38–€80 |
 
 Reasons: no per-article reach or opens, so cost per MQL cannot be built bottom-up; designer audiences, while the target is product managers; no role targeting and no lead form; the MQL profile (company size, country) cannot be filtered. The SEO step also dropped them from the backlink side (bought placements are not earned links). One UX Design Weekly issue could be a later experiment once the demo funnel is proven.
 
@@ -142,8 +142,8 @@ CPC, click-to-lead, lead-to-MQL per channel (Cost ranges table); USD→EUR 0.92 
 
 - From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - From public benchmark data. Connect HubSpot API for more depth.
-- MISSING: deal value and gross margin (inputs §9); organic tools budget and click rate per post; a sourced USD→EUR rate.
-- [NEED: sales confirms demo capacity and UK demo staffing]; [NEED: final landing URL]; legal review of consent text and US/UK advertising law.
+- Connect HubSpot for your deal values.
+- Not found: [NEED: sales confirms demo capacity and UK demo staffing]; [NEED: final landing URL]; legal review of consent text and US/UK advertising law.
 - Platform minimums were read from help-page summaries and not re-opened this run.
 
 ## Sources

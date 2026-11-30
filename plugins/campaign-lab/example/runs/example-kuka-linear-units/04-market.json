@@ -23,8 +23,8 @@
   "Germany installed 24,800 robots in 2025; 2026 expected lower, recovery from 2027 (IFR via trade press, snippet).",
   "Proposed window 2027-02-15 to 2027-04-11 (56 days, about €536 a day) covering LogiMAT 16-18 Mar and HANNOVER MESSE 5-8 Apr; Easter dip in the middle.",
   "LinkedIn EMEA CPM €29.23, CPC €4.82 (not DACH); Display DACH CPM €0.40-2.50; cost per new visitor has no public benchmark.",
-  "MM MaschinenMarkt: 684,891 page impressions and 24,521 newsletter subscribers per month; Automationspraxis Sponsored Article PLUS €3,000-4,500; open rates and per-article reach MISSING.",
-  "Cost per MQL only derived from US data ($280-568 LinkedIn); target cost per MQL MISSING in inputs."
+  "MM MaschinenMarkt: 684,891 page impressions and 24,521 newsletter subscribers per month; Automationspraxis Sponsored Article PLUS €3,000-4,500; open rates and per-article reach could not be read.",
+  "Cost per MQL only derived from US data ($280-568 LinkedIn); target cost per MQL could not be read in inputs."
  ],
  "key_findings": [
   {
@@ -49,7 +49,7 @@
   },
   {
    "id": "04-F7",
-   "text": "Automationspraxis Sponsored Article PLUS packages cost €3,000, €3,750 or €4,500 (valid from 2025-10-01); newsletter has 4,259 recipient addresses; open rate MISSING.",
+   "text": "Automationspraxis Sponsored Article PLUS packages cost €3,000, €3,750 or €4,500 (valid from 2025-10-01); newsletter has 4,259 recipient addresses; open rate could not be read.",
    "label": "proxy"
   },
   {
@@ -64,7 +64,7 @@
   },
   {
    "id": "04-F15",
-   "text": "No public cost per new visitor benchmark; floor is CPC divided by new-visitor share (share MISSING).",
+   "text": "No public cost per new visitor benchmark; floor is CPC divided by new-visitor share (share not found).",
    "label": "inferred"
   }
  ],
@@ -152,7 +152,7 @@
     "lang": "de",
     "country": "DE",
     "trend": "public data only",
-    "index_note": "autocomplete: arten, wechselsystem, elektrisch, hersteller, kaufen; volume MISSING",
+    "index_note": "autocomplete: arten, wechselsystem, elektrisch, hersteller, kaufen; volume not found",
     "type": "proxy",
     "sources": [
      "S6"
@@ -423,7 +423,7 @@
     "currency": "EUR",
     "reach": 4259,
     "reach_basis": "newsletter recipients",
-    "note": "price tiers 3,000/3,750/4,500 plus VAT, title mapping unclear; per-article reach MISSING; reach is the newsletter list",
+    "note": "price tiers 3,000/3,750/4,500 plus VAT, title mapping unclear; per-article reach could not be read; reach is the newsletter list",
     "sources": [
      "S14",
      "S15"
@@ -435,7 +435,7 @@
     "currency": "EUR",
     "reach": 684891,
     "reach_basis": "page views",
-    "note": "site-level page impressions per month; advertorial price in a PDF price list: MISSING",
+    "note": "site-level page impressions per month; advertorial price in a PDF price list: not found",
     "sources": [
      "S8"
     ]
@@ -666,16 +666,16 @@
    "Dress pack and positioner terms show almost no typed demand; German trade terms untested",
    "Commercial-intent gripper queries (wechselsystem, elektrisch, kaufen) are thinly covered against hobby intent",
    "MM end-effector issue (3 May 2027) falls after the window",
-   "Romandy and Ticino media and search coverage MISSING"
+   "Romandy and Ticino media and search coverage not found"
   ],
   "organic": null
  },
  "gaps": [
   "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
-  "MISSING: readable prices, open rates and per-article reach in Konradin, Vogel, VDI, Wiley kits (PDFs not readable); Austrian media; MM price list",
+  "Could not be read: readable prices, open rates and per-article reach in Konradin, Vogel, VDI, Wiley kits (PDFs not readable); Austrian media; MM price list",
   "From public social data. Connect LinkedIn Community Management API for more depth.",
-  "MISSING: DACH industrial CPC and LinkedIn CPM; cost per new visitor benchmark",
-  "MISSING: target cost per MQL in inputs (research decides); Swiss cantonal holiday detail and Sportferien 2027 by canton",
+  "Not found: DACH industrial CPC and LinkedIn CPM; cost per new visitor benchmark",
+  "Not found: target cost per MQL in inputs (research decides); Swiss cantonal holiday detail and Sportferien 2027 by canton",
   "companies/kuka/brand.md is an empty template at the time of writing"
  ],
  "sources": [

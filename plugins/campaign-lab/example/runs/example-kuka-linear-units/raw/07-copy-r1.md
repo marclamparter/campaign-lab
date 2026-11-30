@@ -126,7 +126,7 @@ New hero and benefit copy, **to create** on the existing page. Both A and B land
 - **Teaser** (238 characters): Begrenzt die Reichweite des Roboters Ihre Zelle, kann eine Lineareinheit eine weitere Achse ergänzen. Bis zu vier Roboter lassen sich auf einer KUKA Lineareinheit betreiben. Bei der Auswahl des richtigen Zusatzmoduls berät KUKA Sie gerne.
 - **Newsletter teaser line:** Lineareinheit für die Roboterzelle: bis zu vier Roboter auf einer Einheit
 - **Link:** the German linear-units page with UTM `utm_source=automationspraxis`
-- [NEED: KUKA to supply the facts for the article body. Until then the copy makes no promise about what the article covers, and no claim beyond P1, P2 and P5.]
+- Not found: [NEED: KUKA to supply the facts for the article body. Until then the copy makes no promise about what the article covers, and no claim beyond P1, P2 and P5.]
 
 ## CTA buttons
 
@@ -150,8 +150,8 @@ Base: `<DE-Lineareinheiten-URL>?utm_source=<source>&utm_medium=<medium>&utm_camp
 | Automationspraxis newsletter teaser | automationspraxis | newsletter | newsletter_teaser | none |
 
 - If LinkedIn is split into campaigns per country, add `_de`, `_at` or `_ch` to `utm_campaign`.
-- [NEED: which tool reads the UTMs and reports first-time visitors. Cookie consent lowers the count.]
-- [NEED: the German linear-units URL. The brand file has only the en-de path.]
+- Not found: [NEED: which tool reads the UTMs and reports first-time visitors. Cookie consent lowers the count.]
+- Not found: [NEED: the German linear-units URL. The brand file has only the en-de path.]
 
 ## Visual placeholders
 
@@ -159,7 +159,7 @@ Base: `<DE-Lineareinheiten-URL>?utm_source=<source>&utm_medium=<medium>&utm_camp
 - **[VISUAL 2: landing page hero. Same motif, wide, about 1920 × 800 px, with space on the left for the headline.]**
 - **[VISUAL 3: Automationspraxis lead image, a KUKA linear unit in a cell, about 1200 × 675 px (16:9). [NEED: Konradin's image spec.]]**
 - Google RSA: text only.
-- [NEED: image rights and approval for KUKA product photos.]
+- Not found: [NEED: image rights and approval for KUKA product photos.]
 
 ## Claim map
 
@@ -202,15 +202,15 @@ Kept as they passed: the hook as test variable, the hook A text, Google H1 A and
 
 ## Gaps
 
-- [NEED: a German version of the linear-units brochure. Until then the copy says "Englisch".]
-- [NEED: the German linear-units page URL, for the final URLs and the UTMs.]
-- [NEED: confirm on the live page that the brochure is ungated (checkpoint 2 assumption).]
-- [NEED: KUKA's confirmed follow-up text after the consultation form.]
-- [NEED: which analytics tool reads the UTMs and counts new visitors (no GA4).]
-- [NEED: German LinkedIn CTA preset labels, checked in Campaign Manager.]
-- [NEED: privacy URL and legal review of the consent line; Konradin's article label (UWG, Swiss UWG, GDPR).]
-- [NEED: facts from KUKA for the article body; Konradin views per article; Konradin image spec.]
-- [NEED: rights for the product photos in VISUAL 1 to 3.]
+- Not found: [NEED: a German version of the linear-units brochure. Until then the copy says "Englisch".]
+- Not found: [NEED: the German linear-units page URL, for the final URLs and the UTMs.]
+- Not found: [NEED: confirm on the live page that the brochure is ungated (checkpoint 2 assumption).]
+- Not found: [NEED: KUKA's confirmed follow-up text after the consultation form.]
+- Not found: [NEED: which analytics tool reads the UTMs and counts new visitors (no GA4).]
+- Not found: [NEED: German LinkedIn CTA preset labels, checked in Campaign Manager.]
+- Not found: [NEED: privacy URL and legal review of the consent line; Konradin's article label (UWG, Swiss UWG, GDPR).]
+- Not found: [NEED: facts from KUKA for the article body; Konradin views per article; Konradin image spec.]
+- Not found: [NEED: rights for the product photos in VISUAL 1 to 3.]
 - From public Google search data. Connect Google Ads Keyword Planner API for more depth.
 - New asset **to create:** the hero and benefit copy on the existing German linear-units page.
 - For the brand auditor: 07-verify re-read P1, P2, P5 and P6 on live pages, and they match. P6 can move to current in brand.md.

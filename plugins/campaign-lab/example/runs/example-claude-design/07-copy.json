@@ -71,7 +71,7 @@
       {"text": "Privacy Policy link, consent text and rights", "where": "consent lines", "source": "S6 (assumption, flagged for legal review)"},
       {"text": "I can unsubscribe at any time", "where": "optional checkbox, LinkedIn and landing", "source": "assumption, flagged for legal review (07v-C19)"}
     ],
-    "needs": ["[NEED: sales confirms demo offer, contact step and UK demo staffing]", "[NEED: final landing URL on claude.com]", "[NEED: legal review, assumptions] consent text and lawful basis (UK GDPR), unsubscribe mechanism, US privacy, UK and US advertising law (MISSING in inputs §5)", "[NEED: source every Figma statement before the vs-Figma page is written]", "[NEED: Anthropic names the role behind the guest-post byline 'Claude Design product team, Anthropic']", "[NEED: re-check P3, P6, P7, P16, P17 wording on the live page before launch]", "To create: team-demo landing page, form, contact step, live demo"],
+    "needs": ["Not found: [NEED: sales confirms demo offer, contact step and UK demo staffing]", "Not found: [NEED: final landing URL on claude.com]", "Not found: [NEED: legal review, assumptions] consent text and lawful basis (UK GDPR), unsubscribe mechanism, US privacy, UK and US advertising law (not found in inputs §5)", "Not found: [NEED: source every Figma statement before the vs-Figma page is written]", "Not found: [NEED: Anthropic names the role behind the guest-post byline 'Claude Design product team, Anthropic']", "Not found: [NEED: re-check P3, P6, P7, P16, P17 wording on the live page before launch]", "To create: team-demo landing page, form, contact step, live demo"],
     "round": 3,
     "changes_after_verifier": ["Round 3 (checkpoint 3): hook_why and 07-F5 restated as one HN comment (S4); 'PMs frame' deleted (07v-F18)", "Round 3: 'Decks' kept, backed by P7 PPTX export (07v-C2 closed by ruling)", "Round 3: Vercel quote labelled Partner quote, not customer proof", "Round 3: demo offer to create; consent, unsubscribe and UK/US advertising law marked assumptions for legal review", "Round 3: vs-Figma rule and guest-post byline added", "Round 2: 07v-C15 fixed, 'or Netlify' dropped, H6 replaced, path counts clarified"],
     "hook_why": {"text": "One HN commenter compares Claude Design for a PM with a designer using Figma (S4, one comment). No competitor ad sells decks from the buyer's own design system, so A tests 'built from your design system' and B 'on brand from the first version', the strategy's two angles in the same form.", "based_on": ["06-D3", "04-F10", "S4", "P6", "P3"]},
@@ -97,7 +97,7 @@
         {"label": "Headlines (H2-H13 shared; H14 pricing group only)", "main": "Book a team demo\nClaude Design for teams\nIncluded in every Claude plan\nUse your real components\nA first version, on brand\nComment on any element\nLinks private by default\nExport to PPTX or PDF\nExport to Google Slides\nHand off to Claude Code\nSee Claude Design live\nClaude Design by Anthropic\nClaude Design plans for teams", "second": null},
         {"label": "Descriptions (D2-D4)", "main": "Book a live team demo of Claude Design with Anthropic's sales team.\nExport to PDF, PPTX or Google Slides, or hand off to Claude Code.\nClaude Design comes with every Claude plan, Free included.", "second": null},
         {"label": "Paths", "main": "claude-design\nteam-demo", "second": null},
-        {"label": "Final URL", "main": "[NEED: team-demo landing page on claude.com]; never claude.ai/design", "second": null}]},
+        {"label": "Final URL", "main": "Not found: [NEED: team-demo landing page on claude.com]; never claude.ai/design", "second": null}]},
       {"id": "linkedin-form", "name": "LinkedIn UK Lead Gen Form ad (shared parts)", "group": "ads", "fields": [
         {"label": "Headline", "main": "Book a team demo of Claude Design", "second": null},
         {"label": "Description", "main": "A live demo of Claude Design for your team, run by Anthropic's sales team.", "second": null},
@@ -143,8 +143,8 @@
   "gaps": [
     "'Decks' kept at checkpoint 3, backed by the PPTX export claim (P7); the live product page does not say decks, and the brand auditor could add an output-type proof point.",
     "To create: team-demo landing page, form, sales contact step and the live demo; no length, scope or response time in copy.",
-    "[NEED: final landing URL]; [NEED: sales confirms offer and UK demo staffing].",
-    "Assumptions flagged for legal review: consent text and lawful basis (UK GDPR), unsubscribe mechanism, privacy URL, US privacy and UK/US advertising law (MISSING in inputs §5).",
+    "Not found: [NEED: final landing URL]; [NEED: sales confirms offer and UK demo staffing].",
+    "Assumptions flagged for legal review: consent text and lawful basis (UK GDPR), unsubscribe mechanism, privacy URL, US privacy and UK/US advertising law (not found in inputs §5).",
     "vs-Figma page: source every Figma statement before the page is written.",
     "Guest-post byline 'Claude Design product team, Anthropic'; Anthropic names the role.",
     "Banked hook 'From rough idea to working prototype' considered and not used ('prototype' not on the product page)."

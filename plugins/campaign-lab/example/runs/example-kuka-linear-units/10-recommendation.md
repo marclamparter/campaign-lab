@@ -26,7 +26,7 @@
 - **Ceiling:** €12 per new visitor (proposed from research, approved at checkpoint 2; an assumption, not confirmed by KUKA). C passes at P50 by €0.24; the chance of finishing under €12 is 52% (simulated). CPM stays within the €30–60 target at P50 and under the €70 maximum at P90.
 - **Targets:** new visitors land at the low end of the 2,500–5,000 target. The reach target (40,000–100,000) and the frequency target (6–12) cannot both be met with a pool of 105,000.
 - **Path to MQLs:** information only. New visitors build a retargeting pool for KUKA's module-advice consultation, which is the MQL path (inputs §1a). There's no number, because the visitor-to-request rate has no source.
-- **Break-even (assumption):** deals to break even = €30,000 ÷ (deal value × gross margin); deal value for one deal to pay back = €30,000 ÷ gross margin. Deal value and gross margin are MISSING (inputs §9).
+- **Break-even (assumption):** deals to break even = €30,000 ÷ (deal value × gross margin); deal value for one deal to pay back = €30,000 ÷ gross margin. Deal value and gross margin: connect HubSpot for your deal values (inputs §9).
 
 ## 3. Why this option
 
@@ -49,7 +49,7 @@ Option A looks cheaper at P50 (€11.74 against €11.76), but A's €11.74 cove
   - German brochure exists, and the download has no form;
   - budget net of VAT;
   - MQL definition is the template default;
-  - deal value and margin MISSING.
+  - deal value and margin: connect HubSpot for your deal values.
 - **Research gaps:** LinkedIn and Meta ad libraries, social channels and Google Trends: public data only; 6 of 11 competitors are unscored.
 
 ## 5. Stop rules and trigger points

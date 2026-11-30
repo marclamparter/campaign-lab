@@ -8,7 +8,7 @@
 
 - **No option passes the €12 ceiling at the typical (P50-style) bottom-up figure.** Blended cost per new visitor: A €14.3, B €12.8, C €12.3. All three pass at the favourable end (€3.8–5.2) and fail at the unfavourable end (€39–44). C is within about 3% of the ceiling, which is inside model error. [08m-F3]
 - **LinkedIn is the problem.** Bottom-up: CPM €48 ÷ CTR 0.33% = €14.5 per click ÷ 0.8 new-visitor share = **€18.2 per new visitor** (range €6.7–46.7). The vendor cross-check (EMEA CPC €4.82 → €6.0) is 3x lower; the two do not reconcile, as the strategy warned (06-F6). Judged on the bottom-up figure. [08m-F1, 08m-F9]
-- **Google Search is the cheaper channel on paper:** €3.50 CPC ÷ 0.8 = **€4.4 per new visitor** (range €1.6–11.7), but linear-unit term volume is MISSING, so spend capacity (assumed €2,000–8,000 over 56 days) decides how much of the budget it can absorb. [08m-F2]
+- **Google Search is the cheaper channel on paper:** €3.50 CPC ÷ 0.8 = **€4.4 per new visitor** (range €1.6–11.7), but linear-unit term volume is not found, so spend capacity (assumed €2,000–8,000 over 56 days) decides how much of the budget it can absorb. [08m-F2]
 - **Sponsored article:** at €4,500 it needs about 20,800 views per article (at 2% click-out, 0.9 new share) to meet €12 per new visitor. Newsletter-only effective CPM is about €2,650–4,230 against LinkedIn about €48. Book only if Konradin confirms views near that level; otherwise the money goes to LinkedIn (Option B or C). [08m-F6]
 - **My pick: Option C** (LinkedIn €19,000, Google €4,000, €7,000 flex held to day 28, no article). Nearest to the ceiling, best upside, and it tests Google's capacity before committing. Say plainly to the user that C is a test that may miss €12 on LinkedIn; the stop rules cap that exposure.
 - Floor met: LinkedIn runs about €340–460 per day (platform minimum is $10/day; LinkedIn recommends $80–150/day), Google about €71 per day.
@@ -35,11 +35,11 @@ All DACH values are proxies; US and EMEA values flagged. Currency €; USD sourc
 | LinkedIn CPC (derived CPM ÷ CTR) | €6.7 | €14.5 | €28.0 | Bottom-up. Vendor EMEA €4.82; US manufacturing $4.80–7.90 (US) | derived |
 | New-visitor share of clicks | 1.0 | 0.8 | 0.6 | Assumption (strategy). LinkedIn "clicks" include non-landing clicks: risk to the typical | 06 assumptions |
 | LinkedIn cost per new visitor | €6.7 | **€18.2** | €46.7 | derived | |
-| Google Search CPC | €1.5 | €3.5 | €7.0 | DACH: automotive €1.20–5.00, SaaS €2.50–9.00 (S7); EU B2B €2–5 (unverified); US industrial $4.28–7.70 (US). No Maschinenbau row: MISSING | S7, S8 |
+| Google Search CPC | €1.5 | €3.5 | €7.0 | DACH: automotive €1.20–5.00, SaaS €2.50–9.00 (S7); EU B2B €2–5 (unverified); US industrial $4.28–7.70 (US). No Maschinenbau row: not found | S7, S8 |
 | Google Search CTR | 6% | 4% | 2.5% | Assumption, no source found | assumption |
 | New-visitor share (search) | 0.95 | 0.8 | 0.6 | Assumption; branded terms (kuka linearachse) pull returning users | assumption |
 | Google cost per new visitor | €1.6 | **€4.4** | €11.7 | derived | |
-| Google spend capacity, 56 days | €8,000 | €4,500 | €2,000 | Assumption; keyword volume MISSING; check Keyword Planner | assumption |
+| Google spend capacity, 56 days | €8,000 | €4,500 | €2,000 | Assumption; keyword volume could not be read; check Keyword Planner | assumption |
 
 US flags: US manufacturing LinkedIn CPC/CTR (S5) and US industrial Google CPC are US data; no local adjustment applied because no DACH industrial source exists. DACH CPM is reported dearest in Europe, so the typical CPM leans up.
 
@@ -50,7 +50,7 @@ Path to MQLs (information only, no MQL target): new visitor → brochure view or
 - Ceiling: max **€12 per new visitor** at P50, research-proposed, approved at checkpoint 2 (status: assumption). Target €6–12; LinkedIn CPM €30–60, max €70.
 - Implied limits for stop rules: max CPC = €12 × new-visitor share 0.8 = **€9.6**. At CTR 0.33% that needs CPM ≤ **€31.7**; at CTR 0.45% CPM ≤ €43.
 - LinkedIn typical €18.2: fails (+52%). Google typical €4.4: passes. Blended typical in the options table.
-- No pipeline check: deal value MISSING (inputs §9).
+- No pipeline check: deal value: connect HubSpot for your deal values (inputs §9).
 
 ## Floor (worked)
 
@@ -65,7 +65,7 @@ Path to MQLs (information only, no MQL target): new visitor → brochure view or
 |---|---|---|---|
 | LinkedIn | €21,500 (€384/day) | €26,000 (€464/day) | €19,000 (€339/day) + flex |
 | Google Search | €4,000 (€71/day) | €4,000 (€71/day) | €4,000 + flex up to €3,000 |
-| Article | €4,500 (visitors not counted: views MISSING) | none | none |
+| Article | €4,500 (visitors not counted: views could not be read) | none | none |
 | Flex / reserve | inside LinkedIn €1,500–2,500 | inside LinkedIn | €7,000 held to day 28, to Google up to capacity if ≤ €12, else LinkedIn |
 | Total / daily | €30,000 / €536 | €30,000 / €536 | €30,000 / €536 |
 | New visitors fav / typ / unf | 5,758 / 2,097 / 675 | 6,433 / 2,344 / 771 | 7,883 / 2,431 / 771 |
@@ -84,10 +84,10 @@ Stop rules (all options; from 06-strategy): CPM above €70 for 7 days after day
 
 | | LinkedIn | Google Search | Automationspraxis article |
 |---|---|---|---|
-| Effective CPM | €30–70 (typ €48) | CPC × CTR × 1,000 = about €90–175 (typ €140) | MISSING for views; newsletter only: €4,500 ÷ (4,259 × 25–40% opens) = about €2,650–4,230 |
+| Effective CPM | €30–70 (typ €48) | CPC × CTR × 1,000 = about €90–175 (typ €140) | could not be read for views; newsletter only: €4,500 ÷ (4,259 × 25–40% opens) = about €2,650–4,230 |
 | Cost per new visitor | €6.7–46.7 (typ €18.2) | €1.6–11.7 (typ €4.4) | Break-even views for €12: €4,500 ÷ (12 × 0.02 × 0.9) = about 20,800 |
 | Matching LinkedIn CPM €48 | | | needs about 93,750 views |
-| Evidence | proxy | proxy, capacity MISSING | price S9, list 4,259 S10; views MISSING |
+| Evidence | proxy | proxy, capacity not found | price S9, list 4,259 S10; views not found |
 
 The article buys editorial depth and trade-media presence before the fairs, not cheap visitors. It is only defensible as awareness if Konradin confirms very high views per article.
 
@@ -105,7 +105,7 @@ Gates for each step (all must hold, measured over the last 14 days):
 1. Blended cost per new visitor at or below €12, and the channel being scaled at or below €12 on its own.
 2. At least 1,500 new visitors counted via UTM in the test window (below that, the cost figure is not stable).
 3. Frequency below 3 per member per 7 days; if above, widen the audience (more roles, smaller companies) before adding budget.
-4. Google: scale only while impression share lost to budget is the limit, not volume (capacity MISSING until measured).
+4. Google: scale only while impression share lost to budget is the limit, not volume (capacity not found until measured).
 5. KUKA confirms the brochure and consultation path work and sales accepts the consultation requests' quality.
 
 Capacity (assumption, not sourced): LinkedIn pool about 105,000 reachable members; at €35,000 per month with about 75% on LinkedIn, impressions run about 5 per member per month, so month 3 depends on audience expansion.

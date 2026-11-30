@@ -96,7 +96,7 @@ function runData(id) {
   }
 
   function missingTag(reason) {
-    return el("span", { class: "cl-missing", title: reason || "", text: "MISSING" });
+    return el("span", { class: "cl-missing", title: reason || "", text: "not in this run" });  // W2: never the word MISSING
   }
 
   /* obj[field] as text. MISSING with its reason if the build listed it; a note if derived.
@@ -839,14 +839,14 @@ function runData(id) {
   }
 
   /* The note for a value the build left out: MISSING with its reason, or "none". */
-  var gapWord = "MISSING";  // awareness runs say "not in this run" (set from the front row below)
+  var gapWord = "not in this run";  // W2: every run says "not in this run", never MISSING
   function gap(row, field, short) {
     if (row && row.absent && Object.prototype.hasOwnProperty.call(row.absent, field)) {
       return el("span", { class: "cl-none", title: row.absent[field], text: "none" });
     }
     var why = row && row.missing && row.missing[field];
     if (short) return el("span", { class: "cl-miss", title: why || "" }, [el("b", { text: gapWord })]);
-    return el("span", { class: "cl-miss" }, [el("b", { text: gapWord }), why ? " " + (gapWord === "MISSING" ? why : why.replace(/^MISSING\s*/, "")) : ""]);
+    return el("span", { class: "cl-miss" }, [el("b", { text: gapWord }), why ? " " + why.replace(/^MISSING\s*/, "") : ""]);
   }
 
   function isGap(row, field) {
@@ -880,7 +880,7 @@ function runData(id) {
     var d = runData("front");
     if (d.status !== "ok") return;
     var f = normalise(d.data)[0] || {};
-    gapWord = f.goal === "awareness" ? "not in this run" : "MISSING";
+    gapWord = "not in this run";
     document.querySelectorAll("[data-goal]").forEach(function (n) { n.hidden = (n.getAttribute("data-goal") === "awareness") !== (f.goal === "awareness"); });
     document.querySelectorAll("[data-floor]").forEach(function (n) {
       n.hidden = f.below_floor === null || f.below_floor === undefined ||
@@ -1104,7 +1104,7 @@ function runData(id) {
     for (var t = 0; t <= max + 1e-9; t += st) out.push(Math.round(t * 1000) / 1000);
     return out;
   }
-  function failed(host, id) { host.replaceChildren(el("span", { class: "cl-miss" }, [el("b", { text: "MISSING" }), " no data for this chart (" + id + ")"])); }
+  function failed(host, id) { host.replaceChildren(el("span", { class: "cl-miss" }, [el("b", { text: "Not in this run:" }), " no data for this chart (" + id + ")"])); }
 
   /* Range bar under a KPI: P10–P90, P50 tick, optional band and limit line. */
   function rangeBar(node, o) {
@@ -1376,7 +1376,7 @@ function runData(id) {
          { lw: 180, rh: 24, id: "rail", label: v.title });
     return undefined;
   });
-  var miss = function (t) { return el("li", { class: "d-miss", text: "MISSING: " + String(t).replace(/^(\s*MISSING:?\s*)+/i, "") }); };
+  var miss = function (t) { return el("li", { class: "d-miss", text: String(t).replace(/^(\s*MISSING:?\s*)+/i, "Not found: ") }); };
   drawing("d-detail", ["rail"], function (D) {
     var r = railRow(D, ui.rail), items = (r.detail || []).map(function (t) { return /^\s*MISSING/i.test(t) ? miss(t) : el("li", { text: fmt(t) }); });
     return items;
@@ -1403,8 +1403,6 @@ function runData(id) {
     dlg.querySelectorAll(".d-results-wrap").forEach(function (n) { n.hidden = !(r.key_results || r.results || []).length || !!group; });
     if (!dlg.open) { dlg.showModal(); dlg.focus(); }  // V6: the dialog holds the focus, not its close button
     redraw(DIALOG_DRAWS);
-    var c = document.getElementById("d-close");
-    if (c) c.focus();
   }
 
   document.querySelectorAll(".cl-steps").forEach(function (host) {  // on the rail itself: gone with the page when it reloads

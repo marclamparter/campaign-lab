@@ -67,7 +67,7 @@
     "also_seen": ["Gamma", "Wix", "Replit", "Magic Patterns", "UXPin", "Framer", "Miro"],
     "gaps_openings": [
       "Few competitor LinkedIn ads carry an offer: 81% (Figma) and 85% (Canva) have none (proxy, undated tracker).",
-      "Google search around design is crowded and long-lived: Canva 109 search ads (longest 51 months), Figma 43 (longest 18 months); ad text MISSING.",
+      "Google search around design is crowded and long-lived: Canva 109 search ads (longest 51 months), Figma 43 (longest 18 months); ad text not found.",
       "Brand governance is contested: Adobe Brand Check (beta) and Canva brand intelligence (snippet).",
       "Developer reach favours Anthropic: 102k GitHub followers vs 1.1k to 32k; Stitch skills repo is the closest rival asset.",
       "UK demand is real: Figma's largest European market; Lovable's third-largest by paying users."
@@ -77,10 +77,10 @@
   },
   "gaps": [
     "From public YouTube data. Connect YouTube Data API v3 for more depth.; the Chrome LinkedIn session redirected to Anthropic's own page, nothing used.",
-    "MISSING: Reddit could not be read (blocked for agents); links for a manual read in the report.",
+    "Could not be read: Reddit could not be read (blocked for agents); links for a manual read in the report.",
     "From public ad library data. Connect Meta Ad Library API for more depth.; paid rests on one undated tracker; Adobe and Lovable tracker pages returned 404.",
     "From public developer community data. Connect GitHub REST API for more depth.",
-    "MISSING: independent market ranking of AI design tools; Fast Company and Canva newsroom returned 403 (snippet only)."
+    "Could not be read: independent market ranking of AI design tools; Fast Company and Canva newsroom returned 403 (snippet only)."
   ],
   "sources": [
     {"id": "S1", "title": "TechTarget: As Claude Design debuts, Adobe users and buyers shrug", "url": "https://www.techtarget.com/searchcustomerexperience/news/366642473/As-Claude-Design-debuts-Adobe-users-and-buyers-shrug", "published": "2026-04-27", "accessed": "2026-11-28"},

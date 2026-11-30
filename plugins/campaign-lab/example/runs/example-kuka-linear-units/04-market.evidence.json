@@ -10,7 +10,7 @@
      "evidence": [{"source": "S6", "quote": "roboter greifer wechselsystem", "quote_by": "buyer", "snippet_unverified": false}, {"source": "S6", "quote": "cobot 7th axis track", "quote_by": "buyer", "snippet_unverified": false}], "upstream": [], "section": "Search demand (proxy)"},
     {"id": "04-F3", "text": "Dress pack, positioner and cell-safety terms return no or one suggestion: low typed demand under those words.", "label": "proxy",
      "evidence": [{"source": "S6", "quote": "roboter dresspack", "quote_by": "buyer", "snippet_unverified": false}], "upstream": [], "section": "Search demand (proxy)"},
-    {"id": "04-F4", "text": "Google Trends index could not be read; trend direction and volumes are MISSING.", "label": "observed",
+    {"id": "04-F4", "text": "Google Trends index could not be read; trend direction and volumes could not be read.", "label": "observed",
      "evidence": [], "upstream": [], "section": "Gaps"},
     {"id": "04-F5", "text": "No buyer verbatims found; editorial and vendor advice: start from the application; ISO/TS 15066 for cobot grippers; labour shortage is the SME trigger.", "label": "observed",
      "evidence": [{"source": "S25", "quote": "sondern mit der Anwendung", "quote_by": "vendor", "snippet_unverified": true}, {"source": "S26", "quote": "ISO/TS 15066", "quote_by": "editorial", "snippet_unverified": true}, {"source": "S27", "quote": "Arbeits- und Fachkräftemangel (50 Prozent)", "quote_by": "analyst", "snippet_unverified": true}, {"source": "S31", "quote": "5.5 meter long seventh axis", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Buyer language by role"},

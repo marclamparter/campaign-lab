@@ -36,7 +36,7 @@
 | Own-brand search (Claude Design terms) | €128 / **€328** / €857 (P10/P50/P90); 23% of runs under €200 | Earlier run's simulation, CPC €2.03–5.01 [S9] | simulated (earlier run) |
 | Google non-brand, US | $500–972 (≈ €460–894) | CPL $180–350 ÷ 36% lead-to-MQL [S1, S3] | inferred, bottom-up |
 | LinkedIn, US | $508–911 (≈ €467–838) | CPL $193–346 ÷ 38% [S2, S3] | inferred, bottom-up |
-| LinkedIn, UK | about €288 | Earlier run's build: CPL €75 ÷ 26%, EU rows [S10] | inferred, weak (UK SaaS benchmarks MISSING this run) |
+| LinkedIn, UK | about €288 | Earlier run's build: CPL €75 ÷ 26%, EU rows [S10] | inferred, weak (UK SaaS benchmarks not found this run) |
 | Vendor top-down, US | Google $80–300; LinkedIn $250–1,500 | Toolradar, undated [S1 via 04-market S8] | reported, cross-check only |
 | What a 2–5 seat team pays per year | $480–1,500 list | Team seat $20–25/month × 2–5 seats × 12 (P11) | inferred check, not the basis |
 
@@ -45,7 +45,7 @@ FX: no rate is sourced. The 0.92 USD to EUR rate is the earlier run's assumption
 **Proposal: €300–450 per MQL, status assumption.** Why:
 1. **Own-brand sets the floor of what is realistic.** Searches for "Claude Design" harvest demand Anthropic already has. At P50 €328 it is the cheapest MQL in the research. A ceiling below that (the old €100–200) blocks every channel at P50, so no test can pass. That is what happened in the earlier run [S11].
 2. **Non-brand sets the top.** €450 is just under the low end of both bottom-up non-brand ranges (≈ €460 and €467). Non-brand passes only if a measured campaign beats its best published case. That is a real test, not a rubber stamp. The ads skill's rule applies: optimise on non-brand, and never call a cheap brand CPA a win.
-3. **The plan prices argue against going higher.** A 2-seat team lists at about $480 a year and a 5-seat team at about $1,500 (P11). An MQL above about €450 would cost close to a full first year of a small team before any win rate. Deal value and margin are MISSING (inputs §9), so this is only a check, never the basis (playbook §6.1).
+3. **The plan prices argue against going higher.** A 2-seat team lists at about $480 a year and a 5-seat team at about $1,500 (P11). An MQL above about €450 would cost close to a full first year of a small team before any win rate. Deal value and margin: connect HubSpot for your deal values (inputs §9), so this is only a check, never the basis (playbook §6.1).
 4. **Low end €300.** Below €300 counts as a strength. Own-brand P10 (€128) shows it is possible.
 
 Implied max cost per lead for the stop rules: €450 × lead-to-MQL 36–60% = **€162–270 per demo request** (36% sourced [S3], 60% assumption for a demo form).
@@ -99,7 +99,7 @@ Implied max cost per lead for the stop rules: €450 × lead-to-MQL 36–60% = *
 **Channels rejected:**
 - Meta: excluded in Setup.
 - YouTube, X, Reddit, Display: no cost-per-MQL data. Reddit: public data only.
-- Google UK own-brand: UK volume MISSING and no UK SaaS CPC [04 gaps]. The US ad groups do not target the UK.
+- Google UK own-brand: UK volume not found and no UK SaaS CPC [04 gaps]. The US ad groups do not target the UK.
 
 ## 5. Hook and CTA
 
@@ -188,10 +188,10 @@ The media planner sets the exact thresholds.
 - **Paid media test: €22,500** (US €13,500 + UK €9,000), with 5–10% ring-fenced for tests. Each part is sized to its own floor: 30 MQLs at the €450 ceiling for the US, and a first signal of 20–31 MQLs for the UK.
 - LinkedIn's 50-a-month stabilising level is not reached in 39 days (say so). LinkedIn UK runs at €231/day, above the $50/day under-delivery line.
 - **Paid hours (separate from organic):** 3–5 h/week × 10 weeks × €60 = €1,800–3,000 (estimate).
-- **Organic:** 8–10 h/week × 52 × €60 = €24,960–31,200. Tools are MISSING.
+- **Organic:** 8–10 h/week × 52 × €60 = €24,960–31,200. Tools are not found.
 - **Combined first year:** about €49,300–56,700.
 - **Why not flagged:**
-  - On own-brand search, volume decides how much can be spent (volume MISSING), not competitor budgets.
+  - On own-brand search, volume decides how much can be spent (volume not found), not competitor budgets.
   - Competitor activity is counted in ads, not spend: Figma about 600 Google US ads, Canva about 20,000, Lovable about 2,000 [03-F4, 01-F2]. Figma has 242 LinkedIn UK ads in 30 days [03 gaps].
   - The test is small for a company of Anthropic's size by design (test, then scale).
 - **Risk:** visibility next to Figma on LinkedIn UK. It is a gap, not a reason to raise the budget.
@@ -205,9 +205,9 @@ The media planner sets the exact thresholds.
 - **Closure on 2026-12-14:** brand queries in January may be existing users looking for the old site. The negatives and the customer exclusion handle this. Copy must not mention claude.ai/design.
 - **Brand incrementality:** some own-brand clicks would come through organic results anyway. Report brand on its own line. A cheap brand MQL is not proof of a scalable channel.
 - **FX 0.92:** an assumption. If the rate moves, the non-brand comparison shifts by the same share.
-- **UK LinkedIn €288:** built in the earlier run from EU rows. UK SaaS benchmarks are MISSING in this run.
+- **UK LinkedIn €288:** built in the earlier run from EU rows. UK SaaS benchmarks are not found in this run.
 - **Organic downside:** AI answers cut clicks by 34.5–84% [S5, S6]. Position 1 CTR is 3.6% with an AI answer vs 22.6% without. Organic MQLs could be near zero in year 1.
-- **Compliance:** GDPR consent on the UK form. US privacy law and UK/US advertising law are MISSING and go to legal review. The SEO "vs Figma" page must be factual and verifiable (playbook §7).
+- **Compliance:** GDPR consent on the UK form. US privacy law and UK/US advertising law are not found and go to legal review. The SEO "vs Figma" page must be factual and verifiable (playbook §7).
 
 ---
 
@@ -224,14 +224,14 @@ The media planner sets the exact thresholds.
 
 Personal profiles are not planned: who can post there is "unknown" in inputs §8.
 
-**SEO keywords.** Intent comes first. Today's positions are MISSING, and every target is a small move or flagged.
+**SEO keywords.** Intent comes first. Today's positions are not found, and every target is a small move or flagged.
 
 | Term | Intent | Now | Target | Note |
 |---|---|---|---|---|
-| Claude Design pricing | price | MISSING | 3 | Owner page; flag: verify today's position before forecasting |
-| Claude Design usage limit | informational | MISSING | 3 | The loudest objection in reviews [04-F11]; review sites answer it today, not Anthropic [04 demand_gaps]. Flagged |
-| Claude Design vs Figma | solution | MISSING (new page) | 6 | Factual comparison, Figma in the title only, no put-downs. Vendors own it today |
-| AI pitch deck generator | solution | MISSING (new page) | 10 | Hard. Angle: on-brand decks from your design system. Show the forecast without it |
+| Claude Design pricing | price | not found | 3 | Owner page; flag: verify today's position before forecasting |
+| Claude Design usage limit | informational | not found | 3 | The loudest objection in reviews [04-F11]; review sites answer it today, not Anthropic [04 demand_gaps]. Flagged |
+| Claude Design vs Figma | solution | not found (new page) | 6 | Factual comparison, Figma in the title only, no put-downs. Vendors own it today |
+| AI pitch deck generator | solution | not found (new page) | 10 | Hard. Angle: on-brand decks from your design system. Show the forecast without it |
 
 - **Information-gain gate:** each page must add something the current top results lack: a real deck built from a real design system, and Anthropic's own usage-limit facts (P15).
 - **Prioritisation (inferred scores):** pricing 8.1, usage limit 7.6, vs Figma 7.3, pitch deck 5.4. The inputs are customer impact (review objections), fit with P3/P6/P7, intent and resources.
@@ -268,15 +268,15 @@ Personal profiles are not planned: who can post there is "unknown" in inputs §8
 
 ## Gaps / open questions for checkpoint 2
 
-- [NEED: approval] Ceiling €300–450 per MQL as the target in inputs §2, an assumption until Anthropic confirms it.
-- [NEED: decision] This plan replaces the earlier €18,000 recommendation (same accounts, keywords, audience and dates). Choose one.
+- Not found: [NEED: approval] Ceiling €300–450 per MQL as the target in inputs §2, an assumption until Anthropic confirms it.
+- Not found: [NEED: decision] This plan replaces the earlier €18,000 recommendation (same accounts, keywords, audience and dates). Choose one.
 - From public Google search data. Connect Google Ads Keyword Planner API for more depth.
-- MISSING: sourced USD to EUR rate. 0.92 is the earlier run's assumption.
+- Not found: sourced USD to EUR rate. 0.92 is the earlier run's assumption.
 - From public benchmark data. Connect LinkedIn Marketing API for more depth.
-- MISSING: deal value and gross margin (inputs §9). The plan-price check is list price only.
-- MISSING: current positions for the SEO terms; organic tools budget.
-- MISSING: whether personal profiles can post (inputs §8). Not planned until confirmed.
-- MISSING: US privacy and UK/US advertising law (inputs §5); legal review of the form and the vs-Figma page.
+- Connect HubSpot for your deal values.
+- Not found: current positions for the SEO terms; organic tools budget.
+- Not found: whether personal profiles can post (inputs §8). Not planned until confirmed.
+- Not found: US privacy and UK/US advertising law (inputs §5); legal review of the form and the vs-Figma page.
 - To create: the Design-specific demo form and landing step; sales capacity for about 50–114 US requests over 59 days plus the UK.
 - Research partial: social organic, Reddit and first-hand run lengths of competitor ads: public data only (01–05 all partial). The gap claims rest on what was readable.
 

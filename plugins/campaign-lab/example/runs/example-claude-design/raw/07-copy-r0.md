@@ -201,9 +201,9 @@ Change: landing meta rewritten from 06b-seo's "See Claude Design on your team's 
 ## Gaps
 
 - To create: the team-demo landing page, form, sales contact step and the live demo itself. [NEED: sales confirms offer, contact step and UK demo staffing]
-- [NEED: final landing URL on claude.com] and whether the page is noindex.
-- [NEED: legal review] consent processing sentence and lawful basis (UK GDPR); US privacy and UK/US advertising law are MISSING in inputs §5; vs-Figma page needs a source for every Figma statement.
-- [NEED: re-check] brand quotes (P3, P6, P7, P16, P17) on the live page before launch; pages change often. Partner quote P13 is undated.
+- Not found: [NEED: final landing URL on claude.com] and whether the page is noindex.
+- Not found: [NEED: legal review] consent processing sentence and lawful basis (UK GDPR); US privacy and UK/US advertising law are not found in inputs §5; vs-Figma page needs a source for every Figma statement.
+- Not found: [NEED: re-check] brand quotes (P3, P6, P7, P16, P17) on the live page before launch; pages change often. Partner quote P13 is undated.
 - Assumption: privacy URL https://www.anthropic.com/legal/privacy.
 - Landing quote P16 keeps US "color"; LinkedIn copy has no spelling-sensitive word.
 - C2 "decks" rests on P7 exports (PPTX, Google Slides) and the earlier verifier's page read (07v-F9), not on a brand-file quote; "one-pagers" is quoted from the help center [S3]. The brand auditor could add a proof point for output types. "Mockup" left out: not in any quote.

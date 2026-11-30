@@ -136,7 +136,7 @@
   },
   "gaps": [
     "From public ad library data. Connect Meta Ad Library API for more depth.",
-    "MISSING: Meta Ad Library per advertiser (keyword search returned unrelated ads)",
+    "Could not be read: Meta Ad Library per advertiser (keyword search returned unrelated ads)",
     "From public benchmark data. Connect Google Analytics 4 Data API for more depth.",
     "From public publisher data. Connect Publisher media kits and written terms for more depth.",
     "Google counts are domain-level, any time; not company-level or 90-day"

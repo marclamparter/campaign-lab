@@ -317,11 +317,11 @@
    "to confirm: advertising label for the Automationspraxis article with Konradin",
    "to confirm: LinkedIn job-title targeting (strategist)",
    "to confirm: KUKA's text after the consultation form",
-   "[NEED: German linear-units page URL for final URLs and UTMs]",
-   "[NEED: analytics tool that reads UTMs and counts new visitors (no GA4)]",
-   "[NEED: German LinkedIn CTA preset labels]",
-   "[NEED: article body facts from KUKA; Konradin views per article; image spec]",
-   "[NEED: image rights for VISUAL 1–3]",
+   "Not found: [NEED: German linear-units page URL for final URLs and UTMs]",
+   "Not found: [NEED: analytics tool that reads UTMs and counts new visitors (no GA4)]",
+   "Not found: [NEED: German LinkedIn CTA preset labels]",
+   "Not found: [NEED: article body facts from KUKA; Konradin views per article; image spec]",
+   "Not found: [NEED: image rights for VISUAL 1–3]",
    "to create: hero and benefit copy on the existing German linear-units page"
   ],
   "round": 2,
@@ -632,8 +632,8 @@
  "gaps": [
   "To confirm (assumptions): German linear-units brochure exists (checkpoint 3); brochure opens without a form, kein Formular / ungated (checkpoint 2)",
   "To confirm (open items): privacy link [PRIVACY_URL] and consent legal review; Automationspraxis article label with Konradin; LinkedIn job-title targeting; KUKA's post-form text",
-  "[NEED: German linear-units URL; analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
-  "[NEED: article body facts; Konradin views and image spec; photo rights]",
+  "Not found: [NEED: German linear-units URL; analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
+  "Not found: [NEED: article body facts; Konradin views and image spec; photo rights]",
   "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
   "Strategist item from 07-verify (06 channel_why trade-media readership) is outside the copy",
   "Idea bank empty (first KUKA run); no banked hooks considered"

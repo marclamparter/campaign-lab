@@ -152,7 +152,7 @@
    "status": "done",
    "attempts": 2,
    "finished": "2026-11-28",
-   "note": "retry (narrow): UK/US split for Figma, Canva, Lovable (Google) and Figma LinkedIn UK; run length, 30-day new ads, Google ad text MISSING (not shown in libraries)",
+   "note": "retry (narrow): UK/US split for Figma, Canva, Lovable (Google) and Figma LinkedIn UK; run length, 30-day new ads, Google ad text not found (not shown in libraries)",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -251,7 +251,7 @@
    "status": "done",
    "attempts": 2,
    "finished": "2026-11-28",
-   "note": "mixed run + paid-only channel-mix run, 5,000 each; keyword volumes placeholder (MISSING); combined model has one paid block (gate approximated); user: one simulation per page, restate on the main run's paid part",
+   "note": "mixed run + paid-only channel-mix run, 5,000 each; keyword volumes placeholder (could not be read); combined model has one paid block (gate approximated); user: one simulation per page, restate on the main run's paid part",
    "output": "complete",
    "verdict": null,
    "stale": null
@@ -300,8 +300,8 @@
       "Full run; reused earlier run 2026-11-28 as baseline; all five steps partial",
       "01: 7 competitors in 2 segments (Figma, Canva, Adobe; Lovable, Stitch, v0, Bolt); UK is Figma's largest EU market, Lovable's #3",
       "02: Figma 14.0, Lovable 13.7, Adobe 10.3 (MAX spike); gap: no competitor content on on-brand decks for non-designers, no numeric proof",
-      "03: no competitor ad sells on-brand output from your own design system; Canva ~20K US / ~5K UK Google ads, Lovable ~2K each, Figma ~600/~400; run length and ad text MISSING",
-      "04: bottom-up US cost per MQL Google $500-972, LinkedIn $508-911, far above €100-200 target (assumption); search volumes and Trends MISSING",
+      "03: no competitor ad sells on-brand output from your own design system; Canva ~20K US / ~5K UK Google ads, Lovable ~2K each, Figma ~600/~400; run length and ad text could not be read",
+      "04: bottom-up US cost per MQL Google $500-972, LinkedIn $508-911, far above €100-200 target (assumption); search volumes and Trends could not be read",
       "05: standalone claude.ai/design closes 2026-12-14 before launch; proof mixed (one dated vendor-quoted customer outcome); 17 offers, no trial or Design webinar",
       "Merge: §6 +17 offers, §7 +2 rows (2 updated)"
      ],
@@ -336,7 +336,7 @@
       "option": "approve_with_corrections",
       "decision": "Approve with corrections",
       "rating": 4,
-      "notes": "1. Product focus: Claude Design (given at Setup), not MISSING. 2. Target cost per MQL: research decides (Setup choice); drop the old €100-200 from the earlier run; strategist proposes a ceiling from the research (own-brand search vs bottom-up) and says why. 3. Brand: update the competitor comparison line to all 7 (incl. Adobe and Bolt). Rest approved.",
+      "notes": "1. Product focus: Claude Design (given at Setup), not not found. 2. Target cost per MQL: research decides (Setup choice); drop the old €100-200 from the earlier run; strategist proposes a ceiling from the research (own-brand search vs bottom-up) and says why. 3. Brand: update the competitor comparison line to all 7 (incl. Adobe and Bolt). Rest approved.",
       "at": "2026-11-28T19:50:00+01:00",
       "via": "chat",
       "message_id": null
@@ -385,7 +385,7 @@
       "option": "approve_with_changes",
       "decision": "Approve with changes",
       "rating": 4,
-      "notes": "1. Sponsored articles: state if considered and why kept or dropped (mixed run). 2. Ceiling €300-450 OK for a first test, but flag in the recommendation: with Team plan at ~$480-1,500/yr it only pays off if demos convert to larger deals (deal value MISSING). 3. Yes, this plan replaces this morning's €18,000 one. 4. Assumptions: sales can handle the demo volume; company page only, no personal profiles.",
+      "notes": "1. Sponsored articles: state if considered and why kept or dropped (mixed run). 2. Ceiling €300-450 OK for a first test, but flag in the recommendation: with Team plan at ~$480-1,500/yr it only pays off if demos convert to larger deals (deal value: connect HubSpot for your deal values). 3. Yes, this plan replaces this morning's €18,000 one. 4. Assumptions: sales can handle the demo volume; company page only, no personal profiles.",
       "at": "2026-11-28T20:15:00+01:00",
       "via": "chat",
       "message_id": null

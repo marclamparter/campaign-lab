@@ -104,14 +104,14 @@ Counts: 4 pass, 0 fail, 1 unknown.
 
 ## Gaps
 
-- [NEED: German linear-units brochure. Assumed at checkpoint 3 (user); only "KUKA Linear units EN - pdf, 1,1 MB" is listed on the page (S2). Without it the English label returns (07-D7).]
-- [NEED: confirm the brochure is ungated (assumption, checkpoint 2; row 8). The page shows no form fields, but the download target is not readable.]
-- [NEED: German linear-units page URL. Language selector candidate `/de-de/produkte-leistungen/robotersysteme/roboterperipherie/lineareinheiten`, not opened. KUKA to confirm, then use for final URLs and UTMs.]
-- [NEED: privacy URL [PRIVACY_URL] and legal review of the consent line (GDPR, UWG DE/AT, Swiss UWG).]
-- [NEED: Konradin's article label, current price list, views per article and article facts (rules 'article labelled' and spot-check 5).]
-- [NEED: LinkedIn job-title options and German preset labels, checked in Campaign Manager (row 15; "Mehr erfahren").]
-- [NEED: analytics tool that reads the UTMs and counts new visitors (no GA4).]
-- [NEED: KUKA's confirmed text after the consultation form (copy has a neutral thank-you plus this placeholder).]
+- Not found: [NEED: German linear-units brochure. Assumed at checkpoint 3 (user); only "KUKA Linear units EN - pdf, 1,1 MB" is listed on the page (S2). Without it the English label returns (07-D7).]
+- Could not be read: [NEED: confirm the brochure is ungated (assumption, checkpoint 2; row 8). The page shows no form fields, but the download target is not readable.]
+- Not found: [NEED: German linear-units page URL. Language selector candidate `/de-de/produkte-leistungen/robotersysteme/roboterperipherie/lineareinheiten`, not opened. KUKA to confirm, then use for final URLs and UTMs.]
+- Not found: [NEED: privacy URL [PRIVACY_URL] and legal review of the consent line (GDPR, UWG DE/AT, Swiss UWG).]
+- Not found: [NEED: Konradin's article label, current price list, views per article and article facts (rules 'article labelled' and spot-check 5).]
+- Not found: [NEED: LinkedIn job-title options and German preset labels, checked in Campaign Manager (row 15; "Mehr erfahren").]
+- Not found: [NEED: analytics tool that reads the UTMs and counts new visitors (no GA4).]
+- Not found: [NEED: KUKA's confirmed text after the consultation form (copy has a neutral thank-you plus this placeholder).]
 - For the strategist: 06-strategy.json names no GA4 now (checkpoint 3). 06-strategy.md was not re-read in this pass; round 2 cited its lines 111, 136, 146 and 152 for GA4. Confirm the md is aligned.
 - For the research owners: 04-market data.channels "why" still says buyers read the trade titles; readership unsourced. Not on the front page now.
 - Not re-traced: 06 data.timing (LogiMAT 16 to 18 March from one snippet); MM calendar read for one outlet only.

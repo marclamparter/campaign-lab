@@ -23,7 +23,7 @@ Robot Guide, Technical Hotline Consulting, contact form, newsletter, case study 
 
 ## Gaps
 
-MISSING: social rhythm; periphery case studies, prices, availability; newsroom list; competitor line.
+Not found: social rhythm; periphery case studies, prices, availability; newsroom list; competitor line.
 
 ## Sources
 
