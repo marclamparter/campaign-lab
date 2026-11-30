@@ -57,15 +57,18 @@ def awareness_runs(page):
     return {r.get("cl_run") for r in store(page).get("front") or [] if r.get("goal") == "awareness"}
 
 
-def chrome(cmd):
-    """Chrome's stdout, or None on timeout; a hung Chrome is closed with all its helpers."""
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, start_new_session=True)
-    try:
-        return p.communicate(timeout=TIMEOUT)[0]
-    except subprocess.TimeoutExpired:
-        os.killpg(p.pid, signal.SIGKILL)
-        p.communicate()
-        return None
+def chrome(cmd, tries=2, timeout=None):
+    """Chrome's stdout, or None if it timed out on every try. A hung Chrome is closed with all its helpers and the
+    load is tried once more: a stalled browser (e.g. a slow font fetch holding its virtual clock) is a fault of the
+    machine running the check, not of the page."""
+    for _ in range(tries):
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, start_new_session=True)
+        try:
+            return p.communicate(timeout=timeout or TIMEOUT)[0]
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
+    return None
 
 
 GROW = """<html><body style="margin:0"><iframe id="f" src="%s" style="width:1440px;height:700px;border:0"></iframe>
@@ -139,7 +142,7 @@ def measure(path, run, w, h, awareness=False):
            "--virtual-time-budget=8000", "--dump-dom", "file://%s?run=%s" % (path, run)]
     dom = chrome(cmd)
     if dom is None:
-        return "run %s at %dx%d: Chrome timed out after %ds" % (run, w, h, TIMEOUT)
+        return "run %s at %dx%d: Chrome timed out twice after %ds" % (run, w, h, TIMEOUT)
     m = re.search(r'<pre id="cl-overlap">(.*?)</pre>', dom)
     if not m:
         return "run %s at %dx%d: page did not report (no probe output)" % (run, w, h)

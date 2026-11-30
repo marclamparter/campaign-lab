@@ -65,7 +65,9 @@ def main():
     print("%d datasets for runs %s -> %s" % (len(names), ", ".join(RUNS), os.path.join(OUT, "preview.html")))
     # Overlap test after every build: chart vs Recommendation card, all runs, 1440x900, 1440x700, 1000px.
     import overlap
-    if os.path.exists(overlap.CHROME):
+    if os.environ.get("CL_SKIP_LAYOUT_CHECKS"):  # tests that measure the page themselves; never for a real build
+        print("Overlap test skipped: CL_SKIP_LAYOUT_CHECKS is set")
+    elif os.path.exists(overlap.CHROME):
         fails = overlap.check(os.path.join(OUT, "preview.html"))
         if fails:
             raise SystemExit("Overlap test failed:\n" + "\n".join(fails))

@@ -208,9 +208,10 @@ def check(preview, run, widths=WIDTHS, timeout=600):
         with open(path, "w", encoding="utf-8") as f:
             f.write(PROBE % {"src": "file://%s?run=%s" % (os.path.abspath(preview), run), "w0": widths[0], "h": HEIGHT,
                              "widths": json.dumps(widths), "slack": SLACK})
-        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
+        import overlap
+        out = overlap.chrome([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
                               "--window-size=1960,%d" % HEIGHT, "--virtual-time-budget=%d" % (len(widths) * 20000),
-                              "--dump-dom", "file://" + path], capture_output=True, text=True, timeout=timeout).stdout
+                              "--dump-dom", "file://" + path], timeout=180) or ""  # a hung browser is retried once
     m = re.search(r'<pre id="cl-collide">(.*?)</pre>', out, re.S)
     if not m:
         e = re.search(r'<pre id="cl-collide-err">(.*?)</pre>', out, re.S)

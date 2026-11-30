@@ -168,13 +168,19 @@ class LayoutShift(unittest.TestCase):
         import overlap  # noqa: E402
         tmp = tempfile.mkdtemp()
         try:
-            r = subprocess.run([sys.executable, os.path.join(PAGE, "make.py")], capture_output=True, text=True, env=env(), timeout=600)
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)  # the build check passes on the fixed page
+            # A light build (the page only): this test measures the fixed and the broken page itself, 2 Chrome loads
+            r = subprocess.run([sys.executable, os.path.join(PAGE, "make.py")], capture_output=True, text=True,
+                               env=dict(env(), CL_SKIP_LAYOUT_CHECKS="1"), timeout=600)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             page = read(PROJECT, "dashboard", "preview.html")
+            watch = lambda p: p.replace("<head>", "<head>" + overlap.WATCH, 1).replace("</body>", overlap.PROBE, 1)
+            good, path = os.path.join(tmp, "good.html"), os.path.join(tmp, "p.html")
+            with open(good, "w", encoding="utf-8") as f:
+                f.write(watch(page))
+            self.assertIsNone(overlap.measure(good, "example", 1456, 835))  # the fixed page never moves
             bad = page.replace("cl-main v3 v4 page-loading", "cl-main v3 v4").replace("</style>", OLD_CSS + "</style>", 1)
-            path = os.path.join(tmp, "p.html")
             with open(path, "w", encoding="utf-8") as f:
-                f.write(bad.replace("<head>", "<head>" + overlap.WATCH, 1).replace("</body>", overlap.PROBE, 1))
+                f.write(watch(bad))
             msg = overlap.measure(path, "example", 1456, 835)
             self.assertIsNotNone(msg)
             self.assertIn("the layout shifts after load", msg)

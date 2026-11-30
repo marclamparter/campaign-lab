@@ -28,8 +28,18 @@ claude plugin marketplace add marclamparter/campaign-lab
 claude plugin install campaign-lab@campaign-lab --scope user
 ```
 
-4. Make a folder for your Campaign Lab project, open Claude Code there, and type `/campaign-lab:run`. (Typing "campaign lab" without the slash only explains the command; it never starts a run.) The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the two examples and `.gitignore` lines, never overwriting a file, and checks Python and numpy.
-5. Optional: Google Chrome with the Claude in Chrome extension, so research agents can read social platforms and ad libraries (read only). Without it those channels are marked "not measured".
+4. Install Anthropic's marketing plugin too: the agents preload five of its skills (`marketing:campaign-plan`, `marketing:brand-review`, `marketing:competitive-brief`, `marketing:seo-audit`, `marketing:draft-content`). Without it those skills are not loaded; Setup says so.
+
+```bash
+claude plugin marketplace add anthropics/knowledge-work-plugins
+```
+
+```bash
+claude plugin install marketing@knowledge-work-plugins --scope user
+```
+
+5. Make a folder for your Campaign Lab project, open Claude Code there, and type `/campaign-lab:run`. (Typing "campaign lab" without the slash only explains the command; it never starts a run.) The first time, it sets up the project (the same as `/campaign-lab:setup`): it adds `companies/`, `runs/`, `learnings.md`, the channel benchmarks, the two examples and `.gitignore` lines, never overwriting a file, and checks Python, numpy and the marketing plugin.
+6. Optional: Google Chrome with the Claude in Chrome extension, so research agents can read ad libraries and other public pages (read only). Social platforms are not fetched either way: each says "From public <source> data. Connect <tool> for more depth."
 
 ## Commands
 

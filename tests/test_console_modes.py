@@ -13,6 +13,9 @@ import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'plugins', 'campaign-lab', 'dashboard', 'v7-publish'))
+import overlap  # noqa: E402  (its chrome() retries a hung browser once)
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lab import PLUGIN, PROJECT, env  # noqa: E402
 from test_dashboard_overlap import CHROME  # noqa: E402
@@ -55,8 +58,8 @@ class ConsoleModes(unittest.TestCase):
         path = os.path.join(self.tmp, "%s-%d-%s.html" % (mode, len(action), preview))
         with open(path, "w", encoding="utf-8") as f:
             f.write(page.replace("</body>", PROBE % action, 1))
-        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--window-size=1440,900", "--virtual-time-budget=6000",
-                              "--dump-dom", "file://" + path], capture_output=True, text=True, timeout=90).stdout
+        out = (overlap.chrome([CHROME, "--headless=new", "--disable-gpu", "--window-size=1440,900", "--virtual-time-budget=6000",
+                              "--dump-dom", "file://" + path]) or '')
         m = re.search(r'<pre id="cl-probe">(.*?)</pre>', out, re.S)
         self.assertTrue(m, "probe did not run")
         return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))
@@ -108,8 +111,8 @@ class ConsoleModes(unittest.TestCase):
                         'setTimeout(function(){var p=document.createElement("pre");p.id="w";p.textContent='
                         'document.getElementById("f").contentDocument.documentElement.scrollWidth;document.body.appendChild(p)},3000)'
                         '</script></body>' % os.path.basename(inner))
-            out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--window-size=500,900",
-                                  "--virtual-time-budget=6000", "--dump-dom", "file://" + outer], capture_output=True, text=True, timeout=90).stdout
+            out = (overlap.chrome([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--window-size=500,900",
+                                  "--virtual-time-budget=6000", "--dump-dom", "file://" + outer]) or '')
             m = re.search(r'<pre id="w">(\d+)</pre>', out)
             self.assertTrue(m, "probe did not run")
             self.assertLessEqual(int(m.group(1)), 400, name)

@@ -10,6 +10,9 @@ import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'plugins', 'campaign-lab', 'dashboard', 'v7-publish'))
+import overlap  # noqa: E402  (its chrome() retries a hung browser once)
+
 from _lab import PLUGIN  # noqa: E402
 import check_step  # noqa: E402
 
@@ -117,8 +120,8 @@ class ContentOffer(unittest.TestCase):
         }, 3500)</script></body>"""
         path = os.path.join(self.tmp, "p.html")
         open(path, "w", encoding="utf-8").write(page.replace("</body>", probe, 1))
-        out = subprocess.run([collide.CHROME, "--headless=new", "--disable-gpu", "--window-size=1440,900", "--virtual-time-budget=8000",
-                              "--dump-dom", "file://%s?run=example-2" % path], capture_output=True, text=True, timeout=120).stdout
+        out = (overlap.chrome([collide.CHROME, "--headless=new", "--disable-gpu", "--window-size=1440,900", "--virtual-time-budget=8000",
+                              "--dump-dom", "file://%s?run=example-2" % path]) or '')
         m = re.search(r'<pre id="probe">(.*?)</pre>', out, re.S)
         self.assertTrue(m, "probe did not run")
         d = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))

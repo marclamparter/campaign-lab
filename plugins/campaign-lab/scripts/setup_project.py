@@ -11,6 +11,7 @@ Adds what a project needs and never overwrites a file that is already there:
 Then checks Python 3.8+ and numpy and prints the install command if numpy is missing (it installs nothing).
 Exit 0 when the project is ready, 1 when numpy is missing.
 """
+import json
 import os
 import shutil
 import sys
@@ -60,6 +61,26 @@ def numpy_ok():
         return False
 
 
+MARKETING_SKILLS = ("campaign-plan", "brand-review", "competitive-brief", "seo-audit", "draft-content")
+MARKETING_INSTALL = ("claude plugin marketplace add anthropics/knowledge-work-plugins\n"
+                     "  claude plugin install marketing@knowledge-work-plugins --scope user")
+
+
+def marketing_plugin(project, home=None):
+    """V20: is Anthropic's marketing plugin enabled here (user, project or local settings)? The agents preload five of
+    its skills (marketing:campaign-plan, …); without it those skills are not loaded."""
+    home = home or os.path.expanduser("~")
+    for p in (os.path.join(home, ".claude", "settings.json"), os.path.join(project, ".claude", "settings.json"),
+              os.path.join(project, ".claude", "settings.local.json")):
+        try:
+            enabled = json.load(open(p, encoding="utf-8")).get("enabledPlugins") or {}
+        except (OSError, ValueError):
+            continue
+        if any(k.startswith("marketing@") and v for k, v in enabled.items()):
+            return True
+    return False
+
+
 def main(argv):
     project = paths.project()
     if os.path.realpath(project).startswith(os.path.realpath(paths.PLUGIN) + os.sep) or \
@@ -73,6 +94,12 @@ def main(argv):
         print("numpy: missing. Install it with:\n  python3 -m pip install --user numpy")
         return 1
     print("numpy: ok")
+    if marketing_plugin(project):
+        print("Marketing plugin: ok")
+    else:
+        print("Marketing plugin: missing. The agents preload five of its skills (%s); without it they are not loaded. "
+              "Install it before the first run:\n  %s"
+              % (", ".join("marketing:" + k for k in MARKETING_SKILLS), MARKETING_INSTALL))
     print("Next: /campaign-lab:dashboard to see the example, /campaign-lab:run to start a run.")
     return 0
 

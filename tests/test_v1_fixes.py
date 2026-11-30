@@ -218,7 +218,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -408,6 +408,30 @@ class LayoutPolish(unittest.TestCase):
 
     def test_V18_rail_stretches(self):
         self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", self.src("index.html"))
+
+
+class MarketingPlugin(unittest.TestCase):
+    """V20: Setup says whether Anthropic's marketing plugin is enabled; the README's install steps name it."""
+
+    def test_V20_setup_checks_the_marketing_plugin(self):
+        import setup_project
+        tmp = tempfile.mkdtemp()
+        try:
+            self.assertFalse(setup_project.marketing_plugin(tmp, home=tmp))
+            os.makedirs(os.path.join(tmp, ".claude"))
+            json.dump({"enabledPlugins": {"marketing@knowledge-work-plugins": True}}, open(os.path.join(tmp, ".claude", "settings.json"), "w"))
+            self.assertTrue(setup_project.marketing_plugin(tmp, home=os.path.join(tmp, "nohome")))
+            json.dump({"enabledPlugins": {"marketing@knowledge-work-plugins": False}}, open(os.path.join(tmp, ".claude", "settings.json"), "w"))
+            self.assertFalse(setup_project.marketing_plugin(tmp, home=os.path.join(tmp, "nohome")))
+        finally:
+            shutil.rmtree(tmp, True)
+        used = {sk.split(":", 1)[1] for f in glob.glob(os.path.join(PLUGIN, "agents", "*.md"))
+                for sk in re.findall(r"^  - (marketing:\S+)$", open(f, encoding="utf-8").read().split("\n---", 1)[0], re.M)}
+        self.assertEqual(used, set(setup_project.MARKETING_SKILLS))  # the list Setup names is the agents' own
+        readme = read(REPO, "README.md")
+        install = readme[readme.index("## Install"):readme.index("## Commands")]
+        self.assertIn("claude plugin install marketing@knowledge-work-plugins --scope user", install)
+        self.assertIn("claude plugin marketplace add anthropics/knowledge-work-plugins", install)
 
 
 class PageCheckFixes(unittest.TestCase):
