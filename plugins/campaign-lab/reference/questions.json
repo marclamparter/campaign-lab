@@ -25,7 +25,7 @@
    {"chip": "Max cost", "topic": "budget", "title": "Max cost per {result}?", "hint": "Other takes an exact amount.",
     "options": [{"label": "{cap1}"}, {"label": "{cap2}"}, {"label": "Let research decide"}]},
    {"chip": "Connections", "topic": "connections", "once": "connections", "title": "Public research always runs. Anything to exclude or connect?",
-    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook. Asked once per company and saved.",
+    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked once per company and saved.",
     "options": [{"label": "Public research only"}, {"label": "Use what's already connected in Claude"}]}]
  ],
  "checkpoint": {"title": "Checkpoint {n}: {name}. Approve?", "options": [{"label": "Approve", "description": "{approve}"}]},

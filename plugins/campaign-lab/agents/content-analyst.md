@@ -47,6 +47,7 @@ Free commands only: `site`, `stack`, `history`, `hero`, `sitemap-growth`, `adopt
 
 ## Rules
 
+- **Known unreadable pages (rules.md, RV1):** never fetch LinkedIn company pages or posts, YouTube channel pages, X or Reddit; save the link and write "From public <source> data. Connect <tool> for more depth." with the tool RV1 names. Ad libraries: counts only.
 - PESO for every competitor. Lookbacks: social 90 days (30 flagged), PR 12 months.
 - Every finding has a source link, date and short quote. Engagement, PR pickup and consistency are **proxies**; label them.
 - No personal data: no names of individual posters, commenters or employees.

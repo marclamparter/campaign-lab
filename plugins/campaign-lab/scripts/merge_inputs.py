@@ -151,8 +151,9 @@ def merge_offers(lines, doc, run_rel, today):
     sources = {s.get("id"): s for s in doc.get("sources", [])}
     complete = doc.get("status") == "complete"
 
-    def key_of(link, offer):
-        return ("link", norm_url(link)) if norm_url(link) else ("offer", (offer or "").strip().lower())
+    def key_of(link, offer):  # RV2: link and offer name together, never the link alone (offers can share a pricing page)
+        name = re.sub(r"\s+", " ", (offer or "").replace("\\|", "|")).strip().lower()
+        return (norm_url(link), name)
 
     existing = {}
     for i in row_idx:

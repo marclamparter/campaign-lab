@@ -51,6 +51,7 @@ Use `ad-creative` for variants and limits, `copywriting` for the landing page, `
 - Any differentiation line is written against the strategist's competitor segment only (`06-strategy.json` → `competitor_segment`), never against rivals from another product's segment.
 - No claim beyond the company's own material. No comparisons with named competitors unless fair and verifiable (advertising law from inputs file §5, e.g. the FTC Act in the US, the UWG in Germany). No superlatives without proof.
 - No AI tells (see `copywriting/references/ai-tells.md`).
+- Privacy link, consent line and ad label: take them from inputs §5 (RV3); where §5 has none, write `[NEED: privacy policy URL]` (or consent text, ad label) once, for the company to supply.
 - A new asset the offer needs (e.g. a demo, webinar or landing page) may be proposed when it is legal and fits the budget: mark it `to create` everywhere it appears and list it in `data.needs`.
 
 ## Outputs

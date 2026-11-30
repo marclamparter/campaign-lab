@@ -49,6 +49,7 @@ Use `competitor-profiling` for the profile method (observed vs inferred, dated) 
 
 ## Rules
 
+- **Known unreadable pages (rules.md, RV1):** never fetch LinkedIn company pages or posts, YouTube channel pages, X or Reddit; save the link and write "From public <source> data. Connect <tool> for more depth." with the tool RV1 names. Ad libraries: counts only.
 - PESO for every competitor. Lookback: social and ads 90 days (last 30 flagged), PR 12 months.
 - Every finding has a source link, date and short quote. No source, no finding.
 - Reach, clicks and cost per lead of competitors are not public. Use engagement, PR pickup, posting consistency and ad run length as **proxies** and label them.

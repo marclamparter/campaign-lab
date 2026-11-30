@@ -68,6 +68,23 @@ def offer_problems(o):
     return p
 
 
+COMPANY_CONSTANT = re.compile(r"privacy|consent|ad label|impressum|imprint", re.I)
+
+
+def constants_problems(verify):
+    """RV3: a [NEED] the company must supply (privacy URL, consent text, ad label) never makes the verdict rework."""
+    if verify.get("verdict") != "rework":
+        return []
+    fails = [x for x in (verify.get("claims") or []) + (verify.get("rules") or []) if isinstance(x, dict) and x.get("result") == "fail"]
+    def company(x):
+        t = " ".join(str(x.get(k) or "") for k in ("text", "rule", "reason", "note", "fix"))
+        return "[NEED" in t and COMPANY_CONSTANT.search(t)
+    if fails and all(company(x) for x in fails):
+        return ["FIX: 07-verify.json verdict is 'rework' only for company constants (privacy URL, consent text, ad label): "
+                "list them in to_confirm and set the verdict to 'ready' (rules.md, RV3)."]
+    return []
+
+
 def offer_trace_problems(run, verify):
     """Fix C2: the verifier checks the offer's claims like the copy's (claims whose 'where' starts with 'offer')."""
     try:
@@ -121,6 +138,7 @@ def check(run, step, need_report=False):
             problems += offer_problems(doc["data"].get("offer"))
         if step == "07-verify":
             problems += offer_trace_problems(run, doc["data"])
+            problems += constants_problems(doc["data"])
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:

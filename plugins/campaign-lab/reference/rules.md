@@ -135,7 +135,8 @@ Before any research, five short screens, asked word for word from `${CLAUDE_PLUG
 - **Activity score:** volume (original pieces per week/month per channel) × quality (rubric 1–5: depth, proof, format effort, relevance, response) + trend. Flag sudden spikes.
 - **Label proxies honestly.** Competitor reach, clicks and cost per lead are not public. Use engagement, PR pickup, consistency and ad run length as proxies, and say so.
 - **Store every finding with a date and source**, so later runs can compare against a baseline.
-- **Blocked platforms:** social platforms and ad libraries block plain fetches. Research agents use the Claude in Chrome browser for these checks when it is available, read only (no sign-ins changed, no forms, no posting, no messages); otherwise they record the channel as `not measured` and save the links for a manual check.
+- **Blocked platforms:** social platforms and ad libraries block plain fetches. Research agents use the Claude in Chrome browser for the remaining checks when it is available, read only (no sign-ins changed, no forms, no posting, no messages).
+- **RV1. Known unreadable pages are skipped.** LinkedIn company pages and posts, YouTube channel pages, X and Reddit are not fetched at all, not even in the browser: save the link for a manual check and record the channel as "From public <source> data. Connect <tool> for more depth." with the tool from this list: LinkedIn → LinkedIn Community Management API; YouTube → YouTube Data API v3; X → X API; Reddit → Reddit Data API. Ad libraries (LinkedIn, Google, Meta) are read for counts only. Why: these pages cost the research steps their turn limits and still gave no data (8 of 8 runs).
 
 ## Channels (baseline)
 
@@ -285,6 +286,15 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 
 - **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
 - **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
+
+## Run review fixes (1.1)
+
+From the review of all 8 runs (learnings, ideas, LESSONS.md and the run logs). RV1 is in Research rules. Tests: `tests/test_review_fixes.py`, names starting with the ID.
+
+- **RV2. Offers are matched on link and offer name together**, never on the link alone (`scripts/merge_inputs.py`). Why: four of six offers that shared one pricing link were merged away.
+- **RV3. Company constants are collected once.** The privacy policy URL, consent text and ad label are rows in inputs §5. A `[NEED]` the company must supply (one of those) goes to `to_confirm` and is never a rule fail on its own: it never makes the verify verdict `rework` (`scripts/check_step.py` says so for runs with a `plugin_version`). Why: two runs went to rework only for a missing privacy URL.
+- **RV4. A search-volume source is asked for at Setup** (the connections question). Without one, the market researcher spends no searches on volumes and writes `raw/04-keywords.csv` for a Keyword Planner check. Why: volumes were missing in 6 of 8 runs after many searches.
+- **RV5. The competitor line is its own short pass.** The brand auditor never writes it in wave 1; the coordinator starts a pass of at most 5 turns with wave 2, once steps 1 and 5 are done. Why: the line was pending or stale in most runs and needed a re-run anyway.
 
 ## Mobile layout (1.0.7)
 
