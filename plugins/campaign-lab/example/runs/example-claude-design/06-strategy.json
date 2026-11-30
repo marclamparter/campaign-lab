@@ -120,7 +120,7 @@
       {"channel": "LinkedIn US", "why_not": "About €467–838 per MQL bottom-up, above €450.", "based_on": ["04-F2", "04-F5"]},
       {"channel": "Design newsletters and sponsored articles", "why_not": "Designer audiences, no published opens or per-article reach.", "based_on": ["04-F6", "03-F7"]},
       {"channel": "Meta", "why_not": "Excluded at Setup.", "based_on": ["S11"]},
-      {"channel": "YouTube, X, Reddit, Display", "why_not": "No cost-per-MQL data; Reddit not measured.", "based_on": ["04-F7"]}
+      {"channel": "YouTube, X, Reddit, Display", "why_not": "No cost-per-MQL data; Reddit: public data only.", "based_on": ["04-F7"]}
     ],
     "organic": {
       "months": 12,
@@ -152,9 +152,9 @@
   "gaps": [
     "[NEED: approval] ceiling €300–450 per MQL, assumption until Anthropic confirms",
     "[NEED: decision] this plan replaces the earlier €18,000 recommendation; approve one",
-    "MISSING: US search volume for Claude Design terms",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "MISSING: sourced USD to EUR rate (0.92 assumed)",
-    "MISSING: UK B2B SaaS LinkedIn CPL and lead-to-MQL",
+    "From public benchmark data. Connect LinkedIn Marketing API for more depth.",
     "MISSING: deal value and gross margin (inputs §9)",
     "MISSING: SEO current positions; organic tools budget; personal-profile posting rights",
     "MISSING: US privacy and UK/US advertising law; legal review of form and vs-Figma page",

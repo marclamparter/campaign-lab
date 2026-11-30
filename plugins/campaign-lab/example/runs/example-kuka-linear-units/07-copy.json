@@ -634,7 +634,7 @@
   "To confirm (open items): privacy link [PRIVACY_URL] and consent legal review; Automationspraxis article label with Konradin; LinkedIn job-title targeting; KUKA's post-form text",
   "[NEED: German linear-units URL; analytics tool for UTM new visitors (no GA4); German LinkedIn preset labels]",
   "[NEED: article body facts; Konradin views and image spec; photo rights]",
-  "MISSING: keyword search volumes (04-F4)",
+  "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
   "Strategist item from 07-verify (06 channel_why trade-media readership) is outside the copy",
   "Idea bank empty (first KUKA run); no banked hooks considered"
  ],

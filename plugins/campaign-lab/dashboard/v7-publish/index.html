@@ -194,6 +194,7 @@
   .cl-dlg [hidden] { display: none !important; }
   .cl-close { all: unset; cursor: pointer; position: absolute; top: 16px; right: 22px; font-size: 22px; color: var(--cl-muted); }
   .cl-close:focus-visible { outline: 2px solid var(--cl-accent); }
+  .cl-close:focus:not(:focus-visible), .cl-dlg:focus { outline: none; }  /* V6: a ring only for keyboard use */
   .cl-dlg .d-title { font-family: var(--cl-serif); font-weight: 500; font-size: 28px; margin: 0 0 16px; }
   .d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-bottom: 1px solid var(--cl-line); padding-bottom: 18px; }
   .d-label { font-size: 12.5px; color: var(--cl-muted); margin: 0 0 3px; }
@@ -388,6 +389,16 @@
   .v4-tile .miss b { color: var(--cl-ink); font-weight: 600; letter-spacing: .02em; }
   .v4-partial { margin: 0; font-size: 11.5px; color: var(--cl-muted); line-height: 1.4; }
 
+  .v7-agent h2 { margin: 0 0 2px; font: 500 24px/1.2 Newsreader, Georgia, serif; }
+  .v7-agent .v7-a-sub { margin: 0 0 14px; color: var(--cl-muted); font-size: 13px; }
+  .v7-agent dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 0 0 16px; font-size: 14px; }
+  .v7-agent dt { color: var(--cl-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+  .v7-agent dd { margin: 0; }
+  .v7-agent .v7-chip { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; background: #F0F3EF; font-size: 12.5px; }
+  .v7-agent .v7-a-found { border-top: 1px solid #EEF1ED; padding-top: 12px; }
+  .v7-agent .v7-a-found h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--cl-green, #2E6B57); }
+  .v7-agent ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; } .v7-agent li { margin: 3px 0; }
+  .v7-agent .v7-a-src { margin: 12px 0 0; color: var(--cl-muted); font-size: 12px; }
   .cl-dlg.v4-dlg { width: min(640px, calc(100% - 32px)); }
   .v4-dlg .cl-sub { margin: 0 0 12px; }
   .v4-clist { border: 0; padding: 0; }
@@ -539,8 +550,9 @@
   .co.open .co-q { display: block; }
   .co-top { display: flex; align-items: center; gap: 10px; margin: 0 40px 10px 0; }
   .co-chip { font: 600 11px/1 var(--cl-sans); letter-spacing: .04em; color: var(--cl-green); background: color-mix(in srgb, var(--cl-green) 10%, #fff); border-radius: 99px; padding: 5px 9px; }
-  .co-prog { font-size: 12px; color: var(--cl-muted); display: flex; align-items: center; gap: 6px; }
-  .co-dots { display: inline-flex; gap: 4px; } .co-dots i { width: 18px; height: 4px; border-radius: 2px; background: #E3E8E2; } .co-dots i.on { background: var(--cl-green); }
+  .co-prog { font-size: 12px; color: var(--cl-muted); display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; white-space: nowrap; }
+  .co-dots { display: inline-flex; gap: 4px; min-width: 0; flex: 0 1 auto; } .co-dots i { width: 18px; min-width: 3px; flex: 0 1 18px; height: 4px; border-radius: 2px; background: #E3E8E2; }  /* V5: the dots shrink on a phone */ .co-dots i.on { background: var(--cl-green); }
+  .co-pre { margin: 0 40px 10px 0; padding: 8px 10px; border-radius: 8px; background: #F0F3EF; color: var(--cl-green, #2E6B57); font-size: 13px; line-height: 1.4; }
   .co-min { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--cl-muted); cursor: pointer; display: grid; place-items: center; }
   .co-min:hover { background: #F3F6F3; color: var(--cl-ink); } .co-min svg { width: 14px; height: 14px; }
   .co-title { margin: 0 0 4px; font: 500 16px/1.35 var(--cl-sans); }
@@ -630,13 +642,28 @@
   .v7-parts.v8-extras > div { min-width: 0; }
   .v7-parts.v8-extras > .v8-row2 { grid-column-start: 1; border-left: 0; padding-left: 0; }
   .v7-copy { margin-left: 6px; padding: 1px 9px !important; font-size: 11.5px !important; vertical-align: 1px; }
+  /* V8: narrow and phone. The title and the two buttons come first, then the step rail, then the rest of the page.
+     The main column's wrappers step aside (display: contents) so the three can be ordered; the gaps match the wide layout. */
+  @container (max-width: 960px) {
+    .cl-front { display: flex; flex-direction: column; }
+    .cl-front > .cl-main.v4, .cl-main.v4 > .v4-head, .v4-head > .v4-titles { display: contents; }
+    .cl-front > *, .cl-main.v4 > *, .v4-head > *, .v4-titles > * { order: 4; min-width: 0; }
+    .cl-page .cl-front .v4-titles > .v4-h1 { order: 1; margin: 22px 16px 0 !important; }  /* the wide rules set these margins !important */
+    .cl-page .cl-front .cl-main > .v7-h { margin: 22px 16px 0 !important; }
+    .cl-page .cl-front .v4-head > .v4-buttons { order: 2; margin: 14px 16px 22px; flex-wrap: wrap; gap: 8px; }
+    .cl-front > .cl-rail { order: 3; }
+    .cl-page .cl-front .v4-titles > .v7-label { margin-top: 22px; }
+    .cl-page .cl-front .cl-main.v4 > :not(dialog), .cl-page .cl-front .v4-titles > :not(.v4-h1) { margin-left: 16px; margin-right: 16px; }
+    .cl-main.v4 > :last-child { margin-bottom: 24px; }
+    .cl-page .cl-front .cl-main.v4 > .co { width: auto; margin: 16px 16px 24px; }  /* the console's 100% width would add the side margins */
+  }
 </style>
 <div class="cl-page" id="cl-page">
   <div class="cl-front" id="front">
     <nav class="cl-rail" id="rail" aria-label="How the run got here">
       <p class="cl-who"><b>The run, step by step</b>Click a step for its detail</p>
       <div class="cl-steps" data-draw="rail-steps" data-source="rail"></div>
-      <dialog class="cl-dlg v4-dlg" id="dlg-howto" aria-labelledby="dlg-howto-t">
+      <dialog class="cl-dlg v4-dlg" id="dlg-howto" autofocus tabindex="-1" aria-labelledby="dlg-howto-t">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
         <h2 class="d-title" id="dlg-howto-t">Run in Claude Code</h2>
         <ol class="v4-steps">
@@ -724,8 +751,9 @@
           <div class="co-q" id="co-q" role="dialog" aria-label="Setup question">
             <div data-draw="v7-console" data-source="front" aria-live="polite"></div>
             <button type="button" class="co-min" id="co-min" aria-label="Minimise" title="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-            <div class="co-nav"><button type="button" class="co-btn" id="co-back">Back</button><span class="sp">1–9 to pick · Enter for next</span><button type="button" class="co-btn primary" id="co-next">Next</button><button type="button" class="co-btn primary" id="co-submit" hidden>Submit</button></div>
+            <div class="co-nav"><button type="button" class="co-btn" id="co-back">Back</button><span class="sp">1–9 to pick · Enter for next</span><button type="button" class="co-btn primary" id="co-next">Next</button><button type="button" class="co-btn primary" id="co-submit" hidden>Submit</button><button type="button" class="co-btn primary" id="co-endprev" hidden>End preview</button></div>
           </div>
+          <div class="co-end" id="co-endp" hidden><p>That's the preview. Paste /campaign-lab:run in Claude Code to start a real run.</p><button type="button" class="co-btn primary" id="co-endcopy">Copy /campaign-lab:run</button><button type="button" class="co-btn" id="co-endagain">Start over</button></div>
           <div class="co-end" id="co-end" hidden><p>Demo ends here. Real runs start in Claude Code.</p><button type="button" class="co-btn primary" id="co-run">Run in Claude Code</button><button type="button" class="co-btn" id="co-again">Start over</button></div>
           <form class="co-in" id="co-form" autocomplete="off">
             <label for="co-text" class="v4-sr">Message Campaign Lab</label>
@@ -739,7 +767,7 @@
       </div>
 
 
-      <dialog class="cl-dlg v4-dlg" id="dlg-confirm" aria-labelledby="dlg-confirm-t">
+      <dialog class="cl-dlg v4-dlg" id="dlg-confirm" autofocus tabindex="-1" aria-labelledby="dlg-confirm-t">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
         <h2 class="d-title" id="dlg-confirm-t">Confirm before spending</h2>
         <p class="cl-sub"><span data-draw="v3-ticked" data-source="front">—</span>. Nothing is booked until these are settled; <span data-draw="fv" data-source="front" data-row="0" data-field="confirm_more" data-fmt="int">—</span> more are in the lab.</p>
@@ -748,15 +776,19 @@
         <div class="d-foot"><span class="d-src">From 10-recommendation, "Confirm before spending"</span><button type="button" class="d-link" data-close>Done</button></div>
       </dialog>
 
-      <dialog class="cl-dlg v4-dlg v4-arch" id="dlg-arch" aria-labelledby="dlg-arch-t">
+      <dialog class="cl-dlg v4-dlg v4-arch" id="dlg-arch" autofocus tabindex="-1" aria-labelledby="dlg-arch-t">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
         <h2 class="v4-sr" id="dlg-arch-t">Architecture of one Campaign Lab run</h2>
         <div class="v4-archwrap" data-draw="arch" data-source="lab"></div>
       </dialog>
+      <dialog class="cl-dlg v4-dlg v7-agent" id="dlg-agent" autofocus tabindex="-1" aria-label="Agent back end">
+        <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
+        <div data-draw="v7-agent" data-source="lab rail">—</div>
+      </dialog>
     </main>
 
 
-    <dialog class="cl-dlg" id="step-dialog" aria-labelledby="d-title">
+    <dialog class="cl-dlg" id="step-dialog" autofocus tabindex="-1" aria-labelledby="d-title">
       <button type="button" class="cl-close" id="d-close" aria-label="Close">×</button>
       <h2 class="d-title" id="d-title"><span data-draw="d-name" data-source="rail">—</span></h2>
       <div class="d-grid">

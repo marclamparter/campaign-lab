@@ -13,7 +13,9 @@ Read this before you write your output files.
 1. **Header:** step, agent, run folder, date written, status (`complete`, `partial`, `blocked`).
 2. **Summary:** 3–6 bullets a manager can read in 30 seconds.
 3. **Findings:** the step's own sections (see your agent file).
-4. **Gaps:** what you could not find, as `MISSING: ...` or `[NEED: ...]`, and why.
+4. **Gaps:** what you could not find, as `MISSING: ...` or `[NEED: ...]`, and why. Two cases, worded differently (rules.md, W1):
+   - **A source that is not connected** (no API, account or tool for it, so you used public data): write `From public <source> data. Connect <tool> for more depth.`, with the source and tool from `reference/data-sources.md`. Never "unread", "not measured" or "missing" for this case.
+   - **A real failure** (a page returned 403 or 404, a fetch timed out, a platform blocked the browser): say so plainly, naming what failed.
 5. **Sources:** numbered list. Each entry: title, URL, date published (or "undated"), date accessed.
 
 A source from an earlier run that does not ship (not a folder in `runs/`) is named as plain text ("earlier internal run (04-market.json)"), never as a `runs/...` path, with `"url": null, "internal": true` (the dashboard build fails on a path to a run that isn't there). Every source you cite in the markdown (`[S3]`, `[M2]`) must be in your own JSON `sources` list with the same ID; a source taken from an earlier step is copied in with its URL and dates (checked by `tests/test_source_ids.py`). Every claim carries a source reference `[S3]` in the text, plus a short quote (under 15 words) from the source where the claim is a fact about a company. Mark each claim as **observed** (seen on the source), **inferred** (your reading of it), **proxy**, or **simulated** (an output of `cl-simulate`).

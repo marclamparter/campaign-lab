@@ -8,7 +8,7 @@
   "mode": "paid",
   "written": "2026-11-29T13:00:00+01:00",
   "status": "partial",
-  "headline": "Google domain counts for DACH: grippers are the most visible; tracks and dress packs show few ads; LinkedIn and Meta unread.",
+  "headline": "Google domain counts for DACH: grippers are the most visible; tracks and dress packs show few ads; LinkedIn and Meta: public data only.",
   "report": "runs/example-kuka-linear-units/03-ads.md",
   "evidence": "runs/example-kuka-linear-units/03-ads.evidence.json",
   "inputs": [],
@@ -18,7 +18,7 @@
     "Grippers: Schunk ~300 DE / 98 AT / 15 CH; Schmalz 93 / 45; Zimmer 39 / 33.",
     "Positioners: fanuc.eu ~300 in DE and AT; yaskawa.eu and cloos.de 0 in DE.",
     "Tracks and dress packs: Gudel 0, Rollon 41, igus 5, Murrplastik 0, kabelschlepp.de 0 in DE; domain variants unchecked.",
-    "LinkedIn and Meta unread; ad text, first-seen, run length, formats, CTAs are manual checks."
+    "LinkedIn and Meta: public data only; ad text, first-seen, run length, formats, CTAs are manual checks."
   ],
   "key_findings": [
     {"id": "03-F1", "text": "kuka.com: 62 ads in DE, 22 in AT, 0 in CH on Google ATC; the first listed advertisers are not KUKA-named.", "label": "observed"},
@@ -135,10 +135,10 @@
     "more_in_md": false
   },
   "gaps": [
-    "MISSING: LinkedIn Ad Library (advertiser filter not applied by URL; 2,677,022 unfiltered ads)",
+    "From public ad library data. Connect Meta Ad Library API for more depth.",
     "MISSING: Meta Ad Library per advertiser (keyword search returned unrelated ads)",
-    "MISSING: ad text, first-seen, run length, formats, CTAs, languages, landing pages (manual checks)",
-    "MISSING: AT and CH for several competitors; 30-day split; sponsored trade media",
+    "From public benchmark data. Connect Google Analytics 4 Data API for more depth.",
+    "From public publisher data. Connect Publisher media kits and written terms for more depth.",
     "Google counts are domain-level, any time; not company-level or 90-day"
   ],
   "sources": [

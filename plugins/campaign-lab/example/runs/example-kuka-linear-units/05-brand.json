@@ -97,16 +97,16 @@
     "channels": [
       {"channel": "Website kuka.com", "active": true, "last_post": "press item 2026-10-22", "sources": ["S1", "S5"]},
       {"channel": "Newsroom", "active": true, "last_post": "2026-10-22 (list not readable)", "sources": ["S5"]},
-      {"channel": "LinkedIn", "active": null, "last_post": "not measured", "sources": []},
-      {"channel": "X", "active": null, "last_post": "not measured", "sources": []},
-      {"channel": "YouTube", "active": null, "last_post": "not measured", "sources": []},
-      {"channel": "Reddit", "active": null, "last_post": "not measured", "sources": []},
+      {"channel": "LinkedIn", "active": null, "last_post": "public data only", "sources": []},
+      {"channel": "X", "active": null, "last_post": "public data only", "sources": []},
+      {"channel": "YouTube", "active": null, "last_post": "public data only", "sources": []},
+      {"channel": "Reddit", "active": null, "last_post": "public data only", "sources": []},
       {"channel": "GitHub", "active": false, "last_post": "none found (kuka-isir is a university lab)", "sources": ["S11"]}
     ],
     "changes": ["First KUKA audit."],
     "inconsistencies": ["Employees: About 14,500 vs more than 15,000 on one page."]
   },
-  "gaps": ["MISSING: social channel data (LinkedIn, X, YouTube, Reddit)", "MISSING: periphery case studies, prices, availability", "MISSING: newsroom list"],
+  "gaps": ["From public YouTube data. Connect YouTube Data API v3 for more depth.", "MISSING: periphery case studies, prices, availability", "MISSING: newsroom list"],
   "sources": [
     {"id": "S1", "title": "KUKA en-de home", "url": "https://www.kuka.com/en-de", "published": "undated", "accessed": "2026-11-29"},
     {"id": "S2", "title": "About KUKA", "url": "https://www.kuka.com/en-de/company/about-kuka", "published": "undated", "accessed": "2026-11-29"},

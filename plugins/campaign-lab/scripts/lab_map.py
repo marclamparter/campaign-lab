@@ -65,11 +65,35 @@ def read_agents(root):
         for k, t in LAB_FIELDS.items():
             if not isinstance(lab.get(k), t) or (t is list and not lab[k]) or (t is str and not lab[k].strip()):
                 fail("agent %s: lab.%s is missing or not a %s" % (name, k, t.__name__))
-        agents.append(dict(lab, name=name, label=lab.get("label") or display(name), model=display(head.get("model") or "") or None))
+        agents.append(dict(lab, name=name, label=lab.get("label") or display(name), model=display(head.get("model") or "") or None,
+                           **backend(text, m.group(1), head, lab)))
     if not agents:
         fail("no agent files in agents/")
     agents.sort(key=lambda a: (a["step"], a["outputs"][0]))
     return agents
+
+
+def backend(text, front, head, lab):
+    """What the Architecture pop-up shows for an agent, read from its file only: role, reads, writes, skills, tools, turn limit."""
+    role = re.split(r"\s+Use only when", (head.get("description") or "").strip('"'))[0].strip()
+    turns = re.search(r"^maxTurns:\s*(\d+)", front, re.M)
+    inputs = re.search(r"^## Inputs\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    reads = []
+    for f in re.findall(r"(\d\d[a-z]?-[a-z0-9-]+|connections)\.(?:json|md)", inputs.group(1) if inputs else ""):
+        if f not in reads and f not in lab["outputs"]:
+            reads.append(f)
+    tools, chrome = [], 0
+    for t in [x.strip() for x in (head.get("tools") or "").split(",") if x.strip()]:
+        if t.startswith("mcp__claude-in-chrome__"):
+            chrome += 1
+        else:
+            tools.append(t)
+    if chrome:
+        tools.append("Chrome (%d tools)" % chrome)
+    sk = re.search(r"^skills:\n((?:  - .*\n?)*)", front, re.M)
+    skills = re.findall(r"^  - (\S+)$", sk.group(1), re.M) if sk else []
+    return {"role": role, "reads": reads, "writes": lab["outputs"], "skills": skills, "tools": tools,
+            "max_turns": int(turns.group(1)) if turns else None}
 
 
 def read_block(skill):
@@ -371,6 +395,9 @@ def svg(lab):
                     out.append(text(x + w - 14, top + 17, it["model"], 11, "#66766F", anchor="end"))
                 out.append(text(x + 14, top + 35, it.get("label") or it["name"], 13.5, "#1C2B26", "600"))
                 out.append(text(x + 14, top + 50, fill(it["summary"]), 11.5, "#66766F"))
+                if k == "agent":  # a click opens the agent's back end (v7.js, "v7-agent")
+                    out.append('<rect x="%d" y="%d" width="%d" height="58" fill="transparent" data-agent="%s" role="button" tabindex="0" '
+                               'aria-label="%s: back end" style="cursor:pointer"/>' % (x, top, w, escape(it["name"]), escape(it.get("label") or it["name"])))
             elif k == "script":
                 out.append('<rect x="%d" y="%d" width="%d" height="38" rx="3" fill="none" stroke="#66766F" stroke-dasharray="3 3"/>' % (x, top, w))
                 out.append(text(x + 14, top + 23.0, "Script", 11, "#66766F", "600", extra=CAPS))
@@ -452,7 +479,9 @@ def load(root=ROOT, project=None):
     agents = read_agents(root)
     block = read_block(skill)
     try:  # the one source of question text (fix E3); the lab-map block no longer holds Setup
-        block["setup"] = json.loads(read(root, os.path.join("reference", "questions.json")))["setup"]
+        qs = json.loads(read(root, os.path.join("reference", "questions.json")))
+        block["setup"] = qs["setup"]
+        block["checkpoint_q"] = {"title": qs["checkpoint"]["title"], "approve": qs["checkpoint_approve"], "chat_line": qs["chat_line"]}
     except (ValueError, KeyError) as e:
         fail("reference/questions.json is not valid or has no setup screens (%s)" % e)
     types, groups = read_metrics(read(root, os.path.join("reference", "playbook.md")))
@@ -481,7 +510,7 @@ def load(root=ROOT, project=None):
         "types": types, "metric_groups": groups,
         "groups_text": " ".join("%s: %s." % (g["name"], ", ".join(m["name"] for m in g["metrics"])) for g in shown),
         "revenue_note": block["revenue_note"].format(group=revenue["name"], metrics=", ".join(m["name"] for m in revenue["metrics"])) if revenue else "",
-        "setup": block["setup"], "dashboard": dashboard(root, block), "main_metric": block["main_metric"], "charts": block.get("charts") or {},
+        "setup": block["setup"], "checkpoint_q": block["checkpoint_q"], "dashboard": dashboard(root, block), "main_metric": block["main_metric"], "charts": block.get("charts") or {},
         "architecture": block["architecture"], "runs": read_runs(project), "default_run": default_run(read_runs(project)),
         "run_sizes": runs_n, "time_limits": minutes,
         "setup_summary": ", ".join(topics)[:1].upper() + ", ".join(topics)[1:],
@@ -496,10 +525,11 @@ def load(root=ROOT, project=None):
 
 def dataset(lab):
     """The `lab` dataset: one row with what the page draws (nested values become JSON text on upload)."""
-    keep = ("rail", "checkpoints", "phases", "setup", "types", "metric_groups", "groups_text", "revenue_note",
+    keep = ("rail", "checkpoints", "checkpoint_q", "phases", "setup", "types", "metric_groups", "groups_text", "revenue_note",
             "main_metric", "charts", "copy_groups", "runs", "default_run", "run_sizes", "arch_svg", "dashboard")
     row = {k: lab[k] for k in keep}
-    row["agents"] = [{k: a.get(k) for k in ("name", "label", "model", "step", "phase", "summary")} for a in lab["agents"]]
+    row["agents"] = [{k: a.get(k) for k in ("name", "label", "model", "step", "phase", "summary", "role", "reads", "writes", "skills", "tools", "max_turns")}
+                     for a in lab["agents"]]
     row["placeholders"] = lab["placeholders"]
     return [row]
 

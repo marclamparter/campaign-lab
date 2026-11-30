@@ -37,7 +37,7 @@ claude plugin install campaign-lab@campaign-lab --scope user
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
-On the dashboard, "Run in Claude Code" and the console's copy button both copy `/campaign-lab:run`, for you to paste into Claude Code.
+On the dashboard, "Run in Claude Code" and the console's copy button both copy `/campaign-lab:run`, for you to paste into Claude Code. They also open a preview of the questions Claude Code will ask (Setup and the four checkpoints); nothing in the preview is saved or run.
 
 ## Try the examples
 
@@ -69,6 +69,16 @@ Time counts machine time only, not time waiting for you. **Interrupted?** Type `
 - **The 12 agents:** competitor scout, content analyst, ads analyst, market researcher and brand auditor (research); strategist, SEO specialist (organic and mixed runs), copywriter and verifier (decisions and copy); media planner, simulator and monitor (simulation). The coordinator writes the final recommendation.
 - **The simulation** (`cl-simulate`) is plain code: rates as Beta distributions, costs as log-normal, P10 / P50 / P90 over thousands of runs, with diminishing returns, ad fatigue and stop rules.
 - **Connections** ("add our HubSpot data", "send results to Slack", "exclude Meta") are saved in `companies/<company>/connections.md`. Claude connectors are the default; for an API key or webhook, Campaign Lab adds an empty line to `secrets.local.env` and **you** fill in the value (never in the chat). Check with `cl-connect status <company>`.
+
+![The Architecture view of one Campaign Lab run: the coordinator, Setup, the research, decision and simulation agents and the four checkpoints](docs/architecture.png)
+
+On the dashboard, **Architecture** shows this picture. Click an agent to see its back end: role, the files it reads and writes, skills, tools, model, turn limit and what it found in the selected run.
+
+## Connect your tools
+
+Without connections, every run works from public data: Google autocomplete for search demand, the public ad libraries, public social pages, published benchmarks for costs and conversion rates. Each step says so: "From public <source> data. Connect <tool> for more depth." A real failure (a page that returned an error, a blocked platform) is said plainly instead.
+
+To go deeper, connect the tool the step names: for example Google Ads Keyword Planner for search volumes, the ad library APIs for competitor ads, LinkedIn Campaign Manager for cost forecasts, or HubSpot for your real lead-to-MQL rate. Tell Campaign Lab in a run ("add our HubSpot data") and it saves the connection in `companies/<company>/connections.md`; see the Connections line above for keys. The full list of sources, and the tool that closes each gap, is in the plugin's `reference/data-sources.md`.
 
 ## Where things are
 

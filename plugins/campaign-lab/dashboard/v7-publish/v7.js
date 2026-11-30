@@ -178,7 +178,7 @@
   /* Plugin mode (lab map "dashboard": mode "plugin"): the console only holds /campaign-lab:run. "Run in Claude Code",
      the copy icon and the send arrow (or Enter) all copy it and say so; the Setup demo never opens. These listeners run
      first (capture phase) and stop the click or submit, so the app-mode code below stays as it is. Mode "app": unchanged. */
-  var RUN = "/campaign-lab:run", plugin = false, said;
+  var RUN = "/campaign-lab:run", plugin = false, pv = false, said;  // pv: the preview pop-up (lab map dashboard.preview_popup)
   function note(html) { document.querySelectorAll(".co-note").forEach(function (n) { n.innerHTML = html; }); }
   function noteText() {
     var d = lab().dashboard || {};
@@ -202,24 +202,25 @@
                                             function () { if (!settled) { clearTimeout(slow); say(false); } });
   }
   // P2: no load-time code writes to the command box: its value and readonly are in index.html; app mode unlocks it on focus.
+  function modes() { var d = lab().dashboard || {}; plugin = (d.mode || "plugin") === "plugin"; pv = plugin && d.preview_popup !== false; }
   dash.onData(function () {
-    plugin = ((lab().dashboard || {}).mode || "plugin") === "plugin";
+    modes();
     document.querySelectorAll("#co-copy").forEach(function (b) { b.hidden = !plugin; });
   });
   document.addEventListener("focusin", function (e) { if (!plugin && e.target.id === "co-text") e.target.readOnly = false; });
   // P1: the note's text comes from here only; its element in index.html is empty.
   dash.draw("v7-note", function (el) {
-    plugin = ((lab().dashboard || {}).mode || "plugin") === "plugin";
+    modes();
     el.innerHTML = plugin ? noteText() : "At checkpoints, type your changes under Other";
   });
   document.addEventListener("click", function (e) {
     var b = plugin && e.target.closest && e.target.closest("#open-howto, #co-copy, #co-send");
     if (!b) return;
-    e.preventDefault(); e.stopImmediatePropagation(); copyRun(b);
+    e.preventDefault(); e.stopImmediatePropagation(); copyRun(b); if (pv) preview();
   }, true);
   document.addEventListener("submit", function (e) {
     if (!plugin || !e.target.closest || !e.target.closest("#co-form")) return;
-    e.preventDefault(); e.stopImmediatePropagation(); copyRun();
+    e.preventDefault(); e.stopImmediatePropagation(); copyRun(); if (pv) preview();
   }, true);
 
   /* Console: the Setup screens from the lab map in skills/run/SKILL.md, as a demo
@@ -246,7 +247,7 @@
       suggested: function (o) { return (tp.suggested || []).map(function (x) { return [cap(x), "", null, o.tag]; }); },
       more: function (o) { return (tp.more || []).map(function (x) { return [cap(x)]; }); }
     };
-    return (L.setup || []).map(function (s) {
+    var cq = L.checkpoint_q || {}, setup = (L.setup || []).map(function (s) {
       return s.map(function (q) {
         var opts = [];
         (q.options || []).forEach(function (o) {
@@ -257,6 +258,11 @@
         return { chip: q.chip, title: fill(q.title), hint: fill(q.hint), multi: !!q.multi, opts: opts };
       });
     });
+    if (!pv || !cq.title) return setup;
+    return setup.concat((L.checkpoints || []).map(function (c) {  // preview: the checkpoints after Setup, Approve or Other
+      var t = cq.title.replace("{n}", c.n).replace("{name}", cap(c.name)), ok = String((cq.approve || {})[c.n] || "").replace("{pick}", f.option_id || "");
+      return [{ chip: "Checkpoint " + c.n, cp: true, title: t, hint: cq.chat_line, opts: [["Approve", ok]] }];
+    }));
   }
   var ans = {}, at = [0, 0];  // answers by "screen:question"; the open question
   function state() { var k = at[0] + ":" + at[1], Q = screens()[at[0]][at[1]]; if (!ans[k]) ans[k] = { pick: Q.opts.concat([0]).map(function () { return false; }), other: "" }; return ans[k]; }
@@ -265,18 +271,23 @@
   function nav() {
     document.querySelectorAll("#co-back").forEach(function (b) { b.disabled = !at[0] && !at[1]; });
     document.querySelectorAll("#co-next").forEach(function (b) { b.hidden = last(); });
-    document.querySelectorAll("#co-submit").forEach(function (b) { b.hidden = !last(); });
+    document.querySelectorAll("#co-submit").forEach(function (b) { b.hidden = !last() || pv; });
+    document.querySelectorAll("#co-endprev").forEach(function (b) { b.hidden = !last() || !pv; });
   }
   var CHECK = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.2 7.3 8 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   dash.draw("v7-console", function (el) {
     var S = screens();
     if (!S.length || !S[at[0]] || !S[at[0]][at[1]]) { el.textContent = "—"; return; }  // the Setup screens are still loading
     var Q = S[at[0]][at[1]], a = state(), n = S.length;
-    var list = Q.opts.concat([["Other", Q.multi ? "Any metric by name, or a custom one" : "Type your own answer", ""]]);
-    el.innerHTML = '<div class="co-top"><span class="co-chip">' + esc(Q.chip) + '</span><span class="co-prog"><span class="co-dots">' +
-      S.map(function (_, i) { return '<i class="' + (i <= at[0] ? "on" : "") + '"></i>'; }).join("") + '</span>' + (at[0] + 1) + ' of ' + n +
-      (S[at[0]].length > 1 ? ' · question ' + (at[1] + 1) + ' of ' + S[at[0]].length : '') + '</span></div>' +
-      '<p class="co-title">Setup ' + (at[0] + 1) + '/' + n + ': ' + esc(Q.title) + '</p>' + (Q.hint ? '<p class="co-hint">' + esc(Q.hint) + '</p>' : '') +
+    var ns = S.filter(function (s) { return !s[0].cp; }).length;
+    var all = [].concat.apply([], S.map(function (s, i) { return s.map(function (_, j) { return [i, j]; }); }));
+    var k = all.findIndex(function (x) { return x[0] === at[0] && x[1] === at[1]; });
+    var list = Q.opts.concat([["Other", Q.cp ? "Type your changes" : Q.multi ? "Any metric by name, or a custom one" : "Type your own answer", ""]]);
+    el.innerHTML = (pv ? '<p class="co-pre">Preview: these are the questions Claude Code will ask. Paste the command in Claude Code to start.</p>' : '') + '<div class="co-top"><span class="co-chip">' + esc(Q.chip) + '</span><span class="co-prog"><span class="co-dots">' +
+      (pv ? all.map(function (_, i) { return '<i class="' + (i <= k ? "on" : "") + '"></i>'; }).join("") + '</span>' + (k + 1) + ' of ' + all.length  // V1: one counter
+          : S.map(function (_, i) { return '<i class="' + (i <= at[0] ? "on" : "") + '"></i>'; }).join("") + '</span>' + (at[0] + 1) + ' of ' + n +
+            (S[at[0]].length > 1 ? ' · question ' + (at[1] + 1) + ' of ' + S[at[0]].length : '')) + '</span></div>' +
+      '<p class="co-title">' + (Q.cp || pv ? "" : 'Setup ' + (at[0] + 1) + '/' + ns + ': ') + esc(Q.title) + '</p>' + (Q.hint ? '<p class="co-hint">' + esc(Q.hint) + '</p>' : '') +
       '<ul class="co-opts ' + (Q.multi ? "multi" : "single") + '" role="listbox" aria-multiselectable="' + !!Q.multi + '">' +
       list.map(function (o, i) {
         return '<li class="co-opt" role="option" tabindex="0" data-i="' + i + '" aria-selected="' + !!a.pick[i] + '"><span class="co-n">' + (i + 1) + '.</span><span class="co-mark">' + CHECK + '</span>' +
@@ -296,16 +307,22 @@
     dash.draw("v7-console");
     var inp = document.querySelector('#co-q .co-opt[data-i="' + i + '"][aria-selected="true"] .co-other input'); if (inp) inp.focus();
   }
-  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end").forEach(function (e) { e.hidden = true; }); dash.draw("v7-console"); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
-  function minimise() { co.classList.remove("open"); co.classList.add("min"); }
+  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end, #co-endp").forEach(function (e) { e.hidden = true; }); dash.draw("v7-console"); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
+  function preview() {  // plugin mode: open the preview, from the start once it has ended
+    var end = document.getElementById("co-endp");
+    if (!co.classList.contains("open") && (!co.classList.contains("min") || (end && !end.hidden))) { ans = {}; at = [0, 0]; }
+    open();
+  }
+  function minimise() { co.classList.remove("open"); co.classList.add("min"); if (pv) document.querySelectorAll("#co-wait").forEach(function (b) { b.textContent = "Preview · Open"; }); }
   function move(d) {
     var S = screens(), s = at[0], q = at[1] + d;
     if (q >= S[s].length) { s++; q = 0; } else if (q < 0) { s--; q = s >= 0 ? S[s].length - 1 : 0; }
     if (s < 0) return; at = [s, q]; dash.draw("v7-console");
   }
-  function submit() { co.classList.remove("open", "min"); document.querySelectorAll("#co-end").forEach(function (e) { e.hidden = false; }); }
+  function submit() { co.classList.remove("open", "min"); document.querySelectorAll(pv ? "#co-endp" : "#co-end").forEach(function (e) { e.hidden = false; }); }
   function on(id, fn) { document.querySelectorAll("#" + id).forEach(function (b) { b.addEventListener("click", fn); }); }
-  on("co-next", function () { move(1); }); on("co-back", function () { move(-1); }); on("co-submit", submit);
+  on("co-next", function () { move(1); }); on("co-back", function () { move(-1); }); on("co-submit", submit); on("co-endprev", submit);
+  on("co-endcopy", function (e) { copyRun(e.currentTarget); }); on("co-endagain", function () { ans = {}; at = [0, 0]; open(); });
   on("co-min", minimise); on("co-wait", open);
   on("co-again", function () { ans = {}; at = [0, 0]; open(); });
   on("co-run", function () { var b = document.getElementById("open-howto"); if (b) b.click(); });
@@ -321,7 +338,38 @@
     else if (e.key === "Enter") { e.preventDefault(); if (last()) submit(); else move(1); }
     else if (e.key === "Escape") minimise();
   });
-  window.CO = { open: open, minimise: minimise, go: function (s, q) { at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit };  // for checks
+  /* Architecture: a click on an agent box opens its back end. Role, reads, writes, skills, tools, model and turn limit come
+     from the agent's file (scripts/lab_map.py, backend); what it found comes from the picked run's rail rows (its step files). */
+  var agentAt = null;
+  function openAgent(name) {
+    agentAt = name; var d = document.getElementById("dlg-agent"); if (!d) return;
+    if (d.showModal && !d.open) { d.showModal(); d.focus(); } dash.draw("v7-agent");
+  }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-agent]"); if (a) openAgent(a.getAttribute("data-agent")); });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.getAttribute && e.target.getAttribute("data-agent")) { e.preventDefault(); openAgent(e.target.getAttribute("data-agent")); } });
+  dash.draw("v7-agent", function (el) {
+    var a = (lab().agents || []).filter(function (x) { return x.name === agentAt; })[0];
+    if (!a) { el.textContent = "—"; return; }
+    var r = rows("rail").filter(function (x) { return x.key === a.name; })[0], f = front();
+    function txt(v) { return v && typeof v === "object" ? Object.keys(v).filter(function (k) { return typeof v[k] === "string"; }).map(function (k) { return v[k]; }).join(": ") : v; }
+    function chips(list, suffix) { return (list || []).length ? list.map(function (x) { return '<span class="v7-chip">' + esc(x + (suffix || "")) + "</span>"; }).join("") : '<span class="v7-a-sub">Nothing from earlier steps</span>'; }
+    var files = function (list) { return (list || []).map(function (x) { return x === "connections" ? "connections.md" : x + ".json"; }); };
+    el.innerHTML = '<h2>' + esc(a.label) + '</h2><p class="v7-a-sub">Step ' + esc(a.step) + ' · ' + esc(a.summary) + '</p>' +
+      '<dl><dt>Role</dt><dd>' + esc(a.role) + '</dd>' +
+      '<dt>Reads</dt><dd>' + chips(files(a.reads)) + '</dd>' +
+      '<dt>Writes</dt><dd>' + (a.writes || []).map(function (x) { return '<span class="v7-chip">' + esc(x) + '.md</span><span class="v7-chip">' + esc(x) + '.json</span>'; }).join("") + '</dd>' +
+      '<dt>Skills</dt><dd>' + chips(a.skills) + '</dd>' +
+      '<dt>Tools</dt><dd>' + chips(a.tools) + '</dd>' +
+      '<dt>Model</dt><dd>' + esc(a.model || "—") + (a.max_turns ? ' · up to ' + esc(a.max_turns) + ' turns' : '') + '</dd></dl>' +
+      '<div class="v7-a-found"><h3>Found in ' + esc(f.example ? "the " + (f.company_name || f.company) + " example" : "this run") + '</h3>' +
+      (r ? '<p><b>Found</b> ' + esc(txt(r.found)) + '</p>' + (r.suggest ? '<p><b>Suggested</b> ' + esc(txt(r.suggest)) + '</p>' : '') +
+           ((r.key_results || []).length ? '<ul>' + r.key_results.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join("") + '</ul>' : '')
+         : '<p class="v7-a-sub">This agent did not run in this run.</p>') + '</div>' +
+      '<p class="v7-a-src">From agents/' + esc(a.name) + '.md and this run\'s step files.</p>';
+  });
+
+  window.CO = { open: open, minimise: minimise, go: function (s, q) { at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit,
+    last: function () { var S = screens(); at = [S.length - 1, S[S.length - 1].length - 1]; open(); } };  // for checks
 
   /* Read-only page: the confirm ticks are locked (the header inputs are readonly in the HTML). */
   function lockTicks() { document.querySelectorAll("#dlg-confirm input[type=checkbox]").forEach(function (i) { i.disabled = true; }); }

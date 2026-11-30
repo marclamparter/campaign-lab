@@ -285,6 +285,20 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 - **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
 - **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
 
+## Preview, agent pop-ups and wording (1.0.4)
+
+Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID (the console in headless Chrome: `tests/test_console_modes.py`).
+
+- **V1. Preview pop-up (plugin mode).** "Run in Claude Code", the copy icon, the send arrow and Enter copy `/campaign-lab:run` and open a preview: the Setup questions, then the four checkpoints (Approve or Other), all from `reference/questions.json`. Any option can be picked and Other typed in, just to try; nothing is saved or run. It shows one progress counter, its last button is "End preview", and a closing card says "That's the preview. Paste /campaign-lab:run in Claude Code to start a real run." with a copy button. Minimise shrinks it to a small bar. Why: the console only copied, so people could not see what a run asks.
+- **V2. Agent pop-ups in Architecture.** A click on an agent box opens its back end: role, reads, writes, skills, tools, model, turn limit (from the agent file, `scripts/lab_map.py` `backend`) and what it found in the selected run (its step files). Never hand-written. Why: the picture named agents but not what they do.
+- **V3. Architecture text follows the campaign type.** The picture says "cost per result", never a fixed "cost per MQL". Why: an awareness run has no MQL.
+- **V4. One setting for the preview.** The lab map's `dashboard.preview_popup` (`skills/run/SKILL.md`): `true` opens the preview (V1); `false` is the 1.0.3 behaviour, the console only copies. Why: a fallback if the preview gets in the way.
+- **V5. Phone width.** At 400px the page, the preview pop-up and the agent pop-up have no sideways scroll.
+- **V6. Close buttons.** A pop-up takes the focus itself on open (`autofocus` on the `<dialog>`), so its close button (×) shows no focus box on open or on a mouse click; the ring shows only for keyboard use (`:focus-visible`). Why: the × opened with a box round it.
+- **V7. README shows the Architecture view** under "How it works" (`docs/architecture.png`, no local paths in the file).
+- **V8. Narrow and phone layout.** Up to 960px wide, "Architecture" and "Run in Claude Code" come at the very top, right under the "Campaign Lab" title and before the step rail, with the same spacing as the wide layout (never squeezed against what is above or below). The overlap test (`dashboard/v7-publish/overlap.py`) checks at 400px that both buttons are on the first screen with clear gaps. Why: on a phone the buttons sat below the whole rail.
+- **W1. Say what is public and what to connect.** A gap about a source that is not connected reads "From public <source> data. Connect <tool> for more depth." (source and tool from `reference/data-sources.md`, `scripts/wording.py`); never "unread", "not measured" or "missing" for this case. A real failure (an error code, a timeout, a blocked platform) is said plainly, naming what failed. Applies to agents (`reference/output-format.md`), step files, the dashboard and its pop-ups, and the README ("Connect your tools"). Why: "MISSING" read as a fault when the run had simply used public data.
+
 ## Page-check fixes (1.0.2)
 
 Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.

@@ -64,5 +64,15 @@ class Readme(unittest.TestCase):
         self.assertFalse(re.findall(rb"tEXt|iTXt|zTXt", data), "no text metadata in the PNG")
 
 
+    def test_V7_architecture_screenshot(self):
+        how = README[README.index("## How it works"):README.index("## Connect your tools")]
+        self.assertIn("](docs/architecture.png)", how)
+        data = open(os.path.join(REPO, "docs", "architecture.png"), "rb").read()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">I", data[16:20])[0], 1440)
+        self.assertNotIn(b"/Users/", data)
+        self.assertFalse(re.findall(rb"tEXt|iTXt|zTXt", data), "no text metadata in the PNG")
+
+
 if __name__ == "__main__":
     unittest.main()

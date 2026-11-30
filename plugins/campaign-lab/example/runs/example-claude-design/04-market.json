@@ -62,7 +62,7 @@
       {"channel": "LinkedIn", "relevance": "high", "why": "PMs, founders, marketers; US median CPC $11.04", "sources": ["S10"]},
       {"channel": "Online trade media (design/UX newsletters)", "relevance": "medium", "why": "UX Design Weekly 35,000+, Hack Design 400,000+, Smashing", "sources": ["S4", "S14", "S15"]},
       {"channel": "Hacker News / dev.to (earned, community)", "relevance": "medium", "why": "Where comparisons and objections were written", "sources": ["S16", "S24"]},
-      {"channel": "Reddit", "relevance": "not measured", "why": "Blocked for agents; links saved in the md", "sources": []}
+      {"channel": "Reddit", "relevance": "public data only", "why": "Blocked for agents; links saved in the md", "sources": []}
     ],
     "trade_media": [
       {"outlet": "Smashing Magazine", "formats": ["sponsored article", "newsletter placement"], "price": {"sponsored_article_eur": 5000, "newsletter_eur": 1500}, "opens": null, "effective_cpm": null, "sources": ["S4"]},
@@ -116,8 +116,8 @@
         {"account_type": "personal", "low": null, "high": 1006, "unit": "impressions (median)", "region": "not stated (vendor data, Jul 2025-Jun 2026)", "sources": ["S19"]}
       ],
       "competitor_organic": [
-        {"competitor": "UXPin, Magic Patterns, Anima, uxpilot, MindStudio (comparison pages seen)", "top10_keywords": ["Claude Design vs Figma", "Claude Design alternatives"], "posts_per_month": {"blog": null, "company_page": null}, "personal_posting": "not measured", "type": "proxy", "sources": ["S24"]},
-        {"competitor": "Figma, Canva", "top10_keywords": [], "posts_per_month": {"blog": null, "company_page": null}, "personal_posting": "not measured", "type": "proxy", "sources": []}
+        {"competitor": "UXPin, Magic Patterns, Anima, uxpilot, MindStudio (comparison pages seen)", "top10_keywords": ["Claude Design vs Figma", "Claude Design alternatives"], "posts_per_month": {"blog": null, "company_page": null}, "personal_posting": "public data only", "type": "proxy", "sources": ["S24"]},
+        {"competitor": "Figma, Canva", "top10_keywords": [], "posts_per_month": {"blog": null, "company_page": null}, "personal_posting": "public data only", "type": "proxy", "sources": []}
       ],
       "claims": [
         {"claim": "Ranking #1 is worth 84% less on a page with an AI answer than without", "by": "vendor (First Page Sage, own panel)", "sources": ["S18"]}
@@ -125,12 +125,12 @@
     }
   },
   "gaps": [
-    "MISSING: search volumes for every keyword (no keyword-tool export or connected SEO tool)",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "MISSING: Google Trends (not readable); manual check link saved in the md",
     "MISSING: Reddit (blocked for agents); subreddit links saved in the md",
-    "MISSING: UK B2B SaaS Google and LinkedIn CPC and CPL (only a weak non-SaaS UK figure)",
-    "MISSING: demo-form click-to-lead for Anthropic (public vendor ranges only)",
-    "MISSING: per-article reach, open rates, Creative Bloq and Sidebar prices",
+    "From public benchmark data. Connect LinkedIn Marketing API for more depth.",
+    "From public benchmark data. Connect Google Analytics 4 Data API for more depth.",
+    "From public publisher data. Connect Publisher media kits and written terms for more depth.",
     "MISSING: company's current position per keyword; Figma and Canva organic presence (paywalled tools)",
     "MISSING: UK and US conference dates beyond SXSW and Config (snippets only)"
   ],

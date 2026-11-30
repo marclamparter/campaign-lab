@@ -1401,7 +1401,7 @@ function runData(id) {
     document.querySelectorAll(".cl-step").forEach(function (n) { n.classList.toggle("sel", n === btn); });
     dlg.querySelectorAll("[data-chart]").forEach(function (n) { n.hidden = n.getAttribute("data-chart") !== r.chart; });
     dlg.querySelectorAll(".d-results-wrap").forEach(function (n) { n.hidden = !(r.key_results || r.results || []).length || !!group; });
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) { dlg.showModal(); dlg.focus(); }  // V6: the dialog holds the focus, not its close button
     redraw(DIALOG_DRAWS);
     var c = document.getElementById("d-close");
     if (c) c.focus();

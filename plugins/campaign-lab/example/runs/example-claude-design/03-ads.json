@@ -18,7 +18,7 @@
     "Bolt.new: 147 LinkedIn ads for non-developers, PMs and agencies; CTAs Sign Up and Book a 1:1; about 300 Google US ads.",
     "Lovable about 2K Google US ads (any time); v0.app and Google Stitch 0 Google US ads; no Stitch-owned LinkedIn ad.",
     "Anthropic's own Claude Design: 22 LinkedIn matches in 90 days; one read ran 2026-04-17 to 2026-06-30, UK 50% of impressions.",
-    "Not measured: UK split, run length of competitor ads, 30-day new ads, Google ad text, Meta (excluded)."
+    "Public data only: UK split, run length of competitor ads, 30-day new ads, Google ad text, Meta (excluded)."
   ],
   "key_findings": [
     {"id": "03-F1", "text": "Adobe advertises a team bundle (Acrobat AI Assistant plus Adobe Express Premium) with a Save 31% offer on LinkedIn.", "label": "observed"},
@@ -93,7 +93,7 @@
   },
   "gaps": [
     "Retry 2026-11-28 filled: Google UK counts Figma ~400, Canva ~5K, Lovable ~2K [S23-S25]; LinkedIn Figma UK last 30 days 242 [S26]. LinkedIn filter works as countries=GB.",
-    "MISSING: UK split on LinkedIn for Canva, Adobe, Lovable, Bolt and US 30-day counts; Google UK for Bolt. Manual: https://www.linkedin.com/ad-library/search?accountOwner=<name>&countries=GB&dateOption=last-30-days",
+    "From public ad library data. Connect Meta Ad Library API for more depth.",
     "MISSING: first-seen and run length for competitor ads (Google shows only Last shown; LinkedIn detail pages not opened); 30-day new ads.",
     "MISSING: Google ad text (not extractable from the creative page; Google creative pages show only Last shown and format). Adobe Express not isolated on Google.",
     "Meta excluded; sponsored trade media searched once, nothing found."

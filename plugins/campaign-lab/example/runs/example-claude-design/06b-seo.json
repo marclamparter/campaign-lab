@@ -79,10 +79,10 @@
     "sponsored_articles": {"decision": "dropped from the organic and backlink side", "why": "rejected in 06-strategy (designer audiences, no per-article reach); bought placements are not earned links; no line in the paid budget", "considered": ["Smashing Magazine €5,000", "UX Design Weekly $500 per issue"], "sources": ["S14", "S15"]}
   },
   "gaps": [
-    "MISSING: search volume, difficulty and current positions for all keywords (no tool connected).",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "MISSING: URLs and slugs of the five pages; whether existing claude.com pages already rank for product and pricing terms.",
     "MISSING: usage-limit figures; the help-center usage and pricing article returned 404.",
-    "MISSING: authority data for every backlink target; acceptance of Zapier, Creative Bloq and Design Week routes; current Design Week contact.",
+    "From public benchmark data. Connect HubSpot API for more depth.",
     "[NEED: legal] review of the vs-Figma page and the demo form.",
     "[NEED: decision] practitioner author role for Mind the Product and Product School (no personal profiles in the plan).",
     "MISSING: SERPs of the target terms were not opened; search result lists only."

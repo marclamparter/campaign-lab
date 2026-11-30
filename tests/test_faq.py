@@ -90,7 +90,7 @@ class DataSourcesFile(unittest.TestCase):
         rows = source_rows()
         self.assertGreaterEqual(len(rows), 8)
         for cells in rows:
-            self.assertEqual(len(cells), 4, cells)
+            self.assertEqual(len(cells), 5, cells)  # + Public data (rules.md, W1)
             self.assertEqual(cells[3], "not connected in this demo", cells[0])
             self.assertTrue(cells[1] and cells[2], cells[0])
 
@@ -172,7 +172,7 @@ class SyntheticFaq(unittest.TestCase):
         self.assertEqual([r for r in rows if r["text"] is None], [])
         self.assertEqual(q["why_not_channel"][0]["text"], "Search: CPC too high")
         self.assertEqual(q["why_not_channel"][0]["from"], ["06-strategy.json data.channels_rejected[0]"])
-        self.assertTrue(any(r["text"] == "Not measured: Meta ad library data (403)." for r in q["why_not_channel"]))
+        self.assertTrue(any(r["text"] == "Could not read: Meta ad library data (403)." for r in q["why_not_channel"]))
         others = [r["text"] for r in q["why_not_others"]]
         self.assertEqual(len(others), 1)
         self.assertIn("Option B, EUR 4,000 over 30 days: P50 EUR 450 per MQL", others[0].replace("€", "EUR "))

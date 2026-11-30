@@ -411,6 +411,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   function open(id) {
     var dl = document.getElementById(id); if (!dl) return;
     if (dl.showModal) dl.showModal(); else dl.setAttribute("open", "");
+    dl.focus();  // V6: the dialog holds the focus on open, not its close button
     dl.querySelectorAll("[data-draw]").forEach(function (n) { dash.draw(n.getAttribute("data-draw")); });
   }
   document.getElementById("open-confirm").addEventListener("click", function () { open("dlg-confirm"); });

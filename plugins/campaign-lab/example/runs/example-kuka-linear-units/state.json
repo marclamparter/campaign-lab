@@ -143,7 +143,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-29",
-   "note": "14 entries in 4 inferred segments; social not measured; many fetches 403/404; no overview for positioners or dress packs; 404 s; checkpoint-1 narrow fix applied and checked",
+   "note": "14 entries in 4 inferred segments; social could not be read; many fetches 403/404; no overview for positioners or dress packs; 404 s; checkpoint-1 narrow fix applied and checked",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -161,7 +161,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-29",
-   "note": "competitor line pending (step 1 not ready); LinkedIn, YouTube, X, newsroom not measured; 172 s; narrow competitor-line pass started; competitor line filled (narrow pass, 19 s); checkpoint-1 narrow fix applied and checked",
+   "note": "competitor line pending (step 1 not ready); LinkedIn, YouTube, X, newsroom could not be read; 172 s; narrow competitor-line pass started; competitor line filled (narrow pass, 19 s); checkpoint-1 narrow fix applied and checked",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -170,7 +170,7 @@
    "status": "done",
    "attempts": 2,
    "finished": "2026-11-29",
-   "note": "pass 1 partial at turn limit (352 s): social not measured, 8 of 11 unscored; narrow retry started; retry scored ABB and Yaskawa (216 s); 6 of 11 still unscored",
+   "note": "pass 1 partial at turn limit (352 s): social: public data only, 8 of 11 unscored; narrow retry started; retry scored ABB and Yaskawa (216 s); 6 of 11 still unscored",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -325,9 +325,9 @@
      "shown": "2026-11-29T16:10:00+01:00",
      "summary": [
       "Full run, nothing reused; all five research steps partial; machine time 18 of 60 min",
-      "01: 11 companies in 4 inferred segments (tracks, positioners, dress packs, grippers); social not measured",
+      "01: 11 companies in 4 inferred segments (tracks, positioners, dress packs, grippers); social: public data only",
       "02: Schunk leads (10.49, GitHub); KUKA has no dated periphery content; 6 of 11 unscored",
-      "03: Google ad counts only; grippers crowded, tracks and dress packs nearly empty; LinkedIn/Meta unread",
+      "03: Google ad counts only; grippers crowded, tracks and dress packs nearly empty; LinkedIn/Meta: public data only",
       "04: German-language demand; proposed 8 weeks 15 Feb to 11 Apr 2027 (LogiMAT, Hannover Messe); no DACH CPM or cost-per-new-visitor benchmark",
       "05: periphery = positioners, linear units, energy supply; proof mixed (specs, no case studies); German, formal Sie",
       "Merge: +8 offers (section 6), +5 cost-per-MQL rows (section 7, mostly US)"

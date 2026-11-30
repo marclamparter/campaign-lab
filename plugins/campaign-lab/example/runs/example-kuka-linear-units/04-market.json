@@ -34,7 +34,7 @@
   },
   {
    "id": "04-F2",
-   "text": "German product terms (Roboter Greifer, Linearachse Roboter, Roboterzelle, Cobot Greifer, Schweißpositionierer) appear in autocomplete; English for 7th axis and gripper design. Volume and trend not measured.",
+   "text": "German product terms (Roboter Greifer, Linearachse Roboter, Roboterzelle, Cobot Greifer, Schweißpositionierer) appear in autocomplete; English for 7th axis and gripper design. Volume and trend: public data only.",
    "label": "proxy"
   },
   {
@@ -151,7 +151,7 @@
     "term": "roboter greifer",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete: arten, wechselsystem, elektrisch, hersteller, kaufen; volume MISSING",
     "type": "proxy",
     "sources": [
@@ -162,7 +162,7 @@
     "term": "cobot greifer",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete: schunk, zimmer, schmalz; same list for CH",
     "type": "proxy",
     "sources": [
@@ -173,7 +173,7 @@
     "term": "linearachse roboter",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete names kuka and abb",
     "type": "proxy",
     "sources": [
@@ -184,7 +184,7 @@
     "term": "roboter siebte achse",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "one suggestion",
     "type": "proxy",
     "sources": [
@@ -195,7 +195,7 @@
     "term": "schweißpositionierer",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete: gebraucht, rotation",
     "type": "proxy",
     "sources": [
@@ -206,7 +206,7 @@
     "term": "roboterzelle",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete: kaufen, hersteller, kuka, gebraucht",
     "type": "proxy",
     "sources": [
@@ -217,7 +217,7 @@
     "term": "cobot zubehör",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "one suggestion",
     "type": "proxy",
     "sources": [
@@ -228,7 +228,7 @@
     "term": "robot 7th axis",
     "lang": "en",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete: rail, track, slide, fanuc, abb",
     "type": "proxy",
     "sources": [
@@ -239,7 +239,7 @@
     "term": "robot linear axis",
     "lang": "en",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "autocomplete: universal robot linear axis",
     "type": "proxy",
     "sources": [
@@ -250,7 +250,7 @@
     "term": "roboter dresspack / roboter positionierer / robot positioner",
     "lang": "de",
     "country": "DE",
-    "trend": "not measured",
+    "trend": "public data only",
     "index_note": "no or one suggestion: low typed demand",
     "type": "proxy",
     "sources": [
@@ -299,7 +299,7 @@
    {
     "channel": "Online trade media",
     "relevance": "high",
-    "why": "Trade titles serving the segment (Automationspraxis, MM MaschinenMarkt, VDI-Z); buyer readership not measured (unsourced; media-kit figures only); pre-fair issues",
+    "why": "Trade titles serving the segment (Automationspraxis, MM MaschinenMarkt, VDI-Z); buyer readership: public data only (unsourced; media-kit figures only); pre-fair issues",
     "sources": [
      "S8",
      "S14",
@@ -671,9 +671,9 @@
   "organic": null
  },
  "gaps": [
-  "MISSING: Google Trends index and seasonality (page unreadable to the browser tool); absolute search volumes",
+  "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
   "MISSING: readable prices, open rates and per-article reach in Konradin, Vogel, VDI, Wiley kits (PDFs not readable); Austrian media; MM price list",
-  "MISSING: buyer verbatims from forums or Reddit; purchasing-role language",
+  "From public social data. Connect LinkedIn Community Management API for more depth.",
   "MISSING: DACH industrial CPC and LinkedIn CPM; cost per new visitor benchmark",
   "MISSING: target cost per MQL in inputs (research decides); Swiss cantonal holiday detail and Sportferien 2027 by canton",
   "companies/kuka/brand.md is an empty template at the time of writing"

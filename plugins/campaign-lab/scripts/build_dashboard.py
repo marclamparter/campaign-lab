@@ -54,6 +54,7 @@ TEMPLATE_DIR = os.path.join(ROOT, "dashboard", "template")
 # merge has its file in raw/). Agent per step, used only when the step file lacks "agent".
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lab_map  # noqa: E402
+import wording  # noqa: E402
 import check_step  # noqa: E402
 import connect  # noqa: E402  (reads secrets.local.env only for the key scan; never prints a value)
 LAB = lab_map.load()
@@ -2342,6 +2343,7 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 items.extend((docs.get(k) or {}).get("gaps") or [])
             r["detail_label"] = "gaps"
         # all of them (the pop-up holds everything), MISSING lines at the end
+        items = list(dict.fromkeys(worded(b, x) for x in items))  # W1; two gaps can read the same once worded
         r["detail"] = [x for x in items if not str(x).startswith("MISSING")] + [x for x in items if str(x).startswith("MISSING")]
         r["detail_more"] = 0
         # What the run lacks for this step's story card, said in the pop-up.
@@ -2375,7 +2377,7 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                     if o.get("prob_under_ceiling") is not None and ceiling is not None else ""))
             if sens:
                 first.append("Biggest lever: %s, moving cost per MQL by about %s." % (sens[0]["label"].lower().replace("(linkedin", "(LinkedIn").replace("(google", "(Google"), sym(sens[0]["swing"], cur)))
-        r["key_results"] = key_results([h for h in heads if h] + kf + sm, sim_options, f, first, found)
+        r["key_results"] = list(dict.fromkeys(worded(b, x) for x in key_results([h for h in heads if h] + kf + sm, sim_options, f, first, found)))
         has = {"competitors": any(c.get("score") is not None for c in competitors or []), "market": bool(market),
                "options": any(o.get("variant") == "main" and (o.get("cost_per_mql_p50") is not None or o.get("reach_p50") is not None)
                               for o in sim_options),
@@ -2577,6 +2579,15 @@ def build_front_v3(b, docs, f, rail, story, sim_options, front_sens):
     return opts, days, cal
 
 
+def worded(b, line):
+    """A gap as the page shows it (rules.md, W1: scripts/wording.py): the connect wording for a source that is not connected."""
+    if not hasattr(b, "_wording"):
+        p = os.path.join(b.project, DATA_SOURCES)
+        p = p if os.path.exists(p) else os.path.join(ROOT, DATA_SOURCES)
+        b._wording = wording.parse(b.read_text(p) or "") if os.path.exists(p) else []
+    return wording.phrase(line, b._wording)
+
+
 def read_data_sources(b):
     """Rows of reference/data-sources.md: [{gap, matches (compiled), sources, status}]."""
     p = os.path.join(b.project, DATA_SOURCES)
@@ -2719,15 +2730,17 @@ def build_faq(b, st, docs, rec, front, sim_meta, sim_options):
     not_measured = []
     for k in RESEARCH_STEPS:
         for i, g in enumerate((docs.get(k) or {}).get("gaps") or []):
-            if isinstance(g, str) and NOT_MEASURED_RE.search(g):
-                not_measured.append(("Not measured: %s" % re.sub(r"^\s*MISSING:\s*", "", g).rstrip("."),
-                                     "%s.json gaps[%d]" % (k, i)))
+            w = worded(b, g) if isinstance(g, str) else g
+            if isinstance(g, str) and (w != g or NOT_MEASURED_RE.search(g)):  # W1: connect wording, or the failure as written
+                line = w.rstrip(".") if w != g else "Could not read: " + re.sub(r"^\s*MISSING:\s*", "", g).rstrip(".")
+                if line not in [x for x, _ in not_measured]:
+                    not_measured.append((line, "%s.json gaps[%d]" % (k, i)))
     for text, src in not_measured[:FAQ_MAX]:
         add(q, short(text, 160) + ".", [src])
     if len(not_measured) > FAQ_MAX:
         extra = len(not_measured) - FAQ_MAX
-        add(q, "%d more channel%s or source%s not measured: see the research steps' gaps in the lab."
-            % (extra, "" if extra == 1 else "s", "" if extra == 1 else "s"), ["%s.json gaps" % k for k in RESEARCH_STEPS])
+        add(q, "%d more research gap%s: see the research steps in the lab."
+            % (extra, "" if extra == 1 else "s"), ["%s.json gaps" % k for k in RESEARCH_STEPS])
 
     # 4. Why MQLs and not ROI?
     q = "why_mql"
@@ -2869,7 +2882,7 @@ def read_competitors(b, docs):
         chans = []
         for ch in c.get("channels") or []:
             if ch.get("volume_per_month") is None:
-                chans.append("%s: not measured" % ch.get("channel"))
+                chans.append("%s: no data" % ch.get("channel"))  # W1: never "not measured"
             else:
                 chans.append("%s: %s pieces/month, quality %s%s%s" % (
                     ch.get("channel"), ch.get("volume_per_month"), ch.get("quality"),

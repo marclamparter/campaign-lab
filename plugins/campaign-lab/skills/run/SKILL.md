@@ -368,12 +368,12 @@ The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN
 - **Setup screens** live in `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`, not here: the one source of every question's text (Setup, checkpoints, the final rating), read by you and by the dashboard. Fill the placeholders: `{company_option}` "Last run: <company>" (no own run yet: "Example: Anthropic"), `{type}` the campaign type picked on screen 2 (Other keeps the first type's list), `{suggested}` its recommended metrics from playbook §2a without any "not simulated yet" metric, `{result}`, `{cap1}`, `{cap2}` from `types`, `{quick_runs}` and `{full_runs}` from `effort-levels.md`, `{n}`, `{name}`, `{approve}` and `{pick}` at checkpoints. An option `{"each": "<list>"}` stands for one option per item: `types` (the campaign types in playbook §2a) or `products` (up to 2 product names from the inputs file).
 - **flow** places what is not an agent: scripts, checkpoints and coordinator steps, each `after` a step file or another item (`end`: after the phase's last item). An item after an agent that runs in a wave comes after all waves.
 - **rail**: every agent is a step on the front page, in step order, then the final recommendation; here only the chart its pop-up draws and the story card it feeds. A new agent gets a step without an entry.
-- **dashboard** `mode`: `plugin` keeps the console and adds a copy button for `/campaign-lab:run` and a "Needs the plugin: Install" link (the plugin's `homepage` in `.claude-plugin/plugin.json` + `#install`), and "Run in Claude Code" opens the console; `app` leaves the console as the app will have it.
+- **dashboard** `mode`: `plugin` keeps the console and adds a copy button for `/campaign-lab:run` and a "Needs the plugin: Install" link (the plugin's `homepage` in `.claude-plugin/plugin.json` + `#install`), and "Run in Claude Code" copies it too; `app` leaves the console as the app will have it. `preview_popup` (plugin mode only): `true` also opens a preview of the Setup questions and the four checkpoints (from `reference/questions.json`; nothing is saved or run); `false` is the 1.0.3 behaviour, the console only copies.
 - **copy_groups**: the name of each kind of copy on the Recommendation card. `ads` is the Copy field; every other group (e.g. `seo`) gets its own field right after it, in the order the copy lists them. A group not named here shows its key, capitalised.
 
 ```json lab-map
 {
-  "dashboard": {"mode": "plugin"},
+  "dashboard": {"mode": "plugin", "preview_popup": true},
   "revenue_note": " {group} ({metrics}): needs confirmed deal values.",
   "types": {"Lead gen": {"result": "MQL", "caps": ["Under €300", "Under €500"]},
             "Awareness": {"result": "new visitor", "caps": ["Under €10", "Under €25"]},

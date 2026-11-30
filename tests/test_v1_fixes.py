@@ -218,9 +218,95 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
+
+
+class PreviewAgentsWording(unittest.TestCase):
+    """Fixes V1-V8 and W1 (1.0.4); the console's behaviour in Chrome is in test_console_modes.py."""
+    V7 = os.path.join(PLUGIN, "dashboard", "v7-publish")
+
+    def src(self, name):
+        return open(os.path.join(self.V7, name), encoding="utf-8").read()
+
+    def test_V1_preview_from_questions_json(self):
+        import lab_map
+        q = json.load(open(os.path.join(PLUGIN, "reference", "questions.json"), encoding="utf-8"))
+        cq = lab_map.load(PLUGIN)["checkpoint_q"]
+        self.assertEqual(cq["title"], q["checkpoint"]["title"])
+        self.assertEqual(cq["approve"], q["checkpoint_approve"])
+        page, js = self.src("index.html"), self.src("v7.js")
+        self.assertIn('id="co-endprev" hidden>End preview</button>', page)
+        self.assertIn("<p>That's the preview. Paste /campaign-lab:run in Claude Code to start a real run.</p>", page)
+        self.assertIn('id="co-endcopy"', page)
+        self.assertIn("Preview: these are the questions Claude Code will ask. Paste the command in Claude Code to start.", js)
+        self.assertNotIn("Checkpoint {n}", js)  # checkpoint text comes from questions.json only
+
+    def test_V2_agent_backend_from_agent_files(self):
+        import lab_map
+        lab = lab_map.load(PLUGIN)
+        for a in lab["agents"]:
+            text = open(os.path.join(PLUGIN, "agents", a["name"] + ".md"), encoding="utf-8").read()
+            front = text.split("\n---", 1)[0]
+            self.assertEqual(a["max_turns"], int(re.search(r"^maxTurns:\s*(\d+)", front, re.M).group(1)), a["name"])
+            self.assertEqual(a["skills"], re.findall(r"^  - (\S+)$", front, re.M), a["name"])
+            self.assertTrue(a["role"] and a["writes"] and a["tools"], a["name"])
+            self.assertIn('data-agent="%s"' % a["name"], lab["arch_svg"])
+        row = lab_map.dataset(lab)[0]
+        self.assertTrue(all("role" in a and "max_turns" in a for a in row["agents"]))
+        self.assertIn('dash.draw("v7-agent"', self.src("v7.js"))
+
+    def test_V3_architecture_says_cost_per_result(self):
+        import lab_map
+        svg = lab_map.load(PLUGIN)["arch_svg"]
+        self.assertNotIn("per MQL", svg)
+        self.assertIn("cost per result", svg)
+
+    def test_V4_preview_setting(self):
+        import lab_map
+        d = lab_map.load(PLUGIN)["dashboard"]
+        self.assertEqual((d["mode"], d["preview_popup"]), ("plugin", True))
+        self.assertIn("d.preview_popup !== false", self.src("v7.js"))
+
+    def test_V6_close_buttons_ring_only_for_keyboard(self):
+        page = self.src("index.html")
+        dialogs = re.findall(r"<dialog [^>]*>", page)
+        self.assertGreaterEqual(len(dialogs), 5)
+        for d in dialogs:
+            self.assertIn('autofocus tabindex="-1"', d, d)
+        self.assertIn(".cl-close:focus-visible { outline:", page)
+        self.assertIn(".cl-close:focus:not(:focus-visible), .cl-dlg:focus { outline: none; }", page)
+        for js, opener in (("v4.js", "dl.focus();"), ("app.js", "dlg.focus();"), ("v7.js", "d.focus();")):
+            self.assertIn(opener, self.src(js), js)
+
+    def test_V8_phone_buttons_first(self):
+        page, ov = self.src("index.html"), self.src("overlap.py")
+        self.assertIn(".cl-page .cl-front .v4-head > .v4-buttons { order: 2;", page)
+        self.assertIn(".cl-front > .cl-rail { order: 3; }", page)
+        self.assertIn("def phone(", ov)
+        self.assertIn("phone(tmp, os.path.abspath(preview), r)", ov)
+
+    def test_W1_connect_wording(self):
+        sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
+        import wording
+        rows = wording.parse(open(os.path.join(PLUGIN, "reference", "data-sources.md"), encoding="utf-8").read())
+        self.assertEqual(wording.phrase("MISSING: keyword search volumes (04-F4)", rows),
+                         "From public Google search data. Connect Google Ads Keyword Planner API for more depth.")
+        self.assertTrue(wording.phrase("MISSING: newsroom returned 403", rows).startswith("MISSING"))  # a failure stays plain
+        self.assertIn("From public <source> data. Connect <tool> for more depth.", read(PLUGIN, "reference", "output-format.md"))
+        readme = open(os.path.join(REPO, "README.md"), encoding="utf-8").read()
+        self.assertIn("## Connect your tools", readme)
+        self.assertIn("From public <source> data. Connect <tool> for more depth.", readme)
+        # the examples' step files: no gap the wording would still change, no "unread" or "not measured" left
+        for p in glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "[0-9]*.json")):
+            if ".evidence" in p:
+                continue
+            raw = open(p, encoding="utf-8").read()
+            self.assertNotRegex(raw, r"\b(unread|not measured)\b", p)
+            for g in json.loads(raw).get("gaps") or []:
+                self.assertEqual(wording.phrase(g, rows), g, p)
+        self.assertIn("worded(b, x)", open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read())
 
 
 class PageCheckFixes(unittest.TestCase):

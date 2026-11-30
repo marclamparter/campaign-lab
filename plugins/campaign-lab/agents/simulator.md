@@ -3,7 +3,7 @@ name: simulator
 description: Campaign Lab step 8, after checkpoint 4. Simulates 2–3 campaign options with cl-simulate (Monte Carlo, 1,000+ runs) and reports P10/P50/P90 outcomes - reach for awareness; leads, MQLs and cost per MQL for growth (pipeline value only as an optional view) - with assumptions and a sensitivity check. Writes 08-simulation.md and .json. Use only when the campaign-lab coordinator starts the simulation.
 tools: Read, Glob, Grep, Write, Bash
 model: sonnet
-lab: {"step": 8, "phase": 3, "outputs": ["08-simulation"], "summary": "Each option as P10, P50 and P90 cost per MQL"}
+lab: {"step": 8, "phase": 3, "outputs": ["08-simulation"], "summary": "Each option as P10, P50 and P90 cost per result"}
 skills:
   - campaign-simulation
   - ab-testing

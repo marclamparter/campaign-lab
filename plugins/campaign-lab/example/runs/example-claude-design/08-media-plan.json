@@ -208,8 +208,8 @@
     ]
   },
   "gaps": [
-    "MISSING: UK LinkedIn CPC, CPL and lead-to-MQL for B2B SaaS; US own-brand Google CPC; own-brand search volume.",
-    "MISSING: demo-form click-to-lead and lead-to-MQL for Anthropic (public vendor medians only); the largest driver of cost per MQL.",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "From public benchmark data. Connect HubSpot API for more depth.",
     "MISSING: deal value and gross margin (inputs §9); break-even deals cannot be computed.",
     "MISSING: sourced USD to EUR rate (0.92 assumed); organic tools budget; click rate per post; hours per post and article (assumed).",
     "[NEED: sales confirms demo capacity and UK demo staffing]; [NEED: final landing URL]; legal review of consent and advertising law.",

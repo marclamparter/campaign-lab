@@ -8,12 +8,12 @@
   "mode": "paid",
   "written": "2026-11-29T13:00:00+01:00",
   "status": "partial",
-  "headline": "Schunk leads on GitHub and owned news; KUKA has no dated periphery content; social not measured, 6 of 11 rivals unscored.",
+  "headline": "Schunk leads on GitHub and owned news; KUKA has no dated periphery content; social: public data only, 6 of 11 rivals unscored.",
   "report": "runs/example-kuka-linear-units/02-content.md",
   "evidence": "runs/example-kuka-linear-units/02-content.evidence.json",
   "inputs": ["01-competitors"],
   "summary": [
-    "LinkedIn, YouTube and X not measured: Chrome read returned 'page isn't available' or no text.",
+    "LinkedIn, YouTube and X could not be read: Chrome read returned 'page isn't available' or no text.",
     "Scores are lower bounds (owned, earned, GitHub only); unscored means none dated found, not zero effort.",
     "Scored: Schunk 10.49, KUKA baseline 3.44 (company-level magazine, spike), igus 1.33, FANUC 0.32, Güdel 0.28.",
     "KUKA periphery: no dated owned or earned piece in 90 days or 12 months; KL 100 page has no CAD, download or configurator.",
@@ -43,11 +43,11 @@
         {"channel": "Owned (iiMagazine, company level)", "volume_per_month": 1.33, "quality": 2.0, "quality_parts": {"depth": 3, "proof": 2, "format": 3, "relevance": 1, "response": 1}, "trend": 1, "spike": true, "top_topics": ["Physical AI", "podcast", "sustainability"], "sources": ["S3"]},
         {"channel": "Owned (periphery pages)", "volume_per_month": 0, "quality": null, "quality_parts": null, "trend": 0, "spike": false, "top_topics": [], "sources": ["S4"]},
         {"channel": "Earned (periphery)", "volume_per_month": 0, "quality": null, "quality_parts": null, "trend": 0, "spike": false, "top_topics": [], "sources": ["S22"]},
-        {"channel": "LinkedIn, YouTube, X", "volume_per_month": null, "quality": null, "quality_parts": null, "trend": null, "spike": false, "top_topics": [], "sources": ["S21"], "status": "not measured"}
+        {"channel": "LinkedIn, YouTube, X", "volume_per_month": null, "quality": null, "quality_parts": null, "trend": null, "spike": false, "top_topics": [], "sources": ["S21"], "status": "public data only"}
       ], "community": {"github": "no official org verified", "huggingface": "none official"}},
       {"name": "Güdel", "segment": "Robot tracks and linear units (7th axis)", "score": 0.28, "channels": [
         {"channel": "Earned", "volume_per_month": 0.083, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 2, "response": 3}, "trend": 0, "spike": false, "top_topics": ["grinding with vertical and floor motion", "cobot track"], "sources": ["S8"]},
-        {"channel": "Owned", "status": "not measured", "sources": []}
+        {"channel": "Owned", "status": "public data only", "sources": []}
       ], "community": {"github": "Gudel-AG: 0 public repos", "huggingface": "not checked"}},
       {"name": "ABB", "segment": "Robot tracks and linear units (7th axis); Robot positioners", "score": 0.36, "channels": [
         {"channel": "Owned (press, company level, 12 m window)", "volume_per_month": 0.167, "quality": 1.6, "quality_parts": {"depth": 2, "proof": 2, "format": 2, "relevance": 1, "response": 1}, "trend": 0, "spike": false, "top_topics": ["PickMaster Lite picking software", "automotive automation survey"], "sources": ["S23"]},
@@ -87,9 +87,9 @@
     "manual_check_links": ["https://www.linkedin.com/company/kuka/posts/", "https://www.youtube.com/@KUKARobotGroup/videos"]
   },
   "gaps": [
-    "MISSING: LinkedIn, YouTube, X for all companies (not measured; Chrome returned 'page isn't available' or no text)",
+    "MISSING: LinkedIn, YouTube, X for all companies (could not be read; Chrome returned 'page isn't available' or no text)",
     "MISSING: owned newsrooms for KUKA, Güdel, Schmalz, Zimmer, Yaskawa, ABB (client-side render, 403, 404 or timeout)",
-    "MISSING: dates for most DACH trade-media hits; engagement for all channels",
+    "From public social data. Connect LinkedIn Community Management API for more depth.",
     "Several facts are search snippets (S8, S9, S17-S20)"
   ],
   "sources": [

@@ -1,7 +1,7 @@
 """Overlap test for the v7 front page: the day-by-day chart must never draw over the Recommendation card.
 
 Opens the project's dashboard/preview.html in headless Chrome for every run in its Run picker (the lab dataset's runs) at each size
-in SIZES and compares the chart's bottom edge with the card's top edge. Also puts the page in a frame
+in SIZES (and at 400px, fix V8: phone) and compares the chart's bottom edge with the card's top edge. Also puts the page in a frame
 that keeps growing to fit it, 40px taller than the page like the claude.ai viewer: the chart must settle
 between 150 and 280px and the page height must stop changing. Prints only failures.
 Runs after every build (make.py calls check()); tests/test_dashboard_overlap.py runs it as a test.
@@ -99,6 +99,40 @@ def grow(tmp, preview, run):
     return None
 
 
+PHONE = """<html><body style="margin:0"><iframe id="f" src="%s" style="width:400px;height:800px;border:0"></iframe>
+<script>setTimeout(function(){var d=document.getElementById('f').contentDocument,r=function(s){var e=d.querySelector(s);
+ if(!e)return null;var b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.right),Math.round(b.bottom)]};
+ var p=document.createElement('pre');p.id='cl-phone';p.textContent=JSON.stringify({h1:r('.v4-h1'),arch:r('#open-arch'),run:r('#open-howto'),
+ rail:r('#rail'),width:d.documentElement.scrollWidth});document.body.appendChild(p)},3500)</script></body></html>"""
+GAP = 10  # px: the buttons never touch what is above or below them
+
+
+def phone(tmp, preview, run):
+    """Fix V8: at 400x800 the two buttons are on the first screen, under the title, above the step rail, with clear gaps."""
+    path = os.path.join(tmp, "phone-%s.html" % run)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(PHONE % ("file://%s?run=%s" % (preview, run)))
+    dom = chrome([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--window-size=500,800",
+                  "--virtual-time-budget=8000", "--dump-dom", "file://" + path])
+    if dom is None:
+        return "run %s at 400px: Chrome timed out after %ds" % (run, TIMEOUT)
+    m = re.search(r'<pre id="cl-phone">(.*?)</pre>', dom)
+    d = json.loads(m.group(1).replace("&quot;", '"')) if m else {}
+    if not all(d.get(k) for k in ("h1", "arch", "run", "rail")):
+        return "run %s at 400px: title, buttons or step rail not found" % run
+    h1, a, b, rail = d["h1"], d["arch"], d["run"], d["rail"]
+    top, bottom = min(a[1], b[1]), max(a[3], b[3])
+    if bottom > 800:
+        return "run %s at 400px: the buttons are below the first screen (bottom %dpx)" % (run, bottom)
+    if top - h1[3] < GAP or rail[1] - bottom < GAP:
+        return "run %s at 400px: the buttons are squeezed (%dpx under the title, %dpx above the step rail)" % (run, top - h1[3], rail[1] - bottom)
+    if not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]):
+        return "run %s at 400px: the two buttons overlap" % run
+    if d["width"] > 400:
+        return "run %s at 400px: the page scrolls sideways (%dpx wide)" % (run, d["width"])
+    return None
+
+
 def measure(path, run, w, h, awareness=False):
     """Returns a failure message, or None if the chart stays clear of the card."""
     cmd = [CHROME, "--headless=new", "--disable-gpu", "--window-size=%d,%d" % (w, h),
@@ -137,6 +171,7 @@ def check(preview=PREVIEW):
         with ThreadPoolExecutor(max_workers=4) as pool:
             fails = list(pool.map(lambda j: measure(path, *j), jobs))
             fails += pool.map(lambda r: grow(tmp, os.path.abspath(preview), r), runs(page))
+            fails += pool.map(lambda r: phone(tmp, os.path.abspath(preview), r), runs(page))
         return [m for m in fails if m]
 
 

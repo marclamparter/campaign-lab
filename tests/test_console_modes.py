@@ -21,9 +21,13 @@ PROBE = """<script>setTimeout(function(){ %s }, 1500);
 setTimeout(function(){
  var co=document.getElementById('co'), t=document.querySelector('.co-title'), d=document.getElementById('dlg-howto');
  var p=document.createElement('pre'); p.id='cl-probe';
+ var q=function(x){return document.querySelector(x)}, shown=function(x){var e=q(x);return !!e&&!e.hidden};
  p.textContent=JSON.stringify({open: co.classList.contains('open'), title: t ? t.textContent : '', dialog: !!(d && d.open),
    note: document.querySelector('.co-note').textContent, copy_shown: !document.getElementById('co-copy').hidden,
-   top: document.getElementById('open-howto').textContent});
+   top: document.getElementById('open-howto').textContent, pre: q('.co-pre') ? q('.co-pre').textContent : '',
+   prog: q('.co-prog') ? q('.co-prog').textContent : '', chip: q('.co-chip') ? q('.co-chip').textContent : '',
+   endprev: shown('#co-endprev'), submit: shown('#co-submit'), endp: shown('#co-endp') ? q('#co-endp p').textContent : '',
+   endcopy: shown('#co-endcopy'), other_input: !!q('#co-q .co-other input'), wait: q('#co-wait').textContent});
  document.body.appendChild(p);
 }, 2500)</script></body>"""
 SUBMIT = "document.getElementById('co-form').requestSubmit();"
@@ -40,12 +44,15 @@ class ConsoleModes(unittest.TestCase):
         cls.page = open(os.path.join(PROJECT, "dashboard", "preview.html"), encoding="utf-8").read()
         cls.tmp = tempfile.mkdtemp()
 
-    def probe(self, mode, action):
+    def probe(self, mode, action, preview=True):
         page = self.page
+        if not preview:  # V4: the fallback setting, preview_popup false
+            page, n = re.subn(r'"preview_popup": true', '"preview_popup": false', page, count=1)
+            self.assertEqual(n, 1)
         if mode == "app":
             page, n = re.subn(r'"dashboard": \{"mode": "plugin"', '"dashboard": {"mode": "app"', page, count=1)
             self.assertEqual(n, 1)
-        path = os.path.join(self.tmp, "%s-%d.html" % (mode, len(action)))
+        path = os.path.join(self.tmp, "%s-%d-%s.html" % (mode, len(action), preview))
         with open(path, "w", encoding="utf-8") as f:
             f.write(page.replace("</body>", PROBE % action, 1))
         out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--window-size=1440,900", "--virtual-time-budget=6000",
@@ -54,14 +61,58 @@ class ConsoleModes(unittest.TestCase):
         self.assertTrue(m, "probe did not run")
         return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))
 
-    def test_plugin_mode_only_copies(self):
+    LABEL = "Preview: these are the questions Claude Code will ask. Paste the command in Claude Code to start."
+
+    def test_V1_plugin_mode_copies_and_opens_the_preview(self):
         for action in (SUBMIT, CLICK):
             r = self.probe("plugin", action)
-            self.assertFalse(r["open"], r)
+            self.assertTrue(r["open"], r)  # the preview pop-up, not the how-to dialog
             self.assertFalse(r["dialog"], r)
             self.assertTrue(r["copy_shown"], r)
             self.assertRegex(r["note"], r"Copied, paste it in Claude Code|Select /campaign-lab:run and copy it")
+            self.assertEqual(r["pre"], self.LABEL)
+            self.assertRegex(r["prog"], r"^1 of \d+$")  # one counter only
+            self.assertFalse(r["title"].startswith("Setup "), r)
         self.assertRegex(r["top"], r"Copied, paste it in Claude Code|Select /campaign-lab:run and copy it")
+
+    def test_V1_preview_checkpoints_other_and_end(self):
+        r = self.probe("plugin", SUBMIT + " setTimeout(function(){ CO.last(); CO.pick(1); }, 200);")
+        self.assertEqual(r["chip"], "Checkpoint 4")
+        self.assertTrue(r["other_input"], "Other can be typed in at a checkpoint")
+        self.assertTrue(r["endprev"] and not r["submit"], r)  # last button: End preview
+        r = self.probe("plugin", SUBMIT + " setTimeout(function(){ CO.last(); document.getElementById('co-endprev').click(); }, 200);")
+        self.assertFalse(r["open"], r)
+        self.assertEqual(r["endp"], "That's the preview. Paste /campaign-lab:run in Claude Code to start a real run.")
+        self.assertTrue(r["endcopy"], r)
+        r = self.probe("plugin", SUBMIT + " setTimeout(function(){ CO.minimise(); }, 200);")
+        self.assertEqual(r["wait"], "Preview · Open")
+
+    def test_V4_preview_off_only_copies(self):
+        for action in (SUBMIT, CLICK):
+            r = self.probe("plugin", action, preview=False)
+            self.assertFalse(r["open"], r)  # 1.0.3 behaviour
+            self.assertFalse(r["dialog"], r)
+            self.assertTrue(r["copy_shown"], r)
+            self.assertRegex(r["note"], r"Copied, paste it in Claude Code|Select /campaign-lab:run and copy it")
+
+    def test_V5_phone_width(self):
+        """At 400px (in a frame: headless Chrome windows are at least 500px) nothing scrolls sideways."""
+        open_agent = "document.getElementById('open-arch').click(); setTimeout(function(){ document.querySelector('[data-agent=\"strategist\"]').dispatchEvent(new MouseEvent('click',{bubbles:true})); }, 200);"
+        for name, action in (("page", ""), ("preview", SUBMIT), ("agent", open_agent)):
+            inner = os.path.join(self.tmp, "phone-%s.html" % name)
+            with open(inner, "w", encoding="utf-8") as f:
+                f.write(self.page.replace("</body>", "<script>setTimeout(function(){ %s }, 1500);</script></body>" % action, 1))
+            outer = os.path.join(self.tmp, "frame-%s.html" % name)
+            with open(outer, "w", encoding="utf-8") as f:
+                f.write('<!doctype html><body><iframe id="f" src="%s" style="width:400px;height:860px;border:0"></iframe><script>'
+                        'setTimeout(function(){var p=document.createElement("pre");p.id="w";p.textContent='
+                        'document.getElementById("f").contentDocument.documentElement.scrollWidth;document.body.appendChild(p)},3000)'
+                        '</script></body>' % os.path.basename(inner))
+            out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--window-size=500,900",
+                                  "--virtual-time-budget=6000", "--dump-dom", "file://" + outer], capture_output=True, text=True, timeout=90).stdout
+            m = re.search(r'<pre id="w">(\d+)</pre>', out)
+            self.assertTrue(m, "probe did not run")
+            self.assertLessEqual(int(m.group(1)), 400, name)
 
     def test_plugin_mode_note_has_install(self):
         r = self.probe("plugin", "")

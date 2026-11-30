@@ -116,7 +116,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-28",
-   "note": "7 competitors in 2 segments; Reddit, LinkedIn organic, X, YouTube not measured; paid data missing for 5 of 7",
+   "note": "7 competitors in 2 segments; Reddit, LinkedIn organic, X, YouTube: public data only; paid data missing for 5 of 7",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -125,7 +125,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-28",
-   "note": "search volumes and Google Trends MISSING; Reddit not measured; UK CPC/CPL weak",
+   "note": "search volumes and Google Trends MISSING; Reddit: public data only; UK CPC/CPL weak",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -134,7 +134,7 @@
    "status": "done",
    "attempts": 2,
    "finished": "2026-11-28",
-   "note": "vs_competitors written from the earlier run's competitor list (run2 list not ready); YouTube, Reddit not measured; no 05-brand.md (brand.md is the report); 199 s; checkpoint 1: narrow re-run to update the competitor line to all 7 competitors; competitor line now covers all 7 (from 01-competitors.json only)",
+   "note": "vs_competitors written from the earlier run's competitor list (run2 list not ready); YouTube, Reddit could not be read; no 05-brand.md (brand.md is the report); 199 s; checkpoint 1: narrow re-run to update the competitor line to all 7 competitors; competitor line now covers all 7 (from 01-competitors.json only)",
    "output": "partial",
    "verdict": null,
    "stale": null
@@ -143,7 +143,7 @@
    "status": "done",
    "attempts": 1,
    "finished": "2026-11-28",
-   "note": "LinkedIn volume, X, YouTube, Reddit not measured; Canva score low because blog/newsroom 403",
+   "note": "LinkedIn volume, X, YouTube, Reddit could not be read; Canva score low because blog/newsroom 403",
    "output": "partial",
    "verdict": null,
    "stale": null

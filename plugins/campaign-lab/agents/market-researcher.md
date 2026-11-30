@@ -3,7 +3,7 @@ name: market-researcher
 description: "Campaign Lab step 4 and weekly industry and audience watch. Researches industry demand in the company's markets (inputs file §5) for the run's product: keywords, search trends, buyer language and questions, relevant digital channels, online trade media and the trade-press calendar, and keeps channel benchmarks in benchmarks/channels.md. In organic or mixed mode also search volumes, intent, ranking difficulty, CTR by position and competitors' organic presence. Writes 04-market.md and .json. Use only when the campaign-lab coordinator starts step 4 or the weekly schedule starts a watch."
 tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find
 model: sonnet
-lab: {"step": 4, "phase": 1, "wave": 1, "outputs": ["04-market"], "summary": "Demand, buyer language, cost per MQL, sponsored articles"}
+lab: {"step": 4, "phase": 1, "wave": 1, "outputs": ["04-market"], "summary": "Demand, buyer language, cost per result, sponsored articles"}
 skills:
   - customer-research
   - marketing:seo-audit
@@ -88,7 +88,7 @@ In organic or mixed mode `organic` is filled (otherwise `null`):
  "click_loss": {"low": 0, "high": 0, "basis": "study|claim", "sources": ["S9"]},
  "reach_per_post": [{"account_type": "company_page|personal", "low": null, "high": null, "unit": "impressions", "region": "...", "sources": ["S10"]}],
  "competitor_organic": [{"competitor": "...", "top10_keywords": ["..."], "posts_per_month": {"blog": null, "company_page": null},
-   "personal_posting": "seen|not seen|not measured", "type": "proxy", "sources": ["S11"]}],
+   "personal_posting": "seen|not seen|public data only", "type": "proxy", "sources": ["S11"]}],
  "claims": [{"claim": "...", "by": "vendor", "sources": ["S12"]}]}
 ```
 

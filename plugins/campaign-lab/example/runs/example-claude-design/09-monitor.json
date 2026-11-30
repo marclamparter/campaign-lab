@@ -150,7 +150,7 @@
     "Approximation: each part starts on day 1 in the script; LinkedIn UK calendar day = script day + 31; the day-30 gate is not modelled; US holidays (01-18, 02-15) not modelled.",
     "Not read in full: A and B path event logs; C's organic month 3, 9 and 12 triggers from the simulator organic block (summary figures used).",
     "MISSING: deal value and gross margin (inputs §9); break-even not computed.",
-    "MISSING: keyword volumes, organic tools cost, company-page click rate, US own-brand CPC; organic absolute numbers low confidence.",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "Not modelled: LinkedIn frequency rule; creative refresh after fatigue; paid and organic synergy (a claim, not modelled)."
   ],
   "sources": [

@@ -105,7 +105,7 @@
     "Approximation: B and C use one blended paid block in the combined model; per-channel detail is in a separate paid-only run; the day-30 gate is not modelled.",
     "Approximation: stop rules limited to pause or flag on cumulative values; 30% trims are flags; no run without stop rules.",
     "MISSING: deal value and gross margin (inputs §9); break-even shows the formula only.",
-    "MISSING: keyword volumes (placeholder ranges used), organic tools cost, company-page click rate, UK LinkedIn data, US own-brand CPC.",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
     "Not read out for this report: option B combined ceiling probability and sensitivity, and option C paid cost with team hours; in raw/08-sim-output.json."
   ],
   "sources": [

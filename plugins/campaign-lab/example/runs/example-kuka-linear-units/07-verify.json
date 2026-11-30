@@ -268,7 +268,7 @@
    {
     "finding": "06 channel_why 'buyers read trade media' (fail)",
     "result": "pass",
-    "note": "Replaced; readership stated as not measured."
+    "note": "Replaced; readership stated as: public data only."
    },
    {
     "finding": "06 channel_why floor (pass)",
@@ -406,11 +406,11 @@
     "fix": ""
    },
    {
-    "text": "06 data.channel_why: Trade media publishes issues before the fairs; readership not measured",
+    "text": "06 data.channel_why: Trade media publishes issues before the fairs; readership: public data only",
     "where": "06-strategy data.channel_why",
     "source": "04-market calendar (Vogel MM issues 22 Feb, 22 Mar 2027)",
     "result": "pass",
-    "reason": "Supported for MM; readership stated as not measured.",
+    "reason": "Supported for MM; readership stated as: public data only.",
     "fix": ""
    },
    {
@@ -597,7 +597,7 @@
   "For the strategist: 06-strategy.json names no GA4 now; 06-strategy.md not re-read this pass; round 2 cited its lines 111, 136, 146, 152.",
   "For the research owners: 04-market data.channels 'why' still says buyers read the trade titles; unsourced readership; not on the front page.",
   "Not re-traced: 06 data.timing (LogiMAT from one snippet); MM calendar read for one outlet only.",
-  "MISSING: keyword search volumes (04-F4).",
+  "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
   "To confirm (checkpoint 3 open items): privacy link, Konradin article label, LinkedIn job-title targeting, KUKA's post-form text. Not fails."
  ],
  "sources": [

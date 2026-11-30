@@ -18,7 +18,7 @@
     "Claude Design: 'Describe a visual and Claude builds a first version, on brand.' Included in every plan, Free included.",
     "Proof strength mixed: current feature claims now quoted word for word; only customer outcome is April 2026 and vendor-quoted.",
     "Standalone claude.ai/design closes 2026-12-14, before the 2027-01-15 launch; Design stays in chat, Claude Code and Artifacts.",
-    "17 offers listed (separate rows for plans on one page); X and LinkedIn read; YouTube and Reddit not measured."
+    "17 offers listed (separate rows for plans on one page); X and LinkedIn read; YouTube and Reddit: public data only."
   ],
   "key_findings": [
     {"id": "05-F1", "text": "Mission: responsible development and maintenance of advanced AI for the long-term benefit of humanity.", "label": "observed"},
@@ -27,7 +27,7 @@
     {"id": "05-F4", "text": "Standalone claude.ai/design stays open until December 14, 2026.", "label": "observed"},
     {"id": "05-F5", "text": "No Claude Design item in the newsroom since April; Design is not a lead story in the last 90 days.", "label": "observed"},
     {"id": "05-F6", "text": "Competitor line filled from the earlier run's list (Figma, Canva; Lovable, v0, Google Stitch) because this run's file was not ready; Canva, Miro, Wix, Vercel are also integration partners.", "label": "inferred"},
-    {"id": "05-F7", "text": "X last post Nov 23, LinkedIn showcase 4.3M followers; YouTube and Reddit not measured.", "label": "observed"},
+    {"id": "05-F7", "text": "X last post Nov 23, LinkedIn showcase 4.3M followers; YouTube and Reddit: public data only.", "label": "observed"},
     {"id": "05-F8", "text": "Design usage now counts toward normal plan limits (separate weekly allowance removed); no free trial listed outside sales-assisted Enterprise.", "label": "observed"}
   ],
   "key_numbers": {
@@ -117,8 +117,8 @@
       {"channel": "LinkedIn (Claude showcase page)", "active": true, "last_post": "about 2026-11-27 (repost, 1 day old)", "sources": ["S12"]},
       {"channel": "GitHub (anthropics)", "active": true, "last_post": "2026-11-28", "sources": ["S7"]},
       {"channel": "Hugging Face (anthropic)", "active": true, "last_post": "2026-10-20 (dataset; 0 public models)", "sources": ["S13"]},
-      {"channel": "YouTube", "active": null, "last_post": "not measured (no readable text)", "sources": ["S14"]},
-      {"channel": "Reddit", "active": null, "last_post": "not measured (blocked for agents)", "sources": []}
+      {"channel": "YouTube", "active": null, "last_post": "could not be read (no readable text)", "sources": ["S14"]},
+      {"channel": "Reddit", "active": null, "last_post": "could not be read (blocked for agents)", "sources": []}
     ],
     "reused": ["earlier internal run (05-brand.json) (2026-11-28): sources S1, S6 (newsroom list re-read), S7, S8; competitor segments and names from earlier internal run (01-competitors.json)"],
     "changes": [

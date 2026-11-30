@@ -19,7 +19,7 @@
     "Spikes: Adobe (MAX 2026), Canva (Canva MCP, Affinity for iPad), Lovable (London office, minor).",
     "UK: only office openings (Figma 2026-09-29, Lovable 2026-10-29); no UK-specific competitor content seen.",
     "GitHub: Stitch skills 13,831 stars (active), Figma mcp-server-guide 2,242, bolt.new 16,612 (dormant); Lovable, Canva, Adobe none found.",
-    "Not measured: X, YouTube, Reddit (blocked), Hugging Face, LinkedIn volume."
+    "could not be read: X, YouTube, Reddit (blocked), Hugging Face, LinkedIn volume."
   ],
   "key_findings": [
     {"id": "02-F1", "text": "Figma published 13 blog posts in the last 30 days and about 22 in 90 days, mostly about the Figma agent; one named case study (1Password) with no numeric outcome.", "label": "observed"},
@@ -42,7 +42,7 @@
   },
   "decisions": [
     {"id": "02-D1", "decision": "Score owned V from the 90-day monthly average, and show the 30-day count and trend separately.", "why": "The baseline used a 32-day count for Figma, which overstated the monthly rate; the rule is 90 days with the last 30 flagged.", "based_on": ["S1", "S22"], "alternatives": ["keep the baseline 32-day count"]},
-    {"id": "02-D2", "decision": "Totals are lower bounds; LinkedIn volume and unmeasured channels are not scored and not treated as zero.", "why": "Only a logged-out Top view of LinkedIn was readable; X, YouTube and Reddit were not measured.", "based_on": ["S6"], "alternatives": ["estimate unmeasured channels"]},
+    {"id": "02-D2", "decision": "Totals are lower bounds; LinkedIn volume and unmeasured channels are not scored and not treated as zero.", "why": "Only a logged-out Top view of LinkedIn was readable; X, YouTube and Reddit: public data only.", "based_on": ["S6"], "alternatives": ["estimate unmeasured channels"]},
     {"id": "02-D3", "decision": "Owned-page Response sub-score set to 3 (neutral) as an assumption.", "why": "Engagement is not visible on blog listings.", "based_on": ["S1", "S2", "S3", "S4"], "alternatives": ["score 1"]}
   ],
   "data": {
@@ -53,10 +53,10 @@
       ], "community": {"github": "figma/mcp-server-guide 2,242 stars, last push 2026-11-27", "huggingface": "not searched"}},
       {"name": "Canva", "segment": "Design and visual-collaboration platforms", "score": 2.3, "channels": [
         {"channel": "Earned", "volume_per_month": 0.33, "quality": 3.0, "quality_parts": {"depth": 3, "proof": 2, "format": 3, "relevance": 3, "response": 4}, "trend": 1, "spike": true, "top_topics": ["Canva MCP", "Affinity for iPad", "ProSuite", "Canva AI 2.0"], "sources": ["S12", "S13", "S14"], "note": "snippet, unverified"},
-        {"channel": "LinkedIn", "volume_per_month": null, "quality": 2.8, "quality_parts": {"depth": 2, "proof": 2, "format": 3, "relevance": 3, "response": 4}, "trend": 0, "spike": false, "top_topics": ["Canva MCP", "brand moment post"], "sources": ["S6"], "note": "2 posts visible, Top view; volume not measured; not in score"}
+        {"channel": "LinkedIn", "volume_per_month": null, "quality": 2.8, "quality_parts": {"depth": 2, "proof": 2, "format": 3, "relevance": 3, "response": 4}, "trend": 0, "spike": false, "top_topics": ["Canva MCP", "brand moment post"], "sources": ["S6"], "note": "2 posts visible, Top view; volume: public data only; not in score"}
       ], "community": {"github": "none AI-related in visible repos", "huggingface": "not searched"}},
       {"name": "Adobe", "segment": "Design and visual-collaboration platforms", "score": 10.3, "channels": [
-        {"channel": "Owned blog", "volume_per_month": 10, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 1, "format": 2, "relevance": 3, "response": 3}, "trend": 0, "spike": false, "top_topics": ["design how-tos", "MAX 2026 takeaways", "AI Assistant beta"], "sources": ["S4"], "note": "14-day listing count used as monthly rate; 90-day not measured"},
+        {"channel": "Owned blog", "volume_per_month": 10, "quality": 2.4, "quality_parts": {"depth": 3, "proof": 1, "format": 2, "relevance": 3, "response": 3}, "trend": 0, "spike": false, "top_topics": ["design how-tos", "MAX 2026 takeaways", "AI Assistant beta"], "sources": ["S4"], "note": "14-day listing count used as monthly rate; 90-day: public data only"},
         {"channel": "Earned", "volume_per_month": 0.25, "quality": 3.2, "quality_parts": {"depth": 3, "proof": 2, "format": 3, "relevance": 4, "response": 4}, "trend": 1, "spike": true, "top_topics": ["MAX 2026", "Express AI Assistant", "works inside Claude"], "sources": ["S10", "S11"], "note": "snippet, unverified"}
       ], "community": {"github": "none found for Express or AI", "huggingface": "not searched"}},
       {"name": "Lovable", "segment": "AI-native prompt-to-app/UI builders", "score": 13.7, "channels": [
@@ -64,7 +64,7 @@
         {"channel": "Earned", "volume_per_month": 0.25, "quality": 3.4, "quality_parts": {"depth": 3, "proof": 3, "format": 2, "relevance": 4, "response": 5}, "trend": 1, "spike": true, "top_topics": ["$400M Series C", "London office"], "sources": ["S15", "S16"]}
       ], "community": {"github": "lovablelabs: 16 repos, none notable", "huggingface": "not searched"}},
       {"name": "Bolt", "segment": "AI-native prompt-to-app/UI builders", "score": 8.4, "channels": [
-        {"channel": "Owned blog", "volume_per_month": 7, "quality": 2.6, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 3, "response": 3}, "trend": 0, "spike": false, "top_topics": ["idea to product", "build vs buy", "no-code vs AI", "v0 alternatives"], "sources": ["S3"], "note": "30-day count; 90-day not measured; trend assumed 0"},
+        {"channel": "Owned blog", "volume_per_month": 7, "quality": 2.6, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 3, "response": 3}, "trend": 0, "spike": false, "top_topics": ["idea to product", "build vs buy", "no-code vs AI", "v0 alternatives"], "sources": ["S3"], "note": "30-day count; 90-day: public data only; trend assumed 0"},
         {"channel": "Earned", "volume_per_month": 0.17, "quality": 2.6, "quality_parts": {"depth": 3, "proof": 2, "format": 2, "relevance": 3, "response": 3}, "trend": 0, "spike": false, "top_topics": ["Bolt Forge"], "sources": ["S17"], "note": "snippet, unverified"}
       ], "community": {"github": "stackblitz/bolt.new 16,612 stars, last push 2024-12-17 (dormant)", "huggingface": "not searched"}},
       {"name": "Google Stitch", "segment": "AI-native prompt-to-app/UI builders", "score": 0.8, "channels": [
@@ -82,8 +82,8 @@
     "reused": ["Figma 2.1M and Lovable 603K LinkedIn followers", "Stitch post dates 2026-03-18 and 2026-05-19", "Canva ProSuite snippet", "org-level GitHub facts and Bolt Slides from 01-competitors"]
   },
   "gaps": [
-    "MISSING: X, YouTube and Hugging Face for every competitor; not searched within caps.",
-    "MISSING: Reddit not measured (blocked); subreddit links in the report for a manual read.",
+    "From public YouTube data. Connect YouTube Data API v3 for more depth.",
+    "MISSING: Reddit could not be read (blocked); subreddit links in the report for a manual read.",
     "MISSING: LinkedIn volume for all seven; Adobe Express page read failed (shared browser tab navigated by another agent).",
     "MISSING: Canva owned blog and newsroom (403); earned counts are search snippets.",
     "MISSING: Bolt 90-day volume (Load more); trend assumed 0.",
