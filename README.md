@@ -1,5 +1,7 @@
 # Campaign Lab
 
+**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with both examples (Claude Design and KUKA), Architecture with the agent pop-ups, and a preview of the questions a run asks.
+
 **A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and what it is expected to deliver: cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range.
 
 ![The Campaign Lab dashboard for the Claude Design example: inputs, simulated key metrics, cost per MQL by option, the campaign day by day and the recommendation](docs/dashboard.png)
