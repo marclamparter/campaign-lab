@@ -201,11 +201,16 @@
     navigator.clipboard.writeText(RUN).then(function () { if (!settled) { clearTimeout(slow); say(true); } },
                                             function () { if (!settled) { clearTimeout(slow); say(false); } });
   }
-  dash.draw("v7-note", function (el) {
+  // P2: the command box and copy icon are set here, not in a drawing (a drawing writes only inside its own element).
+  dash.onData(function () {
     plugin = ((lab().dashboard || {}).mode || "plugin") === "plugin";
     document.querySelectorAll("#co-copy").forEach(function (b) { b.hidden = !plugin; });
     document.querySelectorAll("#co-text").forEach(function (t) { if (plugin) { t.value = RUN; t.readOnly = true; } });
-    if (plugin) el.innerHTML = noteText();
+  });
+  // P1: the note's text comes from here only; its element in index.html is empty.
+  dash.draw("v7-note", function (el) {
+    plugin = ((lab().dashboard || {}).mode || "plugin") === "plugin";
+    el.innerHTML = plugin ? noteText() : "At checkpoints, type your changes under Other";
   });
   document.addEventListener("click", function (e) {
     var b = plugin && e.target.closest && e.target.closest("#open-howto, #co-copy, #co-send");

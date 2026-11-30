@@ -218,9 +218,31 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2"):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2"):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
+
+
+class PageCheckFixes(unittest.TestCase):
+    V7 = os.path.join(PLUGIN, "dashboard", "v7-publish")
+
+    def test_P1_drawn_areas_start_empty(self):
+        import re
+        page = open(os.path.join(self.V7, "index.html"), encoding="utf-8").read()
+        for tag, name, body in re.findall(r'<(\w+)[^>]*data-draw="([^"]+)"[^>]*>(.*?)</\1>', page, re.S):
+            self.assertIn(body.strip(), ("", "—"), "data-draw %s holds static content" % name)  # a lone dash placeholder passes the check
+        self.assertIn('data-draw="v7-note"', page)
+
+    def test_P2_drawings_write_only_inside_their_element(self):
+        import re
+        for js in ("v7.js", "v4.js", "app.js"):
+            src = open(os.path.join(self.V7, js), encoding="utf-8").read()
+            for m in re.finditer(r'dash\.draw\("([^"]+)", function', src):
+                # the callback runs to the next top-level "  });" after the call
+                end = src.find("\n  });", m.end())
+                body = src[m.end():end if end > 0 else len(src)]
+                for sel in ("#co-text", "#co-copy", "co-text", "co-copy"):
+                    self.assertNotIn(sel, body, "%s draw %s touches %s" % (js, m.group(1), sel))
 
 
 class SetupFixes(unittest.TestCase):

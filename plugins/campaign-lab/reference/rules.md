@@ -285,6 +285,13 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 - **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
 - **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
 
+## Page-check fixes (1.0.2)
+
+Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
+
+- **P1. Drawn areas start empty.** No element with `data-draw` holds static text or markup in `index.html` (a lone "—" placeholder is fine); the console note's text comes only from its drawing (`v7-note` in `v7.js`). Why: the page check flagged `not_empty` at `v7-note`.
+- **P2. A drawing writes only inside its own element.** No `dash.draw` callback touches the command box (`#co-text`), the copy icon or any other element outside the one it draws; that set-up runs in `dash.onData`. Why: the page check flagged `stray_write` at `co-text`.
+
 ## Dashboard fixes (2026-11-29)
 
 From the first look at the KUKA example's page. The builder (`scripts/build_dashboard.py`) and the page (`dashboard/v7-publish/`) are fixed, never the run files. Tests: `tests/test_dashboard_fixes.py`; the build check runs in `dashboard/v7-publish/overlap.py` after every `cl-dashboard`.
