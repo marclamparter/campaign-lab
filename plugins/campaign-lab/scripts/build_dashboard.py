@@ -1357,6 +1357,8 @@ def build_story(b, st, docs, steps_by_key, rec, sim_options, sim_meta):
                                 + STORY_NO_FIELD % ("10-recommendation.json", "story.copy.recommend"))
     pieces, lead, how, groups = read_copy(c7, data("06b-seo"))
     plan = organic_summary(data("06-strategy").get("organic"))
+    if plan and not any(g["key"] == "organic" for g in groups):  # V59: an organic plan without organic copy still has its field
+        groups.append({"key": "organic", "label": (LAB.get("copy_groups") or {}).get("organic") or "Organic", "lead": None, "pieces": []})
     for g in groups:  # V28: the Organic field is a summary of the organic plan, never a post draft's first line
         if g["key"] == "organic":
             g["lead"] = {"piece": None, "label": "Plan", "main": plan, "second": None} if plan else None
@@ -2192,7 +2194,7 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         market.append({"key": "%d:%s" % (i, c.get("channel")), "channel": c.get("channel"),
                        "low": c.get("low"), "high": c.get("high") if c.get("high") is not None else c["low"],
                        "currency": c.get("currency"), "region": c.get("region"), "basis": c.get("basis"),
-                       "date": c.get("date"), "sources": c.get("sources") or []})
+                       "date": c.get("date"), "sources": c.get("sources") or [], "unit": c.get("unit")})
 
     # The rail.
     rail = []
@@ -2247,9 +2249,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 sorted(market, key=lambda m: m["low"])
             if rows:
                 m = rows[0]
-                found = "Cost per MQL from %s–%s (%s)" % (sym(m["low"], m["currency"]),
-                                                          sym(m["high"], m["currency"]).lstrip("€$£"),
-                                                          m["channel"])
+                # V61: the label is the row's own unit (cost per sign-up, per lead, per MQL), said once: a channel's
+                # "(cost per …)" bracket is dropped, so no double brackets
+                unit = re.sub(r"^(cost )?per\s+", "", str(m.get("unit") or "MQL"), flags=re.I).strip() or "MQL"
+                chan = re.sub(r"\s*\((?:cost )?per [^)]*\)\s*$", "", str(m["channel"]), flags=re.I)
+                found = "Cost per %s from %s–%s (%s)" % (unit, sym(m["low"], m["currency"]),
+                                                        sym(m["high"], m["currency"]).lstrip("€$£"), chan)
                 how_f = "lowest range in 04-market.json data.cost_per_mql (%s figures first)" % cur
             within = [m["channel"] for m in market if m["currency"] == cur and ceiling is not None
                       and m["low"] <= ceiling]

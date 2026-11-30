@@ -222,7 +222,12 @@
   .d-ad .body { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
   /* v9 pop-up template: equal top and bottom gap, long content scrolls inside; stronger head and Key results */
   .cl-dlg#step-dialog { padding-bottom: 32px; overflow-y: auto; }
-  .cl-page .cl-dlg#step-dialog { box-sizing: border-box; inset: 48px 0 auto 0; margin: 0 auto; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); }  /* same gap from the top, short or long */
+  /* V60: one container for every pop-up (the step pop-up's): the same gap from the top, short or long, scrolling inside;
+     on a phone the gap follows the safe area and the visible height (dvh), so the title and top always show */
+  .cl-page { --dlg-top: 48px; --dlg-bottom: 48px; }
+  @media (max-width: 640px) { .cl-page { --dlg-top: calc(env(safe-area-inset-top, 0px) + 16px); --dlg-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); } }
+  .cl-page .cl-dlg, .cl-page .cl-dlg.v4-arch { position: fixed; box-sizing: border-box; inset: var(--dlg-top) 0 auto 0; margin: 0 auto; height: auto;
+    max-height: calc(100vh - var(--dlg-top) - var(--dlg-bottom)); max-height: calc(100dvh - var(--dlg-top) - var(--dlg-bottom)); overflow-y: auto; overscroll-behavior: contain; }
   #step-dialog .d-grid .d-label { color: var(--cl-ink); font-weight: 600; }
   .d-kr-t { font-size: 13.5px; font-weight: 600; color: var(--cl-ink); margin: 18px 0 0; }
   .d-results-wrap .d-list { color: var(--cl-ink); margin-top: 8px; }
@@ -497,7 +502,7 @@
   .v4-tile .formula { font-size: 13px; white-space: nowrap; }
   @container (max-width: 960px) { .v4-head { grid-template-columns: 1fr; } .v4-buttons { grid-column: 1; grid-row: auto; } }
   /* Pop-ups: centred on screen whatever the host's dialog defaults (step pop-ups opened top-left on the dashboard). */
-  .cl-page .cl-dlg { position: fixed; inset: 0; margin: auto; height: fit-content; }
+  /* .cl-page .cl-dlg: position and size in V60 (one container for every pop-up) */
 
 </style>
 <style id="v6">
@@ -664,6 +669,10 @@
   @container (max-width: 640px) { .v7-rec .v7-parts, .v7-rec .v7-parts.v8-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
     .v7-rec .v7-parts > div { border-left: 0; padding: 0; } .v7-rec .v7-parts.v8-extras > .v8-row2 { grid-column-start: auto; } }
   @container (max-width: 380px) { .v7-rec .v7-parts, .v7-rec .v7-parts.v8-extras { grid-template-columns: minmax(0, 1fr); } }
+  /* V59: on a narrow card the wide layout's spans go (in one column they made an empty 0 px column), a last field alone
+     takes the whole row, and rows are sized to their content (no stretched cells) */
+  @container (max-width: 640px) { .v7-rec .v7-parts { align-items: start; } .v7-rec .v7-parts > div { grid-column: auto !important; }
+    .v7-rec .v7-parts > div:last-child:nth-child(odd) { grid-column: 1 / -1 !important; } }
   .v7-copy { margin-left: 6px; padding: 1px 9px !important; font-size: 11.5px !important; vertical-align: 1px; }
   /* V8: narrow and phone. The title and the two buttons come first, then the step rail, then the rest of the page.
      The main column's wrappers step aside (display: contents) so the three can be ordered; the gaps match the wide layout. */
