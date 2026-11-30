@@ -138,6 +138,10 @@ WEEKS_PER_MONTH = 52 / 12
 MAX_MONTHS = 24                # never forecast organic beyond 24 months
 PLAN_MONTHS = (6, 12)          # the normal organic forecast window
 ACCOUNT_TYPES = ("company_page", "personal")
+PLATFORMS = ("linkedin", "x", "reddit")  # organic social: each account posts on one platform
+# Paid buying: what each needs besides CTR. "flat": sponsored articles and newsletter placements, a fixed fee
+# per placement; impressions come from the placement's reach, so a flat buy behaves like CPM at fee / reach.
+BUYING = {"cpc": ["cpc"], "cpm": ["cpm"], "flat": ["price_per_placement", "impressions_per_placement"]}
 INTENTS = ("product", "solution", "price", "informational")
 BIG_JUMP = 4                   # moving more than 4 positions is flagged as unrealistic
 RAMP_MID, RAMP_STEEP = 7.0, 0.6
@@ -370,11 +374,11 @@ def prepare_paid(opt, cfg, shared, goal):
             raise InputError(f"{oid}: '{key}' must be a positive number.")
     opt["days"] = int(opt["days"])
     opt.setdefault("buying", "cpc")
-    if opt["buying"] not in ("cpc", "cpm"):
-        raise InputError(f"{oid}: buying must be 'cpc' or 'cpm'.")
+    if opt["buying"] not in BUYING:
+        raise InputError(f"{oid}: buying must be one of {', '.join(BUYING)}.")
     merged = dict(shared)
     merged.update(opt.get("assumptions", {}))
-    need = ["ctr", opt["buying"]] + (GROWTH_KEYS if goal == "growth" else [])
+    need = ["ctr"] + BUYING[opt["buying"]] + (GROWTH_KEYS if goal == "growth" else [])
     missing = [k for k in need if k not in merged]
     if missing:
         raise InputError(f"{oid}: missing assumptions for a {goal} run: {', '.join(missing)}.")
@@ -488,8 +492,11 @@ def prepare_organic(opt, cfg, shared, goal):
         for key in ("hours_per_post", "impressions_per_post", "click_rate"):
             if key not in acc:
                 raise InputError(f"{oid}: account {aid} needs '{key}' (a range).")
+        if acc.get("platform", "linkedin") not in PLATFORMS:
+            raise InputError(f"{oid}: account {aid} platform must be one of {', '.join(PLATFORMS)}.")
         g["accounts"].append({
-            "id": aid, "type": acc["type"], "role": acc.get("role", ""), "posts_per_week": float(ppw),
+            "id": aid, "type": acc["type"], "platform": acc.get("platform", "linkedin"), "role": acc.get("role", ""),
+            "posts_per_week": float(ppw),
             "hours_per_post": parse_range(f"{aid}.hours_per_post", acc["hours_per_post"], warn, "lognormal"),
             "impressions_per_post": parse_range(f"{aid}.impressions_per_post", acc["impressions_per_post"], warn,
                                                 "lognormal"),
@@ -500,8 +507,9 @@ def prepare_organic(opt, cfg, shared, goal):
     g["seo"] = None
     if seo:
         g["seo"] = prepare_seo(seo, oid, warn)
-    if not g["accounts"] and not g["seo"]:
-        raise InputError(f"{oid}: an organic option needs 'accounts' (social), 'seo', or both.")
+    g["backlinks"] = prepare_backlinks(opt.get("backlinks"), oid, warn) if opt.get("backlinks") else None
+    if not g["accounts"] and not g["seo"] and not g["backlinks"]:
+        raise InputError(f"{oid}: an organic option needs 'accounts' (social), 'seo', 'backlinks', or more than one.")
 
     down = opt.get("downside") or {}
     g["downside"] = {"seo_click_loss": opt_range("downside.seo_click_loss", down.get("seo_click_loss"), warn,
@@ -516,6 +524,22 @@ def prepare_organic(opt, cfg, shared, goal):
         warn.append("no downside.social_reach_loss: the downside scenario keeps social reach unchanged.")
     opt["_org"] = g
     opt["_warnings"] = warn
+
+
+def prepare_backlinks(bl, oid, warn):
+    """Backlinks as a channel: links placed per month (outreach hours and/or a fee per link), each live link
+    sending referral visits every month after it goes live."""
+    b = {"links_per_month": float(bl.get("links_per_month", 0))}
+    if b["links_per_month"] <= 0:
+        raise InputError(f"{oid}: backlinks.links_per_month must be above 0.")
+    if "referral_visits_per_link" not in bl:
+        raise InputError(f"{oid}: backlinks needs 'referral_visits_per_link' (visits per live link per month, a range).")
+    b["visits_per_link"] = parse_range("backlinks.referral_visits_per_link", bl["referral_visits_per_link"], warn, "lognormal")
+    b["hours_per_link"] = opt_range("backlinks.hours_per_link", bl.get("hours_per_link"), warn, "lognormal")
+    b["cost_per_link"] = opt_range("backlinks.cost_per_link", bl.get("cost_per_link"), warn, "lognormal")
+    if not b["hours_per_link"] and not b["cost_per_link"]:
+        raise InputError(f"{oid}: backlinks needs hours_per_link, cost_per_link, or both (links are never free).")
+    return b
 
 
 def prepare_seo(seo, oid, warn):
@@ -644,7 +668,9 @@ def simulate_option(opt, goal, runs, seed):
     ctr = S["ctr"]
     cvr = S.get("click_to_lead", np.zeros(runs))
     l2m = S.get("lead_to_mql")
-    price = S["cpc"] * ctr if opt["buying"] == "cpc" else S["cpm"] / 1000.0
+    # price per impression: CPC x CTR, CPM / 1000, or a flat fee per placement over the placement's impressions
+    price = (S["cpc"] * ctr if opt["buying"] == "cpc" else S["cpm"] / 1000.0 if opt["buying"] == "cpm"
+             else S["price_per_placement"] / S["impressions_per_placement"])
 
     shape = (runs, days)
     rec = {k: np.zeros(shape) for k in ("spend", "impr", "clicks", "leads", "mql", "fatigue")}
@@ -825,6 +851,14 @@ def simulate_organic(opt, goal, runs, seed, downside=False):
             kcvr = draw(kw["click_to_lead"]["name"], kw["click_to_lead"]) if kw["click_to_lead"] else cvr
             keywords.append((kw, vol * gain, kcvr))
 
+    bl = g.get("backlinks")
+    if bl:
+        if bl["hours_per_link"]:
+            monthly_hours = monthly_hours + bl["links_per_month"] * draw(bl["hours_per_link"]["name"], bl["hours_per_link"])
+        if bl["cost_per_link"]:
+            fixed = fixed + bl["links_per_month"] * draw(bl["cost_per_link"]["name"], bl["cost_per_link"])
+        vpl = draw(bl["visits_per_link"]["name"], bl["visits_per_link"])
+
     # Losses are always drawn, so base and downside share every random number; only the downside applies them.
     d = g["downside"]
     seo_keep, soc_keep = np.ones(runs), np.ones(runs)
@@ -837,7 +871,7 @@ def simulate_organic(opt, goal, runs, seed, downside=False):
     month_cost = monthly_hours * rate + fixed
 
     rec = {k: np.zeros((runs, months)) for k in ("cost", "impr", "eng", "social_clicks", "seo_visits",
-                                                 "leads", "mql")}
+                                                 "link_visits", "leads", "mql")}
     kw_visits = np.zeros((runs, len(keywords)))
     for m in range(months):
         impr = np.zeros(runs)
@@ -858,9 +892,13 @@ def simulate_organic(opt, goal, runs, seed, downside=False):
                 kw_visits[:, j] += v
                 seo_v = seo_v + v
                 leads = leads + rng.binomial(v, np.clip(kcvr, 0, 1))
+        link_v = np.zeros(runs, dtype=np.int64)
+        if bl:  # links placed so far, each sending its referral visits this month
+            link_v = rng.poisson(bl["links_per_month"] * (m + 1) * vpl)
+            leads = leads + rng.binomial(link_v, np.clip(cvr, 0, 1))
         mql = rng.binomial(leads, np.clip(l2m, 0, 1)) if l2m is not None else np.zeros(runs)
         for k, v in (("cost", month_cost), ("impr", impr), ("eng", eng), ("social_clicks", clicks),
-                     ("seo_visits", seo_v), ("leads", leads), ("mql", mql)):
+                     ("seo_visits", seo_v), ("link_visits", link_v), ("leads", leads), ("mql", mql)):
             rec[k][:, m] = v
 
     cum = {k: v.cumsum(axis=1) for k, v in rec.items()}
@@ -868,7 +906,9 @@ def simulate_organic(opt, goal, runs, seed, downside=False):
            "time_cost": monthly_hours * rate * months, "tools_production_cost": fixed * months,
            "total_cost": cum["cost"][:, -1], "impressions": cum["impr"][:, -1],
            "social_clicks": cum["social_clicks"][:, -1], "seo_visits": cum["seo_visits"][:, -1]}
-    tot["visits"] = tot["social_clicks"] + tot["seo_visits"]
+    if bl:
+        tot["backlink_visits"] = cum["link_visits"][:, -1]
+    tot["visits"] = tot["social_clicks"] + tot["seo_visits"] + cum["link_visits"][:, -1]
     if any(er is not None for *_, er in social):
         tot["engagements"] = cum["eng"][:, -1]
     if ret is not None:
@@ -1094,7 +1134,7 @@ def assumptions_table(opt):
 ORDER = ["spend", "impressions", "clicks", "ctr", "cpc", "cpm", "reach", "frequency", "new_visitors",
          "cost_per_new_visitor", "leads", "cpl", "mql", "cost_per_mql", "team_hours", "team_cost", "total_cost", "cost_per_mql_total"]
 ORG_ORDER = ["hours", "hours_per_week", "time_cost", "tools_production_cost", "total_cost", "impressions",
-             "social_clicks", "seo_visits", "visits", "leads", "cpl", "mql", "cost_per_mql", "cost_per_mql_total"]
+             "social_clicks", "seo_visits", "backlink_visits", "visits", "leads", "cpl", "mql", "cost_per_mql", "cost_per_mql_total"]
 LEADING = ["impressions", "engagements", "visits", "returning_visitors"]
 MIXED_ORDER = ["spend", "total_cost", "visits", "leads", "cpl", "mql", "cost_per_mql", "cost_per_mql_total"]
 PIPELINE_NOTE = ("Optional view: SQL, opportunities and pipeline value modelled past the MQL. "
@@ -1169,7 +1209,7 @@ def org_assumptions_table(opt):
     rows = [g["hourly_rate"]] + list(g["assumptions"].values())
     rows += [g[k] for k in ("tools", "production", "other_hours") if g[k]]
     for acc in g["accounts"]:
-        rows += [dict(acc[k], account_type=acc["type"]) for k in
+        rows += [dict(acc[k], account_type=acc["type"], platform=acc["platform"]) for k in
                  ("hours_per_post", "impressions_per_post", "click_rate", "engagement_rate") if acc[k]]
     if g["seo"]:
         s = g["seo"]
@@ -1177,6 +1217,8 @@ def org_assumptions_table(opt):
         rows += [r for r in (s["hours_per_article"],) if r]
         for kw in s["keywords"]:
             rows += [dict(kw["volume"], intent=kw["intent"])] + ([kw["click_to_lead"]] if kw["click_to_lead"] else [])
+    if g.get("backlinks"):
+        rows += [r for r in (g["backlinks"][k] for k in ("visits_per_link", "hours_per_link", "cost_per_link")) if r]
     rows += [dict(r, scenario="downside") for r in (g["downside"]["seo_click_loss"],
                                                      g["downside"]["social_reach_loss"]) if r]
     return [dict(r) for r in rows]
@@ -1190,12 +1232,14 @@ def summarise_organic(opt, cfg, sim, down):
     per_month = []
     for m in range(months):
         row = {"month": m + 1,
-               "visits": pct(sim["rec"]["social_clicks"][:, m] + sim["rec"]["seo_visits"][:, m]),
+               "visits": pct(sim["rec"]["social_clicks"][:, m] + sim["rec"]["seo_visits"][:, m] + sim["rec"]["link_visits"][:, m]),
                "cum_cost": pct(sim["cum"]["cost"][:, m])}
         if g["seo"]:
             row["seo_visits"] = pct(sim["rec"]["seo_visits"][:, m])
             row["seo_ramp_p50"] = rnd(float(np.median(ramp(m + 1, sim["S"]["seo.ramp_mid_month"],
                                                            g["seo"]["ramp_steep"]))))
+        if g.get("backlinks"):
+            row["backlink_visits"] = pct(sim["rec"]["link_visits"][:, m])
         if goal == "growth":
             row["mql"] = pct(sim["rec"]["mql"][:, m])
             row["cum_mql"] = pct(sim["cum"]["mql"][:, m])
@@ -1207,9 +1251,10 @@ def summarise_organic(opt, cfg, sim, down):
         if hours["share_over_capacity"] > 0.5:
             opt["_warnings"].append(f"the plan needs more than the {g['capacity']} hours per week available in "
                                     f"most runs: cut cadence or add people.")
-    by_type = {}
+    by_type, by_platform = {}, {}
     for acc in g["accounts"]:
         by_type.setdefault(acc["type"], []).append(acc["id"])
+        by_platform.setdefault(acc["platform"], []).append(acc["id"])
     keywords = []
     if g["seo"]:
         total = sim["kw_visits"].sum(axis=1)
@@ -1230,7 +1275,8 @@ def summarise_organic(opt, cfg, sim, down):
         "months": months, "main_metric": target_metric(goal, tot), "note": ORG_NOTE,
         "results": {k: pct(tot[k]) for k in ORG_ORDER if k in tot},
         "leading_indicators": {"note": LEADING_NOTE, **{k: pct(tot[k]) for k in LEADING if k in tot}},
-        "per_month": per_month, "hours": hours, "accounts_by_type": by_type, "keywords": keywords,
+        "per_month": per_month, "hours": hours, "accounts_by_type": by_type, "accounts_by_platform": by_platform,
+        "keywords": keywords,
         "pipeline_view": None, "ceiling_check": ceil, "downside": downside,
         "sensitivity": sensitivity(goal, sim), "triggers": org_triggers(goal, opt, sim),
         "assumptions": org_assumptions_table(opt), "warnings": opt["_warnings"],

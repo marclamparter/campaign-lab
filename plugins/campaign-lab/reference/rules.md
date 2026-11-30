@@ -286,6 +286,16 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 - **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
 - **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
 
+## Content offer and channels (branch content-offer)
+
+Tests: `tests/test_content_offer.py` and `tests/test_channels.py`, names starting with the ID.
+
+- **C1. The copywriter drafts the content offer.** Not only its name: `07-copy.json` → `data.offer` with a title, a format (guide, checklist, webinar, tool or template), an outline, gated or ungated and why, the form fields if gated, where it lives, and its status (`exists`, or `to create` and listed in `data.needs`). Its factual statements go into `data.claims` with `where` `offer.…`. `scripts/check_step.py` requires it for runs that record a `plugin_version` in `state.json` (from 1.1 on); older runs and the shipped examples have none and stay valid. Why: the recommendation named an offer nobody had drafted.
+- **C2. The verifier checks the offer like the copy.** Every claim whose `where` starts with `offer` is traced and listed in `07-verify.json` → `claims` with the same text; `check_step.py` names any offer claim left out. A gated offer's form fields are as few as the goal needs; an offer marked `exists` is checked at its `lives_at`.
+- **C3. The dashboard shows the offer.** The Recommendation card's Offer field shows the offer's title with a "more" pop-up, and the Copy pop-up shows the offer above the copy: format, gated or not and why, form fields, where it lives, status, and the outline in a fold (`v7-offer`, from `front.offer_detail`). A run without one shows the offer's name as before.
+- **C4. Reddit, X, sponsored articles and backlinks are full channels.** The media planner plans them with costs like any channel; the simulator models them: Reddit and X ads as CPC or CPM options; organic Reddit and X accounts with `platform`; sponsored articles and newsletter placements with `"buying": "flat"` (fee per placement, impressions per placement); backlinks as an organic `backlinks` block (links per month, hours and/or fee per link, referral visits per live link per month). The `campaign-simulation` skill has the input format.
+- **C5. Old runs stay as they are.** Both shipped examples build and pass every test unchanged; nothing above is required of a run made before 1.1.
+
 ## Layout and wording, strict (1.0.6)
 
 Tests: `tests/test_text_collisions.py` (headless Chrome) and `tests/test_v1_fixes.py`, names starting with the ID.

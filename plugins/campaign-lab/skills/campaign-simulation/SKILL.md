@@ -45,6 +45,8 @@ The simulator writes `<run>/raw/08-sim-input.json`. The monitor reuses that file
 }
 ```
 
+**Buying.** `"buying"` is `"cpc"` (needs `cpc`), `"cpm"` (needs `cpm`) or `"flat"` for sponsored articles and newsletter placements (needs `price_per_placement` and `impressions_per_placement`, each a sourced range; the budget buys whole placements, so impressions = budget ÷ price × impressions per placement). Reddit and X ads are ordinary `cpc` or `cpm` options.
+
 **Break-even view (always).** Add a top-level `deal_breakeven` block from section 9 of `companies/<company>/inputs.md`:
 
 ```json
@@ -107,6 +109,8 @@ Full example: `tests/fixtures/sample-organic.json`.
 
 - **Cost is time:** `hourly_rate` (required; top level or per option) × hours, plus `costs.tools_per_month` and `costs.production_per_month`. Hours per month = (posts per week × hours per post, summed over accounts, + `other_hours_per_week`) × 52/12 + articles per month × hours per article. `capacity_hours_per_week` (inputs §8) is checked against the plan.
 - **Accounts:** one per company page or personal profile (`type` `company_page` or `personal`, `role` for personal: founder, engineer). Each has its own cadence, hours per post, `impressions_per_post` (sourced reach range), `click_rate` (clicks to the site per impression) and optional `engagement_rate`.
+- **Platforms:** an account's `platform` is `linkedin` (default), `x` or `reddit`; results list them under `accounts_by_platform`.
+- **Backlinks:** `"backlinks": {"links_per_month": 2, "referral_visits_per_link": {...}, "hours_per_link": {...}, "cost_per_link": {...}}`. Every link placed so far sends its referral visits each month; outreach hours and/or a fee per link are the cost (at least one; links are never free). Results: `backlink_visits`, counted in `visits`.
 - **SEO:** visits per keyword per month = volume × (CTR at `position_target` − CTR at `position_now`) × ramp(month). `position_now: null` = new page. Positions must be in `ctr_by_position`. CTR ranges are log-normal and move together within a run. The ramp is an S-curve (`mid_month` default 7, `steepness` 0.6); `shape` other than `s-curve` is refused. A keyword's own `click_to_lead` overrides the shared one (use it: product and price searches convert better than informational ones).
 - **Downside:** `downside.seo_click_loss` is required with SEO; `social_reach_loss` is optional. The downside reuses the same random draws, so it differs only by the loss.
 - **Horizon:** `months` 1–24; outside 6–12 is flagged, above 24 refused.

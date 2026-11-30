@@ -1320,7 +1320,7 @@ function runData(id) {
 
   // Pop-up: one dialog; its drawings read the step the reader opened (ui.rail).
   var DIALOG_DRAWS = ["d-name", "d-visual", "d-results", "d-folds", "chart-title", "d-found", "d-suggest", "d-decided", "d-product", "d-lang", "d-ads", "d-detail", "d-notes",
-                      "d-files", "d-chart-competitors", "d-chart-market", "d-chart-options", "d-chart-floor", "d-chart-sweep", "fv"];
+                      "d-files", "d-chart-competitors", "d-chart-market", "d-chart-options", "d-chart-floor", "d-chart-sweep", "fv", "v7-offer"];  // v7-offer: C3, the content offer in the Copy pop-up
 
   /* The pop-up's values are marked only once a step is open: mark the rail row it shows. */
   function where0(node) {

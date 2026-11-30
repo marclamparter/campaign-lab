@@ -33,7 +33,7 @@ Arguments: `$ARGUMENTS`
 Write it at the start, and rewrite the whole file (it is small) every time a step changes status: `running` just before you start an agent, `done` / `blocked` / `failed` right after. It is the only thing a resumed run trusts.
 
 ```json
-{"schema": "campaign-lab/state@2",
+{"schema": "campaign-lab/state@2", "plugin_version": "<version from .claude-plugin/plugin.json>",
  "run": "runs/<date>-<company>-<name>", "name": "<name>", "started": "2026-11-20", "updated": "2026-11-20",
  "company": "<company>", "product": "<product>|all", "company_reason": "named in arguments|chosen by the user|new company from template",
  "status": "running|waiting_for_user|blocked|stopped|complete", "waiting_at": null,
@@ -175,7 +175,7 @@ Start each agent with the Agent tool, `subagent_type` = the agent's name. Caps c
 | 4 | `market-researcher` | Demand, buyer language, channels, timing, cost per MQL by channel | Focus; latest `04-market.json` |
 | 5 | `brand-auditor` | Current brand file, proof points and every existing offer | Current brand file |
 | 6 | `strategist` | One campaign proposal for the focus | `companies/<company>/ideas.md`, `01`–`05` JSON, checkpoint 1 notes |
-| 7 | `copywriter` | Variants A/B, landing page, CTAs | `companies/<company>/ideas.md`, `06-strategy`, checkpoint 2 notes; on rework `07-verify.json` |
+| 7 | `copywriter` | Variants A/B, landing page, CTAs, the content offer | `companies/<company>/ideas.md`, `06-strategy`, checkpoint 2 notes; on rework `07-verify.json` |
 | 7v | `verifier` | Trace every claim; ready or rework | `07-copy`, `06-strategy`, `01`–`05` |
 | 8a | `media-planner` | Costs and 2–3 budget options | `06`, `04`, `07` JSON, checkpoint 3 notes |
 | 8b | `simulator` | P10/P50/P90 for the chosen and 1–2 other options | `08-media-plan.json`, `06-strategy.json`, the budget choice; simulation runs for the level (quick 2,000, full 5,000) |

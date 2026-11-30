@@ -39,6 +39,47 @@ def mql_fields(node, path="data", in_gate=False):
     return out
 
 
+OFFER_FORMATS = ("guide", "checklist", "webinar", "tool", "template")
+
+
+def offer_problems(o):
+    """Fix C1: the copywriter drafts the content offer itself (07-copy.json data.offer)."""
+    fix = "FIX: 07-copy.json data.offer "
+    if not isinstance(o, dict):
+        return [fix + "is missing: draft the content offer (title, format, outline, gated and why, form fields if gated, "
+                      "where it lives, status) per agents/copywriter.md."]
+    p = []
+    if not isinstance(o.get("title"), str) or not o["title"].strip():
+        p.append(fix + "needs a 'title'.")
+    if o.get("format") not in OFFER_FORMATS:
+        p.append(fix + "format must be one of %s." % ", ".join(OFFER_FORMATS))
+    if not isinstance(o.get("outline"), list) or not o["outline"] or not all(isinstance(x, str) and x.strip() for x in o["outline"]):
+        p.append(fix + "needs an 'outline': a list of the sections or steps.")
+    if not isinstance(o.get("gated"), bool):
+        p.append(fix + "needs 'gated': true or false.")
+    if not isinstance(o.get("gated_why"), str) or not o["gated_why"].strip():
+        p.append(fix + "needs 'gated_why': why it is gated or ungated.")
+    if o.get("gated") is True and (not isinstance(o.get("form_fields"), list) or not o["form_fields"]):
+        p.append(fix + "is gated: list its 'form_fields'.")
+    if not isinstance(o.get("lives_at"), str) or not o["lives_at"].strip():
+        p.append(fix + "needs 'lives_at': where the offer lives (page, URL or 'new landing page …').")
+    if o.get("status") not in ("exists", "to create"):
+        p.append(fix + "status must be 'exists' or 'to create'.")
+    return p
+
+
+def offer_trace_problems(run, verify):
+    """Fix C2: the verifier checks the offer's claims like the copy's (claims whose 'where' starts with 'offer')."""
+    try:
+        copy = json.load(open(os.path.join(run, "07-copy.json"), encoding="utf-8")).get("data") or {}
+    except (OSError, ValueError):
+        return []
+    want = [c.get("text") for c in copy.get("claims") or [] if isinstance(c, dict) and str(c.get("where", "")).startswith("offer")]
+    done = {c.get("text") for c in verify.get("claims") or [] if isinstance(c, dict)}
+    return ["FIX: 07-verify.json data.claims: trace the offer claim %r (07-copy.json, %s) like the copy's." % (t, "offer")
+            for t in want if t not in done]
+
+
 def check(run, step, need_report=False):
     """(problems, warnings) for <run>/<step>.json. need_report: a missing readable report is a problem
     (the coordinator and the dashboard build), not a warning (the write hook, where the report may come next)."""
@@ -75,6 +116,11 @@ def check(run, step, need_report=False):
         for where in mql_fields(doc["data"]):
             problems.append("FIX: %s.json %s: an awareness run has no MQL fields or MQL gates; remove it "
                             "(the ceiling is per new visitor or per click; say the path to MQLs in words)." % (step, where))
+    if st.get("plugin_version") and isinstance(doc.get("data"), dict):  # runs from 1.1 on (older runs and the examples have none)
+        if step == "07-copy":
+            problems += offer_problems(doc["data"].get("offer"))
+        if step == "07-verify":
+            problems += offer_trace_problems(run, doc["data"])
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:

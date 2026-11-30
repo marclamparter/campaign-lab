@@ -671,6 +671,10 @@
   @container (max-width: 1300px) { .cl-page .v4-row { flex-wrap: wrap; } }
   .cl-kv-list > .cl-strip { display: block; margin: 2px 0 6px; overflow: visible; }
   .cl-kv-bar { height: 6px; margin: 3px 0 9px; } .cl-kv-bar > i { display: block; height: 6px; border-radius: 3px; background: var(--cl-bar); } .cl-kv-bar > i.top { background: var(--cl-accent); }
+  /* C3: the content offer (Recommendation card "more" and the Copy pop-up); the outline in a fold */
+  .v7-offer .th { font-weight: 600; margin: 0 0 4px; } .v7-offer p { margin: 3px 0; } .v7-offer details { margin-top: 6px; }
+  .v7-offer summary { cursor: pointer; color: var(--cl-accent); } .v7-offer ol { margin: 6px 0 0; padding-left: 20px; }
+  .d-offer:not(:empty) { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--cl-line); border-radius: 8px; }
 </style>
 <div class="cl-page" id="cl-page">
   <div class="cl-front" id="front">
@@ -744,6 +748,7 @@
           <button type="button" class="v6-pill" id="open-confirm">Confirm</button>
         </div>
         <div class="v6-pop" id="pop-onlyif" popover><p class="th">Only if</p><ul data-draw="v4-conditions" data-source="front"></ul></div>
+        <div class="v6-pop" id="pop-offer" popover><div data-draw="v7-offer" data-source="front"></div></div>
         <div class="v6-pop" id="pop-mix" popover><p class="th">Channel mix</p><div data-draw="v8-mix" data-source="front">—</div></div>
         <div class="v6-pop" id="pop-fallback" popover><p class="th">Fallback</p>
           <p class="name"><span data-draw="fv" data-source="front" data-row="0" data-field="fallback">—</span></p>
@@ -821,7 +826,7 @@
           <div><p class="d-label">USP</p><p class="d-value" data-draw="d-product" data-field="usp">—</p></div>
           <div><p class="d-label">Proof strength</p><p class="d-value" data-draw="d-product" data-field="proof_strength">—</p></div>
         </div></div>
-      <div data-chart="copy" hidden>
+      <div data-chart="copy" hidden><div class="d-offer" data-draw="v7-offer" data-source="front"></div>
         <div class="d-copyhead"><h3 data-draw="chart-title" data-chart-key="copy" data-source="lab">—</h3><div class="d-lang" role="group" aria-label="Copy language" data-draw="d-lang"></div></div>
         <div data-draw="d-ads" data-source="rail"></div>
       </div>

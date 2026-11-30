@@ -1835,6 +1835,10 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     if f["option"] is None:
         missing(f, "option", "no chosen option in the simulation or state.json")
     f["option_id"] = rec.get("option_id")
+    # C3: the copywriter's content offer (07-copy.json data.offer), shown in the Recommendation card and Copy pop-up;
+    # runs before 1.1 have none, and the page then shows only the offer's name.
+    o = ((docs.get("07-copy") or {}).get("data") or {}).get("offer")
+    f["offer_detail"] = o if isinstance(o, dict) and o.get("title") else None
     for k in ("channel", "audience", "offer", "budget_total", "budget_daily", "days", "mql_p10", "mql_p50",
               "mql_p90", "cost_per_mql_p10", "cost_per_mql_p50", "cost_per_mql_p90", "target_low",
               "target_high", "target_status"):

@@ -32,6 +32,7 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/referen
 1. **Claim trace:** for every item in `07-copy.json` → `claims`, and any factual statement in the copy not listed there:
    - find the `P#` line in the brand file or the cited source;
    - `pass` if the copy says no more than the source; `fail` if it overstates, changes a number, or has no source; `unknown` if the source can't be opened.
+   - **The content offer (C2):** every claim whose `where` starts with `offer` (its title and outline) is traced the same way and listed in your `claims` with the same `text`; also check that a gated offer's form fields are as few as the goal needs and that an offer marked `exists` really exists at its `lives_at`.
    - Trace `06-strategy.json` → `data.message` and `data.message_why`, and `07-copy.json` → `data.hook_why`, the same way: the dashboard's front page shows them, so they are claims too.
 2. **Brand fit:** tone, address form, vocabulary against the brand file. Flag lines that don't sound like the company.
 3. **Rules:** one CTA per asset and matched to the goal; A and B differ only in the test variable; character limits met; consent line on the form (data protection law from inputs file §5, e.g. GDPR); no misleading claims or unfair competitor comparisons (advertising law from inputs file §5, e.g. the FTC Act in the US, the UWG in Germany); no superlatives without proof.

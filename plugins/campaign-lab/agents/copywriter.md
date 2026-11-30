@@ -37,7 +37,8 @@ Then read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/re
 2. **Landing page copy:** headline, subheadline, problem, outcome, proof (with `P#`), offer, what happens after the form, form fields (minimal), GDPR consent line, CTA.
 3. **CTA buttons:** the one CTA matched to the goal, plus 2 wording options.
 4. **Visual placeholders:** `[VISUAL: what it should show, format, size]`. No final visuals.
-5. **Claim map:** every factual claim lists its source: a brand proof point `P#` or a cited research source. A claim with no source is removed or written as `[NEED: evidence for …]`.
+5. **Content offer (C1):** draft the offer itself, not only its name: a `title`; a `format` (`guide`, `checklist`, `webinar`, `tool` or `template`); an `outline` (its sections or steps, one line each); `gated` (true or false) and `gated_why` (why, for this audience and goal: gate it when the lead is the point and the offer is worth a form; ungated when reach or trust comes first); `form_fields` if gated (as few as the lead-to-MQL rules need); `lives_at` (the page it lives on, or "new landing page …"); `status`: `exists` if the company already has it (with its URL), else `to create` (also listed in `data.needs`). Every factual statement in the title and outline goes into `data.claims` with `"where": "offer.title"` or `"offer.outline[n]"` and its source, like the copy.
+6. **Claim map:** every factual claim lists its source: a brand proof point `P#` or a cited research source. A claim with no source is removed or written as `[NEED: evidence for …]`.
 
 Use `ad-creative` for variants and limits, `copywriting` for the landing page, `marketing:draft-content` for channel formatting.
 
@@ -54,7 +55,7 @@ Use `ad-creative` for variants and limits, `copywriting` for the landing page, `
 
 ## Outputs
 
-`<run>/07-copy.md`: Summary, Test variable and hypothesis, Variant A, Variant B (each with fields and character counts), Landing page, CTA buttons, Visual placeholders, Claim map (table: claim, location, source `P#`/`S#`), Changes after verifier (on rework), Gaps, Sources.
+`<run>/07-copy.md`: Summary, Test variable and hypothesis, Variant A, Variant B (each with fields and character counts), Landing page, Content offer (title, format, outline, gated and why, form fields, where it lives, status), CTA buttons, Visual placeholders, Claim map (table: claim, location, source `P#`/`S#`), Changes after verifier (on rework), Gaps, Sources.
 
 `<run>/07-copy.json`, `data`:
 
@@ -62,6 +63,8 @@ Use `ad-creative` for variants and limits, `copywriting` for the landing page, `
 {"language": "<main copy language code>", "second_language": "<code>|null", "test_variable": "hook|cta|format", "hypothesis": "...",
  "variants": [{"id": "A", "fields": {"headline": "...", "body": "...", "cta": "..."}, "char_counts": {"headline": 0}}],
  "landing": {"headline": "...", "offer": "...", "cta": "...", "form_fields": ["..."]},
+ "offer": {"title": "...", "format": "guide|checklist|webinar|tool|template", "outline": ["...", "..."], "gated": true,
+           "gated_why": "...", "form_fields": ["Work email", "Company"], "lives_at": "new landing page /...", "status": "exists|to create"},
  "claims": [{"text": "...", "where": "A.body", "source": "P1"}], "needs": ["[NEED: ...]"], "round": 1,
  "hook_why": {"text": "why this hook for this audience", "based_on": ["06-D3", "P3"]},
  "cta_why": {"text": "why this CTA for this goal", "based_on": ["06-D4"]},

@@ -101,6 +101,17 @@
   });
 
   /* Recommendation card: labelled parts in plain words. */
+  dash.draw("v7-offer", function (el) {  // C3: the content offer the copywriter drafted (07-copy.json data.offer)
+    var o = front().offer_detail;
+    if (!o) { el.textContent = ""; return; }
+    var gated = o.gated ? "Gated" : "Ungated";
+    el.innerHTML = '<div class="v7-offer"><p class="th">Content offer: ' + esc(o.title) + '</p>' +
+      '<p>' + esc(String(o.format || "").charAt(0).toUpperCase() + String(o.format || "").slice(1)) + ' · ' + gated + (o.status === "to create" ? ' · <b>to create</b>' : ' · exists') + '</p>' +
+      (o.gated_why ? '<p>' + esc(gated) + ' because ' + esc(o.gated_why) + '</p>' : '') +
+      (o.gated && (o.form_fields || []).length ? '<p>Form fields: ' + esc(o.form_fields.join(", ")) + '</p>' : '') +
+      (o.lives_at ? '<p>Lives at: ' + esc(o.lives_at) + '</p>' : '') +
+      ((o.outline || []).length ? '<details><summary>Outline (' + o.outline.length + ')</summary><ol>' + o.outline.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></details>' : '') + '</div>';
+  });
   dash.draw("v7-parts", function (host) {
     var f = front(), cal = rows("v3_calendar")[0] || {};
     var about = function (v) { var p = Math.pow(10, Math.max(0, String(Math.round(v)).length - 3)); return (Math.round(v / p) * p).toLocaleString("en-US"); };
@@ -113,7 +124,9 @@
       ["Channel", f.channel_mix ? "<span class=\"v7-clamp\" title=\"" + esc(platform) + "\">" + esc(platform) + "</span><button type=\"button\" class=\"v7-more\" popovertarget=\"pop-mix\">more</button>" : esc(platform)],
       ["Format", esc(format)],
       // a long offer stops at 3 lines (full text on hover), so the card never pushes into the timeline
-      ["Offer", "<span class=\"v7-clamp v7-clamp3\" title=\"" + esc(plain(f.offer)) + "\">" + esc(plain(f.offer)) + "</span>"],
+      // C3: with the copywriter's drafted offer, its title and a "more" with the details (outline in a fold)
+      ["Offer", f.offer_detail ? "<span class=\"v7-clamp v7-clamp3\" title=\"" + esc(f.offer_detail.title) + "\">" + esc(f.offer_detail.title) + "</span><button type=\"button\" class=\"v7-more\" popovertarget=\"pop-offer\">more</button>"
+                : "<span class=\"v7-clamp v7-clamp3\" title=\"" + esc(plain(f.offer)) + "\">" + esc(plain(f.offer)) + "</span>"],
       ["Duration", esc(f.days) + " live days" + (cal.pause_from ? ", holiday pause" : "")],
       ["Total budget", eur(f.budget_total)],
       // the 3-month scale budget (media planner), only when the run has one
