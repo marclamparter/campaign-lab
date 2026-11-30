@@ -32,6 +32,11 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
   await new Promise(function (r) { if (f.contentDocument && f.contentDocument.readyState === 'complete') r(); else f.onload = r; });
   await sleep(2500);
   var doc = f.contentDocument, win = f.contentWindow;
+  for (var wait = 0; wait < 40 && doc.querySelector('.cl-main.page-loading'); wait++) await sleep(250);  // the page shows once its fonts are in (up to 4 s)
+  if (doc.querySelector('.cl-main.page-loading')) fails.push({ w: 0, layer: 'page', a: 'not drawn', b: 'the page never showed (page-loading)', px: [0, 0] });
+  ['[data-draw="v3-timeline"] svg', '[data-draw="v3-options"] .cl-kv', '[data-draw="v3-sens"] .cl-kv', '.cl-step'].forEach(function (q) {
+    if (!doc.querySelector(q)) fails.push({ w: 0, layer: 'page', a: 'not drawn', b: q, px: [0, 0] });  // a broken page must not pass
+  });
   function shown(el) {
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
       var cs = win.getComputedStyle(n);
@@ -42,9 +47,11 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     return true;
   }
   function clip(el) {  // the visible part: intersect with every ancestor that hides overflow
-    var c = { l: -1e9, t: -1e9, r: 1e9, b: 1e9 };
+    var c = { l: -1e9, t: -1e9, r: 1e9, b: 1e9, dots: false };
     for (var n = el; n && n.nodeType === 1 && n !== doc.documentElement; n = n.parentElement) {
       var cs = win.getComputedStyle(n);
+      if (cs.textOverflow === 'ellipsis' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none')) c.dots = true;
+      if (/auto|scroll/.test(cs.overflowY) && n !== el && n.scrollHeight > n.clientHeight + 1) { var sb = n.getBoundingClientRect(); c.scrollT = Math.max(c.scrollT || -1e9, sb.top); c.scrollB = Math.min(c.scrollB || 1e9, sb.bottom); }
       if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.textOverflow === 'ellipsis') {
         var b = n.getBoundingClientRect();
         if (cs.overflowX !== 'visible') { c.l = Math.max(c.l, b.left); c.r = Math.min(c.r, b.right); }
@@ -54,6 +61,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     }
     return c;
   }
+  var cuts = [];
   function boxes(root, skip) {
     var out = [], tw = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT), t, id = 0;
     while ((t = tw.nextNode())) {
@@ -65,7 +73,13 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       var c = clip(el), rg = doc.createRange(); rg.selectNodeContents(t); id++;
       Array.prototype.forEach.call(rg.getClientRects(), function (r) {
         var b = { l: Math.max(r.left, c.l), t: Math.max(r.top, c.t), r: Math.min(r.right, c.r), b: Math.min(r.bottom, c.b) };
-        if (b.r - b.l > 1 && b.b - b.t > 1) out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40) });
+        if (b.r - b.l > 1 && b.b - b.t > 1) {
+          out.push({ id: id, l: b.l, t: b.t, r: b.r, b: b.b, s: t.nodeValue.trim().slice(0, 40) });
+          // V13: part of the text shows and part is cut off, with no "…": clipped (scrolled-away text is not)
+          var cutX = Math.max(0, c.l - r.left) + Math.max(0, r.right - c.r), cutY = Math.max(0, c.t - r.top) + Math.max(0, r.bottom - c.b);
+          var scrolled = c.scrollT != null && (r.top < c.scrollT || r.bottom > c.scrollB);
+          if (!c.dots && !scrolled && (cutX > 1.5 || cutY > 1.5)) cuts.push(t.nodeValue.trim().slice(0, 40) + ' (cut ' + Math.round(cutX) + 'x' + Math.round(cutY) + 'px)');
+        }
       });
     }
     root.querySelectorAll('input, select').forEach(function (el) {  // field values are no text nodes: the field's box
@@ -77,12 +91,39 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     });
     return out;
   }
+  function margins(w) {  // V11/V13: every section inside the page margin (16 px on a narrow screen, the main column's padding on a wide one)
+    var main = doc.querySelector('.cl-main'), mb = main.getBoundingClientRect(), cs = win.getComputedStyle(main);
+    var lo = w <= 960 ? 16 : mb.left + parseFloat(cs.paddingLeft), hi = w <= 960 ? w - 16 : mb.right - parseFloat(cs.paddingRight);
+    ['.v4-h1', '.v4-buttons', '.v7-label', '.v4-inputs', '.v4-assume', '.v7-h', '#kpis', '#timeline', '#verdict', '#faq', '#co'].forEach(function (q) {
+      var e = doc.querySelector(q); if (!e || !shown(e)) return;
+      var b = e.getBoundingClientRect(); if (b.width < 1) return;
+      e.querySelectorAll('*').forEach(function (k) {  // V11: nothing spills out of its section (e.g. the chart's notes)
+        var kb = k.getBoundingClientRect(), cs2 = win.getComputedStyle(k);
+        if (kb.height > 0 && cs2.position !== 'absolute' && cs2.position !== 'fixed' && kb.bottom > b.bottom + 1.5 && shown(k) && !seen['s|' + q]) {
+          seen['s|' + q] = 1; fails.push({ w: w, layer: 'page', a: 'outside the margin', b: q + ': ' + (k.className || k.tagName) + ' spills ' + Math.round(kb.bottom - b.bottom) + 'px below its section', px: [0, 0] });
+        }
+      });
+      if ((b.left < lo - 1.5 || b.right > hi + 1.5) && !seen['m|' + q]) { seen['m|' + q] = 1; fails.push({ w: w, layer: 'page', a: 'outside the margin', b: q + ' ' + Math.round(b.left) + '-' + Math.round(b.right) + 'px, margin ' + Math.round(lo) + '-' + Math.round(hi), px: [0, 0] }); }
+    });
+  }
   function words(layer, root, w) {  // W2: never MISSING, unread or not measured in what the page shows
     var t = (root.innerText || ''), m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
     if (m && !seen['w|' + layer + m[0]]) { seen['w|' + layer + m[0]] = 1; fails.push({ w: w, layer: layer, a: 'forbidden word', b: m[0].trim(), px: [0, 0] }); }
   }
   function check(layer, root, skip, w) {
-    var bx = boxes(root, skip).sort(function (a, b) { return a.t - b.t; }); counted += bx.length; per[layer] = (per[layer] || 0) + bx.length;
+    cuts = [];
+    var bx = boxes(root, skip);
+    cuts.forEach(function (c) { var k = 'cut|' + layer + c.replace(/ \(cut.*/, ''); if (!seen[k]) { seen[k] = 1; fails.push({ w: w, layer: layer, a: 'clipped text', b: c, px: [0, 0] }); } });
+    if (layer !== 'page' && layer !== 'console' && root.scrollWidth > root.clientWidth + 1 && !seen['sx|' + layer]) {  // V13: no sideways scroll in a pop-up
+      seen['sx|' + layer] = 1; fails.push({ w: w, layer: layer, a: 'sideways scroll', b: root.scrollWidth + 'px in ' + root.clientWidth + 'px', px: [0, 0] });
+    }
+    if (layer !== 'page' && layer !== 'console') root.querySelectorAll('*').forEach(function (n) {
+      var cs = win.getComputedStyle(n);
+      if (/auto|scroll/.test(cs.overflowX) && n.scrollWidth > n.clientWidth + 1 && n.clientWidth > 0 && !seen['sx|' + layer + n.className]) {
+        seen['sx|' + layer + n.className] = 1; fails.push({ w: w, layer: layer, a: 'sideways scroll', b: (n.className || n.tagName) + ' ' + n.scrollWidth + 'px in ' + n.clientWidth + 'px', px: [0, 0] });
+      }
+    });
+    bx = bx.sort(function (a, b) { return a.t - b.t; }); counted += bx.length; per[layer] = (per[layer] || 0) + bx.length;
     for (var i = 0; i < bx.length; i++) {
       for (var j = i + 1; j < bx.length && bx[j].t < bx[i].b - %(slack)s; j++) {
         var a = bx[i], b = bx[j];
@@ -123,7 +164,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       var name = states[si][0], open = states[si][1];
       if (open && !open()) continue;
       await frame();
-      if (name === 'page') { check('page', doc.body, 'dialog, [popover], .co', w); check('console', doc.getElementById('co') || doc.body, null, w); words('page', doc.body, w); }
+      if (name === 'page') { check('page', doc.body, 'dialog, [popover], .co', w); check('console', doc.getElementById('co') || doc.body, null, w); words('page', doc.body, w); margins(w); }
       else if (name === 'preview') { check('preview', doc.getElementById('co'), null, w); words('preview', doc.getElementById('co'), w); }
       else {
         var top = doc.querySelectorAll('dialog[open]'), pop = doc.querySelector('[popover]:popover-open');
@@ -157,7 +198,7 @@ def check(preview, run, widths=WIDTHS, timeout=600):
     d = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
     if not d.get("boxes"):
         return ["run %s: the probe measured no text (page not loaded?)" % run]
-    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] == "forbidden word" else
+    return [("run %s at %dpx, %s: %s %r" % (run, x["w"], x["layer"], x["a"], x["b"])) if x["a"] in ("forbidden word", "clipped text", "sideways scroll", "outside the margin", "not drawn") else
             "run %s at %dpx, %s: %r overlaps %r by %dx%dpx" % (run, x["w"], x["layer"], x["a"], x["b"], x["px"][0], x["px"][1])
             for x in d["fails"]]
 

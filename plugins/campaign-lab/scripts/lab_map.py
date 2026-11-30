@@ -451,11 +451,32 @@ def svg(lab):
             text(1160, foot + 42, "quick run %d min, full run %d min" % (t["quick"], t["full"]), 12.5, "#1C2B26", "600", "end"),
             "</g>"]
     H = 60 + foot + 42 + 16
+    # V10: on a narrow screen the columns stack; each column is this same picture cropped to the column
+    lab["_arch_crops"] = [(40 + 390 * ci - 1, 238, W + 2, bottoms[ci] + 60 - 238 + 14) for ci in range(len(cols))]  # tight: no arrow stubs
     head = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 %d" width="1200" height="%d" role="img" aria-label="%s">\n<defs>\n'
             '<marker id="arch-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L9,5 L1,8.5" fill="none" stroke="#66766F" stroke-width="1.4"/></marker>\n'
             '<marker id="arch-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L9,5 L1,8.5" fill="none" stroke="#2E6B57" stroke-width="1.4"/></marker>\n'
             '</defs>\n' % (H, H, escape(A["aria"])))
     return head + "\n".join(out).replace("{H}", str(H)) + "\n</svg>"
+
+
+def arch_columns(lab):
+    """V10: the Architecture picture's columns, one cropped SVG each (own marker ids), for the stacked narrow view."""
+    full, out = lab["arch_svg"], []
+    for ci, (x, y, w, h) in enumerate(lab["_arch_crops"]):
+        col = re.sub(r'viewBox="0 0 1200 \d+" width="1200" height="\d+"', 'viewBox="%d %d %d %d" width="%d" height="%d"' % (x, y, w, h, w, h), full, count=1)
+        col = col.replace("arch-ah", "arch-ah-c%d" % ci).replace('aria-label="', 'aria-label="%s: ' % escape(lab["columns"][ci]["phase"]["name"]), 1)
+        out.append(col)
+    return out
+
+
+def arch_text(lab):
+    """V10: the picture's head and foot as plain text, so they wrap on a narrow screen."""
+    A, t = lab["architecture"], lab["time_limits"]
+    return {"title": A["title"], "subtitle": A["subtitle"], "coordinator": A["coordinator"],
+            "coordinator_summary": A["coordinator_summary"], "setup": A["setup"], "setup_summary": lab["setup_summary"],
+            "you_decide": A["you_decide"], "models": A["models"], "source": A["source"].format(**lab["placeholders"]),
+            "time_label": A["time_label"], "time_value": "quick run %d min, full run %d min" % (t["quick"], t["full"])}
 
 
 # ---------------------------------------------------------------- the whole map
@@ -520,13 +541,14 @@ def load(root=ROOT, project=None):
     lab["columns"] = cols
     lab["copy_groups"] = block.get("copy_groups") or {}
     lab["arch_svg"] = svg(lab)
+    lab["arch_cols"], lab["arch_text"] = arch_columns(lab), arch_text(lab)
     return lab
 
 
 def dataset(lab):
     """The `lab` dataset: one row with what the page draws (nested values become JSON text on upload)."""
     keep = ("rail", "checkpoints", "checkpoint_q", "phases", "setup", "types", "metric_groups", "groups_text", "revenue_note",
-            "main_metric", "charts", "copy_groups", "runs", "default_run", "run_sizes", "arch_svg", "dashboard")
+            "main_metric", "charts", "copy_groups", "runs", "default_run", "run_sizes", "arch_svg", "arch_cols", "arch_text", "dashboard")
     row = {k: lab[k] for k in keep}
     row["agents"] = [{k: a.get(k) for k in ("name", "label", "model", "step", "phase", "summary", "role", "reads", "writes", "skills", "tools", "max_turns")}
                      for a in lab["agents"]]

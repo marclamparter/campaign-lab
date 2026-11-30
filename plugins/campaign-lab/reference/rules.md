@@ -286,6 +286,15 @@ Each fix has a test in `tests/test_v1_fixes.py` whose name starts with its ID.
 - **S1. Run size, then company, every run.** Setup screen 1 always asks run size first and company second; run size is skipped only when the arguments name `quick` or `full`, never because the company might be new. A new company's first run is still full; Setup says so once the company is known. Why: Setup skipped run size for a "first run" before it knew which company the run was for.
 - **S2. No file paths in options.** No Setup title, hint, option label or description shows a file path or folder name (`runs/`, `companies/`, a slug, `.md`). Why: options showed folder names instead of the company's name.
 
+## Mobile layout (1.0.7)
+
+Tests: `tests/test_text_collisions.py` (headless Chrome), names starting with the ID.
+
+- **V10. Architecture stacks on a narrow screen.** Up to 900 px wide, the Architecture pop-up shows the picture's head and foot as text and its three columns one under another (`arch_cols`: the same drawing cropped per column, from `scripts/lab_map.py`); no sideways scroll. Wider: the whole picture. Why: on a phone the picture scrolled sideways at 860 px.
+- **V11. One page margin, nothing cut off.** On a narrow screen every section keeps the same 16 px side margin (sections that set their own margins included). The day-by-day chart keeps its heading, end labels and notes inside its section: the chart gets shorter when the notes wrap. Why: the chart ran to the screen edge and its notes spilled under the Recommendation card.
+- **V12. The Recommendation card's fields:** 4 columns on a medium card, 2 on a narrow one (≤ 640 px), 1 on a very narrow one (≤ 380 px), whatever the number of fields. Labels and values wrap between words.
+- **V13. The layout test.** On top of L1 (no overlaps), at every width from 360 to 1920 px in 40 px steps, both examples, each pop-up open in turn: no clipped text (text partly cut off by its box without "…"), no sideways scroll inside a pop-up, every section inside the page margin and nothing spilling out of its section; the page must have shown and drawn its charts first. A control page proves the test sees each of these.
+
 ## Layout and wording, strict (1.0.6)
 
 Tests: `tests/test_text_collisions.py` (headless Chrome) and `tests/test_v1_fixes.py`, names starting with the ID.

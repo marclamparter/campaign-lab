@@ -48,5 +48,36 @@ class TextCollisions(unittest.TestCase):
         self.assertTrue(any("forbidden word" in m for m in fails), fails)
 
 
+    def test_V13_the_probe_sees_clips_scrolls_margins_and_spills(self):
+        bad = ('<style>#timeline{height:40px !important; overflow:visible !important}</style>'
+               '<script>setTimeout(function(){'
+               'document.getElementById("verdict").style.setProperty("margin-left","-30px","important");'
+               'var k=document.getElementById("kpis"), c=document.createElement("div"); c.style.cssText="overflow:hidden;width:40px;white-space:nowrap";'
+               'c.textContent="Clipped words that run on"; k.appendChild(c);'
+               'var a=document.querySelector("#dlg-arch .v4-archwrap"), wd=document.createElement("div"); wd.style.width="3000px"; wd.textContent="wide"; a.appendChild(wd);'
+               '},1200)</script></body>')
+        page = open(self.preview, encoding="utf-8").read().replace("</body>", bad, 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "control.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(page)
+            fails = collide.check(path, self.runs[0], widths=[400])
+        for what in ("clipped text", "sideways scroll", "outside the margin '#verdict", "spills"):
+            self.assertTrue(any(what in m for m in fails), (what, fails))
+
+    def test_V10_V12_layout_rules_in_place(self):
+        import lab_map
+        lab = lab_map.load(PLUGIN)
+        self.assertEqual(len(lab["arch_cols"]), len(lab["columns"]))
+        for i, c in enumerate(lab["arch_cols"]):
+            self.assertIn('id="arch-ah-c%d"' % i, c)  # own marker ids
+            self.assertNotRegex(c, r'viewBox="0 0 1200')
+        page = open(os.path.join(V7, "index.html"), encoding="utf-8").read()
+        self.assertIn("@container (max-width: 900px) { .arch-wide { display: none; } .arch-narrow { display: block; } }", page)
+        self.assertIn("@container (max-width: 640px) { .v7-rec .v7-parts, .v7-rec .v7-parts.v8-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));", page)
+        self.assertIn("@container (max-width: 380px) { .v7-rec .v7-parts, .v7-rec .v7-parts.v8-extras { grid-template-columns: minmax(0, 1fr); } }", page)
+        self.assertNotIn("min-width: 860px", page)  # no sideways-scrolling Architecture
+
+
 if __name__ == "__main__":
     unittest.main()
