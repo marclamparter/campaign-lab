@@ -24,6 +24,8 @@ EXAMPLES = os.path.join(PLUGIN, "example")
 PPLX = os.path.join(EXAMPLES, "runs", "example-perplexity-search-api")
 LABEL = re.compile(r"^(Example|\d+) · \S.* \([a-z][a-z ]*, (quick|full)\)$")  # V50
 # V58: the machine's user and host names and a home-folder path (split so this file does not match itself)
+# V71: a claude.ai artifact link (the artifacts are private; their links never go in the public repository)
+ARTIFACT_LINK = re.compile(r"claude\.ai/(?:[a-z]+/)*artifacts?/[A-Za-z0-9_-]+")
 PRIVATE = re.compile("f" + r"ev\.io|(?<![A-Za-z0-9+/])f" + r"ev(?![A-Za-z0-9])|Macs-M" + "ac|Mac's M" + r"ac|/Users/[A-Za-z0-9._-]+")
 
 
@@ -128,6 +130,10 @@ class Privacy(unittest.TestCase):
                 m = PRIVATE.search(fh.read().decode("utf-8", "replace"))
             if m:
                 bad.append("%s: %r" % (f, m.group(0)))
+            with open(os.path.join(REPO, f), "rb") as fh:
+                m = ARTIFACT_LINK.search(fh.read().decode("utf-8", "replace"))
+            if m:
+                bad.append("%s: artifact link %r" % (f, m.group(0)))
         # V65: the agent and skill files the Architecture previews are scanned themselves (their text reaches the page)
         sources = [os.path.relpath(p, REPO) for p in glob.glob(os.path.join(REPO, "plugins", "campaign-lab", "agents", "*.md")) +
                    glob.glob(os.path.join(REPO, "plugins", "campaign-lab", "skills", "*", "SKILL.md"))]
@@ -139,6 +145,9 @@ class Privacy(unittest.TestCase):
         self.assertEqual(bad, [])
         self.assertTrue(PRIVATE.search("/Users/" + "someone/x") and PRIVATE.search("f" + "ev.iomarketing"))  # control
         self.assertFalse(PRIVATE.search('assertNotIn(b"/Users/", data)'))  # the bare word is no path
+        for link in ("https://claude" + ".ai/artifact/AbC123", "claude" + ".ai/code/artifact/0f1e-2d", "claude" + ".ai/public/artifacts/x9"):
+            self.assertTrue(ARTIFACT_LINK.search(link), link)  # control: every shape of artifact link
+        self.assertFalse(ARTIFACT_LINK.search("claude" + ".ai/code"))
 
 
 @unittest.skipUnless(os.path.exists(collide.CHROME), "needs Chrome")

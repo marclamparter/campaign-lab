@@ -305,7 +305,7 @@ Decided 2026-11-21:
 - **Stage 2 server:** may answer `question` messages and record comments (including an `approve` that is not a checkpoint answer) on its own. Anything that changes files, rules or a checkpoint answer needs the user's confirmation in chat first.
 - Build step 1 was approved and applied on 2026-11-21 (C1–C10); runs from now on use schema 2.
 
-Build step 2 done 2026-11-21: `scripts/build_dashboard.py`, the page template in `dashboard/template/` and tests. A first private test dashboard of the first run was published on 2026-11-21 (https://claude.ai/artifact/4SH5xsd6S2LhXN9P4rzCfB, not shared; the run's `state.json` is not rewritten, so the URL is kept here only).
+Build step 2 done 2026-11-21: `scripts/build_dashboard.py`, the page template in `dashboard/template/` and tests. A first private test dashboard of the first run was published on 2026-11-21 (not shared; no artifact link is kept in the repository, rules.md V71).
 
 Live check status of that test dashboard (as of 2026-11-21):
 - Overview: passed. Simulation: drew without errors or disagreeing marks when opened (the type writes `check` only on a failure between turns).

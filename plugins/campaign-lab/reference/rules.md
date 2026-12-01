@@ -362,6 +362,8 @@ From the Perplexity Search API run (2026-11-30, 91 min, rating 4). The builder, 
 
 - **V63. Every push to GitHub republishes the Claude artifact, in the same step.** A release or any other push: `tools/publish_artifact.py prepare` builds every shipped example and the page files; when the payload's digest differs from the one in `docs/artifact.json`, its data files are uploaded and the artifact "Campaign Lab v7" gets its datasets and files in one batch (same artifact and link, sharing untouched, each dataset naming its release), then `tools/publish_artifact.py record` writes the release and digest, committed before the push. It needs no question to the owner; if it fails, the push stops and the owner is told, so GitHub and the artifact are never on different builds. `tests/test_artifact.py` rebuilds the payload and fails when its digest, the plugin version or the latest release tag differs from the record. A hand check the owner reports is recorded (`publish_artifact.py checked`) until the payload changes. The artifact's link is never in the public repository. Why: the artifact stayed at 1.0.6 while the plugin reached 1.1.1.
 
+- **V71. No claude.ai artifact link in the repository.** Artifacts are private; their links never go in a tracked file. The privacy scan (`tests/test_release_fixes.py`, V58) fails on any claude.ai artifact link in a shipped file, whatever its shape (`/artifact/`, `/code/artifact/`, `/public/artifacts/`). Why: an old private test artifact's link sat in `docs/dashboard-plan.md`.
+
 ## Mobile fixes (1.1.1)
 
 Every item here has a test in `tests/test_mobile_fixes.py`, in a real phone viewport (Chrome's mobile emulation, 360–430 px).
