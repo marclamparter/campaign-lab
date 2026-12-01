@@ -45,6 +45,10 @@ class Artifact(unittest.TestCase):
             r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "publish_artifact.py"), "prepare", d],
                                env=dict(os.environ, CL_SKIP_LAYOUT_CHECKS="1"), capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            from test_release_fixes import PRIVATE  # V58: no private name in what the artifact holds (the previewed files too)
+            for n in sorted(os.listdir(os.path.join(d, "data"))):
+                m = PRIVATE.search(read(d, "data", n))
+                self.assertIsNone(m, "%s: %r" % (n, m and m.group(0)))
             self.assertEqual(publish_artifact.digest(os.path.join(d, "data")), rec["digest"],
                              "this build is not on the Claude artifact: republish it (tools/publish_artifact.py)")
 

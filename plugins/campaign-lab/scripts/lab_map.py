@@ -67,6 +67,8 @@ def read_agents(root):
                 fail("agent %s: lab.%s is missing or not a %s" % (name, k, t.__name__))
         agents.append(dict(lab, name=name, label=lab.get("label") or display(name), model=display(head.get("model") or "") or None,
                            **backend(text, m.group(1), head, lab)))
+    for a in agents:
+        a["view"] = file_view(root, os.path.join("agents", a["name"] + ".md"))
     if not agents:
         fail("no agent files in agents/")
     agents.sort(key=lambda a: (a["step"], a["outputs"][0]))
@@ -558,6 +560,38 @@ def plain_sentence(desc):
     return d[:1].upper() + d[1:] + "."
 
 
+GITHUB = "https://github.com/marclamparter/campaign-lab/blob/main/plugins/campaign-lab/"
+MARKETING_GITHUB = "https://github.com/anthropics/knowledge-work-plugins/blob/main/marketing/skills/%s/SKILL.md"
+
+
+def front_matter(text):
+    """V65: a file's YAML front matter as GitHub's Preview shows it (one table: a column per key), and the text after it.
+    Values: a string, a list (an indented "- x" block) or [key, value] pairs (an indented "k: v" block)."""
+    m = re.match(r"---\n(.*?)\n---\n?", text, re.S)
+    if not m:
+        return [], text
+    rows = []
+    for line in m.group(1).split("\n"):
+        k = re.match(r"^([A-Za-z_][\w-]*):[ \t]*(.*)$", line)
+        if k:
+            v = k.group(2).strip()
+            rows.append([k.group(1), v[1:-1] if len(v) > 1 and v[0] == v[-1] == '"' else v])
+        elif rows and line.strip():
+            item, last = line.strip(), rows[-1]
+            if item.startswith("- "):
+                last[1] = (last[1] if isinstance(last[1], list) else []) + [item[2:].strip()]
+            else:
+                kv = re.match(r"^([\w-]+):[ \t]*(.*)$", item)
+                last[1] = (last[1] if isinstance(last[1], list) else []) + [[kv.group(1), kv.group(2).strip()] if kv else item]
+    return rows, text[m.end():]
+
+
+def file_view(root, rel):
+    """V65: the file the Architecture pop-up previews: its front matter, its text and its GitHub link, read at build."""
+    head, body = front_matter(open(os.path.join(root, rel), encoding="utf-8").read())
+    return {"file": rel, "head": head, "body": body, "github": GITHUB + rel}
+
+
 def skills_info(root, agents):
     """Mock-up: each skill the agents preload, what it does (its own SKILL.md description, first sentence) and who uses it."""
     out = {}
@@ -568,7 +602,9 @@ def skills_info(root, agents):
     for sk, e in out.items():
         if ":" in sk:
             e["source"], e["what"] = "Anthropic Marketing plugin (a separate plugin)", None
+            e["view"] = {"file": None, "github": MARKETING_GITHUB % sk.split(":", 1)[1]}  # not in this repo: link only
             continue
+        e["view"] = file_view(root, os.path.join("skills", sk, "SKILL.md"))
         e["source"] = "Campaign Lab (skills/%s)" % sk
         try:
             head = open(os.path.join(root, "skills", sk, "SKILL.md"), encoding="utf-8").read().split("\n---", 1)[0]
@@ -610,7 +646,8 @@ def load(root=ROOT, project=None):
     try:  # the one source of question text (fix E3); the lab-map block no longer holds Setup
         qs = json.loads(read(root, os.path.join("reference", "questions.json")))
         block["setup"] = qs["setup"]
-        block["checkpoint_q"] = {"title": qs["checkpoint"]["title"], "approve": qs["checkpoint_approve"], "chat_line": qs["chat_line"]}
+        block["checkpoint_q"] = {"title": qs["checkpoint"]["title"], "approve": qs["checkpoint_approve"], "chat_line": qs["chat_line"],
+                               "about": qs["checkpoint_about"]}
     except (ValueError, KeyError) as e:
         fail("reference/questions.json is not valid or has no setup screens (%s)" % e)
     types, groups = read_metrics(read(root, os.path.join("reference", "playbook.md")))
@@ -659,7 +696,7 @@ def dataset(lab):
     keep = ("rail", "checkpoints", "checkpoint_q", "phases", "setup", "types", "metric_groups", "groups_text", "revenue_note",
             "main_metric", "charts", "copy_groups", "runs", "default_run", "run_sizes", "arch_svg", "arch_cols", "arch_text", "skills_info", "dashboard")
     row = {k: lab[k] for k in keep}
-    row["agents"] = [{k: a.get(k) for k in ("name", "label", "model", "step", "phase", "summary", "role", "reads", "writes", "skills", "tools", "max_turns")}
+    row["agents"] = [{k: a.get(k) for k in ("name", "label", "model", "step", "phase", "summary", "role", "reads", "writes", "skills", "tools", "max_turns", "view")}
                      for a in lab["agents"]]
     row["placeholders"] = lab["placeholders"]
     return [row]

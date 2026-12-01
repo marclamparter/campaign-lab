@@ -1,4 +1,5 @@
 """V50-V58: the 1.1.0 release fixes (rules.md, "Release 1.1.0 fixes"). Page checks need Chrome and are skipped without it."""
+import glob
 import json
 import os
 import re
@@ -127,6 +128,11 @@ class Privacy(unittest.TestCase):
                 m = PRIVATE.search(fh.read().decode("utf-8", "replace"))
             if m:
                 bad.append("%s: %r" % (f, m.group(0)))
+        # V65: the agent and skill files the Architecture previews are scanned themselves (their text reaches the page)
+        sources = [os.path.relpath(p, REPO) for p in glob.glob(os.path.join(REPO, "plugins", "campaign-lab", "agents", "*.md")) +
+                   glob.glob(os.path.join(REPO, "plugins", "campaign-lab", "skills", "*", "SKILL.md"))]
+        self.assertGreater(len(sources), 20)
+        self.assertEqual([f for f in sources if f not in shipped], [])
         refs = ["main"] + git("tag", "-l", "campaign-lab--*").split()
         log = git("log", *refs, "-p", "--format=%an %ae %cn %ce %B")
         bad += ["history: %r" % m.group(0) for m in PRIVATE.finditer(log)][:5]

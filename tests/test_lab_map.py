@@ -27,8 +27,7 @@ def copy_lab():
     tmp = tempfile.mkdtemp()
     shutil.copytree(os.path.join(ROOT, "agents"), os.path.join(tmp, "agents"))
     shutil.copytree(os.path.join(ROOT, "reference"), os.path.join(tmp, "reference"))
-    os.makedirs(os.path.join(tmp, "skills", "run"))
-    shutil.copy(os.path.join(ROOT, "skills", "run", "SKILL.md"), os.path.join(tmp, "skills", "run"))
+    shutil.copytree(os.path.join(ROOT, "skills"), os.path.join(tmp, "skills"))  # V65: the pop-ups preview the skill files
     return tmp
 
 

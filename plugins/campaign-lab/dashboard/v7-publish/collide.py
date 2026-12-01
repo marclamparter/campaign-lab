@@ -127,7 +127,9 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     });
   }
   function words(layer, root, w) {  // W2: never MISSING, unread or not measured in what the page shows
-    var t = (root.innerText || ''), m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
+    // V65: an agent's or skill's file is previewed exactly as written; the forbidden words are the page's own text
+    var t = (root.innerText || ''); root.querySelectorAll('.v7-fm, .v7-f-body').forEach(function (f) { t = t.split(f.innerText).join(' '); });
+    var m = t.match(/.{0,30}(\bMISSING\b|\bunread\b|\bnot measured\b).{0,30}/i);
     if (m && !seen['w|' + layer + m[0]]) { seen['w|' + layer + m[0]] = 1; fails.push({ w: w, layer: layer, a: 'forbidden word', b: m[0].trim(), px: [0, 0] }); }
   }
   function cards(root) {  // V55: SVG text stays inside the card (the smallest drawn rect) its start sits on

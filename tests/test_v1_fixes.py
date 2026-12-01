@@ -219,7 +219,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 64)):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 67)):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -337,7 +337,8 @@ class PreviewAgentsWording(unittest.TestCase):
         r = _lab.build()
         self.assertTrue(r.returncode == 0 or "Overlap test" in r.stdout + r.stderr, r.stdout + r.stderr)
         for p in glob.glob(os.path.join(PROJECT, "dashboard", "data", "*.json")):
-            text = open(p, encoding="utf-8").read()
+            # V65: an agent's or skill's file is previewed exactly as written; the page's own text is checked
+            text = json.dumps(wording.without_file_views(json.load(open(p, encoding="utf-8"))), ensure_ascii=False)
             hits += ["dashboard/data/%s: %s" % (os.path.basename(p), m.group(0)) for m in bad.finditer(text)][:3]
         self.assertEqual(hits, [], "\n".join(hits[:30]))
         for name in ("index.html",):  # the page's own static text

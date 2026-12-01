@@ -357,7 +357,8 @@
     else if (e.key === "Escape") minimise();
   });
   /* Architecture: a click on an agent box opens its back end. Role, reads, writes, skills, tools, model and turn limit come
-     from the agent's file (scripts/lab_map.py, backend); what it found comes from the picked run's rail rows (its step files). */
+     from the agent's file (scripts/lab_map.py, backend). The Architecture is the general system, never a run (V64): what an
+     agent found in a run is in that step's pop-up. */
   var agentAt = null;
   function openAgent(name) {
     agentAt = name; var d = document.getElementById("dlg-agent"); if (!d) return;
@@ -365,25 +366,33 @@
   }
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-agent]"); if (a) openAgent(a.getAttribute("data-agent")); });
   document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.getAttribute && e.target.getAttribute("data-agent")) { e.preventDefault(); openAgent(e.target.getAttribute("data-agent")); } });
+  /* V65: an agent's or skill's file as GitHub's Preview shows it: the front matter as one table (a column per key), then
+     the whole text through the safe markdown renderer, with a link to the file on GitHub. Built from the file (lab_map.py
+     file_view), so the pop-up is the file; nothing from a run. */
+  function fileView(el, title, sub, v) {
+    // one row per field, label left and value right (GitHub's Preview); a list, a key block or a JSON object nests
+    var rows = function (pairs) { return '<table><tbody>' + pairs.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + cell(r[1]) + '</td></tr>'; }).join("") + '</tbody></table>'; };
+    var cell = function (x) {
+      if (typeof x === "string" && /^\{.*\}$/.test(x)) { try { x = JSON.parse(x); } catch (e) { /* not JSON: shown as written */ } }
+      if (x && typeof x === "object" && !Array.isArray(x))
+        return rows(Object.keys(x).map(function (k) { return [k, Array.isArray(x[k]) ? x[k].join(", ") : typeof x[k] === "object" ? JSON.stringify(x[k]) : String(x[k])]; }));
+      if (!Array.isArray(x)) return esc(x);
+      return x.every(Array.isArray) ? rows(x) : '<table><tbody>' + x.map(function (y) { return '<tr><td>' + cell(y) + '</td></tr>'; }).join("") + '</tbody></table>';
+    };
+    var gh = v && v.github ? '<a class="v7-f-gh" href="' + esc(v.github) + '" target="_blank" rel="noopener">View on GitHub</a>' : '';
+    el.innerHTML = '<h2 class="cl-pop-t">' + esc(title) + '</h2><p class="v7-a-sub">' + esc(sub) + '</p>' +
+      '<div class="v7-f-bar"><code>' + esc(v && v.file || "") + '</code>' + gh + '</div>' +
+      (v && (v.head || []).length ? '<div class="v7-fm">' + rows(v.head) + '</div>' : '') +
+      '<div class="v7-f-body"></div>';
+    // a relative link opens the linked file on GitHub, as GitHub's Preview does
+    var dir = v && v.github ? v.github.replace(/[^/]*$/, "") : "";
+    if (v && v.file) window.CLMarkdown.render((v.body || "").replace(/\]\((?!https?:|#|mailto:)([^)\s]+)\)/g, "](" + dir + "$1)"), el.querySelector(".v7-f-body"), document);
+    else el.querySelector(".v7-f-body").innerHTML = '<p class="v7-a-sub">This skill is part of a separate plugin, so its file is not in Campaign Lab: open it on GitHub.</p>';
+  }
   dash.draw("v7-agent", function (el) {
     var a = (lab().agents || []).filter(function (x) { return x.name === agentAt; })[0];
     if (!a) { el.textContent = "—"; return; }
-    var r = rows("rail").filter(function (x) { return x.key === a.name; })[0], f = front();
-    function txt(v) { return v && typeof v === "object" ? Object.keys(v).filter(function (k) { return typeof v[k] === "string"; }).map(function (k) { return v[k]; }).join(": ") : v; }
-    function chips(list, suffix) { return (list || []).length ? list.map(function (x) { return '<span class="v7-chip">' + esc(x + (suffix || "")) + "</span>"; }).join("") : '<span class="v7-a-sub">Nothing from earlier steps</span>'; }
-    var files = function (list) { return (list || []).map(function (x) { return x === "connections" ? "connections.md" : x + ".json"; }); };
-    el.innerHTML = '<h2>' + esc(a.label) + '</h2><p class="v7-a-sub">Step ' + esc(a.step) + ' · ' + esc(a.summary) + '</p>' +
-      '<dl><dt>Role</dt><dd>' + esc(a.role) + '</dd>' +
-      '<dt>Reads</dt><dd>' + chips(files(a.reads)) + '</dd>' +
-      '<dt>Writes</dt><dd>' + (a.writes || []).map(function (x) { return '<span class="v7-chip">' + esc(x) + '.md</span><span class="v7-chip">' + esc(x) + '.json</span>'; }).join("") + '</dd>' +
-      '<dt>Skills</dt><dd>' + chips(a.skills) + '</dd>' +
-      '<dt>Tools</dt><dd>' + chips(a.tools) + '</dd>' +
-      '<dt>Model</dt><dd>' + esc(a.model || "—") + (a.max_turns ? ' · up to ' + esc(a.max_turns) + ' turns' : '') + '</dd></dl>' +
-      '<div class="v7-a-found"><h3>Found in ' + esc(f.example ? "the " + (f.company_name || f.company) + " example" : "this run") + '</h3>' +
-      (r ? '<p><b>Found</b> ' + esc(txt(r.found)) + '</p>' + (r.suggest ? '<p><b>Suggested</b> ' + esc(txt(r.suggest)) + '</p>' : '') +
-           ((r.key_results || []).length ? '<ul>' + r.key_results.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join("") + '</ul>' : '')
-         : '<p class="v7-a-sub">This agent did not run in this run.</p>') + '</div>' +
-      '<p class="v7-a-src">From agents/' + esc(a.name) + '.md and this run\'s step files.</p>';
+    fileView(el, a.label, "Agent · step " + a.step, a.view);
   });
 
   /* V14: a skill chip in the Architecture: what the skill does, its source and the agents that use it (lab skills_info) */
@@ -396,20 +405,18 @@
   dash.draw("v7-skill", function (el) {
     var k = skillAt, sk = (lab().skills_info || {})[k];
     if (!k || !sk) { el.textContent = ""; return; }
-    el.innerHTML = '<h2 class="cl-pop-t">' + esc(k) + '</h2><p class="cl-pop-sub">A skill the agents load before they start.</p>' +
-      (sk.what ? '<h3 class="cl-pop-h">What it does</h3><p>' + esc(sk.what) + '</p>' : '') +  // marketing-plugin skills: source and users only
-      '<h3 class="cl-pop-h">Source</h3><p>' + esc(sk.source) + '</p>' +
-      '<h3 class="cl-pop-h">Used by</h3><p>' + esc((sk.used_by || []).join(", ")) + '</p>';
+    fileView(el, k, "Skill · " + sk.source + " · used by " + (sk.used_by || []).join(", "), sk.view);
   });
 
   /* mock-up: a Setup or checkpoint pop-up (rail row or Architecture box): the questions asked (questions.json via the
      lab data), the user's answer and what changed. Only what the run saved; older runs say so, nothing is filled in. */
-  var cpAt = null;
-  function openCp(n) { cpAt = +n; var d = document.getElementById("dlg-cp"); if (!d) return; if (d.showModal && !d.open) { d.showModal(); d.focus(); } dash.draw("v7-cp"); }
-  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-cp]"); if (a) openCp(a.getAttribute("data-cp")); });
+  var cpAt = null, cpArch = false;  // V64: opened from the Architecture: the general checkpoint, no run answers
+  function openCp(n, arch) { cpAt = +n; cpArch = !!arch; var d = document.getElementById("dlg-cp"); if (!d) return; if (d.showModal && !d.open) { d.showModal(); d.focus(); } dash.draw("v7-cp"); }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-cp]"); if (a) openCp(a.getAttribute("data-cp"), a.closest("#dlg-arch")); });
   dash.draw("v7-cp", function (el) {
     if (cpAt == null) { el.textContent = ""; return; }
     var L = lab(), f = front(), list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>'; };
+    if (cpArch) { el.innerHTML = '<div class="v7-cp">' + archCp(L, list) + '</div>'; return; }
     if (cpAt === 0) {
       // the questions as this run was asked them: its own campaign type fills the type-dependent ones
       var tk = typeAt(), keep = ans[tk], ti = (L.types || []).map(function (t) { return t.name; }).indexOf(f.campaign_type);
@@ -442,6 +449,19 @@
     if (!(row.showings || []).length) html += '<h3>Question</h3><p class="q">' + esc(title) + '</p><p class="none">This run has no answer for this checkpoint.</p>';
     el.innerHTML = '<div class="v7-cp">' + html + '</div>';
   });
+
+  /* V64: a checkpoint as the system defines it (questions.json): what it reviews, the question, its options and what each does */
+  function archCp(L, list) {
+    if (cpAt === 0) return '<h2>Setup</h2><p class="sub">The questions Claude Code asks before a run starts.</p><h3>Questions asked</h3>' +
+      list([].concat.apply([], screens().filter(function (s) { return !s[0].cp; })).map(function (q) { return esc(q.title); }));
+    var c = (L.checkpoints || []).filter(function (x) { return x.n === cpAt; })[0] || {}, cq = L.checkpoint_q || {}, ab = (cq.about || {})[cpAt] || {};
+    var approve = String((cq.approve || {})[cpAt] || "").replace("Budget option {pick}", "The media planner's pick");
+    var opts = [["Approve", approve]].concat(ab.also || [], [["Other", ab.other || "Type your changes"]]);
+    return '<h2>Checkpoint ' + cpAt + ' · ' + esc(c.short || "") + '</h2><p class="sub">' + esc(cq.chat_line || "") + '</p>' +
+      '<h3>What it reviews</h3><p>' + esc(ab.reviews || cap(c.name || "")) + '</p>' +
+      '<h3>The question</h3><p class="q">' + esc(String(cq.title || "").replace("{n}", cpAt).replace("{name}", cap(c.name || ""))) + '</p>' +
+      '<h3>Options</h3>' + list(opts.map(function (o) { return '<b>' + esc(o[0]) + '</b>: ' + esc(o[1]); }));
+  }
 
   window.CO = { open: open, minimise: minimise, go: function (s, q) { at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit,
     last: function () { var S = screens(); at = [S.length - 1, S[S.length - 1].length - 1]; open(); } };  // for checks

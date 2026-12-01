@@ -124,15 +124,30 @@
         i = sub[1];
         continue;
       }
+      if (!m && ind > base && node.items.length && RE_FENCE.test(line)) {
+        // A fenced code block inside the item (indented under it): a code block in the item, as GitHub shows it.
+        var f = RE_FENCE.exec(line)[1], code = [];
+        i++;
+        while (i < lines.length && lines[i].trim().indexOf(f) !== 0) { code.push(lines[i].slice(Math.min(ind, indentOf(lines[i])))); i++; }
+        i++;
+        node.items[node.items.length - 1].children.push({ type: "code", text: code.join("\n") });
+        continue;
+      }
       if (!m && ind > base && node.items.length) {
-        // Continuation line of the last item.
-        node.items[node.items.length - 1].text += " " + line.trim();
+        // Continuation line of the last item; after its sub-list, a paragraph below that list (as GitHub shows it).
+        var last = node.items[node.items.length - 1], tail = last.children[last.children.length - 1];
+        if (!last.children.length) last.text += " " + line.trim();
+        else if (tail.type === "paragraph" && tail.text != null) tail.text += " " + line.trim();
+        else last.children.push({ type: "paragraph", text: line.trim() });
         i++;
         continue;
       }
       break;
     }
-    node.items.forEach(function (it) { it.inlines = parseInline(it.text); delete it.text; });
+    node.items.forEach(function (it) {
+      it.inlines = parseInline(it.text); delete it.text;
+      it.children.forEach(function (c) { if (c.type === "paragraph" && c.text != null) { c.inlines = parseInline(c.text); delete c.text; } });
+    });
     return [node, i];
   }
 

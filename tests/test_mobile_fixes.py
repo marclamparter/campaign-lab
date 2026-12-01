@@ -38,6 +38,24 @@ var go=[['step',['.cl-step']],['architecture',['#open-arch']],['agent',['#open-a
 for(var i=0;i<go.length;i++){close();await sl(100);for(var j=0;j<go[i][1].length;j++){click(go[i][1][j]);await sl(350)}m(go[i][0])}
 close();return out})()"""
 
+# V66: the Architecture and every pop-up in it: a pop-up wider than its box, an element past its right edge, or an element
+# that scrolls sideways (scrollWidth over its width with overflow auto or scroll). An SVG counts by its own box: what its
+# viewBox crops (the phone columns show parts of one picture) is not on screen
+ARCH_OVERFLOW = """(async function(){var sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})},problems=[],opened=[];
+var close=function(){document.querySelectorAll('dialog[open]').forEach(function(d){d.close()})};
+var check=function(name){var d=[].slice.call(document.querySelectorAll('dialog[open]')).pop();if(!d)return;opened.push(name);
+if(d.scrollWidth>d.clientWidth+1)problems.push(name+': the pop-up scrolls sideways ('+d.scrollWidth+' > '+d.clientWidth+')');
+var box=d.getBoundingClientRect();[].forEach.call(d.querySelectorAll('*'),function(e){var r=e.getBoundingClientRect();if(!r.width||e.ownerSVGElement)return;
+var cs=getComputedStyle(e),tag=e.tagName.toLowerCase()+(e.className&&e.className.baseVal==null?'.'+String(e.className).split(' ')[0]:'');
+if(r.right>box.right+1||r.left<box.left-1)problems.push(name+': '+tag+' reaches past the pop-up');
+else if(/auto|scroll/.test(cs.overflowX)&&e.scrollWidth>e.clientWidth+1)problems.push(name+': '+tag+' scrolls sideways')})};
+close();document.getElementById('open-arch').click();await sl(300);check('architecture');
+var hits=[].slice.call(document.querySelectorAll('#dlg-arch [data-agent], #dlg-arch .arch-chip[data-skill], #dlg-arch [data-cp]')),seen={};
+for(var i=0;i<hits.length;i++){var h=hits[i],k=h.getAttribute('data-agent')||h.getAttribute('data-skill')||'checkpoint '+h.getAttribute('data-cp');
+if(seen[k])continue;seen[k]=1;h.dispatchEvent(new MouseEvent('click',{bubbles:true}));await sl(150);check(k);
+var t=[].slice.call(document.querySelectorAll('dialog[open]')).pop();if(t&&t.id!=='dlg-arch')t.close()}
+close();return {opened:opened,problems:problems.slice(0,40)}})()"""
+
 
 @unittest.skipUnless(os.path.exists(collide.CHROME), "needs Chrome")
 class Phone(unittest.TestCase):
@@ -129,11 +147,27 @@ class Phone(unittest.TestCase):
                         self.assertLessEqual(p["b"], p["vh"] + 0.5, p["name"])  # scrolls inside, never past the screen
                         self.assertTrue(p["title"] and p["title"][0] >= p["t"] and p["title"][1] <= p["vh"], (p["name"], p["title"]))
                         self.assertLessEqual(p["h"], p["sh"] + 1, p["name"])  # no stretched empty area below a short pop-up
-                        if p["name"] in ("agent", "skill"):  # V62: agent and skill texts name campaign types, never "growth"
-                            self.assertNotRegex(p["text"], r"(?i)\bgrowth\b", p["name"])
+                        # V62 (agent roles, never "growth") is checked on the roles below; the agent and skill pop-ups
+                        # preview their files exactly as written (V65)
         css = open(os.path.join(V7, "index.html"), encoding="utf-8").read()
         self.assertIn("max-height: calc(100dvh - var(--dlg-top) - var(--dlg-bottom))", css)
         self.assertIn("env(safe-area-inset-top", css)
+
+    def test_V66_no_sideways_overflow_in_any_architecture_popup(self):
+        """V66: at 360-430 px the Architecture and every pop-up in it (each agent, skill, checkpoint and Setup) fit their
+        width: the pop-up never scrolls sideways and no element inside reaches past it or scrolls sideways itself."""
+        ev, width = self.page(self.runs[0])
+        for w in WIDTHS:
+            width(w)
+            out = ev(ARCH_OVERFLOW)
+            with self.subTest(width=w):
+                self.assertGreater(len(out["opened"]), 20)
+                self.assertEqual(out["problems"], [])
+
+    def test_V66_the_check_sees_overflow(self):
+        ev, width = self.page(self.runs[0], "<style>.v7-fm table { width: 900px !important; table-layout: auto !important; }</style>")
+        width(390)
+        self.assertTrue(any("scrolls sideways" in p for p in ev(ARCH_OVERFLOW)["problems"]))
 
 
 class Texts(unittest.TestCase):

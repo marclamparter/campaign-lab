@@ -2716,6 +2716,8 @@ def font_faces():
 def scrub(b, value):
     """Every string value (never a key) worded by W1/W2, through worded()'s rows."""
     if isinstance(value, dict):
+        if wording.is_file_view(value):  # V65: an agent's or skill's file, shown exactly as written
+            return value
         return {k: scrub(b, v) for k, v in value.items()}
     if isinstance(value, list):
         return [scrub(b, v) for v in value]

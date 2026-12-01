@@ -117,6 +117,20 @@ def reword(text, rows):
     return "\n".join(out)
 
 
+def is_file_view(x):
+    """V65: an agent's or skill's file as the Architecture previews it: shown exactly as written, never reworded."""
+    return isinstance(x, dict) and "github" in x and "body" in x
+
+
+def without_file_views(x):
+    """A data value with its file previews left out: the text the page writes itself (W1, W2)."""
+    if isinstance(x, dict):
+        return {k: without_file_views(v) for k, v in x.items() if not is_file_view(v)}
+    if isinstance(x, list):
+        return [without_file_views(v) for v in x if not is_file_view(v)]
+    return x
+
+
 def reword_file(path, rows):
     """The file's text worded by W1: a Markdown or text file line by line, a JSON file string value by string value
     (edited in place, so its layout stays as it is). Returns the new text; the caller decides whether to write it."""
@@ -127,6 +141,8 @@ def reword_file(path, rows):
     new, seen = raw, set()
 
     def walk(x):
+        if is_file_view(x):
+            return
         if isinstance(x, dict):
             for v in x.values():
                 walk(v)

@@ -404,9 +404,23 @@
   .v7-agent dd { margin: 0; min-width: 0; } .v7-agent .v7-chip { max-width: 100%; overflow-wrap: anywhere; }
   @media (max-width: 480px) { .v7-agent dl { grid-template-columns: minmax(0, 1fr); gap: 2px 0; } .v7-agent dd { margin-bottom: 8px; } }  /* V13: no sideways scroll on a phone */
   .v7-agent .v7-chip { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; background: #F0F3EF; font-size: 12.5px; }
-  .v7-agent .v7-a-found { border-top: 1px solid #EEF1ED; padding-top: 12px; }
-  .v7-agent .v7-a-found h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--cl-green, #2E6B57); }
   .v7-agent ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; } .v7-agent li { margin: 3px 0; }
+  /* V65: the file preview (GitHub's Preview: front matter table, then the text), scrolling inside the pop-up */
+  .v7-f-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; margin: 0 0 12px; padding: 8px 12px; border: 1px solid #E3E8E2; border-radius: 8px; background: #F7F9F6; font-size: 12.5px; }
+  .v7-f-bar code { overflow-wrap: anywhere; color: var(--cl-ink); }
+  .v7-f-gh { color: var(--cl-green, #2E6B57); font-weight: 600; text-decoration: none; white-space: nowrap; } .v7-f-gh:hover { text-decoration: underline; }
+  .v7-fm { margin: 0 0 16px; }
+  .v7-fm table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; line-height: 1.45; }
+  .v7-fm th, .v7-fm td { border: 1px solid #E3E8E2; padding: 6px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+  .v7-fm th { width: 26%; background: #F7F9F6; font-weight: 600; }
+  .v7-fm td table { margin: 0; } .v7-fm td td, .v7-fm td th { padding: 3px 8px; } .v7-fm td { padding: 6px 10px; }
+  @media (max-width: 480px) { .v7-fm th { width: 34%; } .v7-fm th, .v7-fm td { padding: 5px 7px; } }
+  .v7-f-body { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+  /* V66: nothing scrolls sideways: code and tables wrap inside the pop-up */
+  .v7-f-body pre code { white-space: break-spaces; }
+  .v7-f-body pre { white-space: break-spaces; overflow-wrap: anywhere; background: #F7F9F6; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; }
+  .v7-f-body code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  .v7-f-body table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; } .v7-f-body th, .v7-f-body td { border: 1px solid #E3E8E2; padding: 4px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
   .v7-agent .v7-a-src { margin: 12px 0 0; color: var(--cl-muted); font-size: 12px; }
   .cl-dlg.v4-dlg { width: min(640px, calc(100% - 32px)); }
   .v4-dlg .cl-sub { margin: 0 0 12px; }
@@ -725,7 +739,7 @@
   /* V15: one template for every pop-up: a serif title, a small grey subtitle, green section labels, plain text */
   .cl-pop-t, .cl-dlg .d-title, .v6-pop .th, .v7-cp h2, .v7-agent h2, .v7-offer .th { font: 400 22px/1.2 var(--cl-serif) !important; color: var(--cl-ink); margin: 0 0 4px; letter-spacing: -.01em; }
   .cl-pop-sub, .cl-dlg .cl-sub, .v7-cp .sub, .v7-agent .v7-a-sub { font-size: 13px; color: var(--cl-muted); margin: 0 0 12px; }
-  .cl-pop-h, .cl-dlg .d-label, .v7-cp h3, .v7-agent dt, .v7-agent .v7-a-found h3 { font: 600 11.5px/1.3 var(--cl-sans) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--cl-green) !important; margin: 14px 0 6px; }
+  .cl-pop-h, .cl-dlg .d-label, .v7-cp h3, .v7-agent dt { font: 600 11.5px/1.3 var(--cl-sans) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--cl-green) !important; margin: 14px 0 6px; }
   .cl-dlg .d-grid .d-label, .v7-agent dt { margin-top: 0; }
 </style>
 <div class="cl-page" id="cl-page">
@@ -850,10 +864,10 @@
 
       <dialog class="cl-dlg v4-dlg v4-arch" id="dlg-arch" autofocus tabindex="-1" aria-labelledby="dlg-arch-t">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
-        <h2 class="v4-sr" id="dlg-arch-t">Architecture of one Campaign Lab run</h2>
+        <h2 class="v4-sr" id="dlg-arch-t">Architecture of Campaign Lab</h2>
         <div class="v4-archwrap" data-draw="arch" data-source="lab"></div>
       </dialog>
-      <dialog class="cl-dlg v4-dlg v7-skill" id="dlg-skill" autofocus tabindex="-1" aria-label="Skill">
+      <dialog class="cl-dlg v4-dlg v7-skill v7-agent" id="dlg-skill" autofocus tabindex="-1" aria-label="Skill">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
         <div data-draw="v7-skill" data-source="lab"></div>
       </dialog>
@@ -863,7 +877,7 @@
       </dialog>
       <dialog class="cl-dlg v4-dlg v7-agent" id="dlg-agent" autofocus tabindex="-1" aria-label="Agent back end">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
-        <div data-draw="v7-agent" data-source="lab rail">—</div>
+        <div data-draw="v7-agent" data-source="lab">—</div>
       </dialog>
     </main>
 
