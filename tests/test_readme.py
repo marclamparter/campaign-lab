@@ -48,7 +48,7 @@ class Readme(unittest.TestCase):
     def test_button_copies_in_plugin_mode(self):
         self.assertEqual(lab_map.load(PLUGIN)["dashboard"]["mode"], "plugin")
         self.assertIn("plugin = false", read(PLUGIN, "dashboard", "v7-publish", "v7.js"))
-        self.assertIn('"Run in Claude Code" and the console\'s copy button both copy `/campaign-lab:run`', README)
+        self.assertIn('"Run in Claude Code" copies `/campaign-lab:run`', README)
         self.assertNotIn("opens the console", README)
 
     def test_opening_names_both_goals(self):

@@ -384,7 +384,10 @@ The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN
 
 ```json lab-map
 {
-  "dashboard": {"mode": "plugin", "preview_popup": true},
+  "dashboard": {"mode": "plugin", "preview_popup": true,
+                "install": [{"label": "Add the marketplace", "cmd": "/plugin marketplace add marclamparter/campaign-lab"},
+                            {"label": "Install the plugin", "cmd": "/plugin install campaign-lab@campaign-lab", "then": "then restart Claude Code"},
+                            {"label": "Start a run", "cmd": "/campaign-lab:run"}]},
   "revenue_note": " {group} ({metrics}): needs confirmed deal values.",
   "types": {"Lead gen": {"result": "MQL", "caps": ["Under €300", "Under €500"]},
             "Awareness": {"result": "new visitor", "caps": ["Under €10", "Under €25"]},

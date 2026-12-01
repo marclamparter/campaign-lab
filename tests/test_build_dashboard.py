@@ -739,14 +739,17 @@ class BreakevenLine(unittest.TestCase):
 
 # ------------------------------------------------------------------ front page (briefing)
 
-TEMPLATE_PAGE = os.path.join(PLUGIN, "dashboard", "template", "index.html")
+# The front dataset's briefing fields (the list the old page template drew, kept as the contract when the template went, V68).
+FRONT_FIELDS = sorted("""assumptions audience breakeven breakeven_label budget_daily budget_total ceiling_value channel company_name
+conditions confirm_more cost_per_mql_p10 cost_per_mql_p50 cost_per_mql_p90 days fallback fallback_budget
+fallback_cost_per_mql_p50 fallback_days fallback_prob_pct goal messages_open mode mql_floor mql_p10 mql_p50 mql_p90 offer
+option partial partial_count prob_under_ceiling_pct product_name research_count runs schema_note started status
+target_high target_low target_status updated verdict""".split())
 
 
 def front_fields():
-    """Every field the template's front page draws from the front dataset."""
-    with open(TEMPLATE_PAGE, encoding="utf-8") as f:
-        page = f.read()
-    return sorted(set(re.findall(r'data-draw="fv" data-source="front" data-row="0" data-field="([a-z0-9_]+)"', page)))
+    """Every briefing field the front dataset must hold."""
+    return FRONT_FIELDS
 
 
 def assert_traced(tc, row, fields, where):

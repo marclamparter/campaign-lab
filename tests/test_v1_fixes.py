@@ -180,7 +180,7 @@ class Prompts(unittest.TestCase):
         r = read(REPO, "README.md")
         self.assertIn("--scope user", r)
         self.assertNotIn("--scope project", r)
-        self.assertIn("Make a folder, open Claude Code there, and type `/campaign-lab:run`", r)
+        self.assertIn("3. `/campaign-lab:run` in a folder for your Campaign Lab project", r)  # V67: the quick start's step 3
 
     def test_B2_plain_words_point_to_the_command(self):
         about = os.path.join(PLUGIN, "skills", "about", "SKILL.md")
@@ -219,7 +219,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 67)):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 71)):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 
@@ -241,7 +241,7 @@ class PreviewAgentsWording(unittest.TestCase):
         self.assertIn('id="co-endprev" hidden>End preview</button>', page)
         self.assertIn("<p>That's the preview. Paste /campaign-lab:run in Claude Code to start a real run.</p>", page)
         self.assertIn('id="co-endcopy"', page)
-        self.assertIn("Preview: these are the questions Claude Code will ask. Paste the command in Claude Code to start.", js)
+        self.assertIn(": paste this in Claude Code. Below, the questions it asks.", js)  # V67: the run part
         self.assertNotIn("Checkpoint {n}", js)  # checkpoint text comes from questions.json only
 
     def test_V2_agent_backend_from_agent_files(self):
@@ -284,7 +284,7 @@ class PreviewAgentsWording(unittest.TestCase):
     def test_V8_phone_buttons_first(self):
         page, ov = self.src("index.html"), self.src("overlap.py")
         self.assertIn(".cl-page .cl-front .v4-head > .v4-buttons { order: 2;", page)
-        self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", page)
+        self.assertIn(".cl-front > .cl-rail { order: 4; align-self: stretch; }", page)
         self.assertIn("def phone(", ov)
         self.assertIn("phone(tmp, os.path.abspath(preview), r)", ov)
 
@@ -310,7 +310,7 @@ class PreviewAgentsWording(unittest.TestCase):
         files = [p for p in glob.glob(os.path.join(PLUGIN, "example", "**", "*"), recursive=True)
                  if p.endswith((".json", ".md")) and not wording.is_machine(p)]
         self.assertGreater(len(files), 100)
-        pages = [os.path.join(PLUGIN, "dashboard", d, "index.html") for d in ("v7-publish", "template")]  # rendered text: test_text_collisions
+        pages = [os.path.join(PLUGIN, "dashboard", d, "index.html") for d in ("v7-publish",)]  # rendered text: test_text_collisions
         for p in files + pages:
             raw = open(p, encoding="utf-8").read()
             self.assertNotRegex(raw, r"(?i)\bunread\b|\bnot measured\b", p)
@@ -413,7 +413,7 @@ class LayoutPolish(unittest.TestCase):
         self.assertIn(".cl-cp-l { font-weight: 600; flex: none; white-space: nowrap; }", self.src("index.html"))
 
     def test_V18_rail_stretches(self):
-        self.assertIn(".cl-front > .cl-rail { order: 3; align-self: stretch; }", self.src("index.html"))
+        self.assertIn(".cl-front > .cl-rail { order: 4; align-self: stretch; }", self.src("index.html"))
 
 
 class MarketingPlugin(unittest.TestCase):
@@ -446,7 +446,7 @@ class PageCheckFixes(unittest.TestCase):
     def test_P1_drawn_areas_start_empty(self):
         import re
         page = open(os.path.join(self.V7, "index.html"), encoding="utf-8").read()
-        for tag, name, body in re.findall(r'<(\w+)[^>]*data-draw="([^"]+)"[^>]*>(.*?)</\1>', page, re.S):
+        for tag, name, body in re.findall(r'<(\w+)\s[^>]*data-draw="([^"]+)"[^>]*>(.*?)</\1>', page, re.S):
             self.assertIn(body.strip(), ("", "—"), "data-draw %s holds static content" % name)  # a lone dash placeholder passes the check
         self.assertIn('data-draw="v7-note"', page)
 

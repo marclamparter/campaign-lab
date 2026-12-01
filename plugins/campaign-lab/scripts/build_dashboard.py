@@ -2,7 +2,7 @@
 """Build the dashboard data files for one Campaign Lab run (plain code, standard library only).
 
 Usage:
-    python3 scripts/build_dashboard.py runs/<run> [--out DIR] [--preview]
+    python3 scripts/build_dashboard.py runs/<run> [--out DIR]
 
 Reads the run's state.json, every NN-*.json summary, NN-*.evidence.json (schema 2), the markdown
 reports, raw/08-sim-*.json (only where the summary lacks a value) and messages.json if present.
@@ -31,9 +31,7 @@ Rules (dashboard-plan.md 1.2, dashboard-step1-proposal.md C10):
 - The build validates as it reads (CLAUDE.md, Testing: code checks). Errors and warnings go to
   manifest.json; the exit code is 1 if there is any error, else 0.
 
---preview also writes dashboard/preview.html: the page template with the data inlined and a
-small stand-in for the dashboard's `dash` helper, for a local look in a browser. It is never
-uploaded.
+The local preview (preview.html) is written by cl-dashboard (dashboard/v7-publish/make.py), from the one page.
 """
 import argparse
 import hashlib
@@ -46,7 +44,6 @@ from datetime import datetime, timedelta, timezone
 
 VERSION = "1.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the plugin
-TEMPLATE_DIR = os.path.join(ROOT, "dashboard", "template")
 
 # The lab's shape (scripts/lab_map.py: agent files, the lab map in the campaign-lab skill, CLAUDE.md,
 # playbook.md). Workflow cards: one per step, sub-steps with their own files inside, checkpoints as
@@ -3193,7 +3190,7 @@ def precheck(b, st):
         raise SystemExit("not built: step files are missing:\n" + "\n".join(fixes))
 
 
-def build(run_dir, out_dir=None, preview=False):
+def build(run_dir, out_dir=None):
     b = Build(run_dir)
     if not os.path.isdir(b.run_dir):
         raise SystemExit("not a folder: %s" % run_dir)
@@ -3351,78 +3348,15 @@ def build(run_dir, out_dir=None, preview=False):
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    if preview:
-        write_preview(out_dir, datasets)
     return manifest
-
-
-def write_preview(out_dir, datasets):
-    """Local preview only: template + inlined data + a stand-in for `dash`. Never uploaded."""
-    def read(name):
-        with open(os.path.join(TEMPLATE_DIR, name), encoding="utf-8") as f:
-            return f.read()
-
-    payload = dict(datasets)
-    blob = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-    page = read("index.html")
-    # Inline the helper scripts named by <script src="..."> in the template.
-    def inline(m):
-        return "<script>\n%s\n</script>" % read(m.group(1)).replace("</script", "<\\/script")
-    page = re.sub(r'<script src="([a-z0-9_-]+\.js)"></script>', inline, page)
-    shim = """<script>
-window.dash = (function () {
-  // Stand-in for the Data type's dash helper: data, onData, draw, setLink (preview only).
-  var store = JSON.parse(document.getElementById('cl-preview-data').textContent);
-  var draws = {}, queued = false;
-  function shown(el) { for (var n = el; n; n = n.parentElement) { if (n.hidden) return false; } return true; }
-  function run(name) {
-    document.querySelectorAll('[data-draw="' + name + '"]').forEach(function (el) {
-      if (shown(el)) draws[name](el);
-    });
-  }
-  return {
-    // Like the Data type: nested values inside rows arrive as JSON text.
-    data: function (id) {
-      if (!(id in store)) return {status: 'missing', data: []};
-      var d = store[id];
-      if (Array.isArray(d)) d = d.map(function (row) {
-        var r = {};
-        Object.keys(row).forEach(function (k) { var v = row[k]; r[k] = v !== null && typeof v === 'object' ? JSON.stringify(v) : v; });
-        return r;
-      });
-      return {status: 'ok', data: d};
-    },
-    onData: function (fn) { fn(); },
-    draw: function (name, fn) {
-      if (fn) {
-        draws[name] = fn;
-        if (!queued) { queued = true; setTimeout(function () { queued = false; Object.keys(draws).forEach(run); }, 0); }
-      } else if (draws[name]) { run(name); }
-    },
-    setLink: function (name) { history.replaceState(null, '', '#' + name); },
-    preview: true
-  };
-})();
-</script>
-"""
-    doc = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
-           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-           "<title>Campaign Lab preview</title>"
-           # Preview only: the v2 fonts and page colour that the dashboard's own tokens give it there.
-           "<style>%s\nbody{margin:0;background:#FAFBF9}</style></head><body>\n"
-           "<script type=\"application/json\" id=\"cl-preview-data\">%s</script>\n%s"
-           "<div id=\"dash-root\">\n%s\n</div>\n</body></html>\n" % (font_faces(), blob, shim, page))
-    with open(os.path.join(out_dir, "preview.html"), "w", encoding="utf-8") as f:
-        f.write(doc)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("run", help="run folder, e.g. runs/example-claude-design")
     ap.add_argument("--out", help="output folder (default: <run>/dashboard)")
-    ap.add_argument("--preview", action="store_true", help="also write a local preview.html")
     a = ap.parse_args(argv)
-    m = build(a.run, a.out, a.preview)
+    m = build(a.run, a.out)
     v = m["validation"]
     print("build_dashboard.py v%s · %s · %d files · %d missing fields · %d errors · %d warnings"
           % (VERSION, m["run"], len(m["files"]), m["missing_count"], len(v["errors"]),

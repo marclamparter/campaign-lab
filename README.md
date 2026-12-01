@@ -8,11 +8,13 @@
 
 It works for any company. The plugin holds the rules, agents and scripts; your company data and runs stay in your own project folder.
 
-> **Quick start**
+> **Quick start**, in Claude Code (the dashboard console's Install button shows these same three steps):
 >
-> 1. Install the plugin once, at user scope (below).
-> 2. Make a folder, open Claude Code there, and type `/campaign-lab:run`. The first time, it sets up the folder for you.
-> 3. Answer the Setup screens. At each of the 4 checkpoints, **Approve**, or type your changes.
+> 1. `/plugin marketplace add marclamparter/campaign-lab`
+> 2. `/plugin install campaign-lab@campaign-lab`, then restart Claude Code
+> 3. `/campaign-lab:run` in a folder for your Campaign Lab project. The first time, it sets up the folder for you.
+>
+> Then answer the Setup screens. At each of the 4 checkpoints, **Approve**, or type your changes. The full install, with the marketing plugin and the terminal commands, is below.
 
 ## Install
 
@@ -49,7 +51,7 @@ claude plugin install marketing@knowledge-work-plugins --scope user
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
-On the dashboard, "Run in Claude Code" and the console's copy button both copy `/campaign-lab:run`, for you to paste into Claude Code. They also open a preview of the questions Claude Code will ask (Setup and the four checkpoints); nothing in the preview is saved or run.
+On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code; the console's Run button shows it with a copy button. Both also open a preview of the questions Claude Code will ask (Setup and the four checkpoints); nothing in the preview is saved or run.
 
 ## Try the examples
 

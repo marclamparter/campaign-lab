@@ -187,7 +187,8 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
   var click = function (sel) { var e = doc.querySelector(sel); if (e) e.dispatchEvent(new win.MouseEvent('click', { bubbles: true })); return !!e; };
   var states = [
     ['page', null],
-    ['preview', function () { return click('#co-send'); }],
+    ['preview', function () { return click('#co-start') || click('#co-send'); }],
+    ['install', function () { return click('#co-install'); }],
     ['architecture', function () { return click('#open-arch'); }],
     ['agent', function () { click('#open-arch'); return click('[data-agent]'); }],
     ['step', function () { return click('.cl-step'); }],

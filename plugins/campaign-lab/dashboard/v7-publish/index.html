@@ -105,7 +105,10 @@
     --cl-bar: color-mix(in srgb, var(--cl-ink) 16%, transparent);
     --cl-rail: color-mix(in srgb, var(--cl-green) 6%, var(--cl-bg));
     --cl-serif: var(--font-anthropic-serif, Newsreader, Georgia, serif);
-    --cl-sans: var(--font-anthropic-sans, "Instrument Sans", system-ui, sans-serif); }
+    --cl-sans: var(--font-anthropic-sans, "Instrument Sans", system-ui, sans-serif);
+    /* V68: the shared section tokens (Inputs, Simulation, Recommendation): label size, secondary text size, column gap */
+    --cl-fs-label: 11.5px; --cl-fs-2: 13px; --cl-col-gap: 28px;
+    --cl-hair: color-mix(in srgb, var(--cl-ink) 16%, transparent); /* V70: the hairline outline of small actions */ }
   .cl-front { display: grid; grid-template-columns: 340px minmax(0, 1fr); background: linear-gradient(to right, var(--cl-rail) 0 340px, transparent 340px), var(--cl-bg); color: var(--cl-ink); font-family: var(--cl-sans); font-size: var(--cds-font-size-body, 14px); }
   .cl-front [hidden] { display: none !important; }
   .cl-ev { all: unset; cursor: pointer; color: var(--cl-muted); font-size: 11.5px; border-bottom: 1px dotted var(--cl-line); align-self: flex-start; }
@@ -525,10 +528,10 @@
   .v4-h1 { font-size: 15px !important; font-family: var(--cl-sans) !important; font-weight: 600 !important; letter-spacing: .01em; margin: 0 0 6px !important; color: var(--cl-muted); }
   .v4-assume, #faq, .v4-partial { display: none !important; }
   .v4-head { margin-bottom: 8px !important; }
-  .v6-row { display: grid; grid-template-columns: minmax(360px, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 10px 28px; border-top: 1px solid var(--cl-line); border-bottom: 1px solid var(--cl-line); padding: 10px 0 8px; }
+  .v6-row { display: grid; grid-template-columns: minmax(360px, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 10px var(--cl-col-gap); border-top: 1px solid var(--cl-line); border-bottom: 1px solid var(--cl-line); padding: 10px 0 8px; }
   .v6-row .v6-cell[hidden] { display: none; }
   .v6-cell { display: flex; flex-direction: column; min-width: 0; }
-  .v6-cell .k { font-size: 11.5px; color: var(--cl-muted); margin-bottom: 2px; }
+  .v6-cell .k { font-size: var(--cl-fs-label); color: var(--cl-muted); margin-bottom: 2px; }
   .v6-cell .v { font-family: var(--cl-serif); font-size: 24px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
   .v6-cell .v.accent { color: var(--cl-accent); }
   .v6-cell .v.muted { color: var(--cl-muted); }
@@ -563,7 +566,7 @@
   .v6-rec-k { margin: 0 0 3px; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--cl-green); }
   .v6-rec .big { font-family: var(--cl-serif); font-size: 21px !important; line-height: 1.25; margin: 0 0 8px !important; max-width: 70ch; }
   .v6-more { display: flex; gap: 8px; flex-wrap: wrap; }
-  .v6-pill { font: 500 12px var(--cl-sans); color: var(--cl-ink); background: transparent; border: 1px solid var(--cl-line); border-radius: 99px; padding: 3px 11px; cursor: pointer; }
+  .v6-pill { font: 400 12px var(--cl-sans); color: var(--cl-ink); background: transparent; border: 1px solid var(--cl-hair); border-radius: 99px; padding: 2px 10px; cursor: pointer; }
   .v6-pill:hover { border-color: var(--cl-green); color: var(--cl-green); }
   .v6-pop { border: 1px solid var(--cl-line); border-radius: 12px; padding: 16px 20px; max-width: 460px; box-shadow: 0 10px 30px rgba(28,43,38,.14); font: 13px/1.45 var(--cl-sans); color: var(--cl-ink); }
   .v6-pop .th { font-weight: 600; margin: 0 0 6px; }
@@ -573,8 +576,8 @@
   /* Console: one rounded box, centered at the bottom */
   /* Console (v7 overlay). Resting: one line, ~40px clear below. Wide: a question opens upward over the page,
      nothing behind it moves. Narrow (below 1180px): it sits at the page end and grows in place. Demo only. */
-  .cl-main.v4 { position: relative; padding-bottom: 108px; }
-  .co { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(720px, calc(100% - 64px)); z-index: 40; font-family: var(--cl-sans); color: var(--cl-ink); }
+  .cl-main.v4 { position: relative; padding-bottom: calc(var(--co-h, 128px) + 52px); }  /* V67: room for the console, measured (v7.js) */
+  .co { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(940px, calc(100% - 80px)); z-index: 40; font-family: var(--cl-sans); color: var(--cl-ink); }
   /* Plugin mode (lab map dashboard.mode): a copy button for the run command, an Install link and the Copied line in the note */
   .co-copy { position: relative; width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--cl-muted); display: grid; place-items: center; cursor: pointer; flex: none; }
   .co-copy:hover { background: #F3F6F3; color: var(--cl-ink); } .co-copy svg { width: 15px; height: 15px; }
@@ -582,15 +585,37 @@
   .co-said { color: var(--cl-green); font-weight: 500; }
   .co-note a { color: var(--cl-green); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--cl-green) 40%, transparent); }
   .co-note { margin: 6px 0 0; text-align: center; font-size: 11.5px; color: var(--cl-muted); }
+  /* V67: collapsed, the console is two quiet text options, Install and Run; each opens the pop-up on its part */
+  .co-bar:empty, .co.open .co-bar, .co-in[hidden] { display: none; }
+  /* V70: collapsed, a calm full-width console bar: a console line "/ install first, then run", the two words with
+     hairline outlines (--cl-hair), small text, no run command, quieter than the recommendation. */
+  .co-bar { display: flex; align-items: center; gap: 6px; padding: 7px 14px 7px 18px; font: 400 13px/1.3 var(--cl-sans); color: var(--cl-muted); }
+  .co-slash { font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #9AA8A1; margin-right: 2px; }
+  .co-link { font: 400 13px/1.2 var(--cl-sans); color: var(--cl-ink); background: transparent; border: 1px solid var(--cl-hair); border-radius: 7px; padding: 3px 9px; cursor: pointer; }
+  .co-link:hover { border-color: var(--cl-green); color: var(--cl-green); }
+  .co-link:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 1px; }
+  .co.bar:not(.open) .co-card { border-radius: 14px; border-color: var(--cl-hair); box-shadow: 0 1px 4px rgba(28,43,38,.04); }
+  .co.bar:not(.open) .co-note:not(:has(.co-said)) { display: none; }  /* nothing else while collapsed */
+  .co-steps-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .co-step { display: grid; grid-template-columns: 22px minmax(0, 1fr) 32px; align-items: center; gap: 0 8px; min-width: 0; }  /* like .co-opt */
+  .co-sl { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .co-lab { font-size: 11.5px; font-weight: 500; color: var(--cl-muted); } .co-lab em { font-style: normal; color: var(--cl-green); font-weight: 600; }
+  .co-step code, .co-in input { font: 500 13px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--cl-ink); }
+  .co-step code { overflow-wrap: anywhere; }
+  .co-cmd.done { color: var(--cl-green); background: color-mix(in srgb, var(--cl-green) 10%, #fff); }
+  .co-q .co-steps-l { margin: 4px 0 6px; }
+  .co-run { display: grid; grid-template-columns: minmax(0, 1fr) 32px; align-items: center; gap: 0 10px; margin: 0 40px 12px 0; }
+  .co-run { padding: 10px 10px 10px 12px; border: 1px solid #E3E8E2; border-radius: 12px; background: #FAFBF9; }
+  .co-q .co-step { padding: 8px 10px; border-radius: 10px; }  /* the install steps read like the question options */
+  .co-q .co-step:hover { background: #F6F8F5; }
   .co-card { background: #fff; border: 1px solid #E3E8E2; border-radius: 18px; box-shadow: 0 4px 18px rgba(28,43,38,.08); transition: box-shadow .15s; }
   .co.open .co-card { box-shadow: 0 18px 50px rgba(28,43,38,.18), 0 2px 8px rgba(28,43,38,.06); }
   .co-q { display: none; position: relative; padding: 16px 18px 12px; border-bottom: 1px solid #EEF1ED; max-height: calc(100vh - 170px); overflow: auto; }
   .co.open .co-q { display: block; }
   .co-top { display: flex; align-items: center; gap: 10px; margin: 0 40px 10px 0; }
-  .co-chip { font: 600 11px/1 var(--cl-sans); letter-spacing: .04em; color: var(--cl-green); background: color-mix(in srgb, var(--cl-green) 10%, #fff); border-radius: 99px; padding: 5px 9px; }
+  .co-chip { white-space: nowrap; font: 600 11px/1 var(--cl-sans); letter-spacing: .04em; color: var(--cl-green); background: color-mix(in srgb, var(--cl-green) 10%, #fff); border-radius: 99px; padding: 5px 9px; }
   .co-prog { font-size: 12px; color: var(--cl-muted); display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; white-space: nowrap; }
   .co-dots { display: inline-flex; gap: 4px; min-width: 0; flex: 0 1 auto; } .co-dots i { width: 18px; min-width: 3px; flex: 0 1 18px; height: 4px; border-radius: 2px; background: #E3E8E2; }  /* V5: the dots shrink on a phone */ .co-dots i.on { background: var(--cl-green); }
-  .co-pre { margin: 0 40px 10px 0; padding: 8px 10px; border-radius: 8px; background: #F0F3EF; color: var(--cl-green, #2E6B57); font-size: 13px; line-height: 1.4; }
   .co-min { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--cl-muted); cursor: pointer; display: grid; place-items: center; }
   .co-min:hover { background: #F3F6F3; color: var(--cl-ink); } .co-min svg { width: 14px; height: 14px; }
   .co-title { margin: 0 0 4px; font: 500 16px/1.35 var(--cl-sans); }
@@ -661,10 +686,10 @@
   .v7-more { all: unset; font: 500 12px var(--cl-sans); color: var(--cl-green); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .v7-more:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 2px; border-radius: 3px; }
   .v7-parts div { min-width: 0; }
-  .v7-parts dt { font-size: 11.5px; color: var(--cl-muted); }
+  .v7-parts dt { font-size: var(--cl-fs-label); color: var(--cl-muted); }
   .v7-parts dd { margin: 1px 0 0; font: 400 16.5px/1.22 var(--cl-serif); color: var(--cl-ink); }
   .v7-parts dd b { font-weight: 500; color: var(--cl-green); }
-  .v7-rec .v6-pill { background: #fff; }
+  .v7-rec .v6-pill { background: transparent; }  /* V70: hairline, no fill */
   .v3-key .v8-floor { margin-left: auto; }
   /* wide screens: the legend stays one line; long marker notes end in "…" (full text on hover), the floor note stays whole */
   @media (min-width: 1181px) { .v3-key { flex-wrap: nowrap; } .v3-key > span { min-width: 0; flex: 0 1 auto; }
@@ -688,6 +713,38 @@
   @container (max-width: 640px) { .v7-rec .v7-parts { align-items: start; } .v7-rec .v7-parts > div { grid-column: auto !important; }
     .v7-rec .v7-parts > div:last-child:nth-child(odd) { grid-column: 1 / -1 !important; } }
   .v7-copy { margin-left: 6px; padding: 1px 9px !important; font-size: 11.5px !important; vertical-align: 1px; }
+  /* V68: the front page says what it is, and the Inputs read as a summary (read-only), not as form fields */
+  .v7-tag { grid-column: 1; margin: 0 0 14px; font: 400 21px/1.3 var(--cl-serif); color: var(--cl-ink); letter-spacing: -.005em; max-width: 60ch; }
+  .cl-page .cl-front .v4-titles > .v7-label { grid-column: 1 / -1; margin: 0; font: 600 12px/1 var(--cl-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cl-ink); }
+  /* Inputs: an even column grid on the shared tokens, like Simulation and Recommendation (tests/test_front_inputs.py) */
+  .cl-page .cl-front .v4-inputs { max-width: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 14px var(--cl-col-gap); margin: 8px 0 6px; padding-top: 10px; border-top: 1px solid var(--cl-line); }
+  .cl-page .cl-front .v4-row { display: contents; }
+  .cl-page .cl-front .v4-f { min-width: 0; height: auto; justify-content: flex-start; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: default; gap: 2px; }
+  .cl-page .cl-front .v4-f.w-aud { grid-column: span 2; }
+  .cl-page .cl-front .v4-f > span { font-size: var(--cl-fs-label); color: var(--cl-muted); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
+  .cl-page .cl-front .v4-f :is(input, select) { font-size: var(--cl-fs-2); line-height: 1.35; }
+  @container (max-width: 1300px) { .cl-page .cl-front .v4-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @container (max-width: 960px) { .cl-page .cl-front .v4-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @container (max-width: 600px) { .cl-page .cl-front .v4-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cl-page .cl-front .v4-f.w-run select { cursor: pointer; }
+  .cl-page .cl-front .v4-f.w-run:hover select { color: var(--cl-green); }
+  .cl-page .cl-front .v4-f.w-run:focus-within { outline: 2px solid var(--cl-green); outline-offset: 3px; border-radius: 4px; }
+  /* V69: small, calm graphics in Inputs: the time frame as a mini timeline, the expected cost against the cap, region as tags */
+  .v8-g { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-style: normal; min-width: 0; }
+  .v8-g:empty { display: none; }
+  .v8-g em { font: 400 var(--cl-fs-label)/1.2 var(--cl-sans); color: var(--cl-muted); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-variant-numeric: tabular-nums; }
+  .v8-line { position: relative; flex: 0 1 96px; height: 2px; border-radius: 1px; background: var(--cl-soft); }
+  .v8-line::before, .v8-line::after { content: ""; position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--cl-accent); }
+  .v8-line::before { left: -1px; } .v8-line::after { right: -1px; }
+  .v8-line i { position: absolute; top: 0; height: 2px; background: var(--cl-bg); outline: 1px dashed var(--cl-soft); }  /* a holiday pause */
+  .v8-bar { position: relative; flex: 0 0 64px; height: 4px; border-radius: 2px; background: var(--cl-grid); }
+  .v8-bar b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--cl-accent); }
+  .v8-bar b.over { background: var(--cl-muted); }
+  .v8-bar s { position: absolute; top: -3px; width: 1.5px; height: 10px; background: var(--cl-ink); }
+  .v8-tags { flex-wrap: wrap; gap: 4px; margin-top: 0; }
+  .v8-tags span { font: 500 12px/1 var(--cl-sans); color: var(--cl-ink); background: var(--cl-band); border-radius: 99px; padding: 2px 8px; }
+  .v8-tags em { font-size: 11px; }
+  .cl-page .cl-front .v4-f.v8-tagged > input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }  /* the tags show it; the full text stays for readers and the hover drop-down */
   /* V8: narrow and phone. The title and the two buttons come first, then the step rail, then the rest of the page.
      The main column's wrappers step aside (display: contents) so the three can be ordered; the gaps match the wide layout. */
   @container (max-width: 960px) {
@@ -697,7 +754,10 @@
     .cl-page .cl-front .v4-titles > .v4-h1 { order: 1; margin: 22px 16px 0 !important; }  /* the wide rules set these margins !important */
     .cl-page .cl-front .cl-main > .v7-h { margin: 22px 16px 0 !important; }
     .cl-page .cl-front .v4-head > .v4-buttons { order: 2; margin: 14px 16px 22px; flex-wrap: wrap; gap: 8px; }
-    .cl-front > .cl-rail { order: 3; align-self: stretch; }  /* full width: its one-line rows never widen the page */
+    .cl-front > .cl-rail { order: 4; align-self: stretch; }  /* full width: its one-line rows never widen the page */
+    .cl-page .cl-front .v4-titles > .v7-tag { order: 1; margin: 10px 16px 0 !important; font-size: 19px; }
+    .cl-page .cl-front .v4-titles > :is(.v7-label, .v4-inputs) { order: 3; }  /* V68: on phones, Inputs come first */
+    .cl-page .cl-front .v4-titles > .v4-inputs { margin-bottom: 22px !important; }
     .cl-page .cl-front .v4-titles > .v7-label { margin-top: 22px; }
     .cl-page .cl-front .cl-main.v4 > :not(dialog), .cl-page .cl-front .v4-titles > :not(.v4-h1) { margin-left: 16px !important; margin-right: 16px !important; }  /* V11: one margin for every section */
     .cl-main.v4 > :last-child { margin-bottom: 24px; }
@@ -745,7 +805,7 @@
 <div class="cl-page" id="cl-page">
   <div class="cl-front" id="front">
     <nav class="cl-rail" id="rail" aria-label="How the run got here">
-      <h2 class="cl-who-h">The run, step by step</h2>
+      <h2 class="cl-who-h">Simulation steps</h2>
       <p class="cl-who">Click a step for details</p>
       <div class="cl-steps" data-draw="rail-steps" data-source="rail"></div>
       <dialog class="cl-dlg v4-dlg" id="dlg-howto" autofocus tabindex="-1" aria-labelledby="dlg-howto-t">
@@ -764,6 +824,7 @@
       <header class="v4-head" id="front-head">
         <div class="v4-titles">
           <h1 class="v4-h1">Campaign Lab</h1>
+          <p class="v7-tag">Simulate your campaign before you spend, to choose the best strategy and budget.</p>
           <p class="v7-label">Inputs</p>
           <form class="v4-inputs" autocomplete="off">
             <div class="v4-row">
@@ -771,14 +832,14 @@
               <label class="v4-f w-target"><span>Target</span><input name="target" readonly tabindex="-1"></label>
               <label class="v4-f w-product"><span>Product</span><input name="product" readonly tabindex="-1"></label>
               <label class="v4-f w-runs"><span>Simulation runs</span><input name="runs" inputmode="numeric" readonly tabindex="-1"></label>
-              <label class="v4-f w-region v8-empty"><span>Region <small class="v7-src" data-draw="v7-region-src" data-source="front"></small></span><input aria-label="Region" data-draw="v7-region" data-source="front" readonly tabindex="-1"></label>
-              <label class="v4-f w-time"><span>Time frame</span><input name="time" readonly tabindex="-1"></label>
+              <label class="v4-f w-region v8-empty"><span>Region <small class="v7-src" data-draw="v7-region-src" data-source="front"></small></span><input aria-label="Region" data-draw="v7-region" data-source="front" readonly tabindex="-1"><i class="v8-g v8-tags" data-draw="v8-region" data-source="front" aria-hidden="true"></i></label>
+              <label class="v4-f w-time"><span>Time frame</span><input name="time" readonly tabindex="-1"><i class="v8-g v8-time" data-draw="v8-time" data-source="front" aria-hidden="true"></i></label>
             </div>
             <div class="v4-row">
               <label class="v4-f w-type"><span>Campaign type</span><input name="type" readonly tabindex="-1"></label>
               <label class="v4-f w-mode"><span>Mode</span><input name="mode" readonly tabindex="-1"></label>
               <label class="v4-f w-metric"><span>Key metric</span><input aria-label="Key metric" data-draw="v7-metric" data-source="front" readonly tabindex="-1"></label>
-              <label class="v4-f w-budget"><span>Budget <small class="v7-src" data-draw="v7-budget-src" data-source="front">—</small></span><input name="budget" readonly tabindex="-1"></label>
+              <label class="v4-f w-budget"><span>Budget <small class="v7-src" data-draw="v7-budget-src" data-source="front">—</small></span><input name="budget" readonly tabindex="-1"><i class="v8-g v8-cap" data-draw="v8-cap" data-source="front" aria-hidden="true"></i></label>
               <label class="v4-f w-aud"><span>Audience <small class="v7-src">(from research)</small></span><input aria-label="Audience" data-draw="v7-audience" data-source="front" readonly tabindex="-1"></label>
               <label class="v4-f w-custom v8-empty"><span>Custom</span><input aria-label="Custom" data-draw="v7-custom" data-source="front" readonly tabindex="-1"></label>
               <label class="v4-f w-custom v8-empty"><span>Connected</span><input aria-label="Connected" data-draw="v7-connected" data-source="front" readonly tabindex="-1"></label>
@@ -841,6 +902,7 @@
           </div>
           <div class="co-end" id="co-endp" hidden><p>That's the preview. Paste /campaign-lab:run in Claude Code to start a real run.</p><button type="button" class="co-btn primary" id="co-endcopy">Copy /campaign-lab:run</button><button type="button" class="co-btn" id="co-endagain">Start over</button></div>
           <div class="co-end" id="co-end" hidden><p>Demo ends here. Real runs start in Claude Code.</p><button type="button" class="co-btn primary" id="co-run">Run in Claude Code</button><button type="button" class="co-btn" id="co-again">Start over</button></div>
+          <div class="co-bar" data-draw="v7-install" data-source="lab"></div>
           <form class="co-in" id="co-form" autocomplete="off">
             <label for="co-text" class="v4-sr">Message Campaign Lab</label>
             <input id="co-text" value="/campaign-lab:run" readonly placeholder="Press Enter to start a new run" spellcheck="false">

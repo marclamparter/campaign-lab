@@ -98,6 +98,29 @@
     var r = front().region || "", box = inp.closest("label");
     inp.value = r; inp.title = r; if (box) box.classList.toggle("v8-empty", !r);
   });
+  /* V69: small graphics under three Inputs values (decorative: the values stay in the fields as text) */
+  dash.draw("v8-region", function (el) {  // "US first, then UK · holidays: …" -> US → UK; the rest shows on hover
+    var r = String(front().region || ""), box = el.closest("label"), first = r.split(" · ")[0];
+    var parts = first.split(/\s*,\s*then\s+|\s+then\s+|\s*,\s*|\s*\/\s*/).map(function (x) { return x.replace(/\s+first$/i, "").trim(); }).filter(Boolean);
+    var order = /\bthen\b/.test(first);
+    el.innerHTML = parts.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(order ? '<em>\u2192</em>' : '');
+    if (box) box.classList.toggle("v8-tagged", parts.length > 0);
+  });
+  dash.draw("v8-time", function (el) {  // a mini timeline: start to end, any holiday pause as a gap, and the days
+    var c = rows("v3_calendar")[0] || {}, t = function (x) { return x ? Date.parse(x + "T00:00:00Z") : NaN; };
+    var a = t(c.start), b = t(c.end), days = Math.round((b - a) / 864e5) + 1;
+    if (!(days > 0)) { el.innerHTML = ""; return; }
+    var p0 = t(c.pause_from), p1 = t(c.pause_to), gap = p0 < p1 ? '<i style="left:' + ((p0 - a) / (b - a) * 100).toFixed(1) + '%;width:' + ((p1 - p0) / (b - a) * 100).toFixed(1) + '%"></i>' : "";
+    el.innerHTML = '<span class="v8-line">' + gap + '</span><em>' + days + ' days</em>';
+  });
+  dash.draw("v8-cap", function (el) {  // the expected cost (P50) against the cap the budget sets
+    var f = front(), cap = f.ceiling_value, per = f.max_cost_per || "MQL";
+    var p50 = /visitor/i.test(per) ? f.cost_per_new_visitor_p50 : f.cost_per_mql_p50;
+    if (cap == null || p50 == null || !(cap > 0)) { el.innerHTML = ""; return; }
+    var top = Math.max(cap, p50) * 1.15, w = function (v) { return (v / top * 100).toFixed(1) + "%"; };
+    el.title = "Expected " + eur(p50) + " per " + per + " (P50) against the " + eur(cap) + " cap";
+    el.innerHTML = '<span class="v8-bar"><b class="' + (p50 > cap ? "over" : "") + '" style="width:' + w(p50) + '"></b><s style="left:' + w(cap) + '"></s></span><em>P50 ' + esc(eur(p50)) + '</em>';  // the cap is in the value above; the tick marks it
+  });
   dash.draw("v7-region-src", function (el) { var s = front().region_source; el.textContent = s ? "(" + s + ")" : ""; });
   dash.draw("v7-audience", function (inp) { var a = front().audience_short || front().audience || ""; inp.value = a; inp.title = a; });  // region shown in its own field  // full text on hover
   dash.draw("v7-budget-src", function (el) {
@@ -200,8 +223,7 @@
   function note(html) { document.querySelectorAll(".co-note").forEach(function (n) { n.innerHTML = html; }); }
   function noteText() {
     var d = lab().dashboard || {};
-    return (d.install_url ? 'Needs the plugin: <a href="' + esc(d.install_url) + '" target="_blank" rel="noopener">Install</a> · ' : "") +
-      "During a run, Claude Code pauses at checkpoints. Reply Approve or type your changes.";
+    return "During a run, Claude Code pauses at checkpoints. Reply Approve or type your changes.";
   }
   function copyRun(btn) {
     function say(ok) {
@@ -219,6 +241,47 @@
     navigator.clipboard.writeText(RUN).then(function () { if (!settled) { clearTimeout(slow); say(true); } },
                                             function () { if (!settled) { clearTimeout(slow); say(false); } });
   }
+  /* V67: install first. Collapsed, the console is two buttons: Install opens the pop-up on the install steps (lab map
+     dashboard.install, the README's quick start), each with its own copy button; Run opens it on /campaign-lab:run, with
+     its copy button, above the preview of the questions. */
+  var COPY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+  function steps() { return (lab().dashboard || {}).install || []; }
+  function stepsHtml(list, from) {
+    return '<ol class="co-steps-l">' + list.map(function (s, i) {
+      return '<li class="co-step"><span class="co-n">' + (from + i + 1) + '.</span><span class="co-sl"><span class="co-lab">' + esc(s.label) +
+        (s.then ? ' · <em>' + esc(s.then) + '</em>' : '') + '</span><code>' + esc(s.cmd) + '</code></span>' +
+        '<button type="button" class="co-copy co-cmd" data-cmd="' + esc(s.cmd) + '" aria-label="Copy ' + esc(s.cmd) + '" title="Copy">' + COPY_SVG + '</button></li>';
+    }).join("") + '</ol>';
+  }
+  function runRow() {
+    var r = steps()[steps().length - 1] || { label: "Start a run", cmd: RUN };
+    return '<div class="co-run"><span class="co-sl"><span class="co-lab">' + esc(r.label) + ': paste this in Claude Code. Below, the questions it asks.</span><code>' +
+      esc(r.cmd) + '</code></span><button type="button" class="co-copy co-cmd" data-cmd="' + esc(r.cmd) + '" aria-label="Copy ' + esc(r.cmd) + '" title="Copy">' + COPY_SVG + '</button></div>';
+  }
+  dash.draw("v7-install", function (el) {
+    modes();
+    var bar = pv && steps().length > 1, c = document.getElementById("co");
+    if (c) c.classList.toggle("bar", bar);
+    document.querySelectorAll("#co-form").forEach(function (f) { f.hidden = bar; });
+    el.innerHTML = !bar ? "" : '<span class="co-slash">/</span><button type="button" class="co-link" id="co-install">install</button><span>first, then</span><button type="button" class="co-link" id="co-start">run</button>';  // V70
+  });
+  // the page keeps room under its content for the closed console, whatever its height (V67)
+  function roomForConsole() {
+    var c = document.getElementById("co"), m = c && c.closest(".cl-main");
+    if (m && !c.classList.contains("open")) m.style.setProperty("--co-h", c.querySelector(".co-card").offsetHeight + "px");
+  }
+  if (window.ResizeObserver && document.querySelector("#co .co-card")) new ResizeObserver(roomForConsole).observe(document.querySelector("#co .co-card"));
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-cmd]"); if (!b) return;
+    var cmd = b.getAttribute("data-cmd"), done = function (ok) {
+      note('<span class="co-said">' + esc(ok ? "Copied " + cmd + ", paste it in Claude Code" : "Select the command and copy it") + "</span>");
+      b.classList.toggle("done", ok); clearTimeout(b.__t);
+      b.__t = setTimeout(function () { b.classList.remove("done"); note(noteText()); }, 2200);
+    };
+    if (!navigator.clipboard) return done(false);
+    navigator.clipboard.writeText(cmd).then(function () { done(true); }, function () { done(false); });
+  });
+
   // P2: no load-time code writes to the command box: its value and readonly are in index.html; app mode unlocks it on focus.
   function modes() { var d = lab().dashboard || {}; plugin = (d.mode || "plugin") === "plugin"; pv = plugin && d.preview_popup !== false; }
   dash.onData(function () {
@@ -287,13 +350,20 @@
   var co = document.getElementById("co");
   function last() { var S = screens(); return at[0] === S.length - 1 && at[1] === S[at[0]].length - 1; }
   function nav() {
-    document.querySelectorAll("#co-back").forEach(function (b) { b.disabled = !at[0] && !at[1]; });
-    document.querySelectorAll("#co-next").forEach(function (b) { b.hidden = last(); });
-    document.querySelectorAll("#co-submit").forEach(function (b) { b.hidden = !last() || pv; });
-    document.querySelectorAll("#co-endprev").forEach(function (b) { b.hidden = !last() || !pv; });
+    document.querySelectorAll("#co-back").forEach(function (b) { b.disabled = inst || (!at[0] && !at[1] && !(pv && steps().length)); });
+    document.querySelectorAll("#co-next").forEach(function (b) { b.hidden = !inst && last(); b.textContent = inst ? "Already installed \u2192 Next" : "Next"; });
+    document.querySelectorAll("#co-submit").forEach(function (b) { b.hidden = inst || !last() || pv; });
+    document.querySelectorAll("#co-endprev").forEach(function (b) { b.hidden = inst || !last() || !pv; });
+    document.querySelectorAll("#co-q .sp").forEach(function (x) { x.hidden = inst; });
   }
   var CHECK = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.2 7.3 8 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var inst = false;  // V67: the preview's first screen, the install steps
   dash.draw("v7-console", function (el) {
+    if (inst) {
+      el.innerHTML = '<div class="co-top"><span class="co-chip">Install</span></div><p class="co-title">Install Campaign Lab in Claude Code, once</p>' +
+        '<p class="co-hint">Paste each command in Claude Code. Already installed? Next shows the questions a run asks.</p>' + stepsHtml(steps(), 0);
+      el.onclick = null; el.oninput = null; nav(); return;
+    }
     var S = screens();
     if (!S.length || !S[at[0]] || !S[at[0]][at[1]]) { el.textContent = "—"; return; }  // the Setup screens are still loading
     var Q = S[at[0]][at[1]], a = state(), n = S.length;
@@ -301,7 +371,7 @@
     var all = [].concat.apply([], S.map(function (s, i) { return s.map(function (_, j) { return [i, j]; }); }));
     var k = all.findIndex(function (x) { return x[0] === at[0] && x[1] === at[1]; });
     var list = Q.opts.concat([["Other", Q.cp ? "Type your changes" : Q.multi ? "Any metric by name, or a custom one" : "Type your own answer", ""]]);
-    el.innerHTML = (pv ? '<p class="co-pre">Preview: these are the questions Claude Code will ask. Paste the command in Claude Code to start.</p>' : '') + '<div class="co-top"><span class="co-chip">' + esc(Q.chip) + '</span><span class="co-prog"><span class="co-dots">' +
+    el.innerHTML = (pv ? runRow() : '') + '<div class="co-top"><span class="co-chip">' + esc(Q.chip) + '</span><span class="co-prog"><span class="co-dots">' +
       (pv ? all.map(function (_, i) { return '<i class="' + (i <= k ? "on" : "") + '"></i>'; }).join("") + '</span>' + (k + 1) + ' of ' + all.length  // V1: one counter
           : S.map(function (_, i) { return '<i class="' + (i <= at[0] ? "on" : "") + '"></i>'; }).join("") + '</span>' + (at[0] + 1) + ' of ' + n +
             (S[at[0]].length > 1 ? ' · question ' + (at[1] + 1) + ' of ' + S[at[0]].length : '')) + '</span></div>' +
@@ -328,7 +398,7 @@
   function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end, #co-endp").forEach(function (e) { e.hidden = true; }); dash.draw("v7-console"); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
   function preview() {  // plugin mode: open the preview, from the start once it has ended
     var end = document.getElementById("co-endp");
-    if (!co.classList.contains("open") && (!co.classList.contains("min") || (end && !end.hidden))) { ans = {}; at = [0, 0]; }
+    if (!co.classList.contains("open") && (!co.classList.contains("min") || (end && !end.hidden))) { ans = {}; at = [0, 0]; inst = steps().length > 0; }
     open();
   }
   function minimise() { co.classList.remove("open"); co.classList.add("min"); if (pv) document.querySelectorAll("#co-wait").forEach(function (b) { b.textContent = "Preview · Open"; }); }
@@ -339,9 +409,17 @@
   }
   function submit() { co.classList.remove("open", "min"); document.querySelectorAll(pv ? "#co-endp" : "#co-end").forEach(function (e) { e.hidden = false; }); }
   function on(id, fn) { document.querySelectorAll("#" + id).forEach(function (b) { b.addEventListener("click", fn); }); }
-  on("co-next", function () { move(1); }); on("co-back", function () { move(-1); }); on("co-submit", submit); on("co-endprev", submit);
-  on("co-endcopy", function (e) { copyRun(e.currentTarget); }); on("co-endagain", function () { ans = {}; at = [0, 0]; open(); });
+  on("co-next", function () { if (inst) { inst = false; dash.draw("v7-console"); } else move(1); });
+  on("co-back", function () { if (pv && !at[0] && !at[1] && steps().length) { inst = true; dash.draw("v7-console"); } else move(-1); }); on("co-submit", submit); on("co-endprev", submit);
+  on("co-endcopy", function (e) { copyRun(e.currentTarget); }); on("co-endagain", function () { ans = {}; at = [0, 0]; inst = steps().length > 0; open(); });
   on("co-min", minimise); on("co-wait", open);
+  document.addEventListener("click", function (e) {  // V67: the collapsed console's two buttons
+    var b = e.target.closest && e.target.closest("#co-install, #co-start"); if (!b) return;
+    var resume = co.classList.contains("min");
+    if (b.id === "co-install") inst = true;
+    else { inst = false; if (!resume) { ans = {}; at = [0, 0]; } }
+    open();
+  });
   on("co-again", function () { ans = {}; at = [0, 0]; open(); });
   on("co-run", function () { var b = document.getElementById("open-howto"); if (b) b.click(); });
   document.querySelectorAll("#co-form").forEach(function (f) { f.addEventListener("submit", function (e) {
@@ -350,6 +428,7 @@
   }); });
   document.addEventListener("keydown", function (e) {
     if (!co || !co.classList.contains("open") || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+    if (inst) { if (e.target.closest && e.target.closest("button")) return; if (e.key === "Enter") { e.preventDefault(); inst = false; dash.draw("v7-console"); } else if (e.key === "Escape") minimise(); return; }
     var S = screens(); if (!S.length) return;
     var n = parseInt(e.key, 10), Q = S[at[0]][at[1]];
     if (n >= 1 && n <= Q.opts.length + 1) { e.preventDefault(); pick(n - 1); }
@@ -463,8 +542,8 @@
       '<h3>Options</h3>' + list(opts.map(function (o) { return '<b>' + esc(o[0]) + '</b>: ' + esc(o[1]); }));
   }
 
-  window.CO = { open: open, minimise: minimise, go: function (s, q) { at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit,
-    last: function () { var S = screens(); at = [S.length - 1, S[S.length - 1].length - 1]; open(); } };  // for checks
+  window.CO = { open: open, minimise: minimise, go: function (s, q) { inst = false; at = [s - 1, q || 0]; open(); }, pick: pick, submit: submit,
+    last: function () { var S = screens(); inst = false; at = [S.length - 1, S[S.length - 1].length - 1]; open(); } };  // for checks
 
   /* Read-only page: the confirm ticks are locked (the header inputs are readonly in the HTML). */
   function lockTicks() { document.querySelectorAll("#dlg-confirm input[type=checkbox]").forEach(function (i) { i.disabled = true; }); }
