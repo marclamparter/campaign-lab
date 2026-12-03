@@ -1,14 +1,16 @@
 # Campaign Lab
 
+**Simulate your campaign before you spend, to choose the best strategy and budget.**
+
 **Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the three examples (Claude Design, KUKA and Perplexity Search API), Architecture with the agent pop-ups, and a preview of the questions a run asks.
 
 **A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and what it is expected to deliver: cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range.
 
-![The Campaign Lab dashboard for the Claude Design example: inputs, simulated key metrics, cost per MQL by option, the campaign day by day and the recommendation](docs/dashboard.png)
+![The Campaign Lab dashboard for the Claude Design example: the Simulation steps rail, inputs, simulated key metrics, cost per MQL by option, the campaign day by day, the recommendation and the install/run bar](docs/dashboard.png)
 
 It works for any company. The plugin holds the rules, agents and scripts; your company data and runs stay in your own project folder.
 
-> **Quick start**, in Claude Code (the dashboard console's Install button shows these same three steps):
+> **Quick start**, in Claude Code (on the dashboard, "install" in the "/ install first, then run" bar shows these same three steps):
 >
 > 1. `/plugin marketplace add marclamparter/campaign-lab`
 > 2. `/plugin install campaign-lab@campaign-lab`, then restart Claude Code
@@ -51,7 +53,7 @@ claude plugin install marketing@knowledge-work-plugins --scope user
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
-On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code; the console's Run button shows it with a copy button. Both also open a preview of the questions Claude Code will ask (Setup and the four checkpoints); nothing in the preview is saved or run.
+On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code. The bar at the bottom reads "/ install first, then run": "install" shows the three install steps, each with its own copy button, then "Already installed → Next"; "run" shows `/campaign-lab:run` with its copy button. Both open a preview of the questions Claude Code will ask (Setup and the four checkpoints); nothing in the preview is saved or run.
 
 ## Try the examples
 
@@ -68,7 +70,7 @@ Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: 
 1. **Setup (5 short screens):** run size and company (**New company** first; the example company is offered too); campaign type, mode (paid, organic or mixed), duration and launch date; product and region; key metrics (pre-filled for the campaign type: approve or change them); the budget for the first test. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
 3. **Four checkpoints** (research, strategy, copy, budget). Each asks one thing: **Approve**, or type your changes (or "redo …" / "stop"). At checkpoint 4, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
-4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard.
+4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard: the **Simulation steps** rail on the left lists Setup, every agent and the four checkpoints; click a step for its details.
 
 | Run size | Machine time | Simulation runs | When |
 |---|---|---|---|
@@ -87,7 +89,7 @@ Time counts machine time only, not time waiting for you. **Interrupted?** Type `
 
 ![The Architecture view of one Campaign Lab run: the coordinator, Setup, the research, decision and simulation agents and the four checkpoints](docs/architecture.png)
 
-On the dashboard, **Architecture** shows this picture. Click an agent to see its back end: role, the files it reads and writes, skills, tools, model, turn limit and what it found in the selected run.
+On the dashboard, **Architecture** shows this picture. It is the system, the same for every run. Click an agent or skill to see its file as written: the front matter (role, model, tools, skills, turn limit) as a table, then the whole text, with a View on GitHub link. Click a checkpoint for what it reviews, the question and the options. What an agent found in a run is in that step's pop-up in the Simulation steps rail.
 
 ## Connect your tools
 
@@ -114,7 +116,7 @@ Your project's `.gitignore` keeps company folders, runs, keys and the built dash
 
 ## Developing the plugin
 
-This repository is the plugin (`plugins/campaign-lab/`) and its marketplace (`.claude-plugin/marketplace.json`), with no company data. Test with `python3 -m unittest discover -s tests` (runs against a temporary project) and `claude plugin validate plugins/campaign-lab`. Try a local copy with `claude --plugin-dir <path-to-repo>/plugins/campaign-lab` in a project folder.
+This repository is the plugin (`plugins/campaign-lab/`) and its marketplace (`.claude-plugin/marketplace.json`), with no company data. Test with `python3 tools/test_affected.py` (only the tests a change can affect) or `python3 -m pytest` (the full suite, in parallel; dev tools in `requirements-dev.txt`), both against a temporary project, and `claude plugin validate plugins/campaign-lab`. A release rebuilds the demo (`python3 tools/build_demo.py`) and retakes the README screenshots from it (`python3 tools/screenshots.py`). Try a local copy with `claude --plugin-dir <path-to-repo>/plugins/campaign-lab` in a project folder.
 
 ## Licence
 

@@ -2,6 +2,7 @@
 and the screenshot at the top. Run: python3 -m unittest discover -s tests
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -72,6 +73,41 @@ class Readme(unittest.TestCase):
         self.assertEqual(struct.unpack(">I", data[16:20])[0], 1440)
         self.assertNotIn(b"/Users/", data)
         self.assertFalse(re.findall(rb"tEXt|iTXt|zTXt", data), "no text metadata in the PNG")
+
+
+class ReadmeMatchesTheBuild(unittest.TestCase):
+    """V72: every release retakes the screenshots from the built demo and checks the README's text against it."""
+    DEMO = os.path.join(REPO, "docs", "demo", "index.html")
+
+    def test_V72_screenshots_taken_from_this_demo(self):
+        sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+        rec = json.load(open(os.path.join(REPO, "docs", "screenshots.json"), encoding="utf-8"))
+        self.assertEqual(rec["demo"], sha(self.DEMO), "the demo was rebuilt: run python3 tools/screenshots.py")
+        self.assertEqual(set(rec["files"]), {"dashboard.png", "architecture.png"})
+        for name, digest in rec["files"].items():
+            self.assertEqual(digest, sha(os.path.join(REPO, "docs", name)), "%s changed by hand: retake it" % name)
+
+    def test_V72_readme_text_is_the_build(self):
+        page = read(self.DEMO)
+        tag = re.search(r'<p class="v7-tag">([^<]+)</p>', page).group(1)
+        self.assertIn("**%s**" % tag, README.split("## Install")[0], "tagline")
+        rail = re.search(r'<h2 class="cl-who-h">([^<]+)</h2>', page).group(1)
+        self.assertIn("**%s**" % rail, README, "rail title")
+        bar = re.search(r'(<span class="co-slash">.*?</button>)\'', page).group(1)
+        bar = " ".join(re.sub(r"<[^>]+>", " ", bar).split())
+        self.assertEqual(bar, "/ install first, then run")
+        self.assertEqual(README.count('"%s"' % bar), 2, "the bar, in the quick start and under Commands")
+        self.assertNotRegex(README, r"console's (Install|Run) button|Needs the plugin")
+        words = {3: "three", 4: "four", 5: "5", 13: "13"}
+        agents = len(glob.glob(os.path.join(PLUGIN, "agents", "*.md")))
+        self.assertIn("**The %s agents:**" % words[agents], README)
+        q = json.load(open(os.path.join(PLUGIN, "reference", "questions.json"), encoding="utf-8"))
+        gates = len([k for k in q["checkpoint_about"] if k.isdigit()])
+        self.assertIn("**%s checkpoints**" % words[gates].capitalize(), README)
+        self.assertIn("each of the %d checkpoints" % gates, README)
+        self.assertIn("**Setup (%s short screens):**" % words[len(q["setup"])], README)
+        self.assertNotIn("what it found in the selected run", README)  # V64: the Architecture is never a run
+        self.assertNotIn("unittest discover", README)  # the suite runs with pytest
 
 
 if __name__ == "__main__":

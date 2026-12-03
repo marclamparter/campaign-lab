@@ -364,6 +364,8 @@ From the Perplexity Search API run (2026-11-30, 91 min, rating 4). The builder, 
 
 - **V71. No claude.ai artifact link in the repository.** Artifacts are private; their links never go in a tracked file. The privacy scan (`tests/test_release_fixes.py`, V58) fails on any claude.ai artifact link in a shipped file, whatever its shape (`/artifact/`, `/code/artifact/`, `/public/artifacts/`). Why: an old private test artifact's link sat in `docs/dashboard-plan.md`.
 
+- **V72. Every release retakes the README screenshots from the built demo and checks the README against it.** After `tools/build_demo.py`, `tools/screenshots.py` shoots `docs/dashboard.png` (the whole front page, install/run bar included) and `docs/architecture.png` (the whole Architecture pop-up) from `docs/demo/index.html` in headless Chrome, 1440 px wide, and records the demo's and each picture's sha256 in `docs/screenshots.json`. `tests/test_readme.py` fails when the demo changed after the pictures were taken or a picture was changed by hand, and when the README's tagline, "Simulation steps" rail, "/ install first, then run" bar, agent count, checkpoint count or Setup screens differ from the build (the install steps: `tests/test_install_steps.py`, V67). Why: at 1.1.4 the README still showed 1.0.4 screenshots and described a console that was gone.
+
 ## Mobile fixes (1.1.1)
 
 Every item here has a test in `tests/test_mobile_fixes.py`, in a real phone viewport (Chrome's mobile emulation, 360–430 px).
