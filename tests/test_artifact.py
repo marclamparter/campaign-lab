@@ -72,5 +72,44 @@ class Artifact(unittest.TestCase):
         self.assertIn("campaign-lab--v9.9.9", doc["updated"]["by"])
 
 
+class LiveDigest(unittest.TestCase):
+    """V74: the record is only written from the live artifact read back, so a stale artifact can't pass again (at 1.1.5
+    docs/artifact.json said 1.1.4 while the artifact held 1.1.3 data)."""
+
+    def test_V74_record_names_the_live_digest(self):
+        rec = json.loads(read(REPO, "docs", "artifact.json"))
+        self.assertEqual(rec.get("live", {}).get("digest"), rec["digest"], "record the artifact from a live read-back (V74)")
+
+    def test_V74_record_refuses_a_stale_artifact(self):
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import publish_artifact as pa
+        with tempfile.TemporaryDirectory() as d:
+            out, live, rec = os.path.join(d, "out"), os.path.join(d, "live"), os.path.join(d, "artifact.json")
+            for sub in ("out/data", "live/datasets", "live/blobs", "live/files"):
+                os.makedirs(os.path.join(d, sub))
+            for i, name in enumerate(("front", "lab")):
+                body = json.dumps([{"n": i}])
+                open(os.path.join(out, "data", name + ".json"), "w").write(body)
+                open(os.path.join(live, "blobs", "b%d.json" % i), "w").write(body)
+                json.dump({"source": {"url": "/_blob/b%d" % i}}, open(os.path.join(live, "datasets", name + ".json"), "w"))
+            for f in pa.FILES:
+                json.dump({"text": read(pa.V7, f)}, open(os.path.join(live, "files", f + ".json"), "w"))
+            old = pa.RECORD
+            pa.RECORD = rec
+            try:
+                pa.record("campaign-lab--v9.9.9", out, live)  # live == build: recorded
+                r = json.loads(read(rec))
+                self.assertEqual((r["digest"], r["live"]["digest"]), (pa.digest(os.path.join(out, "data")),) * 2)
+                open(os.path.join(live, "blobs", "b1.json"), "w").write("[]")  # the artifact holds older data
+                with self.assertRaises(SystemExit):
+                    pa.record("campaign-lab--v9.9.10", out, live)
+                self.assertEqual(json.loads(read(rec))["release"], "campaign-lab--v9.9.9")  # nothing written
+                os.remove(os.path.join(live, "blobs", "b1.json"))  # an upload not read back
+                with self.assertRaises(SystemExit):
+                    pa.record("campaign-lab--v9.9.10", out, live)
+            finally:
+                pa.RECORD = old
+
+
 if __name__ == "__main__":
     unittest.main()

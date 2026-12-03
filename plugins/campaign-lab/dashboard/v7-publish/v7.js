@@ -260,10 +260,7 @@
   }
   dash.draw("v7-install", function (el) {
     modes();
-    var bar = pv && steps().length > 1, c = document.getElementById("co");
-    if (c) c.classList.toggle("bar", bar);
-    document.querySelectorAll("#co-form").forEach(function (f) { f.hidden = bar; });
-    el.innerHTML = !bar ? "" : '<span class="co-slash">/</span><button type="button" class="co-link" id="co-install">install</button><span>first, then</span><button type="button" class="co-link" id="co-start">run</button>';  // V70
+    el.innerHTML = !hasBar() ? "" : '<span class="co-slash">/</span><button type="button" class="co-link" id="co-install">install</button><span>first, then</span><button type="button" class="co-link" id="co-start">run</button>';  // V70
   });
   // the page keeps room under its content for the closed console, whatever its height (V67)
   function roomForConsole() {
@@ -287,7 +284,11 @@
   dash.onData(function () {
     modes();
     document.querySelectorAll("#co-copy").forEach(function (b) { b.hidden = !plugin; });
+    var bar = hasBar(), c = document.getElementById("co");  // P2: the console's own classes are set here, beside the v7-install drawing
+    if (c) c.classList.toggle("bar", bar);
+    document.querySelectorAll("#co-form").forEach(function (f) { f.hidden = bar; });
   });
+  function hasBar() { return pv && steps().length > 1; }
   document.addEventListener("focusin", function (e) { if (!plugin && e.target.id === "co-text") e.target.readOnly = false; });
   // P1: the note's text comes from here only; its element in index.html is empty.
   dash.draw("v7-note", function (el) {
@@ -349,9 +350,11 @@
   function state() { var k = at[0] + ":" + at[1], Q = screens()[at[0]][at[1]]; if (!ans[k]) ans[k] = { pick: Q.opts.concat([0]).map(function () { return false; }), other: "" }; return ans[k]; }
   var co = document.getElementById("co");
   function last() { var S = screens(); return at[0] === S.length - 1 && at[1] === S[at[0]].length - 1; }
+  function redraw() { dash.draw("v7-console"); nav(); }  // P2: the buttons are outside the drawing, so nav runs beside it, never in it
+  dash.onData(function () { nav(); });  // new data can change which screen is last
   function nav() {
     document.querySelectorAll("#co-back").forEach(function (b) { b.disabled = inst || (!at[0] && !at[1] && !(pv && steps().length)); });
-    document.querySelectorAll("#co-next").forEach(function (b) { b.hidden = !inst && last(); b.textContent = inst ? "Already installed \u2192 Next" : "Next"; });
+    document.querySelectorAll("#co-next").forEach(function (b) { b.hidden = !inst && last(); var t = inst ? "Already installed \u2192 Next" : "Next"; if (b.textContent !== t) b.textContent = t; });  // P2: no write when it reads right
     document.querySelectorAll("#co-submit").forEach(function (b) { b.hidden = inst || !last() || pv; });
     document.querySelectorAll("#co-endprev").forEach(function (b) { b.hidden = inst || !last() || !pv; });
     document.querySelectorAll("#co-q .sp").forEach(function (x) { x.hidden = inst; });
@@ -362,7 +365,7 @@
     if (inst) {
       el.innerHTML = '<div class="co-top"><span class="co-chip">Install</span></div><p class="co-title">Install Campaign Lab in Claude Code, once</p>' +
         '<p class="co-hint">Paste each command in Claude Code. Already installed? Next shows the questions a run asks.</p>' + stepsHtml(steps(), 0);
-      el.onclick = null; el.oninput = null; nav(); return;
+      el.onclick = null; el.oninput = null; return;
     }
     var S = screens();
     if (!S.length || !S[at[0]] || !S[at[0]][at[1]]) { el.textContent = "—"; return; }  // the Setup screens are still loading
@@ -387,15 +390,14 @@
       pick(+li.getAttribute("data-i"));
     };
     el.oninput = function (e) { if (e.target.closest(".co-other")) state().other = e.target.value; };
-    nav();
   });
   function pick(i) {
     var a = state(), Q = screens()[at[0]][at[1]];
     if (Q.multi) a.pick[i] = !a.pick[i]; else a.pick = a.pick.map(function (_, j) { return j === i; });
-    dash.draw("v7-console");
+    redraw();
     var inp = document.querySelector('#co-q .co-opt[data-i="' + i + '"][aria-selected="true"] .co-other input'); if (inp) inp.focus();
   }
-  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end, #co-endp").forEach(function (e) { e.hidden = true; }); dash.draw("v7-console"); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
+  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end, #co-endp").forEach(function (e) { e.hidden = true; }); redraw(); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
   function preview() {  // plugin mode: open the preview, from the start once it has ended
     var end = document.getElementById("co-endp");
     if (!co.classList.contains("open") && (!co.classList.contains("min") || (end && !end.hidden))) { ans = {}; at = [0, 0]; inst = steps().length > 0; }
@@ -405,12 +407,12 @@
   function move(d) {
     var S = screens(), s = at[0], q = at[1] + d;
     if (q >= S[s].length) { s++; q = 0; } else if (q < 0) { s--; q = s >= 0 ? S[s].length - 1 : 0; }
-    if (s < 0) return; at = [s, q]; dash.draw("v7-console");
+    if (s < 0) return; at = [s, q]; redraw();
   }
   function submit() { co.classList.remove("open", "min"); document.querySelectorAll(pv ? "#co-endp" : "#co-end").forEach(function (e) { e.hidden = false; }); }
   function on(id, fn) { document.querySelectorAll("#" + id).forEach(function (b) { b.addEventListener("click", fn); }); }
-  on("co-next", function () { if (inst) { inst = false; dash.draw("v7-console"); } else move(1); });
-  on("co-back", function () { if (pv && !at[0] && !at[1] && steps().length) { inst = true; dash.draw("v7-console"); } else move(-1); }); on("co-submit", submit); on("co-endprev", submit);
+  on("co-next", function () { if (inst) { inst = false; redraw(); } else move(1); });
+  on("co-back", function () { if (pv && !at[0] && !at[1] && steps().length) { inst = true; redraw(); } else move(-1); }); on("co-submit", submit); on("co-endprev", submit);
   on("co-endcopy", function (e) { copyRun(e.currentTarget); }); on("co-endagain", function () { ans = {}; at = [0, 0]; inst = steps().length > 0; open(); });
   on("co-min", minimise); on("co-wait", open);
   document.addEventListener("click", function (e) {  // V67: the collapsed console's two buttons
@@ -428,7 +430,7 @@
   }); });
   document.addEventListener("keydown", function (e) {
     if (!co || !co.classList.contains("open") || (e.target.closest && e.target.closest("input, textarea, select"))) return;
-    if (inst) { if (e.target.closest && e.target.closest("button")) return; if (e.key === "Enter") { e.preventDefault(); inst = false; dash.draw("v7-console"); } else if (e.key === "Escape") minimise(); return; }
+    if (inst) { if (e.target.closest && e.target.closest("button")) return; if (e.key === "Enter") { e.preventDefault(); inst = false; redraw(); } else if (e.key === "Escape") minimise(); return; }
     var S = screens(); if (!S.length) return;
     var n = parseInt(e.key, 10), Q = S[at[0]][at[1]];
     if (n >= 1 && n <= Q.opts.length + 1) { e.preventDefault(); pick(n - 1); }

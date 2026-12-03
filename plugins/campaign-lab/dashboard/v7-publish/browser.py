@@ -108,6 +108,11 @@ class Browser:
             except (TimeoutError, RuntimeError, OSError):
                 pass
 
+    def tab(self, url, width, height, ready, timeout=30):
+        """A new window at width x height in its own context, on url, once the JS expression `ready` is true. Waits are
+        conditions, never sleeps (V73): Tab.wait polls an expression until it holds. Close it with Tab.close()."""
+        return Tab(self, url, width, height, ready, timeout)
+
     def close(self):
         try:
             self.proc.kill()
@@ -115,6 +120,51 @@ class Browser:
         except Exception:
             pass
         shutil.rmtree(self.profile, True)
+
+
+class Tab:
+    def __init__(self, b, url, width, height, ready, timeout):
+        self.b = b
+        self.ctx = b.send("Target.createBrowserContext")["browserContextId"]
+        self.target = b.send("Target.createTarget", {"url": "about:blank", "newWindow": True, "browserContextId": self.ctx,
+                                                     "width": width, "height": height})["targetId"]
+        try:
+            self.s = b.send("Target.attachToTarget", {"targetId": self.target, "flatten": True})["sessionId"]
+            b.send("Emulation.setFocusEmulationEnabled", {"enabled": True}, self.s)
+            b.send("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1,
+                                                           "mobile": False}, self.s)
+            b.send("Page.navigate", {"url": url}, self.s)
+            self.wait(ready, timeout)
+        except BaseException:
+            self.close()
+            raise
+
+    def ev(self, expr):
+        r = self.b.send("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True}, self.s)
+        if "exceptionDetails" in r:
+            raise RuntimeError("%s: %s" % (expr[:80], r["exceptionDetails"].get("exception", {}).get("description")))
+        return r["result"].get("value")
+
+    def wait(self, expr, timeout=30):
+        """Poll until expr is true in the page (an exception counts as not yet); TimeoutError names it."""
+        import time
+        end = time.monotonic() + timeout
+        while True:
+            try:
+                if self.ev(expr):
+                    return
+            except RuntimeError:
+                pass
+            if time.monotonic() > end:
+                raise TimeoutError("never true: " + expr)
+            time.sleep(.05)
+
+    def close(self):
+        for m, p in (("Target.closeTarget", {"targetId": self.target}), ("Target.disposeBrowserContext", {"browserContextId": self.ctx})):
+            try:
+                self.b.send(m, p, timeout=10)
+            except (TimeoutError, RuntimeError, OSError):
+                pass
 
 
 _shared, _start = None, threading.Lock()

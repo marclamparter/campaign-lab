@@ -11,9 +11,13 @@ data file (an uploaded JSON). Claude republishes it with the Artifact tools, fro
       (release, version, datasets, files, the run labels)
   python3 tools/publish_artifact.py dataset <old-doc.json> <blob-url> <dir>
       prints a dataset document: the old one (title, description kept) with the new upload, its release and runs
-  python3 tools/publish_artifact.py record <release> <dir>
+  python3 tools/publish_artifact.py record <release> <dir> <live-dir>
       writes docs/artifact.json after a republish: the artifact's title, the release and the digest of the payload in <dir>
-      (never its link). tests/test_artifact.py rebuilds the payload and fails when its digest, the plugin version or the
+      (never its link), only when the live artifact holds that payload (V74). <live-dir> is the artifact read back after
+      the republish: <live-dir>/datasets/<name>.json and <live-dir>/files/<file>.json (its store's documents, as
+      ArtifactData list with out_dir saves them) and <live-dir>/blobs/<id>.json (each dataset's upload, as Artifact read saves it,
+      one asset id per call). Their digest must be the payload's, or nothing is written.
+      tests/test_artifact.py rebuilds the payload and fails when its digest, the live digest, the plugin version or the
       latest release tag differs from that record: a push whose build is not on the artifact fails first
   python3 tools/publish_artifact.py checked "<what>"
       records a hand check of the published artifact the owner reported
@@ -92,13 +96,34 @@ def digest(data_dir, page_dir=V7):
     return h.hexdigest()
 
 
-def record(release, out):
+def live_digest(live):
+    """V74: the digest of what the artifact holds, read back: each dataset's uploaded file (by the blob id in its
+    document's source url) and each page file's text, hashed exactly as digest() hashes the payload."""
+    import hashlib
+    h = hashlib.sha256()
+    for n in sorted(f for f in os.listdir(os.path.join(live, "datasets")) if f.endswith(".json")):
+        url = json.load(open(os.path.join(live, "datasets", n), encoding="utf-8"))["source"]["url"]
+        blob = os.path.join(live, "blobs", url.rsplit("/", 1)[1] + ".json")
+        if not os.path.exists(blob):
+            raise SystemExit("not read back: dataset %s's upload (%s)" % (n[:-5], url))
+        h.update(b"data/" + n.encode() + b"\0" + open(blob, "rb").read() + b"\0")
+    for f in FILES:
+        text = json.load(open(os.path.join(live, "files", f + ".json"), encoding="utf-8"))["text"]
+        h.update(b"file/" + f.encode() + b"\0" + text.encode("utf-8") + b"\0")
+    return h.hexdigest()
+
+
+def record(release, out, live):
     """After a republish (or after `prepare` shows the artifact already holds this build): the title, the release and
-    the payload's digest. A hand check the owner reported is kept until the payload changes."""
+    the payload's digest, once the live artifact read back has the same digest (V74). A hand check the owner reported
+    is kept until the payload changes."""
     old = json.load(open(RECORD, encoding="utf-8")) if os.path.exists(RECORD) else {}
-    d = digest(os.path.join(out, "data"))
+    d, ld = digest(os.path.join(out, "data")), live_digest(live)
+    if ld != d:
+        raise SystemExit("not recorded: the live artifact holds %s, this build is %s; republish it" % (ld[:12], d[:12]))
     rec = {"title": "Campaign Lab v7", "release": release,  # no link: the repo is public, the artifact's sharing is the owner's
-           "published": old.get("published") if old.get("digest") == d else datetime.date.today().isoformat(), "digest": d}
+           "published": old.get("published") if old.get("digest") == d else datetime.date.today().isoformat(), "digest": d,
+           "live": {"read": datetime.date.today().isoformat(), "digest": ld}}
     if old.get("digest") == d and old.get("checked"):
         rec["checked"] = old["checked"]
     json.dump(rec, open(RECORD, "w"), indent=1, ensure_ascii=False)
@@ -119,8 +144,8 @@ if __name__ == "__main__":
         prepare(a[1])
     elif a[:1] == ["dataset"] and len(a) == 4:
         dataset(a[1], a[2], a[3])
-    elif a[:1] == ["record"] and len(a) == 3:
-        record(a[1], a[2])
+    elif a[:1] == ["record"] and len(a) == 4:
+        record(a[1], a[2], a[3])
     elif a[:1] == ["checked"] and len(a) == 2:
         checked(a[1])
     else:
