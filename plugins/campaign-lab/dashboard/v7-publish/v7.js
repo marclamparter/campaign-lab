@@ -68,15 +68,15 @@
     };
   });
 
-  /* Header: key metric (the main one, "+N more" from Setup's list, all on hover) and the budget's source note. */
+  /* Header: key metric, every one in the field (the main one first, then Setup's list), wrapping; never "+N more" (V75). */
   dash.draw("v7-metric", function (inp) {
     var f = front(), main = (lab().main_metric || {})[f.goal === "awareness" ? "awareness" : "growth"] || "", all = f.metrics || [];
     var more = all.filter(function (m) { return String(m).toLowerCase() !== main.toLowerCase(); });
     var d = f.definitions || {}, defs = [d.lead && "Lead = " + d.lead, d.mql && "MQL = " + d.mql].filter(Boolean);
     main = lw(main);
-    inp.value = main + (more.length ? " +" + more.length + " more" : "");
+    inp.textContent = [main].concat(more).join(", ");
     // V24: the run's lead and MQL definitions go with the key metric (on hover), never in Custom
-    inp.title = (more.length ? [main].concat(more).join(", ") : main) + (defs.length ? "\n" + defs.join("\n") : "");
+    if (defs.length) inp.title = defs.join("\n"); else inp.removeAttribute("title");
   });
   dash.draw("v8-mix", function (el) {  // the media plan's budget split per channel and the sponsored sites it picked
     var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "not in this run" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };
@@ -576,7 +576,8 @@
   document.addEventListener("click", function (e) {
     var box = e.target.closest && e.target.closest(".v4-f.v9-cut");
     document.querySelectorAll(".v4-f.v9-open").forEach(function (b) { if (b !== box) b.classList.remove("v9-open"); });
-    if (box && box.querySelector("input")) box.classList.toggle("v9-open");
+    // a tap on the label (Region's tags) would also click its input: one toggle, not two (V75)
+    if (box && box.querySelector("input")) { e.preventDefault(); box.classList.toggle("v9-open"); }
   });
   dash.onData(function () { requestAnimationFrame(function () { requestAnimationFrame(markCut); }); });
   addEventListener("resize", function () { requestAnimationFrame(markCut); });

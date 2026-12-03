@@ -720,9 +720,10 @@
   .cl-page .cl-front .v4-inputs { max-width: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 14px var(--cl-col-gap); margin: 8px 0 6px; padding-top: 10px; border-top: 1px solid var(--cl-line); }
   .cl-page .cl-front .v4-row { display: contents; }
   .cl-page .cl-front .v4-f { min-width: 0; height: auto; justify-content: flex-start; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: default; gap: 2px; }
-  .cl-page .cl-front .v4-f.w-aud { grid-column: span 2; }
+  .cl-page .cl-front .v4-f.w-aud, .cl-page .cl-front .v4-f.w-metric { grid-column: span 2; }  /* V75: every key metric shows, wrapping */
   .cl-page .cl-front .v4-f > span { font-size: var(--cl-fs-label); color: var(--cl-muted); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
   .cl-page .cl-front .v4-f :is(input, select) { font-size: var(--cl-fs-2); line-height: 1.35; }
+  .v4-f .v4-val { font: 400 var(--cl-fs-2)/1.35 var(--cl-sans); color: var(--cl-ink); white-space: normal; overflow-wrap: anywhere; }  /* V75: a value that wraps, never cut */
   @container (max-width: 1300px) { .cl-page .cl-front .v4-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @container (max-width: 960px) { .cl-page .cl-front .v4-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @container (max-width: 600px) { .cl-page .cl-front .v4-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -838,7 +839,7 @@
             <div class="v4-row">
               <label class="v4-f w-type"><span>Campaign type</span><input name="type" readonly tabindex="-1"></label>
               <label class="v4-f w-mode"><span>Mode</span><input name="mode" readonly tabindex="-1"></label>
-              <label class="v4-f w-metric"><span>Key metric</span><input aria-label="Key metric" data-draw="v7-metric" data-source="front" readonly tabindex="-1"></label>
+              <label class="v4-f w-metric"><span>Key metric</span><output class="v4-val" aria-label="Key metric" data-draw="v7-metric" data-source="front"></output></label>
               <label class="v4-f w-budget"><span>Budget <small class="v7-src" data-draw="v7-budget-src" data-source="front">—</small></span><input name="budget" readonly tabindex="-1"><i class="v8-g v8-cap" data-draw="v8-cap" data-source="front" aria-hidden="true"></i></label>
               <label class="v4-f w-aud"><span>Audience <small class="v7-src">(from research)</small></span><input aria-label="Audience" data-draw="v7-audience" data-source="front" readonly tabindex="-1"></label>
               <label class="v4-f w-custom v8-empty"><span>Custom</span><input aria-label="Custom" data-draw="v7-custom" data-source="front" readonly tabindex="-1"></label>

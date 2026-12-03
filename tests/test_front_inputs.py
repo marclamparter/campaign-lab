@@ -98,5 +98,63 @@ class Page(unittest.TestCase):
             b.send("Target.closeTarget", {"targetId": t})
 
 
+# V75: each visible Inputs field: its value, whether it is cut off, "+N more", and its drop-down (full text, shown or not)
+FIELDS = r"""[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent!==null).map((b,i)=>{
+ var el=b.querySelector('input, select, .v4-val'), p=b.querySelector('.v9-full'), r=b.getBoundingClientRect();
+ var full=!el?'':el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.tagName==='INPUT'?el.value:el.textContent;
+ return {i:i, field:b.querySelector('span').textContent.trim(), full:full, x:r.left+r.width/2, y:r.top+Math.min(r.height/2,12),
+  cut:!!el&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1), more:/\+\s*\d+\s*more/i.test(full+(p?p.textContent:'')),
+  pop:p?p.textContent:null}})"""
+SHOWN = "(function(){var b=[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent!==null)[%d],p=b.querySelector('.v9-full');return !!p&&getComputedStyle(p).display!=='none'})()"
+
+
+@unittest.skipUnless(os.path.exists(collide.CHROME), "needs Chrome")
+class FullValues(unittest.TestCase):
+    def test_V75_every_input_shows_its_whole_value(self):
+        """Desktop and phone, every example run: no "+N more" anywhere (Key metric lists every metric, wrapping), and a
+        field whose value is cut off opens its full text on hover and on tap."""
+        import browser
+        _lab.build()
+        url = "file://%s/dashboard/preview.html" % PROJECT
+        ready = "!!document.querySelector('.v7-parts dt') && !document.querySelector('.cl-main.page-loading')"
+        settled = "document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))"
+        b = browser.Browser(collide.CHROME)
+        self.addCleanup(b.close)
+        t = b.tab(url, 1440, 900, ready)
+        runs = t.ev("[...document.querySelectorAll('#run-pick option')].map(o=>o.value)")
+        t.close()
+        self.assertGreaterEqual(len(runs), 3)
+        for w in (1440, 390):
+            for run in runs:
+                t = b.tab(url + "?run=" + run, w, 900, ready)
+                try:
+                    t.ev(settled)
+                    fields = t.ev(FIELDS)
+                    self.assertTrue(any(f["field"] == "Key metric" for f in fields))
+                    for f in fields:
+                        with self.subTest(width=w, run=run, field=f["field"]):
+                            self.assertFalse(f["more"], f)
+                            if f["field"] == "Key metric":
+                                self.assertFalse(f["cut"], f)  # all of it in the field
+                                self.assertNotIn("+", f["full"])
+                            if not f["cut"]:
+                                continue
+                            self.assertEqual(f["pop"], f["full"], f)  # the drop-down holds the whole value
+                            self.assertFalse(t.ev(SHOWN % f["i"]))
+                            mouse = lambda kind, **k: b.send("Input.dispatchMouseEvent", dict(type=kind, x=f["x"], y=f["y"], **k), t.s)
+                            mouse("mouseMoved")  # hover
+                            t.wait(SHOWN % f["i"], 5)
+                            b.send("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 1, "y": 1}, t.s)
+                            t.ev("document.querySelectorAll('.v9-open').forEach(e=>e.classList.remove('v9-open'))")
+                            t.wait("!(%s)" % (SHOWN % f["i"]), 5)
+                            for kind in ("mousePressed", "mouseReleased"):  # tap: a real press, so a label also clicks its input
+                                mouse(kind, button="left", clickCount=1)
+                            b.send("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 1, "y": 1}, t.s)  # no hover left: the tap alone holds it open
+                            t.wait(SHOWN % f["i"], 5)
+                            t.ev("document.body.click()")
+                finally:
+                    t.close()
+
+
 if __name__ == "__main__":
     unittest.main()
