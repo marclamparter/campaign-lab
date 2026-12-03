@@ -68,15 +68,12 @@
     };
   });
 
-  /* Header: key metric, every one in the field (the main one first, then Setup's list), wrapping; never "+N more" (V75). */
-  dash.draw("v7-metric", function (inp) {
-    var f = front(), main = (lab().main_metric || {})[f.goal === "awareness" ? "awareness" : "growth"] || "", all = f.metrics || [];
-    var more = all.filter(function (m) { return String(m).toLowerCase() !== main.toLowerCase(); });
-    var d = f.definitions || {}, defs = [d.lead && "Lead = " + d.lead, d.mql && "MQL = " + d.mql].filter(Boolean);
-    main = lw(main);
-    inp.textContent = [main].concat(more).join(", ");
+  /* Header: key metric, every one as a tag, the main one first; the builder's clean list, each once (V75, V76). */
+  dash.draw("v7-metric", function (el) {
+    var f = front(), d = f.definitions || {}, defs = [d.lead && "Lead = " + d.lead, d.mql && "MQL = " + d.mql].filter(Boolean);
+    el.innerHTML = (f.key_metrics || []).map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
     // V24: the run's lead and MQL definitions go with the key metric (on hover), never in Custom
-    if (defs.length) inp.title = defs.join("\n"); else inp.removeAttribute("title");
+    if (defs.length) el.title = defs.join("\n"); else el.removeAttribute("title");
   });
   dash.draw("v8-mix", function (el) {  // the media plan's budget split per channel and the sponsored sites it picked
     var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "not in this run" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };
@@ -86,12 +83,14 @@
     });
     el.innerHTML = (split.length ? "<p>Budget split</p><ul>" + split.join("") + "</ul>" : "") + (sites.length ? "<p>Sponsored sites</p><ul>" + sites.join("") + "</ul>" : "") || "—";
   });
-  dash.draw("v7-connected", function (inp) {  // what this run is connected to, and what fell back to public research
-    var c = (front().connected || []).join(" · "), box = inp.closest("label");
-    inp.value = c; inp.title = c; if (box) box.classList.toggle("v8-empty", !c);
+  /* V77: one field for what the user added at Setup that fits no other field and what the run is connected to (and
+     what fell back to public research): one slot, so Inputs stay two rows; hidden when both are empty. */
+  dash.draw("v7-custom-label", function (el) {
+    var f = front(); el.textContent = [(f.custom || []).length && "Custom", (f.connected || []).length && "Connected"].filter(Boolean).join(" · ") || "Custom";
   });
-  dash.draw("v7-custom", function (inp) {  // what the user added at Setup that fits no other field; hidden when empty
-    var c = (front().custom || []).join(" · "), box = inp.closest("label");
+  dash.draw("v7-custom", function (inp) {
+    var f = front(), cu = (f.custom || []).join(" · "), co = (f.connected || []).join(" · "), box = inp.closest("label");
+    var c = cu && co ? cu + " · Connected: " + co : cu || co;
     inp.value = c; inp.title = c; if (box) box.classList.toggle("v8-empty", !c);
   });
   dash.draw("v7-region", function (inp) {  // Setup region; hidden for runs without one
@@ -123,6 +122,10 @@
   });
   dash.draw("v7-region-src", function (el) { var s = front().region_source; el.textContent = s ? "(" + s + ")" : ""; });
   dash.draw("v7-audience", function (inp) { var a = front().audience_short || front().audience || ""; inp.value = a; inp.title = a; });  // region shown in its own field  // full text on hover
+  dash.draw("v7-budget", function (el) {  // V77: the whole budget, wrapping to a second line, never cut
+    var f = front();
+    el.textContent = f.budget_total == null ? "" : eur(f.budget_total) + (f.ceiling_value != null ? " · max " + eur(f.ceiling_value) + "/" + (f.max_cost_per || "MQL") : "") + (f.budget_note ? " · " + f.budget_note : "");
+  });
   dash.draw("v7-budget-src", function (el) {
     var f = front(), a = f.budget_source, b = f.max_cost_source;
     el.textContent = !a ? "" : "(" + a + (b && b !== a ? " · max: " + b : "") + ")";
@@ -567,6 +570,7 @@
       var text = el.tagName === "SELECT" ? ((el.selectedOptions || [])[0] || {}).textContent || "" : el.value;
       var cut = el.scrollWidth > el.clientWidth + 1, pop = box.querySelector(".v9-full");
       box.classList.toggle("v9-cut", cut);
+      var r = box.getBoundingClientRect(); box.classList.toggle("v9-right", r.left + r.width / 2 > innerWidth / 2);
       if (!cut) { if (pop) pop.remove(); box.classList.remove("v9-open"); return; }
       if (el.title) { text = el.title; el.removeAttribute("title"); }  // one tooltip: the drop-down, not the browser's too
       if (!pop) { pop = document.createElement("div"); pop.className = "v9-full"; pop.setAttribute("role", "tooltip"); box.appendChild(pop); }

@@ -1809,6 +1809,21 @@ def fallback_option(fallback, mains):
     return None
 
 
+def key_metrics(main, setup, word="lead"):
+    """V76: "Reach", "New visitors", "Frequency" ...: a label each (first letter capital, the run's lead word), a combined
+    label split ("Reach and new visitors" is two), and each metric once whatever its case."""
+    out, seen = [], set()
+    for m in list(main) + list(setup):
+        for part in re.split(r"\s+and\s+", str(m).strip()):  # main or Setup's: a combined label is split either way
+            if word != "lead":
+                part = re.sub(r"\b([Ll])eads?\b", lambda x: (word.capitalize() if x.group(1) == "L" else word) + ("s" if x.group(0).endswith("s") else ""), part)
+            label = part[:1].upper() + part[1:]
+            if label and label.lower() not in seen:
+                seen.add(label.lower())
+                out.append(label)
+    return out
+
+
 def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_options, sim_sens, sim_brk,
                 sim_sweep, competitors):
     """The front page (briefing, dashboard/mockups/c-briefing-v2.html): one `front` row with the
@@ -1988,6 +2003,10 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         f["metrics"] = [re.sub(r"\bleads?\b", lambda m: f["lead_word"] + ("s" if m.group(0).endswith("s") else ""), m) for m in f["metrics"]]
     if not defs:
         absent(f, "definitions", "no lead or MQL definition in inputs §1 or Setup")
+    # V76: the key metrics as one clean list: the main metric(s) for the goal first (lab map), then Setup's, each once
+    main = (LAB.get("main_metric") or {}).get("awareness" if f.get("goal") == "awareness" else "growth") or []
+    f["key_metrics"] = key_metrics(main if isinstance(main, list) else [main], f.get("metrics") or [], f["lead_word"]) or None
+    derived(f, "key_metrics", "lab map main_metric for the goal, then state.json setup.metrics, each once")
     f["custom"] = [("%s: %s" % (c.get("label"), c.get("text")) if c.get("label") else c.get("text")) if isinstance(c, dict)
                    else str(c) for c in (cu if isinstance(cu, list) else [cu])
                    if (c.get("text") if isinstance(c, dict) else str(c).strip())] or None

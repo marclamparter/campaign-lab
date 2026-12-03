@@ -376,10 +376,9 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     return {
       target: f.company_name || "", product: f.product_name || "",
       runs: f.runs != null ? (function (e) { return e ? e.charAt(0).toUpperCase() + e.slice(1) + " · " : ""; })(String((rows("run")[0] || {}).effort || "")) + Number(f.runs).toLocaleString("en-US") : "",  // v7: "Quick · 2,000"
-      budget: f.budget_total != null ? money(f.budget_total) + (f.ceiling_value != null ? " · max " + money(f.ceiling_value) + "/" + (f.max_cost_per || "MQL") : "") + (f.budget_note ? " · " + f.budget_note : "") : "",  // v7; v9: budget note from Setup
       time: c ? d(c.start) + "–" + d(c.end) + (c.pause_from ? ", holiday pause " + d(c.pause_from) + "–" + d(c.pause_to) : "") : "",
       type: tp ? tp.name : goal.charAt(0).toUpperCase() + goal.slice(1),  // v6: campaign type, not goal (first type with this goal)
-      metric: (lab.main_metric || {})[goal === "awareness" ? "awareness" : "growth"] || "",
+      metric: [].concat((lab.main_metric || {})[goal === "awareness" ? "awareness" : "growth"] || []).join(", "),  // V76: a list per goal
       mode: f.mode === "research" ? "Research decides" : f.mode ? f.mode.charAt(0).toUpperCase() + f.mode.slice(1) : "",  // v7
       audience: f.audience || ""
     };

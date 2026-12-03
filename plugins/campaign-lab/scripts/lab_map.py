@@ -741,7 +741,8 @@ def hardcoded(lab, page_dir):
     for g in lab["metric_groups"]:
         for m in g["metrics"]:
             names[m["name"][:1].upper() + m["name"][1:]] = "metric"  # as a label; lowercase prose around values is fine
-    for v in list(lab["main_metric"].values()) + list(lab["charts"].values()) + list(lab["copy_groups"].values()):
+    mains = [m for v in lab["main_metric"].values() for m in (v if isinstance(v, list) else [v])]  # V76: a list per goal
+    for v in mains + list(lab["charts"].values()) + list(lab["copy_groups"].values()):
         if " " in v:  # one-word labels ("Copy", "SEO") are also interface words (the Copy button)
             names[v] = "lab label"
     for f, strings in texts.items():

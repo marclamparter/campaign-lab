@@ -53,7 +53,7 @@ return {label:fs(q('.v4-f > span')),value:fs(q('.v4-f input')),run:fs(q('#run-pi
  gaps:gaps,widths:widths,cols:top.length,border:getComputedStyle(q('.v4-f')).borderTopWidth,
  inputsY:q('.v4-inputs').getBoundingClientRect().top,railY:q('.cl-who-h').getBoundingClientRect().top,
  sw:document.documentElement.scrollWidth,iw:innerWidth,
- tags:[].map.call(document.querySelectorAll('.v8-tags span'),function(e){return e.textContent}),regionText:q('.w-region input').value,
+ tags:[].map.call(document.querySelectorAll('.w-region .v8-tags span'),function(e){return e.textContent}),regionText:q('.w-region input').value,
  days:q('.v8-time em').textContent,line:!!q('.v8-time .v8-line'),gEm:fs(q('.v8-time em')),
  fill:q('.v8-cap b').getBoundingClientRect().width,tick:q('.v8-cap s').offsetLeft,cap:q('.v8-cap em').textContent}})()"""
 
@@ -110,7 +110,7 @@ SHOWN = "(function(){var b=[...document.querySelectorAll('.cl-front .v4-inputs .
 
 @unittest.skipUnless(os.path.exists(collide.CHROME), "needs Chrome")
 class FullValues(unittest.TestCase):
-    def test_V75_every_input_shows_its_whole_value(self):
+    def test_V75_V76_V77_every_input_shows_its_whole_value(self):
         """Desktop and phone, every example run: no "+N more" anywhere (Key metric lists every metric, wrapping), and a
         field whose value is cut off opens its full text on hover and on tap."""
         import browser
@@ -131,12 +131,26 @@ class FullValues(unittest.TestCase):
                     t.ev(settled)
                     fields = t.ev(FIELDS)
                     self.assertTrue(any(f["field"] == "Key metric" for f in fields))
+                    tags = t.ev("[...document.querySelectorAll('.cl-front .w-metric .v8-tags span')].map(e=>e.textContent)")
+                    with self.subTest(width=w, run=run, check="key metrics"):  # V76: tags, each once, main metric first
+                        self.assertTrue(tags, tags)
+                        self.assertEqual(len({x.lower() for x in tags}), len(tags), tags)
+                        self.assertFalse([x for x in tags if " and " in x], tags)  # a combined label is split
+                    if w == 1440:
+                        rows = t.ev("new Set([...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent).map(b=>Math.round(b.getBoundingClientRect().top))).size")
+                        self.assertEqual(rows, 2, run)  # V76: Inputs fit in two rows
+                        slot = t.ev("(function(){var q=function(s){return document.querySelector('.cl-front .v4-inputs '+s).getBoundingClientRect()},a=q('.w-aud'),b=q('.w-budget');return [Math.round(a.top-b.top),Math.round(a.left-b.right)]})()")
+                        self.assertTrue(slot[0] == 0 and 0 <= slot[1] < 60, (run, "Audience is not the slot right of Budget", slot))  # V76
                     for f in fields:
                         with self.subTest(width=w, run=run, field=f["field"]):
                             self.assertFalse(f["more"], f)
                             if f["field"] == "Key metric":
                                 self.assertFalse(f["cut"], f)  # all of it in the field
                                 self.assertNotIn("+", f["full"])
+                            if f["field"].startswith("Budget"):  # V77: the whole budget, wrapping, never cut
+                                self.assertFalse(f["cut"], f)
+                                self.assertFalse(f["full"].endswith(("…", "...")), f)
+                                self.assertEqual(t.ev("getComputedStyle(document.querySelector('.cl-front .w-budget .v4-val')).fontSize"), "13px")  # not shrunk
                             if not f["cut"]:
                                 continue
                             self.assertEqual(f["pop"], f["full"], f)  # the drop-down holds the whole value
@@ -151,6 +165,8 @@ class FullValues(unittest.TestCase):
                                 mouse(kind, button="left", clickCount=1)
                             b.send("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 1, "y": 1}, t.s)  # no hover left: the tap alone holds it open
                             t.wait(SHOWN % f["i"], 5)
+                            box = t.ev("(function(){var p=[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent!==null)[%d].querySelector('.v9-full').getBoundingClientRect();return [p.left,p.right,innerWidth]})()" % f["i"])
+                            self.assertTrue(box[0] >= 0 and box[1] <= box[2], ("drop-down outside the page", box))  # V76
                             t.ev("document.body.click()")
                 finally:
                     t.close()

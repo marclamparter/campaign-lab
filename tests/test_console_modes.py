@@ -73,11 +73,11 @@ class ConsoleModes(unittest.TestCase):
             i = page.index("</script>", page.index("window.dash = (function")) + len("</script>\n")
             page = page[:i] + WATCH + page[i:]
         if not preview:  # V4: the fallback setting, preview_popup false
-            page, n = re.subn(r'"preview_popup": true', '"preview_popup": false', page, count=1)
-            self.assertEqual(n, 1)
+            page, n = re.subn(r'"preview_popup": true', '"preview_popup": false', page)  # every run's lab row: the page may open on any run (V77)
+            self.assertGreaterEqual(n, 1)
         if mode == "app":
-            page, n = re.subn(r'"dashboard": \{"mode": "plugin"', '"dashboard": {"mode": "app"', page, count=1)
-            self.assertEqual(n, 1)
+            page, n = re.subn(r'"dashboard": \{"mode": "plugin"', '"dashboard": {"mode": "app"', page)  # every run's lab row: the page may open on any run (V77)
+            self.assertGreaterEqual(n, 1)
         path = os.path.join(self.tmp, "%s-%s-%s.html" % (mode, preview, watch))
         with open(path, "w", encoding="utf-8") as f:
             f.write(page)

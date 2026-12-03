@@ -455,6 +455,26 @@ class Schema2Run(unittest.TestCase):
         self.assertFalse(src["url_is_web"])
 
 
+
+class KeyMetrics(unittest.TestCase):
+    """V76: the run data holds the key metrics as one clean list: main metric(s) first, a combined label split, each once."""
+
+    def test_V76_key_metrics_clean_list(self):
+        import build_dashboard as bd
+        self.assertEqual(bd.LAB["main_metric"], {"growth": ["Cost per MQL"], "awareness": ["Reach", "New visitors"]})
+        self.assertEqual(bd.key_metrics(["Reach", "New visitors"], ["reach", "frequency", "new visitors", "CPM"]),
+                         ["Reach", "New visitors", "Frequency", "CPM"])
+        self.assertEqual(bd.key_metrics(["Reach and new visitors"], ["Reach"]), ["Reach", "New visitors"])
+        self.assertEqual(bd.key_metrics(["Cost per MQL"], ["leads", "cost per MQL"], "sign-up"), ["Cost per MQL", "Sign-ups"])
+        runs = os.path.join(PLUGIN, "example", "runs")
+        for name in sorted(os.listdir(runs)):  # every shipped example, as built
+            with tempfile.TemporaryDirectory() as out:
+                bd.build(os.path.join(runs, name), out)
+                km = load(out, "front.json")[0]["key_metrics"]
+            self.assertEqual(len({m.lower() for m in km}), len(km), (name, km))
+            self.assertFalse([m for m in km if " and " in m], (name, km))
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -740,7 +760,7 @@ class BreakevenLine(unittest.TestCase):
 # ------------------------------------------------------------------ front page (briefing)
 
 # The front dataset's briefing fields (the list the old page template drew, kept as the contract when the template went, V68).
-FRONT_FIELDS = sorted("""assumptions audience breakeven breakeven_label budget_daily budget_total ceiling_value channel company_name
+FRONT_FIELDS = sorted("""assumptions audience key_metrics breakeven breakeven_label budget_daily budget_total ceiling_value channel company_name
 conditions confirm_more cost_per_mql_p10 cost_per_mql_p50 cost_per_mql_p90 days fallback fallback_budget
 fallback_cost_per_mql_p50 fallback_days fallback_prob_pct goal messages_open mode mql_floor mql_p10 mql_p50 mql_p90 offer
 option partial partial_count prob_under_ceiling_pct product_name research_count runs schema_note started status

@@ -698,8 +698,9 @@
   .v4-f.w-region { flex: 0 1 160px; } .v4-f.w-region.v8-empty { display: none; }
   /* v9: display-only inputs; a cut-off value opens in a small drop-down (absolute: no layout shift) */
   .v4-f { position: relative; } .v4-f.v9-cut { cursor: default; }
-  .v9-full { display: none; position: absolute; left: -1px; top: calc(100% + 2px); z-index: 30; min-width: calc(100% + 2px); max-width: 420px; padding: 6px 10px; border: 1px solid var(--cl-line); border-radius: 6px; background: var(--cl-panel); font-family: var(--cl-sans); font-size: 13px; line-height: 1.35; color: var(--cl-ink); white-space: normal; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-  .v4-f.v9-cut:hover .v9-full, .v4-f.v9-cut.v9-open .v9-full { display: block; }  /* a class, not hidden: hidden fields are not drawn */
+  .v9-full { display: none; position: absolute; left: -1px; top: calc(100% + 2px); z-index: 30; min-width: calc(100% + 2px); max-width: min(420px, calc(100vw - 32px)); padding: 6px 10px; border: 1px solid var(--cl-line); border-radius: 6px; background: var(--cl-panel); font-family: var(--cl-sans); font-size: 13px; line-height: 1.35; color: var(--cl-ink); white-space: normal; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .v4-f.v9-cut:hover .v9-full, .v4-f.v9-cut.v9-open .v9-full { display: block; }
+  .v4-f.v9-right .v9-full { left: auto; right: -1px; }  /* a field in the right half opens leftwards, inside the page (V76) */  /* a class, not hidden: hidden fields are not drawn */
   /* Copy beyond the ads (SEO, ...): the card takes a second row; runs without extras keep one row. */
   .v7-parts.v8-extras { display: grid; grid-template-columns: repeat(var(--v8-cols), minmax(0, 1fr)); gap: 6px 0; margin-bottom: 4px; }
   .v7-parts.v8-extras > div { min-width: 0; }
@@ -720,7 +721,8 @@
   .cl-page .cl-front .v4-inputs { max-width: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 14px var(--cl-col-gap); margin: 8px 0 6px; padding-top: 10px; border-top: 1px solid var(--cl-line); }
   .cl-page .cl-front .v4-row { display: contents; }
   .cl-page .cl-front .v4-f { min-width: 0; height: auto; justify-content: flex-start; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: default; gap: 2px; }
-  .cl-page .cl-front .v4-f.w-aud, .cl-page .cl-front .v4-f.w-metric { grid-column: span 2; }  /* V75: every key metric shows, wrapping */
+  .cl-page .cl-front .v4-f.w-metric { grid-column: span 2; }  /* V75: every key metric shows, as tags that wrap; Audience takes the slot after Budget (V76) */
+  .cl-page .cl-front .v4-inputs:has(.w-region:not(.v8-empty)):has(.w-custom:not(.v8-empty)) .v4-f.w-metric { grid-column: span 1; }  /* V77: Custom takes that slot, the tags wrap on: still two rows */
   .cl-page .cl-front .v4-f > span { font-size: var(--cl-fs-label); color: var(--cl-muted); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
   .cl-page .cl-front .v4-f :is(input, select) { font-size: var(--cl-fs-2); line-height: 1.35; }
   .v4-f .v4-val { font: 400 var(--cl-fs-2)/1.35 var(--cl-sans); color: var(--cl-ink); white-space: normal; overflow-wrap: anywhere; }  /* V75: a value that wraps, never cut */
@@ -839,11 +841,10 @@
             <div class="v4-row">
               <label class="v4-f w-type"><span>Campaign type</span><input name="type" readonly tabindex="-1"></label>
               <label class="v4-f w-mode"><span>Mode</span><input name="mode" readonly tabindex="-1"></label>
-              <label class="v4-f w-metric"><span>Key metric</span><output class="v4-val" aria-label="Key metric" data-draw="v7-metric" data-source="front"></output></label>
-              <label class="v4-f w-budget"><span>Budget <small class="v7-src" data-draw="v7-budget-src" data-source="front">—</small></span><input name="budget" readonly tabindex="-1"><i class="v8-g v8-cap" data-draw="v8-cap" data-source="front" aria-hidden="true"></i></label>
+              <label class="v4-f w-metric"><span>Key metric</span><output class="v4-val v8-g v8-tags" aria-label="Key metric" data-draw="v7-metric" data-source="front"></output></label>
+              <label class="v4-f w-budget"><span>Budget <small class="v7-src" data-draw="v7-budget-src" data-source="front">—</small></span><output class="v4-val" aria-label="Budget" data-draw="v7-budget" data-source="front"></output><i class="v8-g v8-cap" data-draw="v8-cap" data-source="front" aria-hidden="true"></i></label>
               <label class="v4-f w-aud"><span>Audience <small class="v7-src">(from research)</small></span><input aria-label="Audience" data-draw="v7-audience" data-source="front" readonly tabindex="-1"></label>
-              <label class="v4-f w-custom v8-empty"><span>Custom</span><input aria-label="Custom" data-draw="v7-custom" data-source="front" readonly tabindex="-1"></label>
-              <label class="v4-f w-custom v8-empty"><span>Connected</span><input aria-label="Connected" data-draw="v7-connected" data-source="front" readonly tabindex="-1"></label>
+              <label class="v4-f w-custom v8-empty"><span data-draw="v7-custom-label" data-source="front"></span><input aria-label="Custom and connected" data-draw="v7-custom" data-source="front" readonly tabindex="-1"></label>
             </div>
           </form>
           <p class="v4-assume"><span class="v4-sdk">Inputs: stage 2, sent to Campaign Lab via SDK.</span> Assumptions: <span data-draw="fv" data-source="front" data-row="0" data-field="assumptions" data-fmt="join">—</span>. Simulated, not a forecast.</p>

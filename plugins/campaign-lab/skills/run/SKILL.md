@@ -393,7 +393,7 @@ The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN
             "Awareness": {"result": "new visitor", "caps": ["Under €10", "Under €25"]},
             "Traffic": {"result": "click", "caps": ["Under €3", "Under €8"]},
             "Conversion": {"result": "demo", "caps": ["Under €500", "Under €1,000"]}},
-  "main_metric": {"growth": "Cost per MQL", "awareness": "Reach and new visitors"},
+  "main_metric": {"growth": ["Cost per MQL"], "awareness": ["Reach", "New visitors"]},
   "waves": {"1": "Wave 1, in parallel", "2": "Wave 2, once the competitor list is ready"},
   "loops": {"copy": {"label": "Copy loop", "back": "rework", "note": "Rework: one round on a quick run, two on a full run."}},
   "flow": [
