@@ -21,7 +21,7 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 
 1. The owner reviews the build (the final-card mockup for all three examples) and says yes or not.
 2. The parallel run review (slimming) is research only; its file is `docs/research/run-review.md`, written by that session. It currently names a former company that the privacy test (`tests/test_v1_fixes.py`, A3) blocks: fix it there before anything is committed with it.
-3. On a yes: release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
+3. The owner's decision (2026-12-04): the balancing build stays on `plan-balancing` and is released **once, together with the leaner flow** from the run review. When both are approved: release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
 
 ## Standing rules to keep in mind
 
