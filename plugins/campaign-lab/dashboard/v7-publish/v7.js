@@ -27,6 +27,17 @@
   }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // money under €20 keeps one decimal (€11.8, not €12): rules.md, dashboard fixes D5
+  /* V78, V83: the card's Confidence. At 70% or more: the plan's own chance. Under 70% on the owner's target (given at
+     Setup or kept at a checkpoint): "Won't be hit", once, here only, with the 70% target. Under 70% on a target the run
+     set (a run made before balancing): the chance and the 70% target, no label. */
+  function chanceLine(f) {
+    var per = " per " + esc(f.max_cost_per || "MQL"), low = f.prob_under_ceiling_pct < 70 && f.target_at_70 != null;
+    if (low && f.target_kept)
+      return "Won't be hit at " + eur(f.ceiling_value) + " (" + esc(f.prob_under_ceiling_pct) + "%)"
+        + (/checkpoint/.test(f.target_kept) ? ", kept at " + esc(f.target_kept) : "") + ". 70% target: " + eur(f.target_at_70);
+    return "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + per
+      + (low ? ". 70% target: " + eur(f.target_at_70) : "");
+  }
   var eur = function (v) { return v == null ? "—" : Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); };
   var num = function (v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); };
 
@@ -165,7 +176,7 @@
       ["Expected", aw ? "about " + about(f.reach_p50) + " reached, " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"
                       : "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each"],
       ["Confidence", f.prob_under_ceiling_pct == null ? (aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors" : "–")
-                        : "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + " per " + esc(f.max_cost_per || "MQL")]
+                        : chanceLine(f)]
     ].filter(Boolean);
     // Copy, any format: its first line (the lead piece's headline, market version first); "more" opens all of it.
     // Then one field per other kind of copy (SEO, ...), same style: its first line and "more" for that kind.

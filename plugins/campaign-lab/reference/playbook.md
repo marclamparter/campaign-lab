@@ -9,7 +9,7 @@ Every agent reads this file before it works. It holds the principles and decisio
 - Pipeline value and ROI are an optional extra view, used only when the company has confirmed real deal values. They never replace cost per MQL.
 - Every campaign must still show its path to revenue, even an awareness campaign. State how it leads to MQLs and pipeline later.
 - A cheap lead that never qualifies as an MQL is an expensive lead.
-- Always compare the expected cost per MQL with the target before recommending a budget. If the numbers don't work at the typical (P50) outcome, say so.
+- Always compare the expected cost per MQL with the target before recommending a budget. A plan passes when it reaches the target with **at least a 70% chance** in the simulation (rules.md, V78); P50 under the target is not enough. Before checkpoint 2 the plan is balanced to reach it (V79–V82).
 
 ## 2. Strategy principles
 
@@ -74,7 +74,7 @@ Every paid budget must pass two tests: the **ceiling** (the most we can pay per 
 ### Ceiling: the most we can pay per MQL
 
 1. The ceiling is the **max cost per main result** from Setup (per MQL, new visitor, click or demo; in the brief). When Setup says "Let research decide", the strategist proposes it from this run's research and says why (the inputs file then says "research decides"); a value carried over from an earlier run is never the ceiling. It is not derived from deal value. A ceiling from the inputs file is an assumption until the company confirms it, and is reported as one.
-2. A channel whose expected cost per MQL (P50) is above the top of the target range is not recommended. Within the range it passes; below the low end, say so as a strength.
+2. A plan passes the ceiling when `cl-simulate` gives it at least a 70% chance of staying under it (V78). A channel whose expected cost per MQL (P50) is above the target is not recommended; the balance (V79) moves budget to the channels that reach it, each within its researched capacity (V80). A ceiling the run sets is the balanced plan's 70% level, rounded up (V81).
 3. For stop rules during the campaign, convert it to a cost per lead: implied max cost per lead = target cost per MQL × lead-to-MQL rate (rate from research, marked as an assumption).
 4. Compare with the typical cost per MQL by channel in the inputs file to see whether the target is realistic for the channel.
 5. **Optional pipeline view**, only with confirmed deal values from the company: customer value = deal value × gross margin; allowable cost per customer = customer value ÷ 3 (LTV:CAC 3:1); then back through win rate and the funnel rates. Show it as an extra check next to the target, never instead of it.

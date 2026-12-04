@@ -27,6 +27,8 @@ You have at most 10 turns, so the run stays near its time target: read, decide, 
 2. **If the plan follows the evidence,** say so in one line (`follows_line`), with `verdict: "follows"`, and add **no** options. Never invent a challenge to have one.
 3. **Otherwise, propose 1 or 2 bolder options.** Each changes at least one of channels, offer or hook, and is built only from this run's findings: its channels with their budget split, offer, hook, its cost per result from the research (low, high, unit, currency, the finding IDs), why it is bolder than the plan, and its main risk (e.g. a platform learning budget, an unsourced price). Within the Setup budget, the region and the excluded channels. Two options only when they differ in kind (e.g. channels vs offer), not in degree.
 
+4. **A balance input per option (rules.md, V79).** For each bolder option, write `<run>/raw/06a-challenge-balance-<n>.json` (`<n>` = 1 or 2): a copy of `<run>/raw/06-strategy-balance-input.json` with the option's channels as the paid parts (each with its budget and the assumption ranges from the research, with finding IDs), the same `ceiling`, locks, must-use channels and duration limits, and `capacity` for its channels from `04-market.json`. You run no command: the coordinator balances each option before checkpoint 2, so every option comes with a plan that reaches 70% or says why it can't.
+
 ## Outputs
 
 `<run>/06a-challenge.md`: Summary (the verdict in one line), Where the plan contradicts its research (table: choice, plan, finding, ID), Bolder options (table: plan and each option side by side: channels, offer, hook, cost per result, why bolder, risk), Sources.
@@ -40,7 +42,7 @@ You have at most 10 turns, so the run stays near its time target: read, decide, 
  "options": [{"id": "bolder-1", "name": "short name", "changes": ["channels", "offer", "hook"],
               "channels": [{"channel": "TLDR AI", "budget": 11000}], "offer": "...", "hook": "...",
               "cost_per_result": {"low": 0, "high": 0, "unit": "per sign-up", "currency": "EUR", "based_on": ["04-F12"]},
-              "why_bolder": "...", "risk": "..."}]}
+              "why_bolder": "...", "risk": "...", "balance_input": "raw/06a-challenge-balance-1.json"}]}
 ```
 
 `cl-check-step` checks it: `follows` has its line and no options; `contradicts` has 1-2 contradictions with finding IDs and 1-2 options, each with what it changes and a sourced cost per result.

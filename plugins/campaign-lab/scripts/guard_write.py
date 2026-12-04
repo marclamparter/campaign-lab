@@ -58,6 +58,7 @@ SIMULATE = "cl-simulate "  # bin/: scripts/simulate.py
 ALLOWED_COMMANDS = {
     "content-analyst": [TEARDOWN],
     "ads-analyst": [TEARDOWN],
+    "strategist": [SIMULATE],  # V79: balances its plan before checkpoint 2 (--balance, --out raw/06-strategy-*)
     "simulator": [SIMULATE],
     "media-planner": [SIMULATE],  # V37: simulated ranges for its options before checkpoint 4 (--out raw/08-media-plan-*)
     "monitor": [SIMULATE],

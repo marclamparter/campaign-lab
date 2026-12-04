@@ -6,33 +6,22 @@ For a new session picking this up. Read `CLAUDE.md` and `plugins/campaign-lab/re
 
 - **v1.1.8** is on main and tagged `campaign-lab--v1.1.8`. The Claude artifact "Campaign Lab v7" holds the same build (`docs/artifact.json`).
 
-## Approved, not built
+## Built on branch `plan-balancing` (1.2.0-dev.1), not released
 
-1. **The 70% rule.** `docs/research/key-metric-targets.md`, approved 2026-12-03 with one threshold and no bands. The owner said yes to all ten suggested answers except question 9, which reads:
-   - the shipped examples are not re-run;
-   - they show the new label from their stored data, e.g. Perplexity "Won't be hit at €1,333 (52%). 70% target: €1,992";
-   - no example shows a silent 52%.
+The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/research/plan-balancing.md`, with the owner's two conditions: volume caps inside the balance, a source per rule) are built together. Not merged to main, not pushed, not released: **no release until the owner says yes.**
 
-   The simulator outputs the 70% level as a field, with no wrapper.
-2. **Plan balancing.** `docs/research/plan-balancing.md`, approved as a design 2026-12-04 with two conditions: channel shares are capped by real volume inside the balance, and every balancing rule cites its source. The five open questions were answered with the suggested answers. Balancing replaces most of the "won't be hit" labels in item 1: a plan is balanced to reach 70% before checkpoint 2.
+- `scripts/simulate.py`: `target_at_70` in every `ceiling_check`; `cl-simulate <input> --balance` (locks, capacity per channel, must-use, duration limits, the biggest unknown; picks the plan with the most results at 70% or more; derived targets rounded up; when locks rule 70% out, the smallest change per lock and at most three choices).
+- Rules V78–V83 in `reference/rules.md`, each with its source; playbook §1 and §6; the strategist (runs the balance; hook allows `cl-simulate`), challenger (a balance input per bolder option, balanced by the coordinator), media planner (rebalance at step 8), simulator, market researcher (`capacity` per channel), the run skill (Setup "must use" question and locks, checkpoint 2 and 4 wording, `target_kept`), `questions.json`, the campaign-simulation skill.
+- `cl-check-step` fails a new run's strategy (1.2.0-dev.1 on) without `data.balance`, or under 70% without `blocked`.
+- Dashboard: the card's Confidence says "Won't be hit … 70% target: …" only for the owner's target (Setup or kept); a run-set target under 70% (old runs) shows its chance and 70% target, no label; the lab tables lost their "Passes at P50" columns.
+- The shipped examples are not re-run: their stored `raw/08-sim-output.json` gained `target_at_70` only (stored inputs re-run with their own runs and seed; every stored chance reproduced exactly).
+- Tests: `tests/test_balance.py` (the script on all three examples) and `tests/test_fresh_balance.py` (a fresh Quick run with a €900 target: balance, checkpoint 2 choices, keep vs take, the page).
 
-## Next, in this order
+## Next
 
-1. **Review the whole run first (slimming).**
-   - Where the time goes.
-   - Make the copy and verifier steps lighter.
-   - Start from `docs/run-time-analysis.md`: the Perplexity run used 91 minutes and 37 agent passes, against 13 for a clean run.
-   - A proposal only; changes are applied after the owner's yes (rules.md, Self-learning).
-2. **Then build everything together**: the slimming, item 1 and item 2. What the build includes:
-   - `cl-simulate --balance`: the grid search, with a capacity per channel and its source, and the 70% level as a field (`target_at_70`).
-   - The strategist (step 6), the challenger and the media planner (step 8) call it. A derived target is the plan's 70% level, rounded up.
-   - The checkpoint 2 wording and the final card's Confidence line, as in the mockup described in `plan-balancing.md`, method 5.
-   - Setup gets an optional "must use" channel answer on the budget screen.
-   - Labels for the shipped examples, from their stored data (question 9 above).
-   - Rules in the agent and skill files, each with its source.
-   - A fresh Quick run end to end with a target that's too tight, kept as a permanent test, like `tests/test_fresh_run.py`.
-   - A short before/after for the owner.
-3. **No release until the owner says yes.**
+1. The owner reviews the build (the final-card mockup for all three examples) and says yes or not.
+2. The parallel run review (slimming) is research only; its file is `docs/research/run-review.md`, written by that session. It currently names a former company that the privacy test (`tests/test_v1_fixes.py`, A3) blocks: fix it there before anything is committed with it.
+3. On a yes: release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
 
 ## Standing rules to keep in mind
 
@@ -44,6 +33,6 @@ For a new session picking this up. Read `CLAUDE.md` and `plugins/campaign-lab/re
 ## Not in the repo
 
 - The research probe scripts behind the numbers in `plan-balancing.md`: they wrapped `simulate.ceiling_check` and are described in its method notes.
-- The checkpoint mockups (Perplexity checkpoints 2 and 4, and the balanced checkpoint 2 for all three examples): they were shown to the owner as images.
+- The mockups (checkpoints, the balanced checkpoint 2, the final card for all three examples): shown to the owner as images.
 
 To reproduce any number, rerun `scripts/simulate.py` on the example's `raw/08-sim-input.json` with the changed levers.

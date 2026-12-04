@@ -34,7 +34,7 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md` (Simulation rules), `${CLAUDE_P
    - Growth: impressions → clicks → leads → MQL; cost per lead and **cost per MQL** (the main metric).
    - Optional pipeline view (only with confirmed deal values): SQL, opportunities, **pipeline value** (not revenue), ROI on pipeline. Keep it in its own section, after the main result.
    - Awareness: reach, frequency, new visitors, and the stated path to revenue.
-4. **Ceiling check:** compare P50 cost per MQL with the target cost per MQL (from the media plan and inputs file). If P50 fails, say so. **Media plan check:** use the media planner's `data.assumptions` unchanged; where your P50 cost per MQL or MQLs differ from the media plan's expected value by more than 25%, flag it in `gap_vs_media_plan` (`[{"option": "...", "media_plan": 0, "simulated": 0, "why": "..."}]`) and in the report.
+4. **Ceiling check (rules.md, V78):** the chance of staying under the target (`prob_under_ceiling`) and the 70% level (`target_at_70`), both from the script's `ceiling_check`. A plan passes at a 70% chance or more; P50 under the target alone is not a pass. A target the owner kept below 70% at checkpoint 2 is reported once, as the owner's choice, with its chance and 70% level; no other pass or fail label (V83). **Media plan check:** use the media planner's `data.assumptions` unchanged; where your P50 cost per MQL or MQLs differ from the media plan's expected value by more than 25%, flag it in `gap_vs_media_plan` (`[{"option": "...", "media_plan": 0, "simulated": 0, "why": "..."}]`) and in the report.
 4a. **Break-even (assumption):** from the script's `deal_breakeven` per option: how many closed deals pay back the campaign cost and the deal value at which one deal pays it back, labelled with its status. If a value is missing, show the formula and `MISSING`. Gross profit, not revenue and not ROI; it never changes the ceiling check.
 5. **Sensitivity:** which 3 assumptions move the result most (from the script output).
 6. **A/B sample size:** with the simulated volume, can the test variable be called within the campaign? Use `ab-testing` (sample-size guide). If not, say so.
@@ -71,6 +71,7 @@ The brief names the mode; set `"mode"` at the top of the input file and give eac
    "budget": 0, "days": 0, "can_stop": false,
    "results": {"leads": {"p10": 0, "p50": 0, "p90": 0}, "cpl": {}, "mql": {}, "cost_per_mql": {}, "reach": {}, "spend": {}},
    "prob_under_ceiling": 0.0,
+   "target_at_70": 0,
    "passes_ceiling_p50": true,
    "variants": [],
    "pipeline_view": null,

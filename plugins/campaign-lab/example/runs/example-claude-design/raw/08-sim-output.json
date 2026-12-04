@@ -273,13 +273,15 @@
        "ceiling": 450,
        "p50": 355,
        "passes_p50": true,
-       "prob_under_ceiling": 0.6336
+       "prob_under_ceiling": 0.6336,
+       "target_at_70": 519
       },
       "cpl": {
        "ceiling": 270,
        "p50": 167,
        "passes_p50": true,
-       "prob_under_ceiling": 0.7832
+       "prob_under_ceiling": 0.7832,
+       "target_at_70": 229
       }
      },
      "stop_rules": [
@@ -1102,13 +1104,15 @@
        "ceiling": 450,
        "p50": null,
        "passes_p50": false,
-       "prob_under_ceiling": 0.0002
+       "prob_under_ceiling": 0.0002,
+       "target_at_70": null
       },
       "cpl": {
        "ceiling": 270,
        "p50": 4404,
        "passes_p50": false,
-       "prob_under_ceiling": 0.001
+       "prob_under_ceiling": 0.001,
+       "target_at_70": null
       }
      },
      "downside": {
@@ -1152,13 +1156,15 @@
         "ceiling": 450,
         "p50": null,
         "passes_p50": false,
-        "prob_under_ceiling": 0.0002
+        "prob_under_ceiling": 0.0002,
+        "target_at_70": null
        },
        "cpl": {
         "ceiling": 270,
         "p50": 4404,
         "passes_p50": false,
-        "prob_under_ceiling": 0.001
+        "prob_under_ceiling": 0.001,
+        "target_at_70": null
        }
       }
      },
@@ -1408,13 +1414,15 @@
      "ceiling": 450,
      "p50": 529,
      "passes_p50": false,
-     "prob_under_ceiling": 0.3996
+     "prob_under_ceiling": 0.3996,
+     "target_at_70": 761
     },
     "cpl": {
      "ceiling": 270,
      "p50": 250,
      "passes_p50": true,
-     "prob_under_ceiling": 0.5494
+     "prob_under_ceiling": 0.5494,
+     "target_at_70": 359
     }
    },
    "downside": {
@@ -1469,13 +1477,15 @@
       "ceiling": 450,
       "p50": 529,
       "passes_p50": false,
-      "prob_under_ceiling": 0.3996
+      "prob_under_ceiling": 0.3996,
+      "target_at_70": 761
      },
      "cpl": {
       "ceiling": 270,
       "p50": 250,
       "passes_p50": true,
-      "prob_under_ceiling": 0.5494
+      "prob_under_ceiling": 0.5494,
+      "target_at_70": 359
      }
     }
    },
@@ -1771,13 +1781,15 @@
        "ceiling": 450,
        "p50": 352,
        "passes_p50": true,
-       "prob_under_ceiling": 0.6504
+       "prob_under_ceiling": 0.6504,
+       "target_at_70": 500
       },
       "cpl": {
        "ceiling": 270,
        "p50": 153,
        "passes_p50": true,
-       "prob_under_ceiling": 0.8444
+       "prob_under_ceiling": 0.8444,
+       "target_at_70": 204
       }
      },
      "stop_rules": [
@@ -2551,13 +2563,15 @@
        "ceiling": 450,
        "p50": null,
        "passes_p50": false,
-       "prob_under_ceiling": 0.0006
+       "prob_under_ceiling": 0.0006,
+       "target_at_70": null
       },
       "cpl": {
        "ceiling": 270,
        "p50": 4361,
        "passes_p50": false,
-       "prob_under_ceiling": 0.0024
+       "prob_under_ceiling": 0.0024,
+       "target_at_70": 6104
       }
      },
      "downside": {
@@ -2601,13 +2615,15 @@
         "ceiling": 450,
         "p50": null,
         "passes_p50": false,
-        "prob_under_ceiling": 0.0006
+        "prob_under_ceiling": 0.0006,
+        "target_at_70": null
        },
        "cpl": {
         "ceiling": 270,
         "p50": 4361,
         "passes_p50": false,
-        "prob_under_ceiling": 0.0024
+        "prob_under_ceiling": 0.0024,
+        "target_at_70": 6104
        }
       }
      },
@@ -2857,13 +2873,15 @@
      "ceiling": 450,
      "p50": 459,
      "passes_p50": false,
-     "prob_under_ceiling": 0.4862
+     "prob_under_ceiling": 0.4862,
+     "target_at_70": 645
     },
     "cpl": {
      "ceiling": 270,
      "p50": 202,
      "passes_p50": true,
-     "prob_under_ceiling": 0.679
+     "prob_under_ceiling": 0.679,
+     "target_at_70": 282
     }
    },
    "downside": {
@@ -2918,13 +2936,15 @@
       "ceiling": 450,
       "p50": 459,
       "passes_p50": false,
-      "prob_under_ceiling": 0.4862
+      "prob_under_ceiling": 0.4862,
+      "target_at_70": 645
      },
      "cpl": {
       "ceiling": 270,
       "p50": 202,
       "passes_p50": true,
-      "prob_under_ceiling": 0.679
+      "prob_under_ceiling": 0.679,
+      "target_at_70": 282
      }
     }
    },
@@ -3212,13 +3232,15 @@
        "ceiling": 450,
        "p50": 346,
        "passes_p50": true,
-       "prob_under_ceiling": 0.6508
+       "prob_under_ceiling": 0.6508,
+       "target_at_70": 489
       },
       "cpl": {
        "ceiling": 270,
        "p50": 152,
        "passes_p50": true,
-       "prob_under_ceiling": 0.8376
+       "prob_under_ceiling": 0.8376,
+       "target_at_70": 205
       }
      },
      "stop_rules": [
@@ -4290,13 +4312,15 @@
        "ceiling": 450,
        "p50": 13340,
        "passes_p50": false,
-       "prob_under_ceiling": 0.0
+       "prob_under_ceiling": 0.0,
+       "target_at_70": 26873
       },
       "cpl": {
        "ceiling": 270,
        "p50": 5048,
        "passes_p50": false,
-       "prob_under_ceiling": 0.0
+       "prob_under_ceiling": 0.0,
+       "target_at_70": 8167
       }
      },
      "downside": {
@@ -4340,13 +4364,15 @@
         "ceiling": 450,
         "p50": 23227,
         "passes_p50": false,
-        "prob_under_ceiling": 0.0
+        "prob_under_ceiling": 0.0,
+        "target_at_70": 30043
        },
        "cpl": {
         "ceiling": 270,
         "p50": 7151,
         "passes_p50": false,
-        "prob_under_ceiling": 0.0
+        "prob_under_ceiling": 0.0,
+        "target_at_70": 12594
        }
       }
      },
@@ -4884,13 +4910,15 @@
      "ceiling": 450,
      "p50": 772,
      "passes_p50": false,
-     "prob_under_ceiling": 0.168
+     "prob_under_ceiling": 0.168,
+     "target_at_70": 1101
     },
     "cpl": {
      "ceiling": 270,
      "p50": 340,
      "passes_p50": false,
-     "prob_under_ceiling": 0.3382
+     "prob_under_ceiling": 0.3382,
+     "target_at_70": 488
     }
    },
    "downside": {
@@ -4944,13 +4972,15 @@
       "ceiling": 450,
       "p50": 779,
       "passes_p50": false,
-      "prob_under_ceiling": 0.1644
+      "prob_under_ceiling": 0.1644,
+      "target_at_70": 1111
      },
      "cpl": {
       "ceiling": 270,
       "p50": 345,
       "passes_p50": false,
-      "prob_under_ceiling": 0.3322
+      "prob_under_ceiling": 0.3322,
+      "target_at_70": 498
      }
     }
    },

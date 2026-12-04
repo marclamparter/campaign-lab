@@ -1,8 +1,8 @@
 ---
 name: campaign-simulation
-description: How the Campaign Lab simulator (step 8) and monitor (step 9) build the input file for cl-simulate, run it, and read its output - P10/P50/P90 per option, cost per MQL as the main growth metric, ceiling check, sensitivity, trigger points, and the day-by-day mode with A/B calls, fatigue and stop rules. Preloaded by the simulator and monitor agents.
+description: How Campaign Lab agents build the input for cl-simulate, run it and read its output - P10/P50/P90 per option, cost per MQL as the main growth metric, the 70% ceiling check, the plan balance, sensitivity, trigger points, and the day-by-day mode with A/B calls, fatigue and stop rules. Preloaded by the strategist, simulator and monitor agents.
 metadata:
-  version: 1.2
+  version: 1.3
   written: 2026-11-21
   script: cl-simulate v1.3
 ---
@@ -137,6 +137,41 @@ cl-simulate <run>/raw/08-sim-input.json --out <run>/raw/09-daily-<option-id>.jso
 
 `<N>` follows the effort level, from the brief: quick run 2,000, full run 5,000 (`${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`). Simulator and monitor use the same `<N>` and the default seed 42 (same input → same result), so they match. Without `--runs` the script uses 2,000; below 1,000 it refuses. Record the count from the output file (`meta.runs`) as `runs` in `08-simulation.json`. An input error prints `simulate.py: input error: …` and exits 2: fix the input, don't work around it. Stdout shows a short comparison table and any warnings; the full result is in the `--out` file.
 
+Balance (strategist at step 6, media planner at step 8; rules.md V79–V83):
+
+```
+cl-simulate <run>/raw/06-strategy-balance-input.json --balance --out <run>/raw/06-strategy-balance.json --runs <N>
+```
+
+The input is the plan as one option, its target as `ceiling.<metric>`, plus a `balance` block:
+
+```json
+"balance": {
+  "option": "plan",
+  "metric": "cost_per_mql",
+  "locks": {"budget": true, "target": false, "days": false},
+  "capacity": {"google": {"spend": 4500, "days": 56, "source": "04-F7 keyword volume x CTR x CPC"}},
+  "must_use": ["linkedin"],
+  "days": {"min": 42, "max": 84, "source": "setup.holidays, 04-F3 season"},
+  "unknown": {"part": "tldr-ai", "assumption": "price_per_placement", "how": "ask for the rate card"}
+}
+```
+
+`locks`: `budget` true is a cap (spend less, never more), `"fixed"` an exact amount; `target` and `days` true when Setup gave a number. `capacity` per paid part id (the part's `id` in a mix, or the option's id): the most it can spend over `days`; a part without one stays at or under its planned share (V80). `must_use`: parts never dropped. `unknown`: one `{low, high}` assumption of a part, swept for the value that reaches 70%.
+
+The script tries channel shares in 5-point steps, duration ×0.75–1.5 (within `days`), budget ×0.5–1.0, each within capacity, at `<N>` runs, and writes:
+
+| Key | What it holds |
+|---|---|
+| `start` | the plan as given: `budget`, `days`, `parts` (part, share, budget, capacity, capacity_source), `chance`, `target_at_70`, `p50`, `volume` |
+| `pick` | the balanced plan, same fields; the plan with the most results at P50 among those at 70% or more |
+| `target_set` | the run's target when the target is not locked: the pick's 70% level rounded up (V81); `null` when locked |
+| `reaches` | the pick reaches 70% at its target |
+| `changes` | each lever moved: `{"lever": "share|days|budget|target", "part", "from", "to", "capacity", "source"}` |
+| `blocked` | `null`, or when the locks rule out 70%: `best_chance` (and its budget and days), `loosen` per lock (`{"lock", "value", "chance"}` or `"value": null` with a `note`), `unknown` (`value` and `direction`: the quote or rate that reaches 70%) |
+| `alternatives` | at most one: the plan at its planned duration (`kind: "keep_days"`), when the pick changed the duration |
+| `choices` | at most three, the recommended first: `approve`, `keep_days`; or when blocked `test_unknown`, `target`, `budget`, `days`, and `keep` last |
+
 ## 3. Read the summary output (simulator)
 
 | Key | What it holds | Where it goes in `08-simulation.md` |
@@ -145,7 +180,7 @@ cl-simulate <run>/raw/08-sim-input.json --out <run>/raw/09-daily-<option-id>.jso
 | `options[].main_metric` | `cost_per_mql` for growth, `new_visitors` for awareness | Summary |
 | `options[].results` | spend, impressions, clicks, ctr, cpc, leads, cpl, mql, `cost_per_mql`; awareness: reach, frequency, new_visitors | Funnel per option |
 | `options[].pipeline_view` | `null`, or (only with all pipeline keys) sql, opportunities, deals_eventually, cost_per_sql, `pipeline_value`, `weighted_pipeline`, `roi_pipeline`; `pipeline_comparison` at the top level | Pipeline view (optional) |
-| `options[].ceiling_check` | P50 vs ceiling, `passes_p50`, `prob_under_ceiling` | Ceiling check |
+| `options[].ceiling_check` | Per metric with a target: `prob_under_ceiling` (the chance; a plan passes at 0.70 or more, rules.md V78), `target_at_70` (the level the metric stays under in 70% of runs), P50 and `passes_p50` (kept for old readers, never the pass test) | Ceiling check |
 | `options[].deal_breakeven` | `status` (`assumption`, `confirmed` or `missing`), `missing_inputs`, `formula`, `cost_basis` (`spend` or `total_cost`), `campaign_cost` P50/P90, `deal_value`, `gross_margin`, `gross_profit_per_deal`, `deals_exact`, `deals_to_break_even` and `deal_value_for_one_deal` as `{low, high}` (low = P50 cost with the high deal value and margin; high = P90 cost with the low ones), or `"MISSING"` | Break-even (assumption) |
 | `options[].sensitivity.ranked` | Assumptions ranked by rank correlation with cost per MQL (awareness: new visitors); `swing_p50` = change between the low and high decile; `p50_at_low` / `p50_at_high` = P50 of the metric in the low and high decile | Sensitivity (top 3) |
 | `options[].ab` | `needed_per_variant`, `trials_per_variant`, `share_sample_reached`, `callable` | A/B sample size |

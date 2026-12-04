@@ -513,7 +513,6 @@ function runData(id) {
         ["Cost per MQL P10 / P50 / P90", el("span", null, [val(r, "cost_per_mql_p10", mk), " / ",
                                                            val(r, "cost_per_mql_p50", mk), " / ", val(r, "cost_per_mql_p90", mk)])],
         ["Target cost per MQL", el("span", null, [val(r, "target_low", mk), "–", val(r, "target_high", mk), " (", val(r, "target_status"), ")"])],
-        ["Passes ceiling at P50", val(r, "passes_ceiling")],
         ["Share of runs under ceiling", val(r, "prob_under_ceiling", mk)],
         ["Conditions", r.conditions ? list(r.conditions) : val(r, "conditions")],
         ["Fallback", val(r, "fallback")],
@@ -764,8 +763,7 @@ function runData(id) {
       { label: "Days", field: "days", num: true }, { label: "Can stop", field: "can_stop" }]
       .concat(triple("spend", "Spend"), triple("leads", labMetric("leads")), triple("mql", labMetric("MQLs")),
               triple("cost_per_mql", labMetric("cost per MQL")),
-              [{ label: "Share under ceiling", field: "prob_under_ceiling", num: true },
-               { label: "Passes at P50", field: "passes_ceiling_p50" }]), D.sim_options);
+              [{ label: "Share under ceiling", field: "prob_under_ceiling", num: true }]), D.sim_options);
   });
 
   drawing("sim-sensitivity", ["sim_sensitivity"], function (D) {

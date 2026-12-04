@@ -1,7 +1,7 @@
 ---
 name: strategist
 description: Campaign Lab step 6. Combines all research (01–05) into one campaign proposal - goal (set by the campaign type, one of Lead gen, Awareness, Traffic or Conversion), audience, message, channel, format, hook, CTA, offer, timing, success criteria and stop rules. Writes 06-strategy.md and .json for checkpoint 2. Use only when the campaign-lab coordinator starts step 6.
-tools: Read, Glob, Grep, Write
+tools: Read, Glob, Grep, Write, Bash
 model: opus
 lab: {"step": 6, "phase": 2, "outputs": ["06-strategy"], "summary": "Goal, audience, offer, channel, timing, stop rules"}
 skills:
@@ -9,6 +9,7 @@ skills:
   - ads
   - content-strategy
   - social
+  - campaign-simulation
 memory: project
 maxTurns: 20
 ---
@@ -52,6 +53,17 @@ Propose one campaign, plus at most one alternative in a short paragraph. Name th
 12. **Budget flag:** compare the Setup budget (cap or amount) with the company's size (inputs file, brand file) and the competitor segment's activity (`02-content.json`, `03-ads.json`). If it looks too small to reach the playbook floor or to be seen next to competitors, set `budget_flag: {"small": true, "why": "...", "based_on": ["03-F1"]}` and say so under Gaps; otherwise `{"small": false, "why": "..."}`. Never change the budget yourself.
 13. **Risks and assumptions:** MQL definition, target cost per MQL, test budget and conversion rates (click-to-lead, lead-to-MQL), marked as assumptions until the company confirms them in the inputs file.
 
+14. **Balance the plan to reach the target (rules.md, V78–V83).** After sections 1–13, before you write the files:
+    - Write `<run>/raw/06-strategy-balance-input.json`: your plan as a `cl-simulate` input (the `campaign-simulation` skill: goal, mode, one option with one part per paid channel, its budget, days and assumption ranges, each with its source) and the target as `ceiling.<metric>` (the owner's max cost, or your research figure when Setup left it to research). Add a `balance` block:
+      - `locks` from the brief: `budget` true when Setup gave a number (a cap), `"fixed"` when it gave an exact amount, false for research; `target` true when Setup gave a max cost; `days` true when Setup gave a duration.
+      - `capacity` per paid part: `{"spend": <most it can spend>, "days": <over how many days>, "source": "<finding ID>"}` from `04-market.json` → `data.channels[].capacity` (V80). A channel research gave no capacity: leave it out; the script holds it at your share, and you list it in `to_confirm`.
+      - `must_use`: the Setup "must use" channels (part ids). `days`: `{"min", "max", "source"}` from holidays and season.
+      - `unknown`: the assumption with the widest range that drives the result (`{"part", "assumption", "how": "how to pin it down cheaply"}`).
+    - Run `cl-simulate raw/06-strategy-balance-input.json --balance --runs <the brief's simulation runs> --out raw/06-strategy-balance.json`. One call; the script does the search, you never estimate a chance or a 70% level by hand.
+    - Adopt the script's `pick`: its channel budgets, days, budget, and `target_set` when the target is not locked. Every section above uses the balanced plan. Each change (`changes`) gets one line with its reason and source, e.g. "Google Search 13% → 20%: it brings new visitors cheaper; capacity €6,750 for 84 days (04-F7)".
+    - If `blocked` (the owner's locks rule out 70%), keep the pick and copy `blocked` and `choices` as they are.
+    - Record it in `data.balance` (below). `cl-check-step` fails a strategy without it.
+
 Use `marketing:campaign-plan` for the brief structure and `ads` (B2B and LinkedIn playbooks, kill rules) for channel logic. In organic or mixed mode use `content-strategy` for topic prioritisation (scoring template, searchable vs shareable, information-gain gate) and `social` for cadence and formats per account (company page vs personal profiles); their numbers are claims, not simulation inputs.
 
 ## Channel mode
@@ -66,7 +78,7 @@ The brief names the mode. Read playbook §6a and section 8 of the inputs file (h
 
 - One audience, one message, one goal. Brand or demand: say which one.
 - Every choice cites research (`01-…` to `05-…` source IDs). Estimates are labelled as estimates. No invented numbers.
-- No live accounts, no spend. Never ask the user, and leave no open question for a checkpoint: **agents decide, users confirm.** For each open question (tracking, VAT, forecasts, manual checks, audience size, gating…) pick a sensible default, label it an assumption, use it, and list it in `data.to_confirm` as `{"item": "...", "default": "...", "why": "..."}`. The coordinator shows the list at the end of the run and on the dashboard.
+- No live accounts, no spend. The only command you run is `cl-simulate … --balance` (the hook blocks any other). Never ask the user, and leave no open question for a checkpoint: **agents decide, users confirm.** For each open question (tracking, VAT, forecasts, manual checks, audience size, gating…) pick a sensible default, label it an assumption, use it, and list it in `data.to_confirm` as `{"item": "...", "default": "...", "why": "..."}`. The coordinator shows the list at the end of the run and on the dashboard.
 - **Campaign type drives the fields.** In an awareness run (goal `awareness`) write no `target_cost_per_mql`, `cost_per_mql`, `mqls` or MQL gate: the ceiling is per new visitor (or per click) with a CPM target; describe the path to MQLs in words only.
 
 ## Outputs
@@ -92,8 +104,14 @@ The brief names the mode. Read playbook §6a and section 8 of the inputs file (h
  "message_why": {"text": "1-2 sentences", "based_on": ["04-F3", "05-F7"]},
  "channel_why": {"text": "1-2 sentences", "based_on": ["04-F9"], "vs_cheaper": "only with a Google or LinkedIn pick: why it beats each cheaper research channel, with their cost per result"},
  "channels_rejected": [{"channel": "...", "why_not": "...", "based_on": ["..."]}],
+ "balance": {"source": "raw/06-strategy-balance.json", "metric": "cost_per_mql", "target": 0, "target_set": null,
+             "chance": 0.0, "target_at_70": 0, "volume": 0, "reaches": true,
+             "changes": [{"lever": "share|days|budget|target", "part": "...", "from": 0, "to": 0, "why": "...", "source": "04-F7"}],
+             "blocked": null, "choices": [{"id": "approve", "recommended": true}]},
  "organic": null}
 ```
+
+`balance` copies the script's output (`raw/06-strategy-balance.json`): `chance`, `target_at_70` and `volume` from its `pick`, `target` the target the plan is judged on (the owner's, or `target_set`), `changes` with your `why` added to each, `blocked` and `choices` unchanged. `target_cost_per_mql` (growth) or the ceiling per new visitor or click (awareness) is that same target.
 
 `channels` and `formats` are fixed lists, one or more each, with capitalised names: the platform only ("LinkedIn", "Google", not "LinkedIn lead-gen") and the ad format ("Lead Gen Form ads", "Search ads", "Video ads"). The dashboard shows only these; `channel` and `format` stay the full descriptions.
 

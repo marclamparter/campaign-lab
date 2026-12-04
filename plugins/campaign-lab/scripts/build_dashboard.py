@@ -2061,6 +2061,25 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     f["ceiling_value"] = ceiling
     if ceiling is None:
         missing(f, "ceiling_value", "ceiling value not known")
+    # V78, V83: the chosen option's 70% level (cl-simulate's ceiling_check: a mixed run's paid part, as the chance),
+    # and whose target it is: a target the owner gave at Setup or kept at a checkpoint is said once, on the card.
+    metric = "cost_per_new_visitor" if f.get("goal") == "awareness" else "cost_per_mql"
+    raw_opt = next((o for o in (b.load_json(os.path.join("raw", "08-sim-output.json")) or {}).get("options") or []
+                    if o.get("id") == (chosen or {}).get("option")), {})
+    cc = ((((raw_opt.get("parts") or {}).get("paid") or raw_opt).get("ceiling_check") or {}).get(metric) or {})
+    f["target_at_70"] = cc.get("target_at_70")
+    if f["target_at_70"] is None:
+        absent(f, "target_at_70", "raw/08-sim-output.json gives no 70% level for the chosen option")
+    else:
+        derived(f, "target_at_70", "raw/08-sim-output.json options[%s] ceiling_check.%s.target_at_70" % (raw_opt.get("id"), metric))
+    kept = data("10-recommendation").get("target_kept")
+    owner = ((st.get("setup") or {}).get("budget") or {}).get("max_cost") or {}
+    f["target_kept"] = (kept.get("at") or "kept") if isinstance(kept, dict) else (
+        "set at Setup" if isinstance(owner.get("value"), (int, float)) else None)
+    if f["target_kept"] is None:
+        absent(f, "target_kept", "the target was set by the run (V81), not kept by the owner")
+    else:
+        derived(f, "target_kept", "10-recommendation.json data.target_kept, else state.json setup.budget.max_cost")
     f["range_max"] = max([o.get("cost_per_mql_p90") or 0 for o in mains] + [ceiling or 0,
                          rec.get("target_high") or 0]) or None
     derived(f, "range_max", "largest P90 cost per MQL of the simulated options: the axis end of the "

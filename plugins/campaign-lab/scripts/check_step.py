@@ -155,6 +155,29 @@ def new_run_problems(run, step, doc, st):
     return p
 
 
+BALANCE_FROM = (1, 2, 0, 1)  # V79: runs from 1.2.0-dev.1 on balance the plan before checkpoint 2
+
+
+def balance_problems(run, d):
+    """V79, V82: 06-strategy.json carries the balance from cl-simulate --balance; under 70% only when the owner's
+    locks rule it out (data.balance.blocked)."""
+    b = d.get("balance")
+    if not isinstance(b, dict) or not isinstance(b.get("chance"), (int, float)):
+        return ["FIX: 06-strategy.json needs data.balance from `cl-simulate <input> --balance --out "
+                "raw/06-strategy-balance.json`: chance, target, target_set, changes, choices, source (rules.md, V79)."]
+    p = []
+    src = str(b.get("source") or "")
+    if not src or not os.path.exists(os.path.join(run, src)):
+        p.append("FIX: 06-strategy.json data.balance.source must name the script's output in the run folder "
+                 "(raw/06-strategy-balance.json) (rules.md, V79).")
+    if b["chance"] < 0.70 and not b.get("blocked"):
+        p.append("FIX: 06-strategy.json plan reaches its target with %d%%: adopt the balance's pick, or record "
+                 "data.balance.blocked when the owner's locks rule 70%% out (rules.md, V79, V82)." % round(100 * b["chance"]))
+    if len(b.get("choices") or []) > 3:
+        p.append("FIX: 06-strategy.json data.balance.choices: at most 3 (rules.md, V83).")
+    return p
+
+
 PASSES_FROM = (1, 1, 0, 4)  # V41: runs from 1.1.0-dev.4 on record every agent pass with its time
 PASS_WHY = ("first", "rework", "checkpoint", "retry", "narrow", "rename")
 
@@ -333,6 +356,8 @@ def check(run, step, need_report=False):
             problems += challenge_problems(doc["data"])
         if version(st["plugin_version"]) >= CHECKS_FROM:
             problems += new_run_problems(run, step, doc, st)
+        if step == "06-strategy" and version(st["plugin_version"]) >= BALANCE_FROM:
+            problems += balance_problems(run, doc["data"])
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:

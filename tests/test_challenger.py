@@ -87,8 +87,10 @@ class Challenger(unittest.TestCase):
 
     def test_V47_checkpoint_2_shows_plan_and_options(self):
         q = json.loads(read(PLUGIN, "reference", "questions.json"))["challenge"]
-        self.assertEqual([o["label"] for o in q["options"]], ["Approve the plan", "Take bolder 1", "Take bolder 2"])
+        self.assertEqual([o["label"] for o in q["options"]],
+                         ["Approve the plan", "Take bolder 1", "Take bolder 2", "Keep {days} days"])
         skill = read(SKILL)
+        self.assertIn("**at most three options** (V83)", skill)  # the run asks three of the four at most
         self.assertIn("**Plan and challenge side by side (V47).**", skill)
         self.assertIn("`bolder-1`, `bolder-2`", skill)
         self.assertIn('"after": "06a-challenge"', skill)

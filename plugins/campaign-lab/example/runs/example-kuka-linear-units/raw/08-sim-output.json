@@ -235,7 +235,8 @@
        "ceiling": 12,
        "p50": 17.71,
        "passes_p50": false,
-       "prob_under_ceiling": 0.1818
+       "prob_under_ceiling": 0.1818,
+       "target_at_70": 22.35
       }
      },
      "stop_rules": [
@@ -583,7 +584,8 @@
        "ceiling": 12,
        "p50": 4.41,
        "passes_p50": true,
-       "prob_under_ceiling": 0.9398
+       "prob_under_ceiling": 0.9398,
+       "target_at_70": 6.18
       }
      },
      "stop_rules": [],
@@ -857,7 +859,8 @@
        "ceiling": 12,
        "p50": 17.61,
        "passes_p50": false,
-       "prob_under_ceiling": 0.1914
+       "prob_under_ceiling": 0.1914,
+       "target_at_70": 22.51
       }
      },
      "stop_rules": [],
@@ -1052,7 +1055,8 @@
      "ceiling": 12,
      "p50": 11.76,
      "passes_p50": true,
-     "prob_under_ceiling": 0.5244
+     "prob_under_ceiling": 0.5244,
+     "target_at_70": 14.01
     }
    },
    "stop_rules": [],
@@ -1475,7 +1479,8 @@
        "ceiling": 12,
        "p50": 18.66,
        "passes_p50": false,
-       "prob_under_ceiling": 0.1402
+       "prob_under_ceiling": 0.1402,
+       "target_at_70": 23.45
       }
      },
      "stop_rules": [],
@@ -1757,7 +1762,8 @@
        "ceiling": 12,
        "p50": 4.37,
        "passes_p50": true,
-       "prob_under_ceiling": 0.941
+       "prob_under_ceiling": 0.941,
+       "target_at_70": 6.12
       }
      },
      "stop_rules": [],
@@ -1970,7 +1976,8 @@
      "ceiling": 12,
      "p50": 11.74,
      "passes_p50": true,
-     "prob_under_ceiling": 0.5276
+     "prob_under_ceiling": 0.5276,
+     "target_at_70": 14.08
     }
    },
    "stop_rules": [],
@@ -2294,7 +2301,8 @@
        "ceiling": 12,
        "p50": 18.75,
        "passes_p50": false,
-       "prob_under_ceiling": 0.1322
+       "prob_under_ceiling": 0.1322,
+       "target_at_70": 23.42
       }
      },
      "stop_rules": [],
@@ -2576,7 +2584,8 @@
        "ceiling": 12,
        "p50": 4.37,
        "passes_p50": true,
-       "prob_under_ceiling": 0.939
+       "prob_under_ceiling": 0.939,
+       "target_at_70": 6.13
       }
      },
      "stop_rules": [],
@@ -2789,7 +2798,8 @@
      "ceiling": 12,
      "p50": 12.39,
      "passes_p50": false,
-     "prob_under_ceiling": 0.4664
+     "prob_under_ceiling": 0.4664,
+     "target_at_70": 15.04
     }
    },
    "stop_rules": [],
