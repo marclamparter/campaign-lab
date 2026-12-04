@@ -23,6 +23,15 @@ def tags():
     return sorted((t for t in out if re.fullmatch(r"campaign-lab--v\d+\.\d+\.\d+", t)), key=key)  # releases, not rc or dev
 
 
+DEV = re.compile(r"^\d+\.\d+\.\d+-dev(\.\d+)?$")
+
+
+def holds_check_applies(version):
+    """V63: the artifact holds the last release, so its digest can match only a release build. On a dev version
+    (x.y.z-dev.N) the check is skipped; on a release version it always runs, so a release can't skip a republish."""
+    return not DEV.match(version)
+
+
 class Artifact(unittest.TestCase):
     def test_V63_artifact_build_is_the_latest_release(self):
         rec = json.loads(read(REPO, "docs", "artifact.json"))
@@ -38,6 +47,9 @@ class Artifact(unittest.TestCase):
     def test_V63_artifact_holds_this_build(self):
         """The payload this commit builds is the one on the artifact (its digest): a push that changes the page or the
         examples' data without republishing fails here first (CLAUDE.md: every push republishes the artifact)."""
+        version = json.loads(read(PLUGIN, ".claude-plugin", "plugin.json"))["version"]
+        if not holds_check_applies(version):
+            self.skipTest("dev version %s: the artifact keeps the last release until the release republishes it (V63)" % version)
         rec = json.loads(read(REPO, "docs", "artifact.json"))
         sys.path.insert(0, os.path.join(REPO, "tools"))
         import publish_artifact
@@ -51,6 +63,14 @@ class Artifact(unittest.TestCase):
                 self.assertIsNone(m, "%s: %r" % (n, m and m.group(0)))
             self.assertEqual(publish_artifact.digest(os.path.join(d, "data")), rec["digest"],
                              "this build is not on the Claude artifact: republish it (tools/publish_artifact.py)")
+
+    def test_V63_holds_check_runs_at_release(self):
+        """The skip is only for dev versions: every release version runs the digest check."""
+        for v in ("1.2.0", "1.1.8", "2.0.0"):
+            self.assertTrue(holds_check_applies(v), v)
+        for v in ("1.2.0-dev.5", "1.2.0-dev", "1.1.0-dev.12"):
+            self.assertFalse(holds_check_applies(v), v)
+        self.assertTrue(holds_check_applies("1.2.0-rc.1"))  # anything not a dev version is checked
 
     def test_V63_release_steps_and_tool(self):
         claude = read(REPO, "CLAUDE.md")
