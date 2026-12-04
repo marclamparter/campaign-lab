@@ -80,7 +80,7 @@ Project (the working folder, set up by `/campaign-lab:run` on first use, or `/ca
 
 ### Setup (checkpoint 0)
 
-Before any research, five short screens, asked word for word from `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`: (1) run size (quick ~25 min, 2,000 simulation runs; full ~32 min, 5,000; always asked first, since the company is not known yet; a company's first run is full whatever was picked) and company; (2) campaign type (lead gen, awareness, traffic, conversion or custom), mode, duration and launch date; (3) product and region (based on research, international, or the user's own words); (4) key metrics, pre-filled from the campaign type and simulated only; (5) total budget and max cost per main result (and connections, once per company). Holidays of the region are checked after screen 3. Setup writes the product, region and budget answers into the inputs file and is recorded in `state.json` → `setup`; the strategist plans within it. It is not one of the three checkpoints. Nothing else is asked during a run (see v1 fixes, B7).
+Before any research, five short screens, asked word for word from `${CLAUDE_PLUGIN_ROOT}/reference/questions.json`: (1) run size (quick ~25 min, 2,000 simulation runs; full ~32 min, 5,000; both times estimated until a real quick run measures them; always asked first, since the company is not known yet; a company's first run is full whatever was picked) and company; (2) campaign type (lead gen, awareness, traffic, conversion or custom), mode, duration and launch date; (3) product and region (based on research, international, or the user's own words); (4) key metrics, pre-filled from the campaign type and simulated only; (5) total budget and max cost per main result (and connections, once per company). Holidays of the region are checked after screen 3. Setup writes the product, region and budget answers into the inputs file and is recorded in `state.json` → `setup`; the strategist plans within it. It is not one of the three checkpoints. Nothing else is asked during a run (see v1 fixes, B7).
 
 ### Phase 1 — Research (two waves, no questions asked)
 
@@ -251,8 +251,8 @@ Applied by the `/campaign-lab:run` coordinator.
     - **Boundaries:** what not to do, plus the caps for the chosen effort level.
 4. **Spend tokens where they matter.** Research agents get enough room to research properly. Save on format checks (plain code where possible), verification passes and weekly scans instead.
 5. **Time limits** (machine time only: agent and script run time, not time waiting at a checkpoint):
-    - **Quick run:** target about 25 minutes, one independent verifier pass (V87); anything still open goes to checkpoint 3. Only for companies already run once.
-    - **Full run:** target about 32 minutes, the same one pass. A company's first run is always full.
+    - **Quick run:** target about 25 minutes (estimated), one independent verifier pass (V87); anything still open goes to checkpoint 3. Only for companies already run once.
+    - **Full run:** target about 32 minutes (estimated), the same one pass. A company's first run is always full.
 
     The target is never a cut-off: no step stops before it has read its inputs, and quick caps only limit extra research. Elapsed time is kept in `state.json` → `elapsed` and shown at every checkpoint. See `${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`.
 

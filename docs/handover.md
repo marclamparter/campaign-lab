@@ -24,7 +24,7 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 3. **Before release, the owner's conditions:**
    - minutes per step, coordinator included, with a test: done (V92, `tests/test_lean.py`);
    - a Perplexity before/after with plan quality at least as good: done (same 52.45% on the same plan, all 3 options simulated, every simulation number sourced in code);
-   - **one real Quick run measured against the 25-minute estimate: not done yet.** It needs the owner at the checkpoints: start Claude Code with `--plugin-dir <repo>/plugins/campaign-lab` in a Campaign Lab project where the company already has a run, run a quick run, then `cl-check-step <run> timing`.
+   - **one real Quick run measured against the 25-minute estimate: not done yet.** It needs the owner at the checkpoints: start Claude Code with `--plugin-dir <repo>/plugins/campaign-lab` in a Campaign Lab project where the company already has a run, run a quick run, then `cl-check-step <run> timing`. The 25- and 32-minute times are marked "estimated" (Setup's run-size question, the README, `effort-levels.md`, `rules.md`, the Architecture's time line) until then; after the run, replace them with the measured time and drop "estimated" (the Architecture reads it from the `effort-levels.md` rows).
 4. **One release together: 1.2.0**, after the owner's yes. Release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
 
 ## Standing rules to keep in mind

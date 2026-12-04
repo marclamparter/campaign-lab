@@ -4,7 +4,7 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 
 ## When to use which
 
-- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for <company>: full run, about 32 minutes").
+- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for <company>: full run, about 32 minutes (estimated)").
 - **Full run:** also when the market has changed a lot (new competitor, launch, spikes flagged in recent watches), when the latest research is older than 30 days, or when the user asks.
 - **Quick run:** only for a company already run once, when a run or weekly watch less than 30 days old exists and no major change is flagged since. Reuses that research and fills only what is new or missing. With nothing to reuse, research gets the full caps even in a quick run.
 
@@ -42,7 +42,7 @@ Machine time is agent and script run time, not time spent waiting for the user a
 
 | Level | Machine time target | Verifier |
 |---|---|---|
-| Quick run | target 25 minutes (1,500 s) | one independent pass after the code check, no rounds (V87) |
-| Full run | target 32 minutes (1,920 s) | the same |
+| Quick run | target 25 minutes (1,500 s), estimated | one independent pass after the code check, no rounds (V87) |
+| Full run | target 32 minutes (1,920 s), estimated | the same |
 
-The targets come from the run review (`docs/research/run-review.md`, section 4): research, then strategy with its balance, then copy and the media plan side by side (V86), and the simulation and day-by-day files by code (V88). Earlier targets were 35 and 60 minutes; the measured quick Perplexity run took 51. Every step records its minutes, the coordinator's own work included (V92), so the next review reads them. It is a target, not a cut-off: past it, the coordinator says so at the next checkpoint, but no step is stopped before it has read its inputs.
+The targets come from the run review (`docs/research/run-review.md`, section 4): research, then strategy with its balance, then copy and the media plan side by side (V86), and the simulation and day-by-day files by code (V88). Earlier targets were 35 and 60 minutes; the measured quick Perplexity run took 51. **Both new times are estimates** until a real quick run measures them; then the times here, in Setup (`questions.json`), the README and `rules.md` are updated from the measured time and lose "estimated". Every step records its minutes, the coordinator's own work included (V92), so the next review reads them. It is a target, not a cut-off: past it, the coordinator says so at the next checkpoint, but no step is stopped before it has read its inputs.

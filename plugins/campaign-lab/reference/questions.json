@@ -2,7 +2,7 @@
  "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool, so no question says how to use it. A question with one option is asked in chat as its title, the option and the chat line.",
  "chat_line": "Reply Approve, or type your changes.",
  "setup": [
-  [{"chip": "Run size", "topic": "run size", "title": "Quick run (~25 min) or Full run (~32 min)?", "hint": "A company's first run is always full. Other takes another number of simulation runs.",
+  [{"chip": "Run size", "topic": "run size", "title": "Quick run (~25 min, estimated) or Full run (~32 min, estimated)?", "hint": "A company's first run is always full. Other takes another number of simulation runs.",
     "options": [{"label": "Quick run", "description": "{quick_runs} simulation runs"}, {"label": "Full run", "description": "{full_runs} simulation runs"}]},
    {"chip": "Company", "topic": "company", "title": "Company and website?", "hint": "Any other existing company: type its name in Other.",
     "options": [{"label": "New company", "description": "", "other": "Company name and website?"}, {"label": "{company_option}", "description": ""}]}],

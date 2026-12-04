@@ -74,8 +74,8 @@ Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: 
 
 | Run size | Machine time | Simulation runs | When |
 |---|---|---|---|
-| **Quick** | about 25 minutes | 2,000 | a company already run once, with research under 30 days old to reuse |
-| **Full** | about 32 minutes | 5,000 | a company's first run (always), or when the market has changed |
+| **Quick** | about 25 minutes (estimated) | 2,000 | a company already run once, with research under 30 days old to reuse |
+| **Full** | about 32 minutes (estimated) | 5,000 | a company's first run (always), or when the market has changed |
 
 Time counts machine time only, not time waiting for you. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
 
