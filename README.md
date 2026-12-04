@@ -4,7 +4,7 @@
 
 **Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the three examples (Claude Design, KUKA and Perplexity Search API), Architecture with the agent pop-ups, and a preview of the questions a run asks.
 
-**A B2B campaign simulator for Claude Code, as a plugin.** A team of AI agents researches a company's market, competitors and brand, proposes one small digital campaign, writes the copy and simulates running it thousands of times. **Nothing is published and no money is spent.** The result is a recommendation management can act on: which campaign, for whom, on which channel, with which offer, at what budget, and what it is expected to deliver: cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range.
+**A lean campaign simulator for Claude Code, as a plugin, for planning before budget is committed.** A team of AI agents researches how the market and competitors advertise and where the audience can be reached, then proposes a few options side by side, each with its channel mix, funnel, budget and forecast range, drafts mock-up copy (angle, keywords, one call to action) and simulates each option thousands of times. You choose at the checkpoints; the run ends with one recommendation for the chosen path. **Nothing is published and no money is spent.** The forecast is cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range: directional, not a guarantee, so refine and re-run. Quick runs take under 30 minutes, full runs under 60.
 
 ![The Campaign Lab dashboard for the Claude Design example: the Simulation steps rail, inputs, simulated key metrics, cost per MQL by option, the campaign day by day, the recommendation and the install/run bar](docs/dashboard.png)
 
@@ -16,7 +16,7 @@ It works for any company. The plugin holds the rules, agents and scripts; your c
 > 2. `/plugin install campaign-lab@campaign-lab`, then restart Claude Code
 > 3. `/campaign-lab:run` in a folder for your Campaign Lab project. The first time, it sets up the folder for you.
 >
-> Then answer the Setup screens. At each of the 3 checkpoints, **Approve**, or type your changes. The full install, with the marketing plugin and the terminal commands, is below.
+> Then answer the Setup screens. At each of the 3 checkpoints, **Approve**, pick **Change an earlier answer**, or type your changes. You can press **Esc** or ask a question at any time. The full install, with the marketing plugin and the terminal commands, is below.
 
 ## Install
 
@@ -32,7 +32,7 @@ claude plugin marketplace add marclamparter/campaign-lab
 claude plugin install campaign-lab@campaign-lab --scope user
 ```
 
-4. Install Anthropic's marketing plugin too: the agents preload five of its skills (`marketing:campaign-plan`, `marketing:brand-review`, `marketing:competitive-brief`, `marketing:seo-audit`, `marketing:draft-content`). Without it those skills are not loaded; Setup says so.
+4. Install Anthropic's marketing plugin too: the agents preload two of its skills (`marketing:brand-review`, `marketing:seo-audit`). Without it those skills are not loaded; Setup says so.
 
 ```bash
 claude plugin marketplace add anthropics/knowledge-work-plugins
@@ -67,23 +67,23 @@ Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: 
 
 ## A run
 
-1. **Setup (5 short screens):** run size and company (**New company** first; the example company is offered too); campaign type, mode (paid, organic or mixed), duration and launch date; product and region; key metrics (pre-filled for the campaign type: approve or change them); the budget for the first test. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
+1. **Setup (5 short screens):** run size and company (**New company** first; the example company is offered too); product (read from the company's site) and region; campaign type, mode (paid, organic or mixed), duration and launch date, and for lead gen what counts as a lead and an MQL; key metrics (pre-filled for the campaign type: approve or change them); currency ($ for the US, € elsewhere), the budget for the first test, the max cost per result and any channels the plan must keep. Every question after the first offers **Change an earlier answer**. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
-3. **Three checkpoints** (research, strategy, copy and budget). Each asks one thing: **Approve**, or type your changes (or "redo …" / "stop"). At checkpoint 3, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
-4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard: the **Simulation steps** rail on the left lists Setup, every step and the three checkpoints; click a step for its details.
+3. **Three checkpoints** (research, strategy, copy and budget). At checkpoints 2 and 3 you compare a few options side by side, each with its channel mix, funnel, budget and forecast range, and choose; or type your changes (or "redo …" / "stop"). Warnings come with one plain line: what they mean and what to answer. At checkpoint 3, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
+4. **Read the result:** the run's page in the dashboard (`/campaign-lab:dashboard`), with the recommendation for the chosen path, a directional forecast as a range: the **Simulation steps** rail on the left lists Setup, every step and the three checkpoints; click a step for its details.
 
 | Run size | Machine time | Simulation runs | When |
 |---|---|---|---|
-| **Quick** | about 25 minutes (estimated) | 2,000 | a company already run once, with research under 30 days old to reuse |
-| **Full** | about 32 minutes (estimated) | 5,000 | a company's first run (always), or when the market has changed |
+| **Quick** | under 30 minutes, about 25 (estimated) | 2,000 | a company already run once, with research under 30 days old to reuse |
+| **Full** | under 60 minutes, about 50 (estimated) | 5,000 | a company's first run (always), or when the market has changed |
 
-Time counts machine time only, not time waiting for you. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
+Time counts machine time only, stamped by code; time waiting for you never counts, and the dashboard shows the run's machine time. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
 
 ## How it works
 
 - `/campaign-lab:run` starts the **coordinator**, a skill that works like a project manager: it starts each agent with a four-part brief (goal, output, inputs, boundaries), keeps the run's `state.json` and runs the checkpoints.
-- Each agent **starts fresh** and hands over through files in the run folder: a readable report (`.md`) and a short JSON summary (`.json`). The plugin's write guard (a hook that reads which agent is calling) lets each agent write only its own files.
-- **The 10 agents:** competitor scout, content analyst, ads analyst, market researcher (with SEO research) and brand auditor (research); strategist (balances the plan to a 70% chance) and challenger (checks the plan's reasoning and proposes bolder options) (decisions); copywriter and verifier beside the media planner (copy and budget). The simulation and day-by-day files are written by code (`cl-simfiles`); the coordinator writes the final recommendation.
+- Each agent **starts fresh** and hands over through files in the run folder: a short JSON summary and an evidence file per step; the readable report is rendered from them, so nothing is written twice. The plugin's write guard (a hook that reads which agent is calling) lets each agent write only its own files.
+- **The 10 agents:** competitor scout, content analyst, ads analyst, market researcher (with SEO research) and brand auditor (research); strategist (balances the plan to a 70% chance) and challenger (checks the plan's reasoning and proposes bolder options) (decisions); copywriter (mock-up copy: angle, keywords, one call to action) and verifier beside the media planner (copy and budget). The simulation and day-by-day files are written by code (`cl-simfiles`); the coordinator writes the final recommendation.
 - **The simulation** (`cl-simulate`) is plain code: rates as Beta distributions, costs as log-normal, P10 / P50 / P90 over thousands of runs, with diminishing returns, ad fatigue and stop rules.
 - **Connections** ("add our HubSpot data", "send results to Slack", "exclude Meta") are saved in `companies/<company>/connections.md`. Claude connectors are the default; for an API key or webhook, Campaign Lab adds an empty line to `secrets.local.env` and **you** fill in the value (never in the chat). Check with `cl-connect status <company>`.
 
@@ -120,4 +120,4 @@ This repository is the plugin (`plugins/campaign-lab/`) and its marketplace (`.c
 
 ## Licence
 
-MIT for Campaign Lab's own code and text ([LICENSE](LICENSE)). Several skills in `plugins/campaign-lab/skills/` are adapted copies of [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit `5b2b400`, MIT licence, Corey Haines): `ab-testing`, `ad-creative`, `ads`, `competitor-profiling`, `content-strategy`, `copywriting`, `customer-research`, `reverse-engineer-marketing` and `social`. They keep their own licence file, [skills/LICENSE-marketingskills.txt](plugins/campaign-lab/skills/LICENSE-marketingskills.txt), and each keeps a source line and a "Campaign Lab adaptations" block at the top of its `SKILL.md`; the upstream text below it is unchanged. The Anthropic Marketing plugin is a separate plugin, not copied. See [SKILLS-MAP.md](plugins/campaign-lab/skills/SKILLS-MAP.md).
+MIT for Campaign Lab's own code and text ([LICENSE](LICENSE)). Several skills in `plugins/campaign-lab/skills/` are adapted copies of [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit `5b2b400`, MIT licence, Corey Haines): `ad-creative`, `competitor-profiling`, `copywriting`, `customer-research`, `reverse-engineer-marketing` and `social`. They keep their own licence file, [skills/LICENSE-marketingskills.txt](plugins/campaign-lab/skills/LICENSE-marketingskills.txt), and each keeps a source line and a "Campaign Lab adaptations" block at the top of its `SKILL.md`; the upstream text below it is unchanged. The Anthropic Marketing plugin is a separate plugin, not copied. See [SKILLS-MAP.md](plugins/campaign-lab/skills/SKILLS-MAP.md).

@@ -4,6 +4,9 @@
 Usage:
     python3 scripts/simulate.py <input.json> --out <output.json> [--runs N] [--seed S]
     python3 scripts/simulate.py <input.json> --out <output.json> --daily <option-id>
+    python3 scripts/simulate.py <input.json> --out <output.json> --balance
+    python3 scripts/simulate.py --summary <output.json>      (the short stdout summary again, no re-run)
+    python3 scripts/simulate.py --limits                     (the input limits as plain text)
 
 Summary mode (default) compares every option in the input: P10/P50/P90 for each
 metric, ceiling check, stop rules, A/B callability, sensitivity and trigger points.
@@ -51,7 +54,7 @@ and assumptions, e.g. LinkedIn + sponsored articles) runs each part with its own
 up per run: spend, impressions, clicks, leads and MQLs summed, rates and costs per result worked out
 again. Each part's own results are under "mix". No synergy between channels is modelled. Daily mode
 takes a part as "<option>/<part>".
-A mixed option's "paid" block may itself be a channel mix ("paid": {"mix": [...]}): two or more paid channels
+A mixed option's "paid" block may itself be a channel mix ("paid": {"mix": [...]}): one or more paid channels
 plus organic, reported per part and as one combined result (V39).
 Staged launch: a part may have "start_day" (calendar day of the mix it starts on, default 1) and a
 "gate" {"part": "<other part id>", "day": <calendar day>, "min_mql": n, "max_cost_per_mql": x}: the
@@ -241,7 +244,7 @@ def prepare_input(cfg):
                 if not isinstance(opt.get(part), dict):
                     raise InputError(f"{oid}: a mixed option needs a '{part}' block.")
                 opt[part]["id"] = f"{oid}/{part}"
-            if opt["paid"].get("mix"):  # V39: two or more paid channels plus organic, one combined result
+            if opt["paid"].get("mix"):  # V39: one or more paid channels plus organic, one combined result
                 prepare_mix(opt["paid"], opt["paid"]["id"], cfg, shared, goal, True)
                 opt["paid"]["_team"] = all(p.get("_team") for p in opt["paid"]["mix"])
             else:
@@ -1337,10 +1340,10 @@ def apply_gates(parts, sims):
 
 
 def prepare_mix(opt, oid, cfg, shared, goal, total_basis):
-    """A channel mix: two or more paid parts, each with its own budget, days, start day and optional gate."""
+    """A channel mix: one or more paid parts (one part = a single-channel option, V97), each with its own budget, days, start day and optional gate."""
     parts = opt["mix"]
-    if not isinstance(parts, list) or len(parts) < 2 or not all(isinstance(p, dict) for p in parts):
-        raise InputError(f"{oid}: 'mix' needs a list of at least two paid parts.")
+    if not isinstance(parts, list) or not parts or not all(isinstance(p, dict) for p in parts):
+        raise InputError(f"{oid}: 'mix' needs a list of paid parts (one part is a single-channel option).")
     for i, part in enumerate(parts):
         part["id"] = f"{oid}/{part.get('id') or i + 1}"
         part["kind"] = "paid"
@@ -1716,12 +1719,30 @@ def _within_capacity(shares, total, days, base_days, base_shares, capacity):
     researched capacity stays at or under the strategist's share (plan-balancing.md, condition 1)."""
     for k, sh in shares.items():
         cap = capacity.get(k)
-        if isinstance(cap, dict) and isinstance(cap.get("spend"), (int, float)):
+        if isinstance(cap, dict) and cap.get("spend") is not None:
             if total * sh > cap["spend"] * days / float(cap.get("days") or base_days) + 0.5:
                 return False
         elif sh > base_shares.get(k, 0) + 1e-6:
             return False
     return True
+
+
+DEFAULT_FLOOR = 15  # V98: results a channel needs before it can be judged
+
+
+def lever(v, name, end="low"):
+    """V97: a balance lever number may be a range {low, high}; the balance uses the cautious end."""
+    if isinstance(v, dict) and "low" in v and "high" in v:
+        try:
+            lo, hi = float(v["low"]), float(v["high"])
+        except (TypeError, ValueError):
+            raise InputError(f"{name}: low and high must be numbers.")
+        if lo > hi:
+            raise InputError(f"{name}: low ({lo}) is above high ({hi}).")
+        return lo if end == "low" else hi
+    if v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)):
+        return v
+    raise InputError(f"{name}: give a number or {{\"low\", \"high\"}}.")
 
 
 def balance_input(path):
@@ -1743,6 +1764,21 @@ def balance_input(path):
     for k in ("budget", "target", "days"):
         if k not in locks:
             raise InputError(f"balance.locks.{k} must be given (true when Setup gave a number).")
+    # V97: numbers or {low, high}: capacity spend and days.max at the low end, capacity days and days.min at the high
+    cap = {}
+    for k, c in (b.get("capacity") or {}).items():
+        if not isinstance(c, dict):
+            raise InputError(f"balance.capacity.{k}: give {{\"spend\", \"days\", \"source\"}}.")
+        c = dict(c, spend=lever(c.get("spend"), f"balance.capacity.{k}.spend"),
+                 days=lever(c.get("days"), f"balance.capacity.{k}.days", "high"))
+        if isinstance((b["capacity"][k]).get("spend"), dict):
+            c["_range"] = {e: float(b["capacity"][k]["spend"][e]) for e in ("low", "high")}
+        cap[k] = c
+    lim = b.get("days") or {}
+    floor = (raw.get("floor") or {}).get("min_conversions", (b.get("floor") or {}).get("min_conversions"))
+    b = dict(b, capacity=cap, days=dict(lim, min=lever(lim.get("min"), "balance.days.min", "high"),
+                                        max=lever(lim.get("max"), "balance.days.max")),
+             _floor=lever(floor, "floor.min_conversions", "high") if floor is not None else DEFAULT_FLOOR)
     return raw, opt, b, metric, float(target), locks
 
 
@@ -1768,10 +1804,11 @@ class Balancer:
         vol_key = "mql" if self.metric.endswith("mql") else "new_visitors" if "visitor" in self.metric else "clicks"
         vol = ((part.get("results") or {}).get(vol_key) or {}).get("p50")
         return {"chance": cc["prob_under_ceiling"], "target_at_70": cc["target_at_70"], "p50": cc["p50"],
-                "volume": vol, "volume_metric": vol_key}
+                "volume": vol, "volume_metric": vol_key,
+                "part_volumes": [((r.get("results") or {}).get(vol_key) or {}).get("p50") for r in part.get("mix") or [part]]}
 
 
-def _describe(opt, shares, day_f, budget_f, base_total, base_days, capacity):
+def _describe(opt, shares, day_f, budget_f, base_total, base_days, capacity, plan=None, floor=DEFAULT_FLOOR):
     parts = []
     _, ps = _paid_parts(opt)
     for i, p in enumerate(ps):
@@ -1780,10 +1817,18 @@ def _describe(opt, shares, day_f, budget_f, base_total, base_days, capacity):
             continue
         row = {"part": k, "channel": p.get("channel"), "share": rnd(shares[k]),
                "budget": round(base_total * budget_f * shares[k])}
+        if plan and k in (plan.get("part_volume") or {}):  # V98: what the channel buys at this share
+            v = plan["part_volume"][k]
+            row.update(results_p50=v, results_metric=plan["volume_metric"],
+                       under_floor=v is None or v < floor)
         cap = capacity.get(k)
         if isinstance(cap, dict) and cap.get("spend") is not None:
-            row["capacity"] = round(cap["spend"] * base_days * day_f / float(cap.get("days") or base_days))
+            scale = base_days * day_f / float(cap.get("days") or base_days)
+            row["capacity"] = round(cap["spend"] * scale)
             row["capacity_source"] = cap.get("source") or "MISSING"
+            if cap.get("_range"):  # V97: a researched range; the balance capped with its low end
+                row["capacity_range"] = {"low": round(cap["_range"]["low"] * scale),
+                                         "high": round(cap["_range"]["high"] * scale)}
         else:
             row["capacity"] = None
             row["capacity_source"] = "none researched: held at the plan's share"
@@ -1798,6 +1843,8 @@ def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
     capacity = b.get("capacity") or {}
     must_use = [str(x) for x in b.get("must_use") or []]
     base_shares, base_total, base_days = _plan_of(opt)
+    part_ids = [_part_id(p, i) for i, p in enumerate(_paid_parts(opt)[1])]
+    floor = b["_floor"]
     lim = b.get("days") or {}
     day_fs = [1.0] if locks["days"] or not base_days else [
         f for f in DAY_FACTORS if (lim.get("min") or 0) <= base_days * f <= (lim.get("max") or 1e9)] or [1.0]
@@ -1814,6 +1861,7 @@ def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
         key = (tuple(round(sh[k], 3) for k in sorted(sh)), df, bf, t)
         if key not in plans:
             r = bal.evaluate(_shape(opt, sh, df, bf), t)
+            r["part_volume"] = dict(zip([k for k in part_ids if sh.get(k, 0) > 1e-9], r.pop("part_volumes")))
             r.update(shares=sh, day_f=df, budget_f=bf, target=t,
                      dist=sum(abs(sh.get(k, 0) - base_shares[k]) for k in base_shares) + abs(df - 1) + abs(bf - 1))
             plans[key] = r
@@ -1833,7 +1881,7 @@ def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
         top = max(r["volume"] or 0 for r in rs)
         return sorted([r for r in rs if (r["volume"] or 0) >= top - max(0.02 * top, 1)], key=lambda r: r["dist"])[0]
     out = {"metric": metric, "bar": BAR, "target": target, "locks": locks, "must_use": must_use,
-           "start": dict(_describe(opt, base_shares, 1.0, 1.0, base_total, base_days, capacity),
+           "start": dict(_describe(opt, base_shares, 1.0, 1.0, base_total, base_days, capacity, start, floor),
                          **{k: start[k] for k in ("chance", "target_at_70", "p50", "volume", "volume_metric")}),
            "plans_tried": bal.n, "runs": runs, "seed": seed}
     if reach:
@@ -1845,7 +1893,8 @@ def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
     final_target = target
     if not locks["target"]:  # V81: the run's target is the chosen plan's 70% level, rounded up
         final_target, pick = target_reaching(ev, pick)
-    out["pick"] = dict(_describe(opt, pick["shares"], pick["day_f"], pick["budget_f"], base_total, base_days, capacity),
+    out["pick"] = dict(_describe(opt, pick["shares"], pick["day_f"], pick["budget_f"], base_total, base_days, capacity,
+                                 pick, floor),
                        **{k: pick[k] for k in ("chance", "target_at_70", "p50", "volume", "volume_metric")})
     out["target_set"] = final_target if not locks["target"] else None
     out["reaches"] = pick["chance"] >= BAR
@@ -1859,10 +1908,32 @@ def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
             t, alt = (target, alt) if locks["target"] else target_reaching(ev, alt)
             if alt["chance"] >= BAR:
                 out["alternatives"].append(dict(
-                    _describe(opt, alt["shares"], 1.0, alt["budget_f"], base_total, base_days, capacity),
+                    _describe(opt, alt["shares"], 1.0, alt["budget_f"], base_total, base_days, capacity, alt, floor),
                     kind="keep_days", target=t, **{k: alt[k] for k in ("chance", "target_at_70", "volume")}))
     out["choices"] = _choices(out)
+    out["floor"] = floor
+    out["flags"] = floor_flags(out, raw.get("currency", "EUR"))
     return out
+
+
+RESULT_WORDS = {"mql": "MQLs", "new_visitors": "new visitors", "clicks": "clicks"}
+
+
+def money(v, cur="EUR"):
+    return "%s%s" % ({"EUR": "€", "USD": "$", "GBP": "£"}.get(cur, cur + " "), "{:,}".format(int(round(v))))
+
+
+def floor_flags(out, cur):
+    """V98: a plain line for each channel of the pick and the alternatives that buys fewer results than the floor."""
+    lines = []
+    for name, plan in [("", out["pick"])] + [(f"{a.get('kind', 'alternative')} plan: ", a) for a in out["alternatives"]]:
+        for p in plan["parts"]:
+            if p.get("under_floor"):
+                n = "no" if p["results_p50"] is None else f"about {round(p['results_p50'])}"
+                lines.append(f"{name}{p['channel'] or p['part']}: {round(100 * p['share'])}% ({money(p['budget'], cur)}) "
+                             f"buys {n} {RESULT_WORDS.get(p['results_metric'], p['results_metric'])}; under the "
+                             f"{out['floor']:g} needed to judge it. Drop it or keep it as a probe.")
+    return lines
 
 
 def _changes(start, pick, target, final_target):
@@ -2047,8 +2118,8 @@ def fmt(p):
 
 def print_summary(result):
     m = result["meta"]
-    print(f"simulate.py v{m['version']} · {m['mode']} · goal {m['goal']} · {m['runs']} runs · seed {m['seed']}")
     if m["mode"] == "daily":
+        print(f"simulate.py v{m['version']} · {m['mode']} · goal {m['goal']} · {m['runs']} runs · seed {m['seed']}")
         o = result["option"]
         print(f"option {o['id']}: {o['days']} days")
         if "parts" in o:  # a channel mix: totals on the last day
@@ -2060,52 +2131,134 @@ def print_summary(result):
             print(f"  {name} path: {last['cum_leads']} leads, CPL {last['cum_cpl']}, {last['cum_mql']} MQL, "
                   f"cost per MQL {last['cum_cost_per_mql']}, A/B {path['ab_winner']}")
         return
-    ids = [o["id"] for o in result["options"]]
-    print("metric".ljust(20) + "".join(i[:28].ljust(30) for i in ids))
-    for row in result["comparison"]:
-        print(row["metric"].ljust(20) + "".join(fmt(row[i]).ljust(30) for i in ids))
-    if result.get("pipeline_comparison"):
-        print("optional pipeline view (not revenue):")
-        for row in result["pipeline_comparison"]:
-            print(row["metric"].ljust(20) + "".join(fmt(row[i]).ljust(30) for i in ids))
+    print("\n".join(summary_lines(result)))
+
+
+def p3(p):
+    """'P50 412 (P10 300 – P90 650)', or n/a."""
+    if not p or p.get("p50") is None:
+        return "n/a"
+    return f"P50 {p['p50']} (P10 {p['p10']} – P90 {p['p90']})"
+
+
+def _keys(goal, res):
+    """The main metric (a cost per result) and the result it counts."""
+    if goal == "growth":
+        return "cost_per_mql", "mql"
+    vol = next(k for k in ("new_visitors", "visits", "clicks") if k in res or k == "clicks")
+    return ("cost_per_new_visitor" if "cost_per_new_visitor" in res else vol), vol
+
+
+def _block_lines(b, goal, ceiling):
+    res = b.get("results") or {}
+    metric, vol = _keys(goal, res)
+    cc = (b.get("ceiling_check") or {}).get(metric) or {}
+    chance = "" if cc.get("prob_under_ceiling") is None else \
+        f" · chance under {ceiling.get(metric)}: {round(100 * cc['prob_under_ceiling'])}% · target_at_70 {cc['target_at_70']}"
+    spend = (res.get("spend") or res.get("total_cost") or {}).get("p50")
+    out = [f"  {metric}: {p3(res.get(metric))}{chance}",
+           f"  {vol}: {p3(res.get(vol))} · spend P50 {spend}"]
+    top = ((b.get("sensitivity") or {}).get("ranked") or [])[:3]
+    if top:
+        out.append("  top sensitivities: " + ", ".join(f"{t['assumption']} ({t['spearman']})" for t in top))
+    for m in b.get("mix") or []:
+        r = m.get("results") or {}
+        out.append(f"  channel {m['id'].rsplit('/', 1)[-1]}: {vol} P50 {(r.get(vol) or {}).get('p50')}, "
+                   f"{metric} P50 {(r.get(metric) or {}).get('p50')}")
+    return out
+
+
+def summary_lines(result):
+    """X5: the short stdout summary an agent reads instead of the raw output (also --summary <out.json>)."""
+    m, ceiling = result["meta"], result.get("ceiling") or {}
+    lines = [f"simulate.py v{m['version']} · summary · goal {m['goal']} · {m['runs']} runs · seed {m['seed']}"]
     for o in result["options"]:
-        db = o.get("deal_breakeven") or {}
-        if db.get("status") == "missing":
-            print(f"  break-even [{o['id']}]: MISSING {', '.join(db['missing_inputs'])}; "
-                  f"deals = {DEAL_FORMULA['deals_to_break_even']}")
-        elif db:
-            n, v = db["deals_to_break_even"], db["deal_value_for_one_deal"]
-            print(f"  break-even [{o['id']}] ({db['status']}): {n['low']}–{n['high']} deals; "
-                  f"one deal pays back from a deal value of {v['low']}–{v['high']}")
-    for o in result["options"]:
-        for w in o["warnings"]:
-            print(f"  warning [{o['id']}]: {w}")
+        paid = (o.get("parts") or {}).get("paid") if o.get("kind") == "mixed" else o
+        size = (f"budget {paid.get('budget')}, {paid.get('days')} days" if paid and paid.get("budget") is not None
+                else f"{(o.get('horizon') or {}).get('organic_months') or o.get('months')} months")
+        lines.append(f"[{o['id']}] {o.get('label') or o.get('channel') or ''} · {o.get('kind')} · {size}")
+        if o.get("kind") == "mixed":
+            lines.append("  paid part (the result):")
+        lines += _block_lines(paid or o, m["goal"], ceiling)
+        if o.get("kind") == "mixed":
+            metric, vol = _keys(m["goal"], o.get("results") or {})
+            cc = (o.get("ceiling_check") or {}).get(metric) or {}
+            lines.append(f"  combined paid + organic (organic forecast, {o['horizon']['organic_months']} months, not "
+                         f"confirmed): {metric} {p3(o['results'].get(metric))}, {vol} P50 "
+                         f"{(o['results'].get(vol) or {}).get('p50')}, chance {cc.get('prob_under_ceiling')}")
+    n = sum(len(o.get("warnings") or []) for o in result["options"])
+    if n:
+        lines.append(f"{n} warnings: options[].warnings in the output file")
+    return lines
+
+
+def balance_lines(r):
+    p = r["pick"]
+    out = [f"balance: {r['plans_tried']} plans, {r['runs']} runs each · target {r['metric']} {r['target']}",
+           f"  start: {round(100 * r['start']['chance'])}% at {r['target']}, 70% level {r['start']['target_at_70']}",
+           f"  pick:  {round(100 * p['chance'])}% at {r['target_set'] or r['target']}, {p['volume']} {p['volume_metric']}, "
+           f"budget {p['budget']}, {p['days']} days, " + ", ".join(f"{x['part']} {round(100 * x['share'])}%" for x in p["parts"])]
+    for x in p["parts"]:
+        rng = x.get("capacity_range")
+        out.append(f"    {x['part']}: {round(100 * x['share'])}%, {x['budget']}, {x.get('results_metric', 'results')} P50 "
+                   f"{x.get('results_p50')}" + (f", capacity {rng['low']}–{rng['high']} (capped at {rng['low']})" if rng else ""))
+    for c in r["changes"]:
+        out.append(f"  change: {c['lever']} {c.get('part', '')} {c['from']} -> {c['to']}")
+    if r["blocked"]:
+        out.append(f"  blocked: best {round(100 * r['blocked']['best_chance'])}% inside the locks")
+    out += [f"  flag: {f}" for f in r.get("flags") or []]
+    out.append("  choices: " + ", ".join(c["id"] for c in r["choices"]))
+    return out
 
 
 def print_balance(r):
-    p = r["pick"]
-    print(f"balance: {r['plans_tried']} plans, {r['runs']} runs each · target {r['metric']} {r['target']}")
-    print(f"  start: {round(100 * r['start']['chance'])}% at {r['target']}, 70% level {r['start']['target_at_70']}")
-    print(f"  pick:  {round(100 * p['chance'])}% at {r['target_set'] or r['target']}, {p['volume']} {p['volume_metric']}, "
-          f"budget {p['budget']}, {p['days']} days, " + ", ".join(f"{x['part']} {round(100 * x['share'])}%" for x in p["parts"]))
-    for c in r["changes"]:
-        print(f"  change: {c['lever']} {c.get('part', '')} {c['from']} -> {c['to']}")
-    if r["blocked"]:
-        print(f"  blocked: best {round(100 * r['blocked']['best_chance'])}% inside the locks")
-    print("  choices: " + ", ".join(c["id"] for c in r["choices"]))
+    print("\n".join(balance_lines(r)))
+
+
+LIMITS = """cl-simulate input limits
+- options: 1 to 3 per input, each with a unique id. goal: growth or awareness. mode: paid (default), organic or mixed;
+  a paid run takes only paid options, an organic run only organic ones, a mixed run at least one mixed option.
+- every assumption: {"low", "high", "source"} (P10 and P90); {"value"} only for something observed.
+- paid option, required: id, budget (> 0), days (> 0), buying (cpc, cpm or flat), assumptions ctr and the cost key
+  (cpc; cpm; flat: price_per_placement and impressions_per_placement); growth adds click_to_lead and lead_to_mql;
+  awareness adds audience_size.
+- single channel: a plain paid block, or a "mix" with one part; both run.
+- channel mix: "mix": [paid parts], each with its own id, channel, buying, budget, days and assumptions.
+- organic option, required: id, months (1-24), hourly_rate (top level or option), and accounts, seo or backlinks;
+  seo needs downside.seo_click_loss.
+- mixed option, required: id, a "paid" block (plain or mix) and an "organic" block.
+- ceiling.<metric>: the target, a number (cost_per_mql for growth, cost_per_new_visitor for awareness).
+- balance block (--balance): option, locks {budget, target, days} (all three), capacity per part id
+  {spend, days, source}, must_use, days {min, max}, unknown {part, assumption, how}, floor {min_conversions}
+  (default 15). capacity.spend, capacity.days, days.min, days.max and floor.min_conversions take a number or
+  {"low", "high"}: the balance uses the cautious end (capacity spend and days.max low; capacity days, days.min and
+  the floor high) and reports the capacity range.
+"""
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Campaign Lab Monte Carlo simulation.")
-    ap.add_argument("input")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("input", nargs="?")
+    ap.add_argument("--out")
     ap.add_argument("--runs", type=int, default=DEFAULT_RUNS)
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--daily", metavar="OPTION_ID")
     ap.add_argument("--balance", action="store_true",
                     help="balance the plan's levers to reach the target with a 70%% chance (V79)")
+    ap.add_argument("--summary", metavar="OUT_JSON", help="print the short summary of an existing output file")
+    ap.add_argument("--limits", action="store_true", help="print the input limits as plain text")
     a = ap.parse_args(argv)
+    if a.limits:
+        print(LIMITS, end="")
+        return 0
     try:
+        if a.summary:
+            with open(a.summary, encoding="utf-8") as fh:
+                result = json.load(fh)
+            print_balance(result) if "pick" in result else print_summary(result)
+            return 0
+        if not a.input or not a.out:
+            raise InputError("give the input file and --out (or --summary <out.json>, or --limits).")
         out = safe_out(a.out)
         if a.runs < MIN_RUNS:
             raise InputError(f"--runs must be at least {MIN_RUNS}.")

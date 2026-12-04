@@ -220,9 +220,15 @@ class ChannelMix(Base):
         with self.assertRaises(sim.InputError):
             self.run_cfg(cfg)
 
-    def test_one_part_is_refused(self):
+    def test_one_part_runs_an_empty_mix_is_refused(self):
+        # V97: a single-channel option may be a mix with one part (it used to be refused); no parts is an error
         cfg = self.mix()
         cfg["options"][0]["mix"] = cfg["options"][0]["mix"][:1]
+        o = self.run_cfg(cfg)["options"][0]
+        self.assertEqual(len(o["mix"]), 1)
+        self.assertEqual(o["results"]["spend"]["p50"], o["mix"][0]["results"]["spend"]["p50"])
+        cfg["options"][0]["mix"] = []
+        cfg["options"][0]["budget"], cfg["options"][0]["days"] = 0, 0  # a plain block with no budget either
         with self.assertRaises(sim.InputError):
             self.run_cfg(cfg)
 

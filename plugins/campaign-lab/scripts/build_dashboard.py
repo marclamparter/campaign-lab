@@ -52,6 +52,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the plugin
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lab_map  # noqa: E402
 import wording  # noqa: E402
+import render  # noqa: E402
+import timing  # noqa: E402
 import check_step  # noqa: E402
 import connect  # noqa: E402  (reads secrets.local.env only for the key scan; never prints a value)
 LAB = lab_map.load()
@@ -76,6 +78,7 @@ class Build:
         self.company = None
         self.errors = []
         self.warnings = []
+        self.rendered = {}  # step -> report made by scripts/render.py (a step with no .md)
 
     def error(self, where, text):
         self.errors.append({"where": where, "text": text})
@@ -418,6 +421,13 @@ def read_step(b, st, key):
     elif not os.path.exists(rp):
         if newer:
             absent(row, "report", "step added to the lab after this run")
+        elif doc:  # from 1.2.0-dev.4 agents write no .md: the report is made from the JSON and its evidence
+            ev = b.load_json(os.path.basename(doc.get("evidence") or "%s.evidence.json" % key))
+            worded(b, "")  # loads the wording rows
+            b.rendered[key] = render.render_step(doc, ev, b._wording)
+            row["report"] = "runs/%s/%s.json" % (b.run_name, key)
+            row["report_file"] = "reports/%s.md" % key
+            derived(row, "report", "no %s: rendered from %s.json and its evidence file (scripts/render.py)" % (rep, key))
         else:
             b.error(key, "report missing: %s" % rep)
     else:
@@ -812,6 +822,17 @@ def read_simulation(b, st, sim, media, goal=None):
         src = {o.get("id"): o for o in data.get("options") or []}
         raw_mixed = {o.get("id"): o for o in (b.load_json(os.path.join("raw", "08-sim-output.json")) or {}).get("options") or []}
         for row in [r for r in options if r["variant"] == "main"]:
+            so = src.get(row["option"]) or {}
+            if so.get("combined") and not so.get("parts"):  # V99 (runs from 1.2.0-dev.4): the top level is the paid part
+                cb, og = so.get("combined") or {}, so.get("organic") or {}
+                p50 = lambda blk, m: (((blk.get("results") or {}).get(m)) or {}).get("p50")
+                row.update(combined_label=cb.get("label"), combined_cost_per_mql_p50=p50(cb, "cost_per_mql"),
+                           combined_mql_p50=p50(cb, "mql"), combined_prob_under_ceiling=pct(cb.get("prob_under_ceiling")),
+                           organic_label=og.get("label"), organic_mql_p50=p50(og, "mql"),
+                           organic_cost_per_mql_p50=p50(og, "cost_per_mql"), basis="paid media", basis_option=None)
+                derived(row, "basis", "08-simulation.json: the option's top-level figures are its paid part (V99)")
+                derived(row, "combined_cost_per_mql_p50", "08-simulation.json option combined (paid + organic, total cost)")
+                continue
             pv = [r for r in options if r["option"] == row["option"] and r["variant"] != "main"
                   and str(r["variant"]).lower().startswith("paid")]
             # else the option's own paid part (08-simulation.json parts.paid, raw/08-sim-output.json for the rest)
@@ -858,7 +879,7 @@ def read_simulation(b, st, sim, media, goal=None):
     # Sensitivity
     sens = []
     if is_schema2(sim):
-        for i, s in enumerate(data.get("sensitivity") or []):
+        for i, s in enumerate(data.get("sensitivity") or []):  # new runs: the chosen option's (the rest in data.detail)
             row = dict(s)
             row.setdefault("rank", None)
             sens.append(row)
@@ -1965,6 +1986,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                          "cost_per_demo": "demo"}.get((sim_meta.get("ceiling") or {}).get("metric"), "MQL")
     derived(f, "budget_source", "state.json setup.budget.total, else budget_choice.total (checkpoint 4), else the inputs file")
     derived(f, "max_cost_source", "state.json setup.budget.max_cost, else the simulation ceiling's source")
+    # Run time (V93): machine time from <run>/timing.json (scripts/timing.py; waits for the user never count).
+    # A run without timing.json shows nothing.
+    tr = timing.report(b.run_dir) if os.path.exists(timing.path(b.run_dir)) else None
+    if tr:
+        f["machine_minutes"], f["target_minutes"], f["time_effort"] = round(tr["machine_seconds"] / 60), tr["target_minutes"], tr["effort"]
+        derived(f, "machine_minutes", "timing.json via scripts/timing.py report(): the run's clock minus waits for the user")
     # Region to market in (state.json setup.region, Setup screen 3); an older run without it hides the field.
     # Shown once: Setup's answer "(you)", else the countries research settled on (06-strategy audience) "(research)".
     rg = (st.get("setup") or {}).get("region") or {}
@@ -3225,13 +3252,17 @@ def missing_run_refs(b):
     return bad
 
 
+RENDER_FROM = (1, 2, 0, 4)  # runs from 1.2.0-dev.4 on: agents write no .md, scripts/render.py makes it
+
+
 def precheck(b, st):
     """Before building: every finished step's JSON and readable report must exist (check_step.py's file
     checks; the rest of each file is checked while building)."""
     if st.get("schema") != "campaign-lab/state@2":
         return  # older runs keep their own shape and are read as they are
     done = [k for k in STEP_FILES if ((st.get("steps") or {}).get(k) or {}).get("status") == "done"]
-    fixes = [p for k in done for p in check_step.check(b.run_dir, k, need_report=True)[0] if "is missing" in p]
+    need_report = check_step.version(st.get("plugin_version")) < RENDER_FROM  # newer runs: the builder renders it
+    fixes = [p for k in done for p in check_step.check(b.run_dir, k, need_report=need_report)[0] if "is missing" in p]
     fixes += ["%s names runs/%s, which is not in runs/: write it as plain text, not a path" % (", ".join(sorted(f)[:3]), r)
               for r, f in sorted(missing_run_refs(b).items())]
     if fixes:
@@ -3269,8 +3300,7 @@ def build(run_dir, out_dir=None):
     for s in steps:
         if not s.get("report_file"):
             continue
-        src = resolve_inside_project(b, s["report"])
-        text = b.read_text(src)
+        text = b.rendered.get(s["step"]) or b.read_text(resolve_inside_project(b, s["report"]))
         reports[s["step"]] = text
         s["unresolved_refs"] = check_refs(b, s["step"], docs.get(s["step"]) or {}, text)
         scan_personal(b, s["report"], text)

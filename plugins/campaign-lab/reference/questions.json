@@ -1,58 +1,441 @@
 {
- "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool, so no question says how to use it. A question with one option is asked in chat as its title, the option and the chat line.",
+ "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool, so no question says how to use it. Every question after the first offers \"Change an earlier answer\" as its last option (V117); with the tool's limit of four options, rarer choices sit under Other, named in the hint. You can press Esc or ask a question at any time. A question with one option is asked in chat as its title, the option and the chat line.",
  "chat_line": "Reply Approve, or type your changes.",
  "setup": [
-  [{"chip": "Run size", "topic": "run size", "title": "Quick run (~25 min, estimated) or Full run (~32 min, estimated)?", "hint": "A company's first run is always full. Other takes another number of simulation runs.",
-    "options": [{"label": "Quick run", "description": "{quick_runs} simulation runs"}, {"label": "Full run", "description": "{full_runs} simulation runs"}]},
-   {"chip": "Company", "topic": "company", "title": "Company and website?", "hint": "Any other existing company: type its name in Other.",
-    "options": [{"label": "New company", "description": "", "other": "Company name and website?"}, {"label": "{company_option}", "description": ""}]}],
-  [{"chip": "Campaign type", "topic": "campaign type", "title": "Campaign type?", "hint": "Other: product launch, nurture, retention, event promotion.",
-    "options": [{"each": "types"}]},
-   {"chip": "Mode", "topic": "mode", "title": "Paid, organic or mixed?",
-    "options": [{"label": "Paid", "description": "Paid digital campaign"}, {"label": "Organic", "description": "SEO, company page and personal profiles, costed as time"}, {"label": "Mixed", "description": "Both, each shown separately and combined"}, {"label": "Let research decide"}]},
-   {"chip": "Duration", "topic": "duration", "title": "Campaign duration?", "hint": "Other takes any duration.",
-    "options": [{"label": "Based on research"}, {"label": "2 weeks"}, {"label": "4 weeks"}, {"label": "8 weeks"}]},
-   {"chip": "Launch date", "topic": "launch", "title": "Launch date?", "hint": "Other takes a specific date.",
-    "options": [{"label": "As soon as possible"}, {"label": "Based on research"}]}],
-  [{"chip": "Product", "topic": "product", "title": "Which product? Pick all product lines, or type yours in Other.",
-    "options": [{"label": "All product lines"}, {"label": "Main product(s)", "description": "Research finds the flagship(s); the campaign covers them."}, {"each": "products"}]},
-   {"chip": "Region", "topic": "region", "title": "Region to market in?", "hint": "Other takes countries or a region in your own words.",
-    "options": [{"label": "Based on research"}, {"label": "International"}]}],
-  [{"chip": "Key metrics", "topic": "metrics", "title": "Key metrics for {type}?", "hint": "Other: add, drop or name your own metrics.",
-    "options": [{"label": "Use these (recommended)", "description": "{suggested}"}]}],
-  [{"chip": "Budget", "topic": "budget", "title": "Total budget for the first test?", "hint": "A run plans a first test; the 3-month scale budget is shown next to it. Other takes an exact amount.",
-    "options": [{"label": "Under €5,000"}, {"label": "Under €10,000"}, {"label": "Let research decide"}]},
-   {"chip": "Max cost", "topic": "budget", "title": "Max cost per {result}?", "hint": "Other takes an exact amount.",
-    "options": [{"label": "{cap1}"}, {"label": "{cap2}"}, {"label": "Let research decide"}]},
-   {"chip": "Channels", "topic": "budget", "title": "Channels the campaign must use?", "hint": "Research picks the channels and their shares. Other names the channels the plan must keep.",
-    "options": [{"label": "Let research decide"}, {"label": "The channels we use today", "description": "{current_channels}"}]},
-   {"chip": "Connections", "topic": "connections", "once": "connections", "title": "Public research always runs. Anything to exclude or connect?",
+  [
+   {
+    "chip": "Run size",
+    "topic": "run size",
+    "title": "Quick run (~25 min, estimated) or Full run (~50 min, estimated)?",
+    "hint": "A company's first run is always full. Other takes another number of simulation runs. Press Esc or ask a question at any time.",
+    "options": [
+     {
+      "label": "Quick run",
+      "description": "{quick_runs} simulation runs"
+     },
+     {
+      "label": "Full run",
+      "description": "{full_runs} simulation runs"
+     }
+    ]
+   },
+   {
+    "chip": "Company",
+    "topic": "company",
+    "title": "Company and website?",
+    "hint": "Any other existing company: type its name in Other.",
+    "options": [
+     {
+      "label": "New company",
+      "description": "",
+      "other": "Company name and website?"
+     },
+     {
+      "label": "{company_option}",
+      "description": ""
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Product",
+    "topic": "product",
+    "title": "Which product?",
+    "hint": "The products are read from the company's site. Other: another product, or 'main product(s)' to let research find the flagship.",
+    "options": [
+     {
+      "each": "products",
+      "max": 2
+     },
+     {
+      "label": "All product lines",
+      "description": "Research every line; the strategist picks one"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Region",
+    "topic": "region",
+    "title": "Region to market in?",
+    "hint": "Other takes countries or a region in your own words.",
+    "options": [
+     {
+      "label": "Based on research"
+     },
+     {
+      "label": "International"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Campaign type",
+    "topic": "campaign type",
+    "title": "Campaign type?",
+    "hint": "Other: conversion (demos), product launch, nurture, retention, event promotion.",
+    "options": [
+     {
+      "each": "types",
+      "max": 3
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Mode",
+    "topic": "mode",
+    "title": "Paid, organic or mixed?",
+    "hint": "Skip it to let research decide.",
+    "options": [
+     {
+      "label": "Paid",
+      "description": "Paid digital campaign"
+     },
+     {
+      "label": "Organic",
+      "description": "SEO, company page and personal profiles, costed as time"
+     },
+     {
+      "label": "Mixed",
+      "description": "Both; the paid result is shown as the result, organic beside it"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Duration",
+    "topic": "duration",
+    "title": "Campaign duration?",
+    "hint": "Other takes any duration, e.g. 2 weeks.",
+    "options": [
+     {
+      "label": "Based on research"
+     },
+     {
+      "label": "4 weeks"
+     },
+     {
+      "label": "8 weeks"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Launch date",
+    "topic": "launch",
+    "title": "Launch date?",
+    "hint": "Other takes a specific date.",
+    "options": [
+     {
+      "label": "As soon as possible"
+     },
+     {
+      "label": "Based on research"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Lead and MQL",
+    "topic": "lead",
+    "only": "growth",
+    "title": "What counts as a lead, and as an MQL?",
+    "hint": "Asked right after the campaign type for Lead gen and Conversion. Other: your own definition.",
+    "options": [
+     {
+      "label": "{lead_1}",
+      "description": "{lead_1_what}"
+     },
+     {
+      "label": "{lead_2}",
+      "description": "{lead_2_what}"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Key metrics",
+    "topic": "metrics",
+    "title": "Key metrics for {type}?",
+    "hint": "Other: add, drop or name your own metrics.",
+    "options": [
+     {
+      "label": "Use these (recommended)",
+      "description": "{suggested}"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Currency",
+    "topic": "budget",
+    "title": "Currency?",
+    "hint": "Default: $ for the US and dollar markets, € elsewhere. Other: any currency.",
+    "options": [
+     {
+      "label": "{currency_default} (recommended)"
+     },
+     {
+      "label": "{currency_other}"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Budget",
+    "topic": "budget",
+    "title": "Total budget for the first test?",
+    "hint": "A run plans a first test; the 3-month scale budget is shown next to it. Other takes an exact amount.",
+    "options": [
+     {
+      "label": "Under {cur}5,000"
+     },
+     {
+      "label": "Under {cur}10,000"
+     },
+     {
+      "label": "Let research decide"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Max cost",
+    "topic": "budget",
+    "title": "Max cost per {result}?",
+    "hint": "Other takes an exact amount.",
+    "options": [
+     {
+      "label": "{cap1}"
+     },
+     {
+      "label": "{cap2}"
+     },
+     {
+      "label": "Let research decide"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   },
+   {
+    "chip": "Channels",
+    "topic": "budget",
+    "title": "Channels the campaign must use?",
+    "hint": "Research picks the channels and their shares. Other names the channels the plan must keep.",
+    "options": [
+     {
+      "label": "Let research decide"
+     },
+     {
+      "label": "The channels we use today",
+      "description": "{current_channels}"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Connections",
+    "topic": "connections",
+    "once": "connections",
+    "title": "Public research always runs. Anything to exclude or connect?",
     "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked once per company and saved.",
-    "options": [{"label": "Public research only"}, {"label": "Use what's already connected in Claude"}]}]
+    "options": [
+     {
+      "label": "Public research only"
+     },
+     {
+      "label": "Use what's already connected in Claude"
+     },
+     {
+      "label": "Change an earlier answer",
+      "description": "Pick the answer to change; it is asked again"
+     }
+    ]
+   }
+  ]
  ],
- "checkpoint": {"title": "Checkpoint {n}: {name}. Approve?", "options": [{"label": "Approve", "description": "{approve}"}]},
- "checkpoint_approve": {"1": "Research as shown; go to the strategy", "2": "Strategy as shown; go to the copy", "3": "Copy as shown and budget option {pick}; go to the simulation"},
- "checkpoint_about": {"about": "The Architecture pop-up of each checkpoint (the general system, never a run): what it reviews, and what Other and any extra question do (skills/run/SKILL.md, Checkpoints).",
-  "1": {"reviews": "The research: two or three lines per step 1–5 with status and gaps, conflicts between steps, offers still to create, and the inputs file (sections 1–5) for correction.",
-        "other": "Your corrections go into the inputs file with a change-log row; sections 1–5 change only here."},
-  "2": {"reviews": "The strategy, balanced to reach its target with at least a 70% chance: what the balance changed and why, goal, audience, message, channel and format, offer, the budget flag, timing, success criteria and stop rules, next to the challenger's verdict.",
-        "other": "Your changes go to the strategist's narrow pass, then the copywriter and media planner.",
-        "also": [["Approve the plan", "Asked instead when the challenger says the plan contradicts its research: the strategy as shown"],
-                 ["Take bolder 1 or 2", "The strategist makes that bolder option the plan, with no new research"],
-                 ["Keep the planned days", "When the balance changed the duration: the plan at its planned days, with its own target at 70%"],
-                 ["Gated or ungated", "Always asked here with the strategist's pick first; copy and budget both use the answer"],
-                 ["Which should change?", "Asked instead when your own locks rule out a 70% chance: the smallest change that reaches it, the recommended first, and Keep my target last, recorded as your choice"]]},
-  "3": {"reviews": "The copy and the budget together (copy and media plan ran side by side): the balanced options with their chance and 70% level, the sources of the 3 inputs the result depends on most, the scale budget; then variants A and B side by side, the landing headline, offer and CTA, the code check and the verifier's fixes.",
-        "other": "Name another budget option by its letter, a copy edit (the copywriter's narrow pass, then the code check), a change, or a stop."}},
- "challenge": {"chip": "Strategy", "title": "Checkpoint 2: Strategy. Approve the plan or take a bolder option?", "hint": "Asked at checkpoint 2 when the challenger proposed bolder options or the balance kept an alternative; at most three: Approve first, each bolder option that reaches the target, then Keep the planned days if a place is left.",
-               "options": [{"label": "Approve the plan", "description": "Strategy as shown; go to the copy"},
-                           {"label": "Take bolder 1", "description": "{bolder_1}"}, {"label": "Take bolder 2", "description": "{bolder_2}"},
-                           {"label": "Keep {days} days", "description": "{keep_days}"}]},
- "balance_blocked": {"chip": "Strategy", "title": "Checkpoint 2: Strategy. {target} can't reach a 70% chance with your locks. Which should change?", "hint": "Asked instead of the checkpoint question when your own locks rule out a 70% chance; the balance's choices, at most three, the recommended first, Keep last.",
-                     "options": [{"label": "{choice_1}", "description": "{choice_1_what}"}, {"label": "{choice_2}", "description": "{choice_2_what}"},
-                                 {"label": "Keep {target}", "description": "{keep_chance} chance; recorded as your choice"}]},
- "offer_gating": {"chip": "Offer", "title": "Checkpoint 2: the offer gated or ungated?", "hint": "Asked at every checkpoint 2 with the strategist's recommendation first, so copy and budget start from the same answer.",
-                  "options": [{"label": "{gating_pick} (recommended)", "description": "{gating_why}"}, {"label": "{gating_other}", "description": "{gating_other_why}"}]},
- "final_rating": {"chip": "Rating", "title": "Optional: rate this run 1–5?", "hint": "Skip it if you like; nothing waits on it.",
-                  "options": [{"label": "5"}, {"label": "4"}, {"label": "3"}, {"label": "1–2"}]}
+ "checkpoint": {
+  "title": "Checkpoint {n}: {name}. Approve?",
+  "hint": "Press Esc or ask a question at any time.",
+  "options": [
+   {
+    "label": "Approve",
+    "description": "{approve}"
+   },
+   {
+    "label": "Change an earlier answer",
+    "description": "Pick the answer to change; it is asked again"
+   }
+  ]
+ },
+ "checkpoint_approve": {
+  "1": "Research as shown; go to the strategy",
+  "2": "Strategy as shown; go to the copy and budget",
+  "3": "Copy as shown and budget option {pick}; go to the simulation"
+ },
+ "checkpoint_about": {
+  "about": "The Architecture pop-up of each checkpoint (the general system, never a run): what it reviews, and what Other and any extra question do (skills/run/SKILL.md, Checkpoints).",
+  "1": {
+   "reviews": "The research: two or three lines per step 1–5 with status and gaps, conflicts between steps, offers still to create, and the inputs file (sections 1–5) for correction.",
+   "other": "Your corrections go into the inputs file with a change-log row; sections 1–5 change only here."
+  },
+  "2": {
+   "reviews": "The strategy, balanced to reach its target with at least a 70% chance, and its options side by side: the plan's funnel shapes (gated demo, open page then request, self-serve trial) and any bolder option from the challenger, each with channel mix, funnel, budget and forecast range; what the balance changed and why; channels that buy too few results flagged in plain words.",
+   "other": "Your changes go to the strategist's narrow pass, then the copywriter and media planner.",
+   "also": [
+    [
+     "Which option?",
+     "The plan, its other funnels and the challenger's bolder options, at most three, the recommended first"
+    ],
+    [
+     "Which should change?",
+     "Asked instead when your own locks rule out a 70% chance: the smallest change that reaches it, the recommended first, and Keep my target last, recorded as your choice"
+    ],
+    [
+     "Change an earlier answer",
+     "Pick a Setup or checkpoint answer to change; the steps it affects are redone"
+    ]
+   ]
+  },
+  "3": {
+   "reviews": "The copy and the budget together (copy and media plan ran side by side): 2–3 budget options that differ in channel, budget or duration, each with its chance and 70% level (the paid result first in a mixed run), the sources of the 3 inputs the result depends on most, the scale budget; then the mock-up copy A and B, the landing headline, offer and CTA, and any flags with one plain line each.",
+   "other": "Name another budget option by its letter, a copy edit (the copywriter's narrow pass, then the code check), a change, or a stop."
+  }
+ },
+ "challenge": {
+  "chip": "Strategy",
+  "title": "Checkpoint 2: Strategy. Which option?",
+  "hint": "The plan, its other funnel shapes and the challenger's bolder options, side by side; at most three, the recommended first. Press Esc or ask a question at any time.",
+  "options": [
+   {
+    "label": "{option_1} (recommended)",
+    "description": "{option_1_what}"
+   },
+   {
+    "label": "{option_2}",
+    "description": "{option_2_what}"
+   },
+   {
+    "label": "{option_3}",
+    "description": "{option_3_what}"
+   },
+   {
+    "label": "Change an earlier answer",
+    "description": "Pick the answer to change; it is asked again"
+   }
+  ]
+ },
+ "balance_blocked": {
+  "chip": "Strategy",
+  "title": "Checkpoint 2: Strategy. {target} can't reach a 70% chance with your locks. Which should change?",
+  "hint": "Asked instead of the checkpoint question when your own locks rule out a 70% chance; the balance's choices, at most three, the recommended first, Keep last.",
+  "options": [
+   {
+    "label": "{choice_1}",
+    "description": "{choice_1_what}"
+   },
+   {
+    "label": "{choice_2}",
+    "description": "{choice_2_what}"
+   },
+   {
+    "label": "Keep {target}",
+    "description": "{keep_chance} chance; recorded as your choice"
+   },
+   {
+    "label": "Change an earlier answer",
+    "description": "Pick the answer to change; it is asked again"
+   }
+  ]
+ },
+ "offer_gating": {
+  "chip": "Offer",
+  "title": "Checkpoint 2: which funnel?",
+  "hint": "Asked only when the plan's funnels are not already the options of the strategy question: each funnel with its chance and volume.",
+  "options": [
+   {
+    "label": "{funnel_1} (recommended)",
+    "description": "{funnel_1_what}"
+   },
+   {
+    "label": "{funnel_2}",
+    "description": "{funnel_2_what}"
+   },
+   {
+    "label": "Change an earlier answer",
+    "description": "Pick the answer to change; it is asked again"
+   }
+  ]
+ },
+ "final_rating": {
+  "chip": "Rating",
+  "title": "Optional: rate this run 1–5?",
+  "hint": "Skip it if you like; nothing waits on it.",
+  "options": [
+   {
+    "label": "5"
+   },
+   {
+    "label": "4"
+   },
+   {
+    "label": "3"
+   },
+   {
+    "label": "1–2"
+   }
+  ]
+ }
 }

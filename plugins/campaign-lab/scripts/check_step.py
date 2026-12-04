@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one step's JSON after every agent pass (plain code, standard library only).
 
-Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation  (or: checkpoint, timing, verify-scope)
+Usage:  python3 scripts/check_step.py runs/<run> <step> [done]  e.g. ... 08-simulation  (or: checkpoint, timing, files, verify-scope)
         python3 scripts/check_step.py --hook                  (PostToolUse hook: the tool call on stdin)
 
 The /campaign-lab coordinator runs it after every pass of an agent: the first run, a rework, a resumed
@@ -39,7 +39,7 @@ def mql_fields(node, path="data", in_gate=False):
     return out
 
 
-OFFER_FORMATS = ("guide", "checklist", "webinar", "tool", "template")
+OFFER_FORMATS = ("guide", "checklist", "webinar", "tool", "template", "demo", "trial")  # V108: demo and trial
 
 
 def offer_problems(o):
@@ -508,7 +508,158 @@ def checkpoint_problems(run):
                     out.append("FIX: checkpoint %s, showing %s says %r in %r: say the campaign type's name (Lead gen), "
                                "'From public <source> data. Connect <tool> for more depth.' or 'Not found: …' (rules.md, V31)."
                                % (n, s.get("n"), m.group(0), line))
+    if focus(st):
+        return out + timing_problems(run, st) + verify_problems(run, st) + mql_template_problems(run, st) + stray_files(run)
     return out + passes_problems(st) + verify_problems(run, st)
+
+
+TEMPLATE_MQL = "Campaign Lab template (example definition"
+
+
+def mql_template_problems(run, st):
+    """V112: a lead gen or conversion run never reaches checkpoint 1 with the template's MQL definition."""
+    if (st.get("setup") or {}).get("goal") != "growth":
+        return []
+    project = os.path.dirname(os.path.dirname(os.path.abspath(run)))
+    try:
+        text = open(os.path.join(project, "companies", st.get("company") or "", "inputs.md"), encoding="utf-8").read()
+    except OSError:
+        return []
+    sec = text.split("## 1.", 1)[-1].split("## 2.", 1)[0]
+    if TEMPLATE_MQL in sec:
+        return ["FIX: inputs §1 MQL definition is still the template: write the user's lead and MQL answer from "
+                "Setup (rules.md, V112)."]
+    return []
+
+
+def timing_problems(run, st):
+    """V93: run times come from timing.json, stamped by cl-time and its hooks; state.json holds no hand-typed times."""
+    out = []
+    try:
+        t = json.load(open(os.path.join(run, "timing.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return ["FIX: timing.json is missing: run `cl-time <run> begin` at Setup and `cl-time start/end` around every "
+                "pass (rules.md, V93)."]
+    if st.get("elapsed") or any(isinstance(s, dict) and s.get("passes") for s in (st.get("steps") or {}).values()):
+        out.append("FIX: state.json holds hand-typed times (elapsed or passes): remove them; times are stamped by code "
+                   "in timing.json (rules.md, V93).")
+    timed = {p.get("step") for p in t.get("passes") or []}
+    for key, s in (st.get("steps") or {}).items():
+        if isinstance(s, dict) and s.get("status") == "done" and re.match(r"\d{2}[a-z]?-", key) and key not in timed \
+                and key not in ("08-simulation", "09-monitor"):
+            out.append("FIX: %s is done but timing.json has no pass for it: `cl-time <run> start/end %s` (rules.md, V93)."
+                       % (key, key))
+    return out
+
+
+FOCUS_FROM = (1, 2, 0, 4)  # V93-V112: the focused, lean run (speed-and-quality.md), runs from 1.2.0-dev.4 on
+SIZE_KB = (8, 16)  # V96: a step JSON of about 6 KB; a flag over 8 KB, a stop over 16 KB
+CHECKS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "checks.json")
+
+
+def check_table():
+    return json.load(open(CHECKS, encoding="utf-8"))["checks"]
+
+
+def classify(msg):
+    """V104: the entry of reference/checks.json a FIX message falls under (hard stops; soft flags); unknown = hard."""
+    for c in check_table():
+        if re.search(c["match"], msg):
+            return c
+    return {"id": "unknown", "level": "hard", "plain": "A check failed. It is fixed before going on."}
+
+
+def focus(st):
+    return version((st or {}).get("plugin_version")) >= FOCUS_FROM
+
+
+def roles(text):
+    return {w for w in re.findall(r"[a-z]{4,}", str(text).lower())} - {"with", "from", "that", "leader", "leaders",
+                                                                         "head", "director", "manager", "team", "teams"}
+
+
+def focus_problems(run, step, doc, st):
+    """V96-V112: size, audience coverage, channels, funnels, copy pieces, key findings in evidence."""
+    d, p = doc.get("data") or {}, []
+    kb = os.path.getsize(os.path.join(run, step + ".json")) / 1024.0
+    if kb > SIZE_KB[1]:
+        p.append("FIX: %s.json is %d KB: keep it about 6 KB, only what the next step reads; long lists and detail go "
+                 "to the evidence file (rules.md, V96)." % (step, kb))
+    elif kb > SIZE_KB[0]:
+        p.append("FIX: %s.json is %d KB: aim for about 6 KB (rules.md, V96)." % (step, kb))
+    ev = os.path.join(run, step + ".evidence.json")
+    if os.path.exists(ev):
+        try:
+            ids = {f.get("id") for f in json.load(open(ev, encoding="utf-8")).get("findings") or [] if isinstance(f, dict)}
+            for kf in doc.get("key_findings") or []:
+                if isinstance(kf, dict) and kf.get("id") and ids and kf["id"] not in ids:
+                    p.append("FIX: %s.json key finding %s is not in the evidence file: add it there with its "
+                             "source (rules.md, V105)." % (step, kf["id"]))
+        except (OSError, ValueError):
+            pass
+    if step == "04-market":
+        kinds = {str(c.get("type") or c.get("kind") or "").lower() for c in d.get("channels") or [] if isinstance(c, dict)}
+        kinds.discard("")
+        if len(kinds) < 6:
+            p.append("FIX: 04-market.json has %d channel types scored: score search, social, video, communities, "
+                     "newsletters, review sites and niche publishers for the audience (rules.md, V106)." % len(kinds))
+    if step == "06-strategy":
+        if len(d.get("funnels") or []) < 2:
+            p.append("FIX: 06-strategy.json needs data.funnels: at least two funnel shapes (gated demo, open page then "
+                     "request, self-serve trial) balanced side by side (rules.md, V108).")
+        aud = (d.get("audience") or {}).get("role") if isinstance(d.get("audience"), dict) else d.get("audience")
+        try:
+            m = json.load(open(os.path.join(run, "04-market.json"), encoding="utf-8")).get("data") or {}
+            heard = roles(json.dumps(m.get("buyer_language") or m.get("audiences") or ""))
+        except (OSError, ValueError):
+            heard = None
+        if aud and heard is not None and not (roles(aud) & heard):
+            p.append("FIX: 06-strategy.json targets %r, but the research has no buyer voice for that role: the "
+                     "coordinator starts a narrow market-researcher pass (rules.md, V107)." % str(aud)[:60])
+    if step == "07-copy":
+        try:
+            want = [str(x) for x in (json.load(open(os.path.join(run, "06-strategy.json"), encoding="utf-8"))
+                                     .get("data") or {}).get("copy_pieces") or []]
+        except (OSError, ValueError):
+            want = []
+        have = {str(x.get("id")) for x in ((d.get("copy") or {}).get("pieces") or []) if isinstance(x, dict)}
+        for w in want:
+            if w not in have:
+                p.append("FIX: 07-copy.json: %r is not a drafted piece: draft it, with [NEED: …] where a fact is "
+                         "missing (rules.md, V110)." % w)
+    if step == "08-media-plan":
+        for x in d.get("input_checks") or []:
+            if isinstance(x, dict) and str(x.get("result")).lower() in ("fail", "failed") and not x.get("resourced"):
+                p.append("FIX: 08-media-plan.json input check %r failed and needs a 'resourced' value and a new "
+                         "simulation (rules.md, V114)." % x.get("assumption"))
+    return p
+
+
+ALLOWED_RUN_FILES = [r"state\.json", r"timing\.json", r"messages\.json", r"\d{2}[a-z]?-[a-z0-9-]+(\.evidence)?\.json",
+                     r"raw/\d{2}[a-z]?-[a-z0-9-]+\.(json|csv)", r"raw/coord-[a-z0-9-]+\.json", r"raw/connections\.json"]
+
+
+def stray_files(run):
+    """V111: every file a run holds is on the allowed list; anything else (a .md copy, a scratch or .tmp file, a new
+    file type) is flagged. Old runs (before FOCUS_FROM) are not checked."""
+    out = []
+    for dirpath, _, files in os.walk(run):
+        for f in files:
+            rel = os.path.relpath(os.path.join(dirpath, f), run).replace(os.sep, "/")
+            if not any(re.fullmatch(a, rel) for a in ALLOWED_RUN_FILES):
+                out.append("FIX: %s is not on the allowed list of run files (rules.md, V111)." % rel)
+    return out
+
+
+def split(problems, st):
+    """V104: (hard, soft) for a focused run; every problem stays hard for older runs."""
+    if not focus(st):
+        return problems, []
+    hard, soft = [], []
+    for msg in problems:
+        c = classify(msg)
+        (hard if c["level"] == "hard" else soft).append((msg, c["plain"]) if c["level"] == "soft" else msg)
+    return hard, soft
 
 
 def check(run, step, need_report=False):
@@ -561,6 +712,8 @@ def check(run, step, need_report=False):
             problems += balance_problems(run, doc["data"])
         if version(st["plugin_version"]) >= LEAN_FROM:
             problems += lean_problems(run, step, doc, st)
+        if focus(st):
+            problems += focus_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:
@@ -573,10 +726,11 @@ def check(run, step, need_report=False):
     project = os.path.dirname(os.path.dirname(os.path.abspath(run)))  # report paths are relative to the project
     here = [os.path.join(run, step + ".md")] + ([os.path.join(project, rep), os.path.join(run, os.path.basename(rep))]
                                                  if rep else [])
-    if not any(os.path.exists(p) for p in here):
+    if not any(os.path.exists(p) for p in here) and not focus(st):  # V96: the page renders the report from the JSON
         msg = "the readable report %s is missing" % (rep or step + ".md")
         (problems.append("FIX: %s: write it." % msg) if need_report else warnings.append(msg))
-    return problems, warnings
+    hard, soft = split(problems, st)  # V104: a soft flag is never a stop
+    return hard, warnings + ["flag: %s\n  -> %s" % (m[5:] if m.startswith("FIX: ") else m, p) for m, p in soft]
 
 
 STEP_FILE = re.compile(r"(?:^|/)runs/[^/]+/(\d{2}[a-z]?-[a-z0-9-]+?)(?:\.evidence)?\.json$")
@@ -594,7 +748,8 @@ def hook(stdin):
     m = STEP_FILE.search(path.replace(os.sep, "/"))
     if not m:
         return 0
-    problems, _ = check(os.path.dirname(path), m.group(1))
+    problems, warnings = check(os.path.dirname(path), m.group(1))
+    problems += [w for w in warnings if "KB: aim for" in w]  # V104: soft flags never send an agent back, size aside
     if problems:
         sys.stderr.write("check_step.py: %s is not valid yet. Fix it now:\n%s\n" % (m.group(1), "\n".join(problems)))
         return 2
@@ -605,12 +760,21 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--hook"]:
         return hook(sys.stdin.read())
+    done = argv[2:] == ["done"]  # V95: after a turn limit, is anything missing at all?
+    argv = argv[:2] if done else argv
     if len(argv) != 2:
         print(__doc__.strip().splitlines()[2])  # the usage line
         return 2
     if argv[1] == "verify-scope":  # V40: what the next verifier round rechecks (JSON for its brief)
         print(json.dumps(verify_scope(argv[0]), ensure_ascii=False, indent=1))
         return 0
+    if argv[1] == "files":  # V111: every file the run holds is on the allowed list
+        out = stray_files(argv[0])
+        print("\n".join(out) if out else "ok: every file is on the allowed list")
+        return 0
+    if argv[1] == "timing" and os.path.exists(os.path.join(argv[0], "timing.json")):  # V93: from the clock
+        import timing
+        return timing.cmd(argv[0], "report", [])
     if argv[1] == "timing":  # V92: minutes per step, coordinator included
         try:
             st = json.load(open(os.path.join(argv[0], "state.json"), encoding="utf-8"))
@@ -626,11 +790,21 @@ def main(argv=None):
         problems, warnings = checkpoint_problems(argv[0]), []
     else:
         problems, warnings = check(argv[0], argv[1], need_report=True)
+    try:
+        st = json.load(open(os.path.join(argv[0], "state.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        st = {}
+    problems, soft = split(problems, st)  # checkpoint text; a step's own check already split them
     for w in warnings:
-        print("warning: " + w)
+        print(w if w.startswith("flag: ") else "warning: " + w)  # V104, V113: a flag, with one plain line
+    for msg, plain in soft:
+        print("flag: %s\n  -> %s" % (msg[5:] if msg.startswith("FIX: ") else msg, plain))
     if problems:
         print("\n".join(problems))
         return 1
+    if done:
+        print("done: %s passes its check; no retry needed (rules.md, V95)." % argv[1])
+        return 0
     print("ok: %s" % ("checkpoint text" if argv[1] == "checkpoint" else argv[1] + ".json"))
     return 0
 

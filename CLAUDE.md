@@ -1,5 +1,7 @@
 # Campaign Lab — plugin source
 
+**Purpose.** Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs the channel mix, budget allocation, KPI targets, the funnel (how a click becomes a lead), and the offer, messaging and content: how the market and competitors advertise, where the audience can be reached, how to compete, and the likely cost and outcome of each path. At the checkpoints, the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation for the chosen path. It delivers a directional forecast, not a guarantee; users will refine and re-run. Copy is a mock-up that sets the direction: angle, keywords, one call to action. Every step stays as lean as possible. If a step doesn't change the channel, budget, KPI, funnel or offer/messaging decision, cut it or keep it light. Time limits: Quick under 30 minutes, Full under 60. This purpose judges every rule (hard or soft) and every step.
+
 This repository is the Campaign Lab Claude Code plugin and its marketplace, nothing else.
 
 - The plugin is `plugins/campaign-lab/` (manifest `.claude-plugin/plugin.json`); the marketplace is `.claude-plugin/marketplace.json`.

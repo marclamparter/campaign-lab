@@ -6,19 +6,27 @@ Read this before you write your output files.
 
 - The coordinator gives you the run folder, e.g. `runs/<date>-<company>-<name>/`. Write only there, only to your own step's files. Exception: the brand auditor writes `companies/<company>/brand.md`; the market researcher appends to `benchmarks/channels.md`. No agent writes `companies/<company>/inputs.md`: rows meant for it go into your JSON `data`, and the coordinator merges them.
 - If no run folder is given, stop and report `MISSING: run folder`.
-- Three files per step with the same name: `NN-step.md` (readable), `NN-step.json` (short summary for the coordinator, the next agent and the dashboard) and `NN-step.evidence.json` (every finding with its sources and quotes).
+- Two files per step with the same name: `NN-step.json` (the summary for the coordinator, the next agent and the dashboard, about 6 KB) and `NN-step.evidence.json` (every finding with its sources and quotes, no size cap). **No `.md` file** (V96): the dashboard and `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/render.py <run> <step>` render the readable report from these two, so nothing is written twice. Runs before 1.2.0-dev.4 kept a third file, `NN-step.md`.
 
-## Markdown file
+## How every agent works (V93–V113)
 
-1. **Header:** step, agent, run folder, date written, status (`complete`, `partial`, `blocked`).
-2. **Summary:** 3–6 bullets a manager can read in 30 seconds.
-3. **Findings:** the step's own sections (see your agent file).
-4. **Gaps:** what you could not find, as `MISSING: ...` or `[NEED: ...]`, and why. Two cases, worded differently (rules.md, W1):
-   - **A source that is not connected** (no API, account or tool for it, so you used public data): write `From public <source> data. Connect <tool> for more depth.`, with the source and tool from `reference/data-sources.md`. Never "unread", "not measured" or "missing" for this case.
-   - **A real failure** (a page returned 403 or 404, a fetch timed out, a platform blocked the browser): say so plainly, naming what failed.
-5. **Sources:** numbered list. Each entry: title, URL, date published (or "undated"), date accessed.
+The purpose (rules.md): a lean simulator that informs the channel mix, budget, KPI targets, funnel and offer/messaging. If something you could research doesn't change one of those, keep it light or leave it out.
 
-A source from an earlier run that does not ship (not a folder in `runs/`) is named as plain text ("earlier internal run (04-market.json)"), never as a `runs/...` path, with `"url": null, "internal": true` (the dashboard build fails on a path to a run that isn't there). Every source you cite in the markdown (`[S3]`, `[M2]`) must be in your own JSON `sources` list with the same ID; a source taken from an earlier step is copied in with its URL and dates (checked by `tests/test_source_ids.py`). Every claim carries a source reference `[S3]` in the text, plus a short quote (under 15 words) from the source where the claim is a fact about a company. Mark each claim as **observed** (seen on the source), **inferred** (your reading of it), **proxy**, or **simulated** (an output of `cl-simulate`).
+1. **Read only what your brief lists.** Never read `reference/rules.md` (it is the coordinator's): your agent file, the playbook sections it names and this file hold everything you need.
+2. **Time budget (V94).** Your brief gives your minutes. Run `cl-time <run> left <step>` about every 8 turns. At 80% the guard closes web lookups: stop researching and write your JSON with what you have; what is left goes in `gaps`. A `partial` file handed in on time is a good result; it is never retried.
+3. **Write once (V96).** Decide, then write the JSON in one go, then the evidence file. Keep the JSON about 6 KB: `summary` 3–6 bullets, `key_findings` 3–8, `data` only what the next step reads. `cl-check-step` flags a JSON over 8 KB and sends one over 16 KB back. Edit in place for a narrow pass; never rewrite the whole file to change a few fields.
+4. **Narrow, retry and checkpoint passes write; they don't search (V95).** The guard closes web lookups in them. Use your files and the brief.
+5. **No memory writes (V103).** Lessons go to the coordinator at wrap-up through your JSON's `gaps` and `decisions`.
+6. **Only your own tools and files.** The guard enforces your agent file's `tools:` list and your own step files.
+
+## What the readable report shows
+
+The rendered report has: a header (step, agent, run, date, status), the summary, key findings with their labels and quotes, decisions with why, the step's `data` in plain sections, gaps, and the numbered sources. So write `summary` and `key_findings` as you would want them read. Gaps follow the wording rules (rules.md, W1):
+
+- **A source that is not connected** (no API, account or tool for it, so you used public data): `From public <source> data. Connect <tool> for more depth.`, with the source and tool from `reference/data-sources.md`. Never "unread", "not measured" or "missing" for this case.
+- **A real failure** (a page returned 403 or 404, a fetch timed out, a platform blocked the browser): say so plainly, naming what failed.
+
+A source from an earlier run that does not ship (not a folder in `runs/`) is named as plain text ("earlier internal run (04-market.json)"), never as a `runs/...` path, with `"url": null, "internal": true`. Every claim carries a source ID (`S3`) and, where it is a fact about a company, a short quote (under 15 words) in the evidence file. Mark each claim **observed** (seen on the source), **inferred** (your reading of it), **proxy**, or **simulated** (an output of `cl-simulate`).
 
 ## IDs
 
@@ -42,7 +50,6 @@ Findings and decisions get IDs that are unique in the run, so the dashboard and 
   "written": "2026-11-20T18:46:00+01:00",
   "status": "complete",
   "headline": "8 ranked competitors; two compete with both product lines.",
-  "report": "runs/<date>-<company>-<name>/01-competitors.md",
   "evidence": "runs/<date>-<company>-<name>/01-competitors.evidence.json",
   "inputs": [],
   "summary": ["..."],
@@ -67,7 +74,7 @@ Findings and decisions get IDs that are unique in the run, so the dashboard and 
 - `status`: your own report on your output (`complete`, `partial`, `blocked`). The run's status lives in the coordinator's `state.json`; never write that file.
 - `headline`: one sentence, at most 140 characters: the step's main result for a manager. It must be a result, never a housekeeping note: not a status note, not a round or fix log, and not a description of what you did ("Round 4 fixes…" belongs in `summary`). `cl-build` warns on a headline over 140 characters.
 - **Money:** always with the currency symbol (`€271`, `€160–€551`), never `EUR 271` or a bare amount, in the headline, summary, findings and report.
-- `report`: path of your readable file. The brand auditor gives `companies/<company>/brand.md`.
+- `report`: only the brand auditor sets it (`companies/<company>/brand.md`); other steps have no readable file of their own.
 - `inputs`: the step files you built on (e.g. `["06-strategy", "08-media-plan"]`); empty for wave-1 steps.
 - `key_findings`: the 3–8 findings a manager or the next step needs most, each `{id, text, label}`. Every `id` must exist in the evidence file.
 - `key_numbers`: only numbers you found or computed, each as `{"value": ..., "unit": "...", "source": "S1", "type": "observed|inferred|proxy|assumption|simulated"}`. Ranges as `{"low": ..., "high": ...}`. `simulated` is for outputs of `cl-simulate` (P10/P50/P90, shares of runs, break-even rates); `source` then names the raw output file. Inputs to the simulation stay `assumption` or keep their research label.
@@ -75,7 +82,7 @@ Findings and decisions get IDs that are unique in the run, so the dashboard and 
 - `data`: the step's structured payload that later agents read (named in your agent file).
 - Story fields: fields your agent file names as feeding the dashboard's front page (`message_why`, `channel_why`, `channels_rejected`, `hook_why`, `cta_why`) are required: one or two sentences, each with `based_on`.
 - Valid JSON, no comments, no trailing commas.
-- **Keep it short: about 1,000 to 2,000 tokens.** This is the summary the coordinator and the next agent read. Put in `data` only what later steps need (top items, IDs, key ranges); full detail and long lists go into the markdown file, evidence into the evidence file. If a list is cut, add `"more_in_md": true`.
+- **Keep it short: about 6 KB** (checked in code, V96). This is the summary the coordinator and the next agent read. Put in `data` only what later steps need (top items, IDs, key ranges); full detail and long lists go into the evidence file.
 
 ## Evidence file
 
@@ -101,9 +108,9 @@ Findings and decisions get IDs that are unique in the run, so the dashboard and 
 }
 ```
 
-- Every claim in the markdown that carries `[Sn]` is one finding here. Steps that build on earlier steps (6–10) list the earlier finding IDs in `upstream` (e.g. `["04-F7", "08s-F2"]`) and may have no `evidence`.
+- Every finding in your JSON is one finding here, with the same ID. Steps that build on earlier steps (6–10) list the earlier finding IDs in `upstream` (e.g. `["04-F7", "08s-F2"]`) and may have no `evidence`.
 - `quote` is required where the claim is a fact about a company. A figure seen only in a search snippet keeps `snippet_unverified: true`.
-- `section`: the markdown heading the finding sits under.
+- `section`: the part of the step it belongs to (e.g. "Channels").
 - Sources are listed only in the summary JSON's `sources`; the evidence file refers to them by ID.
 - `decisions`: the IDs of the decisions in your summary JSON.
 

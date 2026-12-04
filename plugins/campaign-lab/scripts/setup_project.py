@@ -62,7 +62,7 @@ def numpy_ok():
         return False
 
 
-MARKETING_SKILLS = ("campaign-plan", "brand-review", "competitive-brief", "seo-audit", "draft-content")
+MARKETING_SKILLS = ("brand-review", "seo-audit")  # V103: the agents preload only these two
 MARKETING_INSTALL = ("claude plugin marketplace add anthropics/knowledge-work-plugins\n"
                      "  claude plugin install marketing@knowledge-work-plugins --scope user")
 

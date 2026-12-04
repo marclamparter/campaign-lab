@@ -84,7 +84,7 @@ class Questions(unittest.TestCase):
 
     def test_B6_checkpoints_are_approve_plus_other_only(self):
         q = questions()
-        self.assertEqual([o["label"] for o in q["checkpoint"]["options"]], ["Approve"])
+        self.assertEqual([o["label"] for o in q["checkpoint"]["options"]], ["Approve", "Change an earlier answer"])  # V117
         self.assertEqual(set(q["checkpoint_approve"]), {"1", "2", "3"})  # V86: copy and budget are one checkpoint
         self.assertIn("final_rating", q)
         skill = read(SKILL)
@@ -94,13 +94,13 @@ class Questions(unittest.TestCase):
 
     def test_B4_region_options(self):
         region = [x for s in questions()["setup"] for x in s if x["topic"] == "region"][0]
-        self.assertEqual([o["label"] for o in region["options"]], ["Based on research", "International"])
+        self.assertEqual([o["label"] for o in region["options"]], ["Based on research", "International", "Change an earlier answer"])  # V117
 
     def test_B5_metrics_one_screen_prefilled(self):
         setup = questions()["setup"]
         metrics = [x for s in setup for x in s if x["topic"] == "metrics"]
         self.assertEqual(len(metrics), 1)
-        self.assertEqual([o["label"] for o in metrics[0]["options"]], ["Use these (recommended)"])
+        self.assertEqual([o["label"] for o in metrics[0]["options"]], ["Use these (recommended)", "Change an earlier answer"])  # V117
         self.assertIn("{suggested}", metrics[0]["options"][0]["description"])
         self.assertFalse([x for s in setup for x in s if x.get("multi")], "no tick screens")
 

@@ -87,6 +87,9 @@ Every paid budget must pass two tests: the **ceiling** (the most we can pay per 
 - **LinkedIn:** about 50 conversions per month to stabilise. Platform minimum is the local equivalent of $10/day and $100 lifetime per campaign; daily budgets under about $50 tend to under-deliver.
 - **Meta:** about 50 optimisation events per week per ad set.
 - If a campaign cannot reach its floor: merge campaigns, optimise for an earlier funnel step, or drop the channel.
+- **Per channel, too (V98):** a channel whose share buys under 15 results in the test is flagged at checkpoint 2 in one plain line (drop it, or keep it as a labelled probe). Volume at the planned share is known before approval, from the balance.
+- **Channels are scored fairly (V106):** every channel type is weighed for the audience (search, social, video, communities, newsletters, review sites, niche publishers, podcasts); a channel with thin data gets wider ranges and a low confidence, never a lower fit. No channel is preferred because it has more published data.
+- **Funnels (V108):** test at least two funnel shapes (gated demo, open page then request, self-serve trial); the funnel is a lever like channel and budget.
 
 ### Allocation
 

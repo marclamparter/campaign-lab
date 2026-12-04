@@ -183,10 +183,10 @@ class Agents(unittest.TestCase):
     def test_V34_gated_or_ungated_always_asked(self):
         q = json.loads(read(PLUGIN, "reference", "questions.json"))["offer_gating"]
         self.assertIn("(recommended)", q["options"][0]["label"])
-        self.assertIn("**Gated or ungated, asked here (V86, was checkpoint 3).**", read(PLUGIN, "skills", "run", "SKILL.md"))
+        self.assertIn("**The funnel decides the gating (V108, was V86's separate question).**", read(PLUGIN, "skills", "run", "SKILL.md"))
 
     def test_V35_rating_before_the_wrap_up_entry(self):
-        wrap = read(PLUGIN, "skills", "run", "SKILL.md").split("## Wrap-up", 1)[1].split("\n## ", 1)[0]
+        wrap = read(PLUGIN, "skills", "run", "reference.md").split("## Wrap-up", 1)[1].split("\n## ", 1)[0]  # V120: read when needed
         steps = re.findall(r"^(\d+)\. \*\*([^*]+)\*\*", wrap, re.M)
         self.assertTrue(steps[0][1].startswith("Rating first"), steps)
         self.assertLess(wrap.index("final_rating"), wrap.index("Lessons"))
@@ -242,7 +242,7 @@ class Agents(unittest.TestCase):
         st["steps"]["01-competitors"]["passes"].append({"started": "a", "ended": "b", "seconds": 60, "why": "because"})
         self.assertEqual(len(check_step.passes_problems(st)), 1)
         self.assertFalse(check_step.passes_problems(dict(st, plugin_version="1.1.0-dev.3")))  # older runs: none
-        self.assertIn("Every agent pass is recorded (V41)", read(PLUGIN, "skills", "run", "SKILL.md"))
+        self.assertIn("every agent pass is recorded (V41) by code", read(PLUGIN, "skills", "run", "SKILL.md"))  # V93
 
     def test_V42_cl_simulate_reruns_every_example_input(self):
         """Machine files are never reworded, so every example's simulator input still runs (V42)."""

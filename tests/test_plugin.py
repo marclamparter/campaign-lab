@@ -50,7 +50,7 @@ class Package(unittest.TestCase):
         self.assertEqual(p["license"], "MIT")
         self.assertEqual(m["plugins"][0]["source"], "./plugins/campaign-lab")
         hooks = json.load(open(os.path.join(PLUGIN, "hooks", "hooks.json")))["hooks"]
-        self.assertEqual(set(hooks), {"PreToolUse", "PostToolUse"})
+        self.assertEqual(set(hooks), {"PreToolUse", "PostToolUse", "UserPromptSubmit", "Stop"})  # V93: timing hooks
         for f in glob.glob(os.path.join(PLUGIN, "agents", "*.md")):
             self.assertNotIn("\nhooks:", open(f).read().split("\n---", 1)[0], f)  # ignored in plugin agents
 
@@ -79,7 +79,7 @@ class GuardFromHookInput(unittest.TestCase):
         self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/raw/08-sim-input.json"), 0)  # V88
         self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/08-simulation.json"), 2)  # written by code
         self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/01-competitors.json"), 2)
-        self.assertEqual(self.write("campaign-lab:media-planner", ".claude/agent-memory/campaign-lab-media-planner/a.md"), 0)
+        self.assertEqual(self.write("campaign-lab:media-planner", ".claude/agent-memory/campaign-lab-media-planner/a.md"), 2)  # V103: no memory writes
         self.assertEqual(self.write("campaign-lab:media-planner", ".claude/agent-memory/campaign-lab-verifier/a.md"), 2)
         self.assertEqual(self.write("campaign-lab:simulator", "runs/r/08-simulation.json"), 2)  # no such agent now
         self.assertEqual(self.write("campaign-lab:nobody", "runs/r/08-simulation.json"), 2)

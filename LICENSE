@@ -23,6 +23,6 @@ SOFTWARE.
 ---
 
 Not covered by this licence: the adapted copies of coreyhaines31/marketingskills
-in plugins/campaign-lab/skills/ (ab-testing, ad-creative, ads, competitor-profiling,
-content-strategy, copywriting, customer-research, reverse-engineer-marketing, social)
+in plugins/campaign-lab/skills/ (ad-creative, competitor-profiling, copywriting,
+customer-research, reverse-engineer-marketing, social)
 keep their own MIT licence, in plugins/campaign-lab/skills/LICENSE-marketingskills.txt.

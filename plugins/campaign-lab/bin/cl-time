@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: run times stamped by code (V93)
+exec python3 "$(dirname "$0")/../scripts/timing.py" "$@"

@@ -17,6 +17,10 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 - The shipped examples are not re-run: their stored `raw/08-sim-output.json` gained `target_at_70` only (stored inputs re-run with their own runs and seed; every stored chance reproduced exactly).
 - Tests: `tests/test_balance.py` (the script on all three examples) and `tests/test_fresh_balance.py` (a fresh Quick run with a €900 target: balance, checkpoint 2 choices, keep vs take, the page).
 
+## Built on top: the focused run (1.2.0-dev.4), not released
+
+From the xAI full run (105 min of machine time against a 32-minute estimate): `docs/research/speed-and-quality.md` (analysis, plan and section 8, as built), rules V93–V120. The purpose now heads `CLAUDE.md`, the run skill and `rules.md`. Next: one final real Full run measured with `cl-time <run> report` (and a Quick run if time allows), then the owner's yes for 1.2.0.
+
 ## Next
 
 1. The owner reviews the build (the final-card mockup for all three examples) and says yes or not.
@@ -24,7 +28,7 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 3. **Before release, the owner's conditions:**
    - minutes per step, coordinator included, with a test: done (V92, `tests/test_lean.py`);
    - a Perplexity before/after with plan quality at least as good: done (same 52.45% on the same plan, all 3 options simulated, every simulation number sourced in code);
-   - **one real Quick run measured against the 25-minute estimate: not done yet.** It needs the owner at the checkpoints: start Claude Code with `--plugin-dir <repo>/plugins/campaign-lab` in a Campaign Lab project where the company already has a run, run a quick run, then `cl-check-step <run> timing`. The 25- and 32-minute times are marked "estimated" (Setup's run-size question, the README, `effort-levels.md`, `rules.md`, the Architecture's time line) until then; after the run, replace them with the measured time and drop "estimated" (the Architecture reads it from the `effort-levels.md` rows).
+   - **one real Quick run measured against the 25-minute estimate: not done yet.** It needs the owner at the checkpoints: start Claude Code with `--plugin-dir <repo>/plugins/campaign-lab` in a Campaign Lab project where the company already has a run, run a quick run, then `cl-check-step <run> timing`. The 25- and 50-minute times are marked "estimated" (Setup's run-size question, the README, `effort-levels.md`, `rules.md`, the Architecture's time line) until then; after the run, replace them with the measured time and drop "estimated" (the Architecture reads it from the `effort-levels.md` rows).
 4. **One release together: 1.2.0**, after the owner's yes. Release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
 
 ## Standing rules to keep in mind

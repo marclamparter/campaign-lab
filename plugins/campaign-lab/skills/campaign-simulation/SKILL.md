@@ -13,7 +13,7 @@ metadata:
 
 ## 1. Build the input file
 
-The media planner writes `<run>/raw/08-sim-input.json` (every option it shows at checkpoint 3). After checkpoint 3 `cl-simfiles <run> --chosen <id>` runs it, with and without stop rules and day by day, and writes `08-simulation` and `09-monitor` by code (V88).
+The media planner writes `<run>/raw/08-sim-input.json` (every option it shows at checkpoint 3). After checkpoint 3 `cl-simfiles <run> --chosen <id>` runs it, with and without stop rules and day by day, and writes `08-simulation` and `09-monitor` by code (V88). From plugin 1.2.0-dev.4 it writes only their `.json` and `.evidence.json` (the page renders the report; full rows in `raw/08-simulation-detail.json` and `raw/09-monitor-detail.json`), leads a mixed option with its paid part (`combined` and `organic` are labelled forecasts, V99), and shows options that differ by less than their channel set, 20% of budget or 25% of days once, with a line in `data.flags` (V100).
 
 ```json
 {
@@ -117,6 +117,7 @@ Full example: `tests/fixtures/sample-organic.json`.
 - **Flags:** moves of more than 4 positions, a new page into the top 4, mostly informational volume, a ramp midpoint under month 6, hours over capacity, no tools or production cost.
 - **Paid on the same basis:** a paid option (or the `paid` part of a mixed option) can take `"team": {"hours_per_week": {...}}`; then `team_cost`, `total_cost` and `cost_per_mql_total` are reported. Outside paid mode, paid without team hours is flagged.
 - **Mixed:** `{"id": "...", "kind": "mixed", "paid": {<paid option without id>}, "organic": {<organic option without id>}}`. Shared `assumptions` apply to both parts unless a part overrides them.
+- **Single channel:** a plain paid block, or a `mix` with one part; both run (V97).
 - **Channel mix** (paid budget split over channels, e.g. LinkedIn + sponsored articles, from `08-media-plan.json` → `channel_split`): `{"id": "...", "kind": "paid", "label": "...", "mix": [{"id": "linkedin", <paid option fields: channel, buying, budget, days, assumptions>}, {"id": "sponsored", ...}]}`. Each part runs with its own budget and assumptions; the option's results are the parts added up per run (spend, impressions, clicks, leads, MQLs; rates and costs per result worked out again), with each part's own results under `mix`. Daily mode takes a part's id as `<option>/<part>` (that part's A/B, stop rules and fatigue), or the mix's own id: the parts added up per run, day by day, matching the summary. **`cl-simfiles` always writes the whole-mix play-out** (`raw/09-daily-<mix option id>.json`) for the chosen option when it is a channel mix, because the dashboard's day-by-day chart reads it.
 
 ## 2. Run it
@@ -135,7 +136,7 @@ After checkpoint 3 the coordinator writes the simulation and day-by-day files by
 cl-simfiles <run> --chosen <option-id>
 ```
 
-`<N>` follows the effort level, from the brief: quick run 2,000, full run 5,000 (`${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`). `cl-simfiles` uses the same `<N>` and the default seed 42 (same input → same result), so they match. Without `--runs` the script uses 2,000; below 1,000 it refuses. Record the count from the output file (`meta.runs`) as `runs` in `08-simulation.json`. An input error prints `simulate.py: input error: …` and exits 2: fix the input, don't work around it. Stdout shows a short comparison table and any warnings; the full result is in the `--out` file.
+`<N>` follows the effort level, from the brief: quick run 2,000, full run 5,000 (`${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`). `cl-simfiles` uses the same `<N>` and the default seed 42 (same input → same result), so they match. Without `--runs` the script uses 2,000; below 1,000 it refuses. Record the count from the output file (`meta.runs`) as `runs` in `08-simulation.json`. An input error prints `simulate.py: input error: …` and exits 2: fix the input, don't work around it. Stdout shows a short summary (X5): per option the main metric P10/P50/P90, the chance under the target, `target_at_70`, results P10/P50/P90, spend P50, the top 3 sensitivities, and for a mix each channel's results and cost per result at P50 (a mixed option leads with its paid part, then the combined figure, labelled a forecast). Read it instead of paging the `--out` file; `cl-simulate --summary <out.json>` prints it again without re-running. `cl-simulate --limits` prints the input limits as plain text, to paste into a brief.
 
 Balance (strategist at step 6, media planner at step 8; rules.md V79–V83):
 
@@ -157,13 +158,15 @@ The input is the plan as one option, its target as `ceiling.<metric>`, plus a `b
 }
 ```
 
+`capacity.spend`, `capacity.days`, `days.min`, `days.max` and `floor.min_conversions` each take a number or `{"low", "high"}` (V97): the balance uses the cautious end (spend and `days.max` low; capacity `days`, `days.min` and the floor high) and reports a capacity range as `capacity_range`. `floor.min_conversions` (top level or in `balance`, default 15) is the results a channel needs to be judged (V98).
+
 `locks`: `budget` true is a cap (spend less, never more), `"fixed"` an exact amount; `target` and `days` true when Setup gave a number. `capacity` per paid part id (the part's `id` in a mix, or the option's id): the most it can spend over `days`; a part without one stays at or under its planned share (V80). `must_use`: parts never dropped. `unknown`: one `{low, high}` assumption of a part, swept for the value that reaches 70%.
 
 The script tries channel shares in 5-point steps, duration ×0.75–1.5 (within `days`), budget ×0.5–1.0, each within capacity, at `<N>` runs, and writes:
 
 | Key | What it holds |
 |---|---|
-| `start` | the plan as given: `budget`, `days`, `parts` (part, share, budget, capacity, capacity_source), `chance`, `target_at_70`, `p50`, `volume` |
+| `start` | the plan as given: `budget`, `days`, `parts` (part, share, budget, capacity, capacity_source, `capacity_range` when given as a range, `results_p50`, `results_metric`, `under_floor`), `chance`, `target_at_70`, `p50`, `volume` |
 | `pick` | the balanced plan, same fields; the plan with the most results at P50 among those at 70% or more |
 | `target_set` | the run's target when the target is not locked: the pick's 70% level rounded up (V81); `null` when locked |
 | `reaches` | the pick reaches 70% at its target |
@@ -171,6 +174,7 @@ The script tries channel shares in 5-point steps, duration ×0.75–1.5 (within 
 | `blocked` | `null`, or when the locks rule out 70%: `best_chance` (and its budget and days), `loosen` per lock (`{"lock", "value", "chance"}` or `"value": null` with a `note`), `unknown` (`value` and `direction`: the quote or rate that reaches 70%) |
 | `alternatives` | at most one: the plan at its planned duration (`kind: "keep_days"`), when the pick changed the duration |
 | `choices` | at most three, the recommended first: `approve`, `keep_days`; or when blocked `test_unknown`, `target`, `budget`, `days`, and `keep` last |
+| `floor`, `flags` | the floor used; one plain line per channel of the pick or an alternative under it, e.g. "LinkedIn: 30% (€8,100) buys about 6 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe." Also on stdout (V98) |
 
 ## 3. Read the summary output
 

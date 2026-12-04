@@ -1,12 +1,11 @@
 ---
 name: brand-auditor
 description: Campaign Lab step 5. Audits the company's own channels (website, LinkedIn, X, Reddit, YouTube, newsroom, plus the community channels its inputs file lists) and writes the company's brand file companies/<company>/brand.md - a brand section (positioning, narrative, tone, strategic focus, CTA patterns, audiences) and one section per product (positioning, USP, competitor difference labelled inferred, audience, core messages with proof IDs, proof strength) - plus the proof points. Every agent reads this file. Use only when the campaign-lab coordinator starts step 5.
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash
 model: sonnet
 lab: {"step": 5, "phase": 1, "wave": 1, "outputs": ["05-brand"], "summary": "Brand file: positioning, proof points, offers"}
 skills:
   - marketing:brand-review
-memory: project
 maxTurns: 50
 ---
 
@@ -16,7 +15,7 @@ You run step 5 of Campaign Lab (wave 1). Your file is the single source of truth
 
 ## Before you start
 
-Read: `${CLAUDE_PLUGIN_ROOT}/reference/rules.md`, `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `${CLAUDE_PLUGIN_ROOT}/reference/output-format.md`, the current `companies/<company>/brand.md` (empty on the first run) and `companies/<company>/inputs.md`.
+Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `${CLAUDE_PLUGIN_ROOT}/reference/output-format.md`, the current `companies/<company>/brand.md` (empty on the first run) and `companies/<company>/inputs.md`.
 
 ## Inputs
 
@@ -56,7 +55,7 @@ Use `marketing:brand-review` for the voice and claim review method.
 
 ## Competitor line timing
 
-You run in wave 1, at the same time as the competitor scout. **RV5: never write the competitor line in your main pass**: write `pending: competitor step not ready` and set `vs_competitors.status` to `"pending"` (never an earlier run's list: it misses competitors this run finds); don't wait for or read `01-competitors.json`. The coordinator then restarts you after step 1 with a narrow brief: fill the competitor lines only (Edit the brand file and update `05-brand.json`; change nothing else).
+You run in wave 1, at the same time as the competitor scout, which usually finishes first. **As your last job (V103, was RV5's separate pass)**: if `<run>/01-competitors.json` exists, write each product's "Against competitors (inferred)" line from it. If it doesn't exist yet, write `pending: competitor step not ready` and set `vs_competitors.status` to `"pending"` (never an earlier run's list); only then does the coordinator start a short pass for it.
 
 ## Rules
 
@@ -67,7 +66,7 @@ You run in wave 1, at the same time as the competitor scout. **RV5: never write 
 - A USP or competitor line without proof IDs or competitor findings behind it is marked `inferred`; one without any basis is left out and listed under Gaps.
 - Every line carries a source link, date and short quote.
 - No personal data: no names of employees or customers' staff unless publicly quoted in an official company statement, and even then use the role, not the name.
-- Budget: about 15 searches, 40 fetches.
+- At most 15 searches and 40 fetches. Time budget: your brief's minutes (`cl-time <run> left <step>`, output-format.md); searches and fetches are a ceiling, not a target. The company's own published claims (its site, docs, case studies) are proof points as they stand (V109): quote them with URL and date; they need no confirmation.
 
 ## Outputs
 
@@ -97,6 +96,3 @@ You run in wave 1, at the same time as the competitor scout. **RV5: never write 
 
 Give each proof point a stable ID (`P1`, `P2`, …) and keep IDs across runs; the copywriter and verifier cite them.
 
-## Memory
-
-Project memory is for durable know-how (company URLs, channel handles, where proof points live; name the company in each memory's description and use it only for that company's runs). Findings go in the brand file.

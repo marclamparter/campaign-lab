@@ -58,7 +58,7 @@ class Challenger(unittest.TestCase):
     def test_V45_reads_only_this_run_and_proposes_bolder_options(self):
         fm = frontmatter()
         tools = re.search(r"^tools: (.*)$", fm, re.M).group(1)
-        self.assertEqual(tools, "Read, Glob, Grep, Write")  # no web: this run's files only
+        self.assertFalse({"WebSearch", "WebFetch"} & {t.strip() for t in tools.split(",")})  # no web: this run's files only
         body = read(PLUGIN, "agents", "challenger.md")
         self.assertIn("this run's files only", body)
         self.assertIn("1 or 2 bolder options", body)
@@ -80,18 +80,18 @@ class Challenger(unittest.TestCase):
         fm = frontmatter()
         self.assertIn("model: opus", fm)
         self.assertIn("maxTurns: 10", fm)
-        self.assertIn("| challenger | – / – / 10 | – / – / 10 |", read(PLUGIN, "reference", "effort-levels.md"))
+        self.assertIn("| challenger | 4 / – / – / 10 | none (V119) |", read(PLUGIN, "reference", "effort-levels.md"))  # V94, V119
         st = {"plugin_version": "1.1.0-dev.5", "steps": {"06a-challenge": {"status": "done"}}}
         self.assertTrue(check_step.passes_problems(st))  # timed like every agent (V41)
         self.assertIn('"06a-challenge": {}', read(SKILL))
 
     def test_V47_checkpoint_2_shows_plan_and_options(self):
         q = json.loads(read(PLUGIN, "reference", "questions.json"))["challenge"]
-        self.assertEqual([o["label"] for o in q["options"]],
-                         ["Approve the plan", "Take bolder 1", "Take bolder 2", "Keep {days} days"])
+        self.assertEqual(len(q["options"]), 4)  # at most three choices plus Change an earlier answer (V83, V117)
+        self.assertEqual(q["options"][-1]["label"], "Change an earlier answer")
         skill = read(SKILL)
         self.assertIn("**at most three options** (V83)", skill)  # the run asks three of the four at most
-        self.assertIn("**Plan and challenge side by side (V47).**", skill)
+        self.assertIn("**Plan and challenge side by side (V47, V108).**", skill)
         self.assertIn("`bolder-1`, `bolder-2`", skill)
         self.assertIn('"after": "06a-challenge"', skill)
 
@@ -107,7 +107,7 @@ class Challenger(unittest.TestCase):
         lab = lab_map.load(PLUGIN)
         agent = [a for a in lab["agents"] if a["name"] == "challenger"][0]
         self.assertEqual(agent["model"], "Opus")
-        self.assertIn("ads", agent.get("skills") or [])
+        self.assertIn("campaign-simulation", agent.get("skills") or [])  # V103: preloads trimmed
         rail = [r["key"] for r in lab["rail"]]
         self.assertEqual(rail[rail.index("strategist") + 1], "challenger")
         self.assertIn("challenger", lab["arch_svg"])

@@ -25,31 +25,32 @@ import sys
 # `*` in the run folder matches any run, including weekly watch folders (runs/<date>-<company>-watch/).
 # `*` in companies/ matches any company folder except the template (see PROTECTED).
 ALLOWED_PATHS = {
-    "competitor-scout": ["runs/*/01-competitors.md", "runs/*/01-competitors.json",
+    "competitor-scout": ["runs/*/01-competitors.json",
                          "runs/*/01-competitors.evidence.json"],
-    "content-analyst": ["runs/*/02-content.md", "runs/*/02-content.json", "runs/*/raw/02-*",
+    "content-analyst": ["runs/*/02-content.json", "runs/*/raw/02-*",
                         "runs/*/02-content.evidence.json"],
-    "ads-analyst": ["runs/*/03-ads.md", "runs/*/03-ads.json", "runs/*/raw/03-*",
+    "ads-analyst": ["runs/*/03-ads.json", "runs/*/raw/03-*",
                     "runs/*/03-ads.evidence.json"],
-    "market-researcher": ["runs/*/04-market.md", "runs/*/04-market.json", "benchmarks/channels.md",
+    "market-researcher": ["runs/*/04-market.json", "benchmarks/channels.md",
                           "runs/*/04-market.evidence.json", "runs/*/raw/04-keywords.csv"],
-    "brand-auditor": ["companies/*/brand.md", "runs/*/05-brand.md", "runs/*/05-brand.json",
+    "brand-auditor": ["companies/*/brand.md", "runs/*/05-brand.json",
                       "runs/*/05-brand.evidence.json"],
-    "strategist": ["runs/*/06-strategy.md", "runs/*/06-strategy.json",
+    "strategist": ["runs/*/06-strategy.json",
                    "runs/*/06-strategy.evidence.json"],
-    "challenger": ["runs/*/06a-challenge.md", "runs/*/06a-challenge.json",
+    "challenger": ["runs/*/06a-challenge.json",
                    "runs/*/06a-challenge.evidence.json"],
-    "copywriter": ["runs/*/07-copy.md", "runs/*/07-copy.json",
+    "copywriter": ["runs/*/07-copy.json",
                    "runs/*/07-copy.evidence.json"],
-    "verifier": ["runs/*/07-verify.md", "runs/*/07-verify.json",
+    "verifier": ["runs/*/07-verify.json",
                  "runs/*/07-verify.evidence.json"],
-    "media-planner": ["runs/*/08-media-plan.md", "runs/*/08-media-plan.json",
+    "media-planner": ["runs/*/08-media-plan.json",
                       "runs/*/08-media-plan.evidence.json", "runs/*/raw/08-sim-input.json"],  # V88: cl-simfiles reads it
 }
 
 # Bash: command must start with one of these prefixes, with no shell chaining.
 TEARDOWN = "cl-teardown "  # bin/: the reverse-engineer-marketing teardown script
 SIMULATE = "cl-simulate "  # bin/: scripts/simulate.py
+TIME = "cl-time "  # bin/: scripts/timing.py; agents may only ask how much of their budget is left (V94)
 ALLOWED_COMMANDS = {
     "content-analyst": [TEARDOWN],
     "ads-analyst": [TEARDOWN],
@@ -101,12 +102,15 @@ def main():
     if sys.argv[1:2] == ["--secrets"]:
         guard_secrets(json.load(sys.stdin))
     call = json.load(sys.stdin)
+    guard_timing(call)
     if len(sys.argv) > 1:
         agent = sys.argv[1]
     else:
         kind = call.get("agent_type") or ""
         if not kind.startswith(PLUGIN + ":"):
-            sys.exit(0)  # the coordinator (main conversation) or another plugin's agent
+            if not kind:
+                guard_coordinator(call)  # the coordinator (main conversation)
+            sys.exit(0)  # or another plugin's agent
         agent = kind[len(PLUGIN) + 1:]
     if agent not in ALLOWED_PATHS:
         block(f"unknown agent '{agent}'.")
@@ -114,14 +118,25 @@ def main():
     args = call.get("tool_input", {}) or {}
     root = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or call.get("cwd") or os.getcwd())
 
+    tools = agent_tools(agent)
+    if tools is not None and tool not in tools:
+        block(f"{agent} may use only {', '.join(sorted(tools))} (its agent file's tools list).")
+    if tool in WEB_TOOLS or tool.startswith(CHROME):
+        why = web_closed(agent, root)
+        if why:
+            block(why)
     if tool == "Bash":
         cmd = (args.get("command") or "").strip()
+        if cmd.startswith(TIME) and not SHELL_META.search(cmd) and cmd.split()[2:3] == ["left"]:
+            sys.exit(0)
         prefixes = ALLOWED_COMMANDS.get(agent, [])
         if not any(cmd.startswith(p) for p in prefixes):
             block(f"{agent} may only run: {', '.join(p.strip() for p in prefixes) or 'no commands'}.")
         if SHELL_META.search(cmd):
             block("no pipes, redirects or chained commands.")
         words = cmd.split()
+        if cmd.startswith(SIMULATE) and ("--summary" in words or "--limits" in words) and "--out" not in words:
+            sys.exit(0)  # X5: read-only: the compact summary of an existing output, or the input limits
         if cmd.startswith(SIMULATE):
             # simulate.py always writes to --out, so it must be one of this agent's files.
             out = words[words.index("--out") + 1] if "--out" in words[:-1] else ""
@@ -137,16 +152,90 @@ def main():
                     block(f"--out must be one of {ALLOWED_PATHS[agent]}.")
         sys.exit(0)
 
+    if tool not in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
+        sys.exit(0)  # reading and looking up: allowed when the tool is on the agent's list
     path = args.get("file_path") or args.get("notebook_path") or ""
     if not path_ok(agent, path, root):
-        block(f"{agent} may only write {ALLOWED_PATHS[agent]} or its memory folder; got '{path}'.")
+        block(f"{agent} may only write {ALLOWED_PATHS[agent]} ; got '{path}'.")
     sys.exit(0)
+
+
+def agent_step(agent):
+    return next(os.path.basename(p).split(".")[0] for p in ALLOWED_PATHS[agent] if p.startswith("runs/*/") and p.endswith(".json"))
+
+
+PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WEB_TOOLS = ("WebSearch", "WebFetch")
+CHROME = "mcp__claude-in-chrome__"
+
+
+def agent_tools(agent):
+    """V101: the tools an agent may use are its agent file's `tools:` list, enforced here (Claude Code did not
+    enforce it for plugin agents: the media planner edited files with no Edit in its list)."""
+    try:
+        head = open(os.path.join(PLUGIN_ROOT, "agents", agent + ".md"), encoding="utf-8").read().split("---")[1]
+    except (OSError, IndexError):
+        return None
+    m = re.search(r"^tools:\s*(.+)$", head, re.M)
+    return {t.strip() for t in m.group(1).split(",")} if m else None
+
+
+def web_closed(agent, root):
+    """V95, V94: no web lookups in a narrow, retry or checkpoint pass, nor after 80% of a first pass's time budget:
+    those turns are for writing. Reads the run's code-stamped clock (timing.json)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import timing
+    act = timing.active_run(root)
+    if not act:
+        return None
+    step = agent_step(agent)
+    ps = [p for p in act[2].get("passes", []) if p.get("step") == step]
+    if not ps or ps[-1].get("ended"):
+        return None
+    p = ps[-1]
+    if p.get("why") != "first":
+        return ("no web lookups in a %s pass: use the files you have and write (rules.md, V95)." % p.get("why"))
+    budget = timing.BUDGETS.get(timing.effort(act[1]), timing.BUDGETS["full"]).get(step)
+    used = timing.secs(p["started"], timing.now()) / 60
+    if budget and used >= 0.8 * budget:
+        return ("time budget: %.1f of %d min used. Stop researching and write your JSON with what you have; "
+                "list what is left in 'gaps' (rules.md, V94)." % (used, budget))
+    return None
+
+
+def guard_timing(call):
+    """V93: timing.json is written only by cl-time and its hooks, never by hand (by an agent or the coordinator)."""
+    tool, args = call.get("tool_name", ""), call.get("tool_input", {}) or {}
+    if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit") and os.path.basename(
+            args.get("file_path") or args.get("notebook_path") or "") == "timing.json":
+        block("timing.json is stamped by code: use cl-time (rules.md, V93).")
+    cmd = (args.get("command") or "") if tool == "Bash" else ""
+    if "timing.json" in cmd and not cmd.strip().startswith("cl-time "):
+        block("timing.json is stamped by code: use cl-time (rules.md, V93).")
+
+
+COORDINATOR_OK = ("state.json", "10-recommendation.json", "10-recommendation.evidence.json")
+
+
+def guard_coordinator(call):
+    """V102: the coordinator never writes an agent's step files (it overwrote the challenger's balance inputs);
+    it sends the agent a message instead. It writes state.json, the recommendation and raw/coord-* files."""
+    tool, args = call.get("tool_name", ""), call.get("tool_input", {}) or {}
+    if tool not in ("Write", "Edit", "MultiEdit"):
+        return
+    p = (args.get("file_path") or "").replace(os.sep, "/")
+    m = re.search(r"(?:^|/)runs/[^/]+/(raw/)?([^/]+)$", p)
+    if not m or os.path.basename(p) in COORDINATOR_OK or m.group(2).startswith("coord-"):
+        return
+    owner = next((a for a in ALLOWED_PATHS if m.group(2).startswith(agent_step(a))), None)
+    if owner:
+        block(f"{m.group(2)} belongs to the {owner}: send it a message with the change (rules.md, V102).")
 
 
 def extra_files(agent):
     """V30: an agent may also write its own extra files (a keyword CSV, a table) in the run folder, named after its
     step: runs/<run>/<step>-<name> and runs/<run>/raw/<step>-<name> (e.g. 04-market-keywords.csv). Never another step's."""
-    step = next(os.path.basename(p).split(".")[0] for p in ALLOWED_PATHS[agent] if p.startswith("runs/*/") and p.endswith(".md"))
+    step = agent_step(agent)
     return ["runs/*/%s-*" % step, "runs/*/raw/%s-*" % step]
 
 
@@ -159,8 +248,6 @@ def path_ok(agent, path, root):
     parts = os.path.relpath(full, root).split(os.sep)
     if any(parts[:len(p)] == p for p in PROTECTED):
         return False
-    if parts[:3] == [".claude", "agent-memory", f"{PLUGIN}-{agent}"] and len(parts) > 3:
-        return True  # memory: project folder
     # Match segment by segment, so `*` never spans a folder boundary.
     for pat in ALLOWED_PATHS[agent] + extra_files(agent):
         segs = pat.split("/")

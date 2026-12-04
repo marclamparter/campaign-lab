@@ -17,6 +17,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simulate  # noqa: E402
+from check_step import version  # noqa: E402
+
+FOCUS_FROM = (1, 2, 0, 4)  # V99-V100 and JSON only: runs made with plugin 1.2.0-dev.4 or later
 
 RUNS = {"quick": 2000, "full": 5000}
 METRIC = {"growth": "cost_per_mql", "awareness": "cost_per_new_visitor"}
@@ -33,9 +36,9 @@ def load(*p):
         return json.load(fh)
 
 
-def save(obj, *p):
+def save(obj, *p, indent=1):
     with open(os.path.join(*p), "w", encoding="utf-8") as fh:
-        json.dump(obj, fh, indent=1, ensure_ascii=False)
+        json.dump(obj, fh, indent=indent, ensure_ascii=False)
 
 
 def write(text, *p):
@@ -62,8 +65,86 @@ def daily_name(oid):
     return "09-daily-%s.json" % oid.replace("/", "-")
 
 
+def channels(o):
+    """The option's channel set (V100): its paid channels, and its organic channel."""
+    kind = o.get("kind", "paid")
+    paid = o.get("paid") if kind == "mixed" else o if kind == "paid" else None
+    out = {str(p.get("channel") or p.get("id")) for p in (paid.get("mix") or [paid])} if isinstance(paid, dict) else set()
+    org = o if kind == "organic" else o.get("organic") if kind == "mixed" else None
+    if isinstance(org, dict):
+        out.add("organic:" + str(org.get("channel") or "+".join(k for k in ("accounts", "seo", "backlinks") if org.get(k))))
+    return out
+
+
+def differs(a, b):
+    """V100: two options differ only in channel set, total budget by 20% or more, or days by 25% or more."""
+    def apart(x, y, by):
+        if not x or not y:
+            return x != y
+        return abs(x - y) / min(x, y) >= by - 1e-9
+    return (a["_channels"] != b["_channels"] or apart(a.get("budget"), b.get("budget"), 0.20)
+            or apart(a.get("days") or 30 * (a.get("months") or 0), b.get("days") or 30 * (b.get("months") or 0), 0.25))
+
+
+SLIM_RESULTS = ("spend", "total_cost", "clicks", "leads", "cpl", "mql", "cost_per_mql", "cost_per_mql_total", "reach",
+                "new_visitors", "cost_per_new_visitor", "visits")
+DETAIL = "raw/08-simulation-detail.json"
+MON_DETAIL = "raw/09-monitor-detail.json"
+
+
+def slim(run, options, triggers, sens, metric):
+    """New runs keep 08-simulation.json to about 6 KB: the full rows, every trigger and sensitivity go to raw/; the step
+    file keeps the figures the page reads (the chosen option's break-even, pipeline view, triggers and sensitivity)."""
+    save({"options": options, "triggers": triggers, "sensitivity": sens}, run, *DETAIL.split("/"))
+    lead = (metric, "mql", "new_visitors", "spend", "total_cost")
+    out = []
+    for r in options:
+        r = json.loads(json.dumps(r))
+        if not r["chosen"]:
+            for k in ("deal_breakeven", "pipeline_view", "variants"):
+                r.pop(k, None)
+        r["results"] = {k: v for k, v in r["results"].items() if k in SLIM_RESULTS}
+        if r.get("combined"):
+            r.pop("parts", None)  # the same figures as the row (paid) and organic.results
+        for b in r.get("variants", []) + list((r.get("parts") or {}).values()) + [r.get("combined") or {}, r.get("organic") or {}]:
+            if isinstance(b.get("results"), dict):
+                b["results"] = {k: v for k, v in b["results"].items() if k in lead}
+        for k in ("leading_indicators", "keywords", "month_under_ceiling"):
+            (r.get("organic") or {}).pop(k, None)
+        out.append(r)
+    return out
+
+
+def slim_monitor(run, mon):
+    """New runs: each option's full stop rules and A/B test go to raw/; 09-monitor.json keeps the shares and days."""
+    save({"options": mon}, run, *MON_DETAIL.split("/"))
+    out = []
+    for m in mon:
+        ab = m.get("ab")
+        out.append(dict(m, stop_rules=[{k: r.get(k) for k in ("id", "rule", "action", "share_triggered")}
+                                       for r in m.get("stop_rules") or []],
+                        ab=ab and {"variable": ab.get("variable"), "share_winner_called": ab.get("share_winner_called"),
+                                   "day_called_p50": (ab.get("day_called") or {}).get("p50")}))
+    return out
+
+
+def write_sim_md(run, options, summary, sens, metric, ceiling, cur, runs, seed):
+    rows = "\n".join("| %s%s | %s | %s–%s | %s | %s |" % (
+        r["label"], " (chosen)" if r["chosen"] else "", money((r["results"].get(metric) or {}).get("p50"), cur),
+        money((r["results"].get(metric) or {}).get("p10"), cur), money((r["results"].get(metric) or {}).get("p90"), cur),
+        "–" if r["prob_under_ceiling"] is None else "%d%%" % round(100 * r["prob_under_ceiling"]),
+        money(r["target_at_70"], cur)) for r in options)
+    write("# 08 Simulation\n\nStep 08-simulation · written by scripts/sim_files.py from cl-simulate · %s · complete\n\n"
+          "## Summary\n\n%s\n\n## Options compared\n\n| Option | P50 | P10–P90 | Chance under %s | 70%% level |\n|---|---|---|---|---|\n%s\n\n"
+          "## Sensitivity\n\n%s\n\n## Sources\n\n1. cl-simulate output, raw/08-sim-output.json (%d runs, seed %d)\n"
+          % (now(), "\n".join("- " + s for s in summary), money(ceiling, cur), rows,
+             "\n".join("- %s (%s): swing %s" % (s["assumption"], s["option"], s["swing_p50"]) for s in sens) or "- none",
+             runs, seed), run, "08-simulation.md")
+
+
 def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     st = load(run, "state.json")
+    new = version(st.get("plugin_version")) >= FOCUS_FROM
     goal = (st.get("setup") or {}).get("goal") or load(run, "raw", "08-sim-input.json").get("goal")
     runs = runs or st.get("sim_runs") or (st.get("setup") or {}).get("sim_runs") or RUNS.get(st.get("effort"), 2000)
     rel = os.path.relpath(run, os.path.dirname(os.path.dirname(os.path.abspath(run))))
@@ -127,13 +208,45 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
                             for k, v in o["parts"].items()}
             org = o["parts"]["organic"]
             row["organic"] = {k: org.get(k) for k in ("hours", "month_under_ceiling", "leading_indicators", "keywords")}
+            if new:  # V99: the paid part's result is THE result; combined and organic are labelled forecasts
+                pc, oc, n = check_of(basis, metric), check_of(org, metric), row["months"]
+                row["combined"] = {"label": "Paid + organic combined, organic forecast over %s months, not confirmed" % n,
+                                   "results": row["results"], "prob_under_ceiling": row["prob_under_ceiling"],
+                                   "target_at_70": row["target_at_70"]}
+                row["organic"].update(label="Organic forecast, %s months, not confirmed" % n, results=results_of(org),
+                                      prob_under_ceiling=oc.get("prob_under_ceiling"), target_at_70=oc.get("target_at_70"))
+                fpaid = (fb.get("parts") or {}).get("paid") or {}
+                row.update(results=results_of(basis), prob_under_ceiling=pc.get("prob_under_ceiling"),
+                           target_at_70=pc.get("target_at_70"), passes_ceiling_p50=pc.get("passes_p50"))
+                row["variants"][0].update(results=results_of(fpaid),
+                                          prob_under_ceiling=check_of(fpaid, metric).get("prob_under_ceiling"))
+        row["_channels"] = channels(next(c for c in cfg["options"] if c.get("id") == o["id"]))
         options.append(row)
         for r in ((o.get("sensitivity") or {}).get("ranked") or [])[:3]:
             sens.append({"option": o["id"], "assumption": r["assumption"], "metric": (o.get("sensitivity") or {}).get("target"),
                          "spearman": r["spearman"], "swing_p50": r["swing_p50"], "p50_at_low": r["p50_at_low"],
                          "p50_at_high": r["p50_at_high"], "unit": "EUR" if "cost" in str((o.get("sensitivity") or {}).get("target")) else "count"})
         for t in o.get("triggers") or []:
-            triggers.append({"if": t.get("if") or t.get("when") or str(t), "then": t.get("then") or t.get("action") or ""})
+            triggers.append({"if": t.get("if") or t.get("when") or str(t), "then": t.get("then") or t.get("action") or "",
+                             "_o": o["id"]})
+    flags = []
+    if new:  # V100: options that don't differ are one option; the chosen one (or the first) is kept
+        kept = []
+        for r in sorted(options, key=lambda r: not r["chosen"]):
+            twin = next((k for k in kept if not differs(k, r)), None)
+            if twin is None:
+                kept.append(r)
+                continue
+            flags.append("Options %s and %s differ by less than 20%% in budget and 25%% in days, on the same channels; "
+                         "showing one (%s)." % (twin["id"], r["id"], twin["id"]))
+        options = [r for r in options if r in kept]
+        ids = {r["id"] for r in options}
+        sens = [x for x in sens if x["option"] in ids]
+        triggers = [t for t in triggers if t["_o"] in ids]
+    for r in options:
+        r.pop("_channels")
+    for t in triggers if not new else []:
+        t.pop("_o")
     pick = next(r for r in options if r["chosen"])
     cur = cfg.get("currency", "EUR")
     res = pick["results"]
@@ -142,7 +255,7 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     vol = res.get(vol_key) or {}
     chance = pick["prob_under_ceiling"]
     finding("08s-F1", "%s: %s per %s at P50 (%s–%s, P10–P90); about %s %s at P50."
-            % (pick["label"], money(main.get("p50"), cur), "MQL" if goal == "growth" else "new visitor",
+            % (pick["label"] + (" (paid part)" if new and pick.get("combined") else ""), money(main.get("p50"), cur), "MQL" if goal == "growth" else "new visitor",
                money(main.get("p10"), cur), money(main.get("p90"), cur), vol.get("p50"),
                "MQLs" if goal == "growth" else "new visitors"), "Options compared", metric)
     if chance is not None and ceiling is not None:
@@ -164,6 +277,11 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
                         "source": ceil_src.get("source") or "06-strategy.json data.balance"},
             "options": options, "sensitivity": sens, "breakeven": [], "ab_callable": ab_callable, "triggers": triggers,
             "written_by": "scripts/sim_files.py (L6): cl-simulate output copied by code"}
+    if new:
+        every = [{("option" if k == "_o" else k): v for k, v in t.items()} for t in triggers]
+        data.update(options=slim(run, options, every, sens, metric), flags=flags, detail=DETAIL,
+                    sensitivity=[x for x in sens if x["option"] == chosen],
+                    triggers=[{k: v for k, v in t.items() if k != "option"} for t in every if t["option"] == chosen])
     base = {"schema": "campaign-lab/step@2", "run": rel, "company": st.get("company"), "product": st.get("product"),
             "mode": st.get("mode") or "paid", "written": now(), "status": "complete", "decisions": [], "gaps": [],
             "sources": [{"id": "S1", "title": "cl-simulate output (%d runs, seed %d)" % (runs, seed), "url": None,
@@ -171,27 +289,20 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     summary = [f["text"] for f in findings[:4]]
     sim_doc = dict(base, step="08-simulation", agent="campaign-lab", inputs=["08-media-plan", "06-strategy"],
                    headline=findings[1]["text"][:140] if len(findings) > 1 else findings[0]["text"][:140],
-                   report=rel + "/08-simulation.md", evidence=rel + "/08-simulation.evidence.json", summary=summary,
+                   **({} if new else {"report": rel + "/08-simulation.md"}),  # new runs: JSON only, the page renders it
+                   evidence=rel + "/08-simulation.evidence.json", summary=summary,
                    key_findings=[{k: f[k] for k in ("id", "text", "label")} for f in findings],
                    key_numbers={metric: dict(main, type="simulated", source="raw/08-sim-output.json")}, data=data)
-    save(sim_doc, run, "08-simulation.json")
+    save(sim_doc, run, "08-simulation.json", indent=None if new else 1)  # new runs: one line, about 6 KB
     save({"schema": "campaign-lab/evidence@1", "step": "08-simulation", "run": rel, "written": now(), "findings": findings,
           "decisions": []}, run, "08-simulation.evidence.json")
-    rows = "\n".join("| %s%s | %s | %s–%s | %s | %s |" % (
-        r["label"], " (chosen)" if r["chosen"] else "", money((r["results"].get(metric) or {}).get("p50"), cur),
-        money((r["results"].get(metric) or {}).get("p10"), cur), money((r["results"].get(metric) or {}).get("p90"), cur),
-        "–" if r["prob_under_ceiling"] is None else "%d%%" % round(100 * r["prob_under_ceiling"]),
-        money(r["target_at_70"], cur)) for r in options)
-    write("# 08 Simulation\n\nStep 08-simulation · written by scripts/sim_files.py from cl-simulate · %s · complete\n\n"
-          "## Summary\n\n%s\n\n## Options compared\n\n| Option | P50 | P10–P90 | Chance under %s | 70%% level |\n|---|---|---|---|---|\n%s\n\n"
-          "## Sensitivity\n\n%s\n\n## Sources\n\n1. cl-simulate output, raw/08-sim-output.json (%d runs, seed %d)\n"
-          % (now(), "\n".join("- " + s for s in summary), money(ceiling, cur), rows,
-             "\n".join("- %s (%s): swing %s" % (s["assumption"], s["option"], s["swing_p50"]) for s in sens) or "- none",
-             runs, seed), run, "08-simulation.md")
+    if not new:
+        write_sim_md(run, options, summary, sens, metric, ceiling, cur, runs, seed)
     # 09-monitor: the day-by-day play-out of every option, events of the chosen one first
     mon, mf, actions = [], [], []
+    shown = {r["id"] for r in options}
     for oid, (rep, path) in daily.items():
-        if "/" in oid:
+        if "/" in oid or oid not in shown:
             continue
         evs = rep.get("part_events") or [dict(id=oid, **{k: rep.get(k) for k in ("stop_rules", "fatigue", "ab")})]
         acts, fat = [], []  # each {"day", "action"}; fatigue as {"day", "signal", "action"} (the page's markers)
@@ -247,19 +358,22 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
                    "evidence": [{"source": "S1", "quote": "per_day", "quote_by": "none", "snippet_unverified": False}],
                    "upstream": ["08s-F1"], "section": "Chosen option: day by day"})
     mon_doc = dict(base, step="09-monitor", agent="campaign-lab", inputs=["08-simulation"],
-                   headline=mf[0]["text"][:140], report=rel + "/09-monitor.md", evidence=rel + "/09-monitor.evidence.json",
+                   headline=mf[0]["text"][:140], **({} if new else {"report": rel + "/09-monitor.md"}), evidence=rel + "/09-monitor.evidence.json",
                    summary=[f["text"] for f in mf[:4]], key_findings=[{k: f[k] for k in ("id", "text", "label")} for f in mf],
                    key_numbers={},
-                   data={"chosen": chosen, "runs": runs, "daily_files": {k: v[1] for k, v in daily.items()}, "options": mon,
-                         "written_by": "scripts/sim_files.py (L6): cl-simulate --daily copied by code"})
-    save(mon_doc, run, "09-monitor.json")
+                   data={"chosen": chosen, "runs": runs, "daily_files": {k: v[1] for k, v in daily.items()},
+                         "options": slim_monitor(run, mon) if new else mon,
+                         "written_by": "scripts/sim_files.py (L6): cl-simulate --daily copied by code",
+                         **({"detail": MON_DETAIL} if new else {})})
+    save(mon_doc, run, "09-monitor.json", indent=None if new else 1)
     save({"schema": "campaign-lab/evidence@1", "step": "09-monitor", "run": rel, "written": now(), "findings": mf,
           "decisions": []}, run, "09-monitor.evidence.json")
-    write("# 09 Monitor (simulated)\n\nStep 09-monitor · written by scripts/sim_files.py from cl-simulate --daily · %s · complete\n\n"
-          "## Summary\n\n%s\n\n## Day by day, every option\n\n%s\n\n## Sources\n\n1. cl-simulate --daily, raw/09-daily-*.json\n"
-          % (now(), "\n".join("- " + f["text"] for f in mf),
-             "\n".join("### %s\n\n%s\n" % (m["id"], "\n".join("- " + a["action"] for a in m["actions"])) for m in mon)),
-          run, "09-monitor.md")
+    if not new:
+        write("# 09 Monitor (simulated)\n\nStep 09-monitor · written by scripts/sim_files.py from cl-simulate --daily · %s · complete\n\n"
+              "## Summary\n\n%s\n\n## Day by day, every option\n\n%s\n\n## Sources\n\n1. cl-simulate --daily, raw/09-daily-*.json\n"
+              % (now(), "\n".join("- " + f["text"] for f in mf),
+                 "\n".join("### %s\n\n%s\n" % (m["id"], "\n".join("- " + a["action"] for a in m["actions"])) for m in mon)),
+              run, "09-monitor.md")
     return sim_doc, mon_doc
 
 

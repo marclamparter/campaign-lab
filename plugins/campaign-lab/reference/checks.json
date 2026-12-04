@@ -1,0 +1,209 @@
+{
+ "about": "Every cl-check-step condition, sorted by the purpose (rules.md, V104). HARD stops the step only for what is illegal, an invented fact or plain nonsense; everything else is SOFT: a flag with one plain line for the human, and the run keeps going. scripts/check_step.py reads the level and the plain line from here (each entry's 'match' is a regex on the FIX text); tests/test_focus.py fails when a FIX message in the code has no entry. Applies to runs from 1.2.0-dev.4 on; older runs keep every FIX as a stop.",
+ "checks": [
+  {
+   "id": "file-missing",
+   "level": "hard",
+   "match": "\\.json is missing: write it",
+   "plain": "The step wrote no file. Answer 'retry' or 'skip this step'."
+  },
+  {
+   "id": "json-broken",
+   "level": "hard",
+   "match": "is not valid JSON|must be one JSON object|needs '[a-z_]+' as a|could not be opened",
+   "plain": "The step's file is broken. It is repaired automatically; nothing to answer."
+  },
+  {
+   "id": "wrong-run",
+   "level": "hard",
+   "match": "says step|the run's is|status '.*' must be one of",
+   "plain": "The file names the wrong run or step. It is repaired automatically; nothing to answer."
+  },
+  {
+   "id": "awareness-mql",
+   "level": "hard",
+   "match": "an awareness run has no MQL fields",
+   "plain": "An awareness plan carried lead targets. They are removed; nothing to answer."
+  },
+  {
+   "id": "fx-missing",
+   "level": "hard",
+   "match": "mixes € and \\$ but the run has no exchange rate|exchange rate needs rate, date",
+   "plain": "Money in two currencies without one dated rate would give wrong numbers. It is fixed before going on."
+  },
+  {
+   "id": "copy-untraced",
+   "level": "hard",
+   "match": "source must be a proof point|claim .* cites .*, which is not in |is not word for word|tags \\{.*\\} with no claim|has no working copy|not a drafted piece",
+   "plain": "A fact in the copy has no source, or copy is missing. It is fixed before you see it."
+  },
+  {
+   "id": "invented-input",
+   "level": "hard",
+   "match": "numbers without a source|which does not exist in this run|key finding .* is not in the evidence",
+   "plain": "A number or reason points at nothing in the research. It is sourced or removed before going on."
+  },
+  {
+   "id": "no-forecast",
+   "level": "hard",
+   "match": "needs 'simulated'|needs data.balance from|must name the script's output",
+   "plain": "An option has no simulated forecast. It is simulated before you compare options."
+  },
+  {
+   "id": "timing",
+   "level": "hard",
+   "match": "timing.json|stamped by code|has no 'passes'|passes\\[\\d+\\] needs|coordinator_seconds is missing",
+   "plain": "Run times must come from the clock. Fixed by code; nothing to answer."
+  },
+  {
+   "id": "verify-state",
+   "level": "hard",
+   "match": "steps.07-verify.verdict is|has a stale note|07-verify.json could not be opened",
+   "plain": "The copy check and the run's record disagree. Fixed automatically; nothing to answer."
+  },
+  {
+   "id": "mql-template",
+   "level": "hard",
+   "match": "MQL definition is still the template",
+   "plain": "What counts as a lead is not set yet. Answer with your definition (e.g. 'a demo request from a company of 50+ people')."
+  },
+  {
+   "id": "json-size",
+   "level": "hard",
+   "match": "KB: keep it about",
+   "plain": "A step file is too long to read quickly. The agent shortens it; nothing to answer."
+  },
+  {
+   "id": "json-big",
+   "level": "soft",
+   "match": "KB: aim for about",
+   "plain": "A step file is longer than needed. Nothing to answer."
+  },
+  {
+   "id": "headline-long",
+   "level": "soft",
+   "match": "headline is \\d+ characters",
+   "plain": "A headline is long. It is shortened on the page; nothing to answer."
+  },
+  {
+   "id": "checkpoint-words",
+   "level": "soft",
+   "match": "say the campaign type's name",
+   "plain": "A checkpoint line used an internal word. Reworded; nothing to answer."
+  },
+  {
+   "id": "copy-untagged",
+   "level": "soft",
+   "match": "has a number outside a tagged fact|outside a tagged fact: drop it|names the competitor",
+   "plain": "The mock-up copy states something not yet sourced. Check it before the ad runs; answer 'fine as a mock-up' or name the fix."
+  },
+  {
+   "id": "verifier-fix",
+   "level": "soft",
+   "match": "the verifier's fix for|which the verifier's fix replaces|every fail needs an exact fix",
+   "plain": "A suggested copy fix is not applied yet. Answer 'apply it' or 'keep as is'."
+  },
+  {
+   "id": "offer-fields",
+   "level": "soft",
+   "match": "data.offer ",
+   "plain": "The offer draft is missing a detail. It is filled in as 'to create'; nothing to answer."
+  },
+  {
+   "id": "company-constants",
+   "level": "soft",
+   "match": "only for company constants|trace the offer claim",
+   "plain": "Privacy URL, consent text or ad label still to come from you. Listed under 'to confirm'."
+  },
+  {
+   "id": "unit-missing",
+   "level": "soft",
+   "match": "needs 'unit'",
+   "plain": "A cost benchmark doesn't say what it is per (click, lead, MQL). It is used only as a cross-check."
+  },
+  {
+   "id": "vs-cheaper",
+   "level": "soft",
+   "match": "why it beats each cheaper channel",
+   "plain": "A costly channel was picked without comparing cheaper ones. Answer 'keep it' or 'compare first'."
+  },
+  {
+   "id": "learning-budget",
+   "level": "soft",
+   "match": "needs data.learning",
+   "plain": "A channel's learning budget is not stated. The forecast may be optimistic for the first weeks."
+  },
+  {
+   "id": "under-70",
+   "level": "soft",
+   "match": "reaches its target with \\d+%|choices: at most 3",
+   "plain": "The plan reaches its target less than 70% of the time. Answer 'keep the target' or pick one of the changes shown."
+  },
+  {
+   "id": "challenger-shape",
+   "level": "soft",
+   "match": "06a-challenge.json (data\\.verdict|verdict|options)",
+   "plain": "The challenger's note is incomplete. Read the plan as shown; nothing to answer."
+  },
+  {
+   "id": "reasoning",
+   "level": "soft",
+   "match": "needs based_on|needs data.reasoning|needs data.offer_gating",
+   "plain": "A reason in the plan isn't linked to a finding yet. Read it as the strategist's judgement."
+  },
+  {
+   "id": "input-checks",
+   "level": "soft",
+   "match": "needs data.input_checks|needs a 'resourced'",
+   "plain": "The forecast's most sensitive inputs were not re-checked. Treat the range as wider."
+  },
+  {
+   "id": "plan-links",
+   "level": "soft",
+   "match": "needs data.plan_implications|needs data.seo",
+   "plain": "A research step didn't say what it changes in the plan. Nothing to answer."
+  },
+  {
+   "id": "funnels",
+   "level": "soft",
+   "match": "needs data.funnels",
+   "plain": "Only one funnel was tested. Answer 'test the others' if you want gated vs open vs trial compared."
+  },
+  {
+   "id": "audience",
+   "level": "soft",
+   "match": "no buyer voice for",
+   "plain": "The research didn't hear from the chosen audience. A short research pass fills it; nothing to answer."
+  },
+  {
+   "id": "channels-few",
+   "level": "soft",
+   "match": "channel types scored",
+   "plain": "Few channel types were compared. Answer 'look wider' if a channel you expect is missing."
+  },
+  {
+   "id": "under-floor",
+   "level": "soft",
+   "match": "under the \\d+ needed",
+   "plain": "A channel buys too few results to judge it. Answer 'drop it' or 'keep it as a probe'."
+  },
+  {
+   "id": "options-same",
+   "level": "soft",
+   "match": "differ by less than",
+   "plain": "Two options were nearly the same, so one is shown. Nothing to answer."
+  },
+  {
+   "id": "stray-file",
+   "level": "soft",
+   "match": "not on the allowed list",
+   "plain": "A file the run doesn't need. It is not shown anywhere; it can be deleted."
+  },
+  {
+   "id": "over-budget",
+   "level": "soft",
+   "match": "over its time budget",
+   "plain": "A step took longer than planned. Nothing to answer."
+  }
+ ]
+}

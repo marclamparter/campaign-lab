@@ -82,7 +82,8 @@ class OwnFiles(unittest.TestCase):
     def test_each_agent_writes_only_its_step(self):
         self.assertEqual(write("competitor-scout", "runs/r/01-competitors.json"), 0)
         self.assertEqual(write("competitor-scout", "runs/r/02-content.json"), 2)
-        self.assertEqual(write("strategist", "runs/r/06-strategy.md"), 0)
+        self.assertEqual(write("strategist", "runs/r/06-strategy.json"), 0)
+        self.assertEqual(write("strategist", "runs/r/06-strategy.md"), 2)  # V96: no markdown step files
         self.assertEqual(write("copywriter", "runs/r/07-verify.json"), 2)
         self.assertEqual(write("verifier", "runs/r/07-verify.json"), 0)
 
@@ -97,7 +98,7 @@ class OwnFiles(unittest.TestCase):
         self.assertEqual(write("strategist", "runs/a/b/06-strategy.md"), 2)
 
     def test_memory_folder(self):
-        self.assertEqual(write("ads-analyst", ".claude/agent-memory/campaign-lab-ads-analyst/notes.md"), 0)
+        self.assertEqual(write("ads-analyst", ".claude/agent-memory/campaign-lab-ads-analyst/notes.md"), 2)  # V103: no memory writes
         self.assertEqual(write("ads-analyst", ".claude/agent-memory/campaign-lab-content-analyst/notes.md"), 2)
 
     def test_unknown_agent_blocked(self):

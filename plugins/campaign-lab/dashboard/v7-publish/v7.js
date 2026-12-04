@@ -45,6 +45,10 @@
   dash.draw("v7-basis", function (el) {  // mixed runs: every number is paid media; one note for paid + organic
     var o = rows("sim_options").filter(function (x) { return x.chosen && x.variant === "main"; })[0] || {};
     el.textContent = o.basis && o.combined_cost_per_mql_p50 != null ? " · Paid media + organic: " + eur(o.combined_cost_per_mql_p50) + "/MQL" : "";
+    // V99 (runs from 1.2.0-dev.4): the combined and organic figures' own labels, on hover; never the headline result
+    var t = [o.combined_label && o.combined_label + ": " + eur(o.combined_cost_per_mql_p50) + "/MQL, " + num(o.combined_mql_p50) + " MQLs (P50)",
+             o.organic_label && o.organic_label + ": " + num(o.organic_mql_p50) + " MQLs (P50)"].filter(Boolean).join("\n");
+    if (t) el.title = t; else el.removeAttribute("title");
   });
   dash.draw("v7-metrics", function (host) {
     var f = front(), o = rows("sim_options").filter(function (x) { return x.chosen && x.variant === "main"; })[0] || {};
@@ -130,6 +134,10 @@
     var top = Math.max(cap, p50) * 1.15, w = function (v) { return (v / top * 100).toFixed(1) + "%"; };
     el.title = "Expected " + eur(p50) + " per " + per + " (P50) against the " + eur(cap) + " cap";
     el.innerHTML = '<span class="v8-bar"><b class="' + (p50 > cap ? "over" : "") + '" style="width:' + w(p50) + '"></b><s style="left:' + w(cap) + '"></s></span><em>P50 ' + esc(eur(p50)) + '</em>';  // the cap is in the value above; the tick marks it
+  });
+  dash.draw("v7-runtime", function (el) {  // V93: machine time from timing.json (waits for the user never count); empty without it
+    var f = front();
+    el.textContent = f.machine_minutes == null ? "" : " Machine time " + f.machine_minutes + " min (target " + f.target_minutes + ", " + (f.time_effort || "full") + " run).";
   });
   dash.draw("v7-region-src", function (el) { var s = front().region_source; el.textContent = s ? "(" + s + ")" : ""; });
   dash.draw("v7-audience", function (inp) { var a = front().audience_short || front().audience || ""; inp.value = a; inp.title = a; });  // region shown in its own field  // full text on hover
@@ -335,11 +343,13 @@
     var all = (dash.data("front").data || []).map(function (r) { return r.product_name; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).slice(0, 2);
     var vals = { company: f.company || "not in this run", company_option: f.example ? "Example: " + (f.company_name || f.company) : "Last run: " + (f.company_name || f.company || "not in this run"), type: tp.name, suggested: (tp.suggested || []).join(", "), groups: L.groups_text || "",
                  revenue_note: f.breakeven_status === "confirmed" ? "" : (L.revenue_note || ""), result: tp.result || "",
-                 cap1: (tp.caps || [])[0] || "", cap2: (tp.caps || [])[1] || "", quick_runs: rs.quick || "", full_runs: rs.full || "" };
+                 cap1: (tp.caps || [])[0] || "", cap2: (tp.caps || [])[1] || "", quick_runs: rs.quick || "", full_runs: rs.full || "",
+                 lead_1: "A demo request", lead_1_what: "From a company in the target profile", lead_2: "A trial sign-up", lead_2_what: "With a work email",
+                 currency_default: "\u20ac", currency_other: "$", cur: "\u20ac" };  // V112, V116: preview values
     function fill(s) { return s == null ? s : String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in vals ? vals[k] : m; }); }
     var each = {
-      types: function () { return (L.types || []).map(function (x) { return [x.name]; }); },
-      products: function () { return all.map(function (p) { return [p]; }); },
+      types: function (o) { return (L.types || []).slice(0, o.max || 99).map(function (x) { return [x.name]; }); },  // V117: room for "Change an earlier answer"
+      products: function (o) { return all.slice(0, o.max || 99).map(function (p) { return [p]; }); },
       suggested: function (o) { return (tp.suggested || []).map(function (x) { return [cap(x), "", null, o.tag]; }); },
       more: function (o) { return (tp.more || []).map(function (x) { return [cap(x)]; }); }
     };
@@ -357,7 +367,7 @@
     if (!pv || !cq.title) return setup;
     return setup.concat((L.checkpoints || []).map(function (c) {  // preview: the checkpoints after Setup, Approve or Other
       var t = cq.title.replace("{n}", c.n).replace("{name}", cap(c.name)), ok = String((cq.approve || {})[c.n] || "").replace("{pick}", f.option_id || "");
-      return [{ chip: "Checkpoint " + c.n, cp: true, title: t, hint: cq.chat_line, opts: [["Approve", ok]] }];
+      return [{ chip: "Checkpoint " + c.n, cp: true, title: t, hint: cq.chat_line, opts: [["Approve", ok], ["Change an earlier answer", "Pick the answer to change; it is asked again"]] }];
     }));
   }
   var ans = {}, at = [0, 0];  // answers by "screen:question"; the open question

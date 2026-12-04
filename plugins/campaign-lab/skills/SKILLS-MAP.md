@@ -1,6 +1,6 @@
 # Skills map
 
-Which skills each Campaign Lab step and agent preloads, which skills we still write, and which rules go into agent files instead. Updated 2026-11-21 (channel modes; `content-strategy` and `social` installed).
+Which skills each Campaign Lab step and agent preloads, which skills we still write, and which rules go into agent files instead. Updated 2026-12-05 (V103: each agent preloads only the skills it uses; `ads`, `ab-testing` and `content-strategy` removed as unused).
 
 ## Installed skills
 
@@ -10,11 +10,8 @@ Which skills each Campaign Lab step and agent preloads, which skills we still wr
 | `competitor-profiling` | coreyhaines31/marketingskills | 2.1.9 | `${CLAUDE_PLUGIN_ROOT}/skills/competitor-profiling/` |
 | `reverse-engineer-marketing` (incl. `scripts/teardown.mjs`) | coreyhaines31/marketingskills | 1.2.0 | `${CLAUDE_PLUGIN_ROOT}/skills/reverse-engineer-marketing/` |
 | `customer-research` | coreyhaines31/marketingskills | 2.0.8 | `${CLAUDE_PLUGIN_ROOT}/skills/customer-research/` |
-| `ads` | coreyhaines31/marketingskills | 2.7.9 | `${CLAUDE_PLUGIN_ROOT}/skills/ads/` |
 | `ad-creative` | coreyhaines31/marketingskills | 2.13.5 | `${CLAUDE_PLUGIN_ROOT}/skills/ad-creative/` |
 | `copywriting` | coreyhaines31/marketingskills | 2.3.6 | `${CLAUDE_PLUGIN_ROOT}/skills/copywriting/` |
-| `ab-testing` | coreyhaines31/marketingskills | 2.0.7 | `${CLAUDE_PLUGIN_ROOT}/skills/ab-testing/` |
-| `content-strategy` (without `references/headless-cms.md`) | coreyhaines31/marketingskills | 2.1.8 | `${CLAUDE_PLUGIN_ROOT}/skills/content-strategy/` |
 | `social` (trimmed: `platforms`, `post-templates`, `carousel-frameworks`, `platform-limits` references only) | coreyhaines31/marketingskills | 2.6.0 | `${CLAUDE_PLUGIN_ROOT}/skills/social/` |
 
 The community skills are copies of marketingskills commit `5b2b400` (MIT, see `LICENSE-marketingskills.txt`). Each copy has a source line and a "Campaign Lab adaptations" block at the top of its `SKILL.md`; the upstream text below it is unchanged. To update one, copy the new upstream version and re-apply the block. Never edit the upstream repo.
@@ -27,13 +24,12 @@ Candidates from marketingskills commit `5b2b400` (same commit and licence as the
 
 | Skill | Version | Verdict | Would go to | Adaptations needed |
 |---|---|---|---|---|
-| `content-strategy` | 2.1.8 | Installed 2026-11-21 | strategist (organic topic prioritisation), market researcher (buyer-stage keywords) | Agents never ask the user (skip "Gather this context (ask if not provided)"); vendor studies (Foundation Inc. link-format table) and the unsourced "Facebook reach ~20% to under 2%" are claims; `references/headless-cms.md` not copied (out of scope) |
 | `social` | 2.6.0 | Installed 2026-11-21, trimmed | strategist (cadence, company page vs personal), copywriter (LinkedIn post copy, no AI tells) | Never publish or schedule ("Publishing From Your Agent" off); no DMs or comments on others' posts; cadences, "links kill reach" and the 1,200–1,500 character rule are practitioner claims, not reach data for the simulation; not copied: `listening.md` and `listening-sources-template.md` (curl recipes), `reverse-engineering.md` (Apify and PhantomBuster scraping), `ship-post.md` (compose links), `chinese-platforms.md`, `short-form-video.md`, `x-algorithm.md` |
 | `seo-audit` (community) | 2.2.9 | Not now | (brand auditor, later) | Technical and on-page audit; overlaps `marketing:seo-audit`. Its hreflang section fits a later multi-country audit of a company's site (e.g. country domains such as .co.uk and .com) |
 | `ai-seo` | 2.12.7 | Not now | (market researcher, later) | 190 KB, mostly AI-citation optimisation; useful later for the AI-answers downside, not needed for the model |
 | `programmatic-seo` | 2.1.3 | No | | Pages at scale; out of scope |
 
-No dedicated keyword-planning skill exists in the repo: keyword planning is covered by `content-strategy` (buyer-stage modifiers, scoring) plus `marketing:seo-audit` in keyword-research mode, under the R4 and R12 labelling rules.
+No dedicated keyword-planning skill exists in the repo: keyword planning is covered by `marketing:seo-audit` in keyword-research mode, under the R4 and R12 labelling rules.
 
 ### What `marketing:seo-audit` does without a paid connector
 
@@ -45,27 +41,22 @@ Checked 2026-11-21 (plugin 1.2.0). Without Ahrefs, Similarweb or another SEO con
 
 ## Step → agent → skills
 
-| Step | Agent (model) | Preloaded skills | Used for | Own rules in the agent file |
-|---|---|---|---|---|
-| 1 Competitors | competitor scout (Sonnet) | `competitor-profiling`, `marketing:competitive-brief` | Dated profiles, observed vs inferred, channel focus | R1 |
-| 2 Content | content analyst (Sonnet) | `competitor-profiling`, `reverse-engineer-marketing` | PESO scan, homepage and sitemap history, GitHub stars (`adoption`) | R1, R2, R11 |
-| 3 Ads | ads analyst (Sonnet) | `reverse-engineer-marketing`, `ads` | Ad-library links (`teardown.mjs ads`), teardown schema in `ads/references/creative-research-automation.md` | R1, R3, R11 |
-| 4 Market | market researcher (Sonnet) | `customer-research`, `marketing:seo-audit`, `content-strategy` | Buyer language, keyword and content gaps; keywords by buyer stage (organic, mixed) | R1, R4, R5, R11 |
-| 5 Brand | brand auditor (Sonnet) | `marketing:brand-review` | Voice and claim review method | R1, R6 |
-| 6 Strategy | strategist (Opus) | `marketing:campaign-plan`, `ads`, `content-strategy`, `social`, `campaign-simulation` | Brief structure; B2B and LinkedIn playbooks, kill rules; organic topic priorities and cadence per account | R1, R12 |
-| 7 Copy | copywriter (Opus) | `ad-creative`, `copywriting`, `marketing:draft-content`, `social` | Ad variants A/B, character limits, landing page, CTAs; LinkedIn post variants (organic, mixed) | R1, R12 |
-| 7 Verify | verifier (Haiku) | `copywriting`, `marketing:brand-review` | Supportable claims, `[NEED: ...]`, brand fit | R1, R7 |
-| 8 Media plan | media planner (Sonnet) | `ads` | Channel choice, B2B budget logic | R1, R5, R8 |
-| 8 Simulate, 9 Monitor | `cl-simfiles` (code, V88) | `campaign-simulation`, `ab-testing` | `simulate.py` summary and day by day; sample size, stop-rule days, fatigue bands | R1, R9 |
-| 4 Market (organic, mixed) | market researcher (Sonnet) | `customer-research`, `marketing:seo-audit`, `content-strategy` | Search volumes, intent, difficulty, CTR by position, competitors' organic presence | R4, R12 |
-| 6 Strategy (organic, mixed) | strategist (Opus) | `marketing:campaign-plan`, `ads`, `content-strategy`, `social` | Topic prioritisation, cadence by account; mixed: how paid and organic support each other | R12 |
-| 8 Media plan / Simulate (organic, mixed) | media planner, `cl-simfiles` | as above | Plan options in hours and months; organic model in `simulate.py` v1.3 | R12 |
-| 10 Recommend | `/campaign-lab:run` coordinator (skill, main conversation) | `marketing:performance-report` | Final readout format | R10 |
-| Weekly | content analyst, ads analyst, market researcher in watch mode (Haiku scan, Sonnet review of flagged items) | their own preloaded skills; `reverse-engineer-marketing` (Watch mode, `diff`), `competitor-profiling` (updating) | New moves since last week; industry and audience watch | R11 |
+| Step | Agent (model) | Preloaded skills | Used for |
+|---|---|---|---|
+| 1 Competitors | competitor scout (Sonnet) | `competitor-profiling` | Dated profiles, observed vs inferred, channel focus |
+| 2 Content | content analyst (Sonnet) | `reverse-engineer-marketing` | PESO scan, homepage history (at most 2), GitHub stars (`adoption`) |
+| 3 Ads | ads analyst (Sonnet) | `reverse-engineer-marketing` | Ad-library links (`teardown.mjs ads`) |
+| 4 Market | market researcher (Sonnet) | `customer-research`, `marketing:seo-audit` | Buyer language by role, keywords and content gaps, SEO in organic and mixed runs |
+| 5 Brand | brand auditor (Sonnet) | `marketing:brand-review` | Voice and claim review method |
+| 6 Strategy | strategist (Opus) | `campaign-simulation` | The balance input, funnels and channels as simulation options |
+| 6a Challenge | challenger (Opus) | `campaign-simulation` | Balance inputs for bolder options |
+| 7 Copy | copywriter (Sonnet) | `copywriting` | Mock-up copy, landing page, CTA; limits read from `ad-creative/references/` and `social/references/platform-limits.md` |
+| 7 Verify | verifier (Haiku) | `marketing:brand-review` | Supportable claims, brand fit |
+| 8 Media plan | media planner (Sonnet) | `campaign-simulation` | The simulation input, its limits and summary |
+| 8 Simulate, 9 Monitor | `cl-simfiles` (code, V88) | – | `simulate.py` summary and day by day |
+| 10 Recommend | `/campaign-lab:run` coordinator | – | Recommendation from the simulation files |
 
-Not mapped: `marketing:email-sequence` (out of scope), `marketing:content-creation` (overlaps `draft-content`).
-
-In agent frontmatter, plugin skills are named with the prefix (`marketing:campaign-plan`); project skills by folder name (`ads`).
+In agent frontmatter, plugin skills are named with the prefix (`marketing:brand-review`); project skills by folder name (`copywriting`).
 
 ## Skills we still write
 

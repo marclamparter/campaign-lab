@@ -81,10 +81,9 @@ class ReviewFixes(unittest.TestCase):
 
     def test_RV5_competitor_line_in_its_own_pass(self):
         ba, skill = read("agents", "brand-auditor.md"), read("skills", "run", "SKILL.md")
-        self.assertIn("never write the competitor line in your main pass", ba)
-        self.assertNotIn("As the last thing before writing, read `<run>/01-competitors.json`", ba)
+        self.assertIn("As your last job (V103, was RV5's separate pass)", ba)  # V103: no separate pass unless pending
         wave2 = skill[skill.index("2. **Wave 2.**"):skill.index("3. **Merge")]
-        self.assertIn("competitor-line pass", wave2)
+        self.assertIn("writes its own competitor line", wave2)
         self.assertIn("at most 5 turns", skill[skill.index("4. **Competitor lines (RV5).**"):])
 
 

@@ -1,7 +1,7 @@
 {
   "name": "campaign-lab",
-  "version": "1.2.0-dev.3",
-  "description": "A B2B campaign simulator: agents research a company's market, competitors and brand, propose one small digital campaign, write the copy and simulate it. Nothing is published and no money is spent.",
+  "version": "1.2.0-dev.4",
+  "description": "A lean campaign simulator for planning before budget is committed: agents research the market, competitors and audience, compare a few options (channel mix, funnel, budget, forecast range), draft mock-up copy and simulate each one. Nothing is published and no money is spent.",
   "author": {
     "name": "Campaign Lab"
   },

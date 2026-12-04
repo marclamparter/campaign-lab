@@ -105,7 +105,8 @@ class ReadmeMatchesTheBuild(unittest.TestCase):
         gates = len([k for k in q["checkpoint_about"] if k.isdigit()])
         self.assertIn("**%s checkpoints**" % words[gates].capitalize(), README)
         self.assertIn("each of the %d checkpoints" % gates, README)
-        self.assertIn("**Setup (%s short screens):**" % words[len(q["setup"])], README)
+        screens = [x for x in q["setup"] if not all(y.get("only") or y.get("once") for y in x)]  # V112: the lead and connections questions are asked only when they apply
+        self.assertIn("**Setup (%s short screens):**" % words[len(screens)], README)
         self.assertNotIn("what it found in the selected run", README)  # V64: the Architecture is never a run
         self.assertNotIn("unittest discover", README)  # the suite runs with pytest
 
