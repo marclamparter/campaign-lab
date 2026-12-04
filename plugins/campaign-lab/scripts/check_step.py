@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one step's JSON after every agent pass (plain code, standard library only).
 
-Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation  (or: checkpoint, verify-scope)
+Usage:  python3 scripts/check_step.py runs/<run> <step>      e.g. ... 08-simulation  (or: checkpoint, timing, verify-scope)
         python3 scripts/check_step.py --hook                  (PostToolUse hook: the tool call on stdin)
 
 The /campaign-lab coordinator runs it after every pass of an agent: the first run, a rework, a resumed
@@ -182,26 +182,227 @@ PASSES_FROM = (1, 1, 0, 4)  # V41: runs from 1.1.0-dev.4 on record every agent p
 PASS_WHY = ("first", "rework", "checkpoint", "retry", "narrow", "rename")
 
 
+LEAN_FROM = (1, 2, 0, 2)  # V84-V92: the leaner flow, runs from 1.2.0-dev.2 on
+COORDINATOR_STEPS = ("setup", "inputs-merge", "10-recommendation", "08-simulation", "09-monitor", "wrap-up")
+TAG = re.compile(r"\{(P\d+|\d{2}[a-z]?-F\d+)\}")
+RISK = re.compile(r"(?i)\b(best|leading|#1|number one|fastest|cheapest|only|unique|unbeatable|guaranteed?|free|"
+                  r"world-class|unrivalled|unrivaled|revolutionary)\b")
+ID = re.compile(r"^(P\d+|\d{2}[a-z]?-[FD]\d+|S\d+)$")
+
+
+def norm(t):
+    return re.sub(r"\s+", " ", str(t or "")).strip().lower()
+
+
+def proof_points(run, st):
+    """{P#: its line in the brand file} for the run's company (V85)."""
+    project = os.path.dirname(os.path.dirname(os.path.abspath(run)))
+    try:
+        text = open(os.path.join(project, "companies", st.get("company") or "", "brand.md"), encoding="utf-8").read()
+    except OSError:
+        return {}
+    out = {}
+    for line in text.splitlines():  # the proof-point table: | P1 | product | claim | "quote" | sources | date | status |
+        m = re.match(r"^\|\s*(P\d+)\s*\|", line)
+        if m:
+            out.setdefault(m.group(1), line)
+    return out
+
+
+def finding_text(run, fid):
+    """A research finding's text and quotes, from its step's evidence file (V85, V84)."""
+    step = fid.split("-")[0]
+    import glob
+    for p in glob.glob(os.path.join(run, step + "-*.evidence.json")):
+        try:
+            for f in json.load(open(p, encoding="utf-8")).get("findings") or []:
+                if f.get("id") == fid:
+                    return " ".join([str(f.get("text") or "")] + [str(e.get("quote") or "") for e in f.get("evidence") or []])
+        except (OSError, ValueError):
+            pass
+    return None
+
+
+def copy_texts(d):
+    """Every line of working copy a reader sees: data.copy pieces (main and second) and the offer's title and outline."""
+    out = []
+    for piece in ((d.get("copy") or {}).get("pieces") or []):
+        for f in piece.get("fields") or []:
+            for k in ("main", "second"):
+                if f.get(k):
+                    out.append(("%s.%s.%s" % (piece.get("id"), f.get("label"), k), str(f[k])))
+    o = d.get("offer") or {}
+    if o.get("title"):
+        out.append(("offer.title", str(o["title"])))
+    for i, x in enumerate(o.get("outline") or []):
+        out.append(("offer.outline[%d]" % i, str(x)))
+    return out
+
+
+def copy_code_check(run, st, d):
+    """V85: the code check of working copy. Every tag {P7} / {04-F3} exists and the claim's quoted words are in that
+    source; no untagged number, superlative, 'free', 'guaranteed' or competitor name; V87: each verifier fix applied."""
+    fix, p = "FIX: 07-copy.json ", []
+    pps = proof_points(run, st)
+    claims = [c for c in d.get("claims") or [] if isinstance(c, dict)]
+    texts = copy_texts(d)
+    if not texts:
+        return [fix + "has no working copy in data.copy (rules.md, V85)."]
+    for c in claims:
+        src = str(c.get("source") or "")
+        if not TAG.fullmatch("{%s}" % src):
+            p.append(fix + "claim %r: source must be a proof point P# or a research finding NN-F# (rules.md, V85)." % c.get("text"))
+            continue
+        quote = pps.get(src) if src.startswith("P") else finding_text(run, src)
+        if quote is None:
+            p.append(fix + "claim %r cites %s, which is not in %s (rules.md, V85)."
+                     % (c.get("text"), src, "the brand file" if src.startswith("P") else "its evidence file"))
+        elif norm(c.get("text")) not in norm(quote):
+            p.append(fix + "claim %r is not word for word in %s: quote the source's words, don't paraphrase (rules.md, V85)."
+                     % (c.get("text"), src))
+    names = set()
+    try:
+        names = {str(c.get("name")).strip() for c in json.load(open(os.path.join(run, "01-competitors.json"), encoding="utf-8"))
+                 .get("data", {}).get("competitors") or [] if isinstance(c, dict) and c.get("name")}
+    except (OSError, ValueError):
+        pass
+    for where, t in texts:
+        for m in TAG.finditer(t):
+            if m.group(1) not in {c.get("source") for c in claims}:
+                p.append(fix + "%s tags {%s} with no claim in data.claims (rules.md, V85)." % (where, m.group(1)))
+        main = where.endswith(".main") or where.startswith("offer")
+        rest = t
+        for c in sorted(claims, key=lambda c: -len(str(c.get("text") or ""))):  # the tagged facts, cut out
+            rest = re.sub(re.escape(str(c.get("text") or "")) + r"\s*\{%s\}" % re.escape(str(c.get("source"))), " ", rest, flags=re.I)
+        rest = TAG.sub(" ", re.sub(r"\[(NEED|VISUAL)[^\]]*\]|https?://\S+", " ", rest))
+        if main and re.search(r"\d", rest):
+            p.append(fix + "%s has a number outside a tagged fact: %r (quote it from its source and tag it, or drop it; rules.md, V85)."
+                     % (where, t[:80]))
+        m = RISK.search(rest) if main else None
+        if m:
+            p.append(fix + "%s says %r outside a tagged fact: drop it or quote and tag its source (rules.md, V85)." % (where, m.group(0)))
+        for n in names:
+            if main and len(n) > 2 and re.search(r"\b%s\b" % re.escape(n), rest, re.I):
+                p.append(fix + "%s names the competitor %r: a comparison needs a fair, tagged fact (rules.md, V85)." % (where, n))
+    try:
+        v = json.load(open(os.path.join(run, "07-verify.json"), encoding="utf-8")).get("data") or {}
+    except (OSError, ValueError):
+        v = {}
+    blob = norm(" ".join(t for _, t in texts))
+    for f in v.get("fixes") or []:
+        if isinstance(f, dict) and f.get("replace") is not None and norm(f["replace"]) and norm(f["replace"]) not in blob:
+            p.append(fix + "the verifier's fix for %s is not in the copy as written: apply %r word for word (rules.md, V87)."
+                     % (f.get("where"), f.get("replace")))
+        if isinstance(f, dict) and f.get("find") and norm(f["find"]) in blob and norm(f["find"]) not in norm(f.get("replace")):
+            p.append(fix + "%s still has %r, which the verifier's fix replaces (rules.md, V87)." % (f.get("where"), f["find"]))
+    return p
+
+
+def cites_problems(run, st, d):
+    """V84: message_why, channel_why and hook_why cite IDs that exist (finding, P#, own decision or source)."""
+    p = []
+    pps = proof_points(run, st)
+    own = {x.get("id") for x in (d.get("_decisions") or [])}
+    for k in ("message_why", "channel_why", "hook_why"):
+        w = d.get(k)
+        ids = (w or {}).get("based_on") if isinstance(w, dict) else None
+        if not ids:
+            p.append("FIX: 06-strategy.json data.%s needs based_on: the finding, proof point or decision IDs it rests on (rules.md, V84)." % k)
+            continue
+        for i in ids:
+            i = str(i)
+            ok = (i in pps) if i.startswith("P") else (i in own) if re.match(r"06-D\d+$", i) else \
+                True if i.startswith("S") else finding_text(run, i) is not None
+            if not ok:
+                p.append("FIX: 06-strategy.json data.%s cites %s, which does not exist in this run (rules.md, V84)." % (k, i))
+    if not isinstance(d.get("offer_gating"), dict) or "gated" not in d["offer_gating"]:
+        p.append("FIX: 06-strategy.json needs data.offer_gating {gated, why, other}: asked at checkpoint 2 (rules.md, V86).")
+    return p
+
+
+def lean_problems(run, step, doc, st):
+    """V84-V91 for runs from LEAN_FROM on."""
+    d, p = doc.get("data") or {}, []
+    if step == "06-strategy":
+        p += cites_problems(run, st, dict(d, _decisions=doc.get("decisions") or []))
+    if step == "06a-challenge" and not (isinstance(d.get("reasoning"), list) and d["reasoning"]):
+        p.append("FIX: 06a-challenge.json needs data.reasoning: each of message, message_why, channel_why, hook and "
+                 "hook_why checked against what it cites (rules.md, V84).")
+    if step == "07-copy":
+        p += copy_code_check(run, st, d)
+    if step == "07-verify" and d.get("verdict") == "rework":
+        fails = [c for c in (d.get("claims") or []) + (d.get("rules") or []) if isinstance(c, dict) and c.get("result") == "fail"]
+        if len(d.get("fixes") or []) < len(fails):
+            p.append("FIX: 07-verify.json: every fail needs an exact fix {where, find, replace} in data.fixes (rules.md, V87).")
+    if step == "08-media-plan" and st.get("mode") != "organic":
+        ic = [x for x in d.get("input_checks") or [] if isinstance(x, dict) and x.get("assumption") and x.get("result")]
+        if len(ic) < 3:
+            p.append("FIX: 08-media-plan.json needs data.input_checks: the sources of the 3 inputs the result depends on "
+                     "most, each with url, quote, accessed and result (rules.md, V89).")
+    if step == "08-media-plan" and os.path.exists(os.path.join(run, "raw", "08-sim-input.json")):
+        bare = unsourced(json.load(open(os.path.join(run, "raw", "08-sim-input.json"), encoding="utf-8")))
+        if bare:
+            p.append("FIX: raw/08-sim-input.json has numbers without a source: %s. Give each its source (a finding, "
+                     "the inputs file, or 'assumption: <why>') (rules.md, V88)." % ", ".join(bare[:8]))
+    if step in ("02-content", "03-ads") and not d.get("plan_implications"):
+        p.append("FIX: %s.json needs data.plan_implications: 1-3 lines, what the findings change in the plan, each with "
+                 "based_on (rules.md, V91)." % step)
+    if step == "04-market" and st.get("mode") in ("organic", "mixed", "research") and not (d.get("seo") or {}).get("keywords"):
+        p.append("FIX: 04-market.json needs data.seo (keywords with volumes, backlink targets) in an organic, mixed or "
+                 "research-mode run (rules.md, V90).")
+    return p
+
+
+def unsourced(x, path=""):
+    """V88: every number the simulation uses names its source: the paths of ranges or values without one."""
+    out = []
+    if isinstance(x, dict):
+        if ("low" in x or "value" in x) and not str(x.get("source") or "").strip():
+            out.append(path.lstrip("."))
+        for k, v in x.items():
+            if k not in ("source", "balance"):
+                out += unsourced(v, path + "." + k)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            out += unsourced(v, "%s[%d]" % (path, i))
+    return out
+
+
+def timing_rows(st):
+    """V92: minutes per step, the coordinator's work included, from the recorded passes."""
+    rows = []
+    for key, s in (st.get("steps") or {}).items():
+        secs = sum(x.get("seconds") or 0 for x in (s or {}).get("passes") or [] if isinstance(x, dict))
+        by = {x.get("by") or "agent" for x in (s or {}).get("passes") or [] if isinstance(x, dict)}
+        if secs:
+            rows.append((key, round(secs / 60.0, 1), "/".join(sorted(by))))
+    return rows
+
+
 def passes_problems(st):
     """V41: every step that has run lists its passes in state.json (steps.<step>.passes), each with started,
     ended, seconds and why; elapsed.machine_seconds is their sum (a parallel wave counted once)."""
     if version(st.get("plugin_version")) < PASSES_FROM:
         return []
     out = []
+    lean = version(st.get("plugin_version")) >= LEAN_FROM  # V92: the coordinator's own work is timed too
     for key, s in (st.get("steps") or {}).items():
-        if not isinstance(s, dict) or key.startswith("checkpoint") or key in ("setup", "inputs-merge", "wrap-up") \
-                or s.get("status") not in ("done", "blocked", "failed"):
+        if not isinstance(s, dict) or s.get("status") not in ("done", "blocked", "failed") or (
+                not lean and (key.startswith("checkpoint") or key in ("setup", "inputs-merge", "wrap-up"))):
             continue
         ps = s.get("passes")
         if not isinstance(ps, list) or not ps:
-            out.append("FIX: state.json steps.%s has no 'passes': record each agent pass as {started, ended, seconds, "
-                       "why} (rules.md, V41)." % key)
+            out.append("FIX: state.json steps.%s has no 'passes': record each %s as {started, ended, seconds, "
+                       "why%s} (rules.md, %s)." % (key, "pass" if not (key.startswith("checkpoint") or key in COORDINATOR_STEPS)
+                                                  else "piece of your own work", ", by" if lean else "", "V92" if lean else "V41"))
             continue
         for i, x in enumerate(ps):
             if not (isinstance(x, dict) and x.get("started") and x.get("ended") and isinstance(x.get("seconds"), (int, float))
                     and x.get("why") in PASS_WHY):
                 out.append("FIX: state.json steps.%s.passes[%d] needs started, ended, seconds and why (one of %s) "
                            "(rules.md, V41)." % (key, i, ", ".join(PASS_WHY)))
+    if lean and not isinstance((st.get("elapsed") or {}).get("coordinator_seconds"), (int, float)):
+        out.append("FIX: state.json elapsed.coordinator_seconds is missing: the sum of your own timed work (rules.md, V92).")
     return out
 
 
@@ -358,6 +559,8 @@ def check(run, step, need_report=False):
             problems += new_run_problems(run, step, doc, st)
         if step == "06-strategy" and version(st["plugin_version"]) >= BALANCE_FROM:
             problems += balance_problems(run, doc["data"])
+        if version(st["plugin_version"]) >= LEAN_FROM:
+            problems += lean_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:
@@ -407,6 +610,17 @@ def main(argv=None):
         return 2
     if argv[1] == "verify-scope":  # V40: what the next verifier round rechecks (JSON for its brief)
         print(json.dumps(verify_scope(argv[0]), ensure_ascii=False, indent=1))
+        return 0
+    if argv[1] == "timing":  # V92: minutes per step, coordinator included
+        try:
+            st = json.load(open(os.path.join(argv[0], "state.json"), encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            print("FIX: state.json could not be opened (%s)." % e)
+            return 1
+        rows = timing_rows(st)
+        for key, mins, by in rows:
+            print("%-20s %6.1f min  %s" % (key, mins, by))
+        print("%-20s %6.1f min" % ("total", sum(r[1] for r in rows)))
         return 0
     if argv[1] == "checkpoint":
         problems, warnings = checkpoint_problems(argv[0]), []

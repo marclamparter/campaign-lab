@@ -87,11 +87,11 @@ class Channels(unittest.TestCase):
 
     def test_C4_agents_plan_the_channels(self):
         mp = open(os.path.join(PLUGIN, "agents", "media-planner.md"), encoding="utf-8").read()
-        si = open(os.path.join(PLUGIN, "agents", "simulator.md"), encoding="utf-8").read()
+        si = mp  # V88: the media planner writes the final simulation input
         for name in ("Reddit", "X", "sponsored articles", "backlinks"):
             self.assertRegex(mp, r"\b%s\b" % re.escape(name), "media planner")
         for key in ('"buying": "flat"', '"platform"', '"backlinks"'):
-            self.assertIn(key, si, "simulator agent")
+            self.assertIn(key, si, "media planner (simulation input)")
 
 
 if __name__ == "__main__":

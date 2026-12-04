@@ -102,6 +102,8 @@ The brief names the mode. Read playbook §6a and section 8 of the inputs file (h
  "assumptions": [{"name": "lead_to_mql", "value": {"low": 0, "high": 0}, "source": "S#|assumption"}],
  "alternative": "...",
  "message_why": {"text": "1-2 sentences", "based_on": ["04-F3", "05-F7"]},
+ "hook_why": {"text": "why this hook for this audience", "based_on": ["04-F5", "P3"]},
+ "offer_gating": {"gated": true, "why": "...", "other": "what ungated (or gated) would change", "based_on": ["04-F8"]},
  "channel_why": {"text": "1-2 sentences", "based_on": ["04-F9"], "vs_cheaper": "only with a Google or LinkedIn pick: why it beats each cheaper research channel, with their cost per result"},
  "channels_rejected": [{"channel": "...", "why_not": "...", "based_on": ["..."]}],
  "balance": {"source": "raw/06-strategy-balance.json", "metric": "cost_per_mql", "target": 0, "target_set": null,
@@ -117,7 +119,7 @@ The brief names the mode. Read playbook §6a and section 8 of the inputs file (h
 
 `product` is the one product the campaign is for (the run's product, or your pick when the run is for `all`). When the run is `main`, plan for every flagship in `05-brand.json` → `data.flagships`: one shared budget or one ad set per product, and say why; `products` lists all of them and `product` is the first (the one the dashboard's brand box shows); `positioning_used` copies that product's positioning, USP and proof strength from the brand file. The dashboard reads `product` to pick the product shown in the brand box.
 
-`message_why`, `channel_why` and `channels_rejected` feed the dashboard's front page: one or two sentences each, every one with `based_on` (finding, decision, proof point or source IDs). `alternative` stays the one alternative campaign you considered.
+`message_why`, `channel_why` and `channels_rejected` feed the dashboard's front page: one or two sentences each, every one with `based_on` (finding, decision, proof point or source IDs). `message_why`, `channel_why` and `hook_why` cite only IDs that exist (a research finding in its evidence file, `P#` in the brand file, your own `06-D#`); `cl-check-step` checks them in code and the challenger checks that each says what the line says (V84). `offer_gating` is your pick for the offer, gated or ungated, asked at checkpoint 2 with the strategy (V86): gate it when the lead is the point and the offer is worth a form; ungated when reach or trust comes first; `other` says what the other choice would change. `alternative` stays the one alternative campaign you considered.
 
 In organic or mixed mode, `organic` holds the organic plan (in organic mode the paid fields above describe the organic channel and stay as close to it as they fit; `channel` is e.g. `"seo+linkedin-organic"`):
 

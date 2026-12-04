@@ -572,10 +572,15 @@ def check_refs(b, key, doc, text):
 
 # ---------------------------------------------------------------- checkpoints
 
+def budget_cp(st):
+    """The checkpoint that picks the budget: 4 in runs before 1.2, 3 (copy and budget) from 1.2 on (V86)."""
+    return "4" if "4" in (st.get("checkpoints") or {}) else "3"
+
+
 def read_checkpoints(b, st):
     out = []
     cps = st.get("checkpoints") or {}
-    for n in ("1", "2", "3", "4"):
+    for n in ("1", "2", "3", "4") if "4" in cps else ("1", "2", "3"):  # V86: runs from 1.2 have three checkpoints
         cp = cps.get(n)
         key = "checkpoint-%s" % n
         sstate = step_state(st, key)
@@ -1352,7 +1357,7 @@ def build_story(b, st, docs, steps_by_key, rec, sim_options, sim_meta):
     else:
         missing(r, "recommend", "which copy runs with the chosen option: "
                                 + STORY_NO_FIELD % ("10-recommendation.json", "story.copy.recommend"))
-    pieces, lead, how, groups = read_copy(c7, data("06b-seo"))
+    pieces, lead, how, groups = read_copy(c7, data("06b-seo") or data("04-market").get("seo") or {})  # V90: SEO research in 04
     plan = organic_summary(data("06-strategy").get("organic"))
     if plan and not any(g["key"] == "organic" for g in groups):  # V59: an organic plan without organic copy still has its field
         groups.append({"key": "organic", "label": (LAB.get("copy_groups") or {}).get("organic") or "Organic", "lead": None, "pieces": []})
@@ -1460,14 +1465,14 @@ def build_story(b, st, docs, steps_by_key, rec, sim_options, sim_meta):
     r["recommend"] = rec.get("option")
     if not r["recommend"]:
         missing(r, "recommend", "no option in 10-recommendation.json")
-    cp4 = ((st.get("checkpoints") or {}).get("4") or {})
+    cp4 = ((st.get("checkpoints") or {}).get(budget_cp(st)) or {})
     if cp4.get("showings"):
         cp4 = ((cp4["showings"][-1] or {}).get("answer") or {})
     if cp4.get("decision"):
-        r["why"] = "Chosen at checkpoint 4 (rating %s): %s" % (cp4.get("rating"), cp4["decision"])
-        derived(r, "why", "the checkpoint 4 answer in state.json")
+        r["why"] = "Chosen at checkpoint %s (rating %s): %s" % (budget_cp(st), cp4.get("rating"), cp4["decision"])
+        derived(r, "why", "the budget checkpoint's answer in state.json")
     else:
-        missing(r, "why", "no checkpoint 4 answer in state.json")
+        missing(r, "why", "no budget checkpoint answer in state.json")
     if rec.get("learning_test_note"):
         r["note"] = rec["learning_test_note"]
     breakeven_line(r, chosen[0] if chosen else None, cur)
@@ -2748,14 +2753,19 @@ def font_faces():
         open(os.path.join(d, m.group(1)), "rb").read()).decode("ascii"), css)
 
 
+COPY_TAG = re.compile(r"\s?\{(?:P\d+|\d{2}[a-z]?-F\d+)\}")  # V85: the copy's fact tags, stripped on the page
+
+
 def scrub(b, value):
-    """Every string value (never a key) worded by W1/W2, through worded()'s rows."""
+    """Every string value (never a key) worded by W1/W2, through worded()'s rows; copy fact tags removed (V85)."""
     if isinstance(value, dict):
         if wording.is_file_view(value):  # V65: an agent's or skill's file, shown exactly as written
             return value
         return {k: scrub(b, v) for k, v in value.items()}
     if isinstance(value, list):
         return [scrub(b, v) for v in value]
+    if isinstance(value, str) and "{" in value:
+        value = COPY_TAG.sub("", value)
     if isinstance(value, str) and re.search(r"\bMISSING\b|\bunread\b|\bnot measured\b", value, re.I):
         worded(b, "")  # loads the rows
         return wording.reword(value, b._wording)
@@ -2849,13 +2859,13 @@ def build_faq(b, st, docs, rec, front, sim_meta, sim_options):
                 ["08-simulation.json options: prob_under_ceiling and cost_per_mql P50"])
         else:
             gap_line(q, "share of runs under the ceiling not in 08-simulation.json")
-        dec, rating = checkpoint_answer(st, "4")
+        dec, rating = checkpoint_answer(st, budget_cp(st))
         if dec:
-            add(q, "Chosen at checkpoint 4%s: %s." % (" (rating %s/5)" % rating if rating is not None else "",
-                                                     str(dec).rstrip(".")),
-                ["state.json checkpoints.4"])
+            add(q, "Chosen at checkpoint %s%s: %s." % (budget_cp(st), " (rating %s/5)" % rating if rating is not None else "",
+                                                      str(dec).rstrip(".")),
+                ["state.json checkpoints.%s" % budget_cp(st)])
         else:
-            gap_line(q, "no answer at checkpoint 4 in state.json")
+            gap_line(q, "no answer at the budget checkpoint in state.json")
         if f.get("below_floor"):
             add(q, "About %s MQLs at P50 is below the %s-MQL floor: a learning test, not proof."
                 % (f["mql_p50"], f["mql_floor"]),

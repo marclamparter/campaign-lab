@@ -130,8 +130,7 @@ class EvidenceFiles(unittest.TestCase):
         "competitor-scout": "01-competitors", "content-analyst": "02-content", "ads-analyst": "03-ads",
         "market-researcher": "04-market", "brand-auditor": "05-brand", "strategist": "06-strategy",
         "copywriter": "07-copy", "verifier": "07-verify", "media-planner": "08-media-plan",
-        "simulator": "08-simulation", "monitor": "09-monitor",
-    }
+    }  # 08-simulation and 09-monitor are written by code (cl-simfiles, V88), never by an agent
 
     def test_each_agent_writes_its_own_evidence_file(self):
         for agent, stem in self.OWN.items():

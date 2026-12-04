@@ -16,7 +16,7 @@ It works for any company. The plugin holds the rules, agents and scripts; your c
 > 2. `/plugin install campaign-lab@campaign-lab`, then restart Claude Code
 > 3. `/campaign-lab:run` in a folder for your Campaign Lab project. The first time, it sets up the folder for you.
 >
-> Then answer the Setup screens. At each of the 4 checkpoints, **Approve**, or type your changes. The full install, with the marketing plugin and the terminal commands, is below.
+> Then answer the Setup screens. At each of the 3 checkpoints, **Approve**, or type your changes. The full install, with the marketing plugin and the terminal commands, is below.
 
 ## Install
 
@@ -53,7 +53,7 @@ claude plugin install marketing@knowledge-work-plugins --scope user
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
-On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code. The bar at the bottom reads "/ install first, then run": "install" shows the three install steps, each with its own copy button, then "Already installed → Next"; "run" shows `/campaign-lab:run` with its copy button. Both open a preview of the questions Claude Code will ask (Setup and the four checkpoints); nothing in the preview is saved or run.
+On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code. The bar at the bottom reads "/ install first, then run": "install" shows the three install steps, each with its own copy button, then "Already installed → Next"; "run" shows `/campaign-lab:run` with its copy button. Both open a preview of the questions Claude Code will ask (Setup and the three checkpoints); nothing in the preview is saved or run.
 
 ## Try the examples
 
@@ -69,13 +69,13 @@ Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: 
 
 1. **Setup (5 short screens):** run size and company (**New company** first; the example company is offered too); campaign type, mode (paid, organic or mixed), duration and launch date; product and region; key metrics (pre-filled for the campaign type: approve or change them); the budget for the first test. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
-3. **Four checkpoints** (research, strategy, copy, budget). Each asks one thing: **Approve**, or type your changes (or "redo …" / "stop"). At checkpoint 4, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
-4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard: the **Simulation steps** rail on the left lists Setup, every agent and the four checkpoints; click a step for its details.
+3. **Three checkpoints** (research, strategy, copy and budget). Each asks one thing: **Approve**, or type your changes (or "redo …" / "stop"). At checkpoint 3, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
+4. **Read the result:** `runs/<date>-<company>-<name>/10-recommendation.md`, and the run's page in the dashboard: the **Simulation steps** rail on the left lists Setup, every step and the three checkpoints; click a step for its details.
 
 | Run size | Machine time | Simulation runs | When |
 |---|---|---|---|
-| **Quick** | about 35 minutes | 2,000 | a company already run once, with research under 30 days old to reuse |
-| **Full** | about 60 minutes | 5,000 | a company's first run (always), or when the market has changed |
+| **Quick** | about 25 minutes | 2,000 | a company already run once, with research under 30 days old to reuse |
+| **Full** | about 32 minutes | 5,000 | a company's first run (always), or when the market has changed |
 
 Time counts machine time only, not time waiting for you. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
 
@@ -83,11 +83,11 @@ Time counts machine time only, not time waiting for you. **Interrupted?** Type `
 
 - `/campaign-lab:run` starts the **coordinator**, a skill that works like a project manager: it starts each agent with a four-part brief (goal, output, inputs, boundaries), keeps the run's `state.json` and runs the checkpoints.
 - Each agent **starts fresh** and hands over through files in the run folder: a readable report (`.md`) and a short JSON summary (`.json`). The plugin's write guard (a hook that reads which agent is calling) lets each agent write only its own files.
-- **The 13 agents:** competitor scout, content analyst, ads analyst, market researcher and brand auditor (research); strategist, challenger (checks the plan against its own research and proposes bolder options), SEO specialist (organic and mixed runs), copywriter and verifier (decisions and copy); media planner, simulator and monitor (simulation). The coordinator writes the final recommendation.
+- **The 10 agents:** competitor scout, content analyst, ads analyst, market researcher (with SEO research) and brand auditor (research); strategist (balances the plan to a 70% chance) and challenger (checks the plan's reasoning and proposes bolder options) (decisions); copywriter and verifier beside the media planner (copy and budget). The simulation and day-by-day files are written by code (`cl-simfiles`); the coordinator writes the final recommendation.
 - **The simulation** (`cl-simulate`) is plain code: rates as Beta distributions, costs as log-normal, P10 / P50 / P90 over thousands of runs, with diminishing returns, ad fatigue and stop rules.
 - **Connections** ("add our HubSpot data", "send results to Slack", "exclude Meta") are saved in `companies/<company>/connections.md`. Claude connectors are the default; for an API key or webhook, Campaign Lab adds an empty line to `secrets.local.env` and **you** fill in the value (never in the chat). Check with `cl-connect status <company>`.
 
-![The Architecture view of one Campaign Lab run: the coordinator, Setup, the research, decision and simulation agents and the four checkpoints](docs/architecture.png)
+![The Architecture view of one Campaign Lab run: the coordinator, Setup, the research, decision and simulation agents and the three checkpoints](docs/architecture.png)
 
 On the dashboard, **Architecture** shows this picture. It is the system, the same for every run. Click an agent or skill to see its file as written: the front matter (role, model, tools, skills, turn limit) as a table, then the whole text, with a View on GitHub link. Click a checkpoint for what it reviews, the question and the options. What an agent found in a run is in that step's pop-up in the Simulation steps rail.
 
@@ -102,7 +102,7 @@ To go deeper, connect the tool the step names: for example Google Ads Keyword Pl
 | In your project | In the plugin (read-only) |
 |---|---|
 | `companies/<company>/`: inputs, brand file, idea bank, connections | `reference/rules.md` and `reference/playbook.md`: the rules every run follows |
-| `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 13 agents, the coordinator and the copied marketing skills |
+| `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 10 agents, the coordinator and the copied marketing skills |
 | `learnings.md`, `benchmarks/channels.md`: grow with every run | `scripts/`, `bin/`, `hooks/`: plain code, the `cl-*` commands and the guards |
 | `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the three examples (Claude Design, KUKA, Perplexity Search API) |
 

@@ -2019,7 +2019,12 @@ def run(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED, daily=None):
                 opt = opt["paid"]
             if opt.get("mix"):  # the whole mix: each part's day-by-day totals added up per run, as in the summary
                 sims = apply_gates(opt["mix"], [simulate_option(p, cfg["goal"], runs, seed) for p in opt["mix"]])
-                return {"meta": dict(meta, mode="daily"), "option": daily_report_mix(opt, sims)}
+                rep = daily_report_mix(opt, sims)
+                # L6: each part's events in the same file: stop-rule trigger days, the fatigue days, the A/B call day
+                rep["part_events"] = [{"id": p["id"], **{k: v for k, v in daily_report(p, cfg, s).items()
+                                                        if k in ("stop_rules", "fatigue", "ab")}}
+                                      for p, s in zip(opt["mix"], sims)]
+                return {"meta": dict(meta, mode="daily"), "option": rep}
             if opt.get("kind") == "organic":
                 raise InputError(f"'{daily}' is organic: there is no day-by-day mode; use per_month in the "
                                  f"summary output.")

@@ -85,7 +85,7 @@ class Questions(unittest.TestCase):
     def test_B6_checkpoints_are_approve_plus_other_only(self):
         q = questions()
         self.assertEqual([o["label"] for o in q["checkpoint"]["options"]], ["Approve"])
-        self.assertEqual(set(q["checkpoint_approve"]), {"1", "2", "3", "4"})
+        self.assertEqual(set(q["checkpoint_approve"]), {"1", "2", "3"})  # V86: copy and budget are one checkpoint
         self.assertIn("final_rating", q)
         skill = read(SKILL)
         self.assertNotIn("Rating 1–5?", skill)
@@ -199,17 +199,18 @@ class Prompts(unittest.TestCase):
         self.assertNotIn("open questions go under Gaps for the coordinator", st)
 
     def test_B10_monitor_json_first_and_strategy_updated(self):
-        self.assertIn("Write `09-monitor.json` first", read(PLUGIN, "agents", "monitor.md"))
+        # the monitor agent is gone (V88): 09-monitor.json is written by code, always complete
+        self.assertIn("09-monitor", read(PLUGIN, "scripts", "sim_files.py"))
         self.assertIn("A changed answer updates the step file", read(SKILL))
 
     def test_F2_asset_language_flagged(self):
         self.assertIn("language_gap", read(PLUGIN, "agents", "brand-auditor.md"))
         self.assertIn("to create", read(SKILL))
 
-    def test_F3_monitor_turns_match_research_on_full_runs(self):
-        turns = lambda a: int(re.search(r"^maxTurns: (\d+)$", frontmatter(os.path.join(PLUGIN, "agents", a + ".md")), re.M).group(1))
-        self.assertEqual(turns("monitor"), turns("market-researcher"))
-        self.assertIn("| monitor | – / – / 50 |", read(PLUGIN, "reference", "effort-levels.md"))
+    def test_F3_monitor_needs_no_turns(self):
+        # V88 replaced the monitor agent with code: no turn limit to hit
+        self.assertFalse(os.path.exists(os.path.join(PLUGIN, "agents", "monitor.md")))
+        self.assertNotIn("| monitor |", read(PLUGIN, "reference", "effort-levels.md"))
 
     def test_E4_lessons_are_kept(self):
         for text in (read(PLUGIN, "templates", "project", "learnings.md"), read(REPO, "LESSONS.md")):
@@ -219,7 +220,7 @@ class Prompts(unittest.TestCase):
 
     def test_E1_every_fix_has_a_rule(self):
         rules = read(PLUGIN, "reference", "rules.md")
-        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 84)):
+        for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 93)):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
 

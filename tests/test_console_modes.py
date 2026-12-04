@@ -114,7 +114,7 @@ class ConsoleModes(unittest.TestCase):
     def test_V1_preview_checkpoints_other_and_end(self):
         last = ("CO.last(); CO.pick(1);", "!!document.querySelector('#co-q .co-other input')")
         r = self.probe("plugin", SUBMIT, last)
-        self.assertEqual(r["chip"], "Checkpoint 4")
+        self.assertEqual(r["chip"], "Checkpoint 3")  # V86: copy and budget, the last checkpoint
         self.assertTrue(r["other_input"], "Other can be typed in at a checkpoint")
         self.assertTrue(r["endprev"] and not r["submit"], r)  # last button: End preview
         r = self.probe("plugin", SUBMIT, ("CO.last(); document.getElementById('co-endprev').click();",

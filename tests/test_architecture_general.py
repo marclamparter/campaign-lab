@@ -121,7 +121,7 @@ class ArchitectureIsGeneral(unittest.TestCase):
         import lab_map
         ev = self.page(self.runs[0])
         pops = ev(FILES)
-        self.assertGreater(sum(p["agent"] for p in pops), 10)
+        self.assertGreaterEqual(sum(p["agent"] for p in pops), 10)  # every agent (10 since V88, V90)
         for p in pops:
             with self.subTest(popup=p["key"]):
                 self.assertEqual(p["scroll"], "auto")  # scrolls inside the pop-up

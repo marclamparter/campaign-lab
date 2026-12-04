@@ -39,17 +39,12 @@ ALLOWED_PATHS = {
                    "runs/*/06-strategy.evidence.json"],
     "challenger": ["runs/*/06a-challenge.md", "runs/*/06a-challenge.json",
                    "runs/*/06a-challenge.evidence.json"],
-    "seo": ["runs/*/06b-seo.md", "runs/*/06b-seo.json", "runs/*/06b-seo.evidence.json"],
     "copywriter": ["runs/*/07-copy.md", "runs/*/07-copy.json",
                    "runs/*/07-copy.evidence.json"],
     "verifier": ["runs/*/07-verify.md", "runs/*/07-verify.json",
                  "runs/*/07-verify.evidence.json"],
     "media-planner": ["runs/*/08-media-plan.md", "runs/*/08-media-plan.json",
-                      "runs/*/08-media-plan.evidence.json"],
-    "simulator": ["runs/*/08-simulation.md", "runs/*/08-simulation.json", "runs/*/raw/08-*",
-                  "runs/*/08-simulation.evidence.json"],
-    "monitor": ["runs/*/09-monitor.md", "runs/*/09-monitor.json", "runs/*/raw/09-*",
-                "runs/*/09-monitor.evidence.json"],
+                      "runs/*/08-media-plan.evidence.json", "runs/*/raw/08-sim-input.json"],  # V88: cl-simfiles reads it
 }
 
 # Bash: command must start with one of these prefixes, with no shell chaining.
@@ -59,9 +54,7 @@ ALLOWED_COMMANDS = {
     "content-analyst": [TEARDOWN],
     "ads-analyst": [TEARDOWN],
     "strategist": [SIMULATE],  # V79: balances its plan before checkpoint 2 (--balance, --out raw/06-strategy-*)
-    "simulator": [SIMULATE],
     "media-planner": [SIMULATE],  # V37: simulated ranges for its options before checkpoint 4 (--out raw/08-media-plan-*)
-    "monitor": [SIMULATE],
 }
 BLOCKED_TEARDOWN = {"sc-ads", "filings"}  # paid API / needs coordinator approval
 SHELL_META = re.compile(r"[;&|`<>]|\$\(|\n")

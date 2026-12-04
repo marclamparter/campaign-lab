@@ -53,6 +53,10 @@ Free commands only: `site`, `stack`, `history`, `hero`, `sitemap-growth`, `adopt
 - No personal data: no names of individual posters, commenters or employees.
 - Stop when every competitor is scored. Budget: about 25 searches, 50 fetches.
 
+## What this changes in the plan (V91)
+
+End with `data.plan_implications`: 1–3 lines, each what your findings change in the plan (a channel to use or avoid, a gap to aim at, a format or offer competitors run long), with the finding IDs it rests on: `[{"text": "...", "based_on": ["03-F2"]}]`. The strategist reads these first.
+
 ## Outputs
 
 `<run>/02-content.md`: Summary, Activity score table (grouped by segment; competitor × channel, plus total, spikes marked), Per-competitor PESO findings, Community/developer, Content gaps, Changes since baseline, Gaps, Sources.

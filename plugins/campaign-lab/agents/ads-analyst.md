@@ -46,6 +46,10 @@ Only: `cl-teardown <command> <args> --out <run>/raw/03-<name>.json`. Free comman
 - Reach, spend, clicks and CPL of competitor ads are not public. Run length, ad count and format variety are **proxies**; label them.
 - No personal data. Budget: about 15 searches, 40 fetches.
 
+## What this changes in the plan (V91)
+
+End with `data.plan_implications`: 1–3 lines, each what your findings change in the plan (a channel to use or avoid, a gap to aim at, a format or offer competitors run long), with the finding IDs it rests on: `[{"text": "...", "based_on": ["03-F2"]}]`. The strategist reads these first.
+
 ## Outputs
 
 `<run>/03-ads.md`: Summary, Ad activity table (grouped by segment; competitor × library: active ads, 30-day new, longest run, formats), What each competitor promotes, Longest-running ads, Sponsored trade media, Openings, Changes since baseline, Gaps, Sources.

@@ -464,14 +464,15 @@ class CLIAndGuard(unittest.TestCase):
                               input=json.dumps(call), capture_output=True, text=True).returncode
 
     def test_guard_limits_simulate_out_path(self):
-        ok = "cl-simulate runs/x/raw/08-sim-input.json --out runs/x/raw/08-sim-output.json"
-        self.assertEqual(self.guard("simulator", ok), 0)
-        self.assertEqual(self.guard("monitor", ok.replace("--out runs/x/raw/08-sim-output.json",
-                                                          "--out runs/x/raw/09-daily-a.json --daily a")), 0)
-        self.assertEqual(self.guard("simulator", ok.replace("08-sim-output", "../01-competitors")), 2)
-        self.assertEqual(self.guard("monitor", ok), 2)  # monitor may not write 08-*
-        self.assertEqual(self.guard("simulator", "cl-simulate in.json"), 2)  # no --out
-        self.assertEqual(self.guard("simulator", ok + " > x.txt"), 2)
+        ok = "cl-simulate runs/x/raw/08-media-plan-sim-input.json --out runs/x/raw/08-media-plan-sim.json"
+        self.assertEqual(self.guard("media-planner", ok), 0)
+        self.assertEqual(self.guard("strategist", "cl-simulate runs/x/raw/06-strategy-balance-input.json --balance "
+                                                  "--out runs/x/raw/06-strategy-balance.json"), 0)
+        self.assertEqual(self.guard("media-planner", ok.replace("08-media-plan-sim.json", "../01-competitors.json")), 2)
+        self.assertEqual(self.guard("strategist", ok), 2)  # the strategist may not write 08-*
+        self.assertEqual(self.guard("media-planner", "cl-simulate in.json"), 2)  # no --out
+        self.assertEqual(self.guard("media-planner", ok + " > x.txt"), 2)
+        self.assertEqual(self.guard("copywriter", ok), 2)  # no commands
 
 
 if __name__ == "__main__":

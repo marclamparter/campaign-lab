@@ -4,7 +4,7 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 
 ## When to use which
 
-- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for <company>: full run, about 60 minutes").
+- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for <company>: full run, about 32 minutes").
 - **Full run:** also when the market has changed a lot (new competitor, launch, spikes flagged in recent watches), when the latest research is older than 30 days, or when the user asks.
 - **Quick run:** only for a company already run once, when a run or weekly watch less than 30 days old exists and no major change is flagged since. Reuses that research and fills only what is new or missing. With nothing to reuse, research gets the full caps even in a quick run.
 
@@ -22,10 +22,8 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 | strategist | – / – / 20 | – / – / 20 | Same job |
 | challenger | – / – / 10 | – / – / 10 | Same job; this run's files only |
 | copywriter | – / – / 20 | – / – / 20 | Same job |
-| verifier | – / 15 / 20 | – / 10 / 20 | Claim trace in full; research spot-check 3 claims instead of 5 |
-| media planner | 10 / 15 / 35 | 4 / 6 / 35 | Platform rules re-checked only if last check is over 30 days old |
-| simulator | – / – / 35 | – / – / 35 | 2 options instead of 3 |
-| monitor | – / – / 50 | – / – / 20 | Same job; writes its JSON first |
+| verifier | – / 8 / 10 | – / 8 / 10 | One pass after the code check (V87); no research spot-check (V89) |
+| media planner | 10 / 15 / 35 | 4 / 6 / 35 | Platform rules re-checked only if last check is over 30 days old; sources of the top 3 inputs always (V89) |
 
 ## Simulation runs
 
@@ -42,9 +40,9 @@ Research caps are set to let research be done properly; cut them only in quick r
 
 Machine time is agent and script run time, not time spent waiting for the user at a checkpoint. The coordinator adds each step's run time to `state.json` → `elapsed` when the step finishes and shows elapsed against the limit at every checkpoint.
 
-| Level | Machine time limit | Verifier rework rounds (`verify_rounds`) |
+| Level | Machine time target | Verifier |
 |---|---|---|
-| Quick run | target 35 minutes | one, always; anything still open after it goes to checkpoint 3 |
-| Full run | target 60 minutes | two, always; anything still open after them goes to checkpoint 3 |
+| Quick run | target 25 minutes (1,500 s) | one independent pass after the code check, no rounds (V87) |
+| Full run | target 32 minutes (1,920 s) | the same |
 
-The target is measured from past runs (quick runs with reuse took 28–35 minutes; a new company's first run 59). It is a target, not a cut-off: past it, the coordinator says so at the next checkpoint, but no step is stopped before it has read its inputs, and verifier rework rounds always run.
+The targets come from the run review (`docs/research/run-review.md`, section 4): research, then strategy with its balance, then copy and the media plan side by side (V86), and the simulation and day-by-day files by code (V88). Earlier targets were 35 and 60 minutes; the measured quick Perplexity run took 51. Every step records its minutes, the coordinator's own work included (V92), so the next review reads them. It is a target, not a cut-off: past it, the coordinator says so at the next checkpoint, but no step is stopped before it has read its inputs.

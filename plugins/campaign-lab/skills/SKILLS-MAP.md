@@ -52,15 +52,14 @@ Checked 2026-11-21 (plugin 1.2.0). Without Ahrefs, Similarweb or another SEO con
 | 3 Ads | ads analyst (Sonnet) | `reverse-engineer-marketing`, `ads` | Ad-library links (`teardown.mjs ads`), teardown schema in `ads/references/creative-research-automation.md` | R1, R3, R11 |
 | 4 Market | market researcher (Sonnet) | `customer-research`, `marketing:seo-audit`, `content-strategy` | Buyer language, keyword and content gaps; keywords by buyer stage (organic, mixed) | R1, R4, R5, R11 |
 | 5 Brand | brand auditor (Sonnet) | `marketing:brand-review` | Voice and claim review method | R1, R6 |
-| 6 Strategy | strategist (Opus) | `marketing:campaign-plan`, `ads`, `content-strategy`, `social` | Brief structure; B2B and LinkedIn playbooks, kill rules; organic topic priorities and cadence per account | R1, R12 |
+| 6 Strategy | strategist (Opus) | `marketing:campaign-plan`, `ads`, `content-strategy`, `social`, `campaign-simulation` | Brief structure; B2B and LinkedIn playbooks, kill rules; organic topic priorities and cadence per account | R1, R12 |
 | 7 Copy | copywriter (Opus) | `ad-creative`, `copywriting`, `marketing:draft-content`, `social` | Ad variants A/B, character limits, landing page, CTAs; LinkedIn post variants (organic, mixed) | R1, R12 |
 | 7 Verify | verifier (Haiku) | `copywriting`, `marketing:brand-review` | Supportable claims, `[NEED: ...]`, brand fit | R1, R7 |
 | 8 Media plan | media planner (Sonnet) | `ads` | Channel choice, B2B budget logic | R1, R5, R8 |
-| 8 Simulate | simulator (Sonnet) | `campaign-simulation`, `ab-testing` | Runs `simulate.py`; sample size: can the test be called? | R1 |
-| 9 Monitor | monitor (Haiku) | `campaign-simulation`, `ab-testing`, `ads` | Day-by-day play-out on the same model; winner calls, Meta fatigue bands | R1, R9 |
+| 8 Simulate, 9 Monitor | `cl-simfiles` (code, V88) | `campaign-simulation`, `ab-testing` | `simulate.py` summary and day by day; sample size, stop-rule days, fatigue bands | R1, R9 |
 | 4 Market (organic, mixed) | market researcher (Sonnet) | `customer-research`, `marketing:seo-audit`, `content-strategy` | Search volumes, intent, difficulty, CTR by position, competitors' organic presence | R4, R12 |
 | 6 Strategy (organic, mixed) | strategist (Opus) | `marketing:campaign-plan`, `ads`, `content-strategy`, `social` | Topic prioritisation, cadence by account; mixed: how paid and organic support each other | R12 |
-| 8 Media plan / Simulate (organic, mixed) | media planner, simulator | as above | Plan options in hours and months; organic model in `simulate.py` v1.3 | R12 |
+| 8 Media plan / Simulate (organic, mixed) | media planner, `cl-simfiles` | as above | Plan options in hours and months; organic model in `simulate.py` v1.3 | R12 |
 | 10 Recommend | `/campaign-lab:run` coordinator (skill, main conversation) | `marketing:performance-report` | Final readout format | R10 |
 | Weekly | content analyst, ads analyst, market researcher in watch mode (Haiku scan, Sonnet review of flagged items) | their own preloaded skills; `reverse-engineer-marketing` (Watch mode, `diff`), `competitor-profiling` (updating) | New moves since last week; industry and audience watch | R11 |
 
@@ -75,7 +74,7 @@ Only two, both built 2026-11-20 (`campaign-simulation`, `campaign-lab`). Everyth
 | Skill | Why it is a separate skill |
 |---|---|
 | `campaign-simulation` | Wraps `cl-simulate`, which the simulator and the monitor both use: funnel up to the MQL with cost per MQL as the main metric (pipeline value only as an optional view, never revenue), Beta/log-normal, 1,000+ runs, P10/P50/P90, local-market adjustment, sensitivity check, diminishing returns, fatigue and stop rules as model inputs. One shared skill keeps both agents on the same model and assumptions. |
-| `campaign-lab` (coordinator) | Runs the agents in order, merges wave-1 rows into the inputs file (`cl-merge`), owns the four checkpoints, records ratings in `learnings.md`, keeps `state.json` for resume, writes the final recommendation and wrap-up. |
+| `campaign-lab` (coordinator) | Runs the agents in order, merges wave-1 rows into the inputs file (`cl-merge`), owns the three checkpoints, records ratings in `learnings.md`, keeps `state.json` for resume, writes the final recommendation and wrap-up. |
 
 ## Rules that go inside agent files
 

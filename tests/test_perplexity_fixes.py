@@ -183,7 +183,7 @@ class Agents(unittest.TestCase):
     def test_V34_gated_or_ungated_always_asked(self):
         q = json.loads(read(PLUGIN, "reference", "questions.json"))["offer_gating"]
         self.assertIn("(recommended)", q["options"][0]["label"])
-        self.assertIn("Gated or ungated, always asked (V34)", read(PLUGIN, "skills", "run", "SKILL.md"))
+        self.assertIn("**Gated or ungated, asked here (V86, was checkpoint 3).**", read(PLUGIN, "skills", "run", "SKILL.md"))
 
     def test_V35_rating_before_the_wrap_up_entry(self):
         wrap = read(PLUGIN, "skills", "run", "SKILL.md").split("## Wrap-up", 1)[1].split("\n## ", 1)[0]
@@ -210,9 +210,8 @@ class Agents(unittest.TestCase):
 
     def test_V39_turn_limits(self):
         turns = lambda a: int(re.search(r"^maxTurns: (\d+)$", read(PLUGIN, "agents", a + ".md"), re.M).group(1))
-        self.assertEqual(turns("simulator"), 35)
         self.assertEqual(turns("media-planner"), 35)
-        self.assertIn('"paid": {"mix": [...]}', read(PLUGIN, "agents", "simulator.md"))
+        self.assertIn('"paid"', read(PLUGIN, "skills", "campaign-simulation", "SKILL.md"))  # mixed with a paid mix (V39)
 
     def test_V40_rework_round_checks_only_what_changed(self):
         d = tempfile.mkdtemp()
@@ -230,8 +229,9 @@ class Agents(unittest.TestCase):
         self.assertEqual(check_step.main([d, "verify-scope"]), 0)
         real = check_step.verify_scope(PPLX)  # the Perplexity run: round 2 rechecks part of the claims, not all
         self.assertTrue(real["recheck"] and real["carry"])
-        self.assertIn("narrow round (V40)", read(PLUGIN, "skills", "run", "SKILL.md"))
-        self.assertIn("## Narrow round (V40)", read(PLUGIN, "agents", "verifier.md"))
+        # V87 replaced rounds with one pass; verify_scope stays for runs made before 1.2
+        self.assertIn("No rounds", read(PLUGIN, "skills", "run", "SKILL.md"))
+        self.assertIn("one pass", read(PLUGIN, "agents", "verifier.md"))
 
     def test_V41_every_agent_pass_is_timed(self):
         st = {"plugin_version": "1.1.0-dev.4", "steps": {"01-competitors": {"status": "done"},

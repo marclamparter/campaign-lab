@@ -98,7 +98,7 @@ class ReadmeMatchesTheBuild(unittest.TestCase):
         self.assertEqual(bar, "/ install first, then run")
         self.assertEqual(README.count('"%s"' % bar), 2, "the bar, in the quick start and under Commands")
         self.assertNotRegex(README, r"console's (Install|Run) button|Needs the plugin")
-        words = {3: "three", 4: "four", 5: "5", 13: "13"}
+        words = {3: "three", 4: "four", 5: "5", 10: "10", 13: "13"}
         agents = len(glob.glob(os.path.join(PLUGIN, "agents", "*.md")))
         self.assertIn("**The %s agents:**" % words[agents], README)
         q = json.load(open(os.path.join(PLUGIN, "reference", "questions.json"), encoding="utf-8"))

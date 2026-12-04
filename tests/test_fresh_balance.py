@@ -153,7 +153,7 @@ class FreshTightTarget(unittest.TestCase):
         p = project()[KEEP]
         self.assertEqual(p["hook"].returncode, 0, p["hook"].stdout + p["hook"].stderr)  # the write hook allows it
         self.assertTrue(any("data.balance" in x for x in p["before"]), p["before"])      # check fails without it
-        self.assertEqual(p["after"], [])                                                 # and passes with it
+        self.assertEqual([x for x in p["after"] if "balance" in x], [])                  # and passes with it
 
     def test_V82_V83_checkpoint_2_offers_at_most_three_choices(self):
         out = project()[KEEP]["balance"]

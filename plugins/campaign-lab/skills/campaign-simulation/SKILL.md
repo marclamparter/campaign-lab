@@ -1,6 +1,6 @@
 ---
 name: campaign-simulation
-description: How Campaign Lab agents build the input for cl-simulate, run it and read its output - P10/P50/P90 per option, cost per MQL as the main growth metric, the 70% ceiling check, the plan balance, sensitivity, trigger points, and the day-by-day mode with A/B calls, fatigue and stop rules. Preloaded by the strategist, simulator and monitor agents.
+description: How Campaign Lab agents build the input for cl-simulate, run it and read its output - P10/P50/P90 per option, cost per MQL as the main growth metric, the 70% ceiling check, the plan balance, sensitivity, trigger points, and the day-by-day mode with A/B calls, fatigue and stop rules. Preloaded by the strategist; read by the media planner and by cl-simfiles' reader.
 metadata:
   version: 1.3
   written: 2026-11-21
@@ -13,7 +13,7 @@ metadata:
 
 ## 1. Build the input file
 
-The simulator writes `<run>/raw/08-sim-input.json`. The monitor reuses that file unchanged.
+The media planner writes `<run>/raw/08-sim-input.json` (every option it shows at checkpoint 3). After checkpoint 3 `cl-simfiles <run> --chosen <id>` runs it, with and without stop rules and day by day, and writes `08-simulation` and `09-monitor` by code (V88).
 
 ```json
 {
@@ -60,7 +60,7 @@ Each is `{"value"}` or `{"low", "high"}` (margin as a share, 40% = 0.40), or the
 
 **Rules for the input**
 
-- `goal`: `growth` or `awareness` (from `06-strategy.json`). 1–3 options: the budget chosen at checkpoint 4 plus 1–2 others from `08-media-plan.json`.
+- `goal`: `growth` or `awareness` (from `06-strategy.json`). 1–3 options: every option the media planner shows at checkpoint 3 (`raw/08-sim-input.json`, V88).
 - Every assumption is a range `{low, high}`, read as **P10 and P90**, with a `source` (an `S#` from the media plan or strategy, or `assumption`). Missing sources are reported as warnings. A single `{"value": x}` is allowed only for something known (mark `"type": "observed"`), e.g. a hand-check.
 - Keys: `cpc` or `cpm` (match `buying`), `ctr`, `click_to_lead`, `lead_to_mql`, for awareness `new_visitor_share`, and for the optional pipeline view `mql_to_sql`, `sql_to_opp`, `win_rate`, `deal_value`. Rates are 0–1 (4% = 0.04). Shared values go in the top-level `assumptions`; an option's own `assumptions` override them.
 - Growth needs `ctr`, the cost key, `click_to_lead` and `lead_to_mql`. Awareness needs `ctr`, the cost key and `audience_size` (people in the target audience, for reach and frequency).
@@ -117,25 +117,25 @@ Full example: `tests/fixtures/sample-organic.json`.
 - **Flags:** moves of more than 4 positions, a new page into the top 4, mostly informational volume, a ramp midpoint under month 6, hours over capacity, no tools or production cost.
 - **Paid on the same basis:** a paid option (or the `paid` part of a mixed option) can take `"team": {"hours_per_week": {...}}`; then `team_cost`, `total_cost` and `cost_per_mql_total` are reported. Outside paid mode, paid without team hours is flagged.
 - **Mixed:** `{"id": "...", "kind": "mixed", "paid": {<paid option without id>}, "organic": {<organic option without id>}}`. Shared `assumptions` apply to both parts unless a part overrides them.
-- **Channel mix** (paid budget split over channels, e.g. LinkedIn + sponsored articles, from `08-media-plan.json` → `channel_split`): `{"id": "...", "kind": "paid", "label": "...", "mix": [{"id": "linkedin", <paid option fields: channel, buying, budget, days, assumptions>}, {"id": "sponsored", ...}]}`. Each part runs with its own budget and assumptions; the option's results are the parts added up per run (spend, impressions, clicks, leads, MQLs; rates and costs per result worked out again), with each part's own results under `mix`. Daily mode takes a part's id as `<option>/<part>` (that part's A/B, stop rules and fatigue), or the mix's own id: the parts added up per run, day by day, matching the summary. **The monitor always writes the whole-mix play-out** (`raw/09-daily-<mix option id>.json`) for the chosen option when it is a channel mix, because the dashboard's day-by-day chart reads it.
+- **Channel mix** (paid budget split over channels, e.g. LinkedIn + sponsored articles, from `08-media-plan.json` → `channel_split`): `{"id": "...", "kind": "paid", "label": "...", "mix": [{"id": "linkedin", <paid option fields: channel, buying, budget, days, assumptions>}, {"id": "sponsored", ...}]}`. Each part runs with its own budget and assumptions; the option's results are the parts added up per run (spend, impressions, clicks, leads, MQLs; rates and costs per result worked out again), with each part's own results under `mix`. Daily mode takes a part's id as `<option>/<part>` (that part's A/B, stop rules and fatigue), or the mix's own id: the parts added up per run, day by day, matching the summary. **`cl-simfiles` always writes the whole-mix play-out** (`raw/09-daily-<mix option id>.json`) for the chosen option when it is a channel mix, because the dashboard's day-by-day chart reads it.
 
 ## 2. Run it
 
 The guard hook allows only `cl-simulate …` with no pipes or redirects, and `--out` must be one of your own files.
 
-Simulator (all options, side by side):
+All options, side by side (the media planner, V37):
 
 ```
-cl-simulate <run>/raw/08-sim-input.json --out <run>/raw/08-sim-output.json --runs <N>
+cl-simulate <run>/raw/08-media-plan-sim-input.json --out <run>/raw/08-media-plan-sim.json --runs <N>
 ```
 
-Monitor (one call per option):
+After checkpoint 3 the coordinator writes the simulation and day-by-day files by code (V88):
 
 ```
-cl-simulate <run>/raw/08-sim-input.json --out <run>/raw/09-daily-<option-id>.json --daily <option-id> --runs <N>
+cl-simfiles <run> --chosen <option-id>
 ```
 
-`<N>` follows the effort level, from the brief: quick run 2,000, full run 5,000 (`${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`). Simulator and monitor use the same `<N>` and the default seed 42 (same input → same result), so they match. Without `--runs` the script uses 2,000; below 1,000 it refuses. Record the count from the output file (`meta.runs`) as `runs` in `08-simulation.json`. An input error prints `simulate.py: input error: …` and exits 2: fix the input, don't work around it. Stdout shows a short comparison table and any warnings; the full result is in the `--out` file.
+`<N>` follows the effort level, from the brief: quick run 2,000, full run 5,000 (`${CLAUDE_PLUGIN_ROOT}/reference/effort-levels.md`). `cl-simfiles` uses the same `<N>` and the default seed 42 (same input → same result), so they match. Without `--runs` the script uses 2,000; below 1,000 it refuses. Record the count from the output file (`meta.runs`) as `runs` in `08-simulation.json`. An input error prints `simulate.py: input error: …` and exits 2: fix the input, don't work around it. Stdout shows a short comparison table and any warnings; the full result is in the `--out` file.
 
 Balance (strategist at step 6, media planner at step 8; rules.md V79–V83):
 
@@ -172,7 +172,7 @@ The script tries channel shares in 5-point steps, duration ×0.75–1.5 (within 
 | `alternatives` | at most one: the plan at its planned duration (`kind: "keep_days"`), when the pick changed the duration |
 | `choices` | at most three, the recommended first: `approve`, `keep_days`; or when blocked `test_unknown`, `target`, `budget`, `days`, and `keep` last |
 
-## 3. Read the summary output (simulator)
+## 3. Read the summary output
 
 | Key | What it holds | Where it goes in `08-simulation.md` |
 |---|---|---|
@@ -208,7 +208,9 @@ The script tries channel shares in 5-point steps, duration ×0.75–1.5 (within 
 
 `undefined_share` next to a percentile = share of runs where the metric has no value (e.g. no MQL, so no cost per MQL). Report it: "in 20% of runs the test produces no MQL at all".
 
-## 4. Read the daily output (monitor)
+## 4. Read the daily output (`--daily`)
+
+A channel mix's daily file also has `part_events`: per part, its stop rules with their trigger days (P10/P50/P90), its fatigue bands with their days, and its A/B test with the day a result can be called (L6).
 
 - `option.per_day[]`: day-by-day P10/P50/P90 of cumulative spend, impressions, clicks, leads, MQL, CTR, CPC, CPL, cost per MQL and the fatigue multiplier. Use it for the weekly table.
 - `option.paths.p10 / p50 / p90`: three real simulated runs ranked by total MQL (clicks for awareness), each with a daily log and `events` (stop rule fired, fatigue warn/refresh, A/B winner called). Tell the story of the P50 path; note where P10 and P90 diverge.

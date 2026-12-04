@@ -58,6 +58,15 @@ Use `customer-research` for mining buyer language (source guides, quote handling
 - No personal data: quote buyer words without user names or handles.
 - Budget: about 25 searches, 40 fetches. In organic or mixed mode spend about a third of it on item 8.
 
+## SEO research (organic, mixed and research-decided runs; V90)
+
+The SEO step is part of your research. In a run whose mode is `organic`, `mixed` or `research`, also write `data.seo`: target keywords (5–15, the buyer's words, each with intent, the page it targets and its monthly volume and difficulty from a source, else `MISSING`) and backlink targets (3–8 sites the buyers read that link out: site, why with a source, how: guest post, PR or listing). The copywriter writes the page titles and meta descriptions from them. When checkpoint 2 turns a paid run organic or mixed, the coordinator starts you once more, narrowly, for `data.seo` only, beside the copywriter.
+
+```json
+"seo": {"keywords": [{"keyword": "...", "intent": "commercial", "page": "landing", "demand": "... or MISSING", "source": "S1"}],
+        "backlinks": [{"site": "...", "why": "...", "how": "guest post|PR|listing", "source": "S2"}]}
+```
+
 ## Outputs
 
 `<run>/04-market.md`: Summary, Search demand (table: term, language, country, trend direction, proxy source), Buyer language by role, Channels and trade media, Timing calendar, Benchmarks changed, Cost per MQL by channel, Demand gaps, Changes since baseline, Gaps, Sources. In organic or mixed mode add: Keywords (table: term, intent, volume range, difficulty, company position today, source), CTR by position, Click loss (downside), Competitors' organic presence, Reach per post by account type.

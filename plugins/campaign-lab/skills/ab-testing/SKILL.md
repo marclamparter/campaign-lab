@@ -20,7 +20,7 @@ metadata:
 - **Sources and GDPR.** Every finding has a date and a source. No personal data in outputs.
 - **Scope.** The run's company, product and markets, from its inputs file (Company profile and §5; e.g. Anthropic: Claude Design, US first, then UK), digital channels only. Ignore material that does not fit the company's business model (e.g. B2C, ecommerce, app and TikTok material for a B2B company) unless research shows it matters.
 - Sibling skills named below that are not installed in `${CLAUDE_PLUGIN_ROOT}/skills/` are unavailable; skip those hand-offs.
-- Used by the **simulator** and the **monitor** (`09-monitor.md`) for simulated ad A/B tests, not website experiments.
+- Used by `cl-simfiles` (`08-simulation`, `09-monitor.md`, V88) and the media planner for simulated ad A/B tests, not website experiments.
 - Define the winning metric before the test (playbook §5). If simulated volume is below the sample size needed, say no winner can be called.
 - Tool, implementation and experiment-program sections do not apply.
 

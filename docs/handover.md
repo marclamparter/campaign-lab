@@ -20,25 +20,12 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 ## Next
 
 1. The owner reviews the build (the final-card mockup for all three examples) and says yes or not.
-2. **The leaner flow is approved (2026-12-04), not built.** `docs/research/run-review.md` (committed on this branch; the privacy test passes, and only the three shipped examples are named). Approved with option C for the verifier (section 3) and four conditions (top of the doc). The changes:
-   - **L1:** the challenger checks the strategy's reasoning (message, hook, `*_why`) against its cited findings before checkpoint 2.
-   - **L2:** working copy. Fact parts are quoted and tagged from a proof point or a research quote.
-   - **L3:** a code check plus one independent Haiku pass, with no rounds. A fix is applied word for word.
-   - **L3b:** the research spot-check moves to step 8, on the 3 most sensitive inputs.
-   - **L4:** SEO is folded into the market researcher and the copywriter.
-   - **L5:** copy runs beside step 8, gating moves to checkpoint 2, and checkpoints 3 and 4 merge.
-   - **L6:** the simulator and monitor are folded into the media planner's `cl-simulate` call. `--daily` gains stop-rule days, the fatigue day and the day an A/B result can be called.
-   - **L7:** research hands the balance a capacity per channel (already built here).
-   - **L9:** coordinator time is recorded.
-
-   Estimates: Quick 51 → about 25 minutes; Full about 60 → about 32.
-3. **Build order (owner, 2026-12-04):**
-   - The leaner flow is built **on this branch, in the session that built balancing**, and only after the owner's yes on the balancing build (item 1). Both change step 8 and `cl-simulate`.
-   - Before release, its conditions:
-     - minutes per step for every run, coordinator included, permanent, with a test;
-     - one real Quick run, measured against the 25-minute estimate;
-     - a Perplexity before/after with plan quality at least as good (same or higher chance at the target, same number of options, every number sourced).
-4. **One release together: 1.2.0**, after the owner's yes on both. Release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
+2. **The leaner flow is built on this branch (1.2.0-dev.2), not released.** From `docs/research/run-review.md` (option C), rules V84–V92: the challenger checks the strategy's reasoning; working copy with facts quoted and tagged `{P7}` / `{04-F3}` and checked in code; one Haiku verifier pass, fixes applied word for word; copy beside the media plan, gating at checkpoint 2, checkpoints 3 and 4 merged; the media planner checks the sources of the top 3 inputs and writes the final simulation input; `cl-simfiles` writes `08-simulation` and `09-monitor` by code (the SEO, simulator and monitor agents are gone: 10 agents); SEO research in the market researcher; plan implications from the content and ads analysts; coordinator time recorded (`cl-check-step <run> timing`). Tests: `tests/test_lean.py`.
+3. **Before release, the owner's conditions:**
+   - minutes per step, coordinator included, with a test: done (V92, `tests/test_lean.py`);
+   - a Perplexity before/after with plan quality at least as good: done (same 52.45% on the same plan, all 3 options simulated, every simulation number sourced in code);
+   - **one real Quick run measured against the 25-minute estimate: not done yet.** It needs the owner at the checkpoints: start Claude Code with `--plugin-dir <repo>/plugins/campaign-lab` in a Campaign Lab project where the company already has a run, run a quick run, then `cl-check-step <run> timing`.
+4. **One release together: 1.2.0**, after the owner's yes. Release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
 
 ## Standing rules to keep in mind
 

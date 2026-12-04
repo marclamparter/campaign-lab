@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: write 08-simulation and 09-monitor from cl-simulate (L6)
+exec python3 "$(dirname "$0")/../scripts/sim_files.py" "$@"

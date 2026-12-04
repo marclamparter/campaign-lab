@@ -23,6 +23,7 @@ You have at most 10 turns, so the run stays near its time target: read, decide, 
 
 ## Job
 
+0. **Check the plan's reasoning against what it cites (rules.md, V84).** For `06-strategy.json` → `message`, `message_why`, `channel_why`, `hook` and `hook_why`: open each finding or proof point it cites (`based_on`) and say whether it says what the line says. Record each in `data.reasoning` as `{"field": "channel_why", "cites": ["04-F9"], "result": "supported|not supported|unclear", "why": "one line"}`. A `not supported` line is a contradiction too (choice `reasoning`), so the strategist fixes it before checkpoint 2.
 1. **Check the plan against its own evidence.** For each choice the plan makes (channels, budget split, offer, hook, CTA), look for a finding in this run that points elsewhere: a cheaper channel where the same audience is, a competitor gap the plan ignores, an offer the buyers already compare, a proof point the hook does not use. Each contradiction quotes the plan's choice and the finding, with its ID (`04-F9`). A creative preference is not a contradiction; only a finding is.
 2. **If the plan follows the evidence,** say so in one line (`follows_line`), with `verdict: "follows"`, and add **no** options. Never invent a challenge to have one.
 3. **Otherwise, propose 1 or 2 bolder options.** Each changes at least one of channels, offer or hook, and is built only from this run's findings: its channels with their budget split, offer, hook, its cost per result from the research (low, high, unit, currency, the finding IDs), why it is bolder than the plan, and its main risk (e.g. a platform learning budget, an unsourced price). Within the Setup budget, the region and the excluded channels. Two options only when they differ in kind (e.g. channels vs offer), not in degree.
@@ -37,8 +38,9 @@ You have at most 10 turns, so the run stays near its time target: read, decide, 
 
 ```json
 {"verdict": "follows|contradicts",
+ "reasoning": [{"field": "message|message_why|channel_why|hook|hook_why", "cites": ["04-F9"], "result": "supported|not supported|unclear", "why": "..."}],
  "follows_line": "only when verdict is follows: one line, why the plan already follows the evidence",
- "contradictions": [{"choice": "channel|budget|offer|hook|cta", "plan": "...", "finding": "...", "based_on": ["04-F9"]}],
+ "contradictions": [{"choice": "channel|budget|offer|hook|cta|reasoning", "plan": "...", "finding": "...", "based_on": ["04-F9"]}],
  "options": [{"id": "bolder-1", "name": "short name", "changes": ["channels", "offer", "hook"],
               "channels": [{"channel": "TLDR AI", "budget": 11000}], "offer": "...", "hook": "...",
               "cost_per_result": {"low": 0, "high": 0, "unit": "per sign-up", "currency": "EUR", "based_on": ["04-F12"]},

@@ -75,10 +75,13 @@ class GuardFromHookInput(unittest.TestCase):
         return hook(call)
 
     def test_agent_type_picks_the_rules(self):
-        self.assertEqual(self.write("campaign-lab:simulator", "runs/r/08-simulation.json"), 0)
-        self.assertEqual(self.write("campaign-lab:simulator", "runs/r/01-competitors.json"), 2)
-        self.assertEqual(self.write("campaign-lab:simulator", ".claude/agent-memory/campaign-lab-simulator/a.md"), 0)
-        self.assertEqual(self.write("campaign-lab:simulator", ".claude/agent-memory/campaign-lab-monitor/a.md"), 2)
+        self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/08-media-plan.json"), 0)
+        self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/raw/08-sim-input.json"), 0)  # V88
+        self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/08-simulation.json"), 2)  # written by code
+        self.assertEqual(self.write("campaign-lab:media-planner", "runs/r/01-competitors.json"), 2)
+        self.assertEqual(self.write("campaign-lab:media-planner", ".claude/agent-memory/campaign-lab-media-planner/a.md"), 0)
+        self.assertEqual(self.write("campaign-lab:media-planner", ".claude/agent-memory/campaign-lab-verifier/a.md"), 2)
+        self.assertEqual(self.write("campaign-lab:simulator", "runs/r/08-simulation.json"), 2)  # no such agent now
         self.assertEqual(self.write("campaign-lab:nobody", "runs/r/08-simulation.json"), 2)
 
     def test_main_thread_and_other_agents_pass(self):
@@ -87,8 +90,8 @@ class GuardFromHookInput(unittest.TestCase):
         self.assertEqual(self.write("other-plugin:simulator", "anything.md"), 0)
 
     def test_bash_commands(self):
-        call = {"tool_name": "Bash", "agent_type": "campaign-lab:simulator", "cwd": PROJECT,
-                "tool_input": {"command": "cl-simulate runs/r/raw/08-sim-input.json --out runs/r/raw/08-sim-output.json"}}
+        call = {"tool_name": "Bash", "agent_type": "campaign-lab:media-planner", "cwd": PROJECT,
+                "tool_input": {"command": "cl-simulate runs/r/raw/08-media-plan-sim-input.json --out runs/r/raw/08-media-plan-sim.json"}}
         self.assertEqual(hook(call), 0)
         call["tool_input"]["command"] = "rm -rf runs"
         self.assertEqual(hook(call), 2)
