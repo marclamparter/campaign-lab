@@ -328,7 +328,7 @@
  "checkpoint_about": {
   "about": "The Architecture pop-up of each checkpoint (the general system, never a run): what it reviews, and what Other and any extra question do (skills/run/SKILL.md, Checkpoints).",
   "1": {
-   "reviews": "The research: two or three lines per step 1–5 with status and gaps, conflicts between steps, offers still to create, and the inputs file (sections 1–5) for correction.",
+   "reviews": "A short review, no options: the facts the research found and the key metrics for the campaign type (lead and MQL for lead gen, reach and frequency for awareness, clicks for traffic, conversions for conversion), then two or three lines per research step with status and gaps, conflicts between steps, offers still to create, and the inputs file (sections 1–5) for correction.",
    "other": "Your corrections go into the inputs file with a change-log row; sections 1–5 change only here."
   },
   "2": {
