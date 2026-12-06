@@ -1,4 +1,4 @@
-# Handover: where the work stands (2026-12-04)
+# Handover: where the work stands (2026-12-06)
 
 For a new session picking this up. Read `CLAUDE.md` and `plugins/campaign-lab/reference/rules.md` first.
 
@@ -20,6 +20,84 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 ## Built on top: the focused run (1.2.0-dev.4), not released
 
 From the xAI full run (105 min of machine time against a 32-minute estimate): `docs/research/speed-and-quality.md` (analysis, plan and section 8, as built), rules V93–V120. The purpose now heads `CLAUDE.md`, the run skill and `rules.md`. Next: one final real Full run measured with `cl-time <run> report` (and a Quick run if time allows), then the owner's yes for 1.2.0.
+
+## The Cohere Full run (1.2.0-dev.6, 2026-12-05) and the plan for the next round
+
+**Status: plan only, waiting for the owner's yes. Nothing below is built.** Checked against every earlier lesson (rules.md, docs/research, learnings.md, run notes); the first draft broke several and was changed. The run lives in the Campaign Lab project (`~/Desktop/campaign-lab-work/runs/2026-12-05-cohere-run`), not in this repo.
+
+### What was measured
+
+`cl-time report` said 467.2 min of machine time. The Mac slept with the lid closed from 11:23:15 to 17:36:46 (373.5 min, from `pmset -g log`), all inside 02-content. **Without the sleep: 93.7 min against 60 for Full.** Agents ran for 73.7 of those minutes and the coordinator alone for 20.0. The user waited 157 min, which is not counted.
+
+The transcripts (`~/.claude/projects/<project>/<session>/subagents/*.jsonl`) show where the minutes go:
+
+- **About 90% of every agent pass is the model writing**, not tools or the web. Tool time was 0–1.3 min per pass. Output came at about 100 tokens a second, so **one minute ≈ 6,000 output tokens**.
+- **About 60–85% of those output tokens never reach a file.** They are the model thinking. Agent passes produced about 640k output tokens, but only about 240k went into Write/Edit content. The worst case is the copywriter: 81k tokens for a 14 KB file.
+- **Files are written about 3.3 times over.** Agents sent about 840k characters of Write/Edit content for about 250 KB of final files. The causes are trimming to size after the first write, and hook "FIX" feedback after the file has already landed (PostToolUse can't undo a write).
+- **Three steps ran out of turns.** The first strategist pass (27 tool calls, limit 20) and the first media-planner pass (41 tool calls, limit 35) hit their turn limit before writing the evidence file. Each needed a fresh retry that read every input again.
+- **The coordinator made 224 tool calls**: 35 `cl-time` stamps, 49 edits to `state.json` (44k characters), 36 ad-hoc `python3 -c` reads, 18 edits to `inputs.md`, and 207k output tokens. Every call is a model turn of a few seconds or more.
+
+### Causes ranked by minutes
+
+| # | Cause | Minutes | Where |
+|---|---|---|---|
+| C1 | Extra passes: retries after the turn limit and agent passes for checkpoint changes | 28.0 | strategy retry 7.3, strategy checkpoint 6.6, challenger retry 2.1, media retry 5.3, media checkpoint 6.7 |
+| C2 | Coordinator alone | 20.0 | 224 tool calls: clock stamps, state.json edits, ad-hoc reads, checkpoint summaries typed by hand |
+| C3 | Thinking tokens on first passes (on the critical path) | ~18 | copywriter ~11, media planner ~9, market ~7 (parallel branches overlap) |
+| C4 | Files rewritten (size trims, FIX after the write) | ~8 | every agent; 16 KB files trimmed toward the 6 KB aim |
+| C5 | Research wave waits on its slowest agent | 13.0 → 4 avoidable | market researcher 12.1 min against a 10 min budget |
+
+### The fixes, checked against earlier lessons
+
+Every fix was checked against `rules.md` (Self-learning and V1–V120), the playbook, `effort-levels.md`, `docs/research/`, the project's `learnings.md` and the run notes. The first draft broke several earlier lessons, so it was changed. The "Earlier lesson" column says what each fix keeps. Every new number is a design choice, marked as such in its rule (rules.md: every rule names a source or "design choice").
+
+| # | Fix | Saves (min) | Earlier lesson it keeps | Made permanent by |
+|---|---|---|---|---|
+| S1 | **At most one repair per step.** After the first pass, a step gets at most one repair for a turn limit or a FIX, sent by SendMessage so the agent keeps its context; it is not started fresh (today only FIX repairs resume, SKILL.md:43). The passes the rules require don't count toward the limit and stay narrow: the strategist's reasoning fix (V84), the verifier's fixes (V87), checkpoint updates (KUKA lesson) and narrow research passes (V90/V107). **Each agent writes its step file as soon as it has a usable result, then refines it and writes the evidence** (KUKA lesson: whatever is written last is what the turn limit cuts). Turn limits change only after a probe shows how Claude Code enforces `maxTurns` (X8: the challenger used 13 turns against 10). V39 and `effort-levels.md` are updated together with them. | ~12 (strategy retry 7.3, media 5.3, challenger 2.1, minus the occasional repair) | V84, V87, V95, learnings 2026-11-29 (write early) | `timing.py` refuses a second `retry` pass of a step (checkpoint and narrow passes are separate); test |
+| S2 | **Checkpoint changes: numbers by code, files by their own agent.** At checkpoint 3 a budget move ("cut Google to a $2,000 probe, move the rest by cost per MQL") runs as `cl-simulate --rebalance` with the user's locks. The media planner is then resumed for a short narrow pass that writes those numbers into its own file (V102: the coordinator never writes an agent's file). At checkpoint 2 the strategist is still resumed whenever the pick changes the channel mix, split or hook (KUKA lesson), but as a resumed, Edit-only pass with lower effort. Quick runs (no challenger, V119) take the same path with the strategy's own options. Running the challenger's balance input by code is already built (V92). | ~9 (strategy checkpoint 6.6 → ~2, media checkpoint 6.7 → ~2.5) | learnings 2026-11-29 (a checkpoint change updates the step file), V102, V119 | `--rebalance` test; V99 enforced at checkpoint 3 (see E7) |
+| S3 | **The media planner starts from a draft simulation input.** `cl-plan <run>` drafts `raw/08-sim-input.json` (lean / chosen / stretch) from the strategy's balance. The media planner still owns the file and writes the final version (V88, V114, V80 unchanged): it edits costs, capacity, stop rules and learning budgets, and re-sources the top 3 inputs. It no longer types the whole input by hand. | ~4 (media first pass 13.3 → ~9) | V88, V114, V80 | Test built the way `tests/test_balance.py` builds its balance (from each example's `08-sim-input.json`); the examples have no `balance` in their strategy files |
+| S4 | **Effort per agent, only where it doesn't cut research.** Research agents keep their room (Efficiency 4, `effort-levels.md:40`). Copywriter `low`. Strategist, challenger and media planner `medium`. Verifier unchanged (Haiku). First, a probe that the `effort:` field is honoured in plugin agent frontmatter (the docs list it; not yet seen working). | ~5 (thinking was 60–85% of these passes' output) | Efficiency 4, V118 | A test reads each agent's frontmatter against the table in `effort-levels.md`; before/after plan quality on the Cohere inputs (run-review.md's condition) |
+| S5 | **Check before the write, without being stricter.** A PreToolUse check on Write and Edit (an Edit checked as the file it produces) denies only what is hard today (V104: illegal, invented or nonsense). Soft flags pass and go to the next checkpoint. Size stays as V96 has it (8 KB a flag, 16 KB a send-back). The agent is told its file's skeleton and size at the start. The JSON is still parsed after every pass (learnings: parse every JSON). Before relying on it, confirm whether a failing hook blocks (`onFailure`). | ~4 (fewer full rewrites) | V96, V104, learnings (parse after every pass) | hooks test; the existing check tests go through the PreToolUse path |
+| S6 | **The coordinator does less by hand; briefs stay as they are.** A SubagentStop hook stamps `cl-time end` (17 calls gone). The coordinator keeps `start`, because it carries `--why`, which sets the budget. A new `cl-state <run> step <step>` writes the step's state entry, `plugin_version` and stamps from the step file and the clock (49 edits become about 12; SKILL.md:52 changes). A new `cl-checkpoint <run> <n>` builds the summary lines, machine time and stamps from the step files and `timing.json`, replacing most of the 36 ad-hoc reads. Briefs keep their four parts (goal, output, inputs with must-read files, boundaries and caps) at about 1,500 characters (V102, Efficiency 3). | ~9 (coordinator 20 → ~11) | Efficiency 3, V102, learnings (briefs name must-read files) | Tests for `cl-state` and `cl-checkpoint`; the guard blocks a coordinator edit of a field `cl-state` writes |
+| S7 | **Copy lighter per piece, with every piece kept.** Every `copy_piece` is still drafted (V110), with the second language, form fields and the content offer (V85). Each piece gets one headline, one alternate, a body of at most 2 lines and one call to action; the landing page gets 5 lines. Copywriter `effort: low` (S4). The verifier's scope stays as V87 has it (untagged implied facts, language, law, brand); the Cohere copy had exactly those problems. | ~6 (copy 13.9 → ~7, verify 3.0 → ~2) | V110, V85, V87, run-review.md (UWG/FTC) | `cl-check-step` checks the per-piece shape and size; before/after copy quality on the Cohere inputs |
+| S8 | **Research critical path: split the work, don't cut it.** The market researcher's job keeps growing (V80, V90, V106, V107, now E2) and it set the wave's length (12.1 min). In Full runs it runs as two parallel briefs of the same agent: (a) market, buyer voice and the MQL proposal; (b) channel costs, capacity and scoring. Each keeps the full caps. Caps are cut only in Quick (`effort-levels.md:40`). | ~5 (research wave 13 → ~8) | `effort-levels.md:40`, Efficiency 4, V94 | `check_step` accepts the two-part output; test |
+
+**Expected Full run:** research 8 + strategy 8 + challenger 4 + strategy checkpoint 2 + copy/media branch 9 + media checkpoint 2.5 + simulation and recommendation 0.5 + coordinator 11 ≈ **45 min, estimated**. That leaves 5 min of margin to 50 and 15 to the 60 limit. If a repair pass is needed, about 2 min more.
+
+**Quick run:** research 5 (reuse), strategy 5, no challenger (V119), strategy checkpoint 1.5, copy beside media 6, media checkpoint 2, coordinator 5, simulation 0.5 ≈ **25 min**, which is not below 25 with margin. Two extra Quick cuts, with their quality cost stated:
+- (a) In Quick, the copywriter drafts each piece in the main language only and adds the second language in the final step. Cost: the second language is not verified at checkpoint 3.
+- (b) In Quick, the verifier is skipped when the code check finds no untagged fact. Cost: brand and language drift are checked only by code.
+With both cuts Quick is **about 22 min, estimated**. Both cuts need the owner's yes.
+
+All new times stay labelled "estimated" in `questions.json`, the README, `effort-levels.md` and `rules.md` until a real run measures them (memory: run times estimated).
+
+### Also fix (each permanent)
+
+| # | Problem in the Cohere run | Fix | Earlier lesson | Made permanent by |
+|---|---|---|---|---|
+| E1 | Connections was not on a question screen: it came after screen 5 as a chat line, and only once per company. | Connections becomes Setup screen 6 of 6, asked every run, with the current choice as the recommended option. "Setup <n>/6". Update rules.md:83 and :186 ("once"), the `questions.json` hint and the README Setup count (V72). | – | A test fails if any screen has more than 4 questions; checkpoint 1 fails when a Setup topic is missing from `setup_answers` (unless an argument settled it) |
+| E2 | "Let research decide" for the MQL showed "still open" at checkpoint 1. | The market researcher (brief a, S8) writes `data.mql_proposal` (a definition and why) whenever Setup said research. Checkpoint 1 shows it to approve. | V112 | Hard check on lead gen and conversion runs; test |
+| E3 | Google was far over the target cost and was flagged only at checkpoint 3. | A channel whose balance P50 cost per result is over 1.5 times the target is flagged in `06-strategy.json` and shown at checkpoint 2 with V98's wording ("drop it" / "keep it as a probe"). 1.5 is a design choice. | V98 (the under-floor flag already exists; over-target is new) | Soft check `channel-over-target`; test with the Cohere numbers |
+| E4 | Typed times: `plugin_version` 1.2.0-dev.4 on a dev.6 run, checkpoint 1 "shown 11:50" (it was 17:38), budget choice "22:10" (about 21:03). | `cl-state` (S6) writes `plugin_version` from `plugin.json` and every stamp from the clock or `timing.json`. There is no separate overwrite hook. | V93 (extends it from passes to every stamp) | `cl-check-step <run> timing` fails when a stamp differs from its wait by more than 2 min (design choice) or `plugin_version` differs; test |
+| E5 | The timer counted the 373 min sleep. | Every hook call adds a heartbeat line to an append-only file beside `timing.json` (appends, so parallel agents don't race). Pass accounting stays as designed (`timing.py:237`). A gap of more than 10 min (design choice; the longest tool call seen was about 3 min) is reported as sleep and left out. | V93 | Test with a fake 6-hour gap and two parallel writers |
+| E6 | The run edited a plugin file (`sim_files.py`, the € fix). | While a run's clock is open, the guard blocks writes under the plugin's folder and cache, and tells the coordinator to report the bug instead. Developer sessions with no run open are not blocked. The € fix is committed here with a test. | rules.md:5 | Guard test; a $ run's sensitivity unit test |
+| E7 | Checkpoint 3 showed about 90 MQL, the final simulation about 83. | Both are right: 83 is the paid part in 42 days; 90 adds organic over 12 months. V99 (paid result first) is not enforced at checkpoint 3. Enforce it: the paid number for the window, organic on its own line "12-month forecast, not confirmed". The stale split in the final summary came from a typed option label: labels are built by code from the mix. | V99 | Hard check: checkpoint 3's MQL P50 equals the chosen paid P50 in `08-simulation`; test |
+| E8 | All ad libraries were blocked for all 8 competitors. | Chrome was already the rule (rules.md:132) and was tried: in xAI, 57 Chrome calls left LinkedIn unreadable and got only domain counts from Google. Claude Design ran out of turns on browser reads. RV1 keeps ad libraries to counts only. So: (1) stop after the first block per library, not per competitor (new, saves time); (2) use Chrome only for the Google Ads Transparency Center domain counts, which worked; (3) an optional paid connection for a search API with a Transparency Center endpoint (e.g. SerpApi, to be verified). The Meta Ad Library API is dropped: outside the EU it covers political and issue ads only, little use for B2B. | rules.md:132, RV1, learnings (browser turns) | Ads-analyst order in its agent file; test that a block is recorded once per library |
+
+### Probes before building (each one decides a fix)
+
+1. Is `maxTurns` enforced for plugin agents, and how are turns counted? (S1)
+2. Is `effort:` in plugin agent frontmatter honoured? (S4)
+3. Does a failing PreToolUse hook block (`onFailure`)? (S5)
+4. Does the SubagentStop hook carry the agent type, so it knows which step ended? (S6)
+
+### Purpose
+
+The owner will paste a shortened purpose. Give an opinion first (is it better than the current one), and apply it only after the owner's yes.
+
+### Build order after the yes
+
+The probes first, then E6 (stop runs editing the plugin), S1, S6, S5, S2, S3, S7, S4, S8, then E1–E5, E7, E8. Bump the dev version on every commit and run `tools/test_affected.py` before each one. Before/after plan quality on the Cohere inputs for S3, S4 and S7. Then one real Full run (and Quick if time), measured with `cl-time <run> report`, before the 1.2.0 release.
 
 ## Next
 
