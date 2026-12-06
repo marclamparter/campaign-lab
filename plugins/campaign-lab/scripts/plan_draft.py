@@ -47,6 +47,8 @@ def draft(run, src=None):
         src = ((st.get("data") or {}).get("balance") or {}).get("source")
         if not src:
             raise SystemExit("cl-plan: 06-strategy.json has no data.balance.source; give --from raw/<balance output>.json")
+    if os.path.exists(src) and not os.path.exists(os.path.join(run, src)):  # given from the project folder (runs/<run>/raw/...)
+        src = os.path.relpath(os.path.abspath(src), os.path.abspath(run))
     out, raw = load(os.path.join(run, src)), load(os.path.join(run, balance_input_of(run, src)))
     b = raw.get("balance") or {}
     opt = next((o for o in raw["options"] if o.get("id") == b.get("option")), raw["options"][0])
@@ -76,9 +78,23 @@ def draft(run, src=None):
             paid["budget"] = sum(p["budget"] for p in paid["mix"])
         options.append(o)
     cfg["options"] = options
+    _label_unsourced(cfg["options"], "assumption (carried without a source from %s)" % balance_input_of(run, src))
     cfg["drafted_by"] = "cl-plan from %s (S3): the media planner edits and owns this file (V88)" % src
     cfg["drafted_from"] = src
     return cfg, flags
+
+
+def _label_unsourced(node, label):
+    """Q2/V104: a number the strategy's balance input carried without a source is labelled an assumption, not a stop."""
+    if isinstance(node, dict):
+        if ("low" in node or "value" in node) and "source" not in node and all(
+                isinstance(node.get(k), (int, float)) for k in ("low", "high", "value") if k in node):
+            node["source"] = label
+        for v in node.values():
+            _label_unsourced(v, label)
+    elif isinstance(node, list):
+        for v in node:
+            _label_unsourced(v, label)
 
 
 SOURCE_ID = re.compile(r"\bS\d+\b|\b\d{2}[a-z]?-F\d+\b|https?://|\bP\d+\b|inputs\.md|benchmarks/|connections|observed")

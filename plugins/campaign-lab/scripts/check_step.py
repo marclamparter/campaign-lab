@@ -920,6 +920,10 @@ def check(run, step, need_report=False, text=None):
     if st.get("plugin_version") and isinstance(doc.get("data"), dict):  # runs from 1.1 on (older runs and the examples have none)
         if step == "07-copy":
             problems += offer_problems(doc["data"].get("offer"))
+            why = ((doc["data"].get("offer") or {}) if isinstance(doc["data"].get("offer"), dict) else {}).get("gated_why")
+            if version(st["plugin_version"]) >= QUALITY_FROM and isinstance(why, str) and re.search(r"\d", why):
+                problems.append("FIX: 07-copy.json data.offer gated_why names numbers: say why in words; checkpoint 2 "
+                                "shows the funnel numbers from code (V138).")
         if step == "07-verify":
             problems += offer_trace_problems(run, doc["data"])
             problems += constants_problems(doc["data"])

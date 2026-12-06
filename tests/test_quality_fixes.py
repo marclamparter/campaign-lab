@@ -234,3 +234,27 @@ class Strategist(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReplayTwoFixes(unittest.TestCase):
+    """Cohere replay 2 (2026-12-06): gated_why numbers, unsourced draft numbers, the checkpoint currency."""
+
+    def test_numbers_in_gated_why_are_a_soft_flag(self):
+        c = check_step.classify("FIX: 07-copy.json data.offer gated_why names numbers: say why in words; "
+                                "checkpoint 2 shows the funnel numbers from code (V138).")
+        self.assertEqual(c["level"], "soft", c)
+
+    def test_draft_labels_numbers_carried_without_a_source(self):
+        node = {"ctr_by_position": {"4": {"low": 0.04, "high": 0.09}}, "cpc": {"low": 5, "high": 9, "source": "S20"}}
+        plan_draft._label_unsourced(node, "assumption (carried)")
+        self.assertEqual(node["ctr_by_position"]["4"]["source"], "assumption (carried)")
+        self.assertEqual(node["cpc"]["source"], "S20")
+
+    def test_checkpoint_currency_from_setup(self):
+        import checkpoint_summary
+        run = tempfile.mkdtemp()
+        with open(os.path.join(run, "state.json"), "w") as f:
+            json.dump({"setup": {"goal": "growth"}, "setup_answers": [
+                {"topic": "currency", "question": "Currency?", "answer": "$ (recommended)"}]}, f)
+        self.assertEqual(checkpoint_summary.ctx(run)[2], "USD")
+        shutil.rmtree(run, True)

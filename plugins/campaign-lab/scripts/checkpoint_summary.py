@@ -30,11 +30,15 @@ def load(run, name):
         return None
 
 
+import run_state  # noqa: E402
+CODE = {"$": "USD", "€": "EUR", "£": "GBP"}
+
+
 def ctx(run):
     st = load(run, "state.json") or {}
     goal = (st.get("setup") or {}).get("goal") or "growth"
     cur = ((load(run, "raw/08-sim-input.json") or {}).get("currency") or (st.get("budget_choice") or {}).get("currency")
-           or (st.get("fx") or {}).get("base") or "EUR")
+           or (st.get("fx") or {}).get("base") or CODE.get(run_state.symbol(st), "EUR"))
     words = ("MQLs", "MQL") if goal != "awareness" else ("new visitors", "new visitor")
     return st, goal, cur, words
 
