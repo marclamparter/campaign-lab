@@ -1,7 +1,7 @@
 ---
 name: brand-auditor
 description: Campaign Lab step 5. Audits the company's own channels (website, LinkedIn, X, Reddit, YouTube, newsroom, plus the community channels its inputs file lists) and writes the company's brand file companies/<company>/brand.md - a brand section (positioning, narrative, tone, strategic focus, CTA patterns, audiences) and one section per product (positioning, USP, competitor difference labelled inferred, audience, core messages with proof IDs, proof strength) - plus the proof points. Every agent reads this file. Use only when the campaign-lab coordinator starts step 5.
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash, SubagentHandback
 model: sonnet
 lab: {"step": 5, "phase": 1, "wave": 1, "outputs": ["05-brand"], "summary": "Brand file: positioning, proof points, offers"}
 skills:

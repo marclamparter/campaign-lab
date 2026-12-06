@@ -60,7 +60,7 @@ class SetupScreens(unittest.TestCase):
         conn = next(q for s in setup for q in s if q["topic"] == "connections")
         self.assertNotIn("once", conn)  # asked every run
         self.assertEqual([q["topic"] for s in setup for q in s if q["topic"] == "connections"], ["connections"])
-        self.assertTrue(conn["options"][0]["label"].endswith("(recommended)"))  # the current choice first
+        self.assertEqual(conn["options"][0]["label"], "Public research only")  # V154
         skill = read("skills", "run", "SKILL.md")
         self.assertIn('"Setup <n>:"', skill)  # V153: no total
         self.assertNotIn("Setup <n>/5", skill)
@@ -104,9 +104,9 @@ class Budgets(unittest.TestCase):
         self.assertLessEqual(f["06-strategy"] + f["06a-challenge"], 12)  # V140: strategist 9 (was 8 in all)
         self.assertLessEqual(f["04-market-channels"], 12)  # S8: the channels brief beside the market brief
         effort = read("reference", "effort-levels.md")
-        self.assertRegex(effort, r"(?m)^\| Full run \| target 60 minutes .*measured 70.6")
-        self.assertRegex(effort, r"(?m)^\| Quick run \| target 20 minutes, limit 30 .*estimated")
-        self.assertIn("~20 min, estimated", questions()["setup"][0][0]["title"])
+        self.assertRegex(effort, r"(?m)^\| Full run \| about 70 minutes, aim 60 .*measured.*70.6")
+        self.assertRegex(effort, r"(?m)^\| Quick run \| about 20 minutes, limit 30 .*estimated")
+        self.assertIn("Quick run (~20 min)", questions()["setup"][0][0]["title"])  # V154: one figure
         self.assertIn("Full run (~70 min)", questions()["setup"][0][0]["title"])
 
 

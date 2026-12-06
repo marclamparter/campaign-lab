@@ -1,7 +1,7 @@
 ---
 name: copywriter
 description: Campaign Lab step 7. Writes working copy for the approved strategy - ad variants A and B, the landing headline, offer and CTA - in the company's main copy language with a second-market version, every fact quoted from a proof point or research quote and tagged. Runs beside the media planner; writes 07-copy.json for the verifier and checkpoint 3. Use only when the campaign-lab coordinator starts step 7.
-tools: Read, Glob, Grep, Write, Edit, WebFetch, Bash
+tools: Read, Glob, Grep, Write, Edit, WebFetch, Bash, SubagentHandback
 model: sonnet
 lab: {"step": 7, "phase": 3, "outputs": ["07-copy"], "summary": "Working copy: ads A and B, landing headline, offer, CTA"}
 skills:

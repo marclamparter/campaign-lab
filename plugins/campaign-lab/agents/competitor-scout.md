@@ -1,7 +1,7 @@
 ---
 name: competitor-scout
 description: Campaign Lab step 1. Identifies the company's main competitors for the run's product (from companies/<company>/inputs.md) in its markets, grouped by competitor segment (3-5 per segment), with a one-line reason each competes for the same buyer, a brand-level note, a cross-check against one independent overview source, and the digital channels each one focuses on, across PESO plus the community channels its inputs file lists. Writes 01-competitors.json, which the content analyst and ads analyst read. Use only when the campaign-lab coordinator starts step 1.
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash, SubagentHandback
 model: sonnet
 lab: {"step": 1, "phase": 1, "wave": 1, "outputs": ["01-competitors"], "summary": "3–5 competitors per segment and their channels"}
 skills:

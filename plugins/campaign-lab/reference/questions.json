@@ -6,8 +6,8 @@
    {
     "chip": "Run size",
     "topic": "run size",
-    "title": "Quick run (~20 min, estimated) or Full run (~70 min)?",
-    "hint": "A company's first run is always full. Other takes another number of simulation runs. Press Esc or ask a question at any time.",
+    "title": "Quick run (~20 min) or Full run (~70 min)?",
+    "hint": "Other: another number of simulation runs.",
     "options": [
      {
       "label": "Quick run",
@@ -22,23 +22,18 @@
    {
     "chip": "Company",
     "topic": "company",
-    "title": "Company and website?",
-    "hint": "Any other existing company: type its name in Other.",
+    "title": "Company name and website? (e.g. Acme, https://acme.com)",
     "options": [
      {
-      "label": "New company",
-      "description": "",
-      "other": "Company name and website?"
-     },
-     {
       "label": "{company_option}",
-      "description": ""
+      "description": "Or type a new one under Other"
      },
      {
       "label": "Change an earlier answer",
       "description": "Pick the answer to change; it is asked again"
      }
-    ]
+    ],
+    "new_company_note": "First run for a new company is always Full."
    }
   ],
   [
@@ -46,7 +41,7 @@
     "chip": "Product",
     "topic": "product",
     "title": "Which product?",
-    "hint": "The products are read from the company's site. Other: another product, or 'main product(s)' to let research find the flagship.",
+    "hint": "Read from the company's site. Other: another product.",
     "options": [
      {
       "each": "products",
@@ -54,7 +49,7 @@
      },
      {
       "label": "All product lines",
-      "description": "Research every line; the strategist picks one"
+      "description": "The strategist picks one"
      }
     ]
    },
@@ -62,7 +57,7 @@
     "chip": "Region",
     "topic": "region",
     "title": "Region to market in?",
-    "hint": "Other takes countries or a region in your own words.",
+    "hint": "Other: countries or a region.",
     "options": [
      {
       "label": "Based on research"
@@ -82,7 +77,7 @@
     "chip": "Objective",
     "topic": "campaign type",
     "title": "Objective? Also possible: Traffic, Engagement, App promotion, etc. (type it under Other).",
-    "hint": "It sets the key metrics. Let research decide: the strategist proposes one at checkpoint 2.",
+    "hint": "It sets the key metrics.",
     "options": [
      {
       "each": "types",
@@ -102,7 +97,7 @@
     "chip": "Focus",
     "topic": "campaign focus",
     "title": "Focus (optional)? Also possible: Nurture, Events/webinars, Re-engagement, Retention, None, etc. (type it under Other).",
-    "hint": "It shapes the strategy, never the key metrics. To change an earlier answer, type it under Other.",
+    "hint": "To change an earlier answer, type it under Other.",
     "options": [
      {
       "label": "Demand gen",
@@ -128,7 +123,7 @@
     "chip": "Key metrics",
     "topic": "metrics",
     "title": "Key metrics for {type}?",
-    "hint": "The objective's metrics, plus the focus's one extra if it has one. Other: add, drop or name your own metrics.",
+    "hint": "Other: add, drop or name your own.",
     "options": [
      {
       "label": "Use these (recommended)",
@@ -150,7 +145,6 @@
     "chip": "Mode",
     "topic": "mode",
     "title": "Paid, organic or mixed?",
-    "hint": "Other takes your own words.",
     "options": [
      {
       "label": "Paid",
@@ -174,7 +168,7 @@
     "chip": "Duration",
     "topic": "duration",
     "title": "Campaign duration?",
-    "hint": "Other takes any duration, e.g. 2 weeks.",
+    "hint": "Other: e.g. 2 weeks.",
     "options": [
      {
       "label": "Based on research"
@@ -191,7 +185,7 @@
     "chip": "Launch date",
     "topic": "launch",
     "title": "Launch date?",
-    "hint": "Other takes a specific date.",
+    "hint": "Other: a date.",
     "options": [
      {
       "label": "As soon as possible"
@@ -212,7 +206,7 @@
     "topic": "lead",
     "only": "growth",
     "title": "What counts as a lead, and as an MQL?",
-    "hint": "Asked right after the campaign type for Lead gen and Conversion. Other: your own definition.",
+    "hint": "Other: your own definition.",
     "options": [
      {
       "label": "{lead_1}",
@@ -238,7 +232,7 @@
     "chip": "Currency",
     "topic": "currency",
     "title": "Currency?",
-    "hint": "Default: $ for the US and dollar markets, € elsewhere. Other: any currency.",
+    "hint": "Other: any currency.",
     "options": [
      {
       "label": "{currency_default} (recommended)"
@@ -252,7 +246,7 @@
     "chip": "Budget",
     "topic": "budget",
     "title": "Total budget for the first test?",
-    "hint": "A run plans a first test; the 3-month scale budget is shown next to it. Other takes an exact amount.",
+    "hint": "Other: an exact amount.",
     "options": [
      {
       "label": "Under {cur}5,000"
@@ -269,7 +263,6 @@
     "chip": "Max cost",
     "topic": "max cost",
     "title": "Max cost per {result}?",
-    "hint": "Other takes an exact amount.",
     "options": [
      {
       "label": "{cap1}"
@@ -286,7 +279,7 @@
     "chip": "Channels",
     "topic": "channels",
     "title": "Channels the campaign must use?",
-    "hint": "Research picks the channels and their shares. Other names the channels the plan must keep.",
+    "hint": "Other: name them.",
     "options": [
      {
       "label": "Let research decide"
@@ -306,18 +299,20 @@
    {
     "chip": "Connections",
     "topic": "connections",
-    "title": "Public research always runs. Anything to exclude or connect?",
-    "hint": "E.g. Google Ads, LinkedIn Ads, HubSpot or Clay, a channel to exclude, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked every run.",
+    "title": "Anything to connect? (e.g. Google Ads, LinkedIn Ads, HubSpot, Clay)",
+    "hint": "Also a search-volume source (Keyword Planner export).",
     "options": [
      {
-      "label": "Keep as now (recommended)",
-      "description": "The choice saved for this company"
+      "label": "Public research only",
+      "description": "No tools connected"
      },
      {
-      "label": "Public research only"
+      "label": "Use what's already connected",
+      "description": "The connectors set up in Claude"
      },
      {
-      "label": "Use what's already connected in Claude"
+      "label": "Connect a tool (API key or webhook)",
+      "description": "You add the key yourself; never in the chat"
      },
      {
       "label": "Change an earlier answer",

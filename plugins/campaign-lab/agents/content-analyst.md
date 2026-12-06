@@ -1,7 +1,7 @@
 ---
 name: content-analyst
 description: Campaign Lab step 2 and weekly competitor watch. Scans each competitor from 01-competitors.json across owned, shared (social) and earned (PR, trade media) channels plus GitHub and Hugging Face, and scores each on volume, quality and trend (activity score). Writes 02-content.json. Use only when the campaign-lab coordinator starts step 2 or the weekly schedule starts a watch.
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Bash, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Bash, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, SubagentHandback
 model: sonnet
 lab: {"step": 2, "phase": 1, "wave": 2, "outputs": ["02-content"], "summary": "Activity score per competitor, across channels"}
 skills:

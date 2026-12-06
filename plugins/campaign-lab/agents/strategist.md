@@ -1,7 +1,7 @@
 ---
 name: strategist
 description: Campaign Lab step 6. Combines all research (01–05) into one campaign proposal - goal (set by the objective, one of Lead gen, Awareness, Traffic or Conversion), audience, message, channel, format, hook, CTA, offer, funnel, timing and success criteria, balanced by code. Writes 06-strategy.json for checkpoint 2. Use only when the campaign-lab coordinator starts step 6.
-tools: Read, Glob, Grep, Write, Edit, Bash
+tools: Read, Glob, Grep, Write, Edit, Bash, SubagentHandback
 model: opus
 lab: {"step": 6, "phase": 2, "outputs": ["06-strategy"], "summary": "Goal, audience, offer, funnel, channel mix, timing"}
 skills:

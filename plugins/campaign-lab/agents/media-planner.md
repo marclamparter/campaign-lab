@@ -1,7 +1,7 @@
 ---
 name: media-planner
 description: Campaign Lab step 8, beside the copywriter and before checkpoint 3. Starts from the code's draft simulation input (cl-plan), refines costs and capacity from research, sets stop rules, learning budgets and scale steps, and checks the sources of the 3 inputs the result depends on most. Writes the final simulation input and a short 08-media-plan.json; the numbers are the simulation's. Use only when the campaign-lab coordinator starts the media plan.
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Bash
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Bash, SubagentHandback
 model: sonnet
 lab: {"step": 8, "phase": 3, "outputs": ["08-media-plan"], "summary": "From the code's draft: stop rules, learning budgets, scale steps, sources of the top inputs"}
 skills:

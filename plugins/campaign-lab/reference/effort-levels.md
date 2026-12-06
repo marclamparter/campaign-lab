@@ -50,7 +50,7 @@ Machine time is agent, script and coordinator time, stamped by code (`cl-time`, 
 
 | Level | Machine time | Verifier |
 |---|---|---|
-| Quick run | target 20 minutes, limit 30 (1,800 s), estimated | skipped when the code check finds no untagged fact (V133) |
-| Full run | target 60 minutes (3,600 s), measured 70.6 (Harvey run, 2026-12-06) | one pass after the code check, beside the media planner |
+| Quick run | about 20 minutes, limit 30 (1,800 s), estimated | skipped when the code check finds no untagged fact (V133) |
+| Full run | about 70 minutes, aim 60 (3,600 s), measured on the Harvey run (70.6, 2026-12-06) | one pass after the code check, beside the media planner |
 
 Full runs measured: xAI 105 minutes, Cohere 93.7 (without the Mac's sleep), Harvey 70.6 (1.2.0-dev.10, 2026-12-06; the owner accepts about 70 for 1.2.0, and 1.2.1 aims under 60 by moving the coordinator's busywork, 16.4 minutes, into code). A quick run plans for about 17 minutes and stays **estimated** until a real quick run measures it with `cl-time <run> report`; then the times here, in Setup (`questions.json`), the README and `rules.md` lose "estimated". Quick reaches 20 only with research reuse (a run or watch under 30 days old), without the challenger (V119) and with the quick cuts of V133. A limit is a target, not a cut-off: past it, the coordinator says so at the next checkpoint.

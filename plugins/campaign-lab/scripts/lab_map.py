@@ -148,11 +148,11 @@ def read_metrics(playbook):
 
 def read_effort(effort):
     runs = dict((k.split()[0].lower(), v) for k, v in re.findall(r"^\| (Quick run|Full run) \| ([\d,]+) \|", effort, re.M))
-    mins = dict((k.split()[0].lower(), int(v)) for k, v in re.findall(r"^\| (Quick run|Full run) \| (?:at most|target) (\d+) minutes", effort, re.M))
+    mins = dict((k.split()[0].lower(), int(v)) for k, v in re.findall(r"^\| (Quick run|Full run) \| (?:about|at most|target) (\d+) minutes", effort, re.M))
     if set(runs) != {"quick", "full"} or set(mins) != {"quick", "full"}:
         fail("effort-levels.md: no simulation runs or time limits for quick and full runs")
     # a time not yet measured by a real run is marked "estimated" in its row, and shown so
-    mins["estimated"] = bool(re.search(r"^\| (Quick run|Full run) \| target \d+ minutes[^|]*\bestimated\b", effort, re.M))
+    mins["estimated"] = [k.split()[0].lower() for k in re.findall(r"^\| (Quick run|Full run) \| [^|]*\bestimated\b", effort, re.M)]
     return runs, mins
 
 
@@ -624,7 +624,8 @@ def arch_text(lab):
     return {"title": A["title"], "subtitle": A["subtitle"], "coordinator": A["coordinator"],
             "coordinator_summary": A["coordinator_summary"], "setup": A["setup"], "setup_summary": lab["setup_summary"],
             "you_decide": A["you_decide"], "models": A["models"], "source": A["source"].format(**lab["placeholders"]),
-            "time_label": A["time_label"], "time_value": "quick run %d min, full run %d min%s" % (t["quick"], t["full"], " (estimated)" if t.get("estimated") else "")}
+            "time_label": A["time_label"], "time_value": ", ".join("%s run about %d min%s" % (k, t[k], " (estimated)" if k in (t.get("estimated") or []) else "")
+                                     for k in ("quick", "full"))}  # V154: the one figure, from effort-levels.md
 
 
 # ---------------------------------------------------------------- the whole map

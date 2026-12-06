@@ -52,12 +52,19 @@ TEARDOWN = "cl-teardown "  # bin/: the reverse-engineer-marketing teardown scrip
 SIMULATE = "cl-simulate "  # bin/: scripts/simulate.py
 TIME = "cl-time "  # bin/: scripts/timing.py; agents may only ask how much of their budget is left (V94)
 PLAN = "cl-plan "  # bin/: scripts/plan_draft.py; the media planner runs only --keep-sourced (V136)
+CHECK = "cl-check-step "  # bin/: scripts/check_step.py; read-only
+# V155: every agent may also run `cl-time <run> left <step>`; an agent's other commands are listed here, and every
+# agent's tools list holds Bash (tests/test_release_120.py checks the lists and this table match)
 ALLOWED_COMMANDS = {
     "content-analyst": [TEARDOWN],
     "ads-analyst": [TEARDOWN],
     "strategist": [SIMULATE],  # V79: balances its plan before checkpoint 2 (--balance, --out raw/06-strategy-*)
     "media-planner": [SIMULATE, PLAN],  # V37: simulated ranges for its options before checkpoint 4 (--out raw/08-media-plan-*)
+    "challenger": [SIMULATE],  # read-only: --summary or --limits (no --out path of its own)
+    "copywriter": [SIMULATE],  # read-only: --summary (V138: numbers from code's lines)
+    "verifier": [CHECK],  # V87: runs cl-check-step <run> 07-copy
 }
+HARNESS_TOOLS = {"SubagentHandback"}  # V155: an agent hands its report back with it; on every agent's tools list
 BLOCKED_TEARDOWN = {"sc-ads", "filings"}  # paid API / needs coordinator approval
 SHELL_META = re.compile(r"[;&|`<>]|\$\(|\n")
 PLUGIN = "campaign-lab"  # plugin name: agent_type prefix and agent-memory folder prefix
@@ -65,7 +72,8 @@ PROTECTED = [["companies", "_template"]]  # no agent writes here, whatever its p
 
 
 def block(msg):
-    print(f"guard_write: blocked. {msg}", file=sys.stderr)
+    print(f"guard_write: blocked. {msg} Don't retry this call: note what you couldn't do in 'gaps' and go on "
+          f"(rules.md, V155).", file=sys.stderr)
     sys.exit(2)
 
 
@@ -133,7 +141,8 @@ def main():
             sys.exit(0)
         prefixes = ALLOWED_COMMANDS.get(agent, [])
         if not any(cmd.startswith(p) for p in prefixes):
-            block(f"{agent} may only run: {', '.join(p.strip() for p in prefixes) or 'no commands'}.")
+            block(f"{agent} may only run: cl-time <run> left <step>"
+                  f"{''.join(', ' + p.strip() for p in prefixes)}; one command per call (files: use Read and Glob).")
         if SHELL_META.search(cmd):
             block("no pipes, redirects or chained commands.")
         words = cmd.split()

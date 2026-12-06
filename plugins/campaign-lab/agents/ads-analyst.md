@@ -1,7 +1,7 @@
 ---
 name: ads-analyst
 description: Campaign Lab step 3 and weekly ad watch. Checks the public ad libraries (LinkedIn, Google Ads Transparency, Meta) for each competitor in 01-competitors.json and records what they promote, formats, CTAs and how long ads run. Writes 03-ads.json. Use only when the campaign-lab coordinator starts step 3 or the weekly schedule starts a watch.
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Bash, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Bash, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, SubagentHandback
 model: sonnet
 lab: {"step": 3, "phase": 1, "wave": 2, "outputs": ["03-ads"], "summary": "Public ad libraries: what runs, and for how long"}
 skills:

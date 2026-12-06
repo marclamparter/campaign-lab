@@ -1,7 +1,7 @@
 ---
 name: market-researcher
 description: "Campaign Lab step 4 and weekly industry and audience watch. Researches industry demand in the company's markets (inputs file §5) for the run's product: keywords, search trends, buyer language and questions, relevant digital channels, online trade media and the trade-press calendar, and keeps channel benchmarks in benchmarks/channels.md. In organic or mixed mode also search volumes, intent, ranking difficulty, CTR by position and competitors' organic presence. Writes 04-market.json. Use only when the campaign-lab coordinator starts step 4 or the weekly schedule starts a watch."
-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash
+tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, Bash, SubagentHandback
 model: sonnet
 lab: {"step": 4, "phase": 1, "wave": 1, "outputs": ["04-market"], "summary": "Demand, buyer language, cost per result, sponsored articles"}
 skills:

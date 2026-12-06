@@ -123,3 +123,5 @@ Findings and decisions get IDs that are unique in the run, so the dashboard and 
 - Never ask the user. The coordinator owns all checkpoints.
 - **Caps:** if the coordinator's brief sets search, fetch or turn caps (effort level), they replace the budget line in your agent file.
 - **Reused findings:** when the brief points to a recent weekly watch or run, start from it, research only what is new or missing, and list reused findings with their source date under a "Reused" heading.
+
+**A blocked tool is never retried (V155).** When a hook blocks a call, don't send it again or a variant of it: note what you couldn't do in `gaps` once and go on. One shell command per call; read files with Read and Glob.

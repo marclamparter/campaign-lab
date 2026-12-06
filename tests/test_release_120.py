@@ -146,7 +146,7 @@ class CampaignType(unittest.TestCase):
                       focus["title"])
         conn = next(x for s in setup_q()["setup"] for x in s if x["topic"] == "connections")
         for tool in ("Google Ads", "LinkedIn Ads", "HubSpot", "Clay"):
-            self.assertIn(tool, conn["hint"])
+            self.assertIn(tool, conn["title"])
 
     def test_V151_4_metrics_follow_the_objective_focus_adds_at_most_one(self):
         book = read_p("reference", "playbook.md")
@@ -243,6 +243,95 @@ class SetupOrder(unittest.TestCase):
         self.assertIn('"Setup <n>:"', read_p("skills", "run", "SKILL.md"))
         for f in (("skills", "run", "SKILL.md"), ("reference", "rules.md"), ("reference", "questions.json")):
             self.assertNotIn("<total>", read_p(*f), f)
+
+
+class ShortSetup(unittest.TestCase):
+    """V154: short, plain Setup questions; one run-time figure from effort-levels.md."""
+
+    def q(self, topic):
+        return next(x for s in setup_q()["setup"] for x in s if x["topic"] == topic)
+
+    def test_V154_1_company_one_line_and_the_new_company_note(self):
+        c = self.q("company")
+        self.assertEqual(c["title"], "Company name and website? (e.g. Acme, https://acme.com)")
+        self.assertEqual(c["new_company_note"], "First run for a new company is always Full.")
+        self.assertNotIn("New company", [o.get("label") for o in c["options"]])  # typed under Other, not asked twice
+        self.assertIn("new_company_note", read_p("skills", "run", "SKILL.md"))
+
+    def test_V154_2_one_time_figure_from_effort_levels(self):
+        import lab_map
+        runs, mins = lab_map.read_effort(read_p("reference", "effort-levels.md"))
+        self.assertEqual((mins["quick"], mins["full"]), (20, 70))
+        want = "Quick run (~%d min) or Full run (~%d min)?" % (mins["quick"], mins["full"])
+        self.assertEqual(self.q("run size")["title"], want)
+        readme = read_p("..", "..", "README.md")
+        self.assertIn("| **Quick** | about %d minutes |" % mins["quick"], readme)
+        self.assertIn("| **Full** | about %d minutes |" % mins["full"], readme)
+        rules = read_p("reference", "rules.md")
+        self.assertIn("quick ~%d min" % mins["quick"], rules)
+        self.assertIn("full ~%d min" % mins["full"], rules)
+        lab = lab_map.load(PLUGIN)
+        self.assertIn("full run about %d min" % mins["full"], lab_map.dataset(lab)[0]["dashboard"].get("time_value", "")
+                      or json.dumps(lab_map.dataset(lab)[0]))
+        for f in (("skills", "run", "SKILL.md"), ("reference", "rules.md"), ("reference", "questions.json"), ("..", "..", "README.md")):
+            self.assertNotRegex(read_p(*f), r"(?i)(full|first) run[^.|]{0,40}\b(32|40)\b ?min", f)
+
+    def test_V154_3_connections_buttons_and_examples(self):
+        c = self.q("connections")
+        self.assertEqual([o["label"] for o in c["options"]], ["Public research only", "Use what's already connected",
+                                                               "Connect a tool (API key or webhook)", "Change an earlier answer"])
+        for tool in ("Google Ads", "LinkedIn Ads", "HubSpot", "Clay"):
+            self.assertIn(tool, c["title"] + c.get("hint", ""))
+
+    def test_V154_4_every_question_short_and_plain(self):
+        for x in [x for s in setup_q()["setup"] for x in s]:
+            self.assertNotIn("\n", x["title"], x["topic"])
+            self.assertLessEqual(len(x["title"]), 120, x["topic"])
+            h = x.get("hint") or ""
+            self.assertLessEqual(len(h), 60, x["topic"])
+            self.assertNotIn("\n", h, x["topic"])
+            if h:
+                self.assertNotIn(x["title"].rstrip("?"), h, x["topic"])
+                for o in x["options"]:
+                    if o.get("label") and len(o["label"]) > 12:
+                        self.assertNotIn(o["label"], h, x["topic"])
+
+
+class ToolListsMatchTheGuard(unittest.TestCase):
+    """V155: every agent's tools list and guard_write.py agree; a block says not to retry."""
+
+    def guard(self, agent, tool, args=None):
+        import subprocess
+        import sys
+        call = {"agent_type": "campaign-lab:" + agent, "tool_name": tool, "tool_input": args or {}, "cwd": PLUGIN}
+        return subprocess.run([sys.executable, os.path.join(PLUGIN, "scripts", "guard_write.py")], input=json.dumps(call),
+                              capture_output=True, text=True, env=dict(os.environ, CLAUDE_PROJECT_DIR=tempfile.gettempdir()))
+
+    def test_V155_every_agent_list_and_the_guard_agree(self):
+        import guard_write
+        for agent in guard_write.ALLOWED_PATHS:
+            tools = guard_write.agent_tools(agent)
+            self.assertTrue(guard_write.HARNESS_TOOLS <= tools, agent)
+            self.assertEqual(self.guard(agent, "SubagentHandback").returncode, 0, agent)
+            self.assertIn("Bash", tools, agent)  # every agent may at least read its clock
+            r = self.guard(agent, "Bash", {"command": "cl-time runs/r left x"})
+            self.assertEqual(r.returncode, 0, (agent, r.stderr))
+            for prefix in guard_write.ALLOWED_COMMANDS.get(agent, []):
+                self.assertIn("Bash", tools, agent)
+        for agent, cmd in (("challenger", "cl-simulate runs/r/raw/06-strategy-balance.json --summary"),
+                           ("copywriter", "cl-simulate runs/r/raw/06-strategy-balance.json --summary"),
+                           ("verifier", "cl-check-step runs/r 07-copy")):
+            r = self.guard(agent, "Bash", {"command": cmd})
+            self.assertEqual(r.returncode, 0, (agent, r.stderr))
+        self.assertEqual(set(guard_write.ALLOWED_PATHS), {os.path.basename(f)[:-3] for f in
+                                                          __import__("glob").glob(os.path.join(PLUGIN, "agents", "*.md"))})
+
+    def test_V155_a_block_says_do_not_retry(self):
+        r = self.guard("challenger", "Bash", {"command": "cd runs/r && ls"})
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("Don't retry this call", r.stderr)
+        self.assertIn("cl-time <run> left <step>", r.stderr)
+        self.assertIn("A blocked tool is never retried (V155)", read_p("reference", "output-format.md"))
 
 
 class WrapUpAndMustRead(Run):
