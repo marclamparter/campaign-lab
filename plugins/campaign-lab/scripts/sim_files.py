@@ -2,6 +2,7 @@
 """The simulation and monitor step files, written by code from cl-simulate (L6, rules.md V88; plain code, no AI).
 
 Usage:  python3 scripts/sim_files.py runs/<run> --chosen <option id>      (bin: cl-simfiles)
+        python3 scripts/sim_files.py runs/<run> --recommendation       (X3: draft 10-recommendation's numbers)
 
 After the merged checkpoint 3 (copy and budget), the coordinator runs this once. It takes the media planner's
 simulation input (raw/08-sim-input.json, every option it showed), runs cl-simulate's summary with and without stop
@@ -13,6 +14,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +22,7 @@ import simulate  # noqa: E402
 from check_step import version  # noqa: E402
 
 FOCUS_FROM = (1, 2, 0, 4)  # V99-V100 and JSON only: runs made with plugin 1.2.0-dev.4 or later
+CODE_NUMBERS_FROM = (1, 2, 0, 7)  # E7, X3: labels from the mix, organic on its own line, the recommendation draft
 
 RUNS = {"quick": 2000, "full": 5000}
 METRIC = {"growth": "cost_per_mql", "awareness": "cost_per_new_visitor"}
@@ -51,6 +54,35 @@ def money(v, cur="EUR"):
         return "–"
     sym = {"EUR": "€", "USD": "$", "GBP": "£"}.get(cur, cur + " ")
     return "%s%s" % (sym, ("%.1f" % v) if abs(v) < 20 and round(v) != v else "{:,}".format(int(round(v))))
+
+
+AMOUNT = re.compile(r"([A-Za-z][\w .&-]*?)\s*[$€£]\s?\d[\d,]*(?:\.\d+)?k?")
+
+
+def key(t):
+    return re.sub(r"[^a-z0-9]", "", str(t).lower())
+
+
+def paid_parts(o):
+    paid = o.get("paid") if o.get("kind") == "mixed" else o
+    return (paid.get("mix") or [paid]) if isinstance(paid, dict) and (paid.get("mix") or paid.get("budget")) else []
+
+
+def mix_label(label, o, cur):
+    """E7: an option label that names amounts gets them from the mix, never as typed. Each 'Name $1,234' takes the
+    budget of the part whose id or channel matches the name; a label whose names don't all match is rebuilt."""
+    parts = paid_parts(o)
+    if not AMOUNT.search(label or "") or not parts:
+        return label
+    by = {key(p.get(k)): p for p in parts for k in ("id", "channel") if p.get(k)}
+    found = [(m, by.get(key(m.group(1).split("/")[-1].strip(" :,+")))) for m in AMOUNT.finditer(label)]
+    if all(p for _, p in found):
+        for m, p in reversed(found):
+            name = m.group(1)
+            label = label[:m.start()] + name + (" " if not name.endswith(" ") else "") + money(p["budget"], cur) + label[m.end():]
+        return label
+    head = label[:found[0][0].start()].rstrip(" :") or str(o.get("id"))
+    return head + ": " + " / ".join("%s %s" % (p.get("id") or p.get("channel"), money(p["budget"], cur)) for p in parts)
 
 
 def results_of(block):
@@ -145,6 +177,7 @@ def write_sim_md(run, options, summary, sens, metric, ceiling, cur, runs, seed):
 def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     st = load(run, "state.json")
     new = version(st.get("plugin_version")) >= FOCUS_FROM
+    coded = version(st.get("plugin_version")) >= CODE_NUMBERS_FROM
     goal = (st.get("setup") or {}).get("goal") or load(run, "raw", "08-sim-input.json").get("goal")
     runs = runs or st.get("sim_runs") or (st.get("setup") or {}).get("sim_runs") or RUNS.get(st.get("effort"), 2000)
     rel = os.path.relpath(run, os.path.dirname(os.path.dirname(os.path.abspath(run))))
@@ -190,7 +223,10 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
         basis = (o.get("parts") or {}).get("paid") if o.get("kind") == "mixed" else o
         cc = check_of(o, metric)  # the option's own (mixed: combined); the paid part's chance is under parts.paid
         fo = fb = free.get(o["id"]) or {}
-        row = {"id": o["id"], "label": (labels.get(o["id"]) or {}).get("name") or o.get("label") or o["id"],
+        label = (labels.get(o["id"]) or {}).get("name") or o.get("label") or o["id"]
+        if coded:
+            label = mix_label(label, next(c for c in cfg["options"] if c.get("id") == o["id"]), cfg.get("currency", "EUR"))
+        row = {"id": o["id"], "label": label,
                "channel": o.get("channel"), "chosen": o["id"] == chosen, "kind": o.get("kind"),
                "budget": o.get("budget") or (basis or {}).get("budget"), "days": o.get("days") or (basis or {}).get("days"),
                "can_stop": bool((basis or {}).get("stop_rules")), "results": results_of(o),
@@ -225,7 +261,7 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
         for r in ((o.get("sensitivity") or {}).get("ranked") or [])[:3]:
             sens.append({"option": o["id"], "assumption": r["assumption"], "metric": (o.get("sensitivity") or {}).get("target"),
                          "spearman": r["spearman"], "swing_p50": r["swing_p50"], "p50_at_low": r["p50_at_low"],
-                         "p50_at_high": r["p50_at_high"], "unit": "EUR" if "cost" in str((o.get("sensitivity") or {}).get("target")) else "count"})
+                         "p50_at_high": r["p50_at_high"], "unit": cfg.get("currency", "EUR") if "cost" in str((o.get("sensitivity") or {}).get("target")) else "count"})
         for t in o.get("triggers") or []:
             triggers.append({"if": t.get("if") or t.get("when") or str(t), "then": t.get("then") or t.get("action") or "",
                              "_o": o["id"]})
@@ -255,8 +291,11 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     vol = res.get(vol_key) or {}
     chance = pick["prob_under_ceiling"]
     finding("08s-F1", "%s: %s per %s at P50 (%s–%s, P10–P90); about %s %s at P50."
-            % (pick["label"] + (" (paid part)" if new and pick.get("combined") else ""), money(main.get("p50"), cur), "MQL" if goal == "growth" else "new visitor",
-               money(main.get("p10"), cur), money(main.get("p90"), cur), vol.get("p50"),
+            % (pick["label"] + ((" (paid part, %s days)" % pick.get("days") if coded else " (paid part)") if new and pick.get("combined")
+                                else " (%s days)" % pick.get("days") if coded and pick.get("days") else ""),
+               money(main.get("p50"), cur), "MQL" if goal == "growth" else "new visitor",
+               money(main.get("p10"), cur), money(main.get("p90"), cur),
+               "{:,}".format(int(round(vol["p50"]))) if coded and vol.get("p50") is not None else vol.get("p50"),
                "MQLs" if goal == "growth" else "new visitors"), "Options compared", metric)
     if chance is not None and ceiling is not None:
         finding("08s-F2", "%d%% chance to stay under %s; the 70%% level is %s."
@@ -287,6 +326,13 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
             "sources": [{"id": "S1", "title": "cl-simulate output (%d runs, seed %d)" % (runs, seed), "url": None,
                          "internal": True, "published": None, "accessed": datetime.date.today().isoformat()}]}
     summary = [f["text"] for f in findings[:4]]
+    org = (pick.get("organic") or {}).get("results") or {}
+    if coded and (org.get(vol_key) or {}).get("p50") is not None:  # E7, V99: organic on its own line, after the paid result
+        ov, om = org[vol_key], org.get(metric) or {}
+        summary = summary[:1] + ["Organic: %s-month forecast, not confirmed: about %s %s at P50 (%s–%s), %s per %s."
+                                 % (pick.get("months"), "{:,}".format(int(round(ov["p50"]))), "MQLs" if goal == "growth" else "new visitors",
+                                    "{:,}".format(int(round(ov.get("p10") or 0))), "{:,}".format(int(round(ov.get("p90") or 0))),
+                                    money(om.get("p50"), cur), "MQL" if goal == "growth" else "new visitor")] + summary[1:3]
     sim_doc = dict(base, step="08-simulation", agent="campaign-lab", inputs=["08-media-plan", "06-strategy"],
                    headline=findings[1]["text"][:140] if len(findings) > 1 else findings[0]["text"][:140],
                    **({} if new else {"report": rel + "/08-simulation.md"}),  # new runs: JSON only, the page renders it
@@ -377,12 +423,105 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     return sim_doc, mon_doc
 
 
+STEP_FILES = re.compile(r"^\d{2}[a-z]?-[a-z0-9-]+\.json$")
+
+
+def rule_line(part, r, cur):
+    thr = r.get("threshold")
+    thr = money(thr, cur) if any(w in str(r.get("metric")) for w in ("cost", "cpl", "cpc", "cpm", "spend")) else thr
+    return "%s %s if %s %s %s from day %s%s" % (str(r.get("action") or "pause").capitalize(), part, r.get("metric"), r.get("op"),
+                                              thr, r.get("after_day"), " for %s days" % r["for_days"] if (r.get("for_days") or 1) > 1 else "")
+
+
+def draft_recommendation(run):
+    """X3: 10-recommendation.json's numbers drafted by code from the step files; the coordinator writes only the story
+    (headline and summary may be edited). Fields the coordinator wrote are kept; the code-owned ones are replaced."""
+    st = load(run, "state.json")
+    sim = load(run, "08-simulation.json")
+    d = sim.get("data") or {}
+    pick = next(o for o in d.get("options") or [] if o.get("chosen"))
+    cfg = load(run, "raw", "08-sim-input.json")
+    cur = cfg.get("currency") or (d.get("ceiling") or {}).get("currency") or "EUR"
+    goal = (st.get("setup") or {}).get("goal") or cfg.get("goal")
+    metric, vol = METRIC.get(goal, "cost_per_mql"), "mql" if goal != "awareness" else "new_visitors"
+    res = pick.get("results") or {}
+    pct = lambda b: {k: (b or {}).get(k) for k in ("p10", "p50", "p90")}
+    bc = st.get("budget_choice") or {}
+    total = bc.get("total") or pick.get("budget")
+    days = bc.get("days") or pick.get("days")
+    opt = next(o for o in cfg["options"] if o.get("id") == pick["id"])
+    parts = paid_parts(opt)
+    try:
+        mp = (load(run, "08-media-plan.json").get("data") or {})
+    except OSError:
+        mp = {}
+    try:
+        acts = next((m.get("actions") or [] for m in load(run, *MON_DETAIL.split("/")).get("options") or []
+                     if m.get("id") == pick["id"]), [])
+    except OSError:
+        acts = []
+    to_confirm = []
+    for f in sorted(os.listdir(run)):
+        if STEP_FILES.match(f) and not f.startswith("10-"):
+            for g in (load(run, f).get("gaps") or [])[:2]:  # shortcut: two gaps per file keeps the file near 6 KB
+                line = "%s: %s" % (f[:-5], str(g)[:160])
+                if line not in to_confirm:
+                    to_confirm.append(line)
+    data = {"goal": goal, "company": st.get("company"), "product": st.get("product"), "mode": st.get("mode") or "paid",
+            "option": pick["id"],
+            "channel": mp.get("channel") if isinstance(mp.get("channel"), str) else " + ".join(
+                str(p.get("id") or p.get("channel")) for p in parts),
+            "budget": {"total": total, "daily": bc.get("daily") or (round(total / days) if total and days else None),
+                       "days": days, "currency": cur},
+            "expected": {("mqls" if vol == "mql" else vol): pct(res.get(vol)), metric: pct(res.get(metric))},
+            "passes_ceiling": pick.get("passes_ceiling_p50"),
+            "deal_breakeven": pick.get("deal_breakeven"),
+            "top_sensitivities": ["%s (P50 %s moves %s to %s across its low-high decile)" % (
+                x["assumption"], x.get("metric"), money(x["p50_at_low"], cur) if x.get("unit") not in (None, "count") else x["p50_at_low"],
+                money(x["p50_at_high"], cur) if x.get("unit") not in (None, "count") else x["p50_at_high"]) for x in d.get("sensitivity") or []][:3],
+            "stop_rules": [rule_line(p.get("id") or p.get("channel"), r, cur) for p in parts for r in p.get("stop_rules") or []],
+            "trigger_points": [a["action"] for a in acts if a.get("day") and " 0% of runs" not in a["action"]][:6],
+            "to_confirm": to_confirm,
+            "drafted_by": "scripts/sim_files.py --recommendation (X3): numbers from the step files"}
+    chance = pick.get("prob_under_ceiling")
+    ceiling = (d.get("ceiling") or {}).get("value")
+    headline = "Run the %s %s (%s days): %s about %s %s at P50." % (
+        money(total, cur), pick["label"].split(":")[0], days,
+        "%d%% chance under %s per %s," % (round(100 * chance), money(ceiling, cur), "MQL" if vol == "mql" else "new visitor")
+        if chance is not None and ceiling else "", "{:,}".format(int(round((res.get(vol) or {}).get("p50") or 0))),
+        "MQLs" if vol == "mql" else "new visitors")
+    rel = sim.get("run")
+    try:
+        doc = load(run, "10-recommendation.json")
+    except (OSError, ValueError):
+        doc = {"schema": "campaign-lab/step@2", "step": "10-recommendation", "agent": "campaign-lab", "run": rel,
+               "company": st.get("company"), "product": st.get("product"), "mode": st.get("mode") or "paid",
+               "status": "complete", "headline": headline[:140], "evidence": rel + "/10-recommendation.evidence.json",
+               "inputs": ["06-strategy", "07-copy", "08-media-plan", "08-simulation", "09-monitor"],
+               "summary": [], "key_findings": [], "decisions": [], "gaps": [], "data": {}}
+    doc["written"] = now()
+    doc["key_numbers"] = {metric: dict(pct(res.get(metric)), type="simulated", source="08-simulation.json"),
+                          ("mqls" if vol == "mql" else vol): dict(pct(res.get(vol)), type="simulated", source="08-simulation.json")}
+    doc["data"] = dict(doc.get("data") or {}, **data)
+    save(doc, run, "10-recommendation.json")
+    return doc
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Write 08-simulation and 09-monitor from cl-simulate (L6).")
     ap.add_argument("run")
-    ap.add_argument("--chosen", required=True)
+    ap.add_argument("--chosen")
     ap.add_argument("--runs", type=int)
+    ap.add_argument("--recommendation", action="store_true",
+                    help="draft 10-recommendation.json's numbers from the step files (X3); the story stays yours")
     a = ap.parse_args(argv)
+    if a.recommendation:
+        doc = draft_recommendation(a.run)
+        print("10-recommendation drafted: " + doc["headline"])
+        print("write the story: headline, summary, data.story (the numbers are filled)")
+        return 0
+    if not a.chosen:
+        ap.error("--chosen is required (or --recommendation)")
     sim_doc, mon_doc = run_files(a.run, a.chosen, a.runs)
     print("08-simulation: " + sim_doc["headline"])
     print("09-monitor: " + mon_doc["headline"])

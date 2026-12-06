@@ -5,6 +5,7 @@ Usage:
     python3 scripts/simulate.py <input.json> --out <output.json> [--runs N] [--seed S]
     python3 scripts/simulate.py <input.json> --out <output.json> --daily <option-id>
     python3 scripts/simulate.py <input.json> --out <output.json> --balance
+    python3 scripts/simulate.py <input.json> --out <output.json> --rebalance <changes.json | '{...}'>
     python3 scripts/simulate.py --summary <output.json>      (the short stdout summary again, no re-run)
     python3 scripts/simulate.py --limits                     (the input limits as plain text)
 
@@ -2215,6 +2216,87 @@ def print_balance(r):
     print("\n".join(balance_lines(r)))
 
 
+def _part_cost(results, goal):
+    v = ((results or {}).get("cost_per_mql" if goal == "growth" else "cost_per_new_visitor") or {}).get("p50")
+    return float(v) if isinstance(v, (int, float)) and math.isfinite(v) else float("inf")
+
+
+def rebalance(input_path, changes, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
+    """S2: a checkpoint-3 budget move by code. changes: {"option", "fixed": {part: amount}, "caps": {part: amount},
+    "locks": [part], "rest": "cost_per_result" (cheapest part first, up to its cap) | "share" (by current budget),
+    "total": amount (default: the option's total), "stop_rules": {part: [rule]} (added)}. The input file is rewritten
+    with the new split and the option is simulated again; returns (output, the move)."""
+    with open(input_path, encoding="utf-8") as fh:
+        raw = json.load(fh)
+    opts = raw.get("options") or []
+    opt = next((o for o in opts if o.get("id") == changes.get("option")), opts[0] if len(opts) == 1 else None)
+    if not opt:
+        raise InputError("--rebalance: name the option to change (\"option\").")
+    paid, parts = _paid_parts(opt)
+    ids = [_part_id(p, i) for i, p in enumerate(parts)]
+    fixed = {str(k): float(v) for k, v in (changes.get("fixed") or {}).items()}
+    caps = {str(k): float(v) for k, v in (changes.get("caps") or {}).items()}
+    locks = {str(k) for k in changes.get("locks") or []}
+    for k in list(fixed) + list(caps) + list(locks) + list(changes.get("stop_rules") or {}):
+        if k not in ids:
+            raise InputError(f"--rebalance: no part {k!r} in option {opt['id']!r} (parts: {', '.join(ids)}).")
+    before = {k: float(p["budget"]) for k, p in zip(ids, parts)}
+    total = float(changes.get("total") or sum(before.values()))
+    new = dict(before, **fixed)
+    move = [k for k in ids if k not in fixed and k not in locks]
+    for k in move:
+        new[k] = min(new[k], caps.get(k, float("inf")))
+    costs = {}
+    if changes.get("rest", "cost_per_result") == "cost_per_result":
+        cfg = load_input(input_path)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            out = summarise_any(next(o for o in cfg["options"] if o["id"] == opt["id"]), cfg, runs, seed)
+        mix = ((out.get("parts") or {}).get("paid") or out).get("mix") or []
+        costs = {str(m["id"]).rsplit("/", 1)[-1]: _part_cost(m.get("results"), raw.get("goal")) for m in mix}
+        move.sort(key=lambda k: costs.get(k, float("inf")))
+    else:
+        base = sum(new[k] for k in move) or 1.0
+        free = total - sum(new.values())
+        for k in move:
+            new[k] += free * new[k] / base
+    free = total - sum(new.values())
+    for k in (move if free > 0 else reversed(move)):  # more money: cheapest first; less: dearest first
+        step = min(caps.get(k, float("inf")) - new[k], free) if free > 0 else -min(new[k], -free)
+        new[k] += step
+        free -= step
+    new = {k: round(v) for k, v in new.items()}
+    keep = []
+    for k, p in zip(ids, parts):
+        if new[k] <= 0:
+            continue
+        p["budget"] = new[k]
+        have = {r.get("id") for r in p.get("stop_rules") or []}
+        p["stop_rules"] = (p.get("stop_rules") or []) + [r for r in (changes.get("stop_rules") or {}).get(k, [])
+                                                         if r.get("id") not in have]
+        keep.append(p)
+    if paid.get("mix"):
+        paid["mix"] = keep
+        if "budget" in paid:
+            paid["budget"] = sum(new.values())
+    with open(input_path, "w", encoding="utf-8") as fh:
+        json.dump(raw, fh, indent=1, ensure_ascii=False)
+    moved = {"option": opt["id"], "before": {k: round(v) for k, v in before.items()}, "after": new,
+             "unspent": round(free) if free > 0.5 else 0,
+             "cost_per_result_p50": {k: (None if v == float("inf") else rnd(v)) for k, v in costs.items()}}
+    result = run(input_path, runs, seed)
+    result["rebalance"] = moved
+    return result, moved
+
+
+def rebalance_lines(m, cur="EUR"):
+    out = [f"rebalance {m['option']}: " + " / ".join(f"{k} {money(m['before'][k], cur)} -> {money(v, cur)}"
+                                                     for k, v in m["after"].items())]
+    if m["unspent"]:
+        out.append(f"  flag: {money(m['unspent'], cur)} left unspent: every part is at its cap")
+    return out
+
+
 LIMITS = """cl-simulate input limits
 - options: 1 to 3 per input, each with a unique id. goal: growth or awareness. mode: paid (default), organic or mixed;
   a paid run takes only paid options, an organic run only organic ones, a mixed run at least one mixed option.
@@ -2245,6 +2327,8 @@ def main(argv=None):
     ap.add_argument("--daily", metavar="OPTION_ID")
     ap.add_argument("--balance", action="store_true",
                     help="balance the plan's levers to reach the target with a 70%% chance (V79)")
+    ap.add_argument("--rebalance", metavar="CHANGES",
+                    help="a checkpoint-3 budget move: a JSON file or inline JSON (fixed, caps, locks, rest); rewrites the input (S2)")
     ap.add_argument("--summary", metavar="OUT_JSON", help="print the short summary of an existing output file")
     ap.add_argument("--limits", action="store_true", help="print the input limits as plain text")
     a = ap.parse_args(argv)
@@ -2262,7 +2346,13 @@ def main(argv=None):
         out = safe_out(a.out)
         if a.runs < MIN_RUNS:
             raise InputError(f"--runs must be at least {MIN_RUNS}.")
-        result = run_balance(a.input, a.runs, a.seed) if a.balance else run(a.input, a.runs, a.seed, a.daily)
+        moved = None
+        if a.rebalance:
+            spec = a.rebalance.strip()
+            changes = json.loads(spec) if spec.startswith("{") else json.load(open(spec, encoding="utf-8"))
+            result, moved = rebalance(a.input, changes, a.runs, a.seed)
+        else:
+            result = run_balance(a.input, a.runs, a.seed) if a.balance else run(a.input, a.runs, a.seed, a.daily)
     except (InputError, OSError, json.JSONDecodeError) as e:
         print(f"simulate.py: input error: {e}", file=sys.stderr)
         return 2
@@ -2270,6 +2360,9 @@ def main(argv=None):
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=1, ensure_ascii=False)
     print_balance(result) if a.balance else print_summary(result)
+    if moved:
+        print("\n".join(rebalance_lines(moved, result["meta"].get("currency", "EUR"))))
+        print(f"input rewritten: {os.path.relpath(a.input, PROJECT_ROOT)}")
     print(f"written: {os.path.relpath(out, PROJECT_ROOT)}")
     return 0
 

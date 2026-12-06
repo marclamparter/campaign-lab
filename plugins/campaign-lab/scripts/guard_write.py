@@ -103,6 +103,7 @@ def main():
         guard_secrets(json.load(sys.stdin))
     call = json.load(sys.stdin)
     guard_timing(call)
+    guard_plugin(call)
     if len(sys.argv) > 1:
         agent = sys.argv[1]
     else:
@@ -212,6 +213,42 @@ def guard_timing(call):
     cmd = (args.get("command") or "") if tool == "Bash" else ""
     if "timing.json" in cmd and not cmd.strip().startswith("cl-time "):
         block("timing.json is stamped by code: use cl-time (rules.md, V93).")
+
+
+PLUGIN_EDIT = "A run never edits plugin files (rules.md): note the bug in the step's gaps and tell the owner."
+REDIRECT = re.compile(r">>?\s*([^\s;&|<>]+)")
+
+
+def guard_plugin(call):
+    """E6: while a run's clock is open, nobody writes under the plugin's folder or the plugin cache (the Cohere run
+    patched sim_files.py). A developer session, with no run open, is not blocked."""
+    tool, args = call.get("tool_name", ""), call.get("tool_input", {}) or {}
+    if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
+        targets = [args.get("file_path") or args.get("notebook_path") or ""]
+    elif tool == "Bash":
+        cmd = args.get("command") or ""
+        targets = REDIRECT.findall(cmd)
+        for seg in re.split(r"[;&|\n]+", cmd):
+            w = seg.split()
+            if w and w[0] in ("cp", "mv"):
+                targets.append(w[-1])  # the destination
+            elif w and (w[0] == "tee" or (w[0] == "sed" and any(x.startswith("-i") for x in w))):
+                targets += w[1:]
+    else:
+        return
+    root = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or call.get("cwd") or os.getcwd())
+    guarded = [os.path.realpath(os.environ.get("CLAUDE_PLUGIN_ROOT") or PLUGIN_ROOT),
+               os.path.realpath(os.path.expanduser("~/.claude/plugins"))]
+    hit = False
+    for t in targets:
+        full = os.path.realpath(os.path.join(root, os.path.expandvars(os.path.expanduser(t.strip("'\"")))))
+        hit = hit or any(full == g or full.startswith(g + os.sep) for g in guarded)
+    if not hit:
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import timing
+    if timing.active_run(root) or os.path.exists(os.path.join(root, timing.PENDING)):
+        block(PLUGIN_EDIT)
 
 
 COORDINATOR_OK = ("state.json", "10-recommendation.json", "10-recommendation.evidence.json")

@@ -1,6 +1,6 @@
 {
   "name": "campaign-lab",
-  "version": "1.2.0-dev.6",
+  "version": "1.2.0-dev.7",
   "description": "A lean campaign simulator for planning before budget is committed: agents research the market, competitors and audience, compare a few options (channel mix, funnel, budget, forecast range), draft mock-up copy and simulate each one. Nothing is published and no money is spent.",
   "author": {
     "name": "Campaign Lab"

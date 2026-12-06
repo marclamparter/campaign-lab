@@ -67,15 +67,15 @@ Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: 
 
 ## A run
 
-1. **Setup (5 short screens):** run size and company (**New company** first; the example company is offered too); product (read from the company's site) and region; campaign type, mode (paid, organic or mixed), duration and launch date, and for lead gen what counts as a lead and an MQL; key metrics (pre-filled for the campaign type: approve or change them); currency ($ for the US, € elsewhere), the budget for the first test, the max cost per result and any channels the plan must keep. Every question after the first offers **Change an earlier answer**. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
+1. **Setup (6 short screens, every question asked on every run):** run size and company (**New company** first; the example company is offered too); product (read from the company's site) and region; campaign type, mode (paid, organic or mixed), duration and launch date, and for lead gen what counts as a lead and an MQL; key metrics (pre-filled for the campaign type: approve or change them); currency ($ for the US, € elsewhere), the budget for the first test, the max cost per result and any channels the plan must keep; connections (anything to exclude or connect, your current choice first). Every question after the first offers **Change an earlier answer**. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
 3. **Three checkpoints** (research, strategy, copy and budget). At checkpoints 2 and 3 you compare a few options side by side, each with its channel mix, funnel, budget and forecast range, and choose; or type your changes (or "redo …" / "stop"). Warnings come with one plain line: what they mean and what to answer. At checkpoint 3, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
 4. **Read the result:** the run's page in the dashboard (`/campaign-lab:dashboard`), with the recommendation for the chosen path, a directional forecast as a range: the **Simulation steps** rail on the left lists Setup, every step and the three checkpoints; click a step for its details.
 
 | Run size | Machine time | Simulation runs | When |
 |---|---|---|---|
-| **Quick** | under 30 minutes, about 25 (estimated) | 2,000 | a company already run once, with research under 30 days old to reuse |
-| **Full** | under 60 minutes, about 50 (estimated) | 5,000 | a company's first run (always), or when the market has changed |
+| **Quick** | under 30 minutes, about 20 (estimated) | 2,000 | a company already run once, with research under 30 days old to reuse |
+| **Full** | under 60 minutes, about 40 (estimated) | 5,000 | a company's first run (always), or when the market has changed |
 
 Time counts machine time only, stamped by code; time waiting for you never counts, and the dashboard shows the run's machine time. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
 

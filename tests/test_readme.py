@@ -98,15 +98,15 @@ class ReadmeMatchesTheBuild(unittest.TestCase):
         self.assertEqual(bar, "/ install first, then run")
         self.assertEqual(README.count('"%s"' % bar), 2, "the bar, in the quick start and under Commands")
         self.assertNotRegex(README, r"console's (Install|Run) button|Needs the plugin")
-        words = {3: "three", 4: "four", 5: "5", 10: "10", 13: "13"}
+        words = {3: "three", 4: "four", 5: "5", 6: "6", 10: "10", 13: "13"}
         agents = len(glob.glob(os.path.join(PLUGIN, "agents", "*.md")))
         self.assertIn("**The %s agents:**" % words[agents], README)
         q = json.load(open(os.path.join(PLUGIN, "reference", "questions.json"), encoding="utf-8"))
         gates = len([k for k in q["checkpoint_about"] if k.isdigit()])
         self.assertIn("**%s checkpoints**" % words[gates].capitalize(), README)
         self.assertIn("each of the %d checkpoints" % gates, README)
-        screens = [x for x in q["setup"] if not all(y.get("only") or y.get("once") for y in x)]  # V112: the lead and connections questions are asked only when they apply
-        self.assertIn("**Setup (%s short screens):**" % words[len(screens)], README)
+        screens = [x for x in q["setup"] if not all(y.get("only") for y in x)]  # V112: the lead question only for Lead gen and Conversion; V121: every other screen on every run
+        self.assertIn("**Setup (%s short screens" % words[len(screens)], README)
         self.assertNotIn("what it found in the selected run", README)  # V64: the Architecture is never a run
         self.assertNotIn("unittest discover", README)  # the suite runs with pytest
 

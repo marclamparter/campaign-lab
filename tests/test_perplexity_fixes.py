@@ -210,7 +210,7 @@ class Agents(unittest.TestCase):
 
     def test_V39_turn_limits(self):
         turns = lambda a: int(re.search(r"^maxTurns: (\d+)$", read(PLUGIN, "agents", a + ".md"), re.M).group(1))
-        self.assertEqual(turns("media-planner"), 35)
+        self.assertEqual(turns("media-planner"), 45)  # V124
         self.assertIn('"paid"', read(PLUGIN, "skills", "campaign-simulation", "SKILL.md"))  # mixed with a paid mix (V39)
 
     def test_V40_rework_round_checks_only_what_changed(self):

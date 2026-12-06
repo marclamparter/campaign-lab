@@ -29,21 +29,20 @@ Read, in this order: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.m
 1. **Find competitors by segment.** Segments follow the **buyer and the job the product is bought for** (V107): a support bot competes with support-automation tools, not only with general chatbots. Include at least one segment that sells to the buyer the product is sold to, even when the company's own brand is better known elsewhere. Only for the run's product, as described in the inputs file's product table. Start from that product's **competitor segments** (column "Competitor segments (starting list)"; e.g. for an industrial robot: SME/modular robots, cobot alternatives, industrial giants). Keep, rename or add a segment only with evidence, and say why under Segments. If the column is empty, propose segments from what you find, labelled `inferred`.
    - **3–5 competitors per segment**, at most. For product `all` or `main`: the **top 3 per product** (`main` with an empty product table: the company's offer as one product) (across that product's segments), each still tagged with its segment.
    - Each competitor gets **one line on why it competes for the same buyer** (`why_same_buyer`): same buyer role and same job, in the company's markets, with a source.
-   - Names that compete only partly (integrators, adjacent products) and anything past the cap go briefly under "Also seen".
 2. **Rank within each segment** by relevance to the company's buyers in its markets (inputs file §5): market presence there, overlap in target segment, visible marketing activity. State the reason for each rank.
 3. **Channel focus per competitor (PESO):**
    - Paid: any sign of ads (ad library hit, sponsored trade-media article). Detailed ad analysis is step 3; here only "yes / no sign / unknown".
    - Earned: PR and trade-media coverage in the last 12 months.
-   - Shared: LinkedIn, X, YouTube, Reddit, Meta: which ones are active (post in the last 90 days, last 30 flagged).
+   - Shared: LinkedIn, X, YouTube, Reddit, Meta: which ones are active, no recency counts (V129).
    - Owned: website, blog, newsroom, newsletter, webinars, downloads.
    - Community/developer: GitHub and Hugging Face (repos, SDKs, ROS integrations, models, stars, last update). If absent, record "none found" as a finding.
    Name each competitor's **main channels** (the 1–3 where they put most visible effort) and say how you judged it.
 4. **Positioning in one line** per competitor: headline claim and target audience, with a quote.
 5. **First read on gaps:** where competitors are weak or absent (channels, audiences, messages), per segment. Keep it to observations; the strategist decides.
 6. **Brand-level note** (2–3 lines): rivals that compete with the company as a whole, across products or for the same brand position (e.g. one group present against several product lines), or "none found". Observations with sources, no new list.
-7. **Method check.** Cross-check your list against **one independent overview source** for the product's market: an industry association, an analyst, or a trade-media market overview or ranking, dated, not a vendor's own page. List every notable name it has that you don't, each with **keep** or **skip** and a one-line reason (e.g. skip: different buyer, not active in the markets, no product in this segment). A **keep** enters the shortlist only once you have found your own evidence that it competes for the same buyer; **never add a name on the overview alone**. If no independent overview can be found, say so and record `MISSING`.
+7. **Method check.** Cross-check your list against **one independent overview source** for the product's market: an industry association, an analyst, or a trade-media market overview or ranking, dated, not a vendor's own page. List every notable name it has that you don't, each with **keep** or **skip** (no reasons written out, V129). A **keep** enters the shortlist only once you have found your own evidence that it competes for the same buyer; **never add a name on the overview alone**. If no independent overview can be found, say so and record `MISSING`.
 
-Use `competitor-profiling` for the profile method (observed vs inferred, dated). Quick-scan depth is enough here; the deep scan is step 2. Write your JSON as soon as the shortlist is set: steps 2 and 3 start from it.
+Use `competitor-profiling` for the profile method (observed vs inferred, dated). Quick-scan depth is enough here; the deep scan is step 2. **Write early (V123):** write your JSON as soon as the shortlist is set (steps 2 and 3 start from it), then refine it and write the evidence file. Sources are an ID and a URL only; quotes go in the evidence file.
 
 ## Rules
 
@@ -69,8 +68,8 @@ No `.md` file: the readable report is rendered by code from your JSON and eviden
   "community": {"github": "...", "huggingface": "..."}, "positioning": "...", "sources": ["S1"]}],
  "brand_note": "...",
  "cross_check": {"source": "...", "url": "https://...", "date": "YYYY-MM-DD",
-   "names": [{"name": "...", "decision": "keep|skip", "reason": "...", "added": false}]},
- "also_seen": ["..."], "gaps_openings": ["..."]}
+   "names": [{"name": "...", "decision": "keep|skip", "added": false}]},
+ "gaps_openings": ["..."]}
 ```
 
 `rank` is the rank within the competitor's segment. `added` is true only for a **keep** you found your own evidence for (it is then also in `competitors`). Steps 2 and 3 read `data.competitors`; keep names, URLs and segment names exact. The brand auditor, strategist, copywriter and media planner read `segment`.

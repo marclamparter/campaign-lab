@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: checkpoint summary lines from the step files (S6)
+exec python3 "$(dirname "$0")/../scripts/checkpoint_summary.py" "$@"

@@ -9,12 +9,13 @@ Usage:  cl-time <run> begin                      the run's clock starts (at the 
         cl-time <run> left <step>                minutes used and left in the step's time budget (agents may run it)
         cl-time <run> report [--json]            minutes per step, the coordinator's, waits, machine time vs the target
         cl-time <run> finish                     the run's clock stops
-        cl-time --hook                           hooks: UserPromptSubmit, Stop, Pre/PostToolUse (stdin: the hook input)
+        cl-time --hook                           hooks: UserPromptSubmit, Stop, Pre/PostToolUse, SubagentStop (stdin)
 
 Everything goes into <run>/timing.json, which only this script writes (the guard blocks Write and Edit on it).
 Machine time = the run's clock minus the waits for the user: an AskUserQuestion until its answer, and a turn that
 ends with no agent pass open until the user's next prompt (or the coordinator's next tool call). The coordinator's
-own time = machine time minus the time any agent pass was open.
+own time = machine time minus the time any agent pass was open. Every hook call appends a line to <run>/heartbeat.log;
+a gap of more than SLEEP_GAP between two lines is sleep (the Mac's lid closed) and is left out of every time (E5).
 """
 import json
 import os
@@ -26,14 +27,17 @@ SCHEMA = "campaign-lab/timing@1"
 WHY = ("first", "rework", "checkpoint", "retry", "narrow")
 # Time budgets in minutes per step (effort-levels.md, V94). A pass past 80% of its budget hands in what it has.
 BUDGETS = {
-    "full": {"01-competitors": 5, "02-content": 9, "03-ads": 8, "04-market": 10, "05-brand": 8, "06-strategy": 8,
-             "06a-challenge": 4, "07-copy": 6, "07-verify": 3, "08-media-plan": 9},
-    "quick": {"01-competitors": 3, "02-content": 4, "03-ads": 4, "04-market": 5, "05-brand": 4, "06-strategy": 6,
-              "06a-challenge": 3, "07-copy": 5, "07-verify": 2, "08-media-plan": 7},
+    "full": {"01-competitors": 4, "02-content": 6, "03-ads": 5, "04-market": 6, "04-market-channels": 6, "05-brand": 6,
+             "06-strategy": 4, "06a-challenge": 3, "07-copy": 6, "07-verify": 2, "08-media-plan": 6},
+    "quick": {"01-competitors": 2, "02-content": 3, "03-ads": 3, "04-market": 4, "05-brand": 3, "06-strategy": 4,
+              "06a-challenge": 3, "07-copy": 4, "07-verify": 2, "08-media-plan": 4},
 }
 NARROW_BUDGET = 3  # minutes for a narrow, retry or checkpoint pass (no web lookups, V95)
 TARGETS = {"full": 60, "quick": 30}
 PENDING = os.path.join(".claude", "campaign-lab-timing.json")  # before the run folder exists (Setup screen 1)
+HEARTBEAT = "heartbeat.log"  # beside timing.json: one ISO time per hook call, appended (E5)
+SLEEP_GAP = 600  # seconds: design choice; longest tool call seen ~3 min
+REPAIRS = ("retry", "rework")  # S1, V95: a step gets one repair; checkpoint and narrow passes are not limited
 
 
 def now():
@@ -96,6 +100,42 @@ def union_seconds(spans):
     return total
 
 
+def heartbeat(run):
+    """One line per hook call. O_APPEND: parallel agents' hooks never overwrite each other's lines."""
+    fd = os.open(os.path.join(run, HEARTBEAT), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, (now() + "\n").encode())
+    finally:
+        os.close(fd)
+
+
+def sleep_gaps(run, start, end):
+    """(from, to) of every gap over SLEEP_GAP between consecutive heartbeats inside the run's wall time."""
+    beats = []
+    try:
+        for line in open(os.path.join(run, HEARTBEAT), encoding="utf-8"):
+            try:
+                beats.append(datetime.fromisoformat(line.strip()))
+            except ValueError:
+                pass
+    except OSError:
+        return []
+    beats = sorted(b for b in beats if start <= b <= end)
+    return [(a, b) for a, b in zip(beats, beats[1:]) if (b - a).total_seconds() > SLEEP_GAP]
+
+
+def cut(a, b, gaps):
+    """The parts of the span (a, b) outside the gaps."""
+    out = []
+    for g0, g1 in gaps:
+        if g1 <= a or g0 >= b:
+            continue
+        if g0 > a:
+            out.append((a, g0))
+        a = max(a, g1)
+    return out + ([(a, b)] if a < b else [])
+
+
 def report(run, t=None):
     t = t or load(run)
     if not t:
@@ -103,19 +143,23 @@ def report(run, t=None):
     end = t.get("ended") or now()
     wall = secs(t["started"], end)
     waits = sum(w["seconds"] for w in t.get("waits", [])) + (secs(t["open_wait"]["started"], end) if t.get("open_wait") else 0)
+    dt = datetime.fromisoformat
+    gaps = sleep_gaps(run, dt(t["started"]), dt(end))
+    wspans = [(dt(w["started"]), dt(w["ended"])) for w in t.get("waits", [])]
+    wspans += [(dt(t["open_wait"]["started"]), dt(end))] if t.get("open_wait") else []
+    sleep = union_seconds(wspans + gaps) - union_seconds(wspans)  # a sleep during a wait is already left out
     steps, spans = {}, []
     for p in t.get("passes", []):
-        e = p.get("ended") or end
-        s = secs(p["started"], e)
+        parts = cut(dt(p["started"]), dt(p.get("ended") or end), gaps)
         row = steps.setdefault(p["step"], {"seconds": 0, "passes": 0, "by": p.get("by", "agent")})
-        row["seconds"] += s
+        row["seconds"] += sum((b - a).total_seconds() for a, b in parts)
         row["passes"] += 1
         if p.get("by", "agent") == "agent":
-            spans.append((datetime.fromisoformat(p["started"]), datetime.fromisoformat(e)))
-    machine = max(0.0, wall - waits)
+            spans += parts
+    machine = max(0.0, wall - waits - sleep)
     level = effort(run)
     return {"machine_seconds": round(machine), "wait_seconds": round(waits), "wall_seconds": round(wall),
-            "agent_seconds": round(union_seconds(spans)), "coordinator_seconds": round(max(0.0, machine - union_seconds(spans))),
+            "sleep_seconds": round(sleep), "agent_seconds": round(union_seconds(spans)), "coordinator_seconds": round(max(0.0, machine - union_seconds(spans))),
             "target_minutes": TARGETS.get(level, 60), "effort": level, "finished": bool(t.get("ended")),
             "steps": {k: {"minutes": round(v["seconds"] / 60, 1), "passes": v["passes"], "by": v["by"]} for k, v in steps.items()}}
 
@@ -155,6 +199,9 @@ def cmd(run, action, args):
         if why not in WHY:
             print("timing: --why must be one of %s" % ", ".join(WHY))
             return 2
+        if why == "retry" and any(p["step"] == step and p.get("why") in REPAIRS for p in t["passes"]):
+            print("%s already had its one repair (V95): report it at the checkpoint instead" % step)
+            return 1
         for p in open_passes(t):
             if p["step"] == step:
                 p["ended"] = at  # a pass never runs twice at once
@@ -201,6 +248,7 @@ def cmd(run, action, args):
             print("%-20s %6.1f min  %d pass%s  %s" % (k, v["minutes"], v["passes"], "" if v["passes"] == 1 else "es", v["by"]))
         print("%-20s %6.1f min" % ("coordinator", r["coordinator_seconds"] / 60))
         print("%-20s %6.1f min (not counted)" % ("waiting for you", r["wait_seconds"] / 60))
+        print("%-20s %6.1f min" % ("sleep left out", r["sleep_seconds"] / 60))
         print("%-20s %6.1f min of %d (%s run)" % ("machine time", r["machine_seconds"] / 60, r["target_minutes"], r["effort"]))
         return 0
     else:
@@ -235,11 +283,15 @@ def hook(stdin):
     try:
         call = json.loads(stdin or "{}")
         ev = call.get("hook_event_name") or ""
+        root = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or call.get("cwd") or os.getcwd())
+        act = active_run(root)
+        if act:
+            heartbeat(act[1])  # E5: agents' calls too, so a sleep inside an agent pass shows as a gap
+        if ev == "SubagentStop" and act:
+            return subagent_stop(act[1], call.get("agent_type") or "")
         if call.get("agent_type") or call.get("agent_id"):
             return 0  # an agent's own tool call: its pass is timed by start/end
-        root = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or call.get("cwd") or os.getcwd())
         at = now()
-        act = active_run(root)
         pend_path = os.path.join(root, PENDING)
         if act:
             run, t = act[1], act[2]
@@ -285,6 +337,18 @@ def hook(stdin):
             os.replace(tmp, pend_path)
     except Exception:  # noqa: BLE001 - a timing hook never stops the run
         pass
+    return 0
+
+
+def subagent_stop(run, kind):
+    """S6: an agent's normal end stamps `end` for its step's open pass. It does not fire at a turn limit (probe), so the
+    coordinator's `cl-time end` stays as the fallback; ending an ended pass is a no-op."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off the path
+    import guard_write
+    agent = kind.split(":", 1)[1] if kind.startswith(guard_write.PLUGIN + ":") else ""
+    # the market researcher runs as two parallel briefs (V-S8): the hook can't tell which one ended, so the coordinator stamps both
+    if agent in guard_write.ALLOWED_PATHS and agent != "market-researcher":
+        cmd(run, "end", [guard_write.agent_step(agent)])
     return 0
 
 

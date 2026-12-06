@@ -34,7 +34,7 @@
   {
    "id": "copy-untraced",
    "level": "hard",
-   "match": "source must be a proof point|claim .* cites .*, which is not in |is not word for word|tags \\{.*\\} with no claim|has no working copy|not a drafted piece",
+   "match": "source must be a proof point|claim .* cites .*, which is not in |(is|are) not word for word|tags \\{.*\\} with no claim|has no working copy|not a drafted piece",
    "plain": "A fact in the copy has no source, or copy is missing. It is fixed before you see it."
   },
   {
@@ -66,6 +66,30 @@
    "level": "hard",
    "match": "MQL definition is still the template",
    "plain": "What counts as a lead is not set yet. Answer with your definition (e.g. 'a demo request from a company of 50+ people')."
+  },
+  {
+   "id": "setup-unasked",
+   "level": "hard",
+   "match": "Setup did not record",
+   "plain": "A Setup question was not asked, so the run would plan on an unasked answer. It is asked now."
+  },
+  {
+   "id": "mql-proposal",
+   "level": "hard",
+   "match": "needs data\\.mql_proposal",
+   "plain": "You left what counts as an MQL to research, and research proposed none. The researcher adds one for you to approve."
+  },
+  {
+   "id": "market-parts",
+   "level": "hard",
+   "match": "the channels brief wrote raw/04-market-channels\\.json",
+   "plain": "The market research came in two parts and one is not merged yet. It is merged automatically; nothing to answer."
+  },
+  {
+   "id": "paid-result",
+   "level": "hard",
+   "match": "checkpoint 3 showed",
+   "plain": "The result shown at checkpoint 3 is not the one simulated for your pick. The new number is shown again before the plan goes on."
   },
   {
    "id": "json-size",
@@ -186,6 +210,18 @@
    "level": "soft",
    "match": "under the \\d+ needed",
    "plain": "A channel buys too few results to judge it. Answer 'drop it' or 'keep it as a probe'."
+  },
+  {
+   "id": "channel-over-target",
+   "level": "soft",
+   "match": "times the target .*drop it or keep it as a probe",
+   "plain": "A channel costs much more per result than your target. A design choice, not an error: answer 'drop it' or 'keep it as a probe'."
+  },
+  {
+   "id": "copy-shape",
+   "level": "soft",
+   "match": "is longer than a mock-up",
+   "plain": "A copy piece is longer than a mock-up needs. Nothing to answer; it is direction, people rewrite it."
   },
   {
    "id": "options-same",

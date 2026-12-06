@@ -25,13 +25,12 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `${CLAUDE_P
 ## Job (R3)
 
 1. **Build library links** per competitor with `teardown.mjs ads <name or domain> --out <run>/raw/03-ads-<name>.json`. The script only builds links.
-2. **Read each library yourself** (WebFetch): LinkedIn Ad Library, Google Ads Transparency Center, Meta Ad Library (unless excluded). Countries: the run's region from the brief, in its order. Do the country split for every competitor first, then open detail pages.
-3. **Record per competitor and library:** number of active ads, formats (single image, video, carousel, document, text, search), main message and offer, CTA, landing page, first-seen date and **run length**, language and country. Split last 90 days / last 30 days.
-4. **Sponsored trade media:** note sponsored articles, banners or newsletter ads you find on industry sites (link, date, outlet).
-5. **Read the pattern:** what each competitor pushes (product, offer, audience), which ads run longest (run length is a **proxy** for performance: advertisers keep ads that work), and which channels they seem to rely on.
-6. **Openings:** offers, messages or channels nobody is using, per competitor segment. Observations only; the strategist decides.
+2. **One attempt per library, not per competitor (E8, V129).** Try each library once (LinkedIn Ad Library, Google Ads Transparency Center, Meta Ad Library, unless excluded) on the first competitor. A library that blocks the fetch is blocked for this run: record it once in `data.blocked` (`[{"library", "how", "checked"}]`), mark it `unknown` for every competitor, and don't try it again. Use the Chrome browser only for the Google Ads Transparency Center's ad counts per domain, the one read that has worked; never for LinkedIn or Meta. Ad libraries give counts only (RV1). Countries: the run's region from the brief, in its order.
+3. **Record per competitor and readable library:** number of active ads, formats, main message and offer, CTA and **run length** where the page shows them, language and country; last 90 days, last 30 flagged.
+4. **Read the pattern:** what each competitor pushes (product, offer, audience), which ads run longest (run length is a **proxy** for performance: advertisers keep ads that work), and which channels they seem to rely on.
+5. **Openings:** offers, messages or channels nobody is using, per competitor segment. Observations only; the strategist decides.
 
-If a library returns nothing, write "no ads found in [library, filter, date]", never "no ads". If a library blocks fetching, say so and mark the cell `unknown`.
+If a library returns nothing, write "no ads found in [library, filter, date]", never "no ads". Sponsored trade media belong to the market researcher (`04-market.json` → `trade_media`); don't research them again. **Write early (V123):** write `03-ads.json` as soon as you have a usable result, then refine it and write the evidence file; whatever you write last is what a turn limit cuts.
 
 ## Script
 
@@ -57,8 +56,8 @@ No `.md` file: the readable report is rendered by code from your JSON and eviden
 ```json
 {"competitors": [{"name": "...", "segment": "<from 01-competitors.json>", "libraries": [{"library": "LinkedIn|Google|Meta", "country": "<country code>", "checked": "2026-11-20",
   "status": "ads found|no ads found|unknown", "active_ads": 0, "new_last_30": 0,
-  "ads": [{"format": "...", "message": "...", "offer": "...", "cta": "...", "landing": "https://...", "first_seen": "...", "run_days": 0, "sources": ["S1"]}]}],
-  "trade_media": []}],
+  "ads": [{"format": "...", "message": "...", "offer": "...", "cta": "...", "run_days": 0, "sources": ["S1"]}]}]}],
+ "blocked": [{"library": "LinkedIn", "how": "login wall", "checked": "2026-11-20"}],
  "openings": ["..."]}
 ```
 

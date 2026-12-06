@@ -47,11 +47,13 @@ Audit the company's own channels (the website from the inputs file's Company pro
 6. **Strategic focus:** what the company is pushing now (products, segments, markets).
 7. **CTA patterns:** which CTAs and offers the company uses (demo, consultation, download), and where.
 8. **Audiences** the company already speaks to (industries, company size, roles).
-9. **Channel presence:** per channel, active or not, posting rhythm, last post date. Community channels from the Company profile: repos, models, stars, last update; "none found" is a finding.
+9. **Channel presence** (in the brand file only, not in the JSON: the competitor scout covers channels, V129): per channel, active or not, posting rhythm, last post date. Community channels from the Company profile: repos, models, stars, last update; "none found" is a finding.
 10. **Inconsistencies:** where channels contradict each other or claims look outdated.
 11. **Existing offers and lead magnets:** every offer the company makes on its own channels (lead magnets, white papers, configurator, demos, rental, trials, consultations, webinars), with a direct link. Record them in `05-brand.json` → `data.offers` (see Outputs); the coordinator merges them into section 6 of `companies/<company>/inputs.md`.
 
 Use `marketing:brand-review` for the voice and claim review method.
+
+**Write early (V123):** write the brand file and `05-brand.json` as soon as you have a usable result, then refine them and write the evidence file; whatever you write last is what a turn limit cuts.
 
 ## Competitor line timing
 
@@ -86,11 +88,10 @@ You run in wave 1, at the same time as the competitor scout, which usually finis
  "proof_points": [{"id": "P1", "product": "<product slug>|all", "claim": "...", "quote": "...", "status": "current|dated|unclear", "sources": ["S1"]}],
  "tone": {"address": "formal|informal", "traits": ["..."]}, "ctas": ["..."], "audiences": ["..."],
  "offers": [{"offer": "...", "type": "lead magnet|configurator|demo|rental|...", "product": "<product slug>|all", "link": "https://...", "gated": true, "last_seen": "2026-11-20", "status": "current", "language": "en", "language_gap": "to create: German version|null", "sources": ["S3"]}],
- "channels": [{"channel": "...", "active": true, "last_post": "...", "sources": ["S2"]}],
  "changes": ["..."], "inconsistencies": ["..."]}
 ```
 
-`industry`: the company's industry in a few words, with its source. Each `products` item also has `category`: what kind of product it is (e.g. "AI design tool", "industrial robot"), from the company's own pages, with its source; it is not the industry. `products`: one item per product slug in the inputs file, in the same order; the dashboard's brand box shows `positioning`, `usp` and `proof_strength` for the campaign's product. `positioning` (top level) stays the brand-level sentence.
+`industry`: the company's industry in a few words, with its source. Each `products` item also has `category`: what kind of product it is (e.g. "AI design tool", "industrial robot"), from the company's own pages, with its source; it is not the industry. `products`: the run's product only, in full (every line when the run's product is `all` or `main`; V129: detail on lines the run doesn't plan for changes no decision, and their sections in the brand file keep their last audit); the dashboard's brand box shows `positioning`, `usp` and `proof_strength` for the campaign's product. `positioning` (top level) stays the brand-level sentence.
 
 `offers`: add `"language": "<language code>"` for each offer or page, and `"language_gap": "to create: <what> in <copy language>"` when it is not in the copy language of the run's markets (inputs §5, or the language you observe for them). The coordinator lists these at checkpoint 1 as **to create**; the copywriter never presents such an offer as if it were in the copy language. `link` is the direct URL (it is the merge key); `gated` is `true`, `false` or `null` if unknown; `last_seen` is the date you saw it. Don't cut this list with `more_in_md`: the merge reads only the JSON.
 

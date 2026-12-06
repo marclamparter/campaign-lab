@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: draft the simulation input from the balance (S3)
+exec python3 "$(dirname "$0")/../scripts/plan_draft.py" "$@"

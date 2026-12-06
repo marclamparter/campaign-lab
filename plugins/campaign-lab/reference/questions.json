@@ -1,12 +1,12 @@
 {
- "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool, so no question says how to use it. Every question after the first offers \"Change an earlier answer\" as its last option (V117); with the tool's limit of four options, rarer choices sit under Other, named in the hint. You can press Esc or ask a question at any time. A question with one option is asked in chat as its title, the option and the chat line.",
+ "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool, so no question says how to use it. Every question after the first offers \"Change an earlier answer\" as its last option (V117); with the tool's limit of four options, rarer choices sit under Other, named in the hint. You can press Esc or ask a question at any time. A question with one option is asked in chat as its title, the option and the chat line. Every Setup question is asked on every run (the lead question only for Lead gen and Conversion); no screen holds more than four questions, and each starts with \"Setup <n>/<total>:\", the total counting the screens this run asks.",
  "chat_line": "Reply Approve, or type your changes.",
  "setup": [
   [
    {
     "chip": "Run size",
     "topic": "run size",
-    "title": "Quick run (~25 min, estimated) or Full run (~50 min, estimated)?",
+    "title": "Quick run (~20 min, estimated) or Full run (~40 min, estimated)?",
     "hint": "A company's first run is always full. Other takes another number of simulation runs. Press Esc or ask a question at any time.",
     "options": [
      {
@@ -206,7 +206,7 @@
   [
    {
     "chip": "Currency",
-    "topic": "budget",
+    "topic": "currency",
     "title": "Currency?",
     "hint": "Default: $ for the US and dollar markets, € elsewhere. Other: any currency.",
     "options": [
@@ -245,7 +245,7 @@
    },
    {
     "chip": "Max cost",
-    "topic": "budget",
+    "topic": "max cost",
     "title": "Max cost per {result}?",
     "hint": "Other takes an exact amount.",
     "options": [
@@ -266,7 +266,7 @@
    },
    {
     "chip": "Channels",
-    "topic": "budget",
+    "topic": "channels",
     "title": "Channels the campaign must use?",
     "hint": "Research picks the channels and their shares. Other names the channels the plan must keep.",
     "options": [
@@ -288,10 +288,13 @@
    {
     "chip": "Connections",
     "topic": "connections",
-    "once": "connections",
     "title": "Public research always runs. Anything to exclude or connect?",
-    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked once per company and saved.",
+    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked every run.",
     "options": [
+     {
+      "label": "Keep as now (recommended)",
+      "description": "The choice saved for this company"
+     },
      {
       "label": "Public research only"
      },

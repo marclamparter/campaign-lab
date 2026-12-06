@@ -4,7 +4,7 @@ Read the part you need, when you reach it (V120): Step 10 when you write the rec
 
 ## Step 10: final recommendation
 
-Write `<run>/10-recommendation.json` and its evidence file yourself (no `.md` from 1.2.0-dev.4 on: the dashboard renders it, V96), from the JSON files of steps 6–9 and the checkpoint decisions. `cl-simfiles` already wrote the numbers; copy them, don't recompute. Follow the readout structure of the `marketing:performance-report` skill, adapted to a plan rather than a report on live results. Every number is a range from the simulation, never a single figure.
+First run `cl-simfiles <run> --recommendation`: code drafts `10-recommendation.json` from the step files (budget, channel, expected ranges, stop rules, trigger points, sensitivities, break-even, to confirm collected from every file's `gaps`; V130). You write only the story: the five-line recommendation, why this option, and the headline, by Edit, and the evidence file (no `.md` from 1.2.0-dev.4 on: the dashboard renders it, V96). Never retype or recompute a number the draft holds. Follow the readout structure of the `marketing:performance-report` skill, adapted to a plan rather than a report on live results. Every number is a range from the simulation, never a single figure.
 
 The recommendation's content (in the JSON's `summary`, `key_findings`, `decisions` and `data`; older runs wrote it as `10-recommendation.md`):
 

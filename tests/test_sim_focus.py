@@ -246,5 +246,52 @@ class SimFilesNewRuns(unittest.TestCase):
         self.assertEqual([o["id"] for o in sim_doc["data"]["options"]], [o["id"] for o in stored["options"]])
 
 
+class CodeNumbers(unittest.TestCase):
+    """E7, X3 and the currency fix, for runs from 1.2.0-dev.7: labels that name amounts come from the mix, organic sits on
+    its own line after the paid result, sensitivity is in the run's currency, the recommendation's numbers are drafted."""
+
+    def test_E7_label_amounts_from_the_mix_and_the_unit_from_the_currency(self):
+        run = new_run("example-perplexity-search-api", "2026-12-06-code-numbers", "1.2.0-dev.7")
+        p = os.path.join(run, "raw", "08-sim-input.json")
+        d = json.load(open(p, encoding="utf-8"))
+        d["currency"] = "USD"
+        d["options"][0]["label"] = "Approved: TLDR AI $9,999 / EthicalAds $1"  # typed before a reallocation
+        json.dump(d, open(p, "w", encoding="utf-8"))
+        mp = json.load(open(os.path.join(run, "08-media-plan.json"), encoding="utf-8"))
+        for o in mp["data"].get("options") or []:
+            o.pop("name", None)  # the label comes from the input
+        json.dump(mp, open(os.path.join(run, "08-media-plan.json"), "w", encoding="utf-8"))
+        sim_doc, _ = sim_files.run_files(run, "tldr-weighted", runs=RUNS)
+        row = next(o for o in sim_doc["data"]["options"] if o["chosen"])
+        self.assertEqual(row["label"], "Approved: TLDR AI $16,000 / EthicalAds $4,000")
+        self.assertTrue(sim_doc["summary"][0].startswith("Approved: TLDR AI $16,000 / EthicalAds $4,000 ("))
+        self.assertTrue(sim_doc["data"]["sensitivity"])
+        self.assertTrue(all(x["unit"] in ("USD", "count") for x in sim_doc["data"]["sensitivity"]))
+        self.assertIn("USD", [x["unit"] for x in sim_doc["data"]["sensitivity"]])
+        self.assertEqual(sim_files.mix_label("Plan: Google $5", {"kind": "paid", "mix": [{"id": "x", "budget": 7}]}, "USD"),
+                         "Plan: x $7")
+        self.assertEqual(sim_files.mix_label("No amounts here", {"kind": "paid", "budget": 7}, "USD"), "No amounts here")
+
+    def test_E7_organic_on_its_own_line_and_X3_the_recommendation_draft(self):
+        run = new_run("example-claude-design", "2026-12-06-code-numbers-mixed", "1.2.0-dev.7")
+        sim_doc, _ = sim_files.run_files(run, "strategy-organic", runs=RUNS)
+        self.assertIn("(paid part, ", sim_doc["summary"][0])
+        self.assertTrue(sim_doc["summary"][1].startswith("Organic: 12-month forecast, not confirmed: about "))
+        os.remove(os.path.join(run, "10-recommendation.json"))
+        doc = sim_files.draft_recommendation(run)
+        row = next(o for o in sim_doc["data"]["options"] if o["chosen"])
+        d = doc["data"]
+        self.assertEqual(d["option"], "strategy-organic")
+        self.assertEqual(d["expected"]["mqls"]["p50"], row["results"]["mql"]["p50"])
+        self.assertEqual(d["expected"]["cost_per_mql"], {k: row["results"]["cost_per_mql"][k] for k in ("p10", "p50", "p90")})
+        self.assertEqual(d["deal_breakeven"], row["deal_breakeven"])
+        self.assertTrue(d["top_sensitivities"] and d["to_confirm"])
+        self.assertTrue(all(":" in x for x in d["to_confirm"]))
+        self.assertLessEqual(len(doc["headline"]), 140)
+        doc["data"]["story"] = {"kept": True}
+        json.dump(doc, open(os.path.join(run, "10-recommendation.json"), "w"))
+        self.assertEqual(sim_files.draft_recommendation(run)["data"]["story"], {"kept": True})  # the coordinator's story stays
+
+
 if __name__ == "__main__":
     unittest.main()

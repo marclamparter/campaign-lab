@@ -1,0 +1,3 @@
+#!/bin/sh
+# Campaign Lab: the run state written by code (S6, E4)
+exec python3 "$(dirname "$0")/../scripts/run_state.py" "$@"

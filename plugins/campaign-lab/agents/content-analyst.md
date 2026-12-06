@@ -26,16 +26,16 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `companies/
 
 For each competitor in the list:
 
-1. **Owned:** website, blog, newsroom, case studies, downloads, webinars, newsletter. What they publish, how often, which topics and formats. Homepage history only where it shows a change of message (V106, X6): in a full run at most 2 `cl-teardown hero <domain> --months 6` calls (the top competitor of the two main segments), never `sitemap-growth`; in a quick run none. Each takes one to three minutes, so they count hard against your time budget.
+1. **Owned:** website, blog, newsroom, case studies, downloads, webinars, newsletter. What they publish, which topics and formats. No homepage history in a run: it belongs to the weekly watch (V129).
 2. **Shared:** LinkedIn, X, YouTube, Reddit, Meta. Posts in the last 90 days, last 30 flagged. Topics, formats, engagement as a **proxy**.
 3. **Earned:** PR and trade-media coverage in the last 12 months: outlet, topic, date, whether it was a press release pickup or original reporting.
 4. **Community/developer:** GitHub and Hugging Face: repos, SDKs, ROS integrations, models, datasets, stars, forks, downloads, last update. Use `teardown.mjs adoption` for GitHub stars. "None found" is a finding.
-5. **Activity score** per channel and per competitor, per `activity-score.md`. Flag spikes.
+5. **Activity score:** one score per competitor with its main channels, per `activity-score.md`; flag spikes. No per-channel volume or quality breakdown: a one-day snapshot doesn't change the plan (V129).
 6. **Content gaps:** topics and formats buyers look for that competitors cover weakly or not at all, **per competitor segment**. Compare with what the company publishes (brand file), labelled as observations.
 
 Keep each competitor's `segment` from step 1 and group the activity score table and content gaps by segment, so later steps compare the company with the right rivals. Older lists without `segment`: group under "unsegmented" and say so under Gaps.
 
-Use `reverse-engineer-marketing` for the content teardown and the script. Depth follows the purpose: what competitors say and where they are active changes the message and the channels; exact post counts don't. A one-day snapshot per competitor is enough, labelled as one.
+Use `reverse-engineer-marketing` for the content teardown and the script. Depth follows the purpose: what competitors say and where they are active changes the message and the channels; exact post counts don't. Content gaps and plan implications are what the strategist reads. **Write early (V123):** write `02-content.json` as soon as you have a usable result, then refine it and write the evidence file; whatever you write last is what a turn limit cuts.
 
 ## Script
 
@@ -62,9 +62,8 @@ No `.md` file: the readable report is rendered by code from your JSON and eviden
 `<run>/02-content.json`, `data`:
 
 ```json
-{"competitors": [{"name": "...", "segment": "<from 01-competitors.json>", "score": 0, "channels": [{"channel": "LinkedIn", "volume_per_month": 0, "quality": 0,
-  "quality_parts": {"depth": 0, "proof": 0, "format": 0, "relevance": 0, "response": 0}, "trend": 0, "spike": false,
-  "top_topics": ["..."], "sources": ["S1"]}], "community": {"github": "...", "huggingface": "..."}}],
+{"competitors": [{"name": "...", "segment": "<from 01-competitors.json>", "score": 0, "trend": 0, "spike": false,
+  "channels": [{"channel": "LinkedIn", "top_topics": ["..."], "sources": ["S1"]}], "community": {"github": "...", "huggingface": "..."}}],
  "content_gaps": [{"segment": "...", "gap": "...", "sources": ["S1"]}]}
 ```
 

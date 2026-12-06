@@ -24,6 +24,16 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `companies/
 - Run folder and any focus from the coordinator (product line, country, segment).
 - The latest earlier `04-market.json` in `runs/` as a baseline, if any. You don't need other wave-1 outputs.
 
+## Two briefs in a full run (V125)
+
+In a full run the coordinator starts you twice, in parallel, with the same caps each; the brief says which one you are. In a quick run you are one brief and do both.
+
+- **(a) Market brief:** items 1, 2, 4 (timing, without public holidays: Setup has them), 7 and 8, the SEO block, and the MQL proposal below. You write `04-market.json` and its evidence.
+- **(b) Channels brief:** items 3, 5 and 6 (channels scored, with cost per result, learning budget and capacity; benchmarks; cost per MQL rows; sponsored articles and trade media; the exchange rate). You write `<run>/raw/04-market-channels.json`: `{"data": {"channels", "cost_per_mql", "sponsored_articles", "trade_media", "fx", "benchmarks_updated"}, "findings": [...]}`, your findings numbered from `04-F101` so they never clash with brief (a)'s.
+- **Whoever finishes second joins the two:** at the end, if `04-market.json` exists and has no `data.channels` while `raw/04-market-channels.json` exists, copy that file's `data` keys into `04-market.json` → `data` and its `findings` into `04-market.evidence.json` → `findings`, unchanged. The check refuses a `04-market.json` without channels once the channels file is there, so this is never skipped.
+
+**MQL proposal (E2, V112).** When the brief says Setup left what counts as an MQL to research (Lead gen and Conversion), write `data.mql_proposal`: `{"definition": "one line, e.g. a demo request from a company of 50+ people in the target industries", "why": "one line", "based_on": ["04-F3"]}`. Checkpoint 1 shows it to approve. The check stops the step without it.
+
 ## Job
 
 **Markets:** the region in the brief (from Setup) wins; otherwise the inputs file's §5 Markets. If the brief says `research` or both are missing, propose the markets from research, labelled `assumption`, and say why.
@@ -31,7 +41,7 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `companies/
 1. **Search demand (R4)** for the company's markets (inputs file §5) over the last 12 months, in the market languages and English: core terms for the product's category and the problems behind them, taken from the inputs file's product table and the brand file (e.g. for an industrial robot maker in DE, AT, CH: industrial robots, cobots, Fachkräftemangel, Automatisierung Kleinserie). Until a paid tool is connected, use **Google Trends** and public sources: Google autocomplete and "People also ask", Reddit and forum questions, trade-media topics, competitor keyword use. **Label every one as a proxy. Never invent search volumes.** Relative interest (Trends index) is fine; absolute volume is `MISSING` unless a source gives it.
 2. **Buyer language (V107):** the words and questions buyers use (forums, Reddit, reviews, Q&A, trade-media comments), by role. Cover **every role that buys or uses the product for the job it is sold for** (e.g. for a support bot: the head of customer support, not only IT and developers), at least two quotes per role. Quote them. Prefer buyer words over marketing language. A **narrow audience pass** (the brief says so, after the strategy names a role this file has no voice for) adds only that role's buyer language and its 2–3 nearest competitors selling to it, in 4 minutes, and edits `04-market.json` in place.
 3. **Digital channels, scored fairly for the audience (V33, V106):** score **every candidate type** for the buyers in the run's markets, whether or not data is easy to find: search, LinkedIn, X, Meta, YouTube, Reddit, newsletters, communities (Slack, Discord, forums), review sites (G2, Capterra and the like), niche publishers and trade media, podcasts. Each row has a `type` (`search|social|video|community|newsletter|review-site|publisher|podcast|display`), `fit` 1–5 for this audience with one line why, and `confidence` (`high|medium|low`, how good the data is). **Thin data lowers the confidence, never the fit**: a well-fitting channel with little data stays a candidate. Each row also has where the audience is, its cost per result (`cost_per_result`: low, high, unit, currency, sources) and, for a paid platform, its learning budget (`learning`: min_budget, days, source; V36) and its capacity (`capacity`: the most it can spend over a number of days, with how it was worked out and its source: search, monthly searches for the run's keywords × CTR × CPC; social, audience size × frequency cap × CPM; newsletters and fixed inventory, sends available × price per send; `null` with the reason when no source gives it; V80); which online trade media matter (e.g. sponsored articles, banners, newsletters), with audience size and open rates where published. Record prices or media kits if public.
-4. **Timing:** seasonality in demand, trade-press calendar (special issues, topic plans), major online events and trade-fair dates that shape digital attention in the next 6 months.
+4. **Timing:** seasonality in demand, trade-press calendar (special issues, topic plans), major online events and trade-fair dates that shape digital attention in the next 6 months. Public holidays are Setup's (`state.json` → `setup.holidays`): don't look them up again.
    **One exchange rate (V23):** if any source is in another currency than the run's, set the run's one rate in `data.fx`: `{"pair": "EUR/USD", "rate": 1.0894, "date": "<date>", "source": "<URL of the rate page>", "quote": "<the rate as the page shows it>"}`, read from the rate page itself (e.g. the ECB reference rates), never from a search snippet or another step's summary. Every converted figure cites it.
    **Sponsored articles (paid or mixed runs):** add them as a channel option in `data.sponsored_articles`: for each online trade medium that sells them, the site, the price per article (media kit or written quote, else `MISSING`), the reach it publishes (page views, newsletter recipients or opens, with what it counts) and the source. Never estimate a price or reach.
 5. **Benchmarks (R5):** for each channel in check `benchmarks/channels.md`. Add or update CPC, CPM, CTR, CPL ranges with source and date, flag **US** vs **EU** or the local market (from inputs file §5), and add trade-media effective CPM (price ÷ real opens or views × 1,000). Edit only the rows you change; keep older rows with their dates.
@@ -46,6 +56,8 @@ Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `companies/
    - **Competitors' organic presence:** per competitor from `01-competitors.json` if it exists (else the competitors you find): keywords where they rank in the top 10, blog or newsroom cadence, company page and visible personal posting by founders or engineers (cadence and engagement as proxies; never reach, which is not public). Label every reach or traffic figure a proxy.
    - **Reach per post by account type:** sourced ranges for LinkedIn company pages and personal profiles (B2B, the company's markets or EU where possible), into `benchmarks/channels.md` with source and date. Vendor studies are labelled as such.
    - **Vendor claims** such as "organic plus paid lowers cost per lead" are recorded as `claim` with source, never as findings of fact.
+
+**Write early (V123):** write your file as soon as you have a usable result, then refine it and write the evidence file; whatever you write last is what a turn limit cuts.
 
 Use `customer-research` for mining buyer language (source guides, quote handling) and `marketing:seo-audit` for keyword and content-gap method (without a connector its volume and difficulty ratings are `inferred`, never volumes). Depth follows the purpose: channels, their cost and capacity, and the buyer's words decide the plan; write those first.
 
@@ -84,6 +96,7 @@ No `.md` file: the readable report is rendered by code from your JSON and eviden
  "benchmarks_updated": ["LinkedIn CPC"],
  "cost_per_mql": [{"channel": "...", "low": null, "high": null, "currency": "EUR", "unit": "per MQL|per lead|per sign-up|per click", "source_definition": "what the source counts as that unit", "region": "US|EU|<market>", "basis": "reported|derived", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "2026-05-01", "sources": ["S6"]}],
  "demand_gaps": ["..."],
+ "mql_proposal": null,
  "organic": null}
 ```
 

@@ -15,6 +15,8 @@ You are the one independent check of the copy (rules.md, V87): one pass, no roun
 
 **Only three things can fail:** facts (a claim the source doesn't support), law (data protection, advertising law, platform rules and limits) and brand (tone, address form, terms in the brand file). Creative choices (hook, angle, word choice, structure) are never a fail and get no rewording from you. A new asset the copy offers (e.g. a demo, webinar or page) is not a fail when it is marked `to create`, is legal and fits the budget; list it under To create.
 
+**Write early (V123):** write `07-verify.json` as soon as you have a usable verdict, then refine it and write the evidence file; whatever you write last is what a turn limit cuts. In a quick run the coordinator skips you when the code check finds no untagged fact (V133).
+
 ## Before you start
 
 Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md` (§4, §7), `companies/<company>/brand.md`, `${CLAUDE_PLUGIN_ROOT}/reference/output-format.md`.

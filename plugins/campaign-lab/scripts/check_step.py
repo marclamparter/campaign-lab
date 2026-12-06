@@ -2,7 +2,7 @@
 """Check one step's JSON after every agent pass (plain code, standard library only).
 
 Usage:  python3 scripts/check_step.py runs/<run> <step> [done]  e.g. ... 08-simulation  (or: checkpoint, timing, files, verify-scope)
-        python3 scripts/check_step.py --hook                  (PostToolUse hook: the tool call on stdin)
+        python3 scripts/check_step.py --hook                  (Pre/PostToolUse hook: the tool call on stdin)
 
 The /campaign-lab coordinator runs it after every pass of an agent: the first run, a rework, a resumed
 step and a narrow fix. Exit 0: the file is valid (warnings, if any, are printed). Exit 1: it is not;
@@ -91,7 +91,7 @@ def offer_trace_problems(run, verify):
         copy = json.load(open(os.path.join(run, "07-copy.json"), encoding="utf-8")).get("data") or {}
     except (OSError, ValueError):
         return []
-    want = [c.get("text") for c in copy.get("claims") or [] if isinstance(c, dict) and str(c.get("where", "")).startswith("offer")]
+    want = [c.get("text") for c in copy_claims(run, copy)[0] if str(c.get("where", "")).startswith("offer")]
     done = {c.get("text") for c in verify.get("claims") or [] if isinstance(c, dict)}
     return ["FIX: 07-verify.json data.claims: trace the offer claim %r (07-copy.json, %s) like the copy's." % (t, "offer")
             for t in want if t not in done]
@@ -146,7 +146,7 @@ def new_run_problems(run, step, doc, st):
         if not isinstance(d.get("learning"), list) or not d["learning"]:
             p.append("FIX: 08-media-plan.json needs data.learning: each paid channel's learning budget (min_budget, days, "
                      "source), used in the split (rules.md, V36).")
-        for o in d.get("options") or []:
+        for o in (d.get("options") or []) if version(st.get("plugin_version")) < SLIM_FROM else []:  # V128: by code
             sim = o.get("simulated") if isinstance(o, dict) else None
             if not (isinstance(sim, dict) and sim.get("p50") is not None):
                 p.append("FIX: 08-media-plan.json option %r needs 'simulated' (P10/P50/P90 and chance under the ceiling "
@@ -239,15 +239,56 @@ def copy_texts(d):
     return out
 
 
+SLIM_FROM = (1, 2, 0, 7)  # V121-V133: the leaner run (Cohere review), runs from 1.2.0-dev.7 on
+
+
+def copy_claims(run, d, st=None, pps=None):
+    """(claims, problems): 07-copy.json data.claims, and from SLIM_FROM on the claims code builds from the tags (V127):
+    for each {P7} / {04-F3} in a main-language line, the longest run of words right before it that is word for word in
+    that source. A tag with no such words is a problem (the fact is paraphrased)."""
+    claims = [c for c in d.get("claims") or [] if isinstance(c, dict)]
+    if st is None:
+        try:
+            st = json.load(open(os.path.join(run, "state.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            st = {}
+    if version(st.get("plugin_version")) < SLIM_FROM:
+        return claims, []
+    pps = proof_points(run, st) if pps is None else pps
+    have, out = {(norm(c.get("text")), c.get("source")) for c in claims}, []
+    for where, text in copy_texts(d):
+        if not (where.endswith(".main") or where.startswith("offer")):
+            continue
+        start = 0
+        for m in TAG.finditer(text):
+            src, words = m.group(1), re.findall(r"\S+", text[start:m.start()])
+            start = m.end()
+            quote = pps.get(src) if src.startswith("P") else finding_text(run, src)
+            if quote is None:  # reported by the code check: the claim cites a source that is not there
+                claims.append({"text": " ".join(words[-3:]), "where": where, "source": src, "by": "code"})
+                continue
+            k = next((k for k in range(len(words), 0, -1)
+                      if norm(" ".join(words[-k:]).strip(" .,;:!?\"'()")) in norm(quote)), 0)
+            if not k:
+                out.append("FIX: 07-copy.json %s: the words before {%s} are not word for word in %s: quote the source's "
+                           "words, don't paraphrase (rules.md, V85, V127)." % (where, src, src))
+                continue
+            c = {"text": " ".join(words[-k:]).strip(" .,;:!?\"'()"), "where": where, "source": src, "by": "code"}
+            if (norm(c["text"]), src) not in have:
+                have.add((norm(c["text"]), src))
+                claims.append(c)
+    return claims, out
+
+
 def copy_code_check(run, st, d):
     """V85: the code check of working copy. Every tag {P7} / {04-F3} exists and the claim's quoted words are in that
     source; no untagged number, superlative, 'free', 'guaranteed' or competitor name; V87: each verifier fix applied."""
     fix, p = "FIX: 07-copy.json ", []
     pps = proof_points(run, st)
-    claims = [c for c in d.get("claims") or [] if isinstance(c, dict)]
     texts = copy_texts(d)
     if not texts:
         return [fix + "has no working copy in data.copy (rules.md, V85)."]
+    claims, p = copy_claims(run, d, st, pps)
     for c in claims:
         src = str(c.get("source") or "")
         if not TAG.fullmatch("{%s}" % src):
@@ -325,7 +366,8 @@ def lean_problems(run, step, doc, st):
     d, p = doc.get("data") or {}, []
     if step == "06-strategy":
         p += cites_problems(run, st, dict(d, _decisions=doc.get("decisions") or []))
-    if step == "06a-challenge" and not (isinstance(d.get("reasoning"), list) and d["reasoning"]):
+    if step == "06a-challenge" and version(st.get("plugin_version")) < SLIM_FROM and not (
+            isinstance(d.get("reasoning"), list) and d["reasoning"]):
         p.append("FIX: 06a-challenge.json needs data.reasoning: each of message, message_why, channel_why, hook and "
                  "hook_why checked against what it cites (rules.md, V84).")
     if step == "07-copy":
@@ -509,7 +551,8 @@ def checkpoint_problems(run):
                                "'From public <source> data. Connect <tool> for more depth.' or 'Not found: …' (rules.md, V31)."
                                % (n, s.get("n"), m.group(0), line))
     if focus(st):
-        return out + timing_problems(run, st) + verify_problems(run, st) + mql_template_problems(run, st) + stray_files(run)
+        slim = setup_problems(st) + paid_result_problems(run, st) if version(st.get("plugin_version")) >= SLIM_FROM else []
+        return out + timing_problems(run, st) + verify_problems(run, st) + mql_template_problems(run, st) + slim + stray_files(run)
     return out + passes_problems(st) + verify_problems(run, st)
 
 
@@ -553,6 +596,12 @@ def timing_problems(run, st):
 
 
 FOCUS_FROM = (1, 2, 0, 4)  # V93-V112: the focused, lean run (speed-and-quality.md), runs from 1.2.0-dev.4 on
+PREWRITE_FROM = (1, 2, 0, 7)  # S5: runs from 1.2.0-dev.7 on check a step file before the write lands
+# S5: hard problems a later file can still fix (the evidence, the balance and simulation outputs are written after the
+# step file, which is written early: S1). Before the write they never deny; the check after the write still runs.
+PREWRITE_SKIP = re.compile(r"key finding .* is not in the evidence file|\.evidence\.json is not valid JSON|"
+                           r"needs data\.balance from|must name the script's output|needs 'simulated'|"
+                           r"raw/08-sim-input\.json has numbers")
 SIZE_KB = (8, 16)  # V96: a step JSON of about 6 KB; a flag over 8 KB, a stop over 16 KB
 CHECKS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "checks.json")
 
@@ -578,10 +627,10 @@ def roles(text):
                                                                          "head", "director", "manager", "team", "teams"}
 
 
-def focus_problems(run, step, doc, st):
+def focus_problems(run, step, doc, st, kb=None):
     """V96-V112: size, audience coverage, channels, funnels, copy pieces, key findings in evidence."""
     d, p = doc.get("data") or {}, []
-    kb = os.path.getsize(os.path.join(run, step + ".json")) / 1024.0
+    kb = os.path.getsize(os.path.join(run, step + ".json")) / 1024.0 if kb is None else kb
     if kb > SIZE_KB[1]:
         p.append("FIX: %s.json is %d KB: keep it about 6 KB, only what the next step reads; long lists and detail go "
                  "to the evidence file (rules.md, V96)." % (step, kb))
@@ -597,7 +646,12 @@ def focus_problems(run, step, doc, st):
                              "source (rules.md, V105)." % (step, kf["id"]))
         except (OSError, ValueError):
             pass
-    if step == "04-market":
+    part = os.path.join(run, "raw", "04-market-channels.json")
+    if step == "04-market" and not d.get("channels") and version(st.get("plugin_version")) >= SLIM_FROM \
+            and os.path.exists(part):
+        p.append("FIX: 04-market.json has no data.channels, but the channels brief wrote raw/04-market-channels.json: "
+                 "copy its data into 04-market.json and its findings into 04-market.evidence.json, unchanged (rules.md, V125).")
+    elif step == "04-market":
         kinds = {str(c.get("type") or c.get("kind") or "").lower() for c in d.get("channels") or [] if isinstance(c, dict)}
         kinds.discard("")
         if len(kinds) < 6:
@@ -635,8 +689,103 @@ def focus_problems(run, step, doc, st):
     return p
 
 
+QUESTIONS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "questions.json")
+OVER_TARGET = 1.5  # V131: a channel over 1.5x the target per result is flagged at checkpoint 2 (design choice)
+
+
+def setup_problems(st):
+    """V121: every Setup question in questions.json is in state.json setup_answers before checkpoint 1 (a topic the
+    arguments settled is recorded with "(from the arguments)"); the lead question only where its goal applies."""
+    goal = (st.get("setup") or {}).get("goal")
+    want = [x["topic"] for s in json.load(open(QUESTIONS, encoding="utf-8"))["setup"] for x in s
+            if x.get("topic") and not (x.get("only") and x["only"] != goal)]
+    have = {a.get("topic") for a in st.get("setup_answers") or [] if isinstance(a, dict) and str(a.get("answer") or "").strip()}
+    miss = [w for i, w in enumerate(want) if w not in have and w not in want[:i]]
+    return ["FIX: Setup did not record %s in setup_answers: ask %s word for word from questions.json (a topic the "
+            "arguments settled: answer '<value> (from the arguments)') before checkpoint 1 (rules.md, V121)."
+            % (", ".join(miss), "it" if len(miss) == 1 else "them")] if miss else []
+
+
+PAID_LINE = re.compile(r"Paid result, .*?\(option ([^)]+)\): about ([\d,]+) MQLs at P50")
+
+
+def paid_result_problems(run, st):
+    """V132 (E7, V99): checkpoint 3 shows the chosen option's paid MQL P50 for the window (cl-checkpoint's 'Paid result'
+    line), and it is the chosen paid P50 in 08-simulation.json."""
+    if (st.get("setup") or {}).get("goal") != "growth" or not os.path.exists(os.path.join(run, "08-simulation.json")):
+        return []
+    shows = ((st.get("checkpoints") or {}).get("3") or {}).get("showings") or []
+    if not shows:
+        return []
+    try:
+        opts = (json.load(open(os.path.join(run, "08-simulation.json"), encoding="utf-8")).get("data") or {}).get("options") or []
+    except (OSError, ValueError):
+        return []
+    chosen = next((o for o in opts if isinstance(o, dict) and o.get("chosen")), None)
+    sim = (((chosen or {}).get("results") or {}).get("mql") or {}).get("p50")
+    if sim is None:
+        return []
+    m = next((PAID_LINE.search(str(x)) for x in shows[-1].get("summary") or [] if PAID_LINE.search(str(x))), None)
+    if not m:
+        return ["FIX: checkpoint 3 showed no paid result line for the window: build its summary with `cl-checkpoint "
+                "<run> 3` (rules.md, V99, V132)."]
+    shown = int(m.group(2).replace(",", ""))
+    if m.group(1) != chosen.get("id") or abs(shown - sim) > 1:
+        return ["FIX: checkpoint 3 showed about %d MQLs at P50 (option %s), but 08-simulation.json has %s for the chosen "
+                "option %s: show the new paid result again (`cl-checkpoint <run> 3`) before the simulation (rules.md, V99, V132)."
+                % (shown, m.group(1), sim, chosen.get("id"))]
+    return []
+
+
+def slim_problems(run, step, doc, st):
+    """V125-V132 for runs from SLIM_FROM on: the MQL proposal (E2), channels over target (E3), the copy's shape (S7),
+    the paid result at checkpoint 3 (E7)."""
+    d, p = doc.get("data") or {}, []
+    goal = (st.get("setup") or {}).get("goal")
+    if step == "04-market" and goal == "growth" and any(
+            a.get("topic") == "lead" and "research" in str(a.get("answer")).lower()
+            for a in st.get("setup_answers") or [] if isinstance(a, dict)):
+        prop = d.get("mql_proposal")
+        if not (isinstance(prop, dict) and str(prop.get("definition") or "").strip()):
+            p.append("FIX: 04-market.json needs data.mql_proposal {definition, why, based_on}: Setup left what counts as "
+                     "an MQL to research, and checkpoint 1 shows it to approve (rules.md, V112, V125).")
+    if step == "06-strategy":
+        b = d.get("balance") if isinstance(d.get("balance"), dict) else {}
+        try:
+            out = json.load(open(os.path.join(run, str(b.get("source") or "")), encoding="utf-8"))
+        except (OSError, ValueError):
+            out = {}
+        target = b.get("target") or out.get("target_set") or out.get("target")
+        for part in ((out.get("pick") or {}).get("parts") or []) if isinstance(target, (int, float)) and target > 0 else []:
+            n = part.get("results_p50")
+            if isinstance(n, (int, float)) and n > 0 and part.get("budget"):
+                cpr = float(part["budget"]) / n
+                if cpr > OVER_TARGET * target:
+                    p.append("FIX: 06-strategy.json: %s costs about %d per result at P50 at its share, over %.1f times the "
+                             "target %d: drop it or keep it as a probe (rules.md, V98, V131)."
+                             % (part.get("channel") or part.get("part"), round(cpr), OVER_TARGET, round(target)))
+    if step == "07-copy":
+        for piece in ((d.get("copy") or {}).get("pieces") or []):
+            if not isinstance(piece, dict) or piece.get("group") == "seo":
+                continue
+            fields = [f for f in piece.get("fields") or [] if isinstance(f, dict)]
+            lines = lambda f: len(str(f.get("main") or "").strip().split("\n")) if str(f.get("main") or "").strip() else 0
+            if piece.get("id") == "landing":
+                big = len(fields) > 5 or any(lines(f) > 2 for f in fields if not re.search(r"(?i)form", str(f.get("label"))))
+            else:
+                body = [f for f in fields if re.search(r"(?i)body|text|description", str(f.get("label")))]
+                big = len(fields) > 4 or any(lines(f) > 2 for f in body)
+            if big:
+                p.append("FIX: 07-copy.json piece %r is longer than a mock-up: a headline, one alternate, at most 2 body "
+                         "lines and a call to action (the landing page: 5 fields) (rules.md, V127)." % piece.get("id"))
+    if step == "08-simulation":
+        p += paid_result_problems(run, st)
+    return p
+
+
 ALLOWED_RUN_FILES = [r"state\.json", r"timing\.json", r"messages\.json", r"\d{2}[a-z]?-[a-z0-9-]+(\.evidence)?\.json",
-                     r"raw/\d{2}[a-z]?-[a-z0-9-]+\.(json|csv)", r"raw/coord-[a-z0-9-]+\.json", r"raw/connections\.json"]
+                     r"raw/\d{2}[a-z]?-[a-z0-9-]+\.(json|csv)", r"raw/coord-[a-z0-9-]+\.json", r"raw/connections\.json",
+                     r"heartbeat\.log"]
 
 
 def stray_files(run):
@@ -662,15 +811,16 @@ def split(problems, st):
     return hard, soft
 
 
-def check(run, step, need_report=False):
+def check(run, step, need_report=False, text=None):
     """(problems, warnings) for <run>/<step>.json. need_report: a missing readable report is a problem
-    (the coordinator and the dashboard build), not a warning (the write hook, where the report may come next)."""
+    (the coordinator and the dashboard build), not a warning (the write hook, where the report may come next).
+    text: the content that would land, checked in place of the file (S5, before the write)."""
     problems, warnings = [], []
     path = os.path.join(run, step + ".json")
-    if not os.path.exists(path):
+    if text is None and not os.path.exists(path):
         return ["FIX: %s.json is missing: write it (format per reference/output-format.md in the plugin)." % step], warnings
     try:
-        doc = json.load(open(path, encoding="utf-8"))
+        doc = json.load(open(path, encoding="utf-8")) if text is None else json.loads(text)
     except ValueError as e:
         return ["FIX: %s.json is not valid JSON (%s): repair the structure, change no values." % (step, e)], warnings
     if not isinstance(doc, dict):
@@ -713,7 +863,9 @@ def check(run, step, need_report=False):
         if version(st["plugin_version"]) >= LEAN_FROM:
             problems += lean_problems(run, step, doc, st)
         if focus(st):
-            problems += focus_problems(run, step, doc, st)
+            problems += focus_problems(run, step, doc, st, None if text is None else len(text.encode("utf-8")) / 1024.0)
+        if version(st["plugin_version"]) >= SLIM_FROM:
+            problems += slim_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:
@@ -748,10 +900,54 @@ def hook(stdin):
     m = STEP_FILE.search(path.replace(os.sep, "/"))
     if not m:
         return 0
+    if call.get("hook_event_name") == "PreToolUse":
+        return prewrite(call, path, m.group(1))
     problems, warnings = check(os.path.dirname(path), m.group(1))
     problems += [w for w in warnings if "KB: aim for" in w]  # V104: soft flags never send an agent back, size aside
     if problems:
         sys.stderr.write("check_step.py: %s is not valid yet. Fix it now:\n%s\n" % (m.group(1), "\n".join(problems)))
+        return 2
+    return 0
+
+
+def would_land(call, path):
+    """The file's text after this Write, Edit or MultiEdit; None when the tool would fail anyway."""
+    args = call.get("tool_input") or {}
+    if call.get("tool_name") == "Write":
+        return args.get("content")
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError:
+        return None
+    for e in args.get("edits") or [args]:
+        old, new = e.get("old_string"), e.get("new_string")
+        if not old or old not in text or new is None:
+            return None
+        text = text.replace(old, new) if e.get("replace_all") else text.replace(old, new, 1)
+    return text
+
+
+def prewrite(call, path, step):
+    """S5: PreToolUse on a run's step file: the hard checks run on the content that would land, so a broken file never
+    lands and is rewritten. Only hard problems deny (exit 2; a failing hook with exit 1 does not block: probe); soft flags
+    pass to the checkpoint. Runs from PREWRITE_FROM on."""
+    if path.endswith(".evidence.json"):
+        return 0
+    if not os.path.isabs(path):
+        path = os.path.join(os.environ.get("CLAUDE_PROJECT_DIR") or call.get("cwd") or os.getcwd(), path)
+    run = os.path.dirname(path)
+    try:
+        st = json.load(open(os.path.join(run, "state.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    if version(st.get("plugin_version")) < PREWRITE_FROM:
+        return 0
+    text = would_land(call, path)
+    if text is None:
+        return 0
+    hard = [p for p in check(run, step, text=text)[0] if not PREWRITE_SKIP.search(p)]
+    if hard:
+        sys.stderr.write("check_step.py: %s.json was not written. Fix these and write it again:\n%s\n" % (step, "\n".join(hard)))
         return 2
     return 0
 

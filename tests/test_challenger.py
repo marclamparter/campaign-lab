@@ -79,8 +79,8 @@ class Challenger(unittest.TestCase):
     def test_V46_opus_ten_turns_timed(self):
         fm = frontmatter()
         self.assertIn("model: opus", fm)
-        self.assertIn("maxTurns: 10", fm)
-        self.assertIn("| challenger | 4 / – / – / 10 | none (V119) |", read(PLUGIN, "reference", "effort-levels.md"))  # V94, V119
+        self.assertIn("maxTurns: 15", fm)  # V124
+        self.assertIn("| challenger | 3 / – / – / 15 | none (V119) |", read(PLUGIN, "reference", "effort-levels.md"))  # V94, V119
         st = {"plugin_version": "1.1.0-dev.5", "steps": {"06a-challenge": {"status": "done"}}}
         self.assertTrue(check_step.passes_problems(st))  # timed like every agent (V41)
         self.assertIn('"06a-challenge": {}', read(SKILL))

@@ -50,7 +50,7 @@ class Package(unittest.TestCase):
         self.assertEqual(p["license"], "MIT")
         self.assertEqual(m["plugins"][0]["source"], "./plugins/campaign-lab")
         hooks = json.load(open(os.path.join(PLUGIN, "hooks", "hooks.json")))["hooks"]
-        self.assertEqual(set(hooks), {"PreToolUse", "PostToolUse", "UserPromptSubmit", "Stop"})  # V93: timing hooks
+        self.assertEqual(set(hooks), {"PreToolUse", "PostToolUse", "UserPromptSubmit", "Stop", "SubagentStop"})  # V93: timing hooks; S6
         for f in glob.glob(os.path.join(PLUGIN, "agents", "*.md")):
             self.assertNotIn("\nhooks:", open(f).read().split("\n---", 1)[0], f)  # ignored in plugin agents
 

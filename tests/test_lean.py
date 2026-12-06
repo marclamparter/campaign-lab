@@ -127,7 +127,7 @@ class CopyCodeCheck(unittest.TestCase):
         cases = {
             "paraphrase": (["Claude makes on-brand first drafts {P3}"], [{"text": "Claude makes on-brand first drafts", "source": "P3"}]),
             "no such proof point": (["x {P99}"], [{"text": "x", "source": "P99"}]),
-            "tag without a claim": (["%s {P3}" % self.P3], []),
+            "words before the tag not in its source": (["%s zzqx {P3}" % self.P3], []),  # V127: claims built from the tags
             "untagged number": (["Ship 3x faster decks"], []),
             "risk word": (["The best way to make decks"], []),
             "free": (["Try it free"], []),
@@ -171,7 +171,7 @@ class Strategy(unittest.TestCase):
 
     def test_V84_V89_V91_required_parts(self):
         lean = lambda step, data, st=None: check_step.lean_problems(self.run, step, {"data": data}, st or self.st)
-        self.assertTrue(lean("06a-challenge", {"verdict": "follows"}))
+        self.assertTrue(lean("06a-challenge", {"verdict": "follows"}, dict(self.st, plugin_version="1.2.0-dev.6")))  # V126: no reasoning list from dev.7
         self.assertEqual(lean("06a-challenge", {"reasoning": [{"field": "channel_why", "result": "supported"}]}), [])
         self.assertTrue(lean("08-media-plan", {"input_checks": [{"assumption": "cpc", "result": "pass"}]}))
         three = [{"assumption": a, "result": "pass"} for a in ("cpc", "ctr", "lead_to_mql")]
