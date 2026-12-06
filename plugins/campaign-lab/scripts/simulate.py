@@ -1838,8 +1838,14 @@ def _describe(opt, shares, day_f, budget_f, base_total, base_days, capacity, pla
             "parts": parts}
 
 
-def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
+def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED, option=None, at_target=None):
+    """V79; V135: with more than one option in the input, every other option (a funnel shape) is balanced too, at the
+    plan's final target with the target held, and out["funnels"] has one row per option. option/at_target: that pass."""
     raw, opt, b, metric, target, locks = balance_input(input_path)
+    if option is not None:
+        opt = next(o for o in raw["options"] if o.get("id") == option)
+    if at_target is not None:  # the same target as the plan, so the funnels compare side by side
+        target, locks = float(at_target), dict(locks, target=True)
     bal = Balancer(raw, opt, metric, runs, seed)
     capacity = b.get("capacity") or {}
     must_use = [str(x) for x in b.get("must_use") or []]
@@ -1914,7 +1920,20 @@ def run_balance(input_path, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
     out["choices"] = _choices(out)
     out["floor"] = floor
     out["flags"] = floor_flags(out, raw.get("currency", "EUR"))
+    if option is None and len(raw.get("options") or []) > 1:
+        judged = out["target_set"] or target
+        out["funnels"] = [funnel_row(opt, out, judged)] + [
+            funnel_row(o, run_balance(input_path, runs, seed, o.get("id"), judged), judged)
+            for o in raw["options"] if o is not opt]
     return out
+
+
+def funnel_row(opt, r, target):
+    """V135: one funnel's row for 06-strategy.json data.funnels, as the balance gives it."""
+    p = r["pick"]
+    return {"id": opt.get("id"), "label": opt.get("label"), "target": target, "chance": p["chance"],
+            "volume": p["volume"], "volume_metric": p["volume_metric"], "cost_per_result_p50": p["p50"],
+            "budget": p["budget"], "days": p["days"], "reaches": p["chance"] >= BAR}
 
 
 RESULT_WORDS = {"mql": "MQLs", "new_visitors": "new visitors", "clicks": "clicks"}
@@ -2209,6 +2228,9 @@ def balance_lines(r):
         out.append(f"  blocked: best {round(100 * r['blocked']['best_chance'])}% inside the locks")
     out += [f"  flag: {f}" for f in r.get("flags") or []]
     out.append("  choices: " + ", ".join(c["id"] for c in r["choices"]))
+    for f in r.get("funnels") or []:  # V135: copy these rows into data.funnels
+        out.append(f"  funnel {f['id']}: {round(100 * f['chance'])}% at {f['target']}, {f['volume']} {f['volume_metric']}, "
+                   f"cost per result P50 {f['cost_per_result_p50']}, budget {f['budget']}, {f['days']} days")
     return out
 
 
@@ -2314,7 +2336,8 @@ LIMITS = """cl-simulate input limits
   {spend, days, source}, must_use, days {min, max}, unknown {part, assumption, how}, floor {min_conversions}
   (default 15). capacity.spend, capacity.days, days.min, days.max and floor.min_conversions take a number or
   {"low", "high"}: the balance uses the cautious end (capacity spend and days.max low; capacity days, days.min and
-  the floor high) and reports the capacity range.
+  the floor high) and reports the capacity range. With 2-3 options (funnel shapes), every option is balanced at the
+  plan's final target and the output's "funnels" has one row each (chance, volume, cost per result P50; V135).
 """
 
 

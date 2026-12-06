@@ -51,11 +51,12 @@ ALLOWED_PATHS = {
 TEARDOWN = "cl-teardown "  # bin/: the reverse-engineer-marketing teardown script
 SIMULATE = "cl-simulate "  # bin/: scripts/simulate.py
 TIME = "cl-time "  # bin/: scripts/timing.py; agents may only ask how much of their budget is left (V94)
+PLAN = "cl-plan "  # bin/: scripts/plan_draft.py; the media planner runs only --keep-sourced (V136)
 ALLOWED_COMMANDS = {
     "content-analyst": [TEARDOWN],
     "ads-analyst": [TEARDOWN],
     "strategist": [SIMULATE],  # V79: balances its plan before checkpoint 2 (--balance, --out raw/06-strategy-*)
-    "media-planner": [SIMULATE],  # V37: simulated ranges for its options before checkpoint 4 (--out raw/08-media-plan-*)
+    "media-planner": [SIMULATE, PLAN],  # V37: simulated ranges for its options before checkpoint 4 (--out raw/08-media-plan-*)
 }
 BLOCKED_TEARDOWN = {"sc-ads", "filings"}  # paid API / needs coordinator approval
 SHELL_META = re.compile(r"[;&|`<>]|\$\(|\n")
@@ -143,6 +144,8 @@ def main():
             out = words[words.index("--out") + 1] if "--out" in words[:-1] else ""
             if not path_ok(agent, out, root):
                 block(f"--out must be one of {ALLOWED_PATHS[agent]}.")
+        if cmd.startswith(PLAN) and words[2:] != ["--keep-sourced"]:
+            block("the media planner runs only `cl-plan <run> --keep-sourced` (rules.md, V136).")
         if cmd.startswith(TEARDOWN):
             if len(words) > 1 and words[1] in BLOCKED_TEARDOWN:  # cl-teardown <command>
                 block(f"teardown command '{words[2]}' needs coordinator approval.")

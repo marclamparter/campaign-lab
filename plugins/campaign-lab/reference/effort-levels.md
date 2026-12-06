@@ -22,7 +22,7 @@ The time budget (minutes) is what each agent plans for (V94): `cl-time <run> lef
 | market researcher | 6 / 25 / 40 / 50 | 4 / 10 / 15 / 18 | One brief: focus terms for this campaign; benchmarks only if older than 6 months | default |
 | market researcher, channels brief | 6 / 25 / 40 / 50 | none: one brief | Full runs only, beside the market brief (V125) | default |
 | brand auditor | 6 / 15 / 40 / 50 | 3 / 5 / 12 / 12 | Changes since the brand file's last update | default |
-| strategist | 4 / – / – / 30 | 4 / – / – / 30 | Same job | medium |
+| strategist | 5 / – / – / 30 | 5 / – / – / 30 | Same job (V139) | medium |
 | challenger | 3 / – / – / 15 | none (V119) | Quick runs have no challenger | medium |
 | copywriter | 6 / – / 5 / 20 | 4 / – / 5 / 20 | Main language only; the second language is added at the final step (V133) | low |
 | verifier | 2 / – / 8 / 10 | 2 / – / 8 / 10 | One pass after the code check (V87); skipped when the code check finds no untagged fact (V133) | default |

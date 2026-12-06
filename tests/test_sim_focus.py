@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from _lab import PLUGIN, PROJECT, env
+from _lab import clean as tearDownModule  # noqa: E402,F401 (its test runs leave the shared project)
 import simulate as sim  # noqa: E402
 import sim_files  # noqa: E402
 

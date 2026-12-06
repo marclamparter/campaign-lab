@@ -783,6 +783,75 @@ def slim_problems(run, step, doc, st):
     return p
 
 
+QUALITY_FROM = (1, 2, 0, 8)  # V135-V139: the Cohere replay fixes (2026-12-06), runs from 1.2.0-dev.8 on
+COST_MOVE = 1.5  # V137: the larger cost per result over the smaller (design choice: "moves more than 50%")
+
+
+def _load(run, *p):
+    try:
+        return json.load(open(os.path.join(run, *p), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def cost_move_problems(run, d, st):
+    """V137: a channel whose cost per result moves more than 50% between the strategy balance and the media plan
+    simulation, with no passed or re-sourced input check for that channel."""
+    cfg = _load(run, "raw", "08-sim-input.json")
+    src = cfg.get("drafted_from") or ((_load(run, "06-strategy.json").get("data") or {}).get("balance") or {}).get("source")
+    bal, sim = _load(run, str(src or "")), _load(run, "raw", "08-media-plan-sim.json")
+    if not bal.get("pick") or not sim.get("options"):
+        return []
+    before = {x.get("part"): float(x["budget"]) / x["results_p50"] for x in bal["pick"].get("parts") or []
+              if x.get("budget") and isinstance(x.get("results_p50"), (int, float)) and x["results_p50"] > 0}
+    rec = next((o.get("id") for o in d.get("options") or [] if isinstance(o, dict) and o.get("recommended")), None)
+    opt = next((o for o in sim["options"] if o.get("id") == rec), None) or \
+        next((o for o in sim["options"] if not str(o.get("id")).endswith(("-lean", "-stretch"))), sim["options"][0])
+    block = (opt.get("parts") or {}).get("paid") if opt.get("kind") == "mixed" else opt
+    metric = "cost_per_mql" if (st.get("setup") or {}).get("goal", "growth") == "growth" else "cost_per_new_visitor"
+    p = []
+    for m in (block or {}).get("mix") or []:
+        part = str(m.get("id")).rsplit("/", 1)[-1]
+        now_ = (((m.get("results") or {}).get(metric) or {}).get("p50"))
+        was = before.get(part)
+        if not isinstance(now_, (int, float)) or not was or now_ <= 0:
+            continue
+        checked = any(isinstance(x, dict) and str(x.get("assumption") or "").startswith(part + ".") and
+                      (str(x.get("result")).lower() == "pass" or x.get("resourced")) for x in d.get("input_checks") or [])
+        if max(now_, was) / min(now_, was) > COST_MOVE and not checked:
+            p.append("FIX: 08-media-plan.json: %s's cost per result moves from %d (strategy balance) to %d (media plan "
+                     "simulation), over 50%%, with no passed input check for %s: re-source its inputs or say why in the "
+                     "option's why (rules.md, V137)." % (part, round(was), round(now_), part))
+    return p
+
+
+def quality_problems(run, step, doc, st):
+    """V136-V138 for runs from QUALITY_FROM on; every one a soft flag."""
+    d, p = doc.get("data") or {}, []
+    if step in ("08-media-plan", "08-simulation") and st.get("mode") != "organic" and \
+            os.path.exists(os.path.join(run, "raw", "08-sim-input.json")):
+        import plan_draft
+        for k in plan_draft.unsourced_changes(run):
+            p.append("FIX: raw/08-sim-input.json: %s was changed from the balance input with no source: run `cl-plan "
+                     "<run> --keep-sourced` to keep the sourced value (rules.md, V136)." % k)
+        for k in _load(run, "raw", "08-sim-input.json").get("kept_sourced") or []:
+            p.append("FIX: raw/08-sim-input.json: %s kept the balance input's sourced value; the change had no "
+                     "source (rules.md, V136)." % k)
+    if step == "08-media-plan" and st.get("mode") != "organic":
+        p += cost_move_problems(run, d, st)
+    if step == "07-copy" and ((_load(run, "06-strategy.json").get("data") or {}).get("proof_points")):
+        for piece in ((d.get("copy") or {}).get("pieces") or []):
+            if not isinstance(piece, dict) or piece.get("group") == "seo":
+                continue
+            fields = [f for f in piece.get("fields") or [] if isinstance(f, dict)]
+            body = any(re.search(r"(?i)body|text|description", str(f.get("label"))) and str(f.get("main") or "").strip()
+                       for f in fields)
+            if body and not any(TAG.search(str(f.get("main") or "")) for f in fields):
+                p.append("FIX: 07-copy.json piece %r cites no proof point, though the strategy lists some: tag one that "
+                         "fits, {P#} or a finding (rules.md, V138)." % piece.get("id"))
+    return p
+
+
 ALLOWED_RUN_FILES = [r"state\.json", r"timing\.json", r"messages\.json", r"\d{2}[a-z]?-[a-z0-9-]+(\.evidence)?\.json",
                      r"raw/\d{2}[a-z]?-[a-z0-9-]+\.(json|csv)", r"raw/coord-[a-z0-9-]+\.json", r"raw/connections\.json",
                      r"heartbeat\.log"]
@@ -866,6 +935,8 @@ def check(run, step, need_report=False, text=None):
             problems += focus_problems(run, step, doc, st, None if text is None else len(text.encode("utf-8")) / 1024.0)
         if version(st["plugin_version"]) >= SLIM_FROM:
             problems += slim_problems(run, step, doc, st)
+        if version(st["plugin_version"]) >= QUALITY_FROM:
+            problems += quality_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:

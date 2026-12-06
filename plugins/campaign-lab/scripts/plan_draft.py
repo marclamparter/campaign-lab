@@ -2,6 +2,7 @@
 """Draft the simulation input from the strategy's balance (S3; rules.md V88): the media planner edits it, not types it.
 
 Usage:  cl-plan <run> [--from raw/<balance output>.json] [--out raw/08-sim-input.json] [--force]
+        cl-plan <run> --keep-sourced     (V136: the media planner's last command before its final simulation)
 
 The balance output is 06-strategy.json data.balance.source (or --from: the challenger balance the user picked at
 checkpoint 2); its input sits beside it (raw/06-strategy-balance-input.json for raw/06-strategy-balance.json,
@@ -9,10 +10,16 @@ raw/06a-challenge-balance-2.json for raw/06a-challenge-balance-2-out.json). The 
 balance's pick: lean (80% of the budget), the pick, and stretch (125%, each channel held at its researched capacity),
 the ceiling at the balance's target. The planner still owns the file: costs, capacity, stop rules, learning budgets and
 the sources of the top 3 inputs are its edits (V88, V89, V114). An existing file is never overwritten without --force.
+
+--keep-sourced (V136): an assumption the planner changed from the balance input without a source (its new source is
+empty or an 'assumption' label, and no input check passed or re-sourced it) goes back to the balance input's value,
+which carries the strategy's source; each is a soft flag (raw/08-sim-input.json "kept_sourced"), and the run goes on.
+cl-simfiles applies it again before the final simulation, so it can't be skipped.
 """
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -70,7 +77,73 @@ def draft(run, src=None):
         options.append(o)
     cfg["options"] = options
     cfg["drafted_by"] = "cl-plan from %s (S3): the media planner edits and owns this file (V88)" % src
+    cfg["drafted_from"] = src
     return cfg, flags
+
+
+SOURCE_ID = re.compile(r"\bS\d+\b|\b\d{2}[a-z]?-F\d+\b|https?://|\bP\d+\b|inputs\.md|benchmarks/|connections|observed")
+
+
+def _span(spec):
+    if not isinstance(spec, dict):
+        return None
+    lo, hi = (spec.get("value"), spec.get("value")) if "value" in spec else (spec.get("low"), spec.get("high"))
+    return (float(lo), float(hi)) if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else None
+
+
+def _checked(d, name):
+    """An input check passed or re-sourced this input (part.assumption or the bare assumption name)."""
+    return any(isinstance(x, dict) and str(x.get("assumption")) in (name, name.split(".", 1)[-1])
+               and (str(x.get("result")).lower() == "pass" or x.get("resourced")) for x in d.get("input_checks") or [])
+
+
+def _sourced(spec):
+    src = str((spec or {}).get("source") or "").strip()
+    return bool(src) and not src.lower().startswith(("assumption", "missing")) and bool(SOURCE_ID.search(src))
+
+
+def unsourced_changes(run, fix=False):
+    """V136: ["<option>/<part>.<assumption>"] changed from the balance input with no source; fix=True puts the balance
+    input's value back and records the names in raw/08-sim-input.json "kept_sourced"."""
+    path = os.path.join(run, "raw", "08-sim-input.json")
+    cfg = load(path)
+    src = cfg.get("drafted_from") or (re.search(r"cl-plan from (\S+)", str(cfg.get("drafted_by") or "")) or [None, None])[1]
+    try:
+        if not src:
+            src = load(os.path.join(run, "06-strategy.json"))["data"]["balance"]["source"]
+        raw = load(os.path.join(run, balance_input_of(run, src)))
+    except (OSError, ValueError, KeyError, TypeError, SystemExit):
+        return []
+    try:
+        mp = load(os.path.join(run, "08-media-plan.json")).get("data") or {}
+    except (OSError, ValueError):
+        mp = {}
+    b = raw.get("balance") or {}
+    base = next((o for o in raw.get("options") or [] if o.get("id") == b.get("option")), (raw.get("options") or [None])[0])
+    before = {simulate._part_id(p, i): p.get("assumptions") or {} for i, p in enumerate(simulate._paid_parts(base or {})[1])}
+    before["assumptions"] = raw.get("assumptions") or {}  # the shared ones
+    out = []
+    blocks = [("assumptions", cfg.get("assumptions") or {}, "")]
+    for o in cfg.get("options") or []:
+        blocks += [(simulate._part_id(p, i), p.get("assumptions") or {}, o.get("id"))
+                   for i, p in enumerate(simulate._paid_parts(o)[1])]
+    for part, have, oid in blocks:
+        for name, spec in list(have.items()):
+            old = (before.get(part) or {}).get(name)
+            a, o = _span(spec), _span(old)
+            if a is None or o is None or all(abs(x - y) <= 1e-9 * max(1.0, abs(y)) for x, y in zip(a, o)):
+                continue
+            key = "%s.%s" % (part, name)
+            if _sourced(spec) or _checked(mp, key):
+                continue
+            out.append("%s/%s" % (oid, key) if oid else key)
+            if fix:
+                have[name] = json.loads(json.dumps(old))
+    if fix and out:
+        cfg["kept_sourced"] = sorted(set(cfg.get("kept_sourced") or []) | set(out))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(cfg, fh, indent=1, ensure_ascii=False)
+    return out
 
 
 def main(argv=None):
@@ -79,7 +152,15 @@ def main(argv=None):
     ap.add_argument("--from", dest="src", help="the balance output to start from (default 06-strategy.json data.balance.source)")
     ap.add_argument("--out", default=os.path.join("raw", "08-sim-input.json"))
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--keep-sourced", action="store_true",
+                    help="put back the balance input's value of every changed input with no source (V136)")
     a = ap.parse_args(argv)
+    if a.keep_sourced:
+        kept = unsourced_changes(a.run, fix=True)
+        for k in kept:
+            print("flag: %s changed with no source: kept the balance input's sourced value (rules.md, V136)" % k)
+        print("ok: every changed input has a source" if not kept else "written: raw/08-sim-input.json (%d kept)" % len(kept))
+        return 0
     path = os.path.join(a.run, a.out)
     if os.path.exists(path) and not a.force:
         raise SystemExit("cl-plan: %s exists (the planner's file); --force to replace it" % a.out)

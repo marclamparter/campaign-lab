@@ -236,6 +236,24 @@
    "plain": "A file the run doesn't need. It is not shown anywhere; it can be deleted."
   },
   {
+   "id": "unsourced-change",
+   "level": "soft",
+   "match": "was changed from the balance input with no source|kept the balance input's sourced value",
+   "plain": "The media plan changed a forecast input without a source, so the strategy's sourced value is kept. Nothing to answer."
+  },
+  {
+   "id": "channel-cost-move",
+   "level": "soft",
+   "match": "cost per result moves from",
+   "plain": "A channel's cost per result changed a lot between the strategy and the media plan without a checked source. Treat its number as less certain."
+  },
+  {
+   "id": "copy-no-proof",
+   "level": "soft",
+   "match": "cites no proof point, though the strategy lists some",
+   "plain": "A copy piece has no proof point from the strategy. Answer 'fine as a mock-up' or 'add proof'."
+  },
+  {
    "id": "over-budget",
    "level": "soft",
    "match": "over its time budget",

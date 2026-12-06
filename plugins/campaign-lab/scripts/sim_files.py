@@ -20,8 +20,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simulate  # noqa: E402
 from check_step import version  # noqa: E402
+import plan_draft  # noqa: E402
 
 FOCUS_FROM = (1, 2, 0, 4)  # V99-V100 and JSON only: runs made with plugin 1.2.0-dev.4 or later
+QUALITY_FROM = (1, 2, 0, 8)  # V135-V139: the Cohere replay fixes
 CODE_NUMBERS_FROM = (1, 2, 0, 7)  # E7, X3: labels from the mix, organic on its own line, the recommendation draft
 
 RUNS = {"quick": 2000, "full": 5000}
@@ -182,6 +184,9 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
     runs = runs or st.get("sim_runs") or (st.get("setup") or {}).get("sim_runs") or RUNS.get(st.get("effort"), 2000)
     rel = os.path.relpath(run, os.path.dirname(os.path.dirname(os.path.abspath(run))))
     inp = os.path.join(run, "raw", "08-sim-input.json")
+    if version(st.get("plugin_version")) >= QUALITY_FROM:  # V136: no unsourced change reaches the final simulation
+        for k in plan_draft.unsourced_changes(run, fix=True):
+            print("flag: %s changed with no source: kept the balance input's sourced value (rules.md, V136)" % k)
     cfg = load(inp)
     if chosen not in [o.get("id") for o in cfg.get("options") or []]:
         raise SystemExit("sim_files: option %r is not in raw/08-sim-input.json" % chosen)

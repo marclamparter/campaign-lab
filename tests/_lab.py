@@ -26,6 +26,16 @@ os.environ["CLAUDE_PROJECT_DIR"] = PROJECT
 import setup_project  # noqa: E402
 setup_project.setup(PROJECT)
 EXAMPLE_RUN = os.path.join(PROJECT, "runs", "example-claude-design")
+_START = {top: set(os.listdir(os.path.join(PROJECT, top))) for top in ("runs", "companies")}
+
+
+def clean():
+    """A test file's tearDownModule (tearDownModule = _lab.clean): remove the runs and companies it added to this
+    worker's shared project, so the next file here builds the page (build()) without a test run that fails the build."""
+    for top, had in _START.items():
+        for name in set(os.listdir(os.path.join(PROJECT, top))) - had:
+            p = os.path.join(PROJECT, top, name)
+            shutil.rmtree(p, True) if os.path.isdir(p) else os.remove(p)
 
 
 def env():

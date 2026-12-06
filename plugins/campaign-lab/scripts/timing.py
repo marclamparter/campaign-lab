@@ -28,8 +28,8 @@ WHY = ("first", "rework", "checkpoint", "retry", "narrow")
 # Time budgets in minutes per step (effort-levels.md, V94). A pass past 80% of its budget hands in what it has.
 BUDGETS = {
     "full": {"01-competitors": 4, "02-content": 6, "03-ads": 5, "04-market": 6, "04-market-channels": 6, "05-brand": 6,
-             "06-strategy": 4, "06a-challenge": 3, "07-copy": 6, "07-verify": 2, "08-media-plan": 6},
-    "quick": {"01-competitors": 2, "02-content": 3, "03-ads": 3, "04-market": 4, "05-brand": 3, "06-strategy": 4,
+             "06-strategy": 5, "06a-challenge": 3, "07-copy": 6, "07-verify": 2, "08-media-plan": 6},
+    "quick": {"01-competitors": 2, "02-content": 3, "03-ads": 3, "04-market": 4, "05-brand": 3, "06-strategy": 5,
               "06a-challenge": 3, "07-copy": 4, "07-verify": 2, "08-media-plan": 4},
 }
 NARROW_BUDGET = 3  # minutes for a narrow, retry or checkpoint pass (no web lookups, V95)
