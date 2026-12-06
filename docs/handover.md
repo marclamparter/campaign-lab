@@ -4,7 +4,7 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 
 ## Start here
 
-**Version and branch.** **1.2.1 is released** (2026-12-06; a patch: install by pasting one line into Claude Code, V162). **1.2.0** (same day): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
+**Version and branch.** **1.2.2 is released** (2026-12-06; patches: install by pasting one line into Claude Code, then a new session, V162). **1.2.0** (same day): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
 
 **Commits on `plan-balancing` since main (oldest first):**
 

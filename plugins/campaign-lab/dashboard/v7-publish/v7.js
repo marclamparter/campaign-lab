@@ -388,7 +388,7 @@
   dash.draw("v7-console", function (el) {
     if (inst) {
       el.innerHTML = '<div class="co-top"><span class="co-chip">Install</span></div><p class="co-title">Install Campaign Lab in Claude Code, once</p>' +
-        '<p class="co-hint">Paste each command in Claude Code. Already installed? Next shows the questions a run asks.</p>' + stepsHtml(steps(), 0);
+        '<p class="co-hint">Paste this into Claude Code. Already installed? Next shows the questions a run asks.</p>' + stepsHtml(steps(), 0);
       el.onclick = null; el.oninput = null; return;
     }
     var S = screens();

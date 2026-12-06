@@ -307,9 +307,9 @@ The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN
 {
   "dashboard": {"mode": "plugin", "preview_popup": true,
                 "install": [{"label": "Paste into Claude Code", "cmd": "Install the Campaign Lab plugin: run claude plugin marketplace add marclamparter/campaign-lab, then claude plugin install campaign-lab@campaign-lab."},
-                            {"label": "Restart Claude Code"},
+                            {"label": "Start a new session"},
                             {"label": "Start a run", "cmd": "/campaign-lab:run"}],
-                "install_alt": "Or type it yourself: /plugin marketplace add marclamparter/campaign-lab, then /plugin install campaign-lab@campaign-lab."},
+                "install_alt": "Or in Terminal: /plugin marketplace add marclamparter/campaign-lab, then /plugin install campaign-lab@campaign-lab."},
   "revenue_note": " {group} ({metrics}): needs confirmed deal values.",
   "types": {"Awareness": {"result": "new visitor", "caps": ["Under €10", "Under €25"], "line": "Reach the right people and grow new visitors"},
             "Traffic": {"result": "click", "caps": ["Under €3", "Under €8"], "line": "Clicks to the site at a target cost per click"},

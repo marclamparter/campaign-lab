@@ -30,12 +30,24 @@ class Source(unittest.TestCase):
         steps = lab_map.load(PLUGIN)["dashboard"]["install"]
         readme = readme_steps()
         self.assertEqual(len(steps), 3)
-        self.assertEqual([s["cmd"] for s in steps if s.get("cmd")], [c for c, _ in readme])  # word for word, in order (V162: restart has no command)
+        self.assertEqual([s["cmd"] for s in steps if s.get("cmd")], [c for c, _ in readme])  # word for word, in order (V162: the new-session step has no command)
         for s, (_, rest) in zip(steps, readme):  # "then restart Claude Code" where the README says it
             if s.get("then"):
                 self.assertIn(s["then"], rest)
         self.assertEqual(steps[-1]["cmd"], "/campaign-lab:run")
         self.assertNotIn("Needs the plugin", open(os.path.join(V7, "v7.js"), encoding="utf-8").read())
+
+    def test_V162_install_text_never_says_restart(self):
+        d = lab_map.load(PLUGIN)["dashboard"]
+        text = json.dumps(d["install"]) + d.get("install_alt", "")
+        block = re.search(r"^> \*\*Quick start\*\*.*?(?=^[^>]|\Z)", open(os.path.join(REPO, "README.md"), encoding="utf-8").read(), re.M | re.S).group(0)
+        v7 = open(os.path.join(V7, "v7.js"), encoding="utf-8").read()
+        hint = re.search(r'class="co-hint">([^<]*)<', v7).group(1)
+        for where, t in (("lab map", text), ("README quick start", block), ("console subtitle", hint)):
+            self.assertNotRegex(t, r"(?i)restart", where)
+        self.assertEqual([s["label"] for s in d["install"]][1], "Start a new session")
+        self.assertEqual(hint, "Paste this into Claude Code. Already installed? Next shows the questions a run asks.")
+        self.assertTrue(d["install_alt"].startswith("Or in Terminal: /plugin marketplace add"))
 
 
 # the collapsed console, then where Install and Run open the pop-up, and where Next and Back lead
@@ -79,7 +91,7 @@ class Page(unittest.TestCase):
                 time.sleep(.25)
             got = ev(PAGE)
             with self.subTest(width=w):
-                want = [{"n": "%d." % (i + 1), "cmd": x.get("cmd"), "copy": x.get("cmd")} for i, x in enumerate(steps)]  # V162: restart has none
+                want = [{"n": "%d." % (i + 1), "cmd": x.get("cmd"), "copy": x.get("cmd")} for i, x in enumerate(steps)]  # V162: the new-session step has none
                 # V70 collapsed: a calm full-width bar, "/ install first, then run", the two words with hairline outlines, no fill
                 words = ["/", "install", "first, then", "run"]
                 self.assertEqual([x["text"] for x in got["bar"]], ["install", "run"])

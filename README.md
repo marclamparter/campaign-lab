@@ -13,10 +13,10 @@ It works for any company. The plugin holds the rules, agents and scripts; your c
 > **Quick start**, in Claude Code (on the dashboard, "install" in the "/ install first, then run" bar shows these same three steps):
 >
 > 1. `Install the Campaign Lab plugin: run claude plugin marketplace add marclamparter/campaign-lab, then claude plugin install campaign-lab@campaign-lab.` Paste this into Claude Code.
-> 2. Restart Claude Code.
+> 2. Start a new session.
 > 3. `/campaign-lab:run` in a folder for your Campaign Lab project. The first time, it sets up the folder for you.
 >
-> Or type it yourself: `/plugin marketplace add marclamparter/campaign-lab`, then `/plugin install campaign-lab@campaign-lab`.
+> Or in Terminal: `/plugin marketplace add marclamparter/campaign-lab`, then `/plugin install campaign-lab@campaign-lab`.
 >
 > Then answer the Setup screens. At each of the 3 checkpoints, **Approve**, pick **Change an earlier answer**, or type your changes. You can press **Esc** or ask a question at any time. The full install, with the marketing plugin and the terminal commands, is below.
 
@@ -55,7 +55,7 @@ claude plugin install marketing@knowledge-work-plugins --scope user
 | `/campaign-lab:run` | Starts a run: `/campaign-lab:run company=<company> product=<product> <run-name> quick\|full`, or `/campaign-lab:run resume` |
 | `/campaign-lab:dashboard` | Builds the dashboard for every run in the project and opens the preview |
 
-On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code. The bar at the bottom reads "/ install first, then run": "install" shows the three install steps, each with its own copy button, then "Already installed → Next"; "run" shows `/campaign-lab:run` with its copy button. Both open a preview of the questions Claude Code will ask (Setup and the three checkpoints); nothing in the preview is saved or run.
+On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to paste into Claude Code. The bar at the bottom reads "/ install first, then run": "install" shows the three install steps (the one message to paste, a new session, `/campaign-lab:run`), then "Already installed → Next"; "run" shows `/campaign-lab:run` with its copy button. Both open a preview of the questions Claude Code will ask (Setup and the three checkpoints); nothing in the preview is saved or run.
 
 ## Try the examples
 
