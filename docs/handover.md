@@ -1,12 +1,100 @@
 # Handover: where the work stands (2026-12-06)
 
-For a new session picking this up. Read `CLAUDE.md` and `plugins/campaign-lab/reference/rules.md` first.
+For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugins/campaign-lab/reference/rules.md` first. This file says where things stand, what is open and what to do next. The sections under "History" keep the details behind it.
 
-## Released
+## Start here
+
+**Version and branch.** Branch `plan-balancing`, plugin version **1.2.0-dev.7** (`plugins/campaign-lab/.claude-plugin/plugin.json`). Nothing on this branch is pushed or released. Main holds **v1.1.8** (tag `campaign-lab--v1.1.8`), and the Claude artifact "Campaign Lab v7" holds that same build (`docs/artifact.json`). 1.2.0 is released only on the owner's yes.
+
+**Commits on `plan-balancing` since main (oldest first):**
+
+| Commit | What |
+|---|---|
+| 363f0bb, 8bd70f9 | Plan balancing and the 70% bar (V78–V83), 1.2.0-dev.1 |
+| 10422c1, 4e8455a, 90015c6, 0478e8c | The leaner flow (V84–V92), 1.2.0-dev.2 |
+| 33e1d3d | Run times marked "estimated" |
+| fc37692 | The focused, lean run from the xAI analysis (V93–V120), 1.2.0-dev.4 |
+| df8915b | Checkpoint 1 is a short research and key-metrics review, 1.2.0-dev.5 |
+| f5df0c5 | The funnel defined as how attention turns into the key metric; the artifact digest check skips dev versions, 1.2.0-dev.6 |
+| 7123702, 2db74e2 | The Cohere run's analysis, the probes and the per-step budgets (this file) |
+| b0db8b9 | **1.2.0-dev.7**: per-step budgets, numbers by code, one repair per step, the pre-write check, sleep left out of the timer, every Setup question asked, the new purpose (V121–V134) |
+| (this commit) | The quality check, this handover |
+
+**Purpose** (owner's shortened wording with three additions, approved 2026-12-06; the same text heads `CLAUDE.md`, `skills/run/SKILL.md` and `rules.md`):
+> Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs five decisions: channel mix, budget, KPI targets, funnel (how attention turns into the key metric), and offer and messaging (from how competitors advertise and where the audience can be reached), with the likely cost and outcome of each path. Checkpoint 1 reviews the research and key metrics. At checkpoints 2 and 3 the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation. The forecast is directional, not a guarantee. Copy is a mock-up: angle, keywords, one call to action. Cut or keep light any step that doesn't change one of the five decisions. Quick under 30 minutes, Full under 60. This purpose judges every rule and step.
+
+**The owner's working rules for this round:** efficiency, not more features (add something only if it replaces something slower or keeps the run safe and working). Full keeps every check. Commit on `plan-balancing` only; no push and no release without a yes.
+
+### Measured timings
+
+| Run | Machine time | Note |
+|---|---|---|
+| xAI Full (1.2.0-dev.1/2), 2026-12-04 | 105 min | `docs/research/speed-and-quality.md` (state.json said 139: hand-typed) |
+| Cohere Full (1.2.0-dev.6), 2026-12-05 | **93.7 min** without a 373.5 min lid-closed sleep (`cl-time` said 467.2) | Strategy 24.7 (3 passes), media plan 25.2 (3 passes), coordinator alone 20.0, copy 13.9, market 13.0 |
+| Replay of three Cohere passes on 1.2.0-dev.7, same briefs, 2026-12-06 | strategist **9.0** (was 10.4 + 7.1 retry), copywriter **6.7** (was 13.5), media planner **7.8** (was 12.7 + 5.1) | Output tokens about halved; no retry needed; no hard FIX lines |
+
+### Budgets (1.2.0-dev.7, all estimated until a real run measures them)
+
+Stage targets (V122): research wave 12 min at most, strategy plus challenge 8, copy 6, media plan 6, verifier 2, coordinator alone 5, simulation and recommendation by code. **Full: target 40, limit 60. Quick: target 20, limit 30.** Per-agent minutes, caps, turns and effort are in `reference/effort-levels.md` (kept equal to `BUDGETS` in `scripts/timing.py` by a test). Quick cuts (a) main-language copy only and (b) no verifier when the code check finds no untagged fact are approved and built (V133).
+
+### Quality check (before/after on the Cohere inputs, 2026-12-06)
+
+The strategist, copywriter and media planner were re-run on 1.2.0-dev.7 with the Cohere run's own briefs, in a scratch copy of the project, and compared with the real run's files. One confound: the copied `learnings.md` already held the real run's checkpoint 2 and 3 decisions, so the new strategy reused the bolder-2 hook word for word. Its strategy is not an independent test. The models matched (strategist Opus, the other two Sonnet).
+
+**Held or better:** the channel mix (same channels kept and rejected, for similar reasons); budget and duration (similar); copy (the same 11 pieces, 0 untagged numbers against 9, competitor names flagged 7 times against 9); every file passes the hard checks.
+
+**Dropped. Not fixed yet; the owner is told first (the open fixes below):**
+
+| # | Decision | What dropped | Why |
+|---|---|---|---|
+| Q1 | Funnel | The new strategy simulated only the chosen funnel. Open page and instant demo show no chance or volume (null). The old strategy compared gated demo 71% / 51 MQL with open page 48% / 33 MQL. | The strategist's 4-minute budget and medium effort: it left the other funnels to the media planner ("simulates all three at step 8"), which didn't do it either. |
+| Q2 | KPI targets, budget | The media planner didn't re-source the top 3 inputs (V89). Every `input_checks` entry says "unknown: time budget closed web lookups". | The 6-minute budget plus the guard closing web tools at 80%; the agent does the lookups last. |
+| Q3 | KPI targets, channel mix | Per-channel numbers disagree between steps with no reason given. Google is $1,083 per MQL in the new strategy but $612 (13 MQL) in the new media plan; the old media plan had $1,457 (3 MQL). The pick's P50 is $518 with a 78% chance under $660, against $372 and 91% before. | A consequence of Q2: the planner changed inputs from the `cl-plan` draft without sources. |
+| Q4 | Offer and messaging | The copy cites fewer proof points: only P4 (7 times), against P4, P1 and three competitor findings before. The offer's `gated_why` quotes numbers mixed from two old balances. | The lighter per-piece shape (at most 2 body lines) at `effort: low` leaves little room for proof, and the brief carried stale numbers. |
+| Q5 | (time) | The strategist took 9.0 min against its 4-minute budget, and its file is still 15.8 KB (evidence 9.9 KB). | The trims in V126 didn't shrink the file much; it carries organic and funnels in full. |
+
+**Proposed fixes, each replacing something slower (await the owner's yes):**
+- **Q1, funnels by code:** `cl-simulate --balance` balances every funnel option of the balance input in one call, and the strategist copies the three rows. Removes the agent's judgement over whether to simulate.
+- **Q2, re-source first:** the media planner looks up the top 3 inputs as its first action, before editing the draft, so the 80% web cut-off can't skip them. A missing lookup becomes a hard check: a changed input with no source is an invented number under V104.
+- **Q3:** follows from Q2. Plus a soft flag when a channel's cost per result moves more than 50% between the strategy balance and the media plan with no sourced input check.
+- **Q4:** each piece's body carries at least one tagged proof point from the strategy's list where one fits (soft flag), and the brief passes the simulation's numbers through code, never typed.
+- **Q5:** the strategist's budget goes to 5 minutes, and `organic` and `funnels` hold only the numbers code produced.
+
+### Open fixes and known limits
+
+1. Q1–Q5 above (owner's yes needed).
+2. The market researcher runs as two parallel briefs in Full runs, and the SubagentStop hook can't tell which one ended. The coordinator stamps both ends with `cl-time end` (`timing.py` `subagent_stop`, `skills/run/SKILL.md`).
+3. Checkpoint stamps assume the question waits after Setup map one to one onto checkpoint showings (`scripts/run_state.py`). An extra question between checkpoints would shift them.
+4. The plugin-edit guard (E6) recognises common Bash write forms only. A write made through `python -c` gets past it.
+5. Flaky page tests under `pytest -n auto`: `test_speed::test_V44_fonts_are_local`, `test_architecture_general` and `test_mobile_fixes` sometimes fail with FileNotFound errors from parallel workers. Each passes on a rerun (CLAUDE.md: rerun first).
+6. The quality check above has a confound (the leaked `learnings.md`). The real Full run on a new company is the clean test.
+
+### The next test: one real Full run on a new company
+
+1. Lid open, power plugged in. Optionally run `caffeinate -dims` in a Terminal tab for the run's length. The timer now leaves out sleep gaps over 10 minutes (E5), but an awake machine gives the cleanest number.
+2. `cd ~/Desktop/campaign-lab-work`
+3. `claude --plugin-dir ~/Desktop/campaign-lab/plugins/campaign-lab --model sonnet`
+4. Type `/campaign-lab:run`. Setup has 7 screens for lead gen and conversion (6 otherwise), and every question is asked. Pick **Full run** and **New company** (name and website).
+5. Answer the three checkpoints as you would for real.
+6. At the end: `cl-time runs/<run-folder> report` (machine time per step, coordinator, "sleep left out") and `cl-check-step runs/<run-folder> timing`.
+7. Tell the session the run folder. It compares each stage against the targets above, then replaces "estimated" with measured times in `reference/effort-levels.md`, `reference/questions.json` (the run-size question), the README and `rules.md`.
+
+### Release steps (only after the owner's yes)
+
+Per `CLAUDE.md`:
+1. Set the version to `1.2.0` in `plugins/campaign-lab/.claude-plugin/plugin.json`.
+2. Run `python3 tools/build_demo.py` (rebuilds `docs/demo/index.html`) and `python3 tools/screenshots.py` (the README screenshots), then check the README text against the build.
+3. Run the full suite with `python3 -m pytest`. The artifact digest test runs at release (V63). Then run `claude plugin validate plugins/campaign-lab`.
+4. Republish the artifact "Campaign Lab v7": run `python3 tools/publish_artifact.py prepare <dir>`, upload, read it back, then `record campaign-lab--v1.2.0 <dir> <live-dir>`, and commit `docs/artifact.json`. If this fails, stop: never push.
+5. Commit, tag `campaign-lab--v1.2.0`, and push main and the tag. Merge `plan-balancing` into main first.
+
+## History
+
+### Released
 
 - **v1.1.8** is on main and tagged `campaign-lab--v1.1.8`. The Claude artifact "Campaign Lab v7" holds the same build (`docs/artifact.json`).
 
-## Built on branch `plan-balancing` (1.2.0-dev.1), not released
+### Built on branch `plan-balancing` (1.2.0-dev.1), not released
 
 The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/research/plan-balancing.md`, with the owner's two conditions: volume caps inside the balance, a source per rule) are built together. Not merged to main, not pushed, not released: **no release until the owner says yes.**
 
@@ -17,13 +105,13 @@ The 70% rule (`docs/research/key-metric-targets.md`) and plan balancing (`docs/r
 - The shipped examples are not re-run: their stored `raw/08-sim-output.json` gained `target_at_70` only (stored inputs re-run with their own runs and seed; every stored chance reproduced exactly).
 - Tests: `tests/test_balance.py` (the script on all three examples) and `tests/test_fresh_balance.py` (a fresh Quick run with a €900 target: balance, checkpoint 2 choices, keep vs take, the page).
 
-## Built on top: the focused run (1.2.0-dev.4), not released
+### Built on top: the focused run (1.2.0-dev.4), not released
 
 From the xAI full run (105 min of machine time against a 32-minute estimate): `docs/research/speed-and-quality.md` (analysis, plan and section 8, as built), rules V93–V120. The purpose now heads `CLAUDE.md`, the run skill and `rules.md`. Next: one final real Full run measured with `cl-time <run> report` (and a Quick run if time allows), then the owner's yes for 1.2.0.
 
-## The Cohere Full run (1.2.0-dev.6, 2026-12-05) and the plan for the next round
+### The Cohere Full run (1.2.0-dev.6, 2026-12-05) and the plan for the next round
 
-**Status: the owner said yes to S1–S8, E1–E8 and Quick cuts (a) and (b) on 2026-12-06; the probes are done; the per-step budgets below wait for the owner's look before building.** Checked against every earlier lesson (rules.md, docs/research, learnings.md, run notes); the first draft broke several and was changed. The run lives in the Campaign Lab project (`~/Desktop/campaign-lab-work/runs/2026-12-05-cohere-run`), not in this repo.
+**Status: built in 1.2.0-dev.7 (b0db8b9).** Checked against every earlier lesson (rules.md, docs/research, learnings.md, run notes); the first draft broke several and was changed. The run lives in the Campaign Lab project (`~/Desktop/campaign-lab-work/runs/2026-12-05-cohere-run`), not in this repo.
 
 ### What was measured
 
@@ -113,32 +201,18 @@ The fixes S1–S8 and E1–E8 above stay as written (the owner's yes, 2026-12-06
 - S2 and S3 move the media plan's numbers into code-owned files instead of having the planner rewrite them.
 - E4 and S6 share `cl-state`.
 
-### Purpose
+### Status of this plan
 
-The owner's shortened purpose (2026-12-06) is better: half the length, and the five decisions are named, so "cut or keep light any step that doesn't change one of the five decisions" is a test every step can be checked against. It loses three things worth keeping, about a dozen words: what the funnel is, what an option shows, and where offer and messaging come from (without that, competitor and ads research have no stated reason to exist). Proposed wording and the owner's answer are in the conversation; apply only after the owner's yes.
+Built in 1.2.0-dev.7 (b0db8b9) as V121–V134, with the changes listed in the budgets section. The quality check and the open fixes are under "Start here".
 
-### Build order after the yes
-
-Probes done (above). Then E6 (stop runs editing the plugin), S1, S6, S5, S2, S3, S7, S4, S8, then E1–E5, E7, E8. Bump the dev version on every commit and run `tools/test_affected.py` before each one. Before/after plan quality on the Cohere inputs for S3, S4 and S7. Then one real Full run (and Quick if time), measured with `cl-time <run> report`, before the 1.2.0 release.
-
-## Next
-
-1. The owner reviews the build (the final-card mockup for all three examples) and says yes or not.
-2. **The leaner flow is built on this branch (1.2.0-dev.2), not released.** From `docs/research/run-review.md` (option C), rules V84–V92: the challenger checks the strategy's reasoning; working copy with facts quoted and tagged `{P7}` / `{04-F3}` and checked in code; one Haiku verifier pass, fixes applied word for word; copy beside the media plan, gating at checkpoint 2, checkpoints 3 and 4 merged; the media planner checks the sources of the top 3 inputs and writes the final simulation input; `cl-simfiles` writes `08-simulation` and `09-monitor` by code (the SEO, simulator and monitor agents are gone: 10 agents); SEO research in the market researcher; plan implications from the content and ads analysts; coordinator time recorded (`cl-check-step <run> timing`). Tests: `tests/test_lean.py`.
-3. **Before release, the owner's conditions:**
-   - minutes per step, coordinator included, with a test: done (V92, `tests/test_lean.py`);
-   - a Perplexity before/after with plan quality at least as good: done (same 52.45% on the same plan, all 3 options simulated, every simulation number sourced in code);
-   - **one real Quick run measured against the 25-minute estimate: not done yet.** It needs the owner at the checkpoints: start Claude Code with `--plugin-dir <repo>/plugins/campaign-lab` in a Campaign Lab project where the company already has a run, run a quick run, then `cl-check-step <run> timing`. The 25- and 50-minute times are marked "estimated" (Setup's run-size question, the README, `effort-levels.md`, `rules.md`, the Architecture's time line) until then; after the run, replace them with the measured time and drop "estimated" (the Architecture reads it from the `effort-levels.md` rows).
-4. **One release together: 1.2.0**, after the owner's yes. Release per `CLAUDE.md` (version, demo, screenshots, full suite, validate, artifact republish and read-back, tag, push).
-
-## Standing rules to keep in mind
+### Standing rules to keep in mind
 
 - Don't touch `docs/linkedin`.
 - Every push to GitHub republishes the artifact in the same step (`CLAUDE.md`). If the republish fails, don't push.
 - No claude.ai artifact link in the repo (V71).
 - Test before every commit: `python3 tools/test_affected.py`.
 
-## Not in the repo
+### Not in the repo
 
 - The research probe scripts behind the numbers in `plan-balancing.md`: they wrapped `simulate.ceiling_check` and are described in its method notes.
 - The mockups (checkpoints, the balanced checkpoint 2, the final card for all three examples): shown to the owner as images.
