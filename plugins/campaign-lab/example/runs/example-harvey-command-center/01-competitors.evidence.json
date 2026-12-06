@@ -1,0 +1,45 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "run": "runs/example-harvey-command-center",
+  "written": "2026-12-06T00:00:00+00:00",
+  "findings": [
+    {"id": "01-F1", "text": "Command Center's primary users are Innovation, Legal Operations, Knowledge Management and IT leaders responsible for managing Harvey deployments; workspace admins have default access.", "label": "observed", "evidence": [
+      {"source": "S2", "quote": "Innovation teams, Legal Operations, Knowledge Management, and IT leaders", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Buyer"},
+    {"id": "01-F2", "text": "CoCounsel administrators get a Usage Analytics dashboard tracking engagement, active vs inactive users, and feature usage to drive adoption and communicate ROI.", "label": "observed", "evidence": [
+      {"source": "S3", "quote": "track user engagement, identify active and inactive users", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Segment 1"},
+    {"id": "01-F3", "text": "Legora's own case study reports 96.81% weekly active usage at GÖRG as its adoption proof point.", "label": "observed", "evidence": [
+      {"source": "S4", "quote": "96.81% weekly active usage with Legora", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Segment 1"},
+    {"id": "01-F4", "text": "Intapp and Legora partnered in August 2026 so Intapp's governance layer (Intapp Walls) and time-capture tools apply to a legal AI platform's usage data.", "label": "observed", "evidence": [
+      {"source": "S5", "quote": "governed AI and AI-driven time capture for law firms", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Segment 2"},
+    {"id": "01-F5", "text": "A 100-firm survey (primarily US) found firms deploying highly specialized solutions across 22 use cases with no single dominant vendor; the named tools are point solutions for drafting, due diligence review, redlining and search, not adoption-analytics tools.", "label": "observed", "evidence": [
+      {"source": "S7", "quote": "firms are deploying highly specialized solutions across 22 different use cases", "quote_by": "editorial", "snippet_unverified": false}
+    ], "upstream": [], "section": "Method check"},
+    {"id": "01-F6", "text": "Harvey's own Command Center launch announcement names DeepJudge as a partner on institutional knowledge, not a rival product.", "label": "observed", "evidence": [
+      {"source": "S1", "quote": "Partners with DeepJudge on Institutional Knowledge", "quote_by": "editorial", "snippet_unverified": false}
+    ], "upstream": [], "section": "Method check"},
+    {"id": "01-F7", "text": "A claim that ChatGPT leads legal-market AI adoption at 52% appeared only in an AI-generated search summary; no page was fetched to confirm it, so it is not used to rank or add a competitor.", "label": "proxy", "evidence": [
+      {"source": "S10", "quote": "ChatGPT leads overall adoption at 52%", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Segment 3"},
+    {"id": "01-F8", "text": "Legal Operations professionals and Innovation Consultants together make up about 30% of Legora's user base, the same buyer group Command Center targets.", "label": "observed", "evidence": [
+      {"source": "S4", "quote": "Legal Operations professionals at 16%, and Innovation Consultants at 14%", "quote_by": "vendor", "snippet_unverified": true}
+    ], "upstream": [], "section": "Segment 1"},
+    {"id": "01-F9", "text": "Intapp describes itself as the governed AI platform for professional firms in highly regulated industries.", "label": "observed", "evidence": [
+      {"source": "S5", "quote": "governed AI platform for professional firms in highly regulated industries", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Segment 2"},
+    {"id": "01-F10", "text": "Litera positions its platform as unifying legal AI (Lito) with the business of law inside Word, Outlook, web and iOS.", "label": "observed", "evidence": [
+      {"source": "S6", "quote": "unifies the practice and business of law in Word, Outlook, web", "quote_by": "vendor", "snippet_unverified": false}
+    ], "upstream": [], "section": "Segment 2"},
+    {"id": "01-F11", "text": "iManage Insight+ was named in the 100-firm survey as under consideration by roughly 50 firms for search and retrieval.", "label": "observed", "evidence": [
+      {"source": "S7", "quote": "DeepJudge - considered by ~50 firms", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Segment 2"},
+    {"id": "01-F12", "text": "Microsoft Copilot is named as the current search-and-retrieval leader among the AI tools law firms use.", "label": "observed", "evidence": [
+      {"source": "S7", "quote": "Microsoft Copilot - currently leading", "quote_by": "editorial", "snippet_unverified": true}
+    ], "upstream": [], "section": "Segment 3"}
+  ],
+  "decisions": ["01-D1", "01-D2", "01-D3"]
+}

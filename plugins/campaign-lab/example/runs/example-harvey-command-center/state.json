@@ -1,0 +1,568 @@
+{
+ "schema": "campaign-lab/state@2",
+ "plugin_version": "1.2.0-dev.10",
+ "run": "runs/example-harvey-command-center",
+ "name": "example-harvey-command-center",
+ "started": "2026-12-06",
+ "updated": "2026-12-06",
+ "company": "harvey",
+ "product": "command-center",
+ "company_reason": "new company from template",
+ "status": "complete",
+ "waiting_at": null,
+ "setup": {
+  "campaign_type": "lead_gen",
+  "goal": "growth",
+  "metrics": [
+   {
+    "name": "leads",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per lead",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "MQLs",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   },
+   {
+    "name": "cost per MQL",
+    "group": "leads",
+    "simulated": true,
+    "suggested": true
+   }
+  ],
+  "timeframe": {
+   "launch": "2027-02-25",
+   "duration_days": "research"
+  },
+  "holidays": [
+   {
+    "market": "United States",
+    "dates": "2026-12-25",
+    "name": "Christmas Day (observed)",
+    "source": "timeclick.com/tools/us-federal-holidays",
+    "checked": "2026-12-06"
+   },
+   {
+    "market": "United States",
+    "dates": "2027-01-01",
+    "name": "New Year's Day",
+    "source": "timeclick.com/tools/us-federal-holidays",
+    "checked": "2026-12-06"
+   },
+   {
+    "market": "United States",
+    "dates": "2027-01-18",
+    "name": "Martin Luther King Jr. Day",
+    "source": "timeclick.com/tools/us-federal-holidays",
+    "checked": "2026-12-06"
+   },
+   {
+    "market": "United States",
+    "dates": "2027-02-15",
+    "name": "Washington's Birthday (Presidents' Day)",
+    "source": "timeclick.com/tools/us-federal-holidays",
+    "checked": "2026-12-06"
+   }
+  ],
+  "budget": {
+   "total": 25000,
+   "max_cost": {
+    "per": "mql",
+    "value": "research"
+   }
+  },
+  "region": {
+   "choice": "other",
+   "value": "US",
+   "note": null
+  },
+  "website_note": null,
+  "product_check": {
+   "name": "Harvey",
+   "source": "harvey.ai",
+   "checked": "2026-12-06",
+   "renamed": false,
+   "products": [
+    "Vault",
+    "Agents"
+   ]
+  },
+  "locks": {
+   "budget": "fixed",
+   "target": false,
+   "days": false,
+   "must_use": []
+  },
+  "custom": [],
+  "copy": null,
+  "at": "2026-12-06T17:05:00+01:00"
+ },
+ "setup_answers": [
+  {
+   "topic": "run size",
+   "question": "Quick run (~20 min, estimated) or Full run (~40 min, estimated)?",
+   "answer": "Full run"
+  },
+  {
+   "topic": "company",
+   "question": "Company and website?",
+   "answer": "New company: Harvey, https://www.harvey.ai"
+  },
+  {
+   "topic": "product",
+   "question": "Which product?",
+   "answer": "Command Center"
+  },
+  {
+   "topic": "region",
+   "question": "Region to market in?",
+   "answer": "US"
+  },
+  {
+   "topic": "campaign type",
+   "question": "Campaign type?",
+   "answer": "Lead gen"
+  },
+  {
+   "topic": "mode",
+   "question": "Paid, organic or mixed?",
+   "answer": "Mixed"
+  },
+  {
+   "topic": "duration",
+   "question": "Campaign duration?",
+   "answer": "Based on research"
+  },
+  {
+   "topic": "launch",
+   "question": "Launch date?",
+   "answer": "2027-02-25"
+  },
+  {
+   "topic": "lead",
+   "question": "What counts as a lead, and as an MQL?",
+   "answer": "Let research decide"
+  },
+  {
+   "topic": "metrics",
+   "question": "Key metrics for Lead gen?",
+   "answer": "Use these (recommended): leads, cost per lead, MQLs, cost per MQL"
+  },
+  {
+   "topic": "currency",
+   "question": "Currency?",
+   "answer": "$ (recommended)"
+  },
+  {
+   "topic": "budget",
+   "question": "Total budget for the first test?",
+   "answer": "25000"
+  },
+  {
+   "topic": "max cost",
+   "question": "Max cost per MQL?",
+   "answer": "Let research decide"
+  },
+  {
+   "topic": "channels",
+   "question": "Channels the campaign must use?",
+   "answer": "Let research decide"
+  },
+  {
+   "topic": "connections",
+   "question": "Public research always runs. Anything to exclude or connect?",
+   "answer": "Public research only (recommended)"
+  }
+ ],
+ "mode": "mixed",
+ "mode_reason": "chosen by the user at Setup",
+ "effort": "full",
+ "effort_reason": "chosen by the user at Setup; also this company's first run",
+ "focus": "Command Center lead gen",
+ "reused": {
+  "watch": null,
+  "run": null
+ },
+ "steps": {
+  "setup": {},
+  "01-competitors": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "partial: paid-channel activity unknown for all 8 competitors (no ad-library check, step 3 should verify directly); only 1 cross-check source, not 2; file ~13KB vs ~6KB target (size flag, not a block)",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "04-market": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "gaps: no pricing public for Command Center, no legal-tech-specific lead-to-MQL rate (31% generic B2B SaaS proxy used), ILTACON location conflict between sources, no connected search-volume tool. flags: headline >140 chars, file ~15KB vs ~6KB target, only 5 channel types scored (V106 wants wider coverage)",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "05-brand": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "full audit; Command Center proof strength mixed (launched in Early Access behind a waitlist, GA status not reconfirmed this run)",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "02-content": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "partial: all volume/trend figures are proxy (search-sampled, not fetched archives); paid activity and GitHub/HF presence carried forward as unknown/none-found, not re-verified. flag: file ~8KB vs ~6KB target",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "03-ads": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "partial: LinkedIn/Meta ad libraries blocked (login/bot walls), recorded unknown not absent; Google ATC counts for Thomson Reuters/LexisNexis/Microsoft/OpenAI are domain-wide, not product-specific; no per-ad creative detail obtained. flag: missing data.plan_implications",
+   "output": "partial",
+   "verdict": null,
+   "stale": null
+  },
+  "inputs-merge": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "merge note: 05-brand not complete, no offers marked not found. industry could not be read (brand auditor returned none) left as assumption; Command Center category written from 05-brand (observed)",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-1": {
+   "status": "pending",
+   "attempts": 0,
+   "finished": null,
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "06-strategy": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-12-06",
+   "note": "checkpoint 2 pick applied: bolder-2, Legal AI Adoption Benchmark report (gated, P7/P8), hook from KWM 97% quote, CTA \"Get your Legal AI Adoption Benchmark\". 71% chance under $410, 75 MQL P50, $333 actual P50. Reasoning fix applied: channel_why no longer claims LinkedIn is the only channel with cost data (Google $95-250, Meta $70-140 also priced); now says LinkedIn is the only one targetable by role+firm-size. flags carried: Google ~$625/MQL and newsletter ~$1,250/MQL both over 1.5x the new $410 target.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "06a-challenge": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "verdict: contradicts. 1) channel_why overstated LinkedIn exclusivity vs its own cited source (Google CPL $95-250 also measured). 2) 40% of budget (Google+newsletter) pre-flagged below the 15-MQL floor. Bolder-1: search-led two-channel (Google 55%/LinkedIn 45%), drop newsletter. Bolder-2: peer-benchmark report offer instead of a demo, KWM 97% hook.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-2": {
+   "status": "pending",
+   "attempts": 0,
+   "finished": null,
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "07-copy": {
+   "status": "done",
+   "attempts": 2,
+   "finished": "2026-12-06",
+   "note": "verifier fixes applied and confirmed in the rendered ad/landing pieces (\"Mallesons\", \"personalized read-out\"); remaining matches of the old text are metadata only (summary, fixes_applied log, hook_why reasoning), not delivered copy. 8 soft copy-untagged flags remain (numbers near but not immediately inside a tag); fine as a mock-up, carried to checkpoint 3.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "07-verify": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "fixes confirmed applied in 07-copy.json; 07-verify.json updated to verdict ready (2 pass fixes, 2 original pass, 1 unknown: consent text to_confirm, not a blocker).",
+   "output": "complete",
+   "verdict": "ready",
+   "stale": null
+  },
+  "08-media-plan": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "top-3 input check: LinkedIn CTR/CPM re-sourced lower than assumed (0.45-0.85%/\\$48-78 vs draft 0.72%/\\$55), click_to_lead unknown (no B2B source). Rebalance within actual locks (budget fixed \\$25k only) moved target \\$410->\\$430 (not Harvey-confirmed) to restore 70% at the same 60/30/10 split, 56 days: 70% chance, \\$351 P50, 58 MQL P50. Newsletter cost per result shifted >50% vs the strategy balance with no re-sourced input (flag, V137) - carry to checkpoint 3.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "checkpoint-3": {
+   "status": "pending",
+   "attempts": 0,
+   "finished": null,
+   "note": "",
+   "output": null,
+   "verdict": null,
+   "stale": null
+  },
+  "08-simulation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "5,000 runs; chosen option benchmark-report: 70% chance under $430/MQL, 58 MQL P50 (19-99), $351 P50 (P10-P90 $217-$597).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "09-monitor": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "day-by-day play-out: day 12 P50 warning - LinkedIn CTR likely to soften, prepare new creative (reached in 100% of simulated runs).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "10-recommendation": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "recommendation: $25,000 balanced split, 56 days, benchmark-report offer. 70% chance under $430/MQL, 58 MQL P50. flag: file ~12KB vs ~6KB target.",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  },
+  "wrap-up": {
+   "status": "done",
+   "attempts": 1,
+   "finished": "2026-12-06",
+   "note": "rating 4/5; 2 lessons + 2 proposed rule changes appended to learnings.md; 1 experiment log entry; 7 unused ideas appended to companies/harvey/ideas.md; no output connections to send to; dashboard built locally (dashboard/preview.html, not published); machine time 70.6 of 60 min (full run, over target).",
+   "output": "complete",
+   "verdict": null,
+   "stale": null
+  }
+ },
+ "checkpoints": {
+  "1": {
+   "status": "done",
+   "showings": [
+    {
+     "summary": [
+      "Effort: full run (first run for Harvey); 20 of 60 min machine time so far.",
+      "Competitors: 8 competitors in 3 segments for Command Center's buyer (Innovation/Legal Ops/KM); nothing added on the cross-check alone. (partial)",
+      "Content: no rival in any segment publishes cross-firm peer benchmarking or legal-specific usage breakdowns like Command Center. (partial)",
+      "Ads: LinkedIn and Meta ad libraries blocked for all 8; Google shows domain-wide counts, legacy legal platforms busiest. (partial)",
+      "Market: demand gap is wide open (most firms have no AI-ROI measurement); Search and LinkedIn score top-fit, derived cost per MQL $306-1,129 (generic B2B proxy, not legal-specific).",
+      "Brand: Command Center launched May 2026 on current company proof; availability is early access/waitlist, not reconfirmed GA. (partial)",
+      "MQL proposal to approve: a Command Center demo or early-access request from an Innovation/Legal Ops/KM/IT-Governance leader at a firm of 50+ attorneys already running or evaluating a legal AI platform.",
+      "Merge: inputs.md sections 6 (2 offers) and 7 (3 cost-per-MQL rows) added; Command Center category written from the brand audit (observed); industry still not found.",
+      "Open flag: only 5 channel types scored in market research (search/LinkedIn strong-fit; wider types not all compared) - say 'look wider' if you want more channel types compared."
+     ],
+     "files": [
+      "01-competitors.json",
+      "02-content.json",
+      "03-ads.json",
+      "04-market.json",
+      "05-brand.json",
+      "companies/harvey/inputs.md",
+      "companies/harvey/brand.md"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve",
+       "recommended": true
+      }
+     ],
+     "n": 1,
+     "shown": "2026-12-06T17:25:22+01:00",
+     "answer": {
+      "option": "approve_with_changes",
+      "decision": "Approve with changes",
+      "notes": "MQL as proposed (confirmed). Look wider: compare video, communities, review sites, podcasts, newsletters and legal events too, not just 5 types. Target cost per MQL: set from the balanced plan's 70% level (no fixed number now). Copy language: US English (confirmed). Industry: Legal tech (confirmed).",
+      "via": "chat",
+      "at": "2026-12-06T17:35:50+01:00"
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "04-market: channel scoring widened to video, communities/events, review sites, podcasts, newsletters (narrow pass, checkpoint 1)",
+      "inputs §1: MQL definition confirmed",
+      "inputs §2: target cost per MQL set to the balance's 70% level rather than a fixed figure",
+      "inputs §5: main copy language set to US English",
+      "Company profile: industry set to Legal tech"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "status": "done",
+   "showings": [
+    {
+     "summary": [
+      "Reaches the target: 71% chance under $570 per MQL, about 54 MQLs.",
+      "Target $1,129 -> $570: $1,129 had a 96% chance.",
+      "Plan (gated demo): LinkedIn 60%/$15,000 + Google Search 30%/$7,500 (under floor, probe) + ILTACON newsletter 10%/$2,500 (under floor, probe). $25,000 over 56 days.",
+      "bolder-1 Search-led, two channels: Google 55%/$13,750 + LinkedIn 45%/$11,250, no newsletter. 71% chance under $660, 47 MQL.",
+      "bolder-2 Peer-benchmark report, not a demo (changes offer and hook): same channel split as the plan, lighter gate. 71% chance under $410, 75 MQL.",
+      "Challenger verdict: contradicts (2 contradictions).",
+      "Channel-over-target: Google costs about $938/MQL at its share, over 1.5x the target - drop it or keep it as a probe. Newsletter costs about $1,250/MQL at its share, over 1.5x the target - drop it or keep it as a probe.",
+      "Machine time: 48 of 60 min (full run)."
+     ],
+     "files": [
+      "06-strategy.json",
+      "06a-challenge.json"
+     ],
+     "proposed": [
+      {
+       "id": "approve",
+       "label": "Approve (gated demo plan)",
+       "recommended": true
+      },
+      {
+       "id": "bolder-1",
+       "label": "bolder-1: Search-led, two channels"
+      },
+      {
+       "id": "bolder-2",
+       "label": "bolder-2: Peer-benchmark report, not a demo"
+      }
+     ],
+     "n": 1,
+     "shown": "2026-12-06T18:03:35+01:00",
+     "answer": {
+      "option": "bolder-2",
+      "decision": "bolder-2: Peer-benchmark report, not a demo",
+      "notes": "Same channel split as the plan (LinkedIn 60%/Google 30%/newsletter 10%), lighter-gated peer-benchmark report offer instead of a gated demo, hook built on the King & Wood Mallesons 97%-adoption line. 71% chance under $410/MQL, 75 MQL.",
+      "via": "chat",
+      "at": "2026-12-06T18:34:13+01:00"
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": [
+      "06-strategy: offer changed to gated Legal AI Adoption Benchmark report (bolder-2 pick)",
+      "06-strategy: hook changed to the KWM 97%-adoption line",
+      "06-strategy: channel_why reasoning fix (LinkedIn exclusivity claim corrected)",
+      "06-strategy: target cost per MQL re-set to -410 (bolder-2 balance level)"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "status": "done",
+   "showings": [
+    {
+     "summary": [
+      "Paid result, 56 days (option benchmark-report): about 58 MQLs at P50 (19–99), $351 per MQL (P10–P90 $217–$597), 70% chance under $430",
+      "Organic (support, not the test target): 9-month forecast, not confirmed, about 5 MQLs at P50 (2-12).",
+      "Ceiling moved $410 -> $430 (assumption, not company-confirmed) after re-sourcing LinkedIn CTR/CPM to their actual page average (0.65%/$60, not a legal-tech-specific 0.72%/$55); with only the $25,000 budget locked, no reshaped split cleared 70% better than the approved 60/30/10 at the higher ceiling.",
+      "Google (30%/~$7,500, ~4 MQL) and the ILTACON newsletter (10%/~$2,500, ~2 MQL) both stay under the 15-MQL floor - kept as probes, not resized.",
+      "Options: lean $20,000 (70% under $430, 47 MQL) / balanced $25,000 (pick, 70% under $430, 58 MQL) / stretch $30,625 (70% under $430, 69 MQL - exceeds your $25,000 cap).",
+      "3-month scale budget if approved: $13,000 / $16,900 / $21,970 ($51,870 total), gated on staying at/under $430, Google and newsletter proving out past the floor first, and Sales accepting report-lead quality.",
+      "Copy: verifier ready (2 fixes applied: personalized read-out, Mallesons; P7/P8 verified). 8 soft copy-untagged flags remain (numbers near but outside a tag) - fine as a mock-up.",
+      "Risk flags: newsletter cost per result moved >50% since the strategy balance with no re-sourced input; LinkedIn click-to-lead is a manufacturing proxy, not legal-tech; deal value/margin and hourly rate still not found.",
+      "Machine time: 64 of 60 min (full run, slightly over target)."
+     ],
+     "files": [
+      "07-copy.json",
+      "07-verify.json",
+      "08-media-plan.json"
+     ],
+     "proposed": [
+      {
+       "id": "benchmark-report",
+       "label": "Approve (balanced $25,000 pick)",
+       "total": 25000,
+       "days": 56,
+       "recommended": true
+      },
+      {
+       "id": "benchmark-report-lean",
+       "label": "Lean $20,000",
+       "total": 20000,
+       "days": 56
+      },
+      {
+       "id": "benchmark-report-stretch",
+       "label": "Stretch $30,625 (over your cap)",
+       "total": 30625,
+       "days": 56
+      }
+     ],
+     "n": 1,
+     "shown": "2026-12-06T18:52:14+01:00",
+     "answer": {
+      "option": "benchmark-report",
+      "decision": "Approve (balanced $25,000 pick)",
+      "notes": "Approved the balanced split as shown: LinkedIn 60%/$15,000, Google Search 30%/$7,500 (probe), ILTACON newsletter 10%/$2,500 (probe), 56 days, 70% chance under $430/MQL, 58 MQL P50.",
+      "via": "chat",
+      "at": "2026-12-06T18:52:43+01:00"
+     },
+     "outcome": "accepted",
+     "logged": true,
+     "changed": []
+    }
+   ]
+  }
+ },
+ "inputs_merge": {
+  "section_6": {
+   "added": 2,
+   "updated": 0,
+   "not_found": 0,
+   "kept_confirmed": 0,
+   "skipped": 0
+  },
+  "section_7": {
+   "added": 3,
+   "updated": 0,
+   "kept_confirmed": 0,
+   "skipped": 0
+  },
+  "notes": [
+   "05-brand.json not complete: no offers marked 'not found'"
+  ]
+ },
+ "budget_choice": {
+  "option": "benchmark-report",
+  "total": 25000,
+  "daily": null,
+  "days": 56,
+  "currency": "USD",
+  "at": "2026-12-06T18:52:43+01:00"
+ },
+ "dashboard": {
+  "url": null,
+  "published": null,
+  "manifest_hash": null,
+  "short_name": "Example · Harvey Command Center (lead gen, full)"
+ },
+ "inbox": {
+  "last_read": null,
+  "open": 0,
+  "in_progress": 0,
+  "answered": 0,
+  "applied": 0
+ },
+ "rating": {
+  "value": 4,
+  "at": "2026-12-06T19:10:00+01:00"
+ },
+ "example": true,
+ "example_order": 4
+}

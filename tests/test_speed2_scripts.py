@@ -77,6 +77,11 @@ class State(unittest.TestCase):
         s = st["steps"]["04-market"]
         self.assertEqual((s["status"], s["attempts"], s["note"]), ("done", 2, "thin proxies"))
         self.assertEqual(s["output"], json.load(open(os.path.join(self.run_dir, "04-market.json")))["status"])
+        st["plugin_version"] = "1.2.0-dev.6"  # V149: a resume on a newer plugin keeps the run's own version
+        json.dump(st, open(os.path.join(self.run_dir, "state.json"), "w"))
+        sh("cl-state", self.rel, "step", "05-brand")
+        st = state(self.run_dir)
+        self.assertEqual((st["plugin_version"], st["resumed_on"]), ("1.2.0-dev.6", VERSION))
         sh("cl-state", self.rel, "step", "07-verify")
         self.assertEqual(state(self.run_dir)["steps"]["07-verify"]["verdict"],
                          json.load(open(os.path.join(self.run_dir, "07-verify.json")))["data"].get("verdict"))
@@ -107,6 +112,10 @@ class State(unittest.TestCase):
         st["setup_answers"] = [{"topic": "lead", "question": "What counts as a lead, and as an MQL?",
                                 "answer": "A demo request from a company of 1,000+ people"},
                                {"topic": "budget", "question": "Currency?", "answer": "$ (recommended)"}]
+        q = json.load(open(os.path.join(PLUGIN, "reference", "questions.json"), encoding="utf-8"))  # V152: every topic answered
+        st["setup_answers"] += [{"topic": x["topic"], "answer": {"currency": "$ (recommended)", "product": "north"}.get(x["topic"], "x")}
+                                for sc in q["setup"] for x in sc
+                                if x["topic"] not in ("lead", "budget")]
         json.dump(st, open(os.path.join(self.run_dir, "state.json"), "w"))
         sh("cl-state", self.rel, "setup")
         text = open(os.path.join(co, "inputs.md"), encoding="utf-8").read()

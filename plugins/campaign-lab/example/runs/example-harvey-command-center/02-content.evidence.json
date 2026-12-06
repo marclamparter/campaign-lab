@@ -1,0 +1,122 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "02-content",
+  "run": "runs/example-harvey-command-center",
+  "written": "2026-12-06T00:00:00+00:00",
+  "findings": [
+    {"id": "02-F1",
+     "text": "No segment-1 rival (CoCounsel, Legora, Lexis+ AI) publishes cross-firm peer adoption benchmarking content; Legora's 'Benchmark for Agentic Reasoning' (BAR) compares AI models on quality/cost/speed/citation grounding, not one firm's adoption against peer firms; CoCounsel and Lexis+ AI report firm-level adoption percentages, not peer comparisons.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "comparing 21 AI models... on quality, cost, speed and citation grounding", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S10", "quote": "The Next Generation of CoCounsel Legal Is Here", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S12", "quote": "fastest growth in its history", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": ["01-F2", "01-F3"],
+     "section": "Content gaps"},
+    {"id": "02-F2",
+     "text": "Intapp, Litera and iManage each publish AI-governance survey or benchmark-report content (Intapp's Technology Perceptions Survey, iManage's Knowledge Work Benchmark Report, Litera's ISO/IEC 42001 certification posts), but none was found offering a self-serve 'ask any question over your own usage data in plain language' reporting format, the message Command Center uses (brand.md P9).",
+     "label": "observed",
+     "evidence": [
+       {"source": "S4", "quote": "Law firm AI governance: adoption up, trust isn't", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S9", "quote": "governance and maturity matter in building AI Confidence", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S6", "quote": "What's New in Litera's Legal AI Platform and Legal AI Agent", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": ["01-F4"],
+     "section": "Content gaps"},
+    {"id": "02-F3",
+     "text": "Microsoft Copilot/Viva Insights (Agent Dashboard, Copilot Analytics Labs, Power BI adoption reports) and ChatGPT Enterprise's Admin Console (credit usage by user/product/model) both ship frequent usage-analytics features, but neither shows a breakdown by legal-specific dimensions (practice group, role, office).",
+     "label": "observed",
+     "evidence": [
+       {"source": "S14", "quote": "new powerful tools and reporting capabilities", "quote_by": "editorial", "snippet_unverified": true},
+       {"source": "S16", "quote": "breakdowns by user, product, and model", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": ["01-F2"],
+     "section": "Content gaps"},
+    {"id": "02-F4",
+     "text": "CoCounsel's owned blog clustered a 'next generation... Early Access' launch post around Oct 2026, following a Feb 2026 1M-user milestone covered in trade press (LawNext); Legora's newsroom paired a $100M-ARR milestone announcement with a Jude Law hire announcement in the same sampled window. Both read as a proxy-dated attention spike from search sampling, not a measured 90-day volume ratio (dates not independently confirmed by a direct page fetch).",
+     "label": "proxy",
+     "evidence": [
+       {"source": "S10", "quote": "Early Access Starts Now", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S11", "quote": "Reaches 1 Million Users", "quote_by": "editorial", "snippet_unverified": true},
+       {"source": "S1", "quote": "propels Legora past $100 million in annual recurring revenue", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S3", "quote": "Legora hires Jude Law as global expansion accelerates", "quote_by": "vendor", "snippet_unverified": true}
+     ],
+     "upstream": [],
+     "section": "Activity score / spikes"},
+    {"id": "02-F5",
+     "text": "iManage's Insight+ 'addresses AI governance gap' announcement and OpenAI's ChatGPT Enterprise admin-console analytics post were each found rewritten, largely unchanged, across five or more small trade/tech-news sites (iManage: Legal Futures, CCBJ, cfotech, dreamlegal, briefglance; OpenAI: letsdatascience, enterprisedna, cfotech, theaicareerlab, bruno.digital, linkloot, chatgptaihub, windowsforum) -- a press-release pickup pattern, not original reporting.",
+     "label": "proxy",
+     "evidence": [
+       {"source": "S8", "quote": "addresses AI governance gap with enhanced contextual intelligence", "quote_by": "vendor", "snippet_unverified": true},
+       {"source": "S17", "quote": "launches enterprise usage analytics and spending controls", "quote_by": "editorial", "snippet_unverified": true}
+     ],
+     "upstream": [],
+     "section": "Activity score"},
+    {"id": "02-F6",
+     "text": "Paid-channel activity stays `unknown` for all 8 competitors because 01-competitors.json did not run ad-library checks under its own time cap; GitHub/Hugging Face were recorded 'none found' (or 'active, not adoption-specific' for ChatGPT Enterprise) in the same step and were not independently re-checked here under this step's 6-minute budget.",
+     "label": "inferred",
+     "evidence": [],
+     "upstream": ["01-F3", "01-F4", "01-F6"],
+     "section": "Gaps"}
+  ],
+  "decisions": ["02-D1", "02-D2", "02-D3"],
+  "detail": {
+    "competitors": [
+      {"name": "CoCounsel (Thomson Reuters)", "segment": "Legal AI platforms with built-in adoption analytics",
+        "channels": [
+          {"channel": "Owned (Thomson Reuters Innovation Blog, legal.thomsonreuters.com/blog)", "window": "90d (sampled, last 30d flagged)", "V": 4, "V_note": "proxy, search-sampled, not a fetched archive count", "Q": 4, "Q_sub": {"depth": 4, "proof": 4, "format_effort": 4, "relevance": 5, "response": 3}, "T": 1, "T_note": "rising -- Early Access cluster recent vs flatter earlier months", "top_topics": ["next-gen CoCounsel Legal Early Access (Oct 2026)", "1M-professionals milestone (Feb 2026)", "tax/audit/accounting expansion"], "sample_links": ["S10", "S11"], "date_checked": "2026-12-06", "score": 10.29},
+          {"channel": "Earned (trade/industry press, e.g. LawNext, Thomson Reuters press releases)", "window": "12 months", "V": 3, "V_note": "proxy", "Q": 4, "Q_sub": {"depth": 4, "proof": 5, "format_effort": 3, "relevance": 5, "response": 3}, "T": 1, "sample_links": ["S11"], "date_checked": "2026-12-06", "score": 9.0}
+        ],
+        "score_total": 19.29,
+        "positioning_note": "Largest claimed install base (1M+ professionals, 107 countries) of the sampled rivals; proof-heavy but no peer-benchmark format."},
+      {"name": "Legora", "segment": "Legal AI platforms with built-in adoption analytics",
+        "channels": [
+          {"channel": "Owned (newsroom, 'BAR' benchmark reports)", "window": "90d", "V": 5, "V_note": "proxy", "Q": 4, "Q_sub": {"depth": 4, "proof": 4, "format_effort": 4, "relevance": 5, "response": 3}, "T": 1, "T_note": "monthly BAR reports Oct+Nov 2026 suggest rising cadence", "top_topics": ["monthly 'BAR' AI-model benchmark", "$100M ARR milestone", "Jude Law hire", "firm partnership announcements (Simmons & Simmons, Racine)"], "sample_links": ["S1", "S2", "S3"], "date_checked": "2026-12-06", "score": 11.32},
+          {"channel": "Earned (trade press, listicles)", "window": "12 months", "V": 4, "V_note": "proxy", "Q": 3, "Q_sub": {"depth": 3, "proof": 3, "format_effort": 3, "relevance": 4, "response": 2}, "T": 1, "sample_links": ["S1"], "date_checked": "2026-12-06", "score": 7.97}
+        ],
+        "score_total": 19.29,
+        "positioning_note": "Highest earned+owned attention of the 8 sampled, but a chunk of it is funding/celebrity-hire PR rather than product-depth content."},
+      {"name": "Lexis+ AI (LexisNexis)", "segment": "Legal AI platforms with built-in adoption analytics",
+        "channels": [
+          {"channel": "Owned (LexisNexis blog/pressroom)", "window": "90d", "V": 2, "V_note": "proxy; main relaunch (Lexis+ with Protege) was Feb 2026, outside this window", "Q": 3, "Q_sub": {"depth": 3, "proof": 3, "format_effort": 3, "relevance": 5, "response": 1}, "T": 0, "sample_links": ["S12"], "date_checked": "2026-12-06", "score": 4.75},
+          {"channel": "Earned (trade press)", "window": "12 months", "V": 3, "V_note": "proxy", "Q": 4, "Q_sub": {"depth": 4, "proof": 5, "format_effort": 3, "relevance": 5, "response": 2}, "T": 0, "top_topics": ["344% ROI Forrester study", "Legal Intelligence Engine agentic capabilities (Aug 2026)"], "sample_links": ["S12", "S13"], "date_checked": "2026-12-06", "score": 8.0}
+        ],
+        "score_total": 12.75},
+      {"name": "Intapp", "segment": "Law firm AI governance and firm-intelligence platforms",
+        "channels": [
+          {"channel": "Owned (Intapp blog)", "window": "90d", "V": 5, "V_note": "proxy; 7+ distinct governance-topic posts found in one search", "Q": 4, "Q_sub": {"depth": 4, "proof": 4, "format_effort": 4, "relevance": 5, "response": 3}, "T": 1, "T_note": "ILTACON 2026 roundup (Sep) suggests ongoing fall cadence", "top_topics": ["AI governance vs trust gap", "AI workspace audits", "matter-level AI governance", "ILTACON 2026 takeaways"], "sample_links": ["S4", "S5"], "date_checked": "2026-12-06", "score": 11.32},
+          {"channel": "Earned (finance/trade press)", "window": "12 months", "V": 2, "V_note": "proxy", "Q": 3, "Q_sub": {"depth": 3, "proof": 3, "format_effort": 3, "relevance": 4, "response": 2}, "T": 0, "top_topics": ["Motley Fool pickup on AI honesty vs hallucination", "Legora governance partnership (Aug 2026)"], "sample_links": ["S4"], "date_checked": "2026-12-06", "score": 4.75}
+        ],
+        "score_total": 16.07},
+      {"name": "Litera", "segment": "Law firm AI governance and firm-intelligence platforms",
+        "channels": [
+          {"channel": "Owned (blog, release notes)", "window": "90d", "V": 4, "V_note": "proxy; monthly 'what's new' release-note cadence", "Q": 3, "Q_sub": {"depth": 3, "proof": 3, "format_effort": 3, "relevance": 5, "response": 1}, "T": 0, "top_topics": ["monthly release notes", "ISO/IEC 42001 certification", "brand relaunch (Jul 2026, outside window)"], "sample_links": ["S6"], "date_checked": "2026-12-06", "score": 6.97},
+          {"channel": "Earned (trade press)", "window": "12 months", "V": 3, "V_note": "proxy", "Q": 3, "Q_sub": {"depth": 3, "proof": 3, "format_effort": 3, "relevance": 4, "response": 2}, "T": 0, "top_topics": ["ChatGPT Enterprise plugin integration", "Legalweek 2026 coverage"], "sample_links": ["S7"], "date_checked": "2026-12-06", "score": 6.0}
+        ],
+        "score_total": 12.97},
+      {"name": "iManage Insight+", "segment": "Law firm AI governance and firm-intelligence platforms",
+        "channels": [
+          {"channel": "Owned (blog)", "window": "90d", "V": 3, "V_note": "proxy", "Q": 4, "Q_sub": {"depth": 4, "proof": 4, "format_effort": 4, "relevance": 5, "response": 3}, "T": 0, "top_topics": ["Knowledge Work Benchmark Report 2026", "governance/maturity and 'AI Confidence'"], "sample_links": ["S9"], "date_checked": "2026-12-06", "score": 8.0},
+          {"channel": "Earned (press-release pickup across small trade sites)", "window": "12 months", "V": 5, "V_note": "proxy; wide syndication of one announcement", "Q": 2, "Q_sub": {"depth": 2, "proof": 2, "format_effort": 2, "relevance": 4, "response": 1}, "T": 0, "T_note": "timing of the syndication cluster not independently confirmed", "top_topics": ["Insight+ contextual-intelligence enhancement"], "sample_links": ["S8"], "date_checked": "2026-12-06", "score": 5.16}
+        ],
+        "score_total": 13.16},
+      {"name": "Microsoft Copilot (Viva Insights analytics)", "segment": "General enterprise AI adoption-analytics consoles",
+        "channels": [
+          {"channel": "Owned (Microsoft Tech Community / Viva Insights blog)", "window": "90d", "V": 6, "V_note": "proxy; highest sampled cadence of all 8 rivals", "Q": 4, "Q_sub": {"depth": 4, "proof": 4, "format_effort": 4, "relevance": 3, "response": 3}, "T": 1, "T_note": "Agent Dashboard, Analytics Labs, Power BI rollout all Aug-Sep 2026, continuing", "top_topics": ["Agent Dashboard", "Copilot Analytics Labs", "Power BI adoption-report rollout"], "sample_links": ["S14", "S15"], "date_checked": "2026-12-06", "score": 12.24},
+          {"channel": "Earned (tech press)", "window": "12 months", "V": 4, "V_note": "proxy", "Q": 3, "Q_sub": {"depth": 3, "proof": 4, "format_effort": 3, "relevance": 2, "response": 2}, "T": 0, "top_topics": ["30M-paid-seat milestone (Jul 2026)"], "sample_links": ["S14"], "date_checked": "2026-12-06", "score": 6.97}
+        ],
+        "score_total": 19.21,
+        "positioning_note": "Highest owned cadence of all 8, but horizontal (not legal-specific) -- relevance scored lower than legal-native rivals."},
+      {"name": "ChatGPT Enterprise admin console", "segment": "General enterprise AI adoption-analytics consoles",
+        "channels": [
+          {"channel": "Owned (openai.com blog)", "window": "90d", "V": 2, "V_note": "proxy", "Q": 4, "Q_sub": {"depth": 4, "proof": 4, "format_effort": 4, "relevance": 2, "response": 3}, "T": 1, "T_note": "Sep 16 2026 post falls near the edge of the 90-day window", "top_topics": ["Admin Console usage analytics and spend controls"], "sample_links": ["S16"], "date_checked": "2026-12-06", "score": 7.32},
+          {"channel": "Earned (AI-news press-release pickup)", "window": "12 months", "V": 6, "V_note": "proxy; 6+ small sites rewrote the same launch within days", "Q": 2, "Q_sub": {"depth": 2, "proof": 2, "format_effort": 2, "relevance": 2, "response": 1}, "T": 1, "top_topics": ["usage-analytics/spend-controls launch, syndicated"], "sample_links": ["S17"], "date_checked": "2026-12-06", "score": 6.62}
+        ],
+        "score_total": 13.94,
+        "spike_note": "Earned spike tied to the Sep 16 2026 Admin Console analytics announcement; timing is proxy (search-sampled), not confirmed by a direct page fetch with dates."}
+    ],
+    "community_detail": "GitHub/Hugging Face status for all 8 is carried unchanged from 01-competitors.json's `community` field ('none found' for 7; 'active, not adoption-specific' for ChatGPT Enterprise/OpenAI's public GitHub org). Not re-run with `cl-teardown adoption --github` this step: none of the 8 competitors' product lines are developer tools with a plausible public repo/model presence, and the time budget did not allow a confirmatory check across 8 names.",
+    "method_note": "Owned/earned volume (V) for all 16 channel rows above comes from WebSearch result sampling (one query per competitor), not a direct fetch of each blog/newsroom's full post archive. Dates for several items (e.g. ILTACON Sep roundup, iManage's March enhancement, the June Litera release) were taken from search result snippets and are not independently confirmed against the live page; all V/T values are labelled proxy for this reason. Quality (Q) sub-scores are this analyst's reading of the snippet/headline content against activity-score.md's five criteria, not a full read of each full piece."
+  }
+}

@@ -100,7 +100,7 @@ class Questions(unittest.TestCase):
         setup = questions()["setup"]
         metrics = [x for s in setup for x in s if x["topic"] == "metrics"]
         self.assertEqual(len(metrics), 1)
-        self.assertEqual([o["label"] for o in metrics[0]["options"]], ["Use these (recommended)", "Change an earlier answer"])  # V117
+        self.assertEqual([o["label"] for o in metrics[0]["options"]], ["Use these (recommended)", "Let research decide", "Change an earlier answer"])  # V117, V153
         self.assertIn("{suggested}", metrics[0]["options"][0]["description"])
         self.assertFalse([x for s in setup for x in s if x.get("multi")], "no tick screens")
 
@@ -499,7 +499,7 @@ class Examples(unittest.TestCase):
         self.assertEqual(ex["runs/example-claude-design"]["short_name"], "Example · Anthropic Claude Design (lead gen, full)")
         self.assertEqual(ex["runs/example-kuka-linear-units"]["short_name"], "Example · KUKA Robot periphery (awareness, full)")
         self.assertEqual(ex["runs/example-perplexity-search-api"]["short_name"], "Example · Perplexity Search API (lead gen, quick)")
-        self.assertEqual(len({r["n"] for r in ex.values()}), 3)
+        self.assertEqual(len({r["n"] for r in ex.values()}), 4)
         self.assertEqual(lab_map.default_run([{"n": "example"}, {"n": "example-2"}]), "example")
         self.assertEqual(lab_map.default_run([{"n": "example"}, {"n": "example-2"}, {"n": "1"}]), "1")
 

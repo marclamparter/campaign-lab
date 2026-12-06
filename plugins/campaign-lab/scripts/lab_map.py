@@ -134,7 +134,7 @@ def read_metrics(playbook):
     types = []
     for row in re.findall(r"^\|(.+)\|$", sec, re.M):
         cells = [c.strip() for c in row.split("|")]
-        if len(cells) != 4 or cells[0] in ("Campaign type",) or set(cells[0]) <= set("-"):
+        if len(cells) != 4 or cells[0] in ("Campaign type", "Objective") or set(cells[0]) <= set("-"):
             continue
         types.append({"name": cells[0], "goal": cells[1], "suggested": split_list(cells[2]), "more": split_list(cells[3])})
     groups = []
@@ -159,12 +159,14 @@ def read_effort(effort):
 def read_runs(root):
     """Schema-2 runs: the shipped examples first (state.json "example": true; n "example", then "example-2" …),
     then the user's own runs, numbered from 1 by their place among the user's runs (oldest first)."""
-    examples, out, i = [], [], 0
-    for path in sorted(glob.glob(os.path.join(root, "runs", "*", "state.json"))):
+    examples, out, i, found = [], [], 0, []
+    for path in glob.glob(os.path.join(root, "runs", "*", "state.json")):
         try:
-            st = json.load(open(path, encoding="utf-8"))
+            found.append((path, json.load(open(path, encoding="utf-8"))))
         except ValueError:
             continue
+    # an example's "example_order" keeps the older examples' numbers when a newer one sorts before them by name
+    for path, st in sorted(found, key=lambda x: (x[1].get("example_order", 0) if x[1].get("example") else 0, x[0])):
         if str(os.path.basename(os.path.dirname(path))).endswith("-watch"):
             continue
         if not st.get("example"):

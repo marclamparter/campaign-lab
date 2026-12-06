@@ -49,7 +49,8 @@ def new_run(root, name):
     shutil.copytree(os.path.join(root, "runs", "example-perplexity-search-api"), run)
     st = load(run, "state.json")
     st.pop("example", None)
-    st.update(run="runs/" + name, name=name, started="2026-12-04", updated="2026-12-04", plugin_version=VERSION,
+    # dev.10: the inputs are the Perplexity example's, typed before V142 (unknown inputs); this test is about V78-V83
+    st.update(run="runs/" + name, name=name, started="2026-12-04", updated="2026-12-04", plugin_version="1.2.0-dev.10",
               effort="quick")
     st["dashboard"] = {"url": None, "published": None, "manifest_hash": None}
     st["setup"]["budget"] = {"total": 20000, "max_cost": {"per": "mql", "value": TIGHT}, "must_use": []}

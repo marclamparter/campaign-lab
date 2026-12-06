@@ -45,7 +45,7 @@ This range is the **ceiling** in playbook §6. A channel whose expected cost per
 
 ## 2b. Awareness and traffic targets (awareness and traffic runs only)
 
-The campaign type drives which targets a run uses: awareness and traffic runs use these rows and never §1, §2 or §7, and no MQL gate. The max cost row is the **ceiling** in playbook §6 for these runs.
+The objective drives which targets a run uses: awareness and traffic runs use these rows and never §1, §2 or §7, and no MQL gate. The max cost row is the **ceiling** in playbook §6 for these runs.
 
 | Target | Value | Status | Source |
 |---|---|---|---|

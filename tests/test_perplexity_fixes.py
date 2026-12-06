@@ -44,14 +44,14 @@ def row(name):
 class Dashboard(unittest.TestCase):
     def test_V22_every_example_label_follows_the_pattern(self):
         ex = [r for r in lab_map.read_runs(PROJECT) if str(r["n"]).startswith("example")]
-        self.assertEqual(len(ex), 3)
+        self.assertEqual(len(ex), 4)
         for r in ex:
             st = json.load(open(os.path.join(PROJECT, r["folder"], "state.json"), encoding="utf-8"))
             kind = st["setup"]["campaign_type"].replace("_", " ")
             self.assertRegex(r["short_name"], r"^Example · \S.* \(%s, (quick|full)\)$" % re.escape(kind), r)
             self.assertEqual(lab_map.run_label(PROJECT, st, r["n"]), r["short_name"])
         self.assertIn("Example · Perplexity Search API (lead gen, quick)", [r["short_name"] for r in ex])
-        self.assertIn('"<prefix> · <Company> <Product> (<campaign type>, quick|full)"', read(PLUGIN, "reference", "rules.md"))
+        self.assertIn('"<prefix> · <Company> <Product> (<objective>, quick|full)"', read(PLUGIN, "reference", "rules.md"))
 
     def test_V24_definitions_with_the_key_metric_never_custom(self):
         f = row("front")[0]
@@ -249,7 +249,7 @@ class Agents(unittest.TestCase):
         import glob
         import simulate
         inputs = sorted(glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "raw", "08-sim-input*.json")))
-        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 3)
+        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 4)
         for p in inputs:
             out = simulate.run(p, runs=1000, seed=42)
             self.assertTrue(out["options"], p)

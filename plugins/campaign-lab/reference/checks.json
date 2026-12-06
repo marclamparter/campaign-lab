@@ -112,7 +112,7 @@
   {
    "id": "checkpoint-words",
    "level": "soft",
-   "match": "say the campaign type's name",
+   "match": "say the objective's name",
    "plain": "A checkpoint line used an internal word. Reworded; nothing to answer."
   },
   {
@@ -270,6 +270,30 @@
    "level": "soft",
    "match": "over its time budget",
    "plain": "A step took longer than planned. Nothing to answer."
+  },
+  {
+   "id": "channel-kinds",
+   "level": "hard",
+   "match": "scores no .* channel: score every kind",
+   "plain": "A kind of channel was not scored for the audience. It is scored in the same pass, before going on."
+  },
+  {
+   "id": "unknown-input",
+   "level": "hard",
+   "match": "has no source \\(|is unknown, so its range must be wide|has an unknown input",
+   "plain": "A forecast number had no source. It is marked unknown, given a wide range, and its channel runs as a probe."
+  },
+  {
+   "id": "moved-why",
+   "level": "hard",
+   "match": "moved from checkpoint 2: add data.changed_why",
+   "plain": "The plan's numbers moved since checkpoint 2. The media plan says why in one line before checkpoint 3."
+  },
+  {
+   "id": "strategy-no-learnings",
+   "level": "soft",
+   "match": "cites neither learnings.md nor the playbook",
+   "plain": "The strategy doesn't say which earlier lessons it used. Nothing to answer; check it repeats no failed test."
   }
  ]
 }

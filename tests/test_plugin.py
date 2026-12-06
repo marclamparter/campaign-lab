@@ -50,16 +50,17 @@ class Package(unittest.TestCase):
         self.assertEqual(p["license"], "MIT")
         self.assertEqual(m["plugins"][0]["source"], "./plugins/campaign-lab")
         hooks = json.load(open(os.path.join(PLUGIN, "hooks", "hooks.json")))["hooks"]
-        self.assertEqual(set(hooks), {"PreToolUse", "PostToolUse", "UserPromptSubmit", "Stop", "SubagentStop"})  # V93: timing hooks; S6
+        self.assertEqual(set(hooks), {"PreToolUse", "PostToolUse", "UserPromptSubmit", "Stop", "SubagentStart", "SubagentStop"})  # V93: timing hooks; S6; V147
         for f in glob.glob(os.path.join(PLUGIN, "agents", "*.md")):
             self.assertNotIn("\nhooks:", open(f).read().split("\n---", 1)[0], f)  # ignored in plugin agents
 
     def test_no_company_data_in_repo(self):
         self.assertFalse(os.path.exists(os.path.join(REPO, "companies")))
         self.assertFalse(os.path.exists(os.path.join(REPO, "runs")))
-        self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "example", "companies"))), ["anthropic", "kuka", "perplexity"])
+        self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "example", "companies"))), ["anthropic", "harvey", "kuka", "perplexity"])
         self.assertEqual(sorted(os.listdir(os.path.join(PLUGIN, "example", "runs"))),
-                         ["example-claude-design", "example-kuka-linear-units", "example-perplexity-search-api"])  # fix C, V22: three examples
+                         ["example-claude-design", "example-harvey-command-center", "example-kuka-linear-units",
+                          "example-perplexity-search-api"])  # fix C, V22: four examples (1.2.0)
 
 
 def hook(call):

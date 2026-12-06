@@ -12,7 +12,7 @@ import check_step  # noqa: E402
 import timing  # noqa: E402
 
 NEW, OLD = "1.2.0-dev.7", "1.2.0-dev.6"
-TOPICS = ["run size", "company", "product", "region", "campaign type", "mode", "duration", "launch", "lead", "metrics",
+TOPICS = ["run size", "company", "product", "region", "campaign type", "campaign focus", "mode", "duration", "launch", "lead", "metrics",
           "currency", "budget", "max cost", "channels", "connections"]
 
 
@@ -62,7 +62,7 @@ class SetupScreens(unittest.TestCase):
         self.assertEqual([q["topic"] for s in setup for q in s if q["topic"] == "connections"], ["connections"])
         self.assertTrue(conn["options"][0]["label"].endswith("(recommended)"))  # the current choice first
         skill = read("skills", "run", "SKILL.md")
-        self.assertIn('"Setup <n>/<total>:"', skill)
+        self.assertIn('"Setup <n>:"', skill)  # V153: no total
         self.assertNotIn("Setup <n>/5", skill)
         self.assertNotRegex(read("reference", "rules.md"), r"connections once|asked once at Setup")
 
@@ -104,10 +104,10 @@ class Budgets(unittest.TestCase):
         self.assertLessEqual(f["06-strategy"] + f["06a-challenge"], 12)  # V140: strategist 9 (was 8 in all)
         self.assertLessEqual(f["04-market-channels"], 12)  # S8: the channels brief beside the market brief
         effort = read("reference", "effort-levels.md")
-        self.assertRegex(effort, r"(?m)^\| Full run \| target 40 minutes, limit 60 .*estimated")
+        self.assertRegex(effort, r"(?m)^\| Full run \| target 60 minutes .*measured 70.6")
         self.assertRegex(effort, r"(?m)^\| Quick run \| target 20 minutes, limit 30 .*estimated")
         self.assertIn("~20 min, estimated", questions()["setup"][0][0]["title"])
-        self.assertIn("~40 min, estimated", questions()["setup"][0][0]["title"])
+        self.assertIn("Full run (~70 min)", questions()["setup"][0][0]["title"])
 
 
 class Agents(unittest.TestCase):

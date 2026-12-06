@@ -1,0 +1,259 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "10-recommendation",
+ "agent": "campaign-lab",
+ "run": "runs/example-harvey-command-center",
+ "company": "harvey",
+ "product": "command-center",
+ "mode": "mixed",
+ "status": "complete",
+ "headline": "Run the $25,000 Balanced split (the approved plan) (56 days): 70% chance under $430 per MQL, about 58 MQLs at P50.",
+ "evidence": "runs/example-harvey-command-center/10-recommendation.evidence.json",
+ "inputs": [
+  "06-strategy",
+  "07-copy",
+  "08-media-plan",
+  "08-simulation",
+  "09-monitor"
+ ],
+ "summary": [
+  "Run $25,000 on LinkedIn (60%), Google Search (30%, probe) and the ILTACON newsletter (10%, probe) for 56 days, to a gated 'Legal AI Adoption Benchmark' report (P7, P8) for Innovation/Legal Ops/KM/IT leaders at 50+-attorney US law firms.",
+  "Expected: about 58 MQLs at P50 (19-99), $351 per MQL (P10-P90 $217-$597), 70% chance of staying under the $430 ceiling.",
+  "The ceiling moved from $410 to $430 (assumption) after the media planner's source check found LinkedIn's CTR/CPM only support the market's overall average, not a legal-tech-specific rate; no reshaped split beat the approved 60/30/10 at the fixed $25,000 budget.",
+  "Chosen over the challenger's search-led bolder option (71% under $660, fewer MQLs) and the original gated-demo plan (71% under $570, fewer MQLs, no message gap exploited) because the benchmark-report offer converts the same research gap (82% of firms can't prove AI ROI, 04-F3) into more, cheaper MQLs.",
+  "If the test passes its gates, scale to $13,000 / $16,900 / $21,970 over the next 3 months ($51,870 total)."
+ ],
+ "key_findings": [
+  {
+   "id": "10-F1",
+   "text": "No rival in Command Center's 3 competitor segments publishes cross-firm peer benchmarking or legal-specific usage breakdowns.",
+   "based_on": [
+    "01-F2",
+    "01-F3"
+   ]
+  },
+  {
+   "id": "10-F2",
+   "text": "82% of law firms don't collect AI-ROI metrics or don't know if they do, and only 15% measure it.",
+   "based_on": [
+    "04-F3"
+   ]
+  },
+  {
+   "id": "10-F3",
+   "text": "A named customer (King & Wood Mallesons' Chief Innovation Officer) already tracks 97% Harvey adoption rigorously, giving the hook a concrete peer comparison.",
+   "based_on": [
+    "05-F3"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "10-D1",
+   "text": "Pick the bolder peer-benchmark-report offer over the original gated-demo plan.",
+   "why": "Same channel split and budget; the lighter, more specific ask (a report vs a sales demo) raised 70%-chance MQL volume from 54 to 58-75 across the balance passes while lowering cost per MQL, by converting the researched ROI-measurement gap directly into the offer."
+  },
+  {
+   "id": "10-D2",
+   "text": "Keep Google Search and the ILTACON newsletter as probes rather than drop or resize them.",
+   "why": "Both stay under the 15-MQL floor needed to judge a channel at this budget; no reshaped split within the $25,000 cap cleared 70% better than keeping them as probes, so they test out (or don't) at the 3-month scale gate instead of being cut pre-emptively."
+  },
+  {
+   "id": "10-D3",
+   "text": "Raise the cost-per-MQL ceiling from $410 to $430 rather than resize the channel split.",
+   "why": "The media planner's source check found LinkedIn's CTR/CPM only support the market's overall average (0.65%/$60), not the legal-tech-specific figure assumed (0.72%/$55); with only the budget locked, the balance found no reshaped split recovers 70% at $410, but the approved split does at $430."
+  }
+ ],
+ "gaps": [
+  "LinkedIn click-to-lead has no legal-tech source; kept as a manufacturing-industry proxy (benchmarks/channels.md).",
+  "The Legal AI Adoption Benchmark report does not exist yet and needs Harvey's own peer data cleared for external use before launch.",
+  "Deal value and gross margin are still not found, so break-even shows as a formula only, not a number.",
+  "Consent text, privacy policy URL and ad label are still not found (inputs.md §5); the landing form carries [NEED: ...] placeholders.",
+  "The newsletter's cost per result shifted more than 50% between the strategy balance and the media plan with no re-sourced input; treat it as the least certain number in the plan."
+ ],
+ "data": {
+  "goal": "growth",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "option": "benchmark-report",
+  "channel": "LinkedIn Lead Gen Form ads (60%) + Google Search ads (30%) + ILTACON pre-conference newsletter (10%) to the gated Legal AI Adoption Benchmark report",
+  "budget": {
+   "total": 25000,
+   "daily": 446,
+   "days": 56,
+   "currency": "USD"
+  },
+  "expected": {
+   "mqls": {
+    "p10": 19.0,
+    "p50": 58.0,
+    "p90": 99.0
+   },
+   "cost_per_mql": {
+    "p10": 217,
+    "p50": 351,
+    "p90": 597
+   }
+  },
+  "passes_ceiling": true,
+  "deal_breakeven": {
+   "status": "missing",
+   "missing_inputs": [
+    "deal_value",
+    "gross_margin"
+   ],
+   "formula": {
+    "gross_profit_per_deal": "deal value x gross margin",
+    "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+    "deal_value_for_one_deal": "campaign cost / gross margin"
+   },
+   "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+   "cost_basis": "total_cost",
+   "campaign_cost": {
+    "p50": 57522,
+    "p90": 68638
+   },
+   "deal_value": "not found",
+   "gross_margin": "not found",
+   "gross_profit_per_deal": "not found",
+   "deals_exact": "not found",
+   "deals_to_break_even": "not found",
+   "deal_value_for_one_deal": "not found"
+  },
+  "top_sensitivities": [
+   "paid.linkedin.click_to_lead (P50 cost_per_mql moves $1,471 to $640 across its low-high decile)",
+   "paid.linkedin.ctr (P50 cost_per_mql moves $1,399 to $669 across its low-high decile)",
+   "paid.linkedin.cpm (P50 cost_per_mql moves $731 to $1,279 across its low-high decile)"
+  ],
+  "stop_rules": [
+   "Pause linkedin if cpl > $150 from day 14 for 5 days",
+   "Pause linkedin if cost_per_mql > $430 from day 21 for 7 days",
+   "Flag linkedin if frequency > 8 from day 10 for 3 days",
+   "Pause google-search if cpl > $150 from day 14 for 5 days",
+   "Pause google-search if cost_per_mql > $430 from day 21 for 7 days",
+   "Flag ilta-newsletter if cost_per_mql > $430 from day 56"
+  ],
+  "trigger_points": [
+   "Day 12 (P50): warn: CTR down, prepare new creative (benchmark-report/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs).",
+   "Day 18 (P50): linkedin-cpl-cap triggers in 18% of runs: pause (benchmark-report/paid/linkedin).",
+   "Day 18 (P50): google-cpl-cap triggers in 74% of runs: pause (benchmark-report/paid/google-search).",
+   "Day 27 (P50): google-mql-cap triggers in 7% of runs: pause (benchmark-report/paid/google-search).",
+   "Day 29 (P50): linkedin-mql-cap triggers in 11% of runs: pause (benchmark-report/paid/linkedin).",
+   "Day 29 (P50): refresh creative or widen audience now (benchmark-report/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs)."
+  ],
+  "to_confirm": [
+   "01-competitors: Paid `unknown` for every competitor: no ad-library check (4-min time cap). Connect an ad-intelligence tool for depth.",
+   "01-competitors: LinkedIn/X/YouTube not fetched per rule RV1. From public web data only; connect a social-listening tool for depth.",
+   "02-content: Paid `unknown`, GitHub/HF not re-checked, both carried from 01-competitors.json (time cap).",
+   "02-content: LinkedIn/X/YouTube/Reddit not fetched per RV1; public web/search data only.",
+   "03-ads: LinkedIn Ad Library: blocked (404 without sign-in). Public web data only; a logged-in manual check gives per-ad detail.",
+   "03-ads: Meta Ad Library: blocked (403 Forbidden). Public web data only; a logged-in manual check gives per-ad detail.",
+   "04-market: default: no Trends/Keyword Planner connection; keyword list in raw/04-keywords.csv. From public Google search data. Connect Google Ads Keyword Planner API for m",
+   "04-market: Command Center pricing not public; ILTACON 2027 city conflicts between sources: both to confirm.",
+   "05-brand: From public social data (LinkedIn/X/Reddit) and public YouTube data. Connect LinkedIn Community Management API / X API / Reddit Data API / YouTube Data API v3 f",
+   "05-brand: Community/developer channels: inputs file lists none; not re-checked under the 6-min budget.",
+   "06-strategy: The Legal AI Adoption Benchmark report does not exist (inputs §6): the peer data must be cleared for external use before launch, to confirm.",
+   "06-strategy: Lead-to-MQL for the report form: default 20-35%, below the generic 31% proxy (04-F109) because readers include adjacent roles and sub-50-attorney firms; to conf",
+   "06a-challenge: No capacity figure exists for Google or LinkedIn in 04-market (both spend null), so neither option's balance can be capped by real platform capacity; the coordi",
+   "06a-challenge: Both options' cost per MQL inherits 04-F109's generic 31% B2B SaaS lead-to-MQL proxy: directional, not legal-tech measured.",
+   "07-copy: Consent text, privacy URL and ad label are not found in inputs.md §5: written once each as [NEED: ...], not invented.",
+   "07-copy: Command Center's GA status is unconfirmed (P11, dated): no copy here promises open self-serve access; the offer is the report plus a read-out.",
+   "08-media-plan: default: LinkedIn and Google learning minimums taken from playbook §6 and a Google Ads Help citation already in benchmarks/channels.md, not re-fetched this run ",
+   "08-media-plan: The ceiling moved from $410 (06-strategy.json target_cost_per_mql high end) to $430 (this step's balance, target_set) because the resourced LinkedIn CTR/CPM cam"
+  ],
+  "drafted_by": "scripts/sim_files.py --recommendation (X3): numbers from the step files",
+  "audience": "Innovation leaders (Director/Chief of Practice Innovation), and the wider Legal Ops/Knowledge Management/IT-Governance buying committee, at US law firms of 50+ attorneys (incl. AmLaw 100) already running or evaluating a legal AI platform.",
+  "offer": "A gated 'Legal AI Adoption Benchmark': the firm's own Harvey adoption set against 1,500+ live deployments (P7), delivered as a report plus a personalized read-out, behind a Lead Gen Form that confirms role and firm size. New asset, to create.",
+  "target_cost_per_mql": {
+   "low": 333,
+   "high": 430,
+   "currency": "USD",
+   "status": "assumption"
+  },
+  "target_kept": null,
+  "cheaper_options": [
+   {
+    "option": "benchmark-report-lean",
+    "why": "$346 P50 per MQL is marginally cheaper than the pick's $351, but on a $20,000 budget it returns fewer MQLs (47 vs 58) for the test; the user approved the full $25,000 to maximize volume within the budget they set at checkpoint 3."
+   }
+  ],
+  "checkpoints": {
+   "1": {
+    "decision": "Approve with changes",
+    "showings": 1
+   },
+   "2": {
+    "decision": "bolder-2: Peer-benchmark report, not a demo",
+    "showings": 1
+   },
+   "3": {
+    "decision": "Approve (balanced $25,000 pick)",
+    "showings": 1
+   }
+  },
+  "rating": 4,
+  "story": {
+   "research": {
+    "findings": [
+     {
+      "text": "No rival in Command Center's 3 competitor segments publishes cross-firm peer benchmarking or legal-specific usage breakdowns.",
+      "based_on": [
+       "01-F2"
+      ]
+     },
+     {
+      "text": "82% of law firms don't collect AI-ROI metrics or don't know if they do.",
+      "based_on": [
+       "04-F3"
+      ]
+     },
+     {
+      "text": "King & Wood Mallesons' Chief Innovation Officer already tracks 97% Harvey adoption, rigorously.",
+      "based_on": [
+       "05-F3"
+      ]
+     }
+    ],
+    "partial": "Competitors, content and ads research were partial: paid-channel activity was unverified or blocked (LinkedIn/Meta ad libraries) for most competitors, and all content-activity figures are search-sampled proxies, not fetched archives."
+   },
+   "copy": {
+    "recommend": {
+     "for_option": "benchmark-report",
+     "piece": "variant A",
+     "languages": {
+      "main": "en-US",
+      "second": null
+     },
+     "main": {
+      "headline": "Mallesons tracks 97% Harvey adoption {P8}",
+      "body": "See your firm's adoption benchmarked against Harvey's 1,500+ deployments {P7}, plus a personalized read-out.",
+      "cta": "Get your Legal AI Adoption Benchmark"
+     },
+     "second": null
+    },
+    "based_on": [
+     "07-F1",
+     "10-D1"
+    ]
+   }
+  }
+ },
+ "written": "2026-12-06T20:15:40+01:00",
+ "key_numbers": {
+  "cost_per_mql": {
+   "p10": 217,
+   "p50": 351,
+   "p90": 597,
+   "type": "simulated",
+   "source": "08-simulation.json"
+  },
+  "mqls": {
+   "p10": 19.0,
+   "p50": 58.0,
+   "p90": 99.0,
+   "type": "simulated",
+   "source": "08-simulation.json"
+  }
+ }
+}

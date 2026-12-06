@@ -229,8 +229,16 @@ def main(argv=None):
     ap.add_argument("--budget", help="checkpoint 3: the budget option picked (writes budget_choice)")
     a = ap.parse_args(argv)
     st = load(a.run, "state.json")
-    st["plugin_version"] = plugin_version()
+    if not st.get("version_stamped"):  # V149: the run keeps the version it was made on; a resume on a newer one is noted
+        st["plugin_version"], st["version_stamped"] = plugin_version(), True
+    elif st.get("plugin_version") != plugin_version():
+        st["resumed_on"] = plugin_version()
     if a.what == "setup":
+        import check_step  # V152: a Setup question not yet asked stops here, before research, not at checkpoint 1
+        missing = check_step.setup_problems(st)
+        if missing:
+            print("\n".join(missing))
+            return 1
         done = write_setup(a.run, st)
         print("inputs.md: " + (", ".join(done) if done else "nothing to change"))
     elif a.what == "step":

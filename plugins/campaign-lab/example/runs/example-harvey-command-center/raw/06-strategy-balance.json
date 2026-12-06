@@ -1,0 +1,164 @@
+{
+ "metric": "cost_per_mql",
+ "bar": 0.7,
+ "target": 1129.0,
+ "locks": {
+  "budget": "fixed",
+  "target": false,
+  "days": false
+ },
+ "must_use": [],
+ "start": {
+  "budget": 25000,
+  "days": 56,
+  "parts": [
+   {
+    "part": "linkedin",
+    "channel": "linkedin",
+    "share": 0.6,
+    "budget": 15000,
+    "results_p50": 42.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "google-search",
+    "channel": "google",
+    "share": 0.3,
+    "budget": 7500,
+    "results_p50": 8.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "ilta-newsletter",
+    "channel": "newsletter",
+    "share": 0.1,
+    "budget": 2500,
+    "results_p50": 2.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": 2500,
+    "capacity_source": "04-F111 / S23: ILTACON newsletter $2,500 for 4 pre-conference sends"
+   }
+  ],
+  "chance": 0.979,
+  "target_at_70": 568,
+  "p50": 463,
+  "volume": 54.0,
+  "volume_metric": "mql"
+ },
+ "plans_tried": 4,
+ "runs": 5000,
+ "seed": 42,
+ "pick": {
+  "budget": 25000,
+  "days": 56,
+  "parts": [
+   {
+    "part": "linkedin",
+    "channel": "linkedin",
+    "share": 0.6,
+    "budget": 15000,
+    "results_p50": 42.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "google-search",
+    "channel": "google",
+    "share": 0.3,
+    "budget": 7500,
+    "results_p50": 8.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "ilta-newsletter",
+    "channel": "newsletter",
+    "share": 0.1,
+    "budget": 2500,
+    "results_p50": 2.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": 2500,
+    "capacity_source": "04-F111 / S23: ILTACON newsletter $2,500 for 4 pre-conference sends"
+   }
+  ],
+  "chance": 0.7112,
+  "target_at_70": 568,
+  "p50": 463,
+  "volume": 54.0,
+  "volume_metric": "mql"
+ },
+ "target_set": 570.0,
+ "reaches": true,
+ "changes": [
+  {
+   "lever": "target",
+   "from": 1129.0,
+   "to": 570.0,
+   "chance_before": 0.979
+  }
+ ],
+ "blocked": null,
+ "alternatives": [],
+ "choices": [
+  {
+   "id": "approve",
+   "recommended": true,
+   "chance": 0.7112
+  }
+ ],
+ "floor": 15,
+ "flags": [
+  "google: 30% ($7,500) buys about 8 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe.",
+  "newsletter: 10% ($2,500) buys about 2 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe."
+ ],
+ "funnels": [
+  {
+   "id": "gated-demo",
+   "label": "Gated Command Center demo request (LinkedIn Lead Gen Form + Google Search + ILTACON newsletter) with governance-content organic",
+   "target": 570.0,
+   "chance": 0.7112,
+   "volume": 54.0,
+   "volume_metric": "mql",
+   "cost_per_result_p50": 463,
+   "budget": 25000,
+   "days": 56,
+   "reaches": true
+  },
+  {
+   "id": "open-page-then-request",
+   "label": "Ungated peer-benchmark page, then demo request",
+   "target": 570.0,
+   "chance": 0.104,
+   "volume": 26.0,
+   "volume_metric": "mql",
+   "cost_per_result_p50": 962,
+   "budget": 25000,
+   "days": 56,
+   "reaches": false
+  },
+  {
+   "id": "self-serve-early-access",
+   "label": "Self-serve Command Center early-access sign-up",
+   "target": 570.0,
+   "chance": 0.6524,
+   "volume": 51.0,
+   "volume_metric": "mql",
+   "cost_per_result_p50": 490,
+   "budget": 25000,
+   "days": 56,
+   "reaches": false
+  }
+ ]
+}

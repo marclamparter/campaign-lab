@@ -1,0 +1,84 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "08-simulation",
+ "run": "runs/example-harvey-command-center",
+ "written": "2026-12-06T20:15:40+01:00",
+ "findings": [
+  {
+   "id": "08s-F1",
+   "text": "Balanced split (the approved plan) (paid part, 56 days): $351 per MQL at P50 ($217–$597, P10–P90); about 58 MQLs at P50.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "cost_per_mql",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Options compared"
+  },
+  {
+   "id": "08s-F2",
+   "text": "70% chance to stay under $430; the 70% level is $430.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "prob_under_ceiling",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Ceiling check"
+  },
+  {
+   "id": "08s-F3",
+   "text": "paid.linkedin.click_to_lead moves the P50 by -831 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  },
+  {
+   "id": "08s-F4",
+   "text": "paid.linkedin.ctr moves the P50 by -730 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  },
+  {
+   "id": "08s-F5",
+   "text": "paid.linkedin.cpm moves the P50 by 548 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  }
+ ],
+ "decisions": []
+}

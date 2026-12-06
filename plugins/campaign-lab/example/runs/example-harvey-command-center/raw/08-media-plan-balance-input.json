@@ -1,0 +1,139 @@
+{
+ "goal": "growth",
+ "mode": "mixed",
+ "currency": "USD",
+ "ceiling": {"cost_per_mql": 410},
+ "hourly_rate": {"low": 75, "high": 115, "source": "assumption: companies/harvey/inputs.md §8 hourly rate MISSING; US fully-loaded B2B marketing hour"},
+ "capacity_hours_per_week": 8,
+ "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+ "assumptions": {
+  "returning_share": {"low": 0.15, "high": 0.3, "source": "assumption: no GA4 connection this run"}
+ },
+ "options": [
+  {
+   "id": "benchmark-report",
+   "kind": "mixed",
+   "label": "Balanced split, resourced LinkedIn CTR/CPM",
+   "paid": {
+    "kind": "paid",
+    "label": "Paid mix, gated benchmark report",
+    "mix": [
+     {
+      "id": "linkedin",
+      "channel": "linkedin",
+      "buying": "cpm",
+      "budget": 15000,
+      "days": 56,
+      "audience_size": 40000,
+      "assumptions": {
+       "cpm": {"low": 48, "high": 78, "source": "resourced: S19 page states only an overall average CPM $60, not a legal-tech-specific $55; widened +-30% around $60 (assumption)", "us_based": true},
+       "ctr": {"low": 0.0045, "high": 0.0085, "source": "resourced: S19 page states only an overall average CTR 0.65%, not a legal-tech-specific 0.72%; widened (assumption)", "us_based": true},
+       "click_to_lead": {"low": 0.08, "high": 0.16, "source": "assumption: benchmarks/channels.md Lead Gen Form 10-18% of clicks; a report gate asks less than a demo, so above the plan's 0.05-0.12"},
+       "lead_to_mql": {"low": 0.28, "high": 0.42, "source": "assumption: 04-F109 generic 31% proxy (S29); a report gate self-selects less than a demo ask, so slightly below the plan's 0.30-0.45"}
+      },
+      "saturation": {"daily_spend": 300, "elasticity": 0.6, "source": "assumption: narrow US Innovation/Legal-Ops audience, no platform data"},
+      "fatigue": {"basis": "days", "half_life": 21, "floor": 0.5, "source": "assumption: paid social, no legal-tech fatigue data"},
+      "ab": {"variable": "hook", "metric": "ctr", "split": 0.5, "mde": 0.2, "confidence": 0.95,
+             "lift_b": {"low": 0.9, "high": 1.3, "source": "assumption: A = 97% adoption hook (P8), B = the plan's AI-bill hook"}},
+      "stop_rules": [
+       {"id": "linkedin-cpl-cap", "metric": "cpl", "op": ">", "threshold": 144, "after_day": 14, "for_days": 5, "action": "pause", "source": "playbook §6.3: implied max cost per lead = ceiling $410 x lead_to_mql midpoint 0.35"},
+       {"id": "linkedin-mql-cap", "metric": "cost_per_mql", "op": ">", "threshold": 410, "after_day": 21, "for_days": 7, "action": "pause", "source": "ceiling: 06-strategy.json target_cost_per_mql"},
+       {"id": "linkedin-freq-cap", "metric": "frequency", "op": ">", "threshold": 8, "after_day": 10, "for_days": 3, "action": "flag", "source": "assumption: no legal-tech fatigue data; benchmarks/channels.md LinkedIn awareness frequency cap 3-30/7 days as a wide proxy"}
+      ]
+     },
+     {
+      "id": "google-search",
+      "channel": "google",
+      "buying": "cpc",
+      "budget": 7500,
+      "days": 56,
+      "assumptions": {
+       "cpc": {"low": 6, "high": 18.5, "source": "04-F101 / S20: 42 Agency legal-tech Google CPC $6-18.50", "us_based": true},
+       "ctr": {"low": 0.02, "high": 0.05, "source": "04-market S20 area: legal-tech search CTR 2.85% (CUFinder projection, low confidence); widened (assumption)", "us_based": true},
+       "click_to_lead": {"low": 0.03, "high": 0.08, "source": "assumption: high-intent search to a report gate, lighter ask than a demo form (0.02-0.05)"},
+       "lead_to_mql": {"low": 0.28, "high": 0.42, "source": "assumption: as LinkedIn, from 04-F109's 31% proxy (S29)"}
+      },
+      "saturation": {"daily_spend": 150, "elasticity": 0.7, "source": "assumption: 04-D2 search volumes MISSING, no Keyword Planner"},
+      "fatigue": {"basis": "days", "half_life": 90, "floor": 0.85, "source": "assumption: search fatigues slowly"},
+      "stop_rules": [
+       {"id": "google-cpl-cap", "metric": "cpl", "op": ">", "threshold": 144, "after_day": 14, "for_days": 5, "action": "pause", "source": "playbook §6.3: implied max cost per lead = ceiling $410 x lead_to_mql midpoint 0.35"},
+       {"id": "google-mql-cap", "metric": "cost_per_mql", "op": ">", "threshold": 410, "after_day": 21, "for_days": 7, "action": "pause", "source": "ceiling: 06-strategy.json target_cost_per_mql"}
+      ]
+     },
+     {
+      "id": "ilta-newsletter",
+      "channel": "newsletter",
+      "buying": "flat",
+      "budget": 2500,
+      "days": 56,
+      "assumptions": {
+       "price_per_placement": {"low": 2500, "high": 2500, "source": "04-F111 / S23: ILTACON prospectus, $2,500 for 4 pre-conference sends"},
+       "impressions_per_placement": {"low": 4000, "high": 12000, "source": "assumption: ILTA list size and open rate MISSING (S23)"},
+       "ctr": {"low": 0.005, "high": 0.02, "source": "assumption: no ILTA click data published"},
+       "click_to_lead": {"low": 0.05, "high": 0.12, "source": "assumption: trade-newsletter click to a report gate"},
+       "lead_to_mql": {"low": 0.33, "high": 0.5, "source": "assumption: ILTA list is law-firm IT/KM/innovation leaders, tighter than the 31% proxy (S29)"}
+      },
+      "stop_rules": [
+       {"id": "newsletter-mql-cap", "metric": "cost_per_mql", "op": ">", "threshold": 410, "after_day": 56, "for_days": 1, "action": "flag", "source": "ceiling; flagged not paused, a flat one-time placement bought for all 4 sends, kept as a probe (06-F2)"}
+      ]
+     }
+    ],
+    "team": {"hours_per_week": {"low": 2, "high": 4, "source": "assumption: campaign management, inputs.md §8 MISSING"}}
+   },
+   "organic": {
+    "kind": "organic",
+    "label": "Governance-content organic, unchanged from the plan",
+    "channel": "seo+linkedin-organic",
+    "months": 9,
+    "costs": {
+     "tools_per_month": {"low": 150, "high": 400, "source": "assumption: inputs.md §8 MISSING; SEO + scheduling tools"},
+     "production_per_month": {"low": 200, "high": 600, "source": "assumption: inputs.md §8 MISSING; design and editing"}
+    },
+    "other_hours_per_week": {"low": 1, "high": 2, "source": "assumption: replies and engagement"},
+    "accounts": [
+     {"id": "company-page", "type": "company_page", "platform": "linkedin", "posts_per_week": 2,
+      "hours_per_post": {"low": 1, "high": 2, "source": "assumption"},
+      "impressions_per_post": {"low": 244, "high": 659, "source": "benchmarks/channels.md: AuthoredUp company-page median 244-659"},
+      "click_rate": {"low": 0.005, "high": 0.015, "source": "assumption"},
+      "engagement_rate": {"low": 0.02, "high": 0.05, "source": "assumption"}},
+     {"id": "innovation-lead", "type": "personal", "role": "founder", "platform": "linkedin", "posts_per_week": 1,
+      "hours_per_post": {"low": 1, "high": 2, "source": "assumption"},
+      "impressions_per_post": {"low": 520, "high": 1006, "source": "benchmarks/channels.md: AuthoredUp personal median 520-1,006"},
+      "click_rate": {"low": 0.005, "high": 0.015, "source": "assumption"},
+      "engagement_rate": {"low": 0.02, "high": 0.06, "source": "assumption"}}
+    ],
+    "seo": {
+     "articles_per_month": 2,
+     "hours_per_article": {"low": 5, "high": 9, "source": "assumption"},
+     "ramp": {"mid_month": {"low": 6, "high": 9, "source": "assumption: new pages on a new category"}, "steepness": 0.6},
+     "ctr_by_position": {"10": {"low": 0.001, "high": 0.005, "source": "04-market S13: First Page Sage position-10 CTR 0.1-0.5%"}},
+     "keywords": [
+      {"term": "measure legal AI ROI", "intent": "informational", "position_now": null, "position_target": 10,
+       "volume": {"low": 100, "high": 400, "source": "assumption: 04-D2 volume MISSING, no Keyword Planner", "type": "proxy"},
+       "click_to_lead": {"low": 0.01, "high": 0.03, "source": "assumption: informational intent"}}
+     ]
+    },
+    "downside": {
+     "seo_click_loss": {"low": 0.345, "high": 0.58, "source": "04-market S14: Ahrefs AI-Overview click loss 34.5-58%"},
+     "social_reach_loss": {"low": 0.1, "high": 0.3, "source": "assumption: algorithm change"},
+     "source": "04-market data.organic.click_loss"
+    },
+    "assumptions": {
+     "click_to_lead": {"low": 0.015, "high": 0.04, "source": "assumption: organic visitor to a report gate, lighter than a demo request"},
+     "lead_to_mql": {"low": 0.28, "high": 0.42, "source": "assumption from 04-F109 proxy (S29)"}
+    }
+   }
+  }
+ ],
+ "balance": {
+  "option": "benchmark-report",
+  "metric": "cost_per_mql",
+  "locks": {"budget": "fixed", "target": false, "days": false},
+  "capacity": {
+   "ilta-newsletter": {"spend": 2500, "days": 56, "source": "04-F111 / S23: ILTACON newsletter $2,500 for 4 pre-conference sends, the cap on that part"}
+  },
+  "must_use": [],
+  "days": {"min": 42, "max": 84, "source": "04-market calendar: launch 2027-02-25, Legalweek NY 2027-03-01/03; 6-12 weeks to cover pre-event, event and follow-up"},
+  "floor": {"min_conversions": 15}
+ }
+}

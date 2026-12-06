@@ -385,7 +385,7 @@ def lean_problems(run, step, doc, st):
         bare = unsourced(json.load(open(os.path.join(run, "raw", "08-sim-input.json"), encoding="utf-8")))
         if bare:
             p.append("FIX: raw/08-sim-input.json has numbers without a source: %s. Give each its source (a finding, "
-                     "the inputs file, or 'assumption: <why>') (rules.md, V88)." % ", ".join(bare[:8]))
+                     "the inputs file, or 'unknown: <what is missing>' with a wide range, V142) (rules.md, V88)." % ", ".join(bare[:8]))
     if step in ("02-content", "03-ads") and not d.get("plan_implications"):
         p.append("FIX: %s.json needs data.plan_implications: 1-3 lines, what the findings change in the plan, each with "
                  "based_on (rules.md, V91)." % step)
@@ -547,7 +547,7 @@ def checkpoint_problems(run):
             for line in s.get("summary") or []:
                 m = wording.CHECKPOINT_BAD.search(str(line))
                 if m:
-                    out.append("FIX: checkpoint %s, showing %s says %r in %r: say the campaign type's name (Lead gen), "
+                    out.append("FIX: checkpoint %s, showing %s says %r in %r: say the objective's name (Lead gen), "
                                "'From public <source> data. Connect <tool> for more depth.' or 'Not found: …' (rules.md, V31)."
                                % (n, s.get("n"), m.group(0), line))
     if focus(st):
@@ -601,7 +601,7 @@ PREWRITE_FROM = (1, 2, 0, 7)  # S5: runs from 1.2.0-dev.7 on check a step file b
 # step file, which is written early: S1). Before the write they never deny; the check after the write still runs.
 PREWRITE_SKIP = re.compile(r"key finding .* is not in the evidence file|\.evidence\.json is not valid JSON|"
                            r"needs data\.balance from|must name the script's output|needs 'simulated'|"
-                           r"raw/08-sim-input\.json has numbers")
+                           r"raw/08-sim-input\.json has numbers|has no source \(|is unknown, so|has an unknown input|moved from checkpoint 2")
 SIZE_KB = (8, 16)  # V96: a step JSON of about 6 KB; a flag over 8 KB, a stop over 16 KB
 CHECKS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "checks.json")
 
@@ -651,7 +651,7 @@ def focus_problems(run, step, doc, st, kb=None):
             and os.path.exists(part):
         p.append("FIX: 04-market.json has no data.channels, but the channels brief wrote raw/04-market-channels.json: "
                  "copy its data into 04-market.json and its findings into 04-market.evidence.json, unchanged (rules.md, V125).")
-    elif step == "04-market":
+    elif step == "04-market" and version(st.get("plugin_version")) < WIDE_FROM:  # V141 replaces it
         kinds = {str(c.get("type") or c.get("kind") or "").lower() for c in d.get("channels") or [] if isinstance(c, dict)}
         kinds.discard("")
         if len(kinds) < 6:
@@ -698,7 +698,8 @@ def setup_problems(st):
     arguments settled is recorded with "(from the arguments)"); the lead question only where its goal applies."""
     goal = (st.get("setup") or {}).get("goal")
     want = [x["topic"] for s in json.load(open(QUESTIONS, encoding="utf-8"))["setup"] for x in s
-            if x.get("topic") and not (x.get("only") and x["only"] != goal)]
+            if x.get("topic") and not (x.get("only") and x["only"] != goal)
+            and not (x["topic"] == "campaign focus" and version(st.get("plugin_version")) < WIDE_FROM)]  # V144 from dev.11
     have = {a.get("topic") for a in st.get("setup_answers") or [] if isinstance(a, dict) and str(a.get("answer") or "").strip()}
     miss = [w for i, w in enumerate(want) if w not in have and w not in want[:i]]
     return ["FIX: Setup did not record %s in setup_answers: ask %s word for word from questions.json (a topic the "
@@ -780,6 +781,118 @@ def slim_problems(run, step, doc, st):
                          "lines and a call to action (the landing page: 5 fields) (rules.md, V127)." % piece.get("id"))
     if step == "08-simulation":
         p += paid_result_problems(run, st)
+    return p
+
+
+WIDE_FROM = (1, 2, 0, 11)  # V141-V143: the 1.2.0 release fixes from the Harvey run, runs from 1.2.0-dev.11 on
+KINDS = ("search", "social", "video", "community", "review-site", "podcast", "newsletter", "event")
+KIND_ALIAS = {"communities": "community", "forum": "community", "forums": "community", "reviews": "review-site",
+              "events": "event", "trade-show": "event", "conference": "event", "webinar": "event"}
+WIDE = 3.0  # V142: an unknown range's high is at least 3 times its low (design choice)
+MOVED = 0.10  # V143: a result or cost per result that moves more than 10% from checkpoint 2 needs a why (design choice)
+SOURCE_ID = re.compile(r"\bS\d+\b|\b\d{2}[a-z]?-F\d+\b|https?://|\bP\d+\b|inputs\.md|benchmarks/|connections|observed")  # = plan_draft's
+
+
+def kind(t):
+    t = str(t or "").lower().strip().replace(" ", "-").replace("_", "-")
+    t = KIND_ALIAS.get(t, t)
+    return t[:-1] if t.endswith("s") and t[:-1] in KINDS else t
+
+
+def kinds_problems(d, name):
+    """V141: the channels pass scores every kind of channel for the audience in its one pass (no 'look wider' pass)."""
+    have = {kind(c.get("type") or c.get("kind")) for c in d.get("channels") or [] if isinstance(c, dict)}
+    miss = [k for k in KINDS if k not in have]
+    return ["FIX: %s scores no %s channel: score every kind in this pass (search, social, video, community, "
+            "review-site, podcast, newsletter, event); thin data lowers the confidence, never the fit, and a kind with "
+            "no audience is a row with fit 1 and why (rules.md, V141)." % (name, ", ".join(miss))] if miss else []
+
+
+def unknown_problems(cfg, name):
+    """V142: a forecast input with no source is never a typed default: source 'unknown: <what is missing>', a range at
+    least WIDE times wide, and the paid part that carries it runs as a probe ("probe": true)."""
+    p = []
+
+    def walk(x, path, part):
+        if isinstance(x, dict):
+            part = (path, x) if "budget" in x and ("channel" in x or "part" in x) else part
+            for k, v in x.items():
+                if k == "assumptions" and isinstance(v, dict):
+                    for a, spec in v.items():
+                        if isinstance(spec, dict) and ("low" in spec or "value" in spec):
+                            check(path + ".assumptions." + a, spec, part)
+                else:
+                    walk(v, path + "." + k, part)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, "%s[%d]" % (path, i), part)
+
+    def check(where, spec, part):
+        src = str(spec.get("source") or "")
+        if SOURCE_ID.search(src):
+            return
+        where = where.lstrip(".")
+        if not src.lower().startswith("unknown"):
+            p.append("FIX: %s %s has no source (%r): mark it 'unknown: <what is missing>', never a typed default "
+                     "(rules.md, V142)." % (name, where, src[:50]))
+            return
+        lo, hi = (spec.get("value"), spec.get("value")) if "value" in spec else (spec.get("low"), spec.get("high"))
+        if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo > 0 and hi < WIDE * lo:
+            p.append("FIX: %s %s is unknown, so its range must be wide: high at least %g times low (now %g-%g) "
+                     "(rules.md, V142)." % (name, where, WIDE, lo, hi))
+        if part and not part[1].get("probe"):
+            p.append("FIX: %s %s has an unknown input (%s): set \"probe\": true on it, so it runs as a probe "
+                     "(rules.md, V142)." % (name, part[0].lstrip("."), where.rsplit(".", 1)[-1]))
+
+    walk(cfg, "", None)
+    return p
+
+
+def moved(run, goal=None):
+    """V143: (what, at checkpoint 2, now) for the chosen plan's budget, result and cost per result that moved more than
+    MOVED between the balance picked at checkpoint 2 (raw/08-sim-input.json drafted_from) and the media plan's
+    simulation (raw/08-sim-output.json)."""
+    cfg = _load(run, "raw", "08-sim-input.json")
+    pick = _load(run, cfg["drafted_from"]).get("pick") if cfg.get("drafted_from") else None
+    out = _load(run, "raw", "08-sim-output.json")
+    if not pick or not out.get("options"):
+        return []
+    metric, vol = ("cost_per_mql", "mql") if goal != "awareness" else ("cost_per_new_visitor", "new_visitors")
+    o = next((x for x in out["options"] if not re.search(r"-(lean|stretch)$", str(x.get("id")))), None)
+    paid = ((o or {}).get("parts") or {}).get("paid") if (o or {}).get("kind") == "mixed" else o
+    res = (paid or {}).get("results") or {}
+    c = next((x for x in cfg.get("options") or [] if x.get("id") == (o or {}).get("id")), {})
+    parts = (c.get("paid") or c).get("mix") or [c.get("paid") or c]
+    budget = sum(float(x.get("budget") or 0) for x in parts if isinstance(x, dict))
+    rows = [("budget", pick.get("budget"), budget or None), (vol, pick.get("volume"), (res.get(vol) or {}).get("p50")),
+            (metric, pick.get("p50"), (res.get(metric) or {}).get("p50"))]
+    return [(w, a, b) for w, a, b in rows
+            if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a and abs(b - a) / abs(a) > MOVED]
+
+
+def wide_problems(run, step, doc, st):
+    """V141-V143 for runs from WIDE_FROM on."""
+    d, p = doc.get("data") or {}, []
+    if step == "04-market":
+        p += kinds_problems(d, "04-market.json")
+    if step == "06-strategy":
+        src = str((d.get("balance") or {}).get("source") or "")
+        for cand in (src.replace("-out.json", ".json"), src.replace(".json", "-input.json")):
+            if cand != src and os.path.exists(os.path.join(run, cand)):
+                p += unknown_problems(_load(run, cand), cand)
+                break
+    if step == "06-strategy":
+        ev = os.path.join(run, "06-strategy.evidence.json")
+        text = json.dumps(doc) + (open(ev, encoding="utf-8").read() if os.path.exists(ev) else "")
+        if not re.search(r"(?i)learnings|playbook", text):
+            p.append("FIX: 06-strategy.json cites neither learnings.md nor the playbook: name the entries the plan "
+                     "follows or avoids in decisions (rules.md, V147).")
+    if step == "08-media-plan" and st.get("mode") != "organic":
+        p += unknown_problems(_load(run, "raw", "08-sim-input.json"), "raw/08-sim-input.json")
+        mv = moved(run, (st.get("setup") or {}).get("goal"))
+        if mv and not str(d.get("changed_why") or "").strip():
+            p.append("FIX: 08-media-plan.json: %s moved from checkpoint 2: add data.changed_why, one line on why "
+                     "(rules.md, V143)." % "; ".join("%s %s -> %s" % (w, round(a), round(b)) for w, a, b in mv))
     return p
 
 
@@ -955,6 +1068,8 @@ def check(run, step, need_report=False, text=None):
             problems += slim_problems(run, step, doc, st)
         if version(st["plugin_version"]) >= QUALITY_FROM:
             problems += quality_problems(run, step, doc, st)
+        if version(st["plugin_version"]) >= WIDE_FROM:
+            problems += wide_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:
@@ -986,6 +1101,8 @@ def hook(stdin):
     except ValueError:
         return 0
     path = ((call.get("tool_input") or {}).get("file_path") or (call.get("tool_response") or {}).get("filePath") or "")
+    if path.replace(os.sep, "/").endswith("/raw/04-market-channels.json"):
+        return channels_hook(call, path)
     m = STEP_FILE.search(path.replace(os.sep, "/"))
     if not m:
         return 0
@@ -995,6 +1112,27 @@ def hook(stdin):
     problems += [w for w in warnings if "KB: aim for" in w]  # V104: soft flags never send an agent back, size aside
     if problems:
         sys.stderr.write("check_step.py: %s is not valid yet. Fix it now:\n%s\n" % (m.group(1), "\n".join(problems)))
+        return 2
+    return 0
+
+
+def channels_hook(call, path):
+    """V141: the channels brief's file (full runs) is checked for every kind of channel before and after its write."""
+    if not os.path.isabs(path):
+        path = os.path.join(os.environ.get("CLAUDE_PROJECT_DIR") or call.get("cwd") or os.getcwd(), path)
+    st = _load(os.path.dirname(os.path.dirname(path)), "state.json")
+    if version(st.get("plugin_version")) < WIDE_FROM:
+        return 0
+    pre = call.get("hook_event_name") == "PreToolUse"
+    try:
+        doc = json.loads(would_land(call, path) or "{}") if pre else json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    problems = kinds_problems((doc.get("data") or {}) if isinstance(doc, dict) else {}, "raw/04-market-channels.json")
+    if problems:
+        sys.stderr.write("check_step.py: raw/04-market-channels.json %s:\n%s\n"
+                         % ("was not written. Fix this and write it again" if pre else "is not valid yet. Fix it now",
+                            "\n".join(problems)))
         return 2
     return 0
 

@@ -1,0 +1,212 @@
+{
+ "schema": "campaign-lab/timing@1",
+ "started": "2026-12-06T17:04:50+01:00",
+ "ended": "2026-12-06T19:02:20+01:00",
+ "passes": [
+  {
+   "step": "01-competitors",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:05:49+01:00",
+   "ended": "2026-12-06T17:13:24+01:00",
+   "seconds": 455
+  },
+  {
+   "step": "04-market",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:05:49+01:00",
+   "ended": "2026-12-06T17:21:46+01:00",
+   "seconds": 957
+  },
+  {
+   "step": "04-market-channels",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:05:49+01:00",
+   "ended": "2026-12-06T17:21:46+01:00",
+   "seconds": 957
+  },
+  {
+   "step": "05-brand",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:05:49+01:00",
+   "ended": "2026-12-06T17:13:59+01:00",
+   "seconds": 490
+  },
+  {
+   "step": "02-content",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:13:59+01:00",
+   "ended": "2026-12-06T17:23:16+01:00",
+   "seconds": 557
+  },
+  {
+   "step": "03-ads",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:13:59+01:00",
+   "ended": "2026-12-06T17:20:02+01:00",
+   "seconds": 363
+  },
+  {
+   "step": "inputs-merge",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:23:34+01:00",
+   "ended": "2026-12-06T17:24:14+01:00",
+   "seconds": 40
+  },
+  {
+   "step": "checkpoint-1",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:24:29+01:00",
+   "ended": "2026-12-06T17:25:01+01:00",
+   "seconds": 32
+  },
+  {
+   "step": "04-market-channels",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-06T17:37:49+01:00",
+   "ended": "2026-12-06T17:47:08+01:00",
+   "seconds": 559
+  },
+  {
+   "step": "06-strategy",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:47:22+01:00",
+   "ended": "2026-12-06T17:56:28+01:00",
+   "seconds": 546
+  },
+  {
+   "step": "06a-challenge",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T17:57:01+01:00",
+   "ended": "2026-12-06T18:01:15+01:00",
+   "seconds": 254
+  },
+  {
+   "step": "checkpoint-2",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T18:02:57+01:00",
+   "ended": "2026-12-06T18:03:13+01:00",
+   "seconds": 16
+  },
+  {
+   "step": "06-strategy",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-06T18:34:59+01:00",
+   "ended": "2026-12-06T18:38:49+01:00",
+   "seconds": 230
+  },
+  {
+   "step": "07-copy",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T18:39:33+01:00",
+   "ended": "2026-12-06T18:43:47+01:00",
+   "seconds": 254
+  },
+  {
+   "step": "08-media-plan",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T18:39:34+01:00",
+   "ended": "2026-12-06T18:46:14+01:00",
+   "seconds": 400
+  },
+  {
+   "step": "07-verify",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T18:44:07+01:00",
+   "ended": "2026-12-06T18:46:02+01:00",
+   "seconds": 115
+  },
+  {
+   "step": "07-copy",
+   "why": "retry",
+   "by": "agent",
+   "started": "2026-12-06T18:46:18+01:00",
+   "ended": "2026-12-06T18:47:59+01:00",
+   "seconds": 101
+  },
+  {
+   "step": "checkpoint-3",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T18:51:26+01:00",
+   "ended": "2026-12-06T18:51:56+01:00",
+   "seconds": 30
+  },
+  {
+   "step": "08-simulation",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T18:53:07+01:00",
+   "ended": "2026-12-06T18:53:24+01:00",
+   "seconds": 17
+  },
+  {
+   "step": "10-recommendation",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T18:54:14+01:00",
+   "ended": "2026-12-06T18:56:13+01:00",
+   "seconds": 119
+  }
+ ],
+ "waits": [
+  {
+   "what": "question",
+   "started": "2026-12-06T17:25:22+01:00",
+   "ended": "2026-12-06T17:35:50+01:00",
+   "seconds": 628
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T18:03:35+01:00",
+   "ended": "2026-12-06T18:34:13+01:00",
+   "seconds": 1838
+  },
+  {
+   "what": "chat",
+   "started": "2026-12-06T18:48:47+01:00",
+   "ended": "2026-12-06T18:49:36+01:00",
+   "seconds": 49
+  },
+  {
+   "what": "chat",
+   "started": "2026-12-06T18:49:58+01:00",
+   "ended": "2026-12-06T18:51:05+01:00",
+   "seconds": 67
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T18:52:14+01:00",
+   "ended": "2026-12-06T18:52:43+01:00",
+   "seconds": 29
+  },
+  {
+   "what": "chat",
+   "started": "2026-12-06T18:56:25+01:00",
+   "ended": "2026-12-06T18:59:18+01:00",
+   "seconds": 173
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T18:59:28+01:00",
+   "ended": "2026-12-06T18:59:56+01:00",
+   "seconds": 28
+  }
+ ],
+ "open_wait": null
+}

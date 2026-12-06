@@ -232,7 +232,9 @@ def run_files(run, chosen, runs=None, seed=simulate.DEFAULT_SEED):
         if coded:
             label = mix_label(label, next(c for c in cfg["options"] if c.get("id") == o["id"]), cfg.get("currency", "EUR"))
         row = {"id": o["id"], "label": label,
-               "channel": o.get("channel"), "chosen": o["id"] == chosen, "kind": o.get("kind"),
+               "channel": o.get("channel") or " + ".join(str(p.get("channel") or p.get("id")) for p in paid_parts(
+                   next(c for c in cfg["options"] if c.get("id") == o["id"]))),  # a cl-plan option names no channel itself
+               "chosen": o["id"] == chosen, "kind": o.get("kind"),
                "budget": o.get("budget") or (basis or {}).get("budget"), "days": o.get("days") or (basis or {}).get("days"),
                "can_stop": bool((basis or {}).get("stop_rules")), "results": results_of(o),
                "prob_under_ceiling": cc.get("prob_under_ceiling"), "target_at_70": cc.get("target_at_70"),

@@ -1,0 +1,17 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-copy",
+  "run": "runs/example-harvey-command-center",
+  "fact_tags": [
+    {"tag": "P7", "quote": "built on anonymized data from Harvey's 1,500+ deployments globally", "source": "companies/harvey/brand.md#command-center", "date": "2026-05-20"},
+    {"tag": "P8", "quote": "At Mallesons, we track our 97% Harvey adoption and the sophistication of usage rigorously.", "source": "companies/harvey/brand.md#command-center", "date": "accessed 2026-12-06"},
+    {"tag": "04-F3", "quote": "15% of law firms measure AI ROI; 82% don't collect ROI metrics or don't know.", "source": "runs/example-harvey-command-center/04-market.json#key_findings", "date": "2026-09-24"},
+    {"tag": "02-F1", "quote": "no rival publishes cross-firm peer benchmarking", "source": "runs/example-harvey-command-center/06-strategy.json#summary (from 02-content)", "date": "2026-12-06"}
+  ],
+  "no_new_fetches": true,
+  "notes": [
+    "Every fact used in 07-copy.json traces to a proof point already in companies/harvey/brand.md (P7, P8) or a research finding already in 04-market.json (04-F3) or cited via 06-strategy.json (02-F1). No new public pages were opened this pass, so there are no 07-F findings.",
+    "Google Search headline 'Headline' fields for search-ad are within the 30-character Google RSA limit; LinkedIn 'Headline' fields are within the 70-character recommended limit (ad-creative platform specs).",
+    "ad-a and ad-b hold Body and CTA identical; only Headline (the hook, 06-strategy.ab_test) differs, isolating the test variable."
+  ]
+}

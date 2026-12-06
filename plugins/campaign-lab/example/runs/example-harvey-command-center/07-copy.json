@@ -1,0 +1,127 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "07-copy",
+  "agent": "copywriter",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T14:20:00-05:00",
+  "status": "complete",
+  "headline": "Ad, search, newsletter, landing, form, report and organic copy for the gated Legal AI Adoption Benchmark.",
+  "evidence": "runs/example-harvey-command-center/07-copy.evidence.json",
+  "summary": [
+    "All 11 pieces from 06-strategy.copy_pieces drafted. Test variable is hook: ad-a/ad-b differ only in headline, same body and CTA.",
+    "Variant A: approved peer-stat hook (King & Wood Mallesons, 97%, P8). Variant B: ROI-gap stat (82%, 04-F3), same offer and CTA.",
+    "No second-market language (inputs.md §5). Consent text, privacy URL and ad label all not found there: written once each as [NEED: ...]."
+  ],
+  "key_findings": [],
+  "data": {
+    "language": "en-US",
+    "second_language": null,
+    "test_variable": "hook",
+    "offer": {
+      "title": "Legal AI Adoption Benchmark",
+      "format": "guide",
+      "outline": [
+        "Your firm's Harvey adoption by role and practice group",
+        "Benchmarked against Harvey's 1,500+ deployments {P7}",
+        "Where usage lags peers and where it leads",
+        "Recommended next steps from the personalized read-out"
+      ],
+      "gated": true,
+      "gated_why": "The report is worth a form; the form is the qualification step, so a lighter ask does not loosen who counts as qualified.",
+      "form_fields": ["Work email", "Company", "Role", "Number of attorneys"],
+      "lives_at": "new landing page /legal-ai-adoption-benchmark",
+      "status": "to create"
+    },
+    "needs": ["Not found: [NEED: consent text for forms]", "Not found: [NEED: privacy policy URL]", "Not found: [NEED: ad label]"],
+    "fixes_applied": [
+      {"find": "30-minute read-out", "replace": "personalized read-out", "where": ["ad-a.body", "ad-b.body", "landing.offer", "offer.body", "offer.outline"]},
+      {"find": "King & Wood Mallesons", "replace": "Mallesons", "where": ["ad-a.headline", "newsletter-placement.headline", "landing.headline", "post-company-page.headline", "post-innovation-lead.headline"]}
+    ],
+    "hook_why": {
+      "text": "A named peer's number (King & Wood Mallesons at 97%, P8) turns 'measure your AI' into a comparison this buyer can't answer today, which the CTA offers to answer; the A/B test checks that hook against the ROI-gap stat (82%, 04-F3) on CTR, offer and CTA held constant.",
+      "based_on": ["P8", "04-F3", "02-F1"]
+    },
+    "copy": {
+      "format": "LinkedIn Lead Gen Form ads, Google Search ads, ILTACON newsletter, landing page, report, form and organic posts",
+      "lead": "King & Wood Mallesons tracks 97% Harvey adoption {P8}",
+      "pieces": [
+        {"id": "ad-a", "fields": [
+          {"label": "Headline", "main": "Mallesons tracks 97% Harvey adoption {P8}", "second": null},
+          {"label": "Alternate headline", "main": "What does your firm track?", "second": null},
+          {"label": "Body", "main": "See your firm's adoption benchmarked against Harvey's 1,500+ deployments {P7}, plus a personalized read-out.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "ad-b", "fields": [
+          {"label": "Headline", "main": "82% don't collect ROI metrics or don't know {04-F3}", "second": null},
+          {"label": "Alternate headline", "main": "What does your firm track?", "second": null},
+          {"label": "Body", "main": "See your firm's adoption benchmarked against Harvey's 1,500+ deployments {P7}, plus a personalized read-out.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "search-ad", "fields": [
+          {"label": "Headline", "main": "97% Harvey Adoption {P8}", "second": null},
+          {"label": "Alternate headline", "main": "Benchmark Your AI Rollout", "second": null},
+          {"label": "Body", "main": "See your adoption benchmarked against Harvey's 1,500+ deployments {P7}.", "second": null},
+          {"label": "CTA", "main": "Get Your AI Benchmark", "second": null}
+        ]},
+        {"id": "newsletter-placement", "fields": [
+          {"label": "Headline", "main": "Mallesons tracks 97% Harvey adoption {P8}", "second": null},
+          {"label": "Alternate headline", "main": "What does your firm track?", "second": null},
+          {"label": "Body", "main": "82% of firms don't collect ROI metrics or don't know {04-F3}. Benchmark your adoption against Harvey's 1,500+ deployments {P7}.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "landing", "fields": [
+          {"label": "Headline", "main": "Mallesons tracks 97% Harvey adoption {P8}. What does your firm track?", "second": null},
+          {"label": "Offer", "main": "Get the Legal AI Adoption Benchmark: your firm's adoption set against Harvey's 1,500+ deployments {P7}, plus a personalized read-out.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null},
+          {"label": "Form fields", "main": "Work email\nCompany\nRole\nNumber of attorneys", "second": null},
+          {"label": "Consent", "main": "Not found: [NEED: consent text for forms]", "second": null}
+        ]},
+        {"id": "offer", "fields": [
+          {"label": "Headline", "main": "The Legal AI Adoption Benchmark", "second": null},
+          {"label": "Alternate headline", "main": "See where your firm stands", "second": null},
+          {"label": "Body", "main": "Benchmarked against Harvey's 1,500+ deployments {P7}, with a personalized read-out of where your rollout leads or lags.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "report-benchmark", "fields": [
+          {"label": "Headline", "main": "Your Harvey Adoption, Benchmarked", "second": null},
+          {"label": "Alternate headline", "main": "Built on 1,500+ live deployments", "second": null},
+          {"label": "Body", "main": "See your adoption by role and practice group next to Harvey's 1,500+ deployments {P7}, with where usage lags or leads peers.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "form-qualifier", "fields": [
+          {"label": "Headline", "main": "Get your Legal AI Adoption Benchmark", "second": null},
+          {"label": "Alternate headline", "main": "Two quick questions first", "second": null},
+          {"label": "Body", "main": "We ask your role and firm size so the benchmark compares you against similar firms, built on Harvey's 1,500+ deployments {P7}.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "seo-measure-legal-ai-roi", "group": "seo", "fields": [
+          {"label": "Headline", "main": "Measure Legal AI ROI: The Adoption Benchmark", "second": null},
+          {"label": "Alternate headline", "main": "82% of firms don't collect ROI metrics {04-F3}. Benchmark Harvey adoption against 1,500+ deployments {P7}.", "second": null},
+          {"label": "Body", "main": "Why 82% of firms can't prove AI ROI {04-F3}\nWhat to measure: adoption by role and practice group\nHow Harvey's 1,500+ deployments set the benchmark {P7}\nGet your firm's benchmark", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "post-company-page", "fields": [
+          {"label": "Headline", "main": "Mallesons tracks 97% Harvey adoption {P8}.", "second": null},
+          {"label": "Alternate headline", "main": "What does your firm track?", "second": null},
+          {"label": "Body", "main": "Benchmarked against Harvey's 1,500+ deployments {P7}. Get your firm's Legal AI Adoption Benchmark.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]},
+        {"id": "post-innovation-lead", "fields": [
+          {"label": "Headline", "main": "We track 97% Harvey adoption at Mallesons {P8}.", "second": null},
+          {"label": "Alternate headline", "main": "What does your firm track?", "second": null},
+          {"label": "Body", "main": "82% of firms don't collect ROI metrics or don't know {04-F3}. I'm sharing the benchmark we use.", "second": null},
+          {"label": "CTA", "main": "Get your Legal AI Adoption Benchmark", "second": null}
+        ]}
+      ]
+    }
+  },
+  "gaps": [
+    "Consent text, privacy URL and ad label are not found in inputs.md §5: written once each as [NEED: ...], not invented.",
+    "Command Center's GA status is unconfirmed (P11, dated): no copy here promises open self-serve access; the offer is the report plus a read-out.",
+    "inputs.md §8 (who can post) unknown; post-innovation-lead assumes 06-strategy's organic account list, needs sign-off."
+  ],
+  "sources": []
+}

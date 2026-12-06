@@ -1,0 +1,106 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "08-media-plan",
+  "agent": "media-planner",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T14:30:00-05:00",
+  "status": "complete",
+  "headline": "Final $25,000, 56-day gated-report plan, same 60/30/10 split: ceiling raised to $430 per MQL after re-sourcing LinkedIn.",
+  "evidence": "runs/example-harvey-command-center/08-media-plan.evidence.json",
+  "inputs": ["06-strategy", "04-market"],
+  "summary": [
+    "Checked the top 3 sensitivities (all LinkedIn: click_to_lead, ctr, cpm); the cited S19 page supports only an overall average CTR 0.65% / CPM $60, not the legal-tech-specific 0.72%/$55 the draft used, so both are resourced wider; this alone drops the pick's chance under the original $410 ceiling from 71% to 67%.",
+    "Coordinator correction: only the $25,000 budget is locked, not the split or days. Ran cl-simulate --balance on the resourced inputs (locks budget=fixed, target=false, days=false, must_use=[], floor 15, capacity ilta-newsletter $2,500/56 days): it tried 4 plans and found the existing 60/30/10 split and 56 days already beat every reshaped alternative - the lever that restores 70%+ is the target, which the balance moves from $410 to $430. Split and days are unchanged; data.balance and the ceiling in raw/08-sim-input.json (and its stop-rule thresholds) are updated to $430.",
+    "Added per-channel stop rules (cost-per-lead and cost-per-MQL caps tied to the $430 ceiling, a LinkedIn frequency flag) and learning budgets for LinkedIn and Google; the ILTACON newsletter is a flat 4-send buy with no learning phase. Google (~$603/MQL P50) and the newsletter (~$833/MQL P50) stay under the 15-MQL floor and are kept as labelled probes, not dropped."
+  ],
+  "key_findings": [
+    {"id": "08m-F1", "text": "S19 (42 Agency legal-tech LinkedIn page) states only an overall average LinkedIn CTR 0.65% and CPM $60; it does not report a legal-tech-specific CTR or CPM, so the draft's 0.72%/$55 figures are unsupported and were widened.", "label": "observed"},
+    {"id": "08m-F2", "text": "After resourcing LinkedIn's ctr and cpm, the balanced-split pick's chance of staying under the original $410/MQL ceiling falls from 71% (06-strategy) to 67% at $25,000/56 days.", "label": "simulated"},
+    {"id": "08m-F3", "text": "Google Search and the ILTACON newsletter remain under the 15-MQL floor at their approved 30%/10% shares (about 4 and 2 MQL P50): kept as probes, not resized - the balance's own 4-plan search found no reshaped split (within the $25,000 cap, floor 15, must_use []) beat the existing split.", "label": "simulated"},
+    {"id": "08m-F5", "text": "With budget fixed at $25,000 but target and days unlocked, cl-simulate --balance picked the unchanged 60/30/10 split and 56 days and moved the target from $410 to $430 (target_at_70), reaching 70% (cost per MQL P50 $351, 58 MQL P50).", "label": "simulated"}
+  ],
+  "key_numbers": {
+    "pick_chance_under_ceiling": {"value": 0.70, "unit": "share of runs", "source": "raw/08-media-plan-sim.json", "type": "simulated"},
+    "pick_cost_per_mql_p50": {"value": 351, "unit": "USD", "source": "raw/08-media-plan-sim.json", "type": "simulated"},
+    "pick_mql_p50": {"value": 58, "unit": "MQL", "source": "raw/08-media-plan-sim.json", "type": "simulated"},
+    "ceiling_set": {"value": 430, "unit": "USD per MQL", "source": "raw/08-media-plan-balance.json target_set", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "08m-D1", "decision": "Resource LinkedIn ctr to 0.45-0.85% and cpm to $48-78, replacing the unsupported 0.72%/$55 legal-tech-specific figures.", "why": "S19's page text supports only an overall average (0.65% CTR, $60 CPM); V114 requires a failed check to be re-sourced to what the page actually supports, widened for uncertainty.", "based_on": ["08m-F1"], "alternatives": ["Keep the original figures and flag only (not used: a failed check must be resourced, not just flagged)"]},
+    {"id": "08m-D2", "decision": "Per the coordinator's correction (only budget is locked, fixed $25,000; target and days are not), ran cl-simulate --balance on the resourced inputs with locks {budget: fixed, target: false, days: false}, must_use: [], floor 15, capacity ilta-newsletter $2,500/56 days, target 410. The balance tried 4 plans and picked the unchanged 60/30/10 split and 56 days, moving the target from $410 to $430 (target_at_70) to restore 70%.", "why": "Both Google and the newsletter are already thin (no researched capacity beyond the newsletter's flat $2,500 cap) and under the 15-MQL floor at any plausible share; LinkedIn is the only channel that targets the MQL's role+firm-size requirement. No reshaped split or duration beat the plan's own split within the fixed $25,000 cap; the only lever that cleared 70% was the unlocked target.", "based_on": ["08m-F2", "08m-F3", "08m-F5", "raw/08-media-plan-balance.json"], "alternatives": ["Keep the original $410 ceiling and report 67% as the final result (superseded by the coordinator's correction to re-run the balance)"]},
+    {"id": "08m-D3", "decision": "Stop rules (updated to the balanced $430 ceiling): cost-per-lead cap at $150 (ceiling $430 x lead-to-MQL midpoint 0.35) after day 14 for 5 days, and cost-per-MQL cap at $430 after day 21 for 7 days, pause on both paid channels; LinkedIn also flags over 8x frequency after day 10 for 3 days; the newsletter only flags (one-time 4-send buy) if cost per MQL exceeds $430 by day 56.", "why": "Playbook §6.3's formula for the implied cost-per-lead cap, plus a longer dwell (7 days) on the cost-per-MQL cap so a real trend, not noise, triggers a pause; thresholds follow the ceiling wherever the balance sets it.", "based_on": ["raw/08-media-plan-balance.json target_set", "playbook §6"], "alternatives": []}
+  ],
+  "data": {
+    "channel": "LinkedIn Lead Gen Form ads (60%) + Google Search ads (30%) + ILTACON pre-conference newsletter (10%) to the gated Legal AI Adoption Benchmark report",
+    "learning": [
+      {"channel": "LinkedIn", "min_budget": 50, "days": 30, "source": "playbook §6 floor rules: platform minimum ~$10/day, daily budgets under ~$50 under-deliver, ~50 conversions/month to stabilise; LinkedIn's $268/day plan budget (06-strategy.json channel_mix.why) clears this"},
+      {"channel": "Google", "min_budget": 0, "days": 30, "source": "benchmarks/channels.md Enterprise AI agents row, citing Google Ads Help support.google.com/google-ads/answer/13020501: ~30 conversions in a rolling 30-day window to exit Smart Bidding learning; at ~$603/MQL P50 the 30% share ($7,500) funds only ~4 MQL, short of this, consistent with the probe flag"},
+      {"channel": "ILTACON newsletter", "min_budget": 2500, "days": 0, "source": "06-strategy.json channel_mix.why: flat 4-send buy, no learning phase"}
+    ],
+    "options": [
+      {"id": "benchmark-report-lean", "name": "Lean, 80% of split", "total": 20000, "days": 56, "recommended": false,
+       "why": "80% of the approved split; 70% chance, 47 MQL P50 - a fallback only if the fixed $25,000 cap is cut; at the same $430 ceiling as the pick.",
+       "stop_rules": ["LinkedIn/Google: pause if cost per lead > $150 for 5 days after day 14, or cost per MQL > $430 for 7 days after day 21", "LinkedIn: flag if frequency > 8 after day 10 for 3 days", "Newsletter: flag if cost per MQL > $430 at day 56"]},
+      {"id": "benchmark-report", "name": "Balanced split (the approved plan)", "total": 25000, "days": 56, "recommended": true,
+       "why": "The checkpoint-2 approved $25,000/56-day, LinkedIn 60%/Google 30%/newsletter 10% split, unchanged by the balance: resourcing LinkedIn's top-sensitivity CTR and CPM to what S19 actually supports first dropped the chance to 67% against the original $410 ceiling; with only the budget locked, cl-simulate --balance found no reshaped split clears 70% better than this one, and instead raised the ceiling to $430 (target_at_70), where this split reaches 70%. Google and the newsletter stay under the 15-MQL floor and are kept as probes, unchanged.",
+       "stop_rules": ["LinkedIn/Google: pause if cost per lead > $150 for 5 days after day 14, or cost per MQL > $430 for 7 days after day 21", "LinkedIn: flag if frequency > 8 after day 10 for 3 days", "Newsletter: flag if cost per MQL > $430 at day 56"]},
+      {"id": "benchmark-report-stretch", "name": "Stretch, 125% of split", "total": 30625, "days": 56, "recommended": false,
+       "why": "125% stretch; also reaches 70% at the $430 ceiling (69 MQL P50) but needs $5,625 above the locked $25,000 cap, so it is not available this test.",
+       "stop_rules": ["LinkedIn/Google: pause if cost per lead > $150 for 5 days after day 14, or cost per MQL > $430 for 7 days after day 21", "LinkedIn: flag if frequency > 8 after day 10 for 3 days", "Newsletter: flag if cost per MQL > $430 at day 56"]}
+    ],
+    "input_checks": [
+      {"assumption": "linkedin.ctr", "source": "S19", "url": "https://intel.42agency.com/b2b-benchmarks/legal-tech-linkedin-ads/", "quote": "Average CTR 0.65%", "accessed": "2026-12-06", "result": "fail", "resourced": "0.45-0.85% (widened around the page's actual 0.65% average, not the draft's 0.72% legal-tech-specific figure)"},
+      {"assumption": "linkedin.cpm", "source": "S19", "url": "https://intel.42agency.com/b2b-benchmarks/legal-tech-linkedin-ads/", "quote": "Average CPM $60", "accessed": "2026-12-06", "result": "fail", "resourced": "$48-78 (widened around the page's actual $60 average, not the draft's $55 legal-tech-specific figure)"},
+      {"assumption": "linkedin.click_to_lead", "source": "benchmarks/channels.md (Webtonic, S1, manufacturing)", "url": "https://intel.42agency.com/b2b-benchmarks/cpc-cpl-by-industry/", "quote": "no legal-tech or B2B Lead Gen Form conversion rate found on this page", "accessed": "2026-12-06", "result": "unknown", "resourced": null, "note": "Kept the existing manufacturing-proxy range (0.08-0.16), already labelled an assumption with its source; to confirm with 42 Agency's legal-tech account data or LinkedIn Campaign Manager once live."}
+    ],
+    "scale_budget": {
+      "months": 3,
+      "scenarios": [
+        {"id": "scale-if-approved", "months": [13000, 16900, 21970], "total": 51870}
+      ],
+      "gates": [
+        "Cost per MQL stays at or under $430 (the balanced ceiling, raw/08-media-plan-balance.json target_set) over the completed 56-day test",
+        "Google and the newsletter stay at their test share (and probe label) until each individually clears the 15-MQL floor (V98); only LinkedIn's share scales in month 1",
+        "Sales accepts the report-lead quality (role and 50+-attorney firm size confirmed on the form)"
+      ]
+    },
+    "balance": {
+      "source": "raw/08-media-plan-balance.json",
+      "option": "benchmark-report",
+      "metric": "cost_per_mql",
+      "locks": {"budget": "fixed", "target": false, "days": false},
+      "capacity": {"ilta-newsletter": {"spend": 2500, "days": 56, "source": "04-F111 / S23"}},
+      "must_use": [],
+      "floor": {"min_conversions": 15},
+      "start": {"chance": 0.666, "target": 410, "target_at_70": 424, "p50": 350, "volume": 57},
+      "pick": {"chance": 0.7086, "budget": 25000, "days": 56, "split": {"linkedin": 0.6, "google-search": 0.3, "ilta-newsletter": 0.1}, "p50": 350, "volume": 57},
+      "target_set": 430,
+      "reaches": true,
+      "changes": [{"lever": "target", "part": null, "from": 410, "to": 430, "source": "cl-simulate --balance, 4 plans tried at the fixed $25,000 cap; no reshaped split beat the existing one"}],
+      "blocked": null,
+      "flags": [
+        "google: 30% ($7,500) buys about 4 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe.",
+        "newsletter: 10% ($2,500) buys about 2 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe."
+      ]
+    },
+    "assumption_gaps": [
+      "Google Search (30%, ~$7,500) and the ILTACON newsletter (10%, ~$2,500) buy only ~4 and ~2 MQL at P50: both stay under the 15-MQL floor needed to judge a channel (V98). The balance's own search (budget fixed, split and days free) found no reshape clears this; kept as probes, not resized or dropped.",
+      "LinkedIn ctr and cpm are now sourced to S19's own overall-average figures (0.65% / $60), not a legal-tech-specific number; this is the top sensitivity driver and the reason the ceiling had to move from $410 to $430 to keep the plan at 70%. Confirm with 42 Agency's account team or a connected LinkedIn Campaign Manager account for a legal-tech-specific CTR/CPM before launch.",
+      "The $410-430 range is itself an assumption (06-strategy.json target_cost_per_mql, status assumption): the balance's $430 is the level this run's own research supports, not a number the company has confirmed.",
+      "LinkedIn click_to_lead (10-18% Lead Gen Form conversion, widened to 8-16% for a lighter report gate) is a manufacturing proxy (Webtonic, S1 of benchmarks.md), not legal-tech; no legal-tech-specific figure found this run.",
+      "inputs.md §8 (hourly rate, hours available) is not found: organic costs and the paid team-hours cost use US B2B defaults ($75-115/hr), to confirm.",
+      "Deal value and gross margin (inputs.md §9): connect HubSpot for your deal values: break-even in 08-simulation.json will show the formula only, no dollar figure."
+    ]
+  },
+  "gaps": [
+    "default: LinkedIn and Google learning minimums taken from playbook §6 and a Google Ads Help citation already in benchmarks/channels.md, not re-fetched this run (time budget); to confirm against current platform help pages before launch.",
+    "The ceiling moved from $410 (06-strategy.json target_cost_per_mql high end) to $430 (this step's balance, target_set) because the resourced LinkedIn CTR/CPM came in lower than the draft assumed; checkpoint 3 should show this change explicitly, not just the final number."
+  ],
+  "sources": [
+    {"id": "S19", "title": "42 Agency legal-tech LinkedIn benchmarks", "url": "https://intel.42agency.com/b2b-benchmarks/legal-tech-linkedin-ads/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S20", "title": "42 Agency CPC/CPL by industry", "url": "https://intel.42agency.com/b2b-benchmarks/cpc-cpl-by-industry/", "published": "2026-04-01", "accessed": "2026-12-06"}
+  ]
+}

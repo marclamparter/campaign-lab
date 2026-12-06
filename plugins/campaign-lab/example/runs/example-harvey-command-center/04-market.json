@@ -1,0 +1,132 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "04-market",
+  "agent": "market-researcher",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T12:30:00-05:00",
+  "status": "complete",
+  "headline": "Demand gap is wide open: most firms spend on AI without measuring ROI; search and LinkedIn fit best for the audience.",
+  "evidence": "runs/example-harvey-command-center/04-market.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Command Center (waitlist 2026-05-20, GA Q3 2026): usage analytics, peer benchmarking, rollout guidance for Innovation/Legal Ops/IT leaders, not lawyers.",
+    "TR Institute 2026: 15% of law firms measure AI ROI; 82% don't - the gap Command Center sells into.",
+    "All 12 channel types now scored: Search/LinkedIn fit 5 ($306-1,129 derived cost per MQL, 31% proxy rate); newsletters/communities+events/video/review-sites/podcasts fit 3-4, thinner data. USD only.",
+    "No Trends/Keyword Planner connected: demand and SEO volumes are proxies, flagged: public data only.",
+    "Timing: Legalweek NY 2027-03-01/03 right after the 2027-02-25 launch; ILTACON 2027-08-08/12 (city conflicts between sources).",
+    "MQL proposed: a demo/early-access request from an Innovation, Legal Ops, KM or IT leader at a firm running or evaluating a legal AI platform."
+  ],
+  "key_findings": [
+    {"id": "04-F1", "text": "Command Center: usage analytics, peer benchmarking, rollout recs for admins (waitlist 2026-05-20, GA Q3 2026).", "label": "observed"},
+    {"id": "04-F3", "text": "TR Institute 2026: 15% of law firms measure AI ROI; 82% don't collect ROI metrics or don't know.", "label": "observed"},
+    {"id": "04-F5", "text": "Foley's Sean Monahan: Command Center gives administrators visibility into adoption and training needs.", "label": "observed"},
+    {"id": "04-F6", "text": "Dentsu's Russell Davies: a dedicated console is fundamental to governance at scale.", "label": "observed"},
+    {"id": "04-F101", "text": "42 Agency: legal-tech LinkedIn CPL $97-350, Google Ads CPL $95-250, real campaign data.", "label": "observed"},
+    {"id": "04-F109", "text": "No legal-tech lead-to-MQL rate found; derived cost per MQL uses a generic 31% B2B SaaS proxy.", "label": "proxy"},
+    {"id": "04-F111", "text": "Legal events (Legalweek, ILTACON, CLOC Global Institute) price $4,995 to $90,000 Diamond sponsorship.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "firms_measuring_ai_roi": {"value": 15, "unit": "% of law firms", "source": "S5", "type": "observed"},
+    "professional_services_no_roi_tracking": {"value": 82, "unit": "% of respondents", "source": "S5", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "04-D1", "decision": "Buying committee = Innovation, Legal Ops, KM, IT/Governance leaders, not lawyers.", "why": "Named quotes speak from an admin seat running firm-wide rollout.", "based_on": ["04-F1", "04-F5", "04-F6"], "alternatives": []},
+    {"id": "04-D2", "decision": "Search volumes: public data only; trade-press frequency used as a direction proxy.", "why": "No Keyword Planner/Trends connector this run (RV4).", "based_on": ["04-F11"], "alternatives": []},
+    {"id": "04-D101", "decision": "Rank Search/LinkedIn top-fit; keep thin-data channels as low-fit, not dropped.", "why": "Thin data lowers confidence, not fit (V106).", "based_on": ["04-F101"], "alternatives": []},
+    {"id": "04-D102", "decision": "CUFinder's legal-tech figures are a cross-check only, not a model input.", "why": "Labelled a projection; unit differs from 42 Agency's CPL (V38).", "based_on": ["04-F102"], "alternatives": []}
+  ],
+  "data": {
+    "demand": [
+      {"term": "Harvey Command Center", "lang": "en", "country": "US", "trend": "rising", "index_note": "Branded term since 2026-05-20; trade press is a proxy.", "type": "proxy", "sources": ["S1"]},
+      {"term": "legal AI ROI / adoption metrics", "lang": "en", "country": "US", "trend": "rising", "index_note": "Driven by TR Institute's 15%/82% gap.", "type": "proxy", "sources": ["S5"]}
+    ],
+    "buyer_language": [
+      {"role": "Innovation leader", "quote": "gives administrators visibility into how Harvey is being used across the firm", "theme": "wants proof, not anecdote", "sources": ["S3"]},
+      {"role": "Innovation leader", "quote": "better visibility into usage, value, and where users need support", "theme": "ties usage to training decisions", "sources": ["S2"]},
+      {"role": "IT / Governance leader", "quote": "governance we need to run Harvey at scale", "theme": "a governance control, not a nicety", "sources": ["S2"]},
+      {"role": "Legal Ops (adjacent, proxy)", "quote": "we don't clearly understand how that translates into value", "theme": "needs usage tied to value", "sources": ["S7"]}
+    ],
+    "channels": [
+      {"channel": "Google Search (Ads)", "type": "search", "fit": 5, "confidence": "medium", "why": "High-intent queries; real CPL data.", "audience": "Legal-ops, CIO/IT, innovation", "cost_per_result": {"low": 6, "high": 18.5, "unit": "per click", "currency": "USD"}, "capacity": {"spend": null, "days": 30}, "sources": ["S20"]},
+      {"channel": "LinkedIn Ads", "type": "social", "fit": 5, "confidence": "medium", "why": "Buyer concentrated; cheapest legal-tech CPL.", "audience": "Legal-ops, CIO/IT, KM", "cost_per_result": {"low": 97, "high": 350, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": null, "days": 30}, "sources": ["S19"]},
+      {"channel": "Meta", "type": "social", "fit": 3, "confidence": "medium", "why": "Priced CPL but serves solo/small-firm.", "audience": "Solo/small-firm", "cost_per_result": {"low": 70, "high": 140, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": null, "days": 30}, "sources": ["S20"]},
+      {"channel": "X, Display", "type": "social", "fit": 2, "confidence": "low", "why": "No legal-tech ad data; weak fit for this buyer.", "audience": "Not evidenced", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "capacity": {"spend": null, "days": 30}, "sources": []},
+      {"channel": "Newsletters (CLOC, ILTA)", "type": "newsletter", "fit": 4, "confidence": "medium", "why": "Priced sends to this exact buyer.", "audience": "Legal-ops, IT/KM", "cost_per_result": {"low": null, "high": null, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": 2500, "days": null, "how": "ILTACON, 4 sends"}, "sources": ["S23"]},
+      {"channel": "Communities and events (CLOC/ILTA, Legalweek, ILTACON, CLOC Global Institute, r/legaltech)", "type": "community", "fit": 4, "confidence": "medium", "why": "CLOC/ILTA and 3 flagship events fit the buyer, priced $4,995-$90,000; r/legaltech (28k) skews practitioner.", "audience": "Legal-ops, IT/KM, partners; r/legaltech mixed", "cost_per_result": {"low": null, "high": null, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": 4995, "days": null, "how": "cheapest fixed entry (Legalweek); up to $90,000 CLOC Diamond"}, "sources": ["S24", "S30"]},
+      {"channel": "Video (YouTube)", "type": "video", "fit": 3, "confidence": "low", "why": "Plausible demo reach; no legal-tech CPV source found.", "audience": "Not evidenced", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "capacity": {"spend": null, "days": 30, "how": "no source found"}, "sources": []},
+      {"channel": "Review sites (G2, Capterra)", "type": "review-site", "fit": 3, "confidence": "low", "why": "Late-funnel stop, but 41/43 legal-AI tools unrated.", "audience": "Late-stage comparison shoppers", "cost_per_result": {"low": null, "high": null, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": null, "days": 30, "how": "listing price not found"}, "sources": ["S31"]},
+      {"channel": "Podcasts (CLOC Talk, Legal Ops Podcast)", "type": "podcast", "fit": 3, "confidence": "low", "why": "Reaches the buyer; reach not published.", "audience": "Legal-ops, IT/ops", "cost_per_result": {"low": null, "high": null, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": 10000, "days": null, "how": "flat fee/episode"}, "sources": ["S24"]},
+      {"channel": "Publishers (Law.com, ATL)", "type": "publisher", "fit": 5, "confidence": "low", "why": "Trade outlets this buyer reads; no rate card.", "audience": "Partners, CIO/IT, legal-ops", "cost_per_result": {"low": null, "high": null, "unit": "per lead", "currency": "USD"}, "capacity": {"spend": null, "days": 30}, "sources": ["S28"]}
+    ],
+    "fx": null,
+    "trade_media": [
+      {"outlet": "ILTACON (ILTA)", "formats": ["pre-conf newsletter (4 sends)", "daily newsletter"], "price": 2500, "opens": null, "effective_cpm": null, "sources": ["S23"]},
+      {"outlet": "CLOC", "formats": ["podcast sponsorship", "Diamond conference ($90,000)"], "price": 10000, "opens": null, "effective_cpm": null, "sources": ["S24"]}
+    ],
+    "sponsored_articles": null,
+    "calendar": [
+      {"date": "2027-03-01/03", "event": "Legalweek New York 2027, days after the 2027-02-25 launch", "sources": ["S10"]},
+      {"date": "2027-08-08/12", "event": "ILTACON 2027, deeper IT/governance audience (city unverified)", "sources": ["S11"]}
+    ],
+    "benchmarks_updated": ["Google/LinkedIn/Meta CPL legal tech", "CLOC/ILTA/Legalweek sponsorship pricing", "Derived cost per MQL, legal tech"],
+    "cost_per_mql": [
+      {"channel": "Google Search (Ads)", "low": 306, "high": 806, "currency": "USD", "unit": "per MQL", "source_definition": "42 Agency CPL (form lead); 31% generic B2B SaaS lead-to-MQL rate, not legal-specific", "region": "US", "basis": "derived", "cpl": {"low": 95, "high": 250}, "lead_to_mql": {"low": 0.31, "high": 0.31}, "date": "2026-04-01", "sources": ["S20", "S29"]},
+      {"channel": "LinkedIn Ads", "low": 313, "high": 1129, "currency": "USD", "unit": "per MQL", "source_definition": "42 Agency CPL (gated lead); same generic 31% rate", "region": "US", "basis": "derived", "cpl": {"low": 97, "high": 350}, "lead_to_mql": {"low": 0.31, "high": 0.31}, "date": "2026-04-01", "sources": ["S19", "S29"]},
+      {"channel": "Meta Ads", "low": 226, "high": 452, "currency": "USD", "unit": "per MQL", "source_definition": "42 Agency CPL, mostly solo/small-firm; same generic 31% rate", "region": "US", "basis": "derived", "cpl": {"low": 70, "high": 140}, "lead_to_mql": {"low": 0.31, "high": 0.31}, "date": "2026-04-01", "sources": ["S20", "S29"]}
+    ],
+    "demand_gaps": [
+      "82% of professional-services respondents have no AI-ROI feedback loop while adoption rises: nobody sells 'proof' as the product."
+    ],
+    "mql_proposal": {
+      "definition": "A Command Center demo or early-access request from an Innovation, Legal Ops, Knowledge Management or IT/Governance leader at a firm of 50+ attorneys running or evaluating a legal AI platform.",
+      "why": "Every named buyer quote speaks from an administrator seat running firm-wide rollout.",
+      "based_on": ["04-F1", "04-F5", "04-F6"]
+    },
+    "organic": {
+      "keywords": [
+        {"term": "Harvey Command Center", "lang": "en", "country": "US", "intent": "product", "volume": null, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": 1, "position_checked": "2026-12-06", "sources": ["S1"]}
+      ],
+      "ctr_by_position": {"1": {"low": 3.6, "high": 22.6}, "10": {"low": 0.1, "high": 0.5}, "region": "US-weighted", "sources": ["S13"]},
+      "click_loss": {"low": 34.5, "high": 58, "basis": "study", "sources": ["S14"]},
+      "reach_per_post": null,
+      "competitor_organic": null,
+      "claims": null
+    },
+    "seo": {
+      "keywords": [
+        {"keyword": "Harvey Command Center", "intent": "product", "page": "product/landing", "demand": "not found", "source": "S1"},
+        {"keyword": "measure legal AI ROI", "intent": "informational", "page": "blog/guide", "demand": "not found", "source": "S5"}
+      ],
+      "backlinks": [
+        {"site": "artificiallawyer.com", "why": "Broke the launch; read by innovation leaders", "how": "PR", "source": "S3"}
+      ]
+    }
+  },
+  "gaps": [
+    "default: no Trends/Keyword Planner connection; keyword list in raw/04-keywords.csv. From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "Command Center pricing not public; ILTACON 2027 city conflicts between sources: both to confirm.",
+    "No legal-tech lead-to-MQL rate; derived cost per MQL uses a generic 31% proxy. Full detail and sources in the evidence file."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Harvey Command Center", "url": "https://www.harvey.ai/platform/command-center", "published": "2026-05-20", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Legal IT Insider", "url": "https://legaltechnology.com/harvey-partners-with-deepjudge-and-unveils-command-center-to-measure-and-drive-ai-adoption/", "published": "2026-05-20", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Artificial Lawyer", "url": "https://www.artificiallawyer.com/2026/05/20/harvey-launches-command-center-partners-with-deepjudge/", "published": "2026-05-20", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "TR Institute 2026 (analysis)", "url": "https://stats.conversationalgeek.com/analysis/thomson-reuters-institute-2026-legal", "published": "2026-09-24", "accessed": "2026-12-06"},
+    {"id": "S7", "title": "Law360: legal depts seek AI savings", "url": "https://www.law360.com/pulse/legal-tech/articles/2543092/legal-departments-search-for-ai-savings-from-firms", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S10", "title": "Legalweek NY 2027 dates", "url": "https://tempello.ai/blog/legalweek-2027-new-york", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S11", "title": "ILTACON 2027", "url": "https://shaer.io/at/iltacon-2027/", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S13", "title": "Google CTRs by Position", "url": "https://firstpagesage.com/reports/google-click-through-rates-ctrs-by-ranking-position/", "published": "2026-09-22", "accessed": "2026-12-06"},
+    {"id": "S14", "title": "AI Overviews reduce clicks", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks/", "published": "2026-02-04", "accessed": "2026-12-06"},
+    {"id": "S19", "title": "42 Agency legal-tech LinkedIn benchmarks", "url": "https://intel.42agency.com/b2b-benchmarks/legal-tech-linkedin-ads/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S20", "title": "42 Agency CPC/CPL by industry", "url": "https://intel.42agency.com/b2b-benchmarks/cpc-cpl-by-industry/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S23", "title": "ILTACON 2026 Prospectus", "url": "https://higherlogicdownload.s3.amazonaws.com/ILTANET/2b2b30d7-696b-4a6a-9763-12c130f70387/UploadedImages/ILTACON_2026_Prospectus__1_.pdf", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S24", "title": "CLOC Global Institute sponsorship guide", "url": "https://hq.cloc.org/file/secure/2023cgisponsorshipguide.pdf", "published": "2023-01-01", "accessed": "2026-12-06"},
+    {"id": "S28", "title": "Advertise With Us (Law.com)", "url": "https://www.law.com/advertise-with-us/", "published": null, "accessed": "2026-12-06"},
+    {"id": "S29", "title": "Lead-to-MQL by channel (First Page Sage)", "url": "https://firstpagesage.com", "published": "2025-08-01", "accessed": "2026-12-06"},
+    {"id": "S30", "title": "Legalweek NY 2027 pricing", "url": "https://www.event.law.com/legalweek/pricing", "published": "2027", "accessed": "2026-12-06"},
+    {"id": "S31", "title": "G2 AI Legal Assistant category", "url": "https://www.g2.com/categories/ai-legal-assistant", "published": "2026-11-01", "accessed": "2026-12-06"}
+  ]
+}

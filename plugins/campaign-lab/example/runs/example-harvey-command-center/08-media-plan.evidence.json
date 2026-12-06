@@ -1,0 +1,49 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-media-plan",
+  "run": "runs/example-harvey-command-center",
+  "written": "2026-12-06T14:10:00-05:00",
+  "findings": [
+    {"id": "08m-F1",
+     "text": "S19 (42 Agency legal-tech LinkedIn page) states only an overall average LinkedIn CTR 0.65% and CPM $60; it does not report a legal-tech-specific CTR or CPM, so the draft's 0.72%/$55 figures are unsupported and were widened.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S19", "quote": "Average CTR 0.65%, Average CPM $60", "quote_by": "editorial", "snippet_unverified": false}
+     ],
+     "upstream": ["04-market.json data.cost_per_mql LinkedIn Ads row", "benchmarks/channels.md Legal AI / legal tech LinkedIn CTR;CPM row"],
+     "section": "Input checks"},
+    {"id": "08m-F2",
+     "text": "After resourcing LinkedIn's ctr and cpm, the balanced-split pick's (id benchmark-report) chance of staying under the original $410/MQL ceiling falls from 71% (06-strategy.json, raw/06a-challenge-balance-2-out.json) to 67% at $25,000/56 days; cost per MQL P50 $350 (P10 $219 - P90 $593), 57 MQL P50 (P10 19 - P90 99); target_at_70 moves from $410 to $424.",
+     "label": "simulated",
+     "evidence": [
+       {"source": "raw/08-media-plan-sim.json", "quote": "cost_per_mql: P50 350 ... chance under 410.0: 67%", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-strategy.json data.balance"],
+     "section": "Simulation"},
+    {"id": "08m-F3",
+     "text": "Google Search (30% share, ~$7,500) returns about 4 MQL at P50, cost per MQL ~$603; the ILTACON newsletter (10%, ~$2,500) returns about 2 MQL at P50, cost per MQL ~$833: both remain under the 15-MQL floor (V98) at the approved split, and the balance's own 4-plan search (budget fixed, split and days free, must_use []) did not reshape away from this split.",
+     "label": "simulated",
+     "evidence": [
+       {"source": "raw/08-media-plan-sim.json", "quote": "channel google-search: mql P50 4.0 ... channel ilta-newsletter: mql P50 2.0", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["06-strategy.json 06-F2"],
+     "section": "Simulation"},
+    {"id": "08m-F5",
+     "text": "Corrected balance (coordinator correction: only budget is locked, fixed $25,000; target and days are not): cl-simulate --balance on raw/08-media-plan-balance-input.json tried 4 plans and picked the unchanged 60/30/10 split and 56 days, moving the target from $410 to $430 (target_at_70) to reach a chance of 0.7086.",
+     "label": "simulated",
+     "evidence": [
+       {"source": "raw/08-media-plan-balance.json", "quote": "pick: chance 0.7086 ... target_set 430.0", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Balance"},
+    {"id": "08m-F4",
+     "text": "The 42 Agency CPC/CPL-by-industry page (S20) does not report a LinkedIn Lead Gen Form click-to-lead conversion rate for legal tech or any B2B industry; only CPL, CTR and CPM are given.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S20", "quote": "page provides CPL, CTR, and CPM metrics, but does not specify conversion rates", "quote_by": "editorial", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Input checks"}
+  ],
+  "decisions": ["08m-D1", "08m-D2", "08m-D3"]
+}

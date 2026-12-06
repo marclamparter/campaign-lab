@@ -1,0 +1,76 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "03-ads",
+  "run": "runs/example-harvey-command-center",
+  "written": "2026-12-06T00:10:00+00:00",
+  "findings": [
+    {"id": "03-F1",
+     "text": "LinkedIn Ad Library returned 404 without sign-in; blocked once, not retried per competitor.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S9", "quote": "The server returned HTTP 404 Not Found.", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Libraries -- blocked"},
+    {"id": "03-F2",
+     "text": "Meta Ad Library returned 403 Forbidden; blocked once, not retried per competitor.",
+     "label": "observed",
+     "evidence": [
+       {"source": "S10", "quote": "The server returned HTTP 403 Forbidden.", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Libraries -- blocked"},
+    {"id": "03-F3",
+     "text": "Google Ads Transparency Center active-ad counts for all 8 domains, US region, checked 2026-12-06: litera.com 35, imanage.com 90, legora.com ~200, intapp.com ~200, openai.com ~300, thomsonreuters.com ~800, lexisnexis.com ~900, microsoft.com ~5K.",
+     "label": "proxy",
+     "evidence": [
+       {"source": "S5", "quote": "35 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S6", "quote": "90 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S2", "quote": "~200 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S4", "quote": "~200 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S8", "quote": "~300 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S1", "quote": "~800 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S3", "quote": "~900 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S7", "quote": "~5K ads", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Google Ads Transparency Center"},
+    {"id": "03-F4",
+     "text": "Legacy legal-research domains (thomsonreuters.com ~800, lexisnexis.com ~900) show far more Google ad volume than pure governance vendors (litera.com 35, imanage.com 90).",
+     "label": "proxy",
+     "evidence": [
+       {"source": "S1", "quote": "~800 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S3", "quote": "~900 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S5", "quote": "35 ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S6", "quote": "90 ads", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["03-F3"],
+     "section": "Pattern read"},
+    {"id": "03-F5",
+     "text": "microsoft.com (~5K) and openai.com (~300) counts are the whole-domain total, not isolated to Microsoft Copilot or ChatGPT Enterprise; no Command-Center-adjacent ad creative was isolated from these totals.",
+     "label": "inferred",
+     "evidence": [
+       {"source": "S7", "quote": "~5K ads", "quote_by": "none", "snippet_unverified": false},
+       {"source": "S8", "quote": "~300 ads", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": ["03-F3"],
+     "section": "Pattern read"},
+    {"id": "03-F6",
+     "text": "No message, offer, CTA or run-length was readable for any of the 8 competitors this run; the Google ATC domain-level view shows an aggregate count only, with no per-ad text, dates or format without opening each individual ad (not done, time cap).",
+     "label": "observed",
+     "evidence": [
+       {"source": "S1", "quote": "~800 ads", "quote_by": "none", "snippet_unverified": false}
+     ],
+     "upstream": [],
+     "section": "Per-ad detail"}
+  ],
+  "decisions": ["03-D1", "03-D2"],
+  "method_notes": [
+    "teardown.mjs ads <name> --out runs/example-harvey-command-center/raw/03-ads-<name>.json built library search links for all 8 competitors (CoCounsel, Legora, Lexis+ AI, Intapp, Litera, iManage, Microsoft Copilot, ChatGPT Enterprise); the script only builds links, per its spec.",
+    "Per E8/V129, LinkedIn and Meta were attempted once (WebFetch, not browser, per the brief) on the first competitor (CoCounsel) only. Both blocked (404, 403). Recorded in data.blocked and not retried for the remaining 7 competitors.",
+    "Google Ads Transparency Center was read via the Chrome browser tool (the one permitted browser use), navigating to https://adstransparency.google.com/?region=US&domain=<domain> for each competitor's primary domain and reading the page's ad-count summary element.",
+    "Domains used: thomsonreuters.com (CoCounsel), legora.com, lexisnexis.com (Lexis+ AI), intapp.com, litera.com, imanage.com, microsoft.com (Copilot), openai.com (ChatGPT Enterprise). For 4 of these (thomsonreuters.com, lexisnexis.com, microsoft.com, openai.com) the domain hosts other products besides the named one, so the count is an upper bound, not product-specific -- flagged as domain_wide in data.",
+    "Per-ad detail (message, offer, CTA, run length) would require opening individual ads on each domain's ATC page; not attempted given the run's 5-minute time budget. Recorded as a gap, not as 'no ads'.",
+    "No personal data collected. No searches used (WebSearch not called); browser navigation + find used for Google ATC reads; 2 WebFetch calls used (LinkedIn, Meta attempts)."
+  ]
+}

@@ -1896,6 +1896,10 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         derived(f, "campaign_type", "state.json setup.campaign_type, as the type's name")
     else:
         absent(f, "campaign_type", "no campaign type at Setup (run before Setup screens): the goal is shown")
+    focus = str((st.get("setup") or {}).get("campaign_focus") or "")  # V144: level 2, optional
+    f["campaign_focus"] = focus if focus and focus.lower() != "none" else None
+    if f["campaign_focus"]:
+        derived(f, "campaign_focus", "state.json setup.campaign_focus (Setup's optional second level)")
     f["mode"] = run.get("mode")
     if "mode" in (run.get("derived") or {}):
         derived(f, "mode", run["derived"]["mode"])
@@ -2320,6 +2324,7 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 # "(cost per …)" bracket is dropped, so no double brackets
                 unit = re.sub(r"^(cost )?per\s+", "", str(m.get("unit") or "MQL"), flags=re.I).strip() or "MQL"
                 chan = re.sub(r"\s*\((?:cost )?per [^)]*\)\s*$", "", str(m["channel"]), flags=re.I)
+                chan = re.sub(r"\s*\(([^)]*)\)", r", \1", chan)  # "Google Search (non-brand)": no bracket inside the bracket
                 found = "Cost per %s from %s–%s (%s)" % (unit, sym(m["low"], m["currency"]),
                                                         sym(m["high"], m["currency"]).lstrip("€$£"), chan)
                 how_f = "lowest range in 04-market.json data.cost_per_mql (%s figures first)" % cur

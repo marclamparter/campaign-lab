@@ -20,20 +20,23 @@ Every agent reads this file before it works. It holds the principles and decisio
 - **B2B buying is a group decision.** Several roles influence the deal (e.g. for an industrial supplier: production managers, engineers, purchasing and management). Name which role the campaign speaks to.
 - **Long sales cycles.** Results show up as pipeline months before revenue, which is why Campaign Lab stops at the MQL.
 
-## 2a. Campaign types and key metrics
+## 2a. Objectives and key metrics
 
 Set at Setup (checkpoint 0), before any research. The strategist plans within them and does not change them.
 
-| Campaign type | Goal | Suggested key metrics | More metrics (Setup screen 3, question 3) |
+| Objective | Goal | Suggested key metrics | More metrics (Setup screen 3, question 3) |
 |---|---|---|---|
-| Lead gen | growth | leads, cost per lead, MQLs, cost per MQL | CTR, CPC, conversion rate, impressions |
 | Awareness | awareness | reach, frequency, new visitors, cost per new visitor | impressions, CPM, video view rate, CTR |
 | Traffic | awareness | CTR, CPC, new visitors, time on site | conversion rate, impressions, CPM, reach |
+| Engagement | awareness | reach, CTR, new visitors, cost per new visitor | engagement rate, frequency, CPC, impressions |
+| Lead gen | growth | leads, cost per lead, MQLs, cost per MQL | CTR, CPC, conversion rate, impressions |
 | Conversion | growth | leads, cost per lead, cost per MQL, demos / meetings booked | MQLs, conversion rate, CTR, CPC |
 
 "More metrics" never repeats a suggested one; where a wanted extra was already suggested (Lead gen: cost per lead; Awareness: frequency; Traffic: all four), the gap is filled in this order: CTR, CPC, conversion rate, impressions, CPM, reach.
 
-Other types (product launch, nurture, retention, event promotion, custom) take the goal the user gives, or the strategist proposes one at checkpoint 2.
+Other types (App promotion, or the user's own) take the goal the user gives, or the strategist proposes one at checkpoint 2. Engagement uses the awareness fields; paid engagement rate is "not simulated yet" (V144).
+
+**Focus (optional, V144, V151):** Demand gen, ABM, Product launch (buttons), or Nurture, Events/webinars, Re-engagement, Retention, None under Other. It shapes the strategy (audience, offer, channels), never the key metrics, which follow the objective only. At most one extra metric per focus, offered beside the objective's: ABM, target accounts reached*; Product launch, new visitors; Events/webinars, sign-ups*; Demand gen, Nurture, Re-engagement, Retention, None: none.
 
 Full metric list (`*` = not simulated yet: `cl-simulate` cannot model it; it is tracked as a target and reported as "not simulated yet", never given an estimated number):
 

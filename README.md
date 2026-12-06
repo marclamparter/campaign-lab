@@ -2,7 +2,7 @@
 
 **Simulate your campaign before you spend, to choose the best strategy and budget.**
 
-**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the three examples (Claude Design, KUKA and Perplexity Search API), Architecture with the agent pop-ups, and a preview of the questions a run asks.
+**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the four examples (Claude Design, KUKA, Perplexity Search API and Harvey Command Center), Architecture with the agent pop-ups, and a preview of the questions a run asks.
 
 **A lean campaign simulator for Claude Code, as a plugin, for planning before budget is committed.** A team of AI agents researches how the market and competitors advertise and where the audience can be reached, then proposes a few options side by side, each with its channel mix, funnel, budget and forecast range, drafts mock-up copy (angle, keywords, one call to action) and simulates each option thousands of times. You choose at the checkpoints; the run ends with one recommendation for the chosen path. **Nothing is published and no money is spent.** The forecast is cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range: directional, not a guarantee, so refine and re-run. Quick runs take under 30 minutes, full runs under 60.
 
@@ -57,17 +57,18 @@ On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to pa
 
 ## Try the examples
 
-Setup copies three finished example runs into your project:
+Setup copies four finished example runs into your project:
 
 - **Anthropic, Claude Design** (lead gen, US first then UK, mixed paid and organic): `runs/example-claude-design/`, company folder `companies/anthropic/`.
 - **KUKA, robot linear units** (awareness, DACH, paid LinkedIn and Google Search): `runs/example-kuka-linear-units/`, company folder `companies/kuka/`. It shows how an awareness run differs: no MQL fields, a ceiling per new visitor, CPM and reach targets.
 - **Perplexity, Search API** (lead gen, US, mixed: TLDR AI newsletter and Reddit ads plus organic comparison pages): `runs/example-perplexity-search-api/`, company folder `companies/perplexity/`. A lead is an API sign-up; an MQL is a sign-up that buys credits.
+- **Harvey, Command Center** (lead gen, US law firms, mixed: LinkedIn, Google Search and a trade newsletter around a gated benchmark report): `runs/example-harvey-command-center/`, company folder `companies/harvey/`. A real Full run on 1.2.0, measured at 70.6 minutes of machine time.
 
-Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen, full)", "Example · KUKA Robot periphery (awareness, full)" and "Example · Perplexity Search API (lead gen, quick)"; your own runs are added as "1 · <Company> <Product> (<type>, quick|full)", 2, 3 ….
+Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen, full)", "Example · KUKA Robot periphery (awareness, full)", "Example · Perplexity Search API (lead gen, quick)" and "Example · Harvey Command Center (lead gen, full)"; your own runs are added as "1 · <Company> <Product> (<type>, quick|full)", 2, 3 ….
 
 ## A run
 
-1. **Setup (6 short screens, every question asked on every run):** run size and company (**New company** first; the example company is offered too); product (read from the company's site) and region; campaign type, mode (paid, organic or mixed), duration and launch date, and for lead gen what counts as a lead and an MQL; key metrics (pre-filled for the campaign type: approve or change them); currency ($ for the US, € elsewhere), the budget for the first test, the max cost per result and any channels the plan must keep; connections (anything to exclude or connect, your current choice first). Every question after the first offers **Change an earlier answer**. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
+1. **Setup (7 short screens, every question asked on every run):** run size and company (**New company** first; the example company is offered too); product (read from the company's site) and region; objective (Lead gen, Awareness or Conversion, others under Other) and an optional focus (such as Demand gen, ABM or Product launch); mode (paid, organic or mixed), duration and launch date, and for lead gen what counts as a lead and an MQL; key metrics (pre-filled for the objective: approve or change them); currency ($ for the US, € elsewhere), the budget for the first test, the max cost per result and any channels the plan must keep; connections (anything to exclude or connect, your current choice first). Every screen after the first offers **Change an earlier answer** once; a question left unanswered is asked again, never decided for you. A new company's folder is created for you from the plugin's template. Everything else (open questions, tracking, VAT, forecasts) is not asked: the agents pick defaults and list them as **to confirm** at the end.
 2. **Research runs on its own** (competitors, content, ads, market, brand). No questions until checkpoint 1.
 3. **Three checkpoints** (research, strategy, copy and budget). At checkpoints 2 and 3 you compare a few options side by side, each with its channel mix, funnel, budget and forecast range, and choose; or type your changes (or "redo …" / "stop"). Warnings come with one plain line: what they mean and what to answer. At checkpoint 3, Approve takes the media planner's pick; type another option's letter to pick it. One optional rating (1–5) comes at the end of the run.
 4. **Read the result:** the run's page in the dashboard (`/campaign-lab:dashboard`), with the recommendation for the chosen path, a directional forecast as a range: the **Simulation steps** rail on the left lists Setup, every step and the three checkpoints; click a step for its details.
@@ -75,7 +76,7 @@ Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: 
 | Run size | Machine time | Simulation runs | When |
 |---|---|---|---|
 | **Quick** | under 30 minutes, about 20 (estimated) | 2,000 | a company already run once, with research under 30 days old to reuse |
-| **Full** | under 60 minutes, about 40 (estimated) | 5,000 | a company's first run (always), or when the market has changed |
+| **Full** | aims for 60 minutes, about 70 measured | 5,000 | a company's first run (always), or when the market has changed |
 
 Time counts machine time only, stamped by code; time waiting for you never counts, and the dashboard shows the run's machine time. **Interrupted?** Type `/campaign-lab:run resume`; nothing finished is repeated.
 
@@ -104,7 +105,7 @@ To go deeper, connect the tool the step names: for example Google Ads Keyword Pl
 | `companies/<company>/`: inputs, brand file, idea bank, connections | `reference/rules.md` and `reference/playbook.md`: the rules every run follows |
 | `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 10 agents, the coordinator and the copied marketing skills |
 | `learnings.md`, `benchmarks/channels.md`: grow with every run | `scripts/`, `bin/`, `hooks/`: plain code, the `cl-*` commands and the guards |
-| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the three examples (Claude Design, KUKA, Perplexity Search API) |
+| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the four examples (Claude Design, KUKA, Perplexity Search API, Harvey Command Center) |
 
 Your project's `.gitignore` keeps company folders, runs, keys and the built dashboard out of git. To change the playbook for one project, put your own `playbook.md` in the project folder: it wins over the plugin's.
 

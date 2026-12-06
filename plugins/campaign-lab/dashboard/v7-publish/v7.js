@@ -348,7 +348,7 @@
                  currency_default: "\u20ac", currency_other: "$", cur: "\u20ac" };  // V112, V116: preview values
     function fill(s) { return s == null ? s : String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in vals ? vals[k] : m; }); }
     var each = {
-      types: function (o) { return (L.types || []).slice(0, o.max || 99).map(function (x) { return [x.name]; }); },  // V117: room for "Change an earlier answer"
+      types: function (o) { return (L.types || []).filter(function (x) { return !o.names || o.names.indexOf(x.name) >= 0; }).slice(0, o.max || 99).map(function (x) { return x.line ? [x.name, x.line] : [x.name]; }); },  // V151: the objectives the question names, one line each
       products: function (o) { return all.slice(0, o.max || 99).map(function (p) { return [p]; }); },
       suggested: function (o) { return (tp.suggested || []).map(function (x) { return [cap(x), "", null, o.tag]; }); },
       more: function (o) { return (tp.more || []).map(function (x) { return [cap(x)]; }); }
@@ -533,7 +533,7 @@
       // old runs kept only the settings: the same clean values the dashboard shows, never raw fields
       var cal = rows("v3_calendar")[0] || {}, rs = L.run_sizes || {}, md = function (v) { return v ? String(v).charAt(0).toUpperCase() + String(v).slice(1) : ""; };
       var clean = [["Run size", f.runs ? (+f.runs === +String(rs.full).replace(/\D/g, "") ? "Full run" : +f.runs === +String(rs.quick).replace(/\D/g, "") ? "Quick run" : "Other size") + ", " + num(f.runs) + " simulation runs" : ""],
-                   ["Company", f.company_name], ["Campaign type", f.campaign_type], ["Mode", md(f.mode)], ["Product", f.product_name],
+                   ["Company", f.company_name], ["Objective", f.campaign_type], ["Mode", md(f.mode)], ["Product", f.product_name],
                    ["Region", f.region], ["Time frame", cal.start && cal.end ? cal.start + " to " + cal.end : ""],
                    ["Budget", f.budget_total ? eur(f.budget_total) : ""], ["Max cost", f.ceiling_value ? eur(f.ceiling_value) + " per " + (f.max_cost_per || "MQL") : ""]]
         .filter(function (p) { return p[1]; });

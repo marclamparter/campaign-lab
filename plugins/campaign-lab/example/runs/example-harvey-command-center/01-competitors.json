@@ -1,0 +1,97 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "01-competitors",
+  "agent": "competitor-scout",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T00:00:00+00:00",
+  "status": "partial",
+  "headline": "8 competitors in 3 segments for Command Center's buyer (Innovation/Legal Ops/KM); nothing added on the cross-check alone.",
+  "evidence": "runs/example-harvey-command-center/01-competitors.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Markets: US (brief and inputs §5 agree).",
+    "Buyer: Innovation/Legal Ops/KM/IT leaders tracking AI adoption, not day-to-day legal-AI users.",
+    "3 `inferred` segments (inputs column empty): bundled analytics in a legal AI platform; AI-governance/firm-intelligence layers; general AI admin-analytics consoles.",
+    "Top per segment: CoCounsel, Intapp, Microsoft Copilot -- each gives this buyer a usage/ROI view already.",
+    "Cross-checked vs one Jun-2025 survey (S7); its extra names are point tools or Harvey's own named partner -- all skipped.",
+    "Ad-library/LinkedIn/X checks not run (time cap): paid is `unknown` everywhere -- a gap, not a finding."
+  ],
+  "key_findings": [
+    {"id": "01-F1", "text": "Command Center's users are Innovation, Legal Ops, KM and IT leaders, not end-user lawyers.", "label": "observed"},
+    {"id": "01-F2", "text": "CoCounsel's admin Usage Analytics dashboard tracks adoption, active users and ROI (S3).", "label": "observed"},
+    {"id": "01-F3", "text": "Legora sells weekly-active-usage numbers (96.81% at one firm) to the same buyer (S4).", "label": "observed"},
+    {"id": "01-F4", "text": "Intapp/Legora partnered (Aug 2026) to bring Intapp's AI-governance layer to a legal AI platform (S5).", "label": "observed"},
+    {"id": "01-F5", "text": "A 100-firm survey found no dominant vendor; its extra names are drafting/DD/redlining point tools, a different job (S7).", "label": "observed"},
+    {"id": "01-F6", "text": "Harvey names DeepJudge as a partner, not a competitor (S1).", "label": "observed"},
+    {"id": "01-F7", "text": "ChatGPT's cited 52% legal adoption appeared only in a search snippet, never a fetched page.", "label": "proxy"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "01-D1", "decision": "3 inferred segments by buyer/job.", "why": "Inputs file's segment column was not found; Command Center sells AI governance, a different job from point legal-AI tools.", "based_on": ["01-F1", "01-F2"], "alternatives": []},
+    {"id": "01-D2", "decision": "Ranked each segment by visible US trade-media/case-study presence found this run.", "why": "No traffic/spend data in the time cap; PR volume is the available proxy.", "based_on": ["01-F2", "01-F3"], "alternatives": []},
+    {"id": "01-D3", "decision": "No cross-check name entered the shortlist without separate evidence.", "why": "A keep needs its own same-buyer evidence; the survey's extras are point tools or Harvey's named partner.", "based_on": ["01-F5", "01-F6"], "alternatives": []}
+  ],
+  "data": {
+    "segments": [
+      {"product": "command-center", "segment": "Legal AI platforms with built-in adoption analytics", "description": "Gen-AI legal platforms whose admin console already gives Innovation/Legal Ops usage/ROI/benchmarking.", "label": "inferred", "competitors": ["CoCounsel (Thomson Reuters)", "Legora", "Lexis+ AI (LexisNexis)"]},
+      {"product": "command-center", "segment": "Law firm AI governance and firm-intelligence platforms", "description": "Governance/BI layers firms run, extending into AI-usage governance and peer benchmarking.", "label": "inferred", "competitors": ["Intapp", "Litera", "iManage Insight+"]},
+      {"product": "command-center", "segment": "General enterprise AI adoption-analytics consoles", "description": "Non-legal AI platforms' own admin analytics, usable instead of a legal-specific tool.", "label": "inferred", "competitors": ["Microsoft Copilot (Viva Insights analytics)", "ChatGPT Enterprise admin console"]}
+    ],
+    "competitors": [
+      {"rank": 1, "name": "CoCounsel (Thomson Reuters)", "url": "https://legal.thomsonreuters.com/en/products/cocounsel", "competes_with": "command-center", "segment": "Legal AI platforms with built-in adoption analytics", "why_same_buyer": "Admin Usage Analytics dashboard tracks adoption/ROI for the same Innovation/Legal Ops role (S3).", "markets": ["US"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn"], "owned": ["help docs"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "Usage analytics bundled into research-to-drafting AI (S3).", "sources": ["S3"]},
+      {"rank": 2, "name": "Legora", "url": "https://legora.com", "competes_with": "command-center", "segment": "Legal AI platforms with built-in adoption analytics", "why_same_buyer": "Sells on weekly-active-usage proof points, the metric Command Center reports (S4).", "markets": ["US"], "main_channels": ["Earned", "LinkedIn"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn"], "owned": ["newsroom"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "Proves itself on adoption/active-usage numbers (S4).", "sources": ["S4"]},
+      {"rank": 3, "name": "Lexis+ AI (LexisNexis)", "url": "https://www.lexisnexis.com/en-us/products/lexis-plus-ai.page", "competes_with": "command-center", "segment": "Legal AI platforms with built-in adoption analytics", "why_same_buyer": "Reported firm-wide usage rate (86% at one firm) is the same adoption story (S7).", "markets": ["US"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn"], "owned": ["blog"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "Legacy research base used for firm-wide AI usage claims (S7).", "sources": ["S7"]},
+      {"rank": 1, "name": "Intapp", "url": "https://www.intapp.com/legal/", "competes_with": "command-center", "segment": "Law firm AI governance and firm-intelligence platforms", "why_same_buyer": "\"Governed AI platform for professional firms\"; Legora deal puts its governance layer on law firm AI adoption (S5).", "markets": ["US"], "main_channels": ["Earned", "LinkedIn"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn"], "owned": ["legal pages"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "Governed AI platform for professional firms (S5).", "sources": ["S5"]},
+      {"rank": 2, "name": "Litera", "url": "https://www.litera.com/litera-one", "competes_with": "command-center", "segment": "Law firm AI governance and firm-intelligence platforms", "why_same_buyer": "Litera One/Lito pitches the same Innovation/KM buyer on firm intelligence (S6).", "markets": ["US"], "main_channels": ["Owned", "Earned"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn"], "owned": ["blog"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "Legal AI unified with firm intelligence in Word/Outlook (S6).", "sources": ["S6"]},
+      {"rank": 3, "name": "iManage Insight+", "url": "https://imanage.com", "competes_with": "command-center", "segment": "Law firm AI governance and firm-intelligence platforms", "why_same_buyer": "Considered by ~50 firms for search/firm-intelligence by the same KM/Innovation buyer (S7).", "markets": ["US"], "main_channels": ["Earned", "Owned"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn"], "owned": ["product page"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "Search/firm-intelligence layer, same buyer group (S7).", "sources": ["S7"]},
+      {"rank": 1, "name": "Microsoft Copilot (Viva Insights analytics)", "url": "https://www.microsoft.com/en-us/microsoft-365-copilot", "competes_with": "command-center", "segment": "General enterprise AI adoption-analytics consoles", "why_same_buyer": "Leading search/retrieval tool per the survey; IT/Legal Ops can read its own admin analytics instead (S7).", "markets": ["US"], "main_channels": ["Owned", "Shared"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["LinkedIn", "YouTube"], "owned": ["microsoft.com"]}, "community": {"github": "none found", "huggingface": "none found"}, "positioning": "General M365 assistant with built-in admin usage analytics (S7).", "sources": ["S9"]},
+      {"rank": 2, "name": "ChatGPT Enterprise admin console", "url": "https://openai.com/chatgpt/enterprise/", "competes_with": "command-center", "segment": "General enterprise AI adoption-analytics consoles", "why_same_buyer": "Cited as leading AI tool by adoption (52%, snippet, unverified); firm-wide users can use its own console instead.", "markets": ["US"], "main_channels": ["Owned", "Shared"], "peso": {"paid": "unknown", "earned": "yes", "shared": ["X", "LinkedIn"], "owned": ["openai.com"]}, "community": {"github": "active, not adoption-specific", "huggingface": "none found"}, "positioning": "General chatbot with its own admin usage reporting (unverified).", "sources": ["S10"]}
+    ],
+    "brand_note": "CoCounsel, Legora and Lexis+ AI recur as brand-level rivals across Harvey's lines, via their own admin analytics (S3, S4, S7). Intapp contests only the governance layer.",
+    "cross_check": {
+      "source": "Artificial Lawyer, 100-firm law-firm AI-tool survey",
+      "url": "https://www.artificiallawyer.com/2025/06/02/which-legal-ai-tools-are-law-firms-actually-using/",
+      "date": "2025-06-02",
+      "names": [
+        {"name": "Kira (Litera)", "decision": "skip", "added": false},
+        {"name": "Harvey Vault", "decision": "skip", "added": false},
+        {"name": "Luminance", "decision": "skip", "added": false},
+        {"name": "eBrevia", "decision": "skip", "added": false},
+        {"name": "Draftwise", "decision": "skip", "added": false},
+        {"name": "ClearBrief", "decision": "skip", "added": false},
+        {"name": "Lexis Create+", "decision": "skip", "added": false},
+        {"name": "Office & Dragons (Litera)", "decision": "skip", "added": false},
+        {"name": "Definely", "decision": "skip", "added": false},
+        {"name": "DeepJudge", "decision": "skip", "added": false},
+        {"name": "Contract Companion", "decision": "skip", "added": false},
+        {"name": "Intapp Time", "decision": "skip", "added": false}
+      ]
+    },
+    "gaps_openings": [
+      "No competitor matched Command Center's explicit cross-firm peer benchmarking -- possible message gap.",
+      "Governance/firm-intelligence rivals show no clear paid-social -- possible paid-channel gap.",
+      "General consoles show no legal-trade-media coverage -- credibility gap Command Center can use."
+    ]
+  },
+  "gaps": [
+    "Paid `unknown` for every competitor: no ad-library check (4-min time cap). Connect an ad-intelligence tool for depth.",
+    "LinkedIn/X/YouTube not fetched per rule RV1. From public web data only; connect a social-listening tool for depth.",
+    "ChatGPT's 52% adoption figure is an unverified snippet, not used as a ranking basis.",
+    "Only one independent overview source cross-checked (time cap)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Harvey Launches 'Command Center'...", "url": "https://www.lawnext.com/2026/05/harvey-launches-command-center-for-managing-enterprise-ai-adoption-and-partners-with-deepjudge-on-institutional-knowledge.html", "published": "2026-05-20", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Harvey Command Center (product page)", "url": "https://www.harvey.ai/platform/command-center", "published": null, "accessed": "2026-12-06"},
+    {"id": "S3", "title": "CoCounsel: Usage analytics", "url": "https://www.thomsonreuters.com/en-us/help/cocounsel/legal/administration/usage-analytics", "published": null, "accessed": "2026-12-06"},
+    {"id": "S4", "title": "How GÖRG achieved 96%+ weekly active usage with Legora", "url": "https://legora.com/newsroom/how-g%C3%B6rg-achieved-96-weekly-active-usage-with-legora", "published": null, "accessed": "2026-12-06"},
+    {"id": "S5", "title": "Intapp and Legora partner on governed AI", "url": "https://finance.yahoo.com/technology/ai/articles/intapp-legora-partner-deliver-governed-100000594.html", "published": "2026-08", "accessed": "2026-12-06"},
+    {"id": "S6", "title": "Litera One (product page)", "url": "https://www.litera.com/litera-one", "published": null, "accessed": "2026-12-06"},
+    {"id": "S7", "title": "Which Legal AI Tools Are Law Firms Actually Using? (Artificial Lawyer)", "url": "https://www.artificiallawyer.com/2025/06/02/which-legal-ai-tools-are-law-firms-actually-using/", "published": "2025-06-02", "accessed": "2026-12-06"},
+    {"id": "S8", "title": "ILTACON News Round-Up Part 4", "url": "https://www.lawnext.com/2026/09/iltacon-news-round-up-part-4-the-business-of-law-litera-aderant-oddr-tre-ai-intapp.html", "published": "2026-09", "accessed": "2026-12-06"},
+    {"id": "S9", "title": "Microsoft 365 Copilot (product page)", "url": "https://www.microsoft.com/en-us/microsoft-365-copilot", "published": null, "accessed": "2026-12-06"},
+    {"id": "S10", "title": "ChatGPT Enterprise (product page)", "url": "https://openai.com/chatgpt/enterprise/", "published": null, "accessed": "2026-12-06"}
+  ]
+}

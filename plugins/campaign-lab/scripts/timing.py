@@ -7,7 +7,8 @@ Usage:  cl-time <run> begin                      the run's clock starts (at the 
         cl-time <run> ask <what>                 a wait for the user starts (closed by the next prompt or `answer`)
         cl-time <run> answer                     the open wait ends
         cl-time <run> left <step>                minutes used and left in the step's time budget (agents may run it)
-        cl-time <run> report [--json]            minutes per step, the coordinator's, waits, machine time vs the target
+        cl-time <run> report [--json]            minutes per step and per pass, the coordinator's, waits, machine time vs the target
+        cl-time <run> sleep <from> <to> --source S   records a sleep the heartbeat missed (e.g. from `pmset -g log`); left out
         cl-time <run> finish                     the run's clock stops
         cl-time --hook                           hooks: UserPromptSubmit, Stop, Pre/PostToolUse, SubagentStop (stdin)
 
@@ -144,16 +145,18 @@ def report(run, t=None):
     wall = secs(t["started"], end)
     waits = sum(w["seconds"] for w in t.get("waits", [])) + (secs(t["open_wait"]["started"], end) if t.get("open_wait") else 0)
     dt = datetime.fromisoformat
-    gaps = sleep_gaps(run, dt(t["started"]), dt(end))
+    gaps = sorted(sleep_gaps(run, dt(t["started"]), dt(end)) + [(dt(z["from"]), dt(z["to"])) for z in t.get("sleeps", [])])
     wspans = [(dt(w["started"]), dt(w["ended"])) for w in t.get("waits", [])]
     wspans += [(dt(t["open_wait"]["started"]), dt(end))] if t.get("open_wait") else []
     sleep = union_seconds(wspans + gaps) - union_seconds(wspans)  # a sleep during a wait is already left out
     steps, spans = {}, []
     for p in t.get("passes", []):
         parts = cut(dt(p["started"]), dt(p.get("ended") or end), gaps)
-        row = steps.setdefault(p["step"], {"seconds": 0, "passes": 0, "by": p.get("by", "agent")})
-        row["seconds"] += sum((b - a).total_seconds() for a, b in parts)
+        row = steps.setdefault(p["step"], {"seconds": 0, "passes": 0, "by": p.get("by", "agent"), "each": []})
+        sec = sum((b - a).total_seconds() for a, b in parts)
+        row["seconds"] += sec
         row["passes"] += 1
+        row["each"].append({"why": p.get("why", "first"), "minutes": round(sec / 60, 1)})  # V146: minutes per pass
         if p.get("by", "agent") == "agent":
             spans += parts
     machine = max(0.0, wall - waits - sleep)
@@ -161,7 +164,8 @@ def report(run, t=None):
     return {"machine_seconds": round(machine), "wait_seconds": round(waits), "wall_seconds": round(wall),
             "sleep_seconds": round(sleep), "agent_seconds": round(union_seconds(spans)), "coordinator_seconds": round(max(0.0, machine - union_seconds(spans))),
             "target_minutes": TARGETS.get(level, 60), "effort": level, "finished": bool(t.get("ended")),
-            "steps": {k: {"minutes": round(v["seconds"] / 60, 1), "passes": v["passes"], "by": v["by"]} for k, v in steps.items()}}
+            "steps": {k: {"minutes": round(v["seconds"] / 60, 1), "passes": v["passes"], "by": v["by"], "each": v["each"]}
+                      for k, v in steps.items()}}
 
 
 def cmd(run, action, args):
@@ -220,6 +224,11 @@ def cmd(run, action, args):
         t["open_wait"] = {"what": " ".join(args) or "question", "started": at}
     elif action == "answer":
         close_wait(t, at)
+    elif action == "sleep":
+        if len(args) < 4 or args[2] != "--source" or secs(args[0], args[1]) <= 0:
+            print("usage: cl-time <run> sleep <from ISO> <to ISO> --source <where it was measured>")
+            return 2
+        t.setdefault("sleeps", []).append({"from": args[0], "to": args[1], "source": " ".join(args[3:])})
     elif action == "finish":
         for p in open_passes(t):
             p["ended"] = at
@@ -246,6 +255,9 @@ def cmd(run, action, args):
             return 0
         for k, v in r["steps"].items():
             print("%-20s %6.1f min  %d pass%s  %s" % (k, v["minutes"], v["passes"], "" if v["passes"] == 1 else "es", v["by"]))
+            if v["passes"] > 1:
+                for i, e in enumerate(v["each"], 1):
+                    print("  pass %d %-11s %6.1f min" % (i, e["why"], e["minutes"]))
         print("%-20s %6.1f min" % ("coordinator", r["coordinator_seconds"] / 60))
         print("%-20s %6.1f min (not counted)" % ("waiting for you", r["wait_seconds"] / 60))
         print("%-20s %6.1f min" % ("sleep left out", r["sleep_seconds"] / 60))
@@ -287,8 +299,14 @@ def hook(stdin):
         act = active_run(root)
         if act:
             heartbeat(act[1])  # E5: agents' calls too, so a sleep inside an agent pass shows as a gap
+        if ev == "SubagentStart" and act:
+            return must_read(root, call.get("agent_type") or "")
         if ev == "SubagentStop" and act:
             return subagent_stop(act[1], call.get("agent_type") or "")
+        if ev == "Stop" and act and not call.get("stop_hook_active") and wrap_up_due(act[1]):
+            print(json.dumps({"decision": "block", "reason": "The recommendation is written: the wrap-up starts by itself "
+                              "(rules.md, V145). Ask questions.json final_rating now and go on with the wrap-up."}))
+            return 0
         if call.get("agent_type") or call.get("agent_id"):
             return 0  # an agent's own tool call: its pass is timed by start/end
         at = now()
@@ -338,6 +356,38 @@ def hook(stdin):
     except Exception:  # noqa: BLE001 - a timing hook never stops the run
         pass
     return 0
+
+
+MUST_READ = ("strategist",)  # V147: agents that always get learnings.md and the playbook, by code
+
+
+def must_read(root, kind):
+    """V147: the strategist's context gets the project's learnings.md and the playbook (the project's own, else the
+    plugin's) as must-read files, whatever the coordinator's brief says (SubagentStart additionalContext)."""
+    if kind.split(":", 1)[-1] not in MUST_READ:
+        return 0
+    plugin = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    book = os.path.join(root, "playbook.md")
+    files = [os.path.join(root, "learnings.md"), book if os.path.exists(book) else os.path.join(plugin, "reference", "playbook.md")]
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SubagentStart", "additionalContext":
+          "Must read before you plan (rules.md, V147): %s. Follow what they say worked, don't repeat a failed test, "
+          "and cite the entries you used in decisions." % " and ".join(f for f in files if os.path.exists(f))}}))
+    return 0
+
+
+def wrap_up_due(run):
+    """V145: the run's recommendation is done and its wrap-up is not (runs from 1.2.0-dev.11 on)."""
+    try:
+        st = json.load(open(os.path.join(run, "state.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import check_step
+    steps = st.get("steps") or {}
+    return (check_step.version(st.get("plugin_version")) >= check_step.WIDE_FROM
+            and st.get("status") not in ("stopped", "complete")
+            and (steps.get("10-recommendation") or {}).get("status") == "done"
+            and (steps.get("wrap-up") or {}).get("status") != "done")
 
 
 def subagent_stop(run, kind):

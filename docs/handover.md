@@ -4,7 +4,7 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 
 ## Start here
 
-**Version and branch.** Branch `plan-balancing`, plugin version **1.2.0-dev.10** (`plugins/campaign-lab/.claude-plugin/plugin.json`). Nothing on this branch is pushed or released. Main holds **v1.1.8** (tag `campaign-lab--v1.1.8`), and the Claude artifact "Campaign Lab v7" holds that same build (`docs/artifact.json`). 1.2.0 is released only on the owner's yes.
+**Version and branch.** Branch `plan-balancing`, plugin version **1.2.0-dev.13** (release 1.2.0 round below) (`plugins/campaign-lab/.claude-plugin/plugin.json`). Nothing on this branch is pushed or released. Main holds **v1.1.8** (tag `campaign-lab--v1.1.8`), and the Claude artifact "Campaign Lab v7" holds that same build (`docs/artifact.json`). 1.2.0 is released only on the owner's yes.
 
 **Commits on `plan-balancing` since main (oldest first):**
 
@@ -24,9 +24,29 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 | (this commit) | **1.2.0-dev.10**: the strategist on Opus with 9 minutes; soft flags for an uncited research step and single-proof copy (V140); this handover |
 
 **Purpose** (owner's shortened wording with three additions, approved 2026-12-06; the same text heads `CLAUDE.md`, `skills/run/SKILL.md` and `rules.md`):
-> Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs five decisions: channel mix, budget, KPI targets, funnel (how attention turns into the key metric), and offer and messaging (from how competitors advertise and where the audience can be reached), with the likely cost and outcome of each path. Checkpoint 1 reviews the research and key metrics. At checkpoints 2 and 3 the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation. The forecast is directional, not a guarantee. Copy is a mock-up: angle, keywords, one call to action. Cut or keep light any step that doesn't change one of the five decisions. Quick under 30 minutes, Full under 60. This purpose judges every rule and step.
+> Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs five decisions: channel mix, budget, KPI targets, funnel (how attention turns into the key metric), and offer and messaging (from how competitors advertise and where the audience can be reached), with the likely cost and outcome of each path. Checkpoint 1 reviews the research and key metrics. At checkpoints 2 and 3 the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation. The forecast is directional, not a guarantee. Copy is a mock-up: angle, keywords, one call to action. Cut or keep light any step that doesn't change one of the five decisions. Quick under 30 minutes; Full aims for 60 (about 70 today). This purpose judges every rule and step.
 
 **The owner's working rules for this round:** efficiency, not more features (add something only if it replaces something slower or keeps the run safe and working). Full keeps every check. Commit on `plan-balancing` only; no push and no release without a yes.
+
+### 1.2.0 release round (2026-12-06, 1.2.0-dev.11 to dev.13)
+
+**Full run times: 105 (xAI) → 93.7 (Cohere) → 70.6 (Harvey).** The speed fixes work; the owner accepts about 70 for 1.2.0. **Goal for 1.2.1: Full under 60, mainly by moving the coordinator's busywork into code** (Harvey: coordinator alone 16.4 minutes against a 5-minute budget).
+
+Built for 1.2.0 (V141–V148, `tests/test_release_120.py`):
+- V141 wide channel scan in the one market pass (8 kinds, denied before the write); replaces the "look wider" pass (Harvey: 9.3 min).
+- V142 no invented defaults: `unknown: …`, a range at least 3× wide, the channel a probe; `cl-plan` does it by code.
+- V143 `data.changed_why` when numbers move more than 10% between checkpoints 2 and 3; checkpoint 3 prints it.
+- V144 campaign type in two levels (Awareness, Traffic, Engagement, Lead gen, Conversion; optional focus), asked in chat; Inputs shows "Lead gen · Demand gen". Connections hint: Google Ads, LinkedIn Ads, HubSpot, Clay.
+- V145 the wrap-up starts by itself (a Stop hook sends the coordinator back once).
+- V146 minutes per pass in `cl-time report`; `cl-time <run> sleep` records a sleep the heartbeat missed; the coordinator at `effort: medium` (probe: a skill's own effort wins over the session's).
+- V147 the strategist gets learnings.md and the playbook by a SubagentStart hook (probe: it reaches plugin agents).
+- V148 shipped examples are frozen with the version they were made on: a release never rebuilds or re-runs past examples; the page is to show each run's version (1.2.1).
+- Fixed on the way: a cl-plan option's empty `channel` in `08-simulation.json`; the Inputs "Campaign type" showed the goal's first type, not Setup's; nested brackets in the market "found" line.
+- Speed guard: no step budget went up (`SpeedGuard` test fails if one does). Estimated effect: about −8 to −11 minutes against Harvey's 70.6 (wide scan −7, coordinator medium −2 to −4, the rest under +1 together); estimated until a run measures it.
+
+**Examples.** Harvey (`example-harvey-command-center`, made on 1.2.0-dev.10) ships in 1.2.0, copied as run, its code files regenerated (numbers identical), headlines trimmed to 140, worded by `wording.py`. **Cohere moves to 1.2.1**: its `06-strategy.json` is 16 KB (a hard stop) and it lacks `raw/08-sim-output-nostop.json`. Its wrap-up is finished (rating 4/5). Its `state.json` says dev.10 because the wrap-up resumed on dev.10 restamped it; the plan was made on 1.2.0-dev.6, so ship it as dev.6 (rebuilding it as dev.10 re-applied V136 and cut its MQLs from 83 to 16). Its timing: 93.7 min for the run plus 9.7 for the resumed wrap-up, with the 373.5-minute sleep recorded by `cl-time sleep` from `pmset -g log`.
+
+**For 1.2.1 (not built):** move the coordinator's remaining busywork into code (16.4 → 5 min); ship Cohere (trim its strategy file under 16 KB, add the no-stop output, freeze it on dev.6); show each run's plugin version on the page (V148).
 
 ### Measured timings
 

@@ -1,0 +1,44 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "10-recommendation",
+ "run": "runs/example-harvey-command-center",
+ "written": "2026-12-06T18:54:14+01:00",
+ "findings": [
+  {
+   "id": "10-F1",
+   "text": "No rival in Command Center's 3 competitor segments publishes cross-firm peer benchmarking or legal-specific usage breakdowns.",
+   "label": "observed",
+   "upstream": ["01-F2", "01-F3", "02-F1"]
+  },
+  {
+   "id": "10-F2",
+   "text": "82% of law firms don't collect AI-ROI metrics or don't know if they do; only 15% measure it.",
+   "label": "observed",
+   "upstream": ["04-F3"]
+  },
+  {
+   "id": "10-F3",
+   "text": "King & Wood Mallesons' Chief Innovation Officer tracks 97% Harvey adoption rigorously.",
+   "label": "observed",
+   "upstream": ["05-F3", "P8"]
+  },
+  {
+   "id": "10-F4",
+   "text": "The chosen option (benchmark-report) simulates 70% chance under $430/MQL, 58 MQL P50 (19-99), $351 P50 (P10-P90 $217-$597).",
+   "label": "simulated",
+   "upstream": ["08s-F1"]
+  },
+  {
+   "id": "10-F5",
+   "text": "LinkedIn's CTR and CPM assumptions failed their source check and were widened to the source page's overall average (0.65%/$60), moving the ceiling from $410 to $430 to hold 70% at the approved split.",
+   "label": "observed",
+   "upstream": ["08m-F3", "08m-F5"]
+  },
+  {
+   "id": "10-F6",
+   "text": "Google Search and the ILTACON newsletter both stay under the 15-MQL floor at this budget and are kept as probes, not resized or dropped.",
+   "label": "simulated",
+   "upstream": ["06-F1", "08m-F5"]
+  }
+ ]
+}

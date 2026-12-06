@@ -158,8 +158,18 @@ def cp3(run, st, goal, cur, words):
             simulate.money(sum(float(p["budget"]) for p in parts), cur), days, simulate.money(res[metric]["p50"], cur), words[1],
             chance, n(res[vol]["p50"]), words[0]))
     lines += rows
+    import check_step
+    mv = check_step.moved(run, goal)  # V143: the numbers that moved since checkpoint 2, with the media plan's one-line why
+    if mv:
+        fmt = lambda w, v: simulate.money(v, cur) if w in ("budget", metric) else n(v)
+        lines.append("Changed since checkpoint 2: %s. Why: %s" % (
+            "; ".join("%s %s → %s" % ({vol: words[0], metric: "cost per " + words[1]}.get(w, w), fmt(w, a), fmt(w, b))
+                      for w, a, b in mv), mp.get("changed_why") or "not given yet"))
+    probes = [simulate._part_id(p, i) for c in cfg.get("options") or [] if c.get("id") == pick
+              for i, p in enumerate(simulate._paid_parts(c)[1]) if p.get("probe")]
+    if probes:
+        lines.append("Probes (an input is unknown, so the result is a test, not a forecast): " + ", ".join(probes))
     try:
-        import check_step
         hard, warn = check_step.check(run, "07-copy")
         flags = [w.split("\n")[0][6:] for w in warn if w.startswith("flag: ")]
         lines.append("Copy check: %d to fix, %d flags%s" % (len(hard), len(flags), (": " + "; ".join(f[:90] for f in flags[:2])) if flags else ""))

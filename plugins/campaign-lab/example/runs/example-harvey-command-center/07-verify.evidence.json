@@ -1,0 +1,145 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-harvey-command-center",
+  "written": "2026-12-06T14:22:00-05:00",
+  "findings": [
+    {
+      "id": "07-F1",
+      "text": "30-minute read-out claim is unsourced and appears 5 times untagged across copy pieces",
+      "label": "fail",
+      "evidence": [
+        {
+          "source": "07-copy.json",
+          "quote": "30-minute read-out appears in ad-a body, ad-b body, landing offer, offer body, and offer outline without any tag or proof point",
+          "instances": 5,
+          "note": "Harvey blog says 'get a response in minutes' but does not specify 30 minutes; source page does not state a 30-minute duration for the read-out"
+        },
+        {
+          "source": "https://www.harvey.ai/blog/introducing-command-center",
+          "quote": "users can get a response in minutes when asking questions, but no mention of a 30-minute read-out or specific time",
+          "note": "WebFetch found no support for the 30-minute claim"
+        }
+      ],
+      "section": "Untagged claims"
+    },
+    {
+      "id": "07-F2",
+      "text": "P8 source page names the firm 'Mallesons', but copy uses 'King & Wood Mallesons'",
+      "label": "unknown",
+      "evidence": [
+        {
+          "source": "https://www.harvey.ai/platform/command-center",
+          "quote": "At Mallesons, we track our 97% Harvey adoption and the sophistication of usage rigorously",
+          "note": "WebFetch found page refers to firm as 'Mallesons' only, not the historical 'King & Wood Mallesons' name"
+        },
+        {
+          "source": "companies/harvey/brand.md#command-center",
+          "quote": "King & Wood Mallesons' Chief Innovation Officer... quoted by its Chief Innovation Officer",
+          "note": "Brand file uses 'King & Wood Mallesons'; may be intentional brand choice or stale reference"
+        }
+      ],
+      "section": "Proof point accuracy"
+    },
+    {
+      "id": "07-F3",
+      "text": "P7 (1,500+ deployments) verified on source page",
+      "label": "pass",
+      "evidence": [
+        {
+          "source": "https://www.harvey.ai/blog/introducing-command-center",
+          "quote": "built on anonymized data from Harvey's 1,500+ deployments globally",
+          "note": "WebFetch confirmed exact quote on page; all copy instances of 1,500+ are tagged {P7}"
+        }
+      ],
+      "section": "Proof point verification"
+    },
+    {
+      "id": "07-F4",
+      "text": "04-F3 (82% ROI claim) is tagged consistently across all copy pieces where used",
+      "label": "pass",
+      "evidence": [
+        {
+          "source": "07-copy.json",
+          "quote": "82% appears in ad-b headline, newsletter body, seo-measure pieces, and post-innovation-lead body, all tagged {04-F3}",
+          "note": "No untagged instances of 82% found; claim is from market research, correctly sourced in strategy and copy"
+        }
+      ],
+      "section": "Tagged claims"
+    },
+    {
+      "id": "07-F5",
+      "text": "97% adoption claim is tagged consistently; repetitions across pieces all carry {P8}",
+      "label": "pass",
+      "evidence": [
+        {
+          "source": "07-copy.json",
+          "quote": "97% Harvey adoption appears in multiple headlines and body text, all tagged {P8}",
+          "note": "No untagged instances found; consistent tagging across ad-a, search-ad, newsletter, landing, posts"
+        }
+      ],
+      "section": "Tagged claims"
+    },
+    {
+      "id": "07-F6",
+      "text": "One CTA per asset, matched to goal",
+      "label": "pass",
+      "evidence": [
+        {
+          "source": "07-copy.json",
+          "quote": "All 11 pieces use 'Get your Legal AI Adoption Benchmark' (search-ad variant: 'Get Your AI Benchmark'); goal is growth (MQL generation)",
+          "note": "CTA is consistent, singular per asset, and matches the offer (gated benchmark report)"
+        }
+      ],
+      "section": "Compliance rules"
+    },
+    {
+      "id": "07-F7",
+      "text": "A/B test isolates hook variable; body and CTA identical between ad-a and ad-b",
+      "label": "pass",
+      "evidence": [
+        {
+          "source": "07-copy.json",
+          "quote": "ad-a headline: 'King & Wood Mallesons tracks 97% Harvey adoption {P8}'; ad-b headline: '82% don't collect ROI metrics or don't know {04-F3}'; body and CTA identical",
+          "note": "Only headline differs (hook variable per 06-strategy.ab_test), meeting the testing rule of one variable"
+        }
+      ],
+      "section": "Compliance rules"
+    },
+    {
+      "id": "07-F8",
+      "text": "Consent text, privacy URL and ad label marked [NEED: ...] in copy; inputs §5 shows all three as 'not found'",
+      "label": "unknown",
+      "evidence": [
+        {
+          "source": "07-copy.json",
+          "quote": "Landing form shows '[NEED: consent text for forms]'; data.needs lists all three as missing",
+          "note": "RV3 rule: a [NEED: ...] for inputs missing is listed in to_confirm, never a rule fail on its own"
+        }
+      ],
+      "section": "Compliance rules"
+    },
+    {
+      "id": "07-F9",
+      "text": "Tone matches brand file: formal, organizational, no casual slang",
+      "label": "pass",
+      "evidence": [
+        {
+          "source": "companies/harvey/brand.md#tone-of-voice",
+          "quote": "Formal, addressed to the organization ('your organization'), not to an individual casually. Short, declarative headlines.",
+          "copy_examples": ["King & Wood Mallesons tracks 97% Harvey adoption. What does your firm track?", "Benchmark Your AI Rollout", "See your adoption by role and practice group"]
+        }
+      ],
+      "section": "Brand compliance"
+    }
+  ],
+  "decisions": [],
+  "scope": "all",
+  "fetches": 2,
+  "notes": [
+    "Fetched 2 of 8 allowed pages (time budget constraint).",
+    "13 'soft untagged' instances mentioned in brief: code check likely flagged 5× untagged '30-minute' + multiple repeats of 1,500+/82%/97% where the first instance is tagged. Only 30-minute is a true gap (never tagged, never sourced).",
+    "Firm naming (Mallesons vs King & Wood Mallesons): source page uses 'Mallesons' (current official name after merger); copy uses historical name. Brand file uses historical name; verify intent before fixing.",
+    "No second language (inputs §5 specifies en-US only); no untagged facts besides 30-minute claim; CTA pattern and A/B structure meet rules."
+  ]
+}

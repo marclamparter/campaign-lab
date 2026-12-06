@@ -1,0 +1,106 @@
+{
+ "metric": "cost_per_mql",
+ "bar": 0.7,
+ "target": 1129.0,
+ "locks": {
+  "budget": "fixed",
+  "target": false,
+  "days": false
+ },
+ "must_use": [
+  "google-search",
+  "linkedin"
+ ],
+ "start": {
+  "budget": 25000,
+  "days": 56,
+  "parts": [
+   {
+    "part": "google-search",
+    "channel": "google",
+    "share": 0.55,
+    "budget": 13750,
+    "results_p50": 13.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "linkedin",
+    "channel": "linkedin",
+    "share": 0.45,
+    "budget": 11250,
+    "results_p50": 31.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   }
+  ],
+  "chance": 0.9584,
+  "target_at_70": 658,
+  "p50": 532,
+  "volume": 47.0,
+  "volume_metric": "mql"
+ },
+ "plans_tried": 4,
+ "runs": 5000,
+ "seed": 42,
+ "pick": {
+  "budget": 25000,
+  "days": 56,
+  "parts": [
+   {
+    "part": "google-search",
+    "channel": "google",
+    "share": 0.55,
+    "budget": 13750,
+    "results_p50": 13.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "linkedin",
+    "channel": "linkedin",
+    "share": 0.45,
+    "budget": 11250,
+    "results_p50": 31.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   }
+  ],
+  "chance": 0.7144,
+  "target_at_70": 658,
+  "p50": 532,
+  "volume": 47.0,
+  "volume_metric": "mql"
+ },
+ "target_set": 660.0,
+ "reaches": true,
+ "changes": [
+  {
+   "lever": "target",
+   "from": 1129.0,
+   "to": 660.0,
+   "chance_before": 0.9584
+  }
+ ],
+ "blocked": null,
+ "alternatives": [],
+ "choices": [
+  {
+   "id": "approve",
+   "recommended": true,
+   "chance": 0.7144
+  }
+ ],
+ "floor": 15,
+ "flags": [
+  "google: 55% ($13,750) buys about 13 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe."
+ ]
+}

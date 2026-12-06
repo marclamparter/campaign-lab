@@ -1,0 +1,89 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "05-brand",
+  "agent": "brand-auditor",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T00:00:00+01:00",
+  "status": "partial",
+  "headline": "Command Center launched May 2026 on current company proof; availability is early access/waitlist.",
+  "evidence": "runs/example-harvey-command-center/05-brand.evidence.json",
+  "report": "companies/harvey/brand.md",
+  "inputs": [],
+  "industry": "Legal AI (AI-native software for law firms and in-house legal teams), S1",
+  "summary": [
+    "Harvey: enterprise AI for law firms and in-house legal teams, on security, ethical walls and AI agents (S1).",
+    "Command Center (20 May 2026): adoption analytics for Innovation/Legal Ops/KM/IT leads, benchmarked on 1,500+ deployments (S2, S3).",
+    "Launched in Early Access/waitlist; GA status unconfirmed. Competitor line pending (01-competitors.json not yet written). Full proof list in brand.md / evidence file."
+  ],
+  "key_findings": [
+    {"id": "05-F1", "text": "'One platform for all legal AI work', for law firms and in-house legal teams.", "label": "observed"},
+    {"id": "05-F2", "text": "Command Center: analytics, benchmarking and agentic insights for AI transformation.", "label": "observed"},
+    {"id": "05-F3", "text": "King & Wood Mallesons' Chief Innovation Officer: 97% Harvey adoption, tracked rigorously.", "label": "observed"}
+  ],
+  "key_numbers": {
+    "deployments_benchmarked": {"value": 1500, "unit": "deployments", "source": "S3", "type": "observed"}
+  },
+  "decisions": [
+    {"id": "05-D1", "decision": "vs_competitors written last, from 01-competitors's 3 segments/8 names.", "why": "01-competitors.json existed by the time this step closed (V103).", "based_on": [], "alternatives": []}
+  ],
+  "data": {
+    "brand_file": "companies/harvey/brand.md",
+    "positioning": "Harvey is enterprise AI for law firms and in-house legal teams: AI agents, secure workspaces and benchmarking analytics that let legal organizations scale capacity without proportional headcount growth (S1).",
+    "products": [
+      {
+        "product": "command-center",
+        "name": "Command Center",
+        "category": "AI adoption analytics and governance layer for enterprise legal AI deployments (S2)",
+        "positioning": "Gives Innovation and Legal Operations leads the usage analytics, peer benchmarking and agentic insights to run their Harvey rollout (S2, S3).",
+        "usp": "Only legal-AI adoption dashboard benchmarked on 1,500+ live Harvey deployments, not a generic BI layer on a general AI tool (P7).",
+        "usp_label": "inferred",
+        "vs_competitors": {"text": "Dedicated governance layer vs bundled analytics (CoCounsel, Legora, Lexis+ AI); Harvey-native peer benchmarking vs governance add-ons (Intapp, Litera, iManage Insight+); legal-specific breakdowns vs horizontal consoles (Microsoft Copilot, ChatGPT Enterprise).", "segment": "3 segments: platform-bundled analytics, firm-governance/intelligence, general enterprise consoles", "label": "inferred", "based_on": ["01-competitors: 8 names, 2026-12-06"], "status": "done"},
+        "audience": "Innovation, Legal Operations, Knowledge Management and IT leads at law firms (incl. AmLaw 100) and in-house legal depts already on Harvey.",
+        "core_messages": [
+          {"message": "See who is using Harvey, on what work, so you know where rollout needs attention.", "proof_points": ["P3"]},
+          {"message": "Benchmark adoption against peers, built on 1,500+ deployments.", "proof_points": ["P7", "P8"]},
+          {"message": "Ask questions over your usage data in plain language, get a report in minutes.", "proof_points": ["P9"]}
+        ],
+        "proof_strength": "mixed",
+        "proof_note": "Features are current on Harvey's own pages plus one named customer (97% adoption, King & Wood Mallesons); launch was Early Access/waitlist, current availability unconfirmed.",
+        "last_checked": "2026-12-06"
+      }
+    ],
+    "proof_points_top": [
+      {"id": "P1", "product": "all", "claim": "3,500+ legal organizations build on Harvey", "status": "current", "sources": ["S1"]},
+      {"id": "P5", "product": "all", "claim": "80+ AmLaw 100 firms use Harvey", "status": "current", "sources": ["S1"]},
+      {"id": "P6", "product": "all", "claim": "Raised $550M at $15.5B valuation, 9 Sep 2026", "status": "current", "sources": ["S4"]},
+      {"id": "P7", "product": "command-center", "claim": "Benchmarking built on 1,500+ Harvey deployments globally", "status": "current", "sources": ["S3"]},
+      {"id": "P8", "product": "command-center", "claim": "King & Wood Mallesons: 97% Harvey adoption, tracked rigorously (Chief Innovation Officer)", "status": "current", "sources": ["S2", "S7"]},
+      {"id": "P11", "product": "command-center", "claim": "Launched 20 May 2026 in Early Access with a limited waitlist", "status": "dated", "sources": ["S3", "S5"]}
+    ],
+    "proof_points_note": "P1-P12 in full, with exact quotes, in brand.md's Proof points table and 05-brand.evidence.json.",
+    "tone": {"address": "formal", "traits": ["short declarative headlines", "'Frontier'/'Professional Class' vocabulary"]},
+    "ctas": ["Request a Demo (/contact-sales)", "Join the Command Center waitlist"],
+    "audiences": ["Law firms (incl. AmLaw 100)", "In-house legal teams", "Innovation/Legal Ops/KM/IT leads"],
+    "offers": [
+      {"offer": "Request a Demo", "type": "demo", "product": "all", "link": "https://www.harvey.ai/contact-sales", "gated": true, "last_seen": "2026-12-06", "status": "current", "language": "en", "language_gap": null, "sources": ["S1"]},
+      {"offer": "Command Center Early Access waitlist", "type": "trial", "product": "command-center", "link": "https://www.harvey.ai/platform/command-center", "gated": true, "last_seen": "2026-12-06", "status": "current", "language": "en", "language_gap": null, "sources": ["S2", "S3"]}
+    ],
+    "changes": ["First audit for Harvey; brand file filled from empty template."],
+    "inconsistencies": ["P2 (25+ hrs/month) has no stated methodology.", "Evan Shenkman's quote on the Command Center page gives no firm affiliation; not used as core-message proof."]
+  },
+  "gaps": [
+    "From public social data (LinkedIn/X/Reddit) and public YouTube data. Connect LinkedIn Community Management API / X API / Reddit Data API / YouTube Data API v3 for more depth.",
+    "Community/developer channels: inputs file lists none; not re-checked under the 6-min budget.",
+    "default: offers list partial (resource/white-paper pages not checked under time budget)",
+    "Command Center's current general-availability status not re-confirmed this run."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Harvey homepage", "url": "https://www.harvey.ai", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Harvey Command Center product page", "url": "https://www.harvey.ai/platform/command-center", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Harvey blog: Introducing Command Center", "url": "https://www.harvey.ai/blog/introducing-command-center", "published": "2026-05-20", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "Harvey Newsroom", "url": "https://www.harvey.ai/newsroom", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "LawNext: Harvey Launches Command Center", "url": "https://www.lawnext.com/2026/05/harvey-launches-command-center-for-managing-enterprise-ai-adoption-and-partners-with-deepjudge-on-institutional-knowledge.html", "published": "2026-05-20", "accessed": "2026-12-06"},
+    {"id": "S7", "title": "Harvey blog: Michelle Mahoney profile", "url": "https://www.harvey.ai/blog/for-michelle-mahoney-innovation-starts-with-people", "accessed": "2026-12-06"},
+    {"id": "S8", "title": "Harvey blog: Tony Capecci profile", "url": "https://www.harvey.ai/blog/tony-capecci-is-building-practical-pathways-for-legal-innovation", "accessed": "2026-12-06"}
+  ]
+}

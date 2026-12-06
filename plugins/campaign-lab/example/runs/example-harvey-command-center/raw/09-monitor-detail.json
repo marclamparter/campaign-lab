@@ -1,0 +1,628 @@
+{
+ "options": [
+  {
+   "id": "benchmark-report-lean",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-benchmark-report-lean.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "linkedin-cpl-cap",
+     "rule": "cpl > 150 for 5 day(s) from day 14",
+     "action": "pause",
+     "share_triggered": 0.187,
+     "trigger_day": {
+      "p10": 18.0,
+      "p50": 18.0,
+      "p90": 42.0
+     }
+    },
+    {
+     "id": "linkedin-mql-cap",
+     "rule": "cost_per_mql > 430 for 7 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.1096,
+     "trigger_day": {
+      "p10": 27.0,
+      "p50": 29.0,
+      "p90": 47.0
+     }
+    },
+    {
+     "id": "linkedin-freq-cap",
+     "rule": "frequency > 8 for 3 day(s) from day 10",
+     "action": "flag",
+     "share_triggered": 0.0028,
+     "trigger_day": {
+      "p10": 51.6,
+      "p50": 55.5,
+      "p90": 56.0
+     }
+    },
+    {
+     "id": "google-cpl-cap",
+     "rule": "cpl > 150 for 5 day(s) from day 14",
+     "action": "pause",
+     "share_triggered": 0.7334,
+     "trigger_day": {
+      "p10": 18.0,
+      "p50": 18.0,
+      "p90": 23.0
+     }
+    },
+    {
+     "id": "google-mql-cap",
+     "rule": "cost_per_mql > 430 for 7 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.066,
+     "trigger_day": {
+      "p10": 27.0,
+      "p50": 27.0,
+      "p90": 47.0
+     }
+    },
+    {
+     "id": "newsletter-mql-cap",
+     "rule": "cost_per_mql > 430 for 1 day(s) from day 56",
+     "action": "flag",
+     "share_triggered": 0.811,
+     "trigger_day": {
+      "p10": 56.0,
+      "p50": 56.0,
+      "p90": 56.0
+     }
+    }
+   ],
+   "fatigue": [
+    {
+     "day": 12,
+     "signal": "benchmark-report-lean/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs",
+     "action": "warn: CTR down, prepare new creative"
+    },
+    {
+     "day": 29,
+     "signal": "benchmark-report-lean/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs",
+     "action": "refresh creative or widen audience now"
+    }
+   ],
+   "ab": {
+    "variable": "hook",
+    "metric": "ctr",
+    "split": 0.5,
+    "baseline_rate_p50": 0.006365,
+    "mde_relative": 0.2,
+    "confidence": 0.95,
+    "power": 0.8,
+    "needed_per_variant": 67346,
+    "trials_per_variant": {
+     "p10": 32532,
+     "p50": 92937,
+     "p90": 123853
+    },
+    "unit": "impressions",
+    "share_sample_reached": 0.7376,
+    "share_winner_called": 0.35,
+    "share_called_correctly": 0.9937,
+    "day_called": {
+     "p10": 30.0,
+     "p50": 40.0,
+     "p90": 56.0
+    },
+    "callable": true,
+    "rule": "Winner only when each variant has 67346 impressions, 30+ successes and 7+ days; two looks at most (sample reached, last day), each at alpha/2.",
+    "share_called_by_day": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0002,
+     0.0012,
+     0.0022,
+     0.0046,
+     0.0078,
+     0.0122,
+     0.0178,
+     0.0264,
+     0.037,
+     0.047,
+     0.0586,
+     0.0726,
+     0.087,
+     0.104,
+     0.1208,
+     0.1376,
+     0.1528,
+     0.1686,
+     0.186,
+     0.2002,
+     0.212,
+     0.223,
+     0.2328,
+     0.2428,
+     0.2512,
+     0.258,
+     0.262,
+     0.266,
+     0.2698,
+     0.2724,
+     0.2762,
+     0.277,
+     0.279,
+     0.28,
+     0.35
+    ]
+   },
+   "actions": [
+    {
+     "day": 12,
+     "action": "Day 12 (P50): warn: CTR down, prepare new creative (benchmark-report-lean/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs)."
+    },
+    {
+     "day": 18,
+     "action": "Day 18 (P50): linkedin-cpl-cap triggers in 19% of runs: pause (benchmark-report-lean/paid/linkedin)."
+    },
+    {
+     "day": 18,
+     "action": "Day 18 (P50): google-cpl-cap triggers in 73% of runs: pause (benchmark-report-lean/paid/google-search)."
+    },
+    {
+     "day": 27,
+     "action": "Day 27 (P50): google-mql-cap triggers in 7% of runs: pause (benchmark-report-lean/paid/google-search)."
+    },
+    {
+     "day": 29,
+     "action": "Day 29 (P50): linkedin-mql-cap triggers in 11% of runs: pause (benchmark-report-lean/paid/linkedin)."
+    },
+    {
+     "day": 29,
+     "action": "Day 29 (P50): refresh creative or widen audience now (benchmark-report-lean/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs)."
+    },
+    {
+     "day": 40,
+     "action": "Day 40 (P50): the A/B test on hook can be called (35% of runs)."
+    },
+    {
+     "day": 55,
+     "action": "Day 55 (P50): linkedin-freq-cap triggers in 0% of runs: flag (benchmark-report-lean/paid/linkedin)."
+    },
+    {
+     "day": 56,
+     "action": "Day 56 (P50): newsletter-mql-cap triggers in 81% of runs: flag (benchmark-report-lean/paid/ilta-newsletter)."
+    }
+   ]
+  },
+  {
+   "id": "benchmark-report",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-benchmark-report.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "linkedin-cpl-cap",
+     "rule": "cpl > 150 for 5 day(s) from day 14",
+     "action": "pause",
+     "share_triggered": 0.1832,
+     "trigger_day": {
+      "p10": 18.0,
+      "p50": 18.0,
+      "p90": 41.0
+     }
+    },
+    {
+     "id": "linkedin-mql-cap",
+     "rule": "cost_per_mql > 430 for 7 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.113,
+     "trigger_day": {
+      "p10": 27.0,
+      "p50": 29.0,
+      "p90": 50.0
+     }
+    },
+    {
+     "id": "linkedin-freq-cap",
+     "rule": "frequency > 8 for 3 day(s) from day 10",
+     "action": "flag",
+     "share_triggered": 0.05,
+     "trigger_day": {
+      "p10": 48.0,
+      "p50": 53.0,
+      "p90": 56.0
+     }
+    },
+    {
+     "id": "google-cpl-cap",
+     "rule": "cpl > 150 for 5 day(s) from day 14",
+     "action": "pause",
+     "share_triggered": 0.7374,
+     "trigger_day": {
+      "p10": 18.0,
+      "p50": 18.0,
+      "p90": 19.0
+     }
+    },
+    {
+     "id": "google-mql-cap",
+     "rule": "cost_per_mql > 430 for 7 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.0712,
+     "trigger_day": {
+      "p10": 27.0,
+      "p50": 27.0,
+      "p90": 45.0
+     }
+    },
+    {
+     "id": "newsletter-mql-cap",
+     "rule": "cost_per_mql > 430 for 1 day(s) from day 56",
+     "action": "flag",
+     "share_triggered": 0.8162,
+     "trigger_day": {
+      "p10": 56.0,
+      "p50": 56.0,
+      "p90": 56.0
+     }
+    }
+   ],
+   "fatigue": [
+    {
+     "day": 12,
+     "signal": "benchmark-report/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs",
+     "action": "warn: CTR down, prepare new creative"
+    },
+    {
+     "day": 29,
+     "signal": "benchmark-report/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs",
+     "action": "refresh creative or widen audience now"
+    }
+   ],
+   "ab": {
+    "variable": "hook",
+    "metric": "ctr",
+    "split": 0.5,
+    "baseline_rate_p50": 0.006366,
+    "mde_relative": 0.2,
+    "confidence": 0.95,
+    "power": 0.8,
+    "needed_per_variant": 67329,
+    "trials_per_variant": {
+     "p10": 40562,
+     "p50": 115378,
+     "p90": 154553
+    },
+    "unit": "impressions",
+    "share_sample_reached": 0.792,
+    "share_winner_called": 0.389,
+    "share_called_correctly": 0.9943,
+    "day_called": {
+     "p10": 25.0,
+     "p50": 32.0,
+     "p90": 56.0
+    },
+    "callable": true,
+    "rule": "Winner only when each variant has 67329 impressions, 30+ successes and 7+ days; two looks at most (sample reached, last day), each at alpha/2.",
+    "share_called_by_day": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0004,
+     0.0014,
+     0.002,
+     0.0044,
+     0.0084,
+     0.0162,
+     0.024,
+     0.0354,
+     0.0506,
+     0.07,
+     0.091,
+     0.11,
+     0.1312,
+     0.1532,
+     0.177,
+     0.1968,
+     0.2144,
+     0.2318,
+     0.2476,
+     0.261,
+     0.2722,
+     0.28,
+     0.2866,
+     0.292,
+     0.2968,
+     0.3004,
+     0.3018,
+     0.3042,
+     0.306,
+     0.3068,
+     0.3076,
+     0.3076,
+     0.308,
+     0.308,
+     0.3084,
+     0.3084,
+     0.3086,
+     0.3086,
+     0.3086,
+     0.389
+    ]
+   },
+   "actions": [
+    {
+     "day": 12,
+     "action": "Day 12 (P50): warn: CTR down, prepare new creative (benchmark-report/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs)."
+    },
+    {
+     "day": 18,
+     "action": "Day 18 (P50): linkedin-cpl-cap triggers in 18% of runs: pause (benchmark-report/paid/linkedin)."
+    },
+    {
+     "day": 18,
+     "action": "Day 18 (P50): google-cpl-cap triggers in 74% of runs: pause (benchmark-report/paid/google-search)."
+    },
+    {
+     "day": 27,
+     "action": "Day 27 (P50): google-mql-cap triggers in 7% of runs: pause (benchmark-report/paid/google-search)."
+    },
+    {
+     "day": 29,
+     "action": "Day 29 (P50): linkedin-mql-cap triggers in 11% of runs: pause (benchmark-report/paid/linkedin)."
+    },
+    {
+     "day": 29,
+     "action": "Day 29 (P50): refresh creative or widen audience now (benchmark-report/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs)."
+    },
+    {
+     "day": 32,
+     "action": "Day 32 (P50): the A/B test on hook can be called (39% of runs)."
+    },
+    {
+     "day": 53,
+     "action": "Day 53 (P50): linkedin-freq-cap triggers in 5% of runs: flag (benchmark-report/paid/linkedin)."
+    },
+    {
+     "day": 56,
+     "action": "Day 56 (P50): newsletter-mql-cap triggers in 82% of runs: flag (benchmark-report/paid/ilta-newsletter)."
+    }
+   ]
+  },
+  {
+   "id": "benchmark-report-stretch",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-benchmark-report-stretch.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "linkedin-cpl-cap",
+     "rule": "cpl > 150 for 5 day(s) from day 14",
+     "action": "pause",
+     "share_triggered": 0.2132,
+     "trigger_day": {
+      "p10": 18.0,
+      "p50": 18.0,
+      "p90": 42.0
+     }
+    },
+    {
+     "id": "linkedin-mql-cap",
+     "rule": "cost_per_mql > 430 for 7 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.1086,
+     "trigger_day": {
+      "p10": 27.0,
+      "p50": 28.0,
+      "p90": 49.0
+     }
+    },
+    {
+     "id": "linkedin-freq-cap",
+     "rule": "frequency > 8 for 3 day(s) from day 10",
+     "action": "flag",
+     "share_triggered": 0.2302,
+     "trigger_day": {
+      "p10": 45.0,
+      "p50": 52.0,
+      "p90": 56.0
+     }
+    },
+    {
+     "id": "google-cpl-cap",
+     "rule": "cpl > 150 for 5 day(s) from day 14",
+     "action": "pause",
+     "share_triggered": 0.7474,
+     "trigger_day": {
+      "p10": 18.0,
+      "p50": 18.0,
+      "p90": 19.0
+     }
+    },
+    {
+     "id": "google-mql-cap",
+     "rule": "cost_per_mql > 430 for 7 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.0684,
+     "trigger_day": {
+      "p10": 27.0,
+      "p50": 27.0,
+      "p90": 42.0
+     }
+    },
+    {
+     "id": "newsletter-mql-cap",
+     "rule": "cost_per_mql > 430 for 1 day(s) from day 56",
+     "action": "flag",
+     "share_triggered": 0.8152,
+     "trigger_day": {
+      "p10": 56.0,
+      "p50": 56.0,
+      "p90": 56.0
+     }
+    }
+   ],
+   "fatigue": [
+    {
+     "day": 12,
+     "signal": "benchmark-report-stretch/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs",
+     "action": "warn: CTR down, prepare new creative"
+    },
+    {
+     "day": 29,
+     "signal": "benchmark-report-stretch/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs",
+     "action": "refresh creative or widen audience now"
+    }
+   ],
+   "ab": {
+    "variable": "hook",
+    "metric": "ctr",
+    "split": 0.5,
+    "baseline_rate_p50": 0.006355,
+    "mde_relative": 0.2,
+    "confidence": 0.95,
+    "power": 0.8,
+    "needed_per_variant": 67448,
+    "trials_per_variant": {
+     "p10": 46381,
+     "p50": 138248,
+     "p90": 184934
+    },
+    "unit": "impressions",
+    "share_sample_reached": 0.811,
+    "share_winner_called": 0.4242,
+    "share_called_correctly": 0.9967,
+    "day_called": {
+     "p10": 21.0,
+     "p50": 28.0,
+     "p90": 56.0
+    },
+    "callable": true,
+    "rule": "Winner only when each variant has 67448 impressions, 30+ successes and 7+ days; two looks at most (sample reached, last day), each at alpha/2.",
+    "share_called_by_day": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0008,
+     0.0016,
+     0.0048,
+     0.0116,
+     0.0234,
+     0.034,
+     0.049,
+     0.0744,
+     0.1036,
+     0.1336,
+     0.16,
+     0.1848,
+     0.211,
+     0.2308,
+     0.2478,
+     0.2624,
+     0.2756,
+     0.2862,
+     0.2944,
+     0.2988,
+     0.303,
+     0.3066,
+     0.309,
+     0.3104,
+     0.3112,
+     0.312,
+     0.312,
+     0.3124,
+     0.3128,
+     0.3128,
+     0.3128,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.313,
+     0.4242
+    ]
+   },
+   "actions": [
+    {
+     "day": 12,
+     "action": "Day 12 (P50): warn: CTR down, prepare new creative (benchmark-report-stretch/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs)."
+    },
+    {
+     "day": 18,
+     "action": "Day 18 (P50): linkedin-cpl-cap triggers in 21% of runs: pause (benchmark-report-stretch/paid/linkedin)."
+    },
+    {
+     "day": 18,
+     "action": "Day 18 (P50): google-cpl-cap triggers in 75% of runs: pause (benchmark-report-stretch/paid/google-search)."
+    },
+    {
+     "day": 27,
+     "action": "Day 27 (P50): google-mql-cap triggers in 7% of runs: pause (benchmark-report-stretch/paid/google-search)."
+    },
+    {
+     "day": 28,
+     "action": "Day 28 (P50): linkedin-mql-cap triggers in 11% of runs: pause (benchmark-report-stretch/paid/linkedin)."
+    },
+    {
+     "day": 28,
+     "action": "Day 28 (P50): the A/B test on hook can be called (42% of runs)."
+    },
+    {
+     "day": 29,
+     "action": "Day 29 (P50): refresh creative or widen audience now (benchmark-report-stretch/paid/linkedin: CTR multiplier below 0.7, P50 day 29; reached in 100% of runs)."
+    },
+    {
+     "day": 52,
+     "action": "Day 52 (P50): linkedin-freq-cap triggers in 23% of runs: flag (benchmark-report-stretch/paid/linkedin)."
+    },
+    {
+     "day": 56,
+     "action": "Day 56 (P50): newsletter-mql-cap triggers in 82% of runs: flag (benchmark-report-stretch/paid/ilta-newsletter)."
+    }
+   ]
+  }
+ ]
+}

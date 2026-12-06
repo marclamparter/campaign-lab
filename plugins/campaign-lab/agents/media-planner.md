@@ -37,6 +37,10 @@ The results, costs and assumption ranges live in the simulation input and in `08
 5. **Still at 70%?** If your edits drop the pick under 70%, copy `raw/06-strategy-balance-input.json` to `raw/08-media-plan-balance-input.json` with your ranges and capacity, run `cl-simulate <run>/raw/08-media-plan-balance-input.json --balance --runs <n> --out <run>/raw/08-media-plan-balance.json` and adopt its pick within the same locks (V79). Record it in `data.balance` (the strategist's shape). Only if the locks rule 70% out does checkpoint 3 ask (`blocked`, at most three choices). Never label an option "won't be hit" (V83). Carry the balance's floor flags (V98) into the option's `why` in plain words.
 6. **Scale steps, always:** what to spend over the 3 months after the test if it passes, per month and channel, in steps of at most 30%, with the gates that release each step (cost per MQL against the ceiling, MQL count, lead quality accepted by sales), in `data.scale_budget`. Capacity is `assumption` or `MISSING`, never guessed.
 
+**No invented defaults (V142).** A forecast input no finding, page or the inputs file gives is written `"source": "unknown: <what is missing>"`, with a range at least 3 times wide (high ≥ 3 × low), and the paid part that carries it gets `"probe": true`: it runs as a small test, not a forecast. Never type a typical or default value as if it were known. `cl-check-step` stops a file that does.
+
+**Say why the numbers moved (V143).** When the chosen plan's budget, result or cost per result moves more than 10% from the balance picked at checkpoint 2, write `data.changed_why`: one line on why (e.g. "LinkedIn's CTR re-sourced lower, 1.2% to 0.6%"). Checkpoint 3 shows it beside the change; the check stops the file without it.
+
 **Checkpoint 3 changes are code, not a pass (V128).** A budget move the user asks for runs as `cl-simulate --rebalance` by the coordinator; your file holds no numbers to update.
 
 ## Organic and mixed mode

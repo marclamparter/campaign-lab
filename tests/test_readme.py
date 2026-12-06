@@ -24,8 +24,8 @@ README = read(REPO, "README.md")
 class Readme(unittest.TestCase):
     def test_examples(self):
         runs = sorted(glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "state.json")))
-        self.assertEqual(len(runs), 3)
-        self.assertIn("three examples", README)
+        self.assertEqual(len(runs), 4)
+        self.assertIn("four examples", README)
         self.assertNotRegex(README, r"\bthe example\b(?! company)")  # singular left over from one example
         for p in runs:
             st = json.load(open(p, encoding="utf-8"))
@@ -98,7 +98,7 @@ class ReadmeMatchesTheBuild(unittest.TestCase):
         self.assertEqual(bar, "/ install first, then run")
         self.assertEqual(README.count('"%s"' % bar), 2, "the bar, in the quick start and under Commands")
         self.assertNotRegex(README, r"console's (Install|Run) button|Needs the plugin")
-        words = {3: "three", 4: "four", 5: "5", 6: "6", 10: "10", 13: "13"}
+        words = {3: "three", 4: "four", 5: "5", 6: "6", 7: "7", 10: "10", 13: "13"}
         agents = len(glob.glob(os.path.join(PLUGIN, "agents", "*.md")))
         self.assertIn("**The %s agents:**" % words[agents], README)
         q = json.load(open(os.path.join(PLUGIN, "reference", "questions.json"), encoding="utf-8"))

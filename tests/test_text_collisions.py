@@ -30,7 +30,7 @@ class TextCollisions(unittest.TestCase):
         cls.runs = collide.runs(open(cls.preview, encoding="utf-8").read())
 
     def test_L1_W2_no_text_overlaps_and_no_forbidden_words(self):
-        self.assertEqual(len([r for r in self.runs if r.startswith("example")]), 3)  # V22: three examples (and any own runs)
+        self.assertEqual(len([r for r in self.runs if r.startswith("example")]), 4)  # V22: four examples (and any own runs)
         self.assertEqual(len(collide.WIDTHS), 40)
         self.assertEqual((collide.WIDTHS[0], collide.WIDTHS[-1]), (360, 1920))
         fails = collide.check_all(self.preview, self.runs)  # every run, side by side

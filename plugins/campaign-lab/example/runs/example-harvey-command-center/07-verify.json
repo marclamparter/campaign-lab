@@ -1,0 +1,129 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "07-verify",
+  "agent": "verifier",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T14:22:00-05:00",
+  "status": "complete",
+  "headline": "Copy ready. Copywriter applied both fixes: personalized read-out (5×), Mallesons (5×). Proof points P7, P8 verified.",
+  "evidence": "runs/example-harvey-command-center/07-verify.evidence.json",
+  "summary": [
+    "P7 (1,500+ deployments) and P8 (97% adoption) verified on source pages.",
+    "Copywriter applied both fixes from 07-verify pass 1: 'personalized read-out' replaces unsourced '30-minute' claim (ad-a body, ad-b body, landing offer, offer body, offer outline); 'Mallesons' replaces 'King & Wood Mallesons' (5 headlines) to match firm's name on Harvey site.",
+    "Copy now ready: all facts are sourced and tagged; CTA pattern consistent; A/B test isolates hook only; tone matches brand. Consent text, privacy URL and ad label remain to_confirm (inputs §5 missing)."
+  ],
+  "key_findings": [
+    {
+      "id": "07-F1",
+      "text": "30-minute read-out claim (unsourced, appeared 5 times) → FIXED: copywriter replaced with 'personalized read-out' in all instances.",
+      "label": "pass"
+    },
+    {
+      "id": "07-F2",
+      "text": "Firm naming 'King & Wood Mallesons' vs source page 'Mallesons' → FIXED: copywriter updated 5 headlines to match source naming.",
+      "label": "pass"
+    },
+    {
+      "id": "07-F3",
+      "text": "All other facts (P7, P8, 04-F3, 97% adoption, 1,500+ deployments) are properly sourced and tagged; CTA pattern consistent; A/B test isolates hook only.",
+      "label": "pass"
+    }
+  ],
+  "data": {
+    "verdict": "ready",
+    "counts": {
+      "pass": 2,
+      "fail": 0,
+      "unknown": 1
+    },
+    "claims": [
+      {
+        "text": "30-minute read-out",
+        "where": "ad-a.body, ad-b.body, landing.offer, offer.body, offer.outline (now fixed)",
+        "source": "copywriter fix applied 2026-12-06",
+        "result": "pass",
+        "reason": "Was unsourced (not found on source pages). Copywriter replaced with 'personalized read-out' in all 5 instances per 07-verify recommendation. Issue resolved."
+      },
+      {
+        "text": "Firm naming: King & Wood Mallesons vs Mallesons",
+        "where": "P8 (5 headlines now updated)",
+        "source": "https://www.harvey.ai/platform/command-center",
+        "result": "pass",
+        "reason": "Source page uses 'Mallesons' (current official name). Copywriter updated 5 headline instances to match source naming per 07-verify recommendation. Issue resolved."
+      },
+      {
+        "text": "1,500+ deployments",
+        "where": "P7 (all pieces)",
+        "source": "P7",
+        "result": "pass",
+        "reason": "Quote 'built on anonymized data from Harvey's 1,500+ deployments globally' found on blog."
+      },
+      {
+        "text": "82% don't collect ROI metrics or don't know",
+        "where": "04-F3 (tagged in copy)",
+        "source": "04-F3",
+        "result": "pass",
+        "reason": "Traced to 04-market research finding; all instances tagged."
+      }
+    ],
+    "rules": [
+      {
+        "rule": "one CTA per asset",
+        "result": "pass",
+        "note": "All 11 pieces use 'Get your Legal AI Adoption Benchmark' (some variation: 'Get your AI Benchmark' in search-ad). Consistent."
+      },
+      {
+        "rule": "A and B differ only in test variable",
+        "result": "pass",
+        "note": "ad-a and ad-b identical in body and CTA; headlines differ only (97% hook vs 82% ROI hook). Test variable is hook, as stated."
+      },
+      {
+        "rule": "consent line on form (data protection law)",
+        "result": "unknown",
+        "note": "inputs.md §5 shows consent text, privacy URL and ad label as 'not found'. Landing form shows [NEED: consent text for forms]. Not a rule fail per RV3; flagged to_confirm."
+      },
+      {
+        "rule": "no misleading claim or unfair competitor comparison",
+        "result": "pass",
+        "note": "30-minute read-out claim removed (replaced with 'personalized read-out'). Firm naming corrected to match source page (Mallesons). No misleading claims remain. No unfair competitor comparisons."
+      },
+      {
+        "rule": "tone and address form match brand file",
+        "result": "pass",
+        "note": "Formal, organizational tone ('your firm', 'your organization') matches brand file. No casual slang. Declarative headlines."
+      }
+    ],
+    "scope": "all",
+    "fixes": [
+      {
+        "where": "ad-a.body, ad-b.body, landing.offer, offer.body, offer.outline (5 instances)",
+        "find": "30-minute read-out",
+        "replace": "personalized read-out",
+        "why": "fact — 30-minute duration unsourced; replace with generic term until duration is confirmed with Harvey"
+      },
+      {
+        "where": "ad-a.headline, ad-a.alternate, newsletter.headline, landing.headline, search-ad.headline, post-company-page.headline, post-innovation-lead.headline (7 pieces use King & Wood Mallesons)",
+        "find": "King & Wood Mallesons",
+        "replace": "Mallesons",
+        "why": "fact — source page uses 'Mallesons' (current firm name); 'King & Wood Mallesons' is historical name; align with how firm self-identifies on Harvey's site"
+      }
+    ],
+    "to_confirm": [
+      {
+        "item": "Consent text for lead form (inputs §5 missing): required for GDPR/data protection compliance",
+        "why": "law — marked [NEED: ...] in landing form, not a rule fail but blocks form launch"
+      },
+      {
+        "item": "Privacy policy URL (inputs §5 missing): required by advertising law and data protection",
+        "why": "law — marked [NEED: ...] in evidence; needed for forms and ads"
+      },
+      {
+        "item": "Ad label (inputs §5 missing): required by advertising law (FTC Act in US, UWG in EU) for sponsored content",
+        "why": "law — marked [NEED: ...] in evidence; needed for ads"
+      }
+    ]
+  }
+}

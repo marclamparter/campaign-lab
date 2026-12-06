@@ -1,0 +1,80 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "02-content",
+  "agent": "content-analyst",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T00:00:00+00:00",
+  "status": "partial",
+  "headline": "No rival in any segment publishes cross-firm peer benchmarking or legal-specific usage breakdowns like Command Center.",
+  "evidence": "runs/example-harvey-command-center/02-content.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "Segment 1: CoCounsel/Legora lead cadence; none shows cross-firm peer benchmarking (Legora benchmarks models, not firms).",
+    "Segment 2: Intapp leads cadence; all 3 publish governance surveys, none a plain-language self-serve report format.",
+    "Segment 3: Microsoft Copilot has the highest owned cadence of all 8; neither console shows legal-specific breakdowns.",
+    "2 proxy-dated spikes (CoCounsel Early Access; Legora ARR + celebrity hire); iManage/ChatGPT Enterprise show press-pickup patterns.",
+    "Paid `unknown`, GitHub/HF 'none found' for all 8 -- carried from 01-competitors.json, not re-verified here."
+  ],
+  "key_findings": [
+    {"id": "02-F1", "text": "No segment-1 rival publishes cross-firm peer benchmarking; Legora's 'BAR' benchmarks AI models, not firms.", "label": "observed"},
+    {"id": "02-F2", "text": "Segment-2 rivals publish governance surveys, no self-serve plain-language ad-hoc reporting format found.", "label": "observed"},
+    {"id": "02-F3", "text": "Segment-3 consoles ship frequent analytics features, no legal-specific breakdowns.", "label": "observed"},
+    {"id": "02-F4", "text": "CoCounsel (Early Access cluster) and Legora (ARR + celebrity hire) each show a proxy-dated attention spike.", "label": "proxy"},
+    {"id": "02-F5", "text": "iManage's and OpenAI's analytics updates were each rewritten by 5+ small sites, little original reporting.", "label": "proxy"},
+    {"id": "02-F6", "text": "Paid `unknown`, GitHub/HF 'none found' for all 8, carried from 01-competitors.json, not re-checked.", "label": "inferred"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "02-D1", "decision": "Scores built from search-sampled post counts, not a fetched archive.", "why": "6-min budget, 8 competitors x 3 PESO legs; V/Q/T labelled proxy.", "based_on": ["02-F4"], "alternatives": []},
+    {"id": "02-D2", "decision": "Kept 01-competitors.json's segments/list unchanged.", "why": "Already inferred and approved upstream.", "based_on": [], "alternatives": []},
+    {"id": "02-D3", "decision": "Flagged spikes only from a visible press/funding cluster, not a measured ratio.", "why": "proxy sample can't compute a 90-day average reliably.", "based_on": ["02-F4", "02-F5"], "alternatives": []}
+  ],
+  "data": {
+    "competitors": [
+      {"name": "CoCounsel (Thomson Reuters)", "segment": "Legal AI platforms with built-in adoption analytics", "score": 19.3, "trend": 1, "spike": true,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S10"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "Legora", "segment": "Legal AI platforms with built-in adoption analytics", "score": 19.3, "trend": 1, "spike": true,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S1"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "Lexis+ AI (LexisNexis)", "segment": "Legal AI platforms with built-in adoption analytics", "score": 12.75, "trend": 0, "spike": false,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S12"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "Intapp", "segment": "Law firm AI governance and firm-intelligence platforms", "score": 16.07, "trend": 1, "spike": false,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S4"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "Litera", "segment": "Law firm AI governance and firm-intelligence platforms", "score": 12.97, "trend": 0, "spike": false,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S6"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "iManage Insight+", "segment": "Law firm AI governance and firm-intelligence platforms", "score": 13.16, "trend": 0, "spike": false,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S9"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "Microsoft Copilot (Viva Insights analytics)", "segment": "General enterprise AI adoption-analytics consoles", "score": 19.2, "trend": 1, "spike": false,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S14"]}], "community": {"github": "none found", "huggingface": "none found"}},
+      {"name": "ChatGPT Enterprise admin console", "segment": "General enterprise AI adoption-analytics consoles", "score": 13.94, "trend": 1, "spike": true,
+        "channels": [{"channel": "Owned+Earned", "sources": ["S16"]}], "community": {"github": "active, not adoption-specific", "huggingface": "none found"}}
+    ],
+    "content_gaps": [
+      {"segment": "Legal AI platforms with built-in adoption analytics", "gap": "None publish cross-firm peer benchmarking; Legora's 'BAR' benchmarks models, not firms. Matches Command Center's peer-benchmarking message.", "sources": ["S1", "S10"]},
+      {"segment": "Law firm AI governance and firm-intelligence platforms", "gap": "All 3 publish governance surveys; none shows a self-serve plain-language reporting format, a named Command Center message.", "sources": ["S4", "S9"]},
+      {"segment": "General enterprise AI adoption-analytics consoles", "gap": "Both ship frequent usage/cost analytics; neither shows legal-vertical breakdowns (practice group, role, office).", "sources": ["S14", "S16"]}
+    ],
+    "plan_implications": [
+      {"text": "No rival shows cross-firm peer benchmarking; stays Command Center's clearest message gap to lead with.", "based_on": ["02-F1"]},
+      {"text": "Governance rivals are survey-led, not demo-led; a live 'answer your own question' format/offer is unmatched there.", "based_on": ["02-F2"]},
+      {"text": "Microsoft Copilot's cadence is highest of all 8; compete on legal-specific depth, not publishing volume.", "based_on": ["02-F3"]}
+    ]
+  },
+  "gaps": [
+    "Paid `unknown`, GitHub/HF not re-checked, both carried from 01-competitors.json (time cap).",
+    "LinkedIn/X/YouTube/Reddit not fetched per RV1; public web/search data only.",
+    "Volume (V) per channel is a search-sampled proxy, not a fetched 90-day archive count."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Legora past $100M ARR", "url": "https://legora.com/newsroom/legal-teams-adoption-of-ai-propels-legora-past-100-million-in-annual-recurring-revenue", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "Intapp: govern before you scale", "url": "https://www.intapp.com/blog/govern-before-you-scale/", "accessed": "2026-12-06"},
+    {"id": "S6", "title": "Litera: June 2026 release", "url": "https://www.litera.com/blog/whats-new-literas-legal-ai-platform-and-legal-ai-agent-june-2026-release", "published": "2026-06", "accessed": "2026-12-06"},
+    {"id": "S9", "title": "iManage: governance/AI Confidence", "url": "https://imanage.com/blog/research-reveals-governance-and-maturity-matter-in-building-ai-confidence/", "accessed": "2026-12-06"},
+    {"id": "S10", "title": "TR Blog: CoCounsel Early Access", "url": "https://www.thomsonreuters.com/en-us/posts/innovation/the-next-generation-of-cocounsel-legal-is-here-and-early-access-starts-now/", "published": "2026-10", "accessed": "2026-12-06"},
+    {"id": "S12", "title": "LexisNexis: fastest growth", "url": "https://www.lexisnexis.com/community/pressroom/b/news/posts/legal-ai-propels-lexisnexis-to-fastest-growth-in-history", "accessed": "2026-12-06"},
+    {"id": "S14", "title": "MS Tech Community: Viva Insights", "url": "https://techcommunity.microsoft.com/blog/viva_insights_blog/whats-new-in-viva-insights/4534579", "accessed": "2026-12-06"},
+    {"id": "S16", "title": "OpenAI: AI usage to business value", "url": "https://openai.com/index/how-to-connect-ai-usage-to-business-value/", "published": "2026-09-16", "accessed": "2026-12-06"}
+  ]
+}

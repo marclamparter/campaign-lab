@@ -1,12 +1,12 @@
 {
- "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool, so no question says how to use it. Every question after the first offers \"Change an earlier answer\" as its last option (V117); with the tool's limit of four options, rarer choices sit under Other, named in the hint. You can press Esc or ask a question at any time. A question with one option is asked in chat as its title, the option and the chat line. Every Setup question is asked on every run (the lead question only for Lead gen and Conversion); no screen holds more than four questions, and each starts with \"Setup <n>/<total>:\", the total counting the screens this run asks.",
+ "about": "Every question Campaign Lab asks the user: the Setup screens, the checkpoints and the one optional rating at the end. The coordinator (skills/run/SKILL.md) asks them word for word from this file; the dashboard console (scripts/lab_map.py) draws Setup from it; tests/test_questions.py checks it. Other (your own words) is always added by the question tool; only the objective and focus name it, to list their other choices (V151). Every screen after the first offers \"Change an earlier answer\" once, as the last option of its last question, or in that question's hint when its four options are full (V117, V150); with the tool's limit of four options, rarer choices sit under Other, named in the hint. You can press Esc or ask a question at any time. Every Setup question is asked with buttons, key metrics included (V152). Every Setup question is asked on every run (the lead question only for Lead gen and Conversion); no screen holds more than four questions, and each starts with \"Setup <n>:\", with no total (V153).",
  "chat_line": "Reply Approve, or type your changes.",
  "setup": [
   [
    {
     "chip": "Run size",
     "topic": "run size",
-    "title": "Quick run (~20 min, estimated) or Full run (~40 min, estimated)?",
+    "title": "Quick run (~20 min, estimated) or Full run (~70 min)?",
     "hint": "A company's first run is always full. Other takes another number of simulation runs. Press Esc or ask a question at any time.",
     "options": [
      {
@@ -55,10 +55,6 @@
      {
       "label": "All product lines",
       "description": "Research every line; the strategist picks one"
-     },
-     {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
      }
     ]
    },
@@ -83,26 +79,78 @@
   ],
   [
    {
-    "chip": "Campaign type",
+    "chip": "Objective",
     "topic": "campaign type",
-    "title": "Campaign type?",
-    "hint": "Other: conversion (demos), product launch, nurture, retention, event promotion.",
+    "title": "Objective? Also possible: Traffic, Engagement, App promotion, etc. (type it under Other).",
+    "hint": "It sets the key metrics. Let research decide: the strategist proposes one at checkpoint 2.",
     "options": [
      {
       "each": "types",
-      "max": 3
+      "names": [
+       "Lead gen",
+       "Awareness",
+       "Conversion"
+      ]
+     },
+     {
+      "label": "Let research decide",
+      "description": "The strategist proposes the objective at checkpoint 2"
+     }
+    ]
+   },
+   {
+    "chip": "Focus",
+    "topic": "campaign focus",
+    "title": "Focus (optional)? Also possible: Nurture, Events/webinars, Re-engagement, Retention, None, etc. (type it under Other).",
+    "hint": "It shapes the strategy, never the key metrics. To change an earlier answer, type it under Other.",
+    "options": [
+     {
+      "label": "Demand gen",
+      "description": "Build interest in the category before buyers search"
+     },
+     {
+      "label": "ABM",
+      "description": "Reach a named list of target accounts"
+     },
+     {
+      "label": "Product launch",
+      "description": "Introduce a new product or feature"
+     },
+     {
+      "label": "Let research decide",
+      "description": "The strategist picks a focus, or none"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "chip": "Key metrics",
+    "topic": "metrics",
+    "title": "Key metrics for {type}?",
+    "hint": "The objective's metrics, plus the focus's one extra if it has one. Other: add, drop or name your own metrics.",
+    "options": [
+     {
+      "label": "Use these (recommended)",
+      "description": "{suggested}"
+     },
+     {
+      "label": "Let research decide",
+      "description": "The strategist proposes the key metrics with the plan at checkpoint 2"
      },
      {
       "label": "Change an earlier answer",
       "description": "Pick the answer to change; it is asked again"
      }
     ]
-   },
+   }
+  ],
+  [
    {
     "chip": "Mode",
     "topic": "mode",
     "title": "Paid, organic or mixed?",
-    "hint": "Skip it to let research decide.",
+    "hint": "Other takes your own words.",
     "options": [
      {
       "label": "Paid",
@@ -117,8 +165,8 @@
       "description": "Both; the paid result is shown as the result, organic beside it"
      },
      {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
+      "label": "Let research decide",
+      "description": "The strategist picks paid, organic or mixed at checkpoint 2"
      }
     ]
    },
@@ -136,10 +184,6 @@
      },
      {
       "label": "8 weeks"
-     },
-     {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
      }
     ]
    },
@@ -179,22 +223,8 @@
       "description": "{lead_2_what}"
      },
      {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
-     }
-    ]
-   }
-  ],
-  [
-   {
-    "chip": "Key metrics",
-    "topic": "metrics",
-    "title": "Key metrics for {type}?",
-    "hint": "Other: add, drop or name your own metrics.",
-    "options": [
-     {
-      "label": "Use these (recommended)",
-      "description": "{suggested}"
+      "label": "Let research decide",
+      "description": "Research proposes a definition for checkpoint 1 to approve"
      },
      {
       "label": "Change an earlier answer",
@@ -215,10 +245,6 @@
      },
      {
       "label": "{currency_other}"
-     },
-     {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
      }
     ]
    },
@@ -236,10 +262,6 @@
      },
      {
       "label": "Let research decide"
-     },
-     {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
      }
     ]
    },
@@ -257,10 +279,6 @@
      },
      {
       "label": "Let research decide"
-     },
-     {
-      "label": "Change an earlier answer",
-      "description": "Pick the answer to change; it is asked again"
      }
     ]
    },
@@ -289,7 +307,7 @@
     "chip": "Connections",
     "topic": "connections",
     "title": "Public research always runs. Anything to exclude or connect?",
-    "hint": "E.g. a channel to exclude, Google Ads, HubSpot, GA4, a webhook, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked every run.",
+    "hint": "E.g. Google Ads, LinkedIn Ads, HubSpot or Clay, a channel to exclude, or a search-volume source (a Keyword Planner export or a connected SEO tool). Asked every run.",
     "options": [
      {
       "label": "Keep as now (recommended)",

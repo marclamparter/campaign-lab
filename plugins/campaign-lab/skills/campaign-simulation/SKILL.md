@@ -15,6 +15,8 @@ metadata:
 
 `cl-plan <run>` drafts `<run>/raw/08-sim-input.json` from the strategy's balance (lean, the pick, stretch); the media planner edits it into the final input (every option it shows at checkpoint 3, V128). A budget move at checkpoint 3 is `cl-simulate <input> --out <output> --rebalance '{"option": "<id>", "fixed": {"<part>": <amount>}, "caps": {...}, "locks": [...], "rest": "cost_per_result|share"}'`: the input is rewritten with the new split and simulated again, no agent pass. After checkpoint 3 `cl-simfiles <run> --chosen <id>` runs it, with and without stop rules and day by day, and writes `08-simulation` and `09-monitor` by code (V88). From plugin 1.2.0-dev.4 it writes only their `.json` and `.evidence.json` (the page renders the report; full rows in `raw/08-simulation-detail.json` and `raw/09-monitor-detail.json`), leads a mixed option with its paid part (`combined` and `organic` are labelled forecasts, V99), and shows options that differ by less than their channel set, 20% of budget or 25% of days once, with a line in `data.flags` (V100).
 
+**No invented defaults (V142).** A forecast input no finding, page or the inputs file gives is written `"source": "unknown: <what is missing>"`, with a range at least 3 times wide (high ≥ 3 × low), and the paid part that carries it gets `"probe": true`: it runs as a small test, not a forecast. Never type a typical or default value as if it were known. `cl-check-step` stops a file that does.
+
 ```json
 {
   "goal": "growth",

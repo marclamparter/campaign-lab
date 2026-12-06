@@ -1,0 +1,94 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "09-monitor",
+ "run": "runs/example-harvey-command-center",
+ "written": "2026-12-06T20:15:40+01:00",
+ "findings": [
+  {
+   "id": "09-F1",
+   "text": "Day 12 (P50): warn: CTR down, prepare new creative (benchmark-report/paid/linkedin: CTR multiplier below 0.85, P50 day 12; reached in 100% of runs).",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F2",
+   "text": "Stop rules: 6 of 6 can fire; most often newsletter-mql-cap, in 82% of runs.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F3",
+   "text": "A/B test on the hook: sample reached in 79% of runs, winner called in 39%, typically by day 32.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F4",
+   "text": "Creative fatigue: warn: CTR down, prepare new creative from day 12.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F5",
+   "text": "By day 56: about 58 MQLs at P50 (19–99).",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  }
+ ],
+ "decisions": []
+}

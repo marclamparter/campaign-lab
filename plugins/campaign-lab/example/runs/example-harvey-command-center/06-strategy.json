@@ -1,0 +1,129 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06-strategy",
+  "agent": "strategist",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T13:40:00-05:00",
+  "status": "complete",
+  "headline": "Gated Legal AI Adoption Benchmark for US law-firm innovation leaders: $25,000 over 56 days, 71% chance under $410 per MQL.",
+  "evidence": "runs/example-harvey-command-center/06-strategy.evidence.json",
+  "inputs": ["01-competitors", "02-content", "03-ads", "04-market", "05-brand"],
+  "summary": [
+    "Demand, not brand: 82% of firms have no AI-ROI loop (04-F3); no rival publishes cross-firm peer benchmarking (02-F1).",
+    "Checkpoint 2 picked bolder-2: the gated Legal AI Adoption Benchmark (report plus a 30-minute read-out), same channels and split.",
+    "An MQL counts only when the form confirms role (Innovation, Legal Ops, KM, IT) and 50+ attorneys; demo requests from report readers are a tracked second metric.",
+    "Target cost per MQL = the bolder-2 balance's 70% level, $410 ($333 P50, 75 MQLs); inputs §2 records the method, not a number.",
+    "Mix unchanged: LinkedIn 60% / $15,000, Google Search 30% / $7,500, ILTACON newsletter 10% / $2,500, 56 days.",
+    "Paid carries the MQL target; a 9-month organic plan ramps behind it. Inputs §8 is not found, so organic costs are labelled defaults.",
+    "companies/harvey/ideas.md is empty (first run): unused ideas are listed in the evidence file."
+  ],
+  "key_findings": [
+    {"id": "06-F1", "text": "The gated report balances at 71% under $410, 75 MQLs P50 ($333 P50): a lighter ask converts 10-18% of clicks and the form's role and firm-size questions carry the qualification the demo ask used to do.", "label": "simulated"},
+    {"id": "06-F2", "text": "Google Search (12 MQLs) and the newsletter (2) fall under the 15-result floor: probes, not tested channels.", "label": "simulated"},
+    {"id": "06-F3", "text": "Governance rivals run 35-200 Google ads vs 200-900 for legal-AI platforms: the quieter lane (03-F4).", "label": "proxy"}
+  ],
+  "decisions": [
+    {"id": "06-D1", "decision": "Lead on 'you cannot prove your AI rollout works', not on features.", "why": "82% have no ROI loop; the buyer's own words ask for visibility.", "based_on": ["04-F3", "04-F5"], "alternatives": ["Governance at scale (04-F6)"]},
+    {"id": "06-D2", "decision": "Gate the benchmark report behind a form that asks role and firm size, and count an MQL only when both are confirmed.", "why": "The report earns the download while the form, not the offer, does the qualifying; picked by the user at checkpoint 2 (bolder-2).", "based_on": ["06-F1", "P7"], "alternatives": ["Gated demo, 71% at $570", "Self-serve early access, 65%"]},
+    {"id": "06-D3", "decision": "56 days from 2027-02-25.", "why": "Legalweek NY is four days after launch; 8 weeks covers pre-event, event and follow-up.", "based_on": ["04-F111"], "alternatives": ["ILTACON 2027-08: too late"]}
+  ],
+  "data": {
+    "product": "command-center",
+    "positioning_used": {"positioning": "Gives Innovation and Legal Operations leads the usage analytics, peer benchmarking and agentic insights to run their Harvey rollout.", "usp": "The only legal-AI adoption dashboard benchmarked on 1,500+ live Harvey deployments.", "proof_strength": "mixed", "source": "companies/harvey/brand.md#command-center"},
+    "goal": "growth",
+    "audience": {"industry": "Law firms (legal services)", "company_size": "50+ attorneys, incl. AmLaw 100", "countries": ["US"], "role": "Innovation leader (Director/Chief of Practice Innovation)"},
+    "message": "You are spending on legal AI and cannot prove it is working. The Legal AI Adoption Benchmark puts your firm's adoption next to 1,500+ live Harvey deployments (P7), and Command Center keeps that view live: who uses Harvey, on what work, any question answered over your own usage data in plain language (P9). King & Wood Mallesons runs on it and tracks 97% adoption (P8).",
+    "proof_points": ["P7", "P8", "P9", "P10"],
+    "channel": "LinkedIn Lead Gen Form ads to Innovation/Legal Ops/KM/IT leaders at US firms of 50+ attorneys (60%), Google Search ads on legal-AI adoption and ROI queries (30%), ILTACON pre-conference newsletter (10%)",
+    "format": "LinkedIn single-image and document Lead Gen Form ads; Search ads to a gated report page; newsletter text/image placement",
+    "channels": ["LinkedIn", "Google", "Newsletter"],
+    "formats": ["Lead Gen Form ads", "Search ads", "Newsletter placement"],
+    "channel_mix": {
+      "pick": "LinkedIn + Google Search + ILTACON newsletter",
+      "why": "LinkedIn first (§6): the buyer is addressable by role and firm size there. Search takes high-intent adoption/ROI queries in the quieter governance lane (03-F4). The $2,500 ILTACON newsletter is the one priced placement on this list (04-F111). Learning budgets funded: $268/day LinkedIn, $134/day Search; a flat newsletter buy has no learning phase.",
+      "weighed": [
+        {"mix": "LinkedIn only", "why_not": "Loses high-intent search and the one priced trade placement."},
+        {"mix": "Events or podcasts", "why_not": "$4,995-$90,000 and $10,000/episode, no cost per lead published (04-F111)."}
+      ]
+    },
+    "hook": "King & Wood Mallesons tracks 97% Harvey adoption. What does your firm track?",
+    "cta": "Get your Legal AI Adoption Benchmark",
+    "offer": "The Legal AI Adoption Benchmark: the firm's own adoption set against 1,500+ live Harvey deployments (P7), as a report plus a 30-minute read-out, behind a Lead Gen Form asking role and firm size. New offer, to create: inputs §6 lists only Request a Demo and the Early Access waitlist, and neither puts peer data in the buyer's hands before a sales call.",
+    "timing": {"start": "2027-02-25", "days": 56, "why": "Live four days before Legalweek New York 2027 (03-01/03) plus six weeks of follow-up; inside the balance's 42-84 day window."},
+    "gap": "CoCounsel, Legora and Lexis+ AI report usage only inside their own tool; none publishes cross-firm peer benchmarking (02-F1) and all three sell analytics as a side feature (01-F2, 01-F3). They are also the loudest paid-search segment (03-F4), so the opening is the message, not the medium.",
+    "competitor_segment": {"segment": "Legal AI platforms with built-in adoption analytics", "competitors": ["CoCounsel (Thomson Reuters)", "Legora", "Lexis+ AI (LexisNexis)"], "based_on": ["01-F2", "01-F3", "02-F1", "03-F4"]},
+    "success": [
+      {"metric": "cost_per_mql", "target": {"low": 333, "high": 410}},
+      {"metric": "mqls (form confirms role and 50+ attorneys)", "target": {"low": 50, "high": 100}},
+      {"metric": "leads (report downloads)", "target": {"low": 200, "high": 350}},
+      {"metric": "demo requests from report readers (second metric, not simulated yet: unique CTA on the report thank-you page and read-out follow-up, tagged in the CRM)", "target": {"low": 10, "high": 25}}
+    ],
+    "ab_test": {"variable": "hook", "metric": "ctr"},
+    "target_cost_per_mql": {"low": 333, "high": 410, "currency": "USD", "source": "raw/06a-challenge-balance-2-out.json: p50 333, target_set 410; method from inputs.md §2", "status": "assumption"},
+    "alternative": "Governance-at-scale campaign to IT/Governance leaders (04-F6) on LinkedIn only, offering a legal-AI governance checklist.",
+    "message_why": {"text": "The buyer's own words are about proof, not features: 'better visibility into usage, value, and where users need support'. With 82% of firms lacking an ROI loop, the benchmark hands over the comparison they cannot make themselves.", "based_on": ["04-F3", "04-F5", "P7"]},
+    "hook_why": {"text": "A named peer's number (97% adoption at King & Wood Mallesons, P8) turns 'measure your AI' into a comparison this role cannot answer today, which is what the report then supplies; no rival can quote a cross-firm figure (02-F1).", "based_on": ["P8", "02-F1", "04-F5"]},
+    "offer_gating": {"gated": true, "why": "The benchmark report is worth a form, and the form is the qualification step: an MQL counts only when role (Innovation, Legal Ops, KM, IT) and 50+ attorneys are confirmed on it, so a lighter ask does not loosen the MQL definition.", "other": "Ungated would lift downloads and reach, but with no role or firm-size answer no MQL could be counted; the step-6 open-page variant balanced worst (10% at $962).", "based_on": ["06-F1", "04-F1"]},
+    "channel_why": {
+      "text": "LinkedIn carries the plan because it is the only channel in this research targetable on the two things the MQL requires, job role and firm size; Google ($95-250 CPL) and Meta ($70-140) are priced too (04-F101) but neither can hold the campaign to Innovation leaders at 50+ attorney firms. Search adds high-intent adoption/ROI demand in a lane governance rivals barely contest.",
+      "based_on": ["04-F101", "03-F4", "04-F3"],
+      "vs_cheaper": "Cheaper in 04-market: Meta $70-140 per lead ($226-452 per MQL) but a solo/small-firm legal audience whose leads cannot meet the MQL definition; the ILTACON newsletter at $2,500 flat is cheaper per placement and is bought, but capacity caps it there (~2 MQLs); r/legaltech (28k, free) skews practitioner. LinkedIn at $97-350 per lead is dearer but the only one targetable by role and firm size; Google Search at $6-18.50 per click sits in the quieter lane."
+    },
+    "channels_rejected": [
+      {"channel": "Meta", "why_not": "04-market fit 3: cheapest CPL but a solo/small-firm audience, off-target for 50+ attorney firms.", "based_on": ["04-F101"]},
+      {"channel": "Other scored channels (publishers, events, podcasts, video, review sites, X/Display)", "why_not": "04-market scores them fit 2-5 at low-medium confidence with no cost per result; events and podcasts exceed a test share; X/Display is fit 2.", "based_on": ["04-F111", "04-D101"]}
+    ],
+    "balance": {
+      "source": "raw/06a-challenge-balance-2-out.json",
+      "metric": "cost_per_mql",
+      "target": 410, "target_set": 410, "chance": 0.7098, "target_at_70": 410, "volume": 75, "reaches": true,
+      "changes": [{"lever": "target", "part": null, "from": 1129, "to": 410, "why": "Setup left the target to the balance; with the report offer the plan's own 70% level is $410, far under LinkedIn's derived $1,129 high end. Budget, split and days unchanged.", "source": "04-market data.cost_per_mql (S19)"}],
+      "blocked": null,
+      "choices": [{"id": "approve", "recommended": true}],
+      "flags": ["google: 30% ($7,500) buys about 12 MQLs, under the 15 needed to judge it; keep as a probe.", "newsletter: 10% ($2,500) buys about 2 MQLs, under the floor; keep as a probe."]
+    },
+    "funnels": [
+      {"id": "gated-report", "shape": "gated demo", "offer": "Gated Legal AI Adoption Benchmark report plus a 30-minute read-out (form confirms role and 50+ attorneys)", "status": "to create", "chance": 0.7098, "volume": 75.0, "cost_per_result_p50": 333, "source": "raw/06a-challenge-balance-2-out.json"},
+      {"id": "gated-demo", "shape": "gated demo", "offer": "Command Center demo request (judged at the step-6 target of $570, before the offer changed)", "status": "exists", "chance": 0.71, "volume": 54.0, "cost_per_result_p50": 463, "source": "raw/06-strategy-balance.json"},
+      {"id": "self-serve-early-access", "shape": "self-serve trial", "offer": "Early-access sign-up (judged at $570)", "status": "exists", "chance": 0.65, "volume": 51.0, "cost_per_result_p50": 490, "source": "raw/06-strategy-balance.json"}
+    ],
+    "copy_pieces": ["ad-a", "ad-b", "landing", "offer", "report-benchmark", "form-qualifier", "search-ad", "newsletter-placement", "seo-measure-legal-ai-roi", "post-company-page", "post-innovation-lead"],
+    "organic": {
+      "months": 9,
+      "hours_per_week": {"low": 7, "high": 12},
+      "accounts": [
+        {"id": "company-page", "type": "company_page", "posts_per_week": 2, "formats": ["Text + image", "Document post"]},
+        {"id": "innovation-lead", "type": "personal", "posts_per_week": 1, "formats": ["Text post"]}
+      ],
+      "seo": {"articles_per_month": 2},
+      "support": "inferred (06-D1, 04-F3): the paid A/B test shows which adoption-proof hook earns clicks before nine months of organic content is written around it; paid carries the MQL target while SEO ramps."
+    },
+    "budget_flag": {"small": false, "why": "$25,000 over 56 days funds $268/day LinkedIn and $134/day Search, above usual learning levels, and reaches 70% with 75 MQLs. Small next to the segment's paid-search volume (03-F4), so Search is a 30% probe.", "based_on": ["03-F4", "04-F101"]}
+  },
+  "gaps": [
+    "The Legal AI Adoption Benchmark report does not exist (inputs §6): the peer data must be cleared for external use before launch, to confirm.",
+    "Lead-to-MQL for the report form: default 20-35%, below the generic 31% proxy (04-F109) because readers include adjacent roles and sub-50-attorney firms; to confirm with Sales after 30 days.",
+    "Demo requests from report readers are not simulated. Default target 10-25 over 56 days, tracked by a unique CTA on the thank-you page and read-out follow-up; to confirm with Sales.",
+    "The comparator funnels were balanced at the step-6 target of $570 with the demo offer; only the gated-report row is judged at $410.",
+    "ILTACON list size and open rate: public data only (04-market S23). Default: 4,000-12,000 impressions per 4-send package, to confirm.",
+    "inputs.md §8 not found. Defaults: $75-115/hour, 8 hours a week, company page plus one leader profile may post, to confirm.",
+    "Deal value and margin: connect HubSpot for your deal values (§9): break-even shows the formula only, no pipeline or ROI figure.",
+    "Command Center GA unconfirmed (P11, dated): copy must not promise open self-serve access.",
+    "LinkedIn and Google capacity are null in 04-market, so the balance held both at their planned shares.",
+    "Search and newsletter stay under the 15-result floor: their cost per MQL is directional, not a test result.",
+    "Organic downside: AI answers cut clicks 34.5-58% (S14), reach could fall 10-30%; organic is 9 months from first MQLs.",
+    "No ad-library evidence (03-F1, 03-F2): the hook is unchecked against rival copy. Default: assume a contested lane, to confirm.",
+    "01, 02, 03 and 05 are status partial; no competitor creative or paid-social presence is known.",
+    "Default: Harvey's Legalweek 2027 presence assumed, unverified; the campaign needs no booth, to confirm."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Harvey Command Center product page", "url": "https://www.harvey.ai/platform/command-center", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "42 Agency legal-tech LinkedIn benchmarks", "url": "https://intel.42agency.com/b2b-benchmarks/legal-tech-linkedin-ads/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "42 Agency CPC/CPL by industry", "url": "https://intel.42agency.com/b2b-benchmarks/cpc-cpl-by-industry/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "ILTACON 2026 Prospectus", "url": "https://higherlogicdownload.s3.amazonaws.com/ILTANET/2b2b30d7-696b-4a6a-9763-12c130f70387/UploadedImages/ILTACON_2026_Prospectus__1_.pdf", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "TR Institute 2026 (analysis)", "url": "https://stats.conversationalgeek.com/analysis/thomson-reuters-institute-2026-legal", "published": "2026-09-24", "accessed": "2026-12-06"}
+  ]
+}

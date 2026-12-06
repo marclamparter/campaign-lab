@@ -1,0 +1,80 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "03-ads",
+  "agent": "ads-analyst",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T00:10:00+00:00",
+  "status": "partial",
+  "headline": "LinkedIn and Meta ad libraries blocked for all 8; Google shows domain-wide counts, legacy legal platforms busiest.",
+  "evidence": "runs/example-harvey-command-center/03-ads.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "LinkedIn and Meta ad libraries both blocked (login/bot wall), tried once each, left `unknown` for all 8 (E8/V129).",
+    "Google ATC read via Chrome per domain, US: active-ad counts only (RV1), no per-ad detail at domain level.",
+    "4 of 8 counts are domain-wide, not product-specific (thomsonreuters.com, lexisnexis.com, microsoft.com, openai.com).",
+    "Legal-AI-platform segment runs more Google ad volume than the governance segment; `unknown` paid in 01-competitors.json is not 'no paid activity'."
+  ],
+  "key_findings": [
+    {"id": "03-F1", "text": "LinkedIn Ad Library returned 404 without sign-in; blocked once, not retried per competitor.", "label": "observed"},
+    {"id": "03-F2", "text": "Meta Ad Library returned 403 Forbidden; blocked once, not retried per competitor.", "label": "observed"},
+    {"id": "03-F3", "text": "Google ATC active-ad counts for all 8 domains range 35 (litera.com) to ~5K (microsoft.com), US.", "label": "proxy"},
+    {"id": "03-F4", "text": "Legacy legal-research domains run far more Google ads (thomsonreuters.com ~800, lexisnexis.com ~900) than governance vendors (litera.com 35, imanage.com 90).", "label": "proxy"},
+    {"id": "03-F5", "text": "microsoft.com (~5K) and openai.com (~300) are enterprise-wide counts, not isolated to Copilot or ChatGPT Enterprise.", "label": "inferred"},
+    {"id": "03-F6", "text": "No message, offer, CTA or run-length readable for any competitor; Google's domain page shows counts only.", "label": "observed"}
+  ],
+  "decisions": [
+    {"id": "03-D1", "decision": "Tried LinkedIn and Meta once each (on CoCounsel), marked both blocked for the whole run.", "why": "Both returned sign-in/bot-wall errors on first try; E8/V129 bars per-competitor retries of a blocked library.", "based_on": ["03-F1", "03-F2"], "alternatives": []},
+    {"id": "03-D2", "decision": "Used domain-level Google counts, not per-ad detail, for all 8.", "why": "5-min cap; ATC domain page shows no per-ad message/CTA/date without opening each ad; counts are the one working read (RV1).", "based_on": ["03-F3", "03-F6"], "alternatives": []}
+  ],
+  "data": {
+    "checked": "2026-12-06",
+    "country": "US",
+    "libraries_blocked_all_competitors": ["LinkedIn", "Meta"],
+    "competitors": [
+      {"name": "CoCounsel (Thomson Reuters)", "segment": "Legal AI platforms with built-in adoption analytics", "google_active_ads": 800, "domain_wide": true, "source": "S1"},
+      {"name": "Legora", "segment": "Legal AI platforms with built-in adoption analytics", "google_active_ads": 200, "source": "S2"},
+      {"name": "Lexis+ AI (LexisNexis)", "segment": "Legal AI platforms with built-in adoption analytics", "google_active_ads": 900, "domain_wide": true, "source": "S3"},
+      {"name": "Intapp", "segment": "Law firm AI governance and firm-intelligence platforms", "google_active_ads": 200, "source": "S4"},
+      {"name": "Litera", "segment": "Law firm AI governance and firm-intelligence platforms", "google_active_ads": 35, "source": "S5"},
+      {"name": "iManage Insight+", "segment": "Law firm AI governance and firm-intelligence platforms", "google_active_ads": 90, "source": "S6"},
+      {"name": "Microsoft Copilot (Viva Insights analytics)", "segment": "General enterprise AI adoption-analytics consoles", "google_active_ads": 5000, "domain_wide": true, "source": "S7"},
+      {"name": "ChatGPT Enterprise admin console", "segment": "General enterprise AI adoption-analytics consoles", "google_active_ads": 300, "domain_wide": true, "source": "S8"}
+    ],
+    "blocked": [
+      {"library": "LinkedIn", "how": "ad library search returned HTTP 404 without sign-in", "checked": "2026-12-06"},
+      {"library": "Meta", "how": "ad library search returned HTTP 403 Forbidden (bot/login wall)", "checked": "2026-12-06"}
+    ],
+    "openings": [
+      "Governance segment (35-200 ads) shows far lower Google ad volume than the legal-AI-platform segment (200-900) -- a quieter paid-search lane for Command Center.",
+      "LinkedIn/Meta are unverified for all 8, not confirmed absent -- don't read `unknown` as 'no paid social'; needs a signed-in manual check.",
+      "No competitor ad messaging/offer/CTA was readable this run; no competitor copy yet to react to or avoid."
+    ]
+  },
+  "plan_implications": [
+    {"text": "Don't plan around 'no competitor paid presence': Google confirms active paid search for all 8; treat paid as contested until LinkedIn/Meta checked from a signed-in session.", "based_on": ["03-F3"]},
+    {"text": "Governance-platform rivals run far fewer Google ads than legal-AI-platform rivals -- a lower-competition paid-search lane for Command Center's governance-adjacent messaging.", "based_on": ["03-F4"]},
+    {"text": "No per-ad creative evidence exists yet; don't base copy/offer decisions on competitor messaging until a logged-in library pull is done.", "based_on": ["03-F6"]}
+  ],
+  "gaps": [
+    "LinkedIn Ad Library: blocked (404 without sign-in). Public web data only; a logged-in manual check gives per-ad detail.",
+    "Meta Ad Library: blocked (403 Forbidden). Public web data only; a logged-in manual check gives per-ad detail.",
+    "Google ATC counts are domain-wide for 4 of 8 -- upper-bound proxy only.",
+    "No message/offer/CTA/run-length for any competitor (time cap); per-ad opens not done this run.",
+    "Sponsored trade media is the market researcher's scope (04-market.json), not reinvestigated here."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Google ATC: thomsonreuters.com", "url": "https://adstransparency.google.com/?region=US&domain=thomsonreuters.com", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Google ATC: legora.com", "url": "https://adstransparency.google.com/?region=US&domain=legora.com", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Google ATC: lexisnexis.com", "url": "https://adstransparency.google.com/?region=US&domain=lexisnexis.com", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "Google ATC: intapp.com", "url": "https://adstransparency.google.com/?region=US&domain=intapp.com", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "Google ATC: litera.com", "url": "https://adstransparency.google.com/?region=US&domain=litera.com", "accessed": "2026-12-06"},
+    {"id": "S6", "title": "Google ATC: imanage.com", "url": "https://adstransparency.google.com/?region=US&domain=imanage.com", "accessed": "2026-12-06"},
+    {"id": "S7", "title": "Google ATC: microsoft.com", "url": "https://adstransparency.google.com/?region=US&domain=microsoft.com", "accessed": "2026-12-06"},
+    {"id": "S8", "title": "Google ATC: openai.com", "url": "https://adstransparency.google.com/?region=US&domain=openai.com", "accessed": "2026-12-06"},
+    {"id": "S9", "title": "LinkedIn Ad Library attempt: CoCounsel", "url": "https://www.linkedin.com/ad-library/search?companyName=CoCounsel", "accessed": "2026-12-06"},
+    {"id": "S10", "title": "Meta Ad Library attempt: CoCounsel", "url": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=CoCounsel&search_type=keyword_unordered", "accessed": "2026-12-06"}
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06-strategy",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "written": "2026-12-06T13:12:00-05:00",
+  "findings": [
+    {"id": "06-F1b", "text": "Checkpoint 2: the user picked bolder-2, the gated Legal AI Adoption Benchmark (report plus a 30-minute read-out) on the same channels and split. Its balance (raw/06a-challenge-balance-2-out.json, 5,000 runs, seed 42, 4 plans tried) reaches 71.0% under $410 per MQL with 75 MQLs P50 and $333 P50; the lever moved was the target only ($1,129 to $410), budget stayed fixed at $25,000, split 60/30/10 and 56 days. Parts at P50: LinkedIn 56 MQLs (above the floor), Google Search 12 and the newsletter 2 (both under the 15-result floor). The funnel rates changed with the offer: click-to-lead rises to 10-18% on LinkedIn (Lead Gen Form range; 42 Agency's cheapest legal-tech CPL, $97, was a role-specific gated asset) while lead-to-MQL falls to 20-35%, because an MQL is now counted only when the form confirms role (Innovation, Legal Ops, KM, IT) and 50+ attorneys. Demo requests from report readers are a second, unsimulated metric.", "label": "simulated", "sources": ["raw/06a-challenge-balance-2-out.json", "06a-challenge.json data.options[bolder-2]", "S2", "04-F109"]},
+    {"id": "06-F1", "text": "Superseded as the plan at checkpoint 2, kept as the comparator: at the step-6 target of $570 per MQL the gated-demo funnel reaches 71% (54 MQLs P50, $463 cost per MQL P50), self-serve early access 65% ($490, 51 MQLs), and the open page then request 10% ($962, 26 MQLs). The difference is the funnel rates: a gated form converts fewer clicks but qualifies role and firm size (lead-to-MQL 30-45%), a waitlist converts more clicks at a worse rate (15-30%), and an open page loses most of its clicks before the request (click-to-lead 1.5-4%).", "label": "simulated", "sources": ["raw/06-strategy-balance.json", "04-F109", "S2"]},
+    {"id": "06-F2", "text": "Balance flags: Google Search at 30% ($7,500) produces about 8 MQLs at P50 and the ILTACON newsletter at 10% ($2,500) about 2, both under the floor of 15 results needed to judge a channel. Both stay in as probes because LinkedIn alone cannot cover high-intent search demand or the ILTA list, and the mix still reaches 71%.", "label": "simulated", "sources": ["raw/06-strategy-balance.json"]},
+    {"id": "06-F3", "text": "Google Ads Transparency active-ad counts, US, 2026-12-06: thomsonreuters.com ~800, lexisnexis.com ~900, legora.com 200 (legal-AI platform segment) vs intapp.com 200, imanage.com 90, litera.com 35 (governance segment). 4 of 8 counts are domain-wide, so these are upper-bound proxies.", "label": "proxy", "sources": ["03-F3", "03-F4"]}
+  ],
+  "buyer_voice_used": [
+    {"role": "Innovation leader", "quote": "better visibility into usage, value, and where users need support", "use": "the message's problem line and the hook", "source": "04-market buyer_language (S2); brand.md P10"},
+    {"role": "Innovation leader", "quote": "gives administrators visibility into how Harvey is being used across the firm", "use": "confirms the role owns rollout accountability", "source": "04-market buyer_language (S3), 04-F5"},
+    {"role": "IT / Governance leader", "quote": "governance we need to run Harvey at scale", "use": "the alternative campaign", "source": "04-market buyer_language (S2), 04-F6"},
+    {"role": "Legal Ops (proxy)", "quote": "we don't clearly understand how that translates into value", "use": "the 'cannot prove it is working' framing", "source": "04-market buyer_language (S7)"}
+  ],
+  "idea_bank": {
+    "file": "companies/harvey/ideas.md",
+    "status": "present but empty (template header only, first run for this company)",
+    "lines_checked": [],
+    "used": [],
+    "set_aside": [],
+    "note": "Nothing to reuse or re-reject. The ideas this run did not use and the coordinator can append at wrap-up: governance-at-scale campaign to IT/Governance leaders (alternative); ungated peer-benchmark page as a reach play (balanced at 10%, usable if the goal turns to awareness); CLOC Talk podcast sponsorship ($10,000/episode, usable at a budget above ~$50,000 or once reach is published); Legalweek or CLOC event sponsorship ($4,995-$90,000, usable in a non-test budget); Meta (fit 3, usable only if Harvey ever sells to small firms); review sites G2/Capterra (usable once the AI-legal-assistant category has ratings, today 41 of 43 tools unrated)."
+  },
+  "channel_scoring_reviewed": [
+    {"channel": "Google Search (Ads)", "fit": 5, "confidence": "medium", "decision": "in the mix at 30%", "cost_per_result": "$6-18.50 per click (S20)"},
+    {"channel": "LinkedIn Ads", "fit": 5, "confidence": "medium", "decision": "lead channel, 60%", "cost_per_result": "$97-350 per lead, $55 CPM, 0.72% CTR (S19)"},
+    {"channel": "Publishers (Law.com, ATL)", "fit": 5, "confidence": "low", "decision": "out: no rate card published, price not found", "cost_per_result": "not found"},
+    {"channel": "Newsletters (CLOC, ILTA)", "fit": 4, "confidence": "medium", "decision": "in the mix at 10% as a probe", "cost_per_result": "$2,500 per 4-send package (S23); reach could not be read"},
+    {"channel": "Communities and events", "fit": 4, "confidence": "medium", "decision": "out: $4,995-$90,000 fixed entry, 20-360% of the test budget", "cost_per_result": "not found"},
+    {"channel": "Meta", "fit": 3, "confidence": "medium", "decision": "out: solo/small-firm audience cannot meet the MQL definition", "cost_per_result": "$70-140 per lead (S20)"},
+    {"channel": "Podcasts (CLOC Talk)", "fit": 3, "confidence": "low", "decision": "out: $10,000 per episode, reach not published", "cost_per_result": "not found"},
+    {"channel": "Video (YouTube)", "fit": 3, "confidence": "low", "decision": "out: no legal-tech CPV source found", "cost_per_result": "not found"},
+    {"channel": "Review sites (G2, Capterra)", "fit": 3, "confidence": "low", "decision": "out: 41 of 43 legal-AI tools unrated, weak signal today", "cost_per_result": "not found"},
+    {"channel": "X, Display", "fit": 2, "confidence": "low", "decision": "out: below the fit-3 bar", "cost_per_result": "not found"}
+  ],
+  "balance_run": {
+    "input": "runs/example-harvey-command-center/raw/06-strategy-balance-input.json",
+    "output": "runs/example-harvey-command-center/raw/06-strategy-balance.json",
+    "command": "cl-simulate runs/example-harvey-command-center/raw/06-strategy-balance-input.json --balance --runs 5000 --out runs/example-harvey-command-center/raw/06-strategy-balance.json",
+    "runs": 5000,
+    "plans_tried": 4,
+    "start": {"chance": 0.98, "at_target": 1129.0, "level_at_70": 568},
+    "pick": {"chance": 0.71, "target": 570.0, "mql": 54.0, "budget": 25000, "days": 56, "shares": {"linkedin": 0.6, "google-search": 0.3, "ilta-newsletter": 0.1}, "mql_p50_by_part": {"linkedin": 42.0, "google-search": 8.0, "ilta-newsletter": 2.0}},
+    "locks": {"budget": "fixed ($25,000, Setup)", "target": false, "days": false},
+    "unknown_swept": {"part": "linkedin", "assumption": "click_to_lead", "how": "a 2-week, $3,000 Lead Gen Form probe before full launch, read the real form-fill rate"},
+    "note": "Budget was locked to the exact $25,000 and shares stayed as planned, so the only lever the balance moved was the target: $1,129 (LinkedIn's derived high end, S19) down to the plan's own 70% level, $570."
+  },
+  "assumptions": [
+    {"key": "linkedin cpm", "range": "$45-70", "basis": "42 Agency legal-tech $55 CPM, widened +-25%", "source": "S2"},
+    {"key": "linkedin ctr", "range": "0.5-0.9%", "basis": "42 Agency legal-tech 0.72%", "source": "S2"},
+    {"key": "linkedin click_to_lead", "range": "5-12%", "basis": "LinkedIn Lead Gen Form 10-18% of clicks, conservative agency 6-10%; a demo ask is heavier", "source": "benchmarks/channels.md"},
+    {"key": "google cpc", "range": "$6-18.50", "basis": "42 Agency legal tech", "source": "S3"},
+    {"key": "google ctr", "range": "2-5%", "basis": "CUFinder legal-tech 2.85% projection, widened; low confidence", "source": "04-market"},
+    {"key": "google click_to_lead", "range": "2-5%", "basis": "B2B SaaS visitor-to-demo median 1-3%, top quartile 8-15%", "source": "benchmarks/channels.md"},
+    {"key": "lead_to_mql (gated demo)", "range": "30-45%", "basis": "generic 31% cross-industry proxy, lifted because the form captures role and firm size", "source": "04-F109, S29"},
+    {"key": "newsletter impressions per placement", "range": "4,000-12,000", "basis": "assumption: ILTA list size and open rate not published", "source": "S4"},
+    {"key": "hourly rate", "range": "$75-115", "basis": "assumption: inputs.md §8 not found", "source": "companies/harvey/inputs.md"},
+    {"key": "organic reach per post", "range": "company page 244-659, personal 520-1,006 impressions", "basis": "AuthoredUp medians", "source": "benchmarks/channels.md"},
+    {"key": "seo volume 'measure legal AI ROI'", "range": "100-400/month", "basis": "proxy: no Keyword Planner connection (04-D2)", "source": "04-market"},
+    {"key": "seo click loss", "range": "34.5-58%", "basis": "Ahrefs AI Overviews study", "source": "04-market S14"}
+  ],
+  "ab_test": {
+    "variable": "hook",
+    "a": "King & Wood Mallesons tracks 97% Harvey adoption. What does your firm track? (P8, the checkpoint-2 hook)",
+    "b": "Only 15% of firms can measure what their legal AI returns. Can you? (04-F3)",
+    "metric": "CTR, defined before the test; split 50/50, MDE 20% relative, confidence 95%",
+    "why": "Hook is the one variable with the widest plausible swing on a role-targeted LinkedIn audience; CTR is readable inside the 56 days, lead rates are not. A names a peer, B names the market gap: both point at the same benchmark offer.",
+    "based_on": ["P8", "04-F3", "04-F5"]
+  },
+  "timing_detail": {
+    "launch": "2027-02-25 (Setup)",
+    "end": "2027-04-21",
+    "days": 56,
+    "why": "Legalweek New York 2027 runs 2027-03-01/03, four days after launch, so the pre-event week carries the highest attention from this buyer; the following six weeks catch post-event evaluation. ILTACON 2027 (2027-08-08/12) is the next window and too late for a Q1 test. No US holiday of consequence falls inside the window.",
+    "sources": ["04-market data.calendar (S10, S11)"]
+  },
+  "connections": [
+    {"source": "HubSpot (or any CRM)", "status": "not connected this run: no observed offer-conversion data, so every funnel rate is a benchmark or an assumption"},
+    {"source": "Google Ads Keyword Planner / Trends", "status": "not connected (04-D2): search volumes are proxies"},
+    {"source": "LinkedIn Ad Library", "status": "blocked, 404 without sign-in (03-F1)"},
+    {"source": "Meta Ad Library", "status": "blocked, 403 (03-F2)"},
+    {"source": "GA4", "status": "not connected: returning-visitor share is an assumption"}
+  ],
+  "sources": [
+    {"id": "S1", "title": "Harvey Command Center product page", "url": "https://www.harvey.ai/platform/command-center", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "42 Agency legal-tech LinkedIn benchmarks", "url": "https://intel.42agency.com/b2b-benchmarks/legal-tech-linkedin-ads/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "42 Agency CPC/CPL by industry", "url": "https://intel.42agency.com/b2b-benchmarks/cpc-cpl-by-industry/", "published": "2026-04-01", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "ILTACON 2026 Prospectus", "url": "https://higherlogicdownload.s3.amazonaws.com/ILTANET/2b2b30d7-696b-4a6a-9763-12c130f70387/UploadedImages/ILTACON_2026_Prospectus__1_.pdf", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "TR Institute 2026 (analysis)", "url": "https://stats.conversationalgeek.com/analysis/thomson-reuters-institute-2026-legal", "published": "2026-09-24", "accessed": "2026-12-06"},
+    {"id": "S29", "title": "Lead-to-MQL by channel (First Page Sage)", "url": "https://firstpagesage.com", "published": "2025-08-01", "accessed": "2026-12-06"}
+  ]
+}

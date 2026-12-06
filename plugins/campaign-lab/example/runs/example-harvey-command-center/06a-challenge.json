@@ -1,0 +1,72 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06a-challenge",
+  "agent": "challenger",
+  "run": "runs/example-harvey-command-center",
+  "company": "harvey",
+  "product": "command-center",
+  "mode": "mixed",
+  "written": "2026-12-06T13:25:00-05:00",
+  "status": "complete",
+  "headline": "Two choices the research doesn't back: LinkedIn called the only priced channel, and 60% on the dearer channel per MQL.",
+  "evidence": "runs/example-harvey-command-center/06a-challenge.evidence.json",
+  "inputs": ["01-competitors", "02-content", "03-ads", "04-market", "05-brand", "06-strategy"],
+  "summary": [
+    "channel_why says LinkedIn is 'the only channel with measured legal-tech cost data'; 04-F101 is one finding that prices LinkedIn CPL $97-350 AND Google Ads CPL $95-250 from the same real campaign data, and 04-market prices Meta $70-140.",
+    "04-market's derived cost per MQL puts Google Search at $306-806 and LinkedIn at $313-1,129, yet the split is LinkedIn 60% / Google 30%, and the plan's own flag then calls Google a sub-floor probe (8 MQLs).",
+    "40% of the budget ($10,000) sits in two parts the plan itself says cannot be judged (Google ~8 MQLs, newsletter ~2); the newsletter has no cost per result in 04-market at all and its list size could not be read (S23).",
+    "The hook uses no proof point: 02-F1 (no rival publishes cross-firm peer benchmarking), P7 (1,500+ deployments) and P8 (97% adoption at King & Wood Mallesons) are the run's only differentiators and none appears in it.",
+    "Supported as written: message/message_why (04-F3, 04-F5), the gated offer (06-F1 balance), 56 days into Legalweek (04-market calendar), Meta rejected on fit (04-market fit 3, solo/small-firm).",
+    "Two options, differing in kind: search-led split (channels/budget) and a gated peer-benchmark report (offer/hook). Both are balance inputs for the coordinator to run."
+  ],
+  "key_findings": [
+    {"id": "06a-F1", "text": "04-F101 is a single finding pricing both LinkedIn ($97-350 CPL) and Google ($95-250 CPL) on real campaign data, so 'only channel with measured cost data' misreads its own source.", "label": "observed"},
+    {"id": "06a-F2", "text": "By 04-market's own derived figures Google Search is the cheaper channel per MQL at both ends ($306-806 vs $313-1,129) and scores fit 5 for the same buyer (legal-ops, CIO/IT, innovation).", "label": "observed"},
+    {"id": "06a-F3", "text": "03-F4's quiet-lane read is a proxy from domain-wide ad counts (4 of 8 domain-wide) and 03's own plan_implication says to treat paid as contested, so it cannot carry a 30% share decision on its own.", "label": "proxy"},
+    {"id": "06a-F4", "text": "Neither 02-F1's benchmarking gap nor P7/P8 appears in the hook or CTA; the strongest evidence in the run is unused in the creative.", "label": "observed"}
+  ],
+  "decisions": [
+    {"id": "06a-D1", "decision": "Challenge the split and the hook, not the message or the gate.", "why": "message_why, offer_gating and timing each match what they cite; only the channel reasoning and the budget allocation point away from the evidence.", "based_on": ["06a-F1", "06a-F2"], "alternatives": ["Challenge the gate: rejected, 06-F1's balance backs it"]}
+  ],
+  "data": {
+    "verdict": "contradicts",
+    "contradictions": [
+      {"choice": "reasoning",
+       "plan": "channel_why: 'LinkedIn carries the plan: this buyer is addressable by role and it is the only channel with measured legal-tech cost data' (based_on 04-F101)",
+       "finding": "04-F101 reads '42 Agency: legal-tech LinkedIn CPL $97-350, Google Ads CPL $95-250, real campaign data' - the same finding prices Google, and 04-market prices Meta $70-140 (S20). Two more channels have measured legal-tech cost data; the role-targeting argument stands, the exclusivity claim does not.",
+       "based_on": ["04-F101"]},
+      {"choice": "budget",
+       "plan": "LinkedIn 60% / $15,000, Google Search 30% / $7,500, ILTACON newsletter 10% / $2,500; flags Google (~8 MQLs) and the newsletter (~2) as sub-floor probes",
+       "finding": "04-market data.cost_per_mql derives Google Search $306-806 per MQL against LinkedIn $313-1,129, both at fit 5 for the same buyer roles. The research's cheaper channel gets half the money and is written off as unjudgeable, while $2,500 goes to a placement with no cost per result and a could not be read list size (S23).",
+       "based_on": ["04-F101", "04-F111"]}
+    ],
+    "options": [
+      {"id": "bolder-1", "name": "Search-led, two channels", "changes": ["channels", "budget"],
+       "what": "Google Search 55% / $13,750 and LinkedIn 45% / $11,250 over 56 days; drop the ILTACON newsletter. Both parts clear the 15-MQL floor, so both are testable instead of one tested channel plus two probes. Same gated demo offer, same hook, US, excluded: newsletter, Meta, events, podcasts, video, review sites, X/Display.",
+       "cost_per_result": {"low": 306, "high": 806, "unit": "per MQL (Google Search, derived)", "currency": "USD", "based_on": ["04-F101", "04-F109"]},
+       "risk": "Google capacity is null in 04-market and search volumes: public data only (04-D2): $13,750 over 56 days ($246/day) may not be buyable on legal-AI-ROI queries, and the cost per MQL rests on the generic 31% lead-to-MQL proxy (04-F109).",
+       "balance_input": "raw/06a-challenge-balance-1.json"},
+      {"id": "bolder-2", "name": "Peer-benchmark report, not a demo", "changes": ["offer", "hook"],
+       "offer": "Gated 'Legal AI Adoption Benchmark': the firm's adoption compared with 1,500+ live Harvey deployments (P7), delivered as a report plus a 30-minute read-out - the thing no rival publishes (02-F1). To create; same Lead Gen Form, so role and firm size are still captured.",
+       "hook": "King & Wood Mallesons tracks 97% Harvey adoption. What does your firm track?",
+       "cost_per_result": {"low": 313, "high": 1129, "unit": "per MQL (LinkedIn, derived)", "currency": "USD", "based_on": ["04-F101", "04-F109"]},
+       "risk": "The offer does not exist: 05-brand lists only 'Request a Demo' and the Early Access waitlist, so a benchmark asset and whatever data clearance it needs are new work, and a lighter form-fill may dilute lead-to-MQL below the gated-demo assumption.",
+       "balance_input": "raw/06a-challenge-balance-2.json"}
+    ],
+    "unused_ideas": "companies/harvey/ideas.md is empty (first run); nothing set aside to reuse."
+  },
+  "gaps": [
+    "No capacity figure exists for Google or LinkedIn in 04-market (both spend null), so neither option's balance can be capped by real platform capacity; the coordinator's balance will hold each part at or under its planned share.",
+    "Both options' cost per MQL inherits 04-F109's generic 31% B2B SaaS lead-to-MQL proxy: directional, not legal-tech measured.",
+    "03's ad evidence is domain-wide counts with LinkedIn/Meta libraries blocked (03-F1, 03-F2), so no rival creative was checked against either hook.",
+    "Option 2's lead-to-MQL for a report-style gate is an assumption (0.28-0.42), not a measured rate.",
+    "Not challenged: the 9-month organic plan, whose costs rest on not found inputs §8 defaults in both the plan and these options."
+  ],
+  "sources": [
+    {"id": "S1", "title": "runs/example-harvey-command-center/06-strategy.json", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "runs/example-harvey-command-center/04-market.json", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "runs/example-harvey-command-center/03-ads.json", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "runs/example-harvey-command-center/05-brand.json", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "runs/example-harvey-command-center/02-content.json", "accessed": "2026-12-06"}
+  ]
+}

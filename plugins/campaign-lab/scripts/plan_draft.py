@@ -78,7 +78,8 @@ def draft(run, src=None):
             paid["budget"] = sum(p["budget"] for p in paid["mix"])
         options.append(o)
     cfg["options"] = options
-    _label_unsourced(cfg["options"], "assumption (carried without a source from %s)" % balance_input_of(run, src))
+    _label_unsourced(cfg["options"], "unknown (carried without a source from %s)" % balance_input_of(run, src))
+    _unknown_wide(cfg)
     cfg["drafted_by"] = "cl-plan from %s (S3): the media planner edits and owns this file (V88)" % src
     cfg["drafted_from"] = src
     return cfg, flags
@@ -95,6 +96,39 @@ def _label_unsourced(node, label):
     elif isinstance(node, list):
         for v in node:
             _label_unsourced(v, label)
+
+
+WIDE = 3.0  # V142: = check_step.WIDE
+
+
+def _unknown_wide(node, part=None):
+    """V142: an input with source 'unknown…' gets a range at least WIDE times wide around its middle (a rate stays at
+    most 1), and the paid part that carries it runs as a probe."""
+    if isinstance(node, list):
+        for v in node:
+            _unknown_wide(v, part)
+        return
+    if not isinstance(node, dict):
+        return
+    part = node if "budget" in node and ("channel" in node or "part" in node) else part
+    for k, v in list(node.items()):  # "probe" may be added to this node
+        if k != "assumptions" or not isinstance(v, dict):
+            _unknown_wide(v, part)
+            continue
+        for spec in v.values():
+            if not (isinstance(spec, dict) and str(spec.get("source") or "").lower().startswith("unknown")):
+                continue
+            lo, hi = (spec.pop("value"),) * 2 if "value" in spec else (spec.get("low"), spec.get("high"))
+            if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo > 0 and hi < WIDE * lo:
+                mid = (lo * hi) ** 0.5
+                hi = mid * WIDE ** 0.5
+                if lo <= 1 and hi > 1:  # a rate
+                    hi = 1.0
+                spec["low"], spec["high"] = int(hi / WIDE * 1e6) / 1e6, round(hi, 6)  # low rounded down: stays WIDE wide
+                if spec.get("type") == "fixed":
+                    spec.pop("type")
+            if part is not None:
+                part["probe"] = True
 
 
 SOURCE_ID = re.compile(r"\bS\d+\b|\b\d{2}[a-z]?-F\d+\b|https?://|\bP\d+\b|inputs\.md|benchmarks/|connections|observed")
@@ -150,8 +184,8 @@ def unsourced_changes(run, fix=False):
             if a is None or o is None or all(abs(x - y) <= 1e-9 * max(1.0, abs(y)) for x, y in zip(a, o)):
                 continue
             key = "%s.%s" % (part, name)
-            if _sourced(spec) or _checked(mp, key):
-                continue
+            if _sourced(spec) or _checked(mp, key) or str(spec.get("source") or "").lower().startswith("unknown"):
+                continue  # V142: an unknown input is widened by code, not a typed change
             out.append("%s/%s" % (oid, key) if oid else key)
             if fix:
                 have[name] = json.loads(json.dumps(old))
