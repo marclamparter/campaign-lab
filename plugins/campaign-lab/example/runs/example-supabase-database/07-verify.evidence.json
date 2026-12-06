@@ -1,0 +1,38 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "07-verify",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T14:30:00+00:00",
+  "findings": [
+    {"id": "07v-F1", "text": "Untagged free claims need the Free plan tag P5; fixes add tags only.", "label": "observed",
+     "evidence": [{"source": "S3", "quote": "Free: $0/month, including 500 MB database size.", "quote_by": "vendor", "snippet_unverified": false}],
+     "upstream": ["07-copy"], "section": "CTA and offer"},
+    {"id": "07v-F2", "text": "Ad A and ad B bodies differ; the test should vary the hook only.", "label": "observed",
+     "evidence": [], "upstream": ["06-strategy:06-D3"], "section": "Ad A and B"},
+    {"id": "07v-F3", "text": "P14 is verbatim on supabase.com/customers; P3, P4, P5, P6 are on the database and pricing pages.", "label": "observed",
+     "evidence": [
+       {"source": "S2", "quote": "How VideoGen moved 3.3 million users off Firebase with two engineers", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "Supabase Database gives you a full Postgres database with no compromises.", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S1", "quote": "40+ extensions: enable Postgres extensions with a single click", "quote_by": "vendor", "snippet_unverified": false},
+       {"source": "S3", "quote": "Pro - from $25/month", "quote_by": "vendor", "snippet_unverified": false}
+     ],
+     "upstream": ["07-copy"], "section": "Proof points"}
+  ],
+  "checks": {
+    "claims": [
+      {"where": "ad-a.Headline", "text": "Moved 3.3 million users off Firebase with two engineers {P14}", "result": "pass", "source": "S2"},
+      {"where": "ad-a.Alternate headline", "text": "Full Postgres, start free {P5}", "result": "fail", "why": "Full Postgres untagged; fix F1"},
+      {"where": "ad-b.Headline", "text": "A full Postgres database with no compromises {P3}", "result": "pass", "source": "S1"},
+      {"where": "ad-b.Alternate headline", "text": "40+ extensions {P4}, free to start", "result": "fail", "why": "free to start untagged; fix F6"},
+      {"where": "ad-b.Body", "text": "The Free plan includes a 500 MB database {P5}. Pro - from $25/month {P6}.", "result": "pass", "source": "S3", "why": "Brand-file quote wording differs from page; fact holds"},
+      {"where": "ad-a/ad-b/landing CTA", "text": "Start for free", "result": "fail", "why": "untagged free claim; fixes F3-F5"},
+      {"where": "offer.Offer", "text": "Free plan, existing.", "result": "fail", "why": "untagged; status note; fix F7"},
+      {"where": "offer.title", "text": "Start for free: the Free plan", "result": "fail", "why": "untagged; fix F8"},
+      {"where": "offer.outline[3]", "text": "Run on a Postgres database", "result": "fail", "why": "untagged; fix F9"},
+      {"where": "landing.Form fields", "text": "Sign up with email or GitHub", "result": "unknown", "why": "not on pages checked"}
+    ],
+    "pricing_note": "No currency named on pricing; $ read as USD for US market.",
+    "rules_note": "Consent text, privacy URL and ad label are [NEED] in inputs section 5: to_confirm, not fails (RV3)."
+  },
+  "decisions": []
+}

@@ -1,0 +1,104 @@
+{
+  "goal": "growth",
+  "mode": "mixed",
+  "currency": "USD",
+  "ceiling": {"cost_per_mql": 2000},
+  "hourly_rate": {"low": 50, "high": 150, "source": "unknown: hourly rate MISSING in companies/supabase/inputs.md §8", "type": "assumption"},
+  "assumptions": {
+    "click_to_lead": {"low": 0.03, "high": 0.10, "source": "04-F102 / raw/04-market-channels.json S1 daily.dev developer click-to-sign-up 3-5% typical, 8-15% top", "us_based": true, "market_factor": 1.0},
+    "lead_to_mql": {"low": 0.03, "high": 0.08, "source": "04-F103 raw/04-market-channels.json cost_per_mql: 3-8% sign-up-to-paid proxy (conservative floor for activation)", "us_based": true, "market_factor": 1.0}
+  },
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+  "options": [
+    {
+      "id": "self-serve", "kind": "mixed", "label": "Self-serve: ad to Start for free (free plan sign-up)",
+      "paid": {
+        "label": "Developer channels mix", "buying": "cpc", "budget": 25000, "days": 56,
+        "mix": [
+          {"id": "newsletters", "channel": "Developer newsletters", "buying": "cpm", "budget": 3000, "days": 56,
+           "assumptions": {"cpm": {"low": 35, "high": 150, "source": "raw/04-market-channels.json newsletters (S1, S3)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.008, "high": 0.05, "source": "benchmarks/channels.md: daily.dev 0.8-1.5%, GrowthSpree 3-5%", "us_based": true, "market_factor": 1.0}}},
+          {"id": "native", "channel": "Developer native (EthicalAds, daily.dev)", "buying": "cpm", "budget": 6000, "days": 56,
+           "assumptions": {"cpm": {"low": 3.1, "high": 60, "source": "raw/04-market-channels.json native (S1, S2)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.0012, "high": 0.015, "source": "EthicalAds 0.12% (S2), daily.dev 0.8-1.5% (S1)", "us_based": true, "market_factor": 1.0}}},
+          {"id": "reddit", "channel": "Reddit Ads", "buying": "cpc", "budget": 6000, "days": 56,
+           "assumptions": {"cpc": {"low": 0.44, "high": 3.11, "source": "raw/04-market-channels.json Reddit (S1, S2)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.003, "high": 0.012, "source": "raw/04-market-channels.json Reddit (S1, S2)", "us_based": true, "market_factor": 1.0}}},
+          {"id": "google", "channel": "Google Search non-brand", "buying": "cpc", "budget": 7000, "days": 56, "probe": true,
+           "assumptions": {"cpc": {"low": 2, "high": 30, "source": "raw/04-market-channels.json Google (S1)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.02, "high": 0.08, "source": "unknown: no Google Search CTR for hosted-Postgres terms (04-F106)"}}},
+          {"id": "linkedin", "channel": "LinkedIn", "buying": "cpc", "budget": 3000, "days": 56,
+           "assumptions": {"cpc": {"low": 8, "high": 14, "source": "raw/04-market-channels.json LinkedIn (S1)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.004, "high": 0.007, "source": "raw/04-market-channels.json LinkedIn (S1)", "us_based": true, "market_factor": 1.0}}}
+        ]
+      },
+      "organic": {
+        "label": "Comparison pages (SEO)", "channel": "seo", "months": 12,
+        "costs": {"tools_per_month": {"low": 100, "high": 400, "source": "unknown: tools cost MISSING in inputs §8"},
+                  "production_per_month": {"low": 100, "high": 600, "source": "unknown: production cost MISSING in inputs §8"}},
+        "seo": {"articles_per_month": 2, "hours_per_article": {"low": 4, "high": 12, "source": "unknown: hours per comparison page not researched"},
+                "ramp": {"mid_month": {"low": 7, "high": 10, "source": "raw/04-market-channels.json SEO row: ramp 9-12 months"}, "steepness": 0.6},
+                "ctr_by_position": {"3": {"low": 0.008, "high": 0.058, "source": "benchmarks/channels.md First Page Sage 2026-09-22, with/without AI answer"},
+                                    "10": {"low": 0.001, "high": 0.005, "source": "benchmarks/channels.md First Page Sage 2026-09-22"}},
+                "keywords": [
+                  {"term": "supabase vs neon", "intent": "solution", "position_now": null, "position_target": 3,
+                   "volume": {"low": 100, "high": 1000, "source": "unknown: keyword volume MISSING (04-F2, no Keyword Planner)"}},
+                  {"term": "supabase alternatives", "intent": "solution", "position_now": null, "position_target": 10,
+                   "volume": {"low": 200, "high": 2000, "source": "unknown: keyword volume MISSING (04-F2)"}}]},
+        "downside": {"seo_click_loss": {"low": 0.345, "high": 0.58, "source": "04-market S8 Ahrefs 2026-02-04"}, "source": "04-market S8"}
+      }
+    },
+    {
+      "id": "open-compare", "kind": "mixed", "label": "Open comparison page (vs Neon/PlanetScale), then Start for free",
+      "paid": {
+        "label": "Developer channels mix", "buying": "cpc", "budget": 25000, "days": 56,
+        "mix": [
+          {"id": "newsletters", "channel": "Developer newsletters", "buying": "cpm", "budget": 3000, "days": 56, "probe": true,
+           "assumptions": {"cpm": {"low": 35, "high": 150, "source": "raw/04-market-channels.json newsletters (S1, S3)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.008, "high": 0.05, "source": "benchmarks/channels.md: daily.dev 0.8-1.5%, GrowthSpree 3-5%", "us_based": true, "market_factor": 1.0},
+                           "click_to_lead": {"low": 0.01, "high": 0.06, "source": "unknown: comparison-page-to-sign-up rate (two-step funnel) not researched"}}},
+          {"id": "native", "channel": "Developer native (EthicalAds, daily.dev)", "buying": "cpm", "budget": 6000, "days": 56, "probe": true,
+           "assumptions": {"cpm": {"low": 3.1, "high": 60, "source": "raw/04-market-channels.json native (S1, S2)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.0012, "high": 0.015, "source": "EthicalAds 0.12% (S2), daily.dev 0.8-1.5% (S1)", "us_based": true, "market_factor": 1.0},
+                           "click_to_lead": {"low": 0.01, "high": 0.06, "source": "unknown: comparison-page-to-sign-up rate (two-step funnel) not researched"}}},
+          {"id": "reddit", "channel": "Reddit Ads", "buying": "cpc", "budget": 6000, "days": 56, "probe": true,
+           "assumptions": {"cpc": {"low": 0.44, "high": 3.11, "source": "raw/04-market-channels.json Reddit (S1, S2)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.003, "high": 0.012, "source": "raw/04-market-channels.json Reddit (S1, S2)", "us_based": true, "market_factor": 1.0},
+                           "click_to_lead": {"low": 0.01, "high": 0.06, "source": "unknown: comparison-page-to-sign-up rate (two-step funnel) not researched"}}},
+          {"id": "google", "channel": "Google Search non-brand", "buying": "cpc", "budget": 7000, "days": 56, "probe": true,
+           "assumptions": {"cpc": {"low": 2, "high": 30, "source": "raw/04-market-channels.json Google (S1)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.02, "high": 0.08, "source": "unknown: no Google Search CTR for hosted-Postgres terms (04-F106)"},
+                           "click_to_lead": {"low": 0.01, "high": 0.06, "source": "unknown: comparison-page-to-sign-up rate (two-step funnel) not researched"}}},
+          {"id": "linkedin", "channel": "LinkedIn", "buying": "cpc", "budget": 3000, "days": 56, "probe": true,
+           "assumptions": {"cpc": {"low": 8, "high": 14, "source": "raw/04-market-channels.json LinkedIn (S1)", "us_based": true, "market_factor": 1.0},
+                           "ctr": {"low": 0.004, "high": 0.007, "source": "raw/04-market-channels.json LinkedIn (S1)", "us_based": true, "market_factor": 1.0},
+                           "click_to_lead": {"low": 0.01, "high": 0.06, "source": "unknown: comparison-page-to-sign-up rate (two-step funnel) not researched"}}}
+        ]
+      },
+      "organic": {
+        "label": "Comparison pages (SEO)", "channel": "seo", "months": 12,
+        "costs": {"tools_per_month": {"low": 100, "high": 400, "source": "unknown: tools cost MISSING in inputs §8"},
+                  "production_per_month": {"low": 100, "high": 600, "source": "unknown: production cost MISSING in inputs §8"}},
+        "seo": {"articles_per_month": 2, "hours_per_article": {"low": 4, "high": 12, "source": "unknown: hours per comparison page not researched"},
+                "ramp": {"mid_month": {"low": 7, "high": 10, "source": "raw/04-market-channels.json SEO row: ramp 9-12 months"}, "steepness": 0.6},
+                "ctr_by_position": {"3": {"low": 0.008, "high": 0.058, "source": "benchmarks/channels.md First Page Sage 2026-09-22, with/without AI answer"},
+                                    "10": {"low": 0.001, "high": 0.005, "source": "benchmarks/channels.md First Page Sage 2026-09-22"}},
+                "keywords": [
+                  {"term": "supabase vs neon", "intent": "solution", "position_now": null, "position_target": 3,
+                   "volume": {"low": 100, "high": 1000, "source": "unknown: keyword volume MISSING (04-F2, no Keyword Planner)"}},
+                  {"term": "supabase alternatives", "intent": "solution", "position_now": null, "position_target": 10,
+                   "volume": {"low": 200, "high": 2000, "source": "unknown: keyword volume MISSING (04-F2)"}}]},
+        "downside": {"seo_click_loss": {"low": 0.345, "high": 0.58, "source": "04-market S8 Ahrefs 2026-02-04"}, "source": "04-market S8"}
+      }
+    }
+  ],
+  "balance": {
+    "option": "self-serve",
+    "metric": "cost_per_mql",
+    "locks": {"budget": "fixed", "target": false, "days": false},
+    "capacity": {"newsletters": {"spend": 3000, "days": 30, "source": "raw/04-market-channels.json newsletters capacity (DevOps'ish 4 sends x $750, S2)"}},
+    "must_use": [],
+    "days": {"min": 42, "max": 84, "source": "04-F5 no US Postgres event before 2027-05-11; Google learning about 30 days (raw/04-market-channels.json S9)"},
+    "unknown": {"part": "google", "assumption": "ctr", "how": "run Keyword Planner and a 2-week $1,000 Google probe on vs/alternative terms"}
+  }
+}

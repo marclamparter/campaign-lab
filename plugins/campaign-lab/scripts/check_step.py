@@ -728,8 +728,8 @@ def paid_result_problems(run, st):
         return []
     m = next((PAID_LINE.search(str(x)) for x in shows[-1].get("summary") or [] if PAID_LINE.search(str(x))), None)
     if not m:
-        return ["FIX: checkpoint 3 showed no paid result line for the window: build its summary with `cl-checkpoint "
-                "<run> 3` (rules.md, V99, V132)."]
+        return ["FIX: checkpoint 3 showed no paid result line for the window: paste `cl-checkpoint <run> 3`'s lines as "
+                "printed, never reworded (rules.md, V99, V132, V156)."]
     shown = int(m.group(2).replace(",", ""))
     if m.group(1) != chosen.get("id") or abs(shown - sim) > 1:
         return ["FIX: checkpoint 3 showed about %d MQLs at P50 (option %s), but 08-simulation.json has %s for the chosen "

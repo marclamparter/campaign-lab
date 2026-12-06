@@ -1,0 +1,60 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "09-monitor",
+ "run": "runs/example-supabase-database",
+ "written": "2026-12-06T22:03:11+01:00",
+ "findings": [
+  {
+   "id": "09-F1",
+   "text": "Day 25 (P50): native-cpl triggers in 38% of runs: pause (bolder-1/paid/native).",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F2",
+   "text": "Stop rules: 4 of 4 can fire; most often google-cpl, in 72% of runs.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F3",
+   "text": "By day 56: about 58 MQLs at P50 (18–183).",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  }
+ ],
+ "decisions": []
+}

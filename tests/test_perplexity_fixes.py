@@ -44,7 +44,7 @@ def row(name):
 class Dashboard(unittest.TestCase):
     def test_V22_every_example_label_follows_the_pattern(self):
         ex = [r for r in lab_map.read_runs(PROJECT) if str(r["n"]).startswith("example")]
-        self.assertEqual(len(ex), 4)
+        self.assertEqual(len(ex), 5)
         for r in ex:
             st = json.load(open(os.path.join(PROJECT, r["folder"], "state.json"), encoding="utf-8"))
             kind = st["setup"]["campaign_type"].replace("_", " ")
@@ -249,7 +249,7 @@ class Agents(unittest.TestCase):
         import glob
         import simulate
         inputs = sorted(glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "raw", "08-sim-input*.json")))
-        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 4)
+        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 5)
         for p in inputs:
             out = simulate.run(p, runs=1000, seed=42)
             self.assertTrue(out["options"], p)

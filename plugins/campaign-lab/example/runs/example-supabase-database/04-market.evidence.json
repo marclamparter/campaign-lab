@@ -1,0 +1,14 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "04-market",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T12:00:00+00:00",
+  "findings": [
+    {"id": "04-F1", "text": "Search intent clusters around alternatives and X vs Y comparisons.", "label": "inferred", "evidence": [{"source": "S1", "quote": "Supabase alternatives in 2026", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Demand"},
+    {"id": "04-F2", "text": "Third-party volume estimates for 'supabase' conflict: 108K, 117.3K, 823K; undated.", "label": "proxy", "evidence": [{"source": "S2", "quote": "823K volume for Supabase", "quote_by": "analyst", "snippet_unverified": true}], "upstream": [], "section": "Demand"},
+    {"id": "04-F3", "text": "Buyer pains: free-tier pausing, egress cap 5 GB, connection caps, RLS defaults, support, pricing.", "label": "observed", "evidence": [{"source": "S4", "quote": "all the services go down including auth", "quote_by": "buyer", "snippet_unverified": true}], "upstream": [], "section": "Buyer language"},
+    {"id": "04-F4", "text": "Niche dev tools $150-$500 per MQL; crowded AI coding tools $1,000-$3,000+; vendor guide, definition unclear.", "label": "proxy", "evidence": [{"source": "S7", "quote": "$150-$500 per MQL", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Cost per MQL"},
+    {"id": "04-F5", "text": "PGConf.dev 2027 May 11-14 Montreal; PostgreSQL Conference Germany Apr 13-14 Essen; CERN PGDay Feb 12; PG DATA Jun 11.", "label": "observed", "evidence": [{"source": "S6", "quote": "PGConf.dev 2027 runs May 11-14 in Montreal", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Calendar"}
+  ],
+  "decisions": ["04-D1"]
+}

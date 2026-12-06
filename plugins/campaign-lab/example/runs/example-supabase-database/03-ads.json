@@ -1,0 +1,60 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "03-ads",
+  "agent": "ads-analyst",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T13:00:00+00:00",
+  "status": "partial",
+  "headline": "No competitor ad could be read: LinkedIn, Meta and Google libraries all blocked or empty, so only library links exist.",
+  "evidence": "runs/example-supabase-database/03-ads.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "Library links were built for all 7 competitors (Neon, PlanetScale, Prisma Postgres, Appwrite, Firebase, Convex, Aurora Serverless).",
+    "Each library was tried once on Neon: LinkedIn returned 404, Meta returned 403, Google Ads Transparency loaded but showed no ad counts in the page text. All three are marked unknown for every competitor.",
+    "No ad counts, formats, CTAs or run lengths are known, so none are claimed. 'No ads found' would be wrong: the libraries could not be read.",
+    "Next step: a person opens the library links in the evidence file and records counts and run length by hand."
+  ],
+  "key_findings": [
+    {"id": "03-F1", "text": "LinkedIn Ad Library fetch returned HTTP 404 for Neon; blocked for this run.", "label": "observed"},
+    {"id": "03-F2", "text": "Meta Ad Library fetch returned HTTP 403 for Neon (country US); blocked for this run.", "label": "observed"},
+    {"id": "03-F3", "text": "Google Ads Transparency Center (region US, neon.com) rendered without ad counts in the page text; not readable this run.", "label": "observed"},
+    {"id": "03-F4", "text": "Paid activity of the 7 competitors is unknown; it is not evidence that they do not advertise.", "label": "inferred"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "03-D1", "decision": "Tried each library once (on Neon) and marked it unknown for all competitors.", "why": "One attempt per library per run; retrying a blocked library wastes the budget.", "based_on": ["03-F1", "03-F2", "03-F3"], "alternatives": []}
+  ],
+  "data": {
+    "competitors": [
+      {"name": "Neon", "segment": "Serverless Postgres", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "active_ads": null, "new_last_30": null, "ads": []}]},
+      {"name": "PlanetScale", "segment": "Serverless Postgres", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}]},
+      {"name": "Prisma Postgres", "segment": "Serverless Postgres", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}]},
+      {"name": "Appwrite", "segment": "Backend platforms", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}]},
+      {"name": "Firebase", "segment": "Backend platforms", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}]},
+      {"name": "Convex", "segment": "Backend platforms", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}]},
+      {"name": "Amazon Aurora Serverless", "segment": "Hyperscaler managed Postgres", "libraries": [{"library": "LinkedIn", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Google", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}, {"library": "Meta", "country": "US", "checked": "2026-12-06", "status": "unknown", "ads": []}]}
+    ],
+    "blocked": [
+      {"library": "LinkedIn", "how": "HTTP 404 on fetch", "checked": "2026-12-06"},
+      {"library": "Meta", "how": "HTTP 403 on fetch", "checked": "2026-12-06"},
+      {"library": "Google", "how": "page loaded in Chrome but no ad counts in page text", "checked": "2026-12-06"}
+    ],
+    "openings": [],
+    "plan_implications": [
+      {"text": "No paid-competitor evidence: do not assume an open paid lane or a crowded one; treat competitor paid share of voice as unknown until the libraries are checked by hand.", "based_on": ["03-F4"]}
+    ]
+  },
+  "gaps": [
+    "LinkedIn Ad Library returned 404, Meta Ad Library returned 403, and Google Ads Transparency showed no counts; no competitor ad was read.",
+    "cl-time was blocked by the tool guard; time budget not checked.",
+    "Manual check: open the library links in 03-ads.evidence.json and record ad count, CTA and run length per competitor."
+  ],
+  "sources": [
+    {"id": "S1", "title": "LinkedIn Ad Library (search by company)", "url": "https://www.linkedin.com/ad-library/search?companyName=Neon", "published": null, "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Meta Ad Library (US)", "url": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Neon&search_type=keyword_unordered", "published": null, "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Google Ads Transparency Center (neon.com, US)", "url": "https://adstransparency.google.com/?region=US&domain=neon.com", "published": null, "accessed": "2026-12-06"}
+  ]
+}

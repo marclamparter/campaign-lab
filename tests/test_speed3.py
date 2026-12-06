@@ -104,10 +104,10 @@ class Budgets(unittest.TestCase):
         self.assertLessEqual(f["06-strategy"] + f["06a-challenge"], 12)  # V140: strategist 9 (was 8 in all)
         self.assertLessEqual(f["04-market-channels"], 12)  # S8: the channels brief beside the market brief
         effort = read("reference", "effort-levels.md")
-        self.assertRegex(effort, r"(?m)^\| Full run \| about 70 minutes, aim 60 .*measured.*70.6")
-        self.assertRegex(effort, r"(?m)^\| Quick run \| about 20 minutes, limit 30 .*estimated")
-        self.assertIn("Quick run (~20 min)", questions()["setup"][0][0]["title"])  # V154: one figure
-        self.assertIn("Full run (~70 min)", questions()["setup"][0][0]["title"])
+        self.assertRegex(effort, r"(?m)^\| Full run \| under 60 minutes")  # V158
+        self.assertRegex(effort, r"(?m)^\| Quick run \| under 30 minutes")
+        self.assertIn("Quick run (under 30 min)", questions()["setup"][0][0]["title"])  # V154, V158
+        self.assertIn("Full run (under 60 min)", questions()["setup"][0][0]["title"])
 
 
 class Agents(unittest.TestCase):

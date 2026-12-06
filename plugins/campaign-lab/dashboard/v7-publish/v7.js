@@ -38,7 +38,7 @@
     return "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + per
       + (low ? ". 70% target: " + eur(f.target_at_70) : "");
   }
-  var eur = function (v) { return v == null ? "—" : Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); };
+  var eur = function (v) { return window.clMoney(v, front().currency); };  // V159: the run's currency
   var num = function (v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); };
 
   /* Key metrics (3 columns x 2 rows, Chance included); more than 6: a More button. */
@@ -91,7 +91,7 @@
     if (defs.length) el.title = defs.join("\n"); else el.removeAttribute("title");
   });
   dash.draw("v8-mix", function (el) {  // the media plan's budget split per channel and the sponsored sites it picked
-    var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "not in this run" : (c && c !== "EUR" ? c + " " : "€") + Math.round(v).toLocaleString("en-US"); };
+    var m = front().channel_mix || {}, money = function (v, c) { return v == null ? "not in this run" : window.clMoney(v, c || front().currency); };
     var split = (m.split || []).map(function (s) { return "<li><b>" + esc(s.channel) + "</b>: " + money(s.budget) + (s.share != null ? " (" + Math.round(s.share * 100) + "%)" : "") + (s.why ? " · " + esc(s.why) : "") + "</li>"; });
     var sites = (m.sites || []).map(function (s) {
       return "<li><b>" + esc(s.site) + "</b>: " + money(s.price, s.currency) + " per article · reach " + (s.reach == null ? "not in this run" : Math.round(s.reach).toLocaleString("en-US") + (s.reach_basis ? " " + esc(s.reach_basis) : "")) + (s.why ? " · " + esc(s.why) : "") + "</li>";

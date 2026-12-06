@@ -1,0 +1,42 @@
+{
+ "schema": 2,
+ "step": "10-recommendation",
+ "agent": "campaign-lab",
+ "company": "supabase",
+ "product": "database",
+ "findings": [
+  {
+   "id": "10-F1",
+   "claim": "Option A: 77% chance under $650 per MQL, about 58 MQLs at P50 (18-183), $375 per MQL at P50.",
+   "upstream": [
+    "08-simulation",
+    "08-media-plan",
+    "06-strategy"
+   ]
+  },
+  {
+   "id": "10-F2",
+   "claim": "Organic over 12 months adds about 0 MQLs at P50: no keyword volumes; combined total-cost basis $757 per MQL at P50.",
+   "upstream": [
+    "08-simulation",
+    "04-F2"
+   ]
+  },
+  {
+   "id": "10-F3",
+   "claim": "Native CPM and Reddit CPC drive the result most; native CTR is only a vendor snippet.",
+   "upstream": [
+    "08-media-plan",
+    "08-simulation"
+   ]
+  },
+  {
+   "id": "10-D1",
+   "claim": "Run option A, $25,000 over 56 days from 2027-02-25.",
+   "upstream": [
+    "08-media-plan",
+    "06a-challenge"
+   ]
+  }
+ ]
+}

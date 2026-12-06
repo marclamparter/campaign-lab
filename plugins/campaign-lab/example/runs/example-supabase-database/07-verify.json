@@ -1,0 +1,73 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "07-verify",
+  "agent": "verifier",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T14:50:00+00:00",
+  "status": "complete",
+  "headline": "Verdict ready: all 9 fixes applied in 07-copy; 0 fails, 3 unknown to confirm (consent, ad label, sign-up methods).",
+  "evidence": "runs/example-supabase-database/07-verify.evidence.json",
+  "inputs": ["07-copy", "06-strategy"],
+  "summary": [
+    "Re-read 07-copy.json: fixes F1 to F9 are applied as written (F1 Full Postgres tag, F2 ad A body now equals ad B body, F6 user wording, F9 outline tag, plus F3 to F5, F7, F8 tags).",
+    "Facts: P3, P4, P5, P6 and P14 are on their pages; P14 is verbatim on the customers page. Free wording accepted at checkpoint 3 for the mock-up.",
+    "Rules: one CTA, goal match, A and B differ only in the hook now, tone and competitor naming pass.",
+    "Still to confirm (not fails): consent text and privacy URL, ad label, sign-up methods 'email or GitHub', one-customer attribution."
+  ],
+  "key_findings": [
+    {"id": "07v-F1", "text": "All nine fixes are applied in 07-copy; no fail remains.", "label": "observed"},
+    {"id": "07v-F2", "text": "Ad A and ad B bodies now match; only the hook differs between variants.", "label": "observed"},
+    {"id": "07v-F3", "text": "P14 is verbatim on supabase.com/customers; P3, P4, P5, P6 are on the database and pricing pages.", "label": "observed"}
+  ],
+  "key_numbers": {},
+  "decisions": [],
+  "data": {
+    "verdict": "ready",
+    "counts": {"pass": 16, "fail": 0, "unknown": 3},
+    "claims": [
+      {"text": "Moved 3.3 million users off Firebase with two engineers", "where": "ad-a.Headline, seo-supabase-alternatives.Meta", "source": "P14", "result": "pass", "reason": "Verbatim on customers page (VideoGen).", "fix": null},
+      {"text": "Full Postgres {P3}, start free {P5}", "where": "ad-a.Alternate headline", "source": "P3, P5", "result": "pass", "reason": "F1 applied as written; both tagged.", "fix": null},
+      {"text": "A full Postgres database with no compromises", "where": "ad-b.Headline, landing.Headline", "source": "P3", "result": "pass", "reason": "Verbatim on database page.", "fix": null},
+      {"text": "40+ extensions; Free plan includes a 500 MB database", "where": "ad-b.Alternate headline", "source": "P4, P5", "result": "pass", "reason": "F6 applied with user wording; both facts on database and pricing pages.", "fix": null},
+      {"text": "Free plan includes a 500 MB database; Pro from $25/month", "where": "ad-a.Body, ad-b.Body, landing.Offer", "source": "P5, P6", "result": "pass", "reason": "F2 applied: ad A body equals ad B body. Pricing: Free $0 incl. 500 MB; Pro from $25/month. No currency named; $ read as USD.", "fix": null},
+      {"text": "Start for free {P5} (CTA)", "where": "ad-a.CTA, ad-b.CTA, landing.CTA", "source": "P5", "result": "pass", "reason": "F3 to F5 applied; tagged P5.", "fix": null},
+      {"text": "Free plan {P5}. The Free plan includes a 500 MB database {P5}.", "where": "offer.Offer", "source": "P5", "result": "pass", "reason": "F7 applied.", "fix": null},
+      {"text": "Start for free: the Free plan {P5}", "where": "offer.title", "source": "P5", "result": "pass", "reason": "F8 applied.", "fix": null},
+      {"text": "Run on a Postgres database {P3}", "where": "offer.outline[3]", "source": "P3", "result": "pass", "reason": "F9 applied.", "fix": null},
+      {"text": "Sign up with email or GitHub", "where": "landing.Form fields", "source": "none", "result": "unknown", "reason": "Not on pages checked; still untagged in copy.", "fix": null},
+      {"text": "One team moved 3.3 million users off Firebase with two engineers", "where": "seo-supabase-alternatives.Meta", "source": "P14", "result": "pass", "reason": "Same customer-page fact.", "fix": null}
+    ],
+    "rules": [
+      {"rule": "one CTA per asset", "result": "pass", "note": "One CTA each: Start for free."},
+      {"rule": "CTA matches goal (growth, self-serve)", "result": "pass", "note": "06-D3: ungated sign-up."},
+      {"rule": "A and B differ only in the test variable (hook)", "result": "pass", "note": "F2 applied: bodies identical; headlines differ by hook."},
+      {"rule": "second language", "result": "pass", "note": "None; US English."},
+      {"rule": "consent line on a form (data protection)", "result": "unknown", "note": "Consent text and privacy URL are [NEED]."},
+      {"rule": "advertising law (FTC Act)", "result": "unknown", "note": "One-customer result; ad label [NEED]."},
+      {"rule": "competitor naming (Firebase, Neon)", "result": "pass", "note": "Accepted at checkpoint 3 as fine for a mock-up."},
+      {"rule": "tone, address form and terms (brand file)", "result": "pass", "note": "Short, direct, informal."}
+    ],
+    "scope": "all",
+    "fixes": [],
+    "to_confirm": [
+      {"item": "Consent text and privacy policy URL for the landing form", "why": "Data protection could not be read; not a rule fail."},
+      {"item": "Ad label for native and promoted posts", "why": "Advertising disclosure; not found."},
+      {"item": "Sign-up methods: email or GitHub", "why": "Untagged in copy and not on pages checked; confirm before launch."},
+      {"item": "One-customer attribution for the VideoGen headline", "why": "Typical-results risk; hook approved at checkpoint 2, user decides."},
+      {"item": "Neon meta description [NEED]", "why": "Tagged public fact about Neon, or drop the line."},
+      {"item": "Free plan gating: inputs section 6 says gated; copy says ungated", "why": "Align the offer row."}
+    ]
+  },
+  "gaps": [
+    "Re-read of 07-copy.json: all nine fixes (F1 to F9) confirmed applied as written; F3, F4, F5, F7 and F8 were dropped from the fail list at checkpoint 3 but are applied, which is harmless.",
+    "No web lookups in this update. cl-check-step not run by verifier."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Supabase Database page", "url": "https://supabase.com/database", "published": "2026-12-06", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Supabase customers page", "url": "https://supabase.com/customers", "published": "2026-12-06", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Supabase pricing page", "url": "https://supabase.com/pricing", "published": "2026-12-06", "accessed": "2026-12-06"}
+  ]
+}

@@ -43,8 +43,8 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     return list.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { o[k] = unnest(r[k]); }); return o; });
   }
   function front() { return rows("front")[0] || {}; }
-  function money(v) { return Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); }
-  function kmoney(v) { return v >= 1000 ? "€" + (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k" : "€" + v; }
+  function money(v) { return window.clMoney(v, front().currency); }  // V159
+  function kmoney(v) { return window.clMoney(v, front().currency, true); }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   /* L1: every label + value row is one .cl-kv row (index.html): the value never shrinks, the label wraps
      (or, with one: true, ends with "…" and shows the full text on hover). Text never overlaps. */
@@ -240,7 +240,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
       box.appendChild(row); box.appendChild(s);
     });
     var ax = strip(w, 14, "Scale");
-    ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, "€" + t.toLocaleString("en-US")); });
+    ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, window.clSign(front().currency) + t.toLocaleString("en-US")); });
     box.appendChild(ax); host.replaceChildren(box);
   });
 
@@ -263,7 +263,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
       box.appendChild(row); box.appendChild(s);
     });
     var ax = strip(w, 14, "Scale");
-    ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, "€" + t); });
+    ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, window.clSign(front().currency) + t); });
     box.appendChild(ax); host.replaceChildren(box);
   }
 
@@ -337,7 +337,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     return list.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { var v = r[k]; if (typeof v === "string" && /^[\[{]/.test(v)) { try { v = JSON.parse(v); } catch (e) {} } o[k] = v; }); return o; });
   }
   function front() { return rows("front")[0] || {}; }
-  function money(v) { return Math.abs(v) < 20 && Math.round(v) !== v ? "€" + (Math.round(v * 10) / 10).toFixed(1) : "€" + Math.round(v).toLocaleString("en-US"); }
+  function money(v) { return window.clMoney(v, front().currency); }  // V159
   function d(s) { var p = s.split("-"); return (+p[2]) + " " + MONTHS[+p[1] - 1]; }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -361,9 +361,9 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
   dash.draw("v4-breakeven", function (node) {
     var f = front();
     if (f.breakeven) { node.textContent = f.breakeven; return; }
-    if (f.goal === "awareness") { node.className = "sm"; node.textContent = "Deal value and gross margin are not in this run (inputs file §9). Campaign cost €" + (f.budget_total || 0).toLocaleString("en-US") + "."; return; }
+    if (f.goal === "awareness") { node.className = "sm"; node.textContent = "Deal value and gross margin are not in this run (inputs file §9). Campaign cost " + window.clMoney(f.budget_total || 0, f.currency) + "."; return; }
     node.className = "sm miss";
-    node.replaceChildren(h("b", null, "Connect HubSpot for your deal values."), document.createTextNode(" Campaign cost €" + (f.budget_total || 0).toLocaleString("en-US") + "."));
+    node.replaceChildren(h("b", null, "Connect HubSpot for your deal values."), document.createTextNode(" Campaign cost " + window.clMoney(f.budget_total || 0, f.currency) + "."));
     node.title = String((f.missing || {}).breakeven || "").replace(/^MISSING\s*/, "");
   });
   /* Header inputs: pre-filled from the run, typable, saved in this browser only (stage 2 sends them via the SDK). */

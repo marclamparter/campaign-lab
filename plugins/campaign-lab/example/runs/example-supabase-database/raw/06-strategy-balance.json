@@ -1,0 +1,198 @@
+{
+ "metric": "cost_per_mql",
+ "bar": 0.7,
+ "target": 2000.0,
+ "locks": {
+  "budget": "fixed",
+  "target": false,
+  "days": false
+ },
+ "must_use": [],
+ "start": {
+  "budget": 25000,
+  "days": 56,
+  "parts": [
+   {
+    "part": "newsletters",
+    "channel": "Developer newsletters",
+    "share": 0.12,
+    "budget": 3000,
+    "results_p50": 3.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": 5600,
+    "capacity_source": "raw/04-market-channels.json newsletters capacity (DevOps'ish 4 sends x $750, S2)"
+   },
+   {
+    "part": "native",
+    "channel": "Developer native (EthicalAds, daily.dev)",
+    "share": 0.24,
+    "budget": 6000,
+    "results_p50": 9.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "reddit",
+    "channel": "Reddit Ads",
+    "share": 0.24,
+    "budget": 6000,
+    "results_p50": 16.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "google",
+    "channel": "Google Search non-brand",
+    "share": 0.28,
+    "budget": 7000,
+    "results_p50": 3.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "linkedin",
+    "channel": "LinkedIn",
+    "share": 0.12,
+    "budget": 3000,
+    "results_p50": 1.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   }
+  ],
+  "chance": 0.965,
+  "target_at_70": 806,
+  "p50": 568,
+  "volume": 44.0,
+  "volume_metric": "mql"
+ },
+ "plans_tried": 14,
+ "runs": 5000,
+ "seed": 42,
+ "pick": {
+  "budget": 25000,
+  "days": 56,
+  "parts": [
+   {
+    "part": "newsletters",
+    "channel": "Developer newsletters",
+    "share": 0.12,
+    "budget": 3000,
+    "results_p50": 3.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": 5600,
+    "capacity_source": "raw/04-market-channels.json newsletters capacity (DevOps'ish 4 sends x $750, S2)"
+   },
+   {
+    "part": "native",
+    "channel": "Developer native (EthicalAds, daily.dev)",
+    "share": 0.24,
+    "budget": 6000,
+    "results_p50": 9.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "reddit",
+    "channel": "Reddit Ads",
+    "share": 0.24,
+    "budget": 6000,
+    "results_p50": 16.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "google",
+    "channel": "Google Search non-brand",
+    "share": 0.28,
+    "budget": 7000,
+    "results_p50": 3.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "linkedin",
+    "channel": "LinkedIn",
+    "share": 0.12,
+    "budget": 3000,
+    "results_p50": 1.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   }
+  ],
+  "chance": 0.7068,
+  "target_at_70": 806,
+  "p50": 568,
+  "volume": 44.0,
+  "volume_metric": "mql"
+ },
+ "target_set": 810.0,
+ "reaches": true,
+ "changes": [
+  {
+   "lever": "target",
+   "from": 2000.0,
+   "to": 810.0,
+   "chance_before": 0.965
+  }
+ ],
+ "blocked": null,
+ "alternatives": [],
+ "choices": [
+  {
+   "id": "approve",
+   "recommended": true,
+   "chance": 0.7068
+  }
+ ],
+ "floor": 15,
+ "flags": [
+  "Developer newsletters: 12% ($3,000) buys about 3 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe.",
+  "Developer native (EthicalAds, daily.dev): 24% ($6,000) buys about 9 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe.",
+  "Google Search non-brand: 28% ($7,000) buys about 3 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe.",
+  "LinkedIn: 12% ($3,000) buys about 1 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe."
+ ],
+ "funnels": [
+  {
+   "id": "self-serve",
+   "label": "Self-serve: ad to Start for free (free plan sign-up)",
+   "target": 810.0,
+   "chance": 0.7068,
+   "volume": 44.0,
+   "volume_metric": "mql",
+   "cost_per_result_p50": 568,
+   "budget": 25000,
+   "days": 56,
+   "reaches": true
+  },
+  {
+   "id": "open-compare",
+   "label": "Open comparison page (vs Neon/PlanetScale), then Start for free",
+   "target": 810.0,
+   "chance": 0.3598,
+   "volume": 23.0,
+   "volume_metric": "mql",
+   "cost_per_result_p50": 1087,
+   "budget": 25000,
+   "days": 56,
+   "reaches": false
+  }
+ ]
+}

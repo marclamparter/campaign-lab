@@ -1,0 +1,274 @@
+{
+ "schema": "campaign-lab/timing@1",
+ "started": "2026-12-06T21:22:14+01:00",
+ "ended": "2026-12-06T22:10:10+01:00",
+ "passes": [
+  {
+   "step": "01-competitors",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:29:08+01:00",
+   "ended": "2026-12-06T21:31:05+01:00",
+   "seconds": 117
+  },
+  {
+   "step": "04-market",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:29:08+01:00",
+   "ended": "2026-12-06T21:33:32+01:00",
+   "seconds": 264
+  },
+  {
+   "step": "04-market-channels",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:29:08+01:00",
+   "ended": "2026-12-06T21:33:32+01:00",
+   "seconds": 264
+  },
+  {
+   "step": "05-brand",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:29:08+01:00",
+   "ended": "2026-12-06T21:31:07+01:00",
+   "seconds": 119
+  },
+  {
+   "step": "02-content",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:31:57+01:00",
+   "ended": "2026-12-06T21:34:19+01:00",
+   "seconds": 142
+  },
+  {
+   "step": "03-ads",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:31:58+01:00",
+   "ended": "2026-12-06T21:34:52+01:00",
+   "seconds": 174
+  },
+  {
+   "step": "05-brand",
+   "why": "narrow",
+   "by": "agent",
+   "started": "2026-12-06T21:31:58+01:00",
+   "ended": "2026-12-06T21:33:10+01:00",
+   "seconds": 72
+  },
+  {
+   "step": "inputs-merge",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T21:33:44+01:00",
+   "ended": "2026-12-06T21:33:50+01:00",
+   "seconds": 6
+  },
+  {
+   "step": "checkpoint-1",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T21:35:25+01:00",
+   "ended": "2026-12-06T21:37:16+01:00",
+   "seconds": 111
+  },
+  {
+   "step": "06-strategy",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:37:18+01:00",
+   "ended": "2026-12-06T21:44:10+01:00",
+   "seconds": 412
+  },
+  {
+   "step": "06a-challenge",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:45:48+01:00",
+   "ended": "2026-12-06T21:48:14+01:00",
+   "seconds": 146
+  },
+  {
+   "step": "checkpoint-2",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T21:49:03+01:00",
+   "ended": "2026-12-06T21:51:32+01:00",
+   "seconds": 149
+  },
+  {
+   "step": "06-strategy",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-06T21:51:33+01:00",
+   "ended": "2026-12-06T21:53:04+01:00",
+   "seconds": 91
+  },
+  {
+   "step": "08-media-plan",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:51:33+01:00",
+   "ended": "2026-12-06T21:53:31+01:00",
+   "seconds": 118
+  },
+  {
+   "step": "07-copy",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:53:52+01:00",
+   "ended": "2026-12-06T21:54:31+01:00",
+   "seconds": 39
+  },
+  {
+   "step": "07-verify",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-06T21:54:42+01:00",
+   "ended": "2026-12-06T21:57:22+01:00",
+   "seconds": 160
+  },
+  {
+   "step": "07-copy",
+   "why": "narrow",
+   "by": "agent",
+   "started": "2026-12-06T21:57:30+01:00",
+   "ended": "2026-12-06T21:57:59+01:00",
+   "seconds": 29
+  },
+  {
+   "step": "checkpoint-3",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T21:58:10+01:00",
+   "ended": "2026-12-06T22:01:45+01:00",
+   "seconds": 215
+  },
+  {
+   "step": "07-copy",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-06T22:01:39+01:00",
+   "ended": "2026-12-06T22:01:45+01:00",
+   "seconds": 6
+  },
+  {
+   "step": "08-simulation",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T22:01:45+01:00",
+   "ended": "2026-12-06T22:03:11+01:00",
+   "seconds": 86
+  },
+  {
+   "step": "07-verify",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-06T22:03:34+01:00",
+   "ended": "2026-12-06T22:04:03+01:00",
+   "seconds": 29
+  },
+  {
+   "step": "10-recommendation",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T22:04:20+01:00",
+   "ended": "2026-12-06T22:04:49+01:00",
+   "seconds": 29
+  },
+  {
+   "step": "wrap-up",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-06T22:08:16+01:00",
+   "ended": "2026-12-06T22:10:10+01:00",
+   "seconds": 114
+  },
+  {
+   "step": "07-copy",
+   "why": "retry",
+   "by": "agent",
+   "started": "2026-12-06T22:08:48+01:00",
+   "ended": "2026-12-06T22:08:59+01:00",
+   "seconds": 11
+  }
+ ],
+ "waits": [
+  {
+   "what": "question",
+   "started": "2026-12-06T21:22:28+01:00",
+   "ended": "2026-12-06T21:22:41+01:00",
+   "seconds": 13
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:22:46+01:00",
+   "ended": "2026-12-06T21:23:17+01:00",
+   "seconds": 31
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:23:21+01:00",
+   "ended": "2026-12-06T21:23:46+01:00",
+   "seconds": 25
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:23:50+01:00",
+   "ended": "2026-12-06T21:24:13+01:00",
+   "seconds": 23
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:24:17+01:00",
+   "ended": "2026-12-06T21:24:40+01:00",
+   "seconds": 23
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:25:00+01:00",
+   "ended": "2026-12-06T21:26:00+01:00",
+   "seconds": 60
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:26:03+01:00",
+   "ended": "2026-12-06T21:28:38+01:00",
+   "seconds": 155
+  },
+  {
+   "what": "chat",
+   "started": "2026-12-06T21:34:53+01:00",
+   "ended": "2026-12-06T21:35:20+01:00",
+   "seconds": 27
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:35:48+01:00",
+   "ended": "2026-12-06T21:37:01+01:00",
+   "seconds": 73
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:50:01+01:00",
+   "ended": "2026-12-06T21:51:05+01:00",
+   "seconds": 64
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T21:58:35+01:00",
+   "ended": "2026-12-06T22:01:31+01:00",
+   "seconds": 176
+  },
+  {
+   "what": "question",
+   "started": "2026-12-06T22:04:55+01:00",
+   "ended": "2026-12-06T22:08:10+01:00",
+   "seconds": 195
+  }
+ ],
+ "open_wait": null
+}

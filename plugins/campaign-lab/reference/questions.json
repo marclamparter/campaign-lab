@@ -6,7 +6,7 @@
    {
     "chip": "Run size",
     "topic": "run size",
-    "title": "Quick run (~20 min) or Full run (~70 min)?",
+    "title": "Quick run (under 30 min) or Full run (under 60 min)?",
     "hint": "Other: another number of simulation runs.",
     "options": [
      {

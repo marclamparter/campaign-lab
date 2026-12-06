@@ -1,0 +1,84 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "01-competitors",
+  "agent": "competitor-scout",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T12:00:00+00:00",
+  "status": "partial",
+  "headline": "7 US competitors in 3 segments; Neon and PlanetScale are closest, and Appwrite targets Supabase users by name.",
+  "evidence": "runs/example-supabase-database/01-competitors.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Supabase Database is sold as a dedicated Postgres project for developers (S1). Segments follow that buyer: serverless Postgres, backend platforms, hyperscaler managed Postgres.",
+    "Closest rivals: Neon (now a Databricks backend on Lakebase Postgres) and PlanetScale (Postgres from $5/month).",
+    "Appwrite names Supabase and Firebase as alternatives on its homepage.",
+    "Partial: cl-time was blocked, and social, ad and PR checks were not run, so PESO paid, earned and shared are mostly unknown."
+  ],
+  "key_findings": [
+    {"id": "01-F1", "text": "Neon positions as a complete backend from Databricks, built on Lakebase Postgres, with branching and serverless scaling.", "label": "observed"},
+    {"id": "01-F2", "text": "PlanetScale now sells Postgres (from $5/month) plus sharded Postgres (Neki), aimed at high-scale and regulated teams.", "label": "observed"},
+    {"id": "01-F3", "text": "Appwrite pitches itself as an alternative to Firebase or Supabase and offers managed PostgreSQL.", "label": "observed"},
+    {"id": "01-F4", "text": "Prisma Postgres targets TypeScript and AI app developers with a free tier.", "label": "observed"},
+    {"id": "01-F5", "text": "Neon, Convex and Appwrite homepages include text addressed to AI coding agents.", "label": "observed"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "01-D1", "decision": "Segments: serverless Postgres, backend platforms (BaaS), hyperscaler managed Postgres.", "why": "Inputs file has no segments, so they are inferred from the buyer: developers choosing a hosted Postgres or backend.", "based_on": ["01-F1", "01-F3", "S1"], "alternatives": ["Add self-hosted Postgres"]},
+    {"id": "01-D2", "decision": "Skipped Render, Railway, Nile, Xata, Crunchy Bridge and Databricks Lakebase as separate entries.", "why": "No own evidence found within the budget; Lakebase is already inside Neon.", "based_on": ["S6"], "alternatives": []}
+  ],
+  "data": {
+    "segments": [
+      {"product": "database", "segment": "Serverless Postgres", "description": "Hosted Postgres sold on scale-to-zero, branching, pooling", "label": "inferred", "competitors": ["Neon", "PlanetScale", "Prisma Postgres"]},
+      {"product": "database", "segment": "Backend platforms", "description": "Database plus auth, storage, functions in one backend", "label": "inferred", "competitors": ["Appwrite", "Firebase", "Convex"]},
+      {"product": "database", "segment": "Hyperscaler managed Postgres", "description": "Cloud-provider Postgres for teams already on that cloud", "label": "inferred", "competitors": ["Amazon Aurora Serverless"]}
+    ],
+    "competitors": [
+      {"rank": 1, "name": "Neon", "url": "https://neon.com", "competes_with": "database", "segment": "Serverless Postgres", "why_same_buyer": "Developers building apps on Postgres; offers backend, auth and a Data API like Supabase.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["unknown"], "owned": ["website", "docs", "MCP and CLI"]}, "community": {"github": "not checked", "huggingface": "not checked"}, "positioning": "Complete backend from Databricks, built on Lakebase Postgres (S2).", "sources": ["S2"]},
+      {"rank": 2, "name": "PlanetScale", "url": "https://planetscale.com", "competes_with": "database", "segment": "Serverless Postgres", "why_same_buyer": "Engineering teams choosing managed Postgres; entry tier $5/month.", "markets": ["US"], "main_channels": ["Owned", "X"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["X"], "owned": ["blog", "website"]}, "community": {"github": "not checked", "huggingface": "none found"}, "positioning": "The world's fastest and most scalable cloud databases (S3).", "sources": ["S3"]},
+      {"rank": 3, "name": "Prisma Postgres", "url": "https://www.prisma.io/postgres", "competes_with": "database", "segment": "Serverless Postgres", "why_same_buyer": "TypeScript and AI app developers wanting a managed Postgres with a free tier.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["unknown"], "owned": ["website", "blog"]}, "community": {"github": "not checked", "huggingface": "none found"}, "positioning": "Managed Postgres that deploys alongside your TypeScript app (S4).", "sources": ["S4"]},
+      {"rank": 1, "name": "Appwrite", "url": "https://appwrite.io", "competes_with": "database", "segment": "Backend platforms", "why_same_buyer": "Open-source backend for developers; names Firebase and Supabase as alternatives and offers managed PostgreSQL.", "markets": ["US"], "main_channels": ["Owned", "GitHub"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["unknown"], "owned": ["website", "docs"]}, "community": {"github": "github.com/appwrite/skills seen; stars not checked", "huggingface": "none found"}, "positioning": "Open-source backend platform for web, mobile, and AI apps (S5).", "sources": ["S5"]},
+      {"rank": 2, "name": "Firebase", "url": "https://firebase.google.com", "competes_with": "database", "segment": "Backend platforms", "why_same_buyer": "App developers choosing a backend; Firestore and SQL Connect compete with the Supabase database.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["unknown"], "owned": ["blog", "docs"]}, "community": {"github": "not checked", "huggingface": "none found"}, "positioning": "Build intelligent apps with Firebase and generative AI (S6).", "sources": ["S6"]},
+      {"rank": 3, "name": "Convex", "url": "https://www.convex.dev", "competes_with": "database", "segment": "Backend platforms", "why_same_buyer": "Developers choosing a TypeScript backend with built-in database.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["unknown"], "owned": ["website", "docs"]}, "community": {"github": "not checked", "huggingface": "none found"}, "positioning": "TypeScript backend with database, functions, sync, search; enterprise compliance (S7).", "sources": ["S7"]},
+      {"rank": 1, "name": "Amazon Aurora Serverless", "url": "https://aws.amazon.com/rds/aurora/serverless/", "competes_with": "database", "segment": "Hyperscaler managed Postgres", "why_same_buyer": "Teams on AWS needing auto-scaling Postgres; larger-scale buyer than Supabase's core.", "markets": ["US"], "main_channels": ["Owned"], "peso": {"paid": "unknown", "earned": "not checked", "shared": ["unknown"], "owned": ["website", "docs"]}, "community": {"github": "not checked", "huggingface": "none found"}, "positioning": "Auto-scaling PostgreSQL without managing instances (S8).", "sources": ["S8"]}
+    ],
+    "brand_note": "Neon (Databricks) and Firebase (Google) sit inside larger groups and sell a full backend, so they rival Supabase as a whole, not only its database. Source: S2, S6.",
+    "cross_check": {"source": "Mastra, The 11 Best Serverless Postgres Databases", "url": "https://mastra.ai/articles/best-serverless-postgres-databases", "date": "2026-08-01", "names": [
+      {"name": "Databricks Lakebase", "decision": "skip", "added": false},
+      {"name": "Prisma Postgres", "decision": "keep", "added": true},
+      {"name": "Neon", "decision": "keep", "added": false},
+      {"name": "Nile", "decision": "skip", "added": false},
+      {"name": "Xata", "decision": "skip", "added": false},
+      {"name": "Amazon Aurora Serverless", "decision": "keep", "added": true},
+      {"name": "PlanetScale Postgres", "decision": "keep", "added": false},
+      {"name": "Crunchy Bridge", "decision": "skip", "added": false},
+      {"name": "Render PostgreSQL", "decision": "skip", "added": false},
+      {"name": "Railway PostgreSQL", "decision": "skip", "added": false}
+    ]},
+    "gaps_openings": [
+      "Serverless Postgres: Neon and PlanetScale lead on branching and scale; the pages checked did not stress an all-in-one open source backend (inferred).",
+      "Neon, Convex and Appwrite address AI coding agents directly; Prisma, PlanetScale and Aurora pages showed no such text (observed on homepages only).",
+      "Hyperscaler segment is thin: only Aurora verified."
+    ]
+  },
+  "gaps": [
+    "default: segments inferred, inputs table empty, to confirm",
+    "Bash guard blocked cl-time; time budget not checked",
+    "From public LinkedIn, YouTube, X and Reddit data. Connect the social listening tool RV1 names for more depth; paid, earned and shared were not checked.",
+    "Hyperscaler segment has 1 competitor; Render page returned 404; GitHub and Hugging Face not checked",
+    "Overview source is a non-database vendor blog, not an analyst or association"
+  ],
+  "sources": [
+    {"id": "S1", "title": "Supabase homepage", "url": "https://supabase.com", "published": null, "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Neon homepage", "url": "https://neon.com", "published": null, "accessed": "2026-12-06"},
+    {"id": "S3", "title": "PlanetScale homepage", "url": "https://planetscale.com", "published": null, "accessed": "2026-12-06"},
+    {"id": "S4", "title": "Prisma Postgres", "url": "https://www.prisma.io/postgres", "published": null, "accessed": "2026-12-06"},
+    {"id": "S5", "title": "Appwrite homepage", "url": "https://appwrite.io", "published": null, "accessed": "2026-12-06"},
+    {"id": "S6", "title": "Firebase homepage", "url": "https://firebase.google.com", "published": null, "accessed": "2026-12-06"},
+    {"id": "S7", "title": "Convex homepage", "url": "https://www.convex.dev", "published": null, "accessed": "2026-12-06"},
+    {"id": "S8", "title": "Amazon Aurora Serverless", "url": "https://aws.amazon.com/rds/aurora/serverless/", "published": null, "accessed": "2026-12-06"},
+    {"id": "S9", "title": "Mastra: 11 Best Serverless Postgres Databases", "url": "https://mastra.ai/articles/best-serverless-postgres-databases", "published": "2026-08-01", "accessed": "2026-12-06"}
+  ]
+}

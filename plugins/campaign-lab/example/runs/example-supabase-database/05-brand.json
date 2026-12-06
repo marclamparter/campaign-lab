@@ -1,0 +1,95 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "05-brand",
+  "agent": "brand-auditor",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T12:00:00+00:00",
+  "status": "partial",
+  "headline": "Supabase positions Database as full Postgres with a free start; proof is mixed and the competitor line is pending.",
+  "evidence": "runs/example-supabase-database/05-brand.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Brand: the Postgres development platform, open source backend for web and mobile apps.",
+    "Database: full Postgres, 40+ extensions, free plan, Pro from $25/month, SOC2 on Team.",
+    "Proof strength mixed: customer figures are from listing titles only.",
+    "Competitor line pending: 01-competitors.json not found.",
+    "Social, newsroom and webinars not checked."
+  ],
+  "key_findings": [
+    {"id": "05-F1", "text": "Positioning: Postgres development platform, open source backend.", "label": "observed"},
+    {"id": "05-F2", "text": "Database free plan 500 MB, Pro from $25/month, Team from $599/month with SOC2 and ISO 27001.", "label": "observed"},
+    {"id": "05-F3", "text": "Case studies cite 83%, 60%, 75% cost or time savings and 4X cost savings.", "label": "observed"},
+    {"id": "05-F4", "text": "Database is the flagship; USP is inferred from proof.", "label": "inferred"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "05-D1", "decision": "Competitor line marked pending.", "why": "01-competitors.json did not exist when read.", "based_on": ["S1"], "alternatives": []}
+  ],
+  "data": {
+    "brand_file": "companies/supabase/brand.md",
+    "industry": "Developer platform / backend-as-a-service on Postgres (S2)",
+    "positioning": "Supabase is the Postgres development platform: an open source backend for building web and mobile applications",
+    "flagships": [{"product": "database", "name": "Database", "why": "Core product; GitHub tagline 'The Postgres development platform.'", "source": "S5"}],
+    "products": [{
+      "product": "database", "name": "Database", "category": "Managed Postgres database (S1)",
+      "positioning": "A full Postgres database with no compromises for developers building web, mobile and AI apps.",
+      "usp": "Full open source Postgres with a free start and a platform around it.",
+      "usp_label": "inferred",
+      "vs_competitors": {"text": "Serverless Postgres (Neon, PlanetScale, Prisma Postgres) sell hosted Postgres on branching, scale and TypeScript fit, while Supabase sells full open source Postgres inside one platform; Backend platforms (Appwrite, Firebase, Convex) bundle database with backend, where Supabase's difference is Postgres itself; Hyperscaler managed Postgres (Amazon Aurora Serverless) targets teams already on AWS at larger scale.", "segment": "Serverless Postgres; Backend platforms; Hyperscaler managed Postgres", "label": "inferred", "based_on": ["01-competitors: Neon, PlanetScale, Prisma Postgres, Appwrite, Firebase, Convex, Amazon Aurora Serverless, 2026-12-06"], "status": "done"},
+      "audience": "Developers and small technical teams; startups to enterprises (AI, fintech, real estate, energy)",
+      "core_messages": [
+        {"message": "Full Postgres, no compromises, 40+ extensions", "proof_points": ["P3", "P4"]},
+        {"message": "Start free, Pro from $25/month", "proof_points": ["P5", "P6"]},
+        {"message": "Cut cost and ship faster after migrating", "proof_points": ["P10", "P11", "P12", "P13"]},
+        {"message": "SOC2 and ISO 27001 on Team and above", "proof_points": ["P7"]}
+      ],
+      "proof_strength": "mixed",
+      "proof_note": "Own-site claims are current, but customer figures come from listing titles, not full articles.",
+      "last_checked": "2026-12-06"
+    }],
+    "proof_points": [
+      {"id": "P1", "product": "all", "claim": "Positioning", "quote": "Supabase is the Postgres development platform", "status": "current", "sources": ["S2"]},
+      {"id": "P2", "product": "all", "claim": "Hero promise", "quote": "Build in a weekend. Scale to millions.", "status": "current", "sources": ["S2"]},
+      {"id": "P3", "product": "database", "claim": "Full Postgres", "quote": "a full Postgres database with no compromises", "status": "current", "sources": ["S1"]},
+      {"id": "P4", "product": "database", "claim": "Extensions", "quote": "40+ extensions", "status": "current", "sources": ["S1"]},
+      {"id": "P5", "product": "database", "claim": "Free plan", "quote": "the Free plan includes a 500 MB database", "status": "current", "sources": ["S1", "S3"]},
+      {"id": "P6", "product": "database", "claim": "Pro price", "quote": "Pro - from $25/month", "status": "current", "sources": ["S3"]},
+      {"id": "P7", "product": "database", "claim": "SOC2 and ISO 27001 on Team", "quote": "SOC2 & ISO 27001", "status": "current", "sources": ["S3"]},
+      {"id": "P8", "product": "all", "claim": "GitHub 115.9k stars, Apache-2.0", "quote": "The Postgres development platform.", "status": "current", "sources": ["S5"]},
+      {"id": "P9", "product": "database", "claim": "Reach", "quote": "trusted by millions of developers", "status": "unclear", "sources": ["S1"]},
+      {"id": "P10", "product": "database", "claim": "Shotgun cost", "quote": "83% reduction in data infrastructure costs", "status": "current", "sources": ["S4"]},
+      {"id": "P11", "product": "database", "claim": "Good Tape cost", "quote": "a 60% cost reduction", "status": "current", "sources": ["S4"]},
+      {"id": "P12", "product": "database", "claim": "Humata cost", "quote": "4X Cost Savings", "status": "current", "sources": ["S4"]},
+      {"id": "P13", "product": "database", "claim": "Quilia dev time", "quote": "Saves 75% in Development Time", "status": "current", "sources": ["S4"]},
+      {"id": "P14", "product": "database", "claim": "VideoGen migration", "quote": "moved 3.3 million users off Firebase with two engineers", "status": "current", "sources": ["S4"]}
+    ],
+    "tone": {"address": "informal", "traits": ["direct", "developer-to-developer", "short sentences", "no enterprise-speak"]},
+    "ctas": ["Start for free.", "Contact Us (enterprise)", "Pricing", "Documentation"],
+    "audiences": ["Developers", "Indie and technical founders", "AI startups", "Enterprises (fintech, real estate, energy)"],
+    "offers": [
+      {"offer": "Free plan (500 MB database, 2 active projects)", "type": "free tier", "product": "database", "link": "https://supabase.com/dashboard", "gated": true, "last_seen": "2026-12-06", "status": "current", "language": "en", "language_gap": null, "sources": ["S3"]},
+      {"offer": "Pro plan from $25/month", "type": "paid plan", "product": "database", "link": "https://supabase.com/pricing", "gated": true, "last_seen": "2026-12-06", "status": "current", "language": "en", "language_gap": null, "sources": ["S3"]},
+      {"offer": "Enterprise: Contact Us", "type": "consultation", "product": "all", "link": "https://supabase.com/pricing#enterprise", "gated": null, "last_seen": "2026-12-06", "status": "current", "language": "en", "language_gap": null, "sources": ["S3"]},
+      {"offer": "Customer case studies", "type": "case study", "product": "all", "link": "https://supabase.com/customers", "gated": false, "last_seen": "2026-12-06", "status": "current", "language": "en", "language_gap": null, "sources": ["S4"]}
+    ],
+    "changes": ["First audit; stub replaced."],
+    "inconsistencies": ["Free pause: 7 days (S1) vs 1 week (S3)", "Customers list labels asap.work as Quivr", "Pricing page states no currency"]
+  },
+  "gaps": [
+    "Competitor line pending: 01-competitors.json not found.",
+    "From public LinkedIn/X/Reddit/YouTube data. Connect the matching tool for more depth.",
+    "Newsroom, blog, webinars, ebooks not checked; offers list partial.",
+    "Case-study figures from listing titles only.",
+    "Not found: Industry and product category in inputs.md (coordinator to merge)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Supabase Database", "url": "https://supabase.com/database", "published": null, "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Supabase home", "url": "https://supabase.com", "published": null, "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Supabase pricing", "url": "https://supabase.com/pricing", "published": null, "accessed": "2026-12-06"},
+    {"id": "S4", "title": "Supabase customers", "url": "https://supabase.com/customers", "published": null, "accessed": "2026-12-06"},
+    {"id": "S5", "title": "supabase/supabase on GitHub", "url": "https://github.com/supabase/supabase", "published": null, "accessed": "2026-12-06"}
+  ]
+}

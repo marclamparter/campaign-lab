@@ -1,0 +1,160 @@
+{
+ "options": [
+  {
+   "id": "bolder-1",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-bolder-1.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "native-cpl",
+     "rule": "cost_per_mql > 1300 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.378,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 29.0
+     }
+    },
+    {
+     "id": "reddit-cpl",
+     "rule": "cost_per_mql > 1300 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.1578,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 37.0
+     }
+    },
+    {
+     "id": "news-spend",
+     "rule": "cost_per_mql > 1300 for 5 day(s) from day 28",
+     "action": "pause",
+     "share_triggered": 0.5098,
+     "trigger_day": {
+      "p10": 32.0,
+      "p50": 32.0,
+      "p90": 32.0
+     }
+    },
+    {
+     "id": "google-cpl",
+     "rule": "cost_per_mql > 1300 for 5 day(s) from day 30",
+     "action": "pause",
+     "share_triggered": 0.7192,
+     "trigger_day": {
+      "p10": 34.0,
+      "p50": 34.0,
+      "p90": 34.0
+     }
+    }
+   ],
+   "fatigue": [],
+   "ab": null,
+   "actions": [
+    {
+     "day": 25,
+     "action": "Day 25 (P50): native-cpl triggers in 38% of runs: pause (bolder-1/paid/native)."
+    },
+    {
+     "day": 25,
+     "action": "Day 25 (P50): reddit-cpl triggers in 16% of runs: pause (bolder-1/paid/reddit)."
+    },
+    {
+     "day": 32,
+     "action": "Day 32 (P50): news-spend triggers in 51% of runs: pause (bolder-1/paid/newsletters)."
+    },
+    {
+     "day": 34,
+     "action": "Day 34 (P50): google-cpl triggers in 72% of runs: pause (bolder-1/paid/google)."
+    }
+   ]
+  },
+  {
+   "id": "native-reddit",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-native-reddit.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "native-cpl",
+     "rule": "cost_per_mql > 1300 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.3716,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 31.0
+     }
+    },
+    {
+     "id": "reddit-cpl",
+     "rule": "cost_per_mql > 1300 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.146,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 36.0
+     }
+    }
+   ],
+   "fatigue": [],
+   "ab": null,
+   "actions": [
+    {
+     "day": 25,
+     "action": "Day 25 (P50): native-cpl triggers in 37% of runs: pause (native-reddit/paid/native)."
+    },
+    {
+     "day": 25,
+     "action": "Day 25 (P50): reddit-cpl triggers in 15% of runs: pause (native-reddit/paid/reddit)."
+    }
+   ]
+  },
+  {
+   "id": "bolder-1-84d",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-bolder-1-84d.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "native-cpl",
+     "rule": "cost_per_mql > 1300 for 7 day(s) from day 28",
+     "action": "pause",
+     "share_triggered": 0.3782,
+     "trigger_day": {
+      "p10": 34.0,
+      "p50": 34.0,
+      "p90": 43.0
+     }
+    },
+    {
+     "id": "reddit-cpl",
+     "rule": "cost_per_mql > 1300 for 7 day(s) from day 28",
+     "action": "pause",
+     "share_triggered": 0.1636,
+     "trigger_day": {
+      "p10": 34.0,
+      "p50": 34.0,
+      "p90": 55.0
+     }
+    }
+   ],
+   "fatigue": [],
+   "ab": null,
+   "actions": [
+    {
+     "day": 34,
+     "action": "Day 34 (P50): native-cpl triggers in 38% of runs: pause (bolder-1-84d/paid/native)."
+    },
+    {
+     "day": 34,
+     "action": "Day 34 (P50): reddit-cpl triggers in 16% of runs: pause (bolder-1-84d/paid/reddit)."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06a-challenge",
+  "agent": "challenger",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T14:30:00+00:00",
+  "status": "complete",
+  "headline": "Plan puts 40% on its two dearest channels; a bolder option moves it to developer native with the Firebase migration hook.",
+  "evidence": "runs/example-supabase-database/06a-challenge.evidence.json",
+  "inputs": ["06-strategy", "01-competitors", "02-content", "03-ads", "04-market", "05-brand"],
+  "summary": [
+    "Verdict: contradicts. Two findings point away from the plan's choices.",
+    "Budget: Google non-brand 28% ($7,000) and LinkedIn 12% ($3,000) are the two dearest channels in the research (derived $1,250-$10,000 and $1,000-$6,667 per MQL, 04-F103), both code-flagged over 1.5 times the target; native and newsletters cost $50-$150 per lead (04-F102).",
+    "Reasoning: channel_why says Reddit is where backend developers discuss database choice, citing 04-F3, but 04-F3 lists buyer pains and 04-market notes no Reddit quotes surfaced; Reddit's cost per lead ($150-$800) is the highest of the developer channels (04-F102). message_why uses a connection-cap quote from Supabase's own reviews as a reason to pick Supabase.",
+    "Bolder option 1: native 48%, Reddit 36%, newsletters 12% (at capacity), Google cut to the $1,000 probe the plan itself names, LinkedIn dropped; hook leads with the unused migration proof P14 for the alternatives intent (04-F1). Balance input written for the coordinator."
+  ],
+  "key_findings": [
+    {"id": "06a-F1", "text": "40% of the plan's paid budget sits on Google and LinkedIn, the channels with the highest derived cost per MQL in this run ($1,250-$10,000 and $1,000-$6,667, 04-F103); native and newsletters are $50-$150 per lead (04-F102).", "label": "inferred"},
+    {"id": "06a-F2", "text": "channel_why's claim that Reddit is where backend developers discuss database choice is not in 04-F3 (buyer pains); 04-market says quotes came from reviews and blogs, not Reddit. Reddit has the cheapest clicks but the dearest cost per lead of the developer channels ($150-$800, 04-F102).", "label": "observed"},
+    {"id": "06a-F3", "text": "message_why reads the serverless connection-cap quote as a rival limit; in 04-market it comes from Supabase's own reviews (S4: G2, Trustpilot, DEV), like the $25 per project and free-tier pausing pains.", "label": "observed"},
+    {"id": "06a-F4", "text": "The hook uses no customer proof; P14 (moved 3.3 million users off Firebase with two engineers) matches the alternatives and vs intent in 04-F1 and Appwrite's alternatives pitch (01-F3).", "label": "inferred"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "06a-D1", "decision": "Verdict contradicts, one bolder option (channels and hook).", "why": "The budget split and the Reddit and message reasoning run against 04-F102, 04-F103 and 04-F3. An offer-only second option would balance the same as the plan, and the comparison-page funnel was already balanced by the strategist (36%).", "based_on": ["04-F102", "04-F103", "04-F3"], "alternatives": ["second option: comparison page first"]}
+  ],
+  "data": {
+    "verdict": "contradicts",
+    "contradictions": [
+      {"choice": "budget", "plan": "Google non-brand 28% ($7,000) and LinkedIn 12% ($3,000) of $25,000; channel_why: 'both stay probes'.", "finding": "Derived cost per MQL is $1,250-$10,000 for Google and $1,000-$6,667 for LinkedIn vs $625-$5,000 for native (04-F103); native and newsletters cost $50-$150 per lead, LinkedIn $80-$200, Google $100-$300 per trial (04-F102). A $7,000 'probe' is the plan's largest share; its own unknown.how names a two-week $1,000 Google probe.", "based_on": ["04-F102", "04-F103", "04-F101"]},
+      {"choice": "reasoning", "plan": "channel_why: 'Reddit is where backend developers discuss database choice and gives the cheapest clicks in the research' (based_on 06-F1, 04-F3); message_why: 'One backend-developer review names serverless connection caps'.", "finding": "04-F3 lists buyer pains (pausing, egress, connection limits, RLS, bills), not where developers talk; 04-market summary: 'quotes come from reviews and blogs, not Reddit (none surfaced)'. Reddit is cheapest per click but $150-$800 per lead, the dearest developer channel (04-F102). The connection-cap quote is from Supabase reviews (04-market S4), a Supabase pain, not a rival's.", "based_on": ["04-F3", "04-F102"]}
+    ],
+    "options": [
+      {"id": "bolder-1", "name": "Developer native first, migration hook", "changes": ["channels", "hook"],
+       "hook": "Moved 3.3 million users off Firebase with two engineers. Full Postgres, start free.",
+       "split": {"native": 12000, "reddit": 9000, "newsletters": 3000, "google": 1000, "linkedin": 0},
+       "cost_per_result": {"low": 625, "high": 5000, "unit": "per MQL (derived, native developer platforms, main part)", "currency": "USD", "based_on": ["04-F103", "04-F102"]},
+       "risk": "Native costs are daily.dev's own vendor figures and EthicalAds CTR is about 0.12% with an unknown US share of impressions, so the main part could under-deliver.",
+       "balance_input": "raw/06a-challenge-balance-1.json"}
+    ]
+  },
+  "gaps": [
+    "02-content and 03-ads not read in detail within the turn budget; the strategy reports competitor ads unreadable (03-F1 to 03-F3).",
+    "Ideas bank is empty.",
+    "The hook change has no sourced CTR lift; the balance of bolder-1 reflects the channel change only.",
+    "Native has no capacity number in 04-market (spend null), so it is held at its planned share; newsletters capped at $3,000 per 30 days (DevOps'ish only).",
+    "cl-time could not be run (shell blocked for this agent)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "06-strategy.json and raw/06-strategy-balance-input.json", "url": null, "internal": true, "published": "2026-12-06", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "04-market.json and raw/04-market-channels.json", "url": null, "internal": true, "published": "2026-12-06", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "05-brand.json proof points", "url": null, "internal": true, "published": "2026-12-06", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "01-competitors.json", "url": null, "internal": true, "published": "2026-12-06", "accessed": "2026-12-06"}
+  ]
+}

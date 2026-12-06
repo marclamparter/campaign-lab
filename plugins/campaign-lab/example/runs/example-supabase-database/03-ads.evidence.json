@@ -1,0 +1,22 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "03-ads",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T13:00:00+00:00",
+  "findings": [
+    {"id": "03-F1", "text": "LinkedIn Ad Library fetch returned HTTP 404 for Neon.", "label": "observed", "evidence": [{"source": "S1", "quote": "The server returned HTTP 404 Not Found.", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Libraries"},
+    {"id": "03-F2", "text": "Meta Ad Library fetch returned HTTP 403 for Neon (US).", "label": "observed", "evidence": [{"source": "S2", "quote": "The server returned HTTP 403 Forbidden.", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Libraries"},
+    {"id": "03-F3", "text": "Google Ads Transparency Center loaded in Chrome (US, neon.com) but page text showed no ad counts.", "label": "observed", "evidence": [{"source": "S3", "quote": "See more results", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Libraries"},
+    {"id": "03-F4", "text": "Competitor paid activity is unknown; absence of readable data is not absence of ads.", "label": "inferred", "evidence": [], "upstream": ["01-F1"], "section": "Libraries"}
+  ],
+  "decisions": ["03-D1"],
+  "manual_check_links": {
+    "Neon": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=Neon", "google": "https://adstransparency.google.com/?region=US&domain=neon.com", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Neon&search_type=keyword_unordered"},
+    "PlanetScale": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=PlanetScale", "google": "https://adstransparency.google.com/?region=US&domain=planetscale.com", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=PlanetScale&search_type=keyword_unordered"},
+    "Prisma Postgres": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=Prisma", "google": "https://adstransparency.google.com/?region=US&domain=prisma.io", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Prisma&search_type=keyword_unordered"},
+    "Appwrite": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=Appwrite", "google": "https://adstransparency.google.com/?region=US&domain=appwrite.io", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Appwrite&search_type=keyword_unordered"},
+    "Firebase": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=Firebase", "google": "https://adstransparency.google.com/?region=US&domain=firebase.google.com", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Firebase&search_type=keyword_unordered"},
+    "Convex": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=Convex", "google": "https://adstransparency.google.com/?region=US&domain=convex.dev", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Convex&search_type=keyword_unordered"},
+    "Amazon Aurora Serverless": {"linkedin": "https://www.linkedin.com/ad-library/search?companyName=Amazon%20Aurora", "google": "https://adstransparency.google.com/?region=US&domain=aws.amazon.com", "meta": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=Amazon%20Aurora&search_type=keyword_unordered"}
+  }
+}

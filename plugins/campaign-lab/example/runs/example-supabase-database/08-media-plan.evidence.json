@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "08-media-plan",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T16:00:00+00:00",
+  "findings": [
+    {"id": "08m-F1", "text": "EthicalAds lists $3.10 to $5.00 CPM for Q4 2026 with a $1,000 minimum; the model's $3.10 low end holds.", "label": "observed",
+     "evidence": [{"source": "S1", "quote": "Prices are per thousand impressions (CPM) with a $1,000 minimum ad buy.", "quote_by": "vendor", "snippet_unverified": false}], "upstream": ["04-F102"], "section": "Input checks"},
+    {"id": "08m-F2", "text": "Reddit CPC sources cluster at $1.25 to $1.50 with a $0.20 to $4 spread; the model range covers them.", "label": "proxy",
+     "evidence": [{"source": "S2", "quote": "median CPC $1.25, average about $1.47", "quote_by": "editorial", "snippet_unverified": true}], "upstream": ["04-F102"], "section": "Input checks"},
+    {"id": "08m-F3", "text": "Three options pass 70% at target $650: pick 77%, native plus Reddit 77%, 84 days 76%.", "label": "simulated",
+     "evidence": [], "upstream": ["06-F6"], "section": "Options"}
+  ],
+  "decisions": ["08m-D1", "08m-D2"]
+}

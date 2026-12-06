@@ -1,10 +1,10 @@
 {
  "title": "Campaign Lab v7",
- "release": "campaign-lab--v1.1.8",
- "published": "2026-12-03",
- "digest": "def5e81bc40df5eb4a8b63eee61a1049c5bf0a087daeaf6163fa9732141c0932",
+ "release": "campaign-lab--v1.2.0",
+ "published": "2026-12-06",
+ "digest": "3e4f9827da270855cdbb3af495f7ab97bff85333c6830b86c32bb0db8f708c8b",
  "live": {
-  "read": "2026-12-03",
-  "digest": "def5e81bc40df5eb4a8b63eee61a1049c5bf0a087daeaf6163fa9732141c0932"
+  "read": "2026-12-06",
+  "digest": "3e4f9827da270855cdbb3af495f7ab97bff85333c6830b86c32bb0db8f708c8b"
  }
 }

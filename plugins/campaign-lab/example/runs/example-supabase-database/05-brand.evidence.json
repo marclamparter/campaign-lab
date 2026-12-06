@@ -1,0 +1,13 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "05-brand",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T12:00:00+00:00",
+  "findings": [
+    {"id": "05-F1", "text": "Positioning: Postgres development platform.", "label": "observed", "evidence": [{"source": "S2", "quote": "Supabase is the Postgres development platform", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Brand"},
+    {"id": "05-F2", "text": "Database plans and compliance.", "label": "observed", "evidence": [{"source": "S3", "quote": "Pro - from $25/month", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S3", "quote": "SOC2 & ISO 27001", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Database"},
+    {"id": "05-F3", "text": "Customer savings figures from listing titles.", "label": "observed", "evidence": [{"source": "S4", "quote": "83% reduction in data infrastructure costs", "quote_by": "vendor", "snippet_unverified": false}, {"source": "S4", "quote": "a 60% cost reduction", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Proof points"},
+    {"id": "05-F4", "text": "Database is the flagship; USP inferred from P3-P8.", "label": "inferred", "evidence": [{"source": "S5", "quote": "The Postgres development platform.", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Database"}
+  ],
+  "decisions": ["05-D1"]
+}

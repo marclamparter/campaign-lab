@@ -4,7 +4,7 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 
 ## Start here
 
-**Version and branch.** Branch `plan-balancing`, plugin version **1.2.0-dev.13** (release 1.2.0 round below) (`plugins/campaign-lab/.claude-plugin/plugin.json`). Nothing on this branch is pushed or released. Main holds **v1.1.8** (tag `campaign-lab--v1.1.8`), and the Claude artifact "Campaign Lab v7" holds that same build (`docs/artifact.json`). 1.2.0 is released only on the owner's yes.
+**Version and branch.** **1.2.0 is released** (2026-12-06): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
 
 **Commits on `plan-balancing` since main (oldest first):**
 
@@ -24,7 +24,7 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 | (this commit) | **1.2.0-dev.10**: the strategist on Opus with 9 minutes; soft flags for an uncited research step and single-proof copy (V140); this handover |
 
 **Purpose** (owner's shortened wording with three additions, approved 2026-12-06; the same text heads `CLAUDE.md`, `skills/run/SKILL.md` and `rules.md`):
-> Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs five decisions: channel mix, budget, KPI targets, funnel (how attention turns into the key metric), and offer and messaging (from how competitors advertise and where the audience can be reached), with the likely cost and outcome of each path. Checkpoint 1 reviews the research and key metrics. At checkpoints 2 and 3 the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation. The forecast is directional, not a guarantee. Copy is a mock-up: angle, keywords, one call to action. Cut or keep light any step that doesn't change one of the five decisions. Quick under 30 minutes; Full aims for 60 (about 70 today). This purpose judges every rule and step.
+> Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs five decisions: channel mix, budget, KPI targets, funnel (how attention turns into the key metric), and offer and messaging (from how competitors advertise and where the audience can be reached), with the likely cost and outcome of each path. Checkpoint 1 reviews the research and key metrics. At checkpoints 2 and 3 the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation. The forecast is directional, not a guarantee. Copy is a mock-up: angle, keywords, one call to action. Cut or keep light any step that doesn't change one of the five decisions. Quick under 30 minutes, Full under 60. This purpose judges every rule and step.
 
 **The owner's working rules for this round:** efficiency, not more features (add something only if it replaces something slower or keeps the run safe and working). Full keeps every check. Commit on `plan-balancing` only; no push and no release without a yes.
 
@@ -47,6 +47,19 @@ Built for 1.2.0 (V141–V148, `tests/test_release_120.py`):
 **Examples.** Harvey (`example-harvey-command-center`, made on 1.2.0-dev.10) ships in 1.2.0, copied as run, its code files regenerated (numbers identical), headlines trimmed to 140, worded by `wording.py`. **Cohere moves to 1.2.1**: its `06-strategy.json` is 16 KB (a hard stop) and it lacks `raw/08-sim-output-nostop.json`. Its wrap-up is finished (rating 4/5). Its `state.json` says dev.10 because the wrap-up resumed on dev.10 restamped it; the plan was made on 1.2.0-dev.6, so ship it as dev.6 (rebuilding it as dev.10 re-applied V136 and cut its MQLs from 83 to 16). Its timing: 93.7 min for the run plus 9.7 for the resumed wrap-up, with the 373.5-minute sleep recorded by `cl-time sleep` from `pmset -g log`.
 
 **For 1.2.1 (not built):** move the coordinator's remaining busywork into code (16.4 → 5 min); ship Cohere (trim its strategy file under 16 KB, add the no-stop output, freeze it on dev.6); show each run's plugin version on the page (V148).
+
+### For 1.2.1 (not built)
+
+1. **Coordinator busywork into code:** Full under 60 by moving what the coordinator still does by hand into code (Harvey: coordinator alone 16.4 min against a 5-minute budget; Supabase 11.9).
+2. **Show each run's plugin version on the page** (V148).
+3. **Ship Cohere** as an example, frozen on 1.2.0-dev.6: trim its `06-strategy.json` under 16 KB, add `raw/08-sim-output-nostop.json`.
+4. **A real Quick run** to measure Quick (labels stay "under 30 min", V158).
+5. **Format pairing:** V160 pairs formats with the plan's parts by order when the counts match (a marked shortcut in `build_dashboard.py`); give each strategy format its channel explicitly.
+6. **The Supabase example's two recorded faults** (V148 exception in `tests/test_v1_fixes.py`): its checkpoint 3 paid line was reworded (V156) and its media plan has no `changed_why` (V143). Both are fixed for new runs.
+
+### Release prep after the Supabase run (2026-12-06, dev.21 to dev.22)
+
+**Supabase Full run on 1.2.0-dev.18: 33.5 min machine time (`cl-time report`); goal met.** Measured Full runs: xAI 105, Cohere 93.7, Harvey 70.6, Supabase 33.5 min. Labels users see are the purpose's limits only, Quick "under 30 min" and Full "under 60 min" (V158); measured times are kept here. Supabase ships as the 5th example (`example-supabase-database`, frozen on dev.18, V148; rating 4/5). Also built: V156 (code-built lines pasted as printed), V157 (the copywriter gets learnings.md, the playbook and 04-market.json by hook). The shell blocks in that run were chained `cd/ls/cat` reads (blocked by design; the block message now says to use Read) and `SubagentHandback` for 9 of 10 agents (V155).
 
 ### Measured timings
 

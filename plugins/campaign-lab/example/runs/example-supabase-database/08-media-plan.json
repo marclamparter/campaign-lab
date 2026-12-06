@@ -1,0 +1,74 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "08-media-plan",
+  "agent": "media-planner",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T16:00:00+00:00",
+  "status": "partial",
+  "headline": "$25,000 over 56 days on native, Reddit, newsletters and Google: 77% chance under $650 per MQL, 58 MQLs at P50.",
+  "evidence": "runs/example-supabase-database/08-media-plan.evidence.json",
+  "inputs": ["06-strategy", "04-market"],
+  "summary": [
+    "Three options, all at the fixed $25,000: the pick (four channels, 56 days), native plus Reddit only, and the pick over 84 days. All reach 76-77% under $650 per MQL (5,000 runs); the draft's lean and stretch budgets were dropped because the budget is locked.",
+    "Paid result for the pick: cost per MQL P50 $375 (P10 $123 to P90 $998), 58 MQLs P50 (P10 18 to P90 183). Combined with the 12-month SEO forecast the chance is 43%: organic is a forecast, not the result.",
+    "Top drivers: Reddit CPC, native CPM, native CTR. Newsletters and Google stay probes (about 2 and 0 MQLs at P50, under the 15-MQL floor); native plus Reddit only is the fallback if they show nothing by day 28."
+  ],
+  "key_findings": [
+    {"id": "08m-F1", "text": "EthicalAds lists $3.10 to $5.00 CPM for Q4 2026 with a $1,000 minimum; the model's $3.10 low end holds, the $60 high end is a wide vendor-conflict range.", "label": "observed"},
+    {"id": "08m-F2", "text": "Reddit CPC sources cluster at $1.25 to $1.50 with a $0.20 to $4 spread; the model range $0.44 to $3.11 covers them.", "label": "proxy"},
+    {"id": "08m-F3", "text": "Three options pass 70%: pick 77%, native plus Reddit 77%, 84 days 76% (paid part, target $650).", "label": "simulated"}
+  ],
+  "key_numbers": {
+    "chance_pick": {"value": 0.77, "unit": "share of runs under $650", "source": "raw/08-media-plan-sim.json", "type": "simulated"},
+    "mql_pick_p50": {"value": 58, "unit": "MQLs", "source": "raw/08-media-plan-sim.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "08m-D1", "decision": "Replaced the 80% and 125% budget options with channel-set and duration options at $25,000.", "why": "Budget is locked fixed at $25,000; options must differ by channel set or days.", "based_on": ["06-strategy"], "alternatives": []},
+    {"id": "08m-D2", "decision": "Kept the pick's split; newsletters and Google stay probes.", "why": "The pick is at 77%, above the 70% bar, so no rebalance was needed.", "based_on": ["08m-F3"], "alternatives": ["native-reddit"]}
+  ],
+  "data": {
+    "channel": "Native (EthicalAds, daily.dev), Reddit Ads, developer newsletters, Google non-brand",
+    "learning": [
+      {"channel": "Reddit", "min_budget": 0, "days": 0, "source": "unknown: platform learning threshold not looked up"},
+      {"channel": "Google", "min_budget": 0, "days": 30, "source": "06-strategy.json timing: about 30 days to learn"}
+    ],
+    "options": [
+      {"id": "bolder-1", "name": "Four channels, 56 days", "total": 25000, "days": 56, "recommended": true,
+       "why": "The pick: native $12,000, Reddit $9,000, newsletters $3,000 and Google $1,000 as probes; newsletters and Google are under the 15-MQL floor.",
+       "stop_rules": ["Pause a channel at cost per MQL over $1,300 for 5 days after day 21 (newsletters day 28, Google day 30)", "Review at day 28: drop a probe with 0 sign-ups", "Hold total under $25,000"]},
+      {"id": "native-reddit", "name": "Native and Reddit only", "total": 25000, "days": 56, "recommended": false,
+       "why": "Drops the two probes and moves their $4,000 to the two channels that reach the floor.",
+       "stop_rules": ["Pause a channel at cost per MQL over $1,300 for 5 days after day 21"]},
+      {"id": "bolder-1-84d", "name": "Four channels, 84 days", "total": 25000, "days": 84, "recommended": false,
+       "why": "Same split stretched 50% longer: slower spend, more time for Google and newsletters to show a signal.",
+       "stop_rules": ["Pause native or Reddit at cost per MQL over $1,300 for 7 days after day 28"]}
+    ],
+    "input_checks": [
+      {"assumption": "native.cpm", "source": "S1", "url": "https://www.ethicalads.io/advertisers/", "quote": "$3.10 for All developers to $5.00 for Custom niche targeting", "accessed": "2026-12-06", "result": "pass", "resourced": null},
+      {"assumption": "reddit.cpc", "source": "S2", "url": "https://stackmatix.com/blog/reddit-ads-cost-guide-2026", "quote": "snippet: median CPC $1.25, average about $1.47", "accessed": "2026-12-06", "result": "pass", "resourced": null},
+      {"assumption": "native.ctr", "source": "S3", "url": "https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/", "quote": "snippet: CTRs of 0.8-1.5%", "accessed": "2026-12-06", "result": "unknown", "resourced": null}
+    ],
+    "scale_budget": {"months": 3, "scenarios": [
+      {"id": "step-up", "months": [17400, 22600, 29400], "total": 69400},
+      {"id": "hold", "months": [13400, 13400, 13400], "total": 40200}],
+      "gates": ["Release each +30% step only if cost per MQL is under $650 at P50 for the last 28 days and at least 15 MQLs came from the channel", "Sales or product accepts activation quality of the sign-ups", "Capacity per channel is unknown: raise Reddit and native first, never the probes before they pass"]},
+    "balance": null
+  },
+  "gaps": [
+    "Native CTR is a vendor claim (daily.dev), only a search snippet seen; confirm with the daily.dev rate card.",
+    "Reddit CPC from agency blogs seen as snippets; no official figure.",
+    "Reddit and Google learning thresholds not looked up (time budget).",
+    "Hourly rate, tools, page hours, SEO volumes and Google CTR are unknown ranges; Google and newsletters run as probes.",
+    "Paid team hours 2-6 per week is an assumption from the strategy.",
+    "Lead-to-MQL 3-8% is a proxy; confirm activation rate from product analytics.",
+    "Budget fixed at $25,000 so no lean or stretch option; scale months are step plans, not simulated."
+  ],
+  "sources": [
+    {"id": "S1", "title": "EthicalAds advertiser pricing", "url": "https://www.ethicalads.io/advertisers/", "published": null, "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Reddit Ads cost guide 2026 (search snippet)", "url": "https://stackmatix.com/blog/reddit-ads-cost-guide-2026", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "daily.dev developer paid media benchmarks 2026 (search snippet)", "url": "https://business.daily.dev/resources/developer-paid-media-benchmarks-2026-cpm-cpc-ctr-by-channel/", "published": "2026", "accessed": "2026-12-06"}
+  ]
+}

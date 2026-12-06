@@ -1,0 +1,569 @@
+{
+ "goal": "growth",
+ "mode": "mixed",
+ "currency": "USD",
+ "ceiling": {
+  "cost_per_mql": 650.0
+ },
+ "hourly_rate": {
+  "low": 50,
+  "high": 150,
+  "source": "unknown: hourly rate MISSING in companies/supabase/inputs.md §8",
+  "type": "assumption"
+ },
+ "assumptions": {
+  "click_to_lead": {
+   "low": 0.03,
+   "high": 0.1,
+   "source": "04-F102 / raw/04-market-channels.json S1 daily.dev developer click-to-sign-up 3-5% typical, 8-15% top",
+   "us_based": true,
+   "market_factor": 1.0
+  },
+  "lead_to_mql": {
+   "low": 0.03,
+   "high": 0.08,
+   "source": "04-F103 raw/04-market-channels.json cost_per_mql: 3-8% sign-up-to-paid proxy (conservative floor for activation)",
+   "us_based": true,
+   "market_factor": 1.0
+  }
+ },
+ "deal_breakeven": {
+  "deal_value": "MISSING",
+  "gross_margin": "MISSING"
+ },
+ "options": [
+  {
+   "id": "bolder-1",
+   "kind": "mixed",
+   "label": "Four-channel split, 56 days (the pick)",
+   "paid": {
+    "label": "Developer native-led mix",
+    "buying": "cpc",
+    "team": {
+     "hours_per_week": {
+      "low": 2,
+      "high": 6,
+      "source": "06-strategy.json data.organic.hours_per_week (assumption)"
+     }
+    },
+    "mix": [
+     {
+      "id": "native",
+      "channel": "Developer native (EthicalAds, daily.dev)",
+      "buying": "cpm",
+      "budget": 12000,
+      "days": 56,
+      "assumptions": {
+       "cpm": {
+        "low": 3.1,
+        "high": 60,
+        "source": "04-F102 raw/04-market-channels.json native (S1, S2); ethicalads.io Q4 2026 $3.10 floor",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.0012,
+        "high": 0.015,
+        "source": "04-F102 EthicalAds 0.12% (S2), daily.dev 0.8-1.5% (S1)",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "reddit",
+      "channel": "Reddit Ads",
+      "buying": "cpc",
+      "budget": 9000,
+      "days": 56,
+      "assumptions": {
+       "cpc": {
+        "low": 0.44,
+        "high": 3.11,
+        "source": "04-F102 raw/04-market-channels.json Reddit (S1, S2)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.003,
+        "high": 0.012,
+        "source": "raw/04-market-channels.json Reddit (S1, S2)",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "newsletters",
+      "channel": "Developer newsletters",
+      "buying": "cpm",
+      "budget": 3000,
+      "days": 56,
+      "probe": true,
+      "assumptions": {
+       "cpm": {
+        "low": 35,
+        "high": 150,
+        "source": "04-F104 raw/04-market-channels.json newsletters (S1, S3)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.008,
+        "high": 0.05,
+        "source": "benchmarks/channels.md: daily.dev 0.8-1.5%, GrowthSpree 3-5%",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "google",
+      "channel": "Google Search non-brand (vs/alternatives probe)",
+      "buying": "cpc",
+      "budget": 1000,
+      "days": 56,
+      "probe": true,
+      "assumptions": {
+       "cpc": {
+        "low": 2,
+        "high": 30,
+        "source": "raw/04-market-channels.json Google (S1)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.02,
+        "high": 0.08,
+        "source": "unknown: no Google Search CTR for hosted-Postgres terms (04-F106)"
+       }
+      },
+      "stop_rules": []
+     }
+    ],
+    "stop_rules": []
+   },
+   "organic": {
+    "label": "Comparison pages (SEO)",
+    "channel": "seo",
+    "months": 12,
+    "costs": {
+     "tools_per_month": {
+      "low": 100,
+      "high": 400,
+      "source": "unknown: tools cost MISSING in inputs §8"
+     },
+     "production_per_month": {
+      "low": 100,
+      "high": 600,
+      "source": "unknown: production cost MISSING in inputs §8"
+     }
+    },
+    "seo": {
+     "articles_per_month": 2,
+     "hours_per_article": {
+      "low": 4,
+      "high": 12,
+      "source": "unknown: hours per comparison page not researched"
+     },
+     "ramp": {
+      "mid_month": {
+       "low": 7,
+       "high": 10,
+       "source": "raw/04-market-channels.json SEO row: ramp 9-12 months"
+      },
+      "steepness": 0.6
+     },
+     "ctr_by_position": {
+      "3": {
+       "low": 0.008,
+       "high": 0.058,
+       "source": "benchmarks/channels.md First Page Sage 2026-09-22, with/without AI answer"
+      },
+      "10": {
+       "low": 0.001,
+       "high": 0.005,
+       "source": "benchmarks/channels.md First Page Sage 2026-09-22"
+      }
+     },
+     "keywords": [
+      {
+       "term": "supabase vs neon",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 3,
+       "volume": {
+        "low": 100,
+        "high": 1000,
+        "source": "unknown: keyword volume MISSING (04-F2, no Keyword Planner)"
+       }
+      },
+      {
+       "term": "supabase alternatives",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 10,
+       "volume": {
+        "low": 200,
+        "high": 2000,
+        "source": "unknown: keyword volume MISSING (04-F2)"
+       }
+      }
+     ]
+    },
+    "downside": {
+     "seo_click_loss": {
+      "low": 0.345,
+      "high": 0.58,
+      "source": "04-market S8 Ahrefs 2026-02-04"
+     },
+     "source": "04-market S8"
+    }
+   },
+   "stop_rules": []
+  },
+  {
+   "id": "native-reddit",
+   "kind": "mixed",
+   "label": "Native + Reddit only, 56 days",
+   "paid": {
+    "label": "Native and Reddit",
+    "buying": "cpc",
+    "team": {
+     "hours_per_week": {
+      "low": 2,
+      "high": 6,
+      "source": "06-strategy.json data.organic.hours_per_week (assumption)"
+     }
+    },
+    "mix": [
+     {
+      "id": "native",
+      "channel": "Developer native (EthicalAds, daily.dev)",
+      "buying": "cpm",
+      "budget": 13500,
+      "days": 56,
+      "assumptions": {
+       "cpm": {
+        "low": 3.1,
+        "high": 60,
+        "source": "04-F102 raw/04-market-channels.json native (S1, S2); ethicalads.io Q4 2026 $3.10 floor",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.0012,
+        "high": 0.015,
+        "source": "04-F102 EthicalAds 0.12% (S2), daily.dev 0.8-1.5% (S1)",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "reddit",
+      "channel": "Reddit Ads",
+      "buying": "cpc",
+      "budget": 11500,
+      "days": 56,
+      "assumptions": {
+       "cpc": {
+        "low": 0.44,
+        "high": 3.11,
+        "source": "04-F102 raw/04-market-channels.json Reddit (S1, S2)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.003,
+        "high": 0.012,
+        "source": "raw/04-market-channels.json Reddit (S1, S2)",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     }
+    ],
+    "stop_rules": []
+   },
+   "organic": {
+    "label": "Comparison pages (SEO)",
+    "channel": "seo",
+    "months": 12,
+    "costs": {
+     "tools_per_month": {
+      "low": 100,
+      "high": 400,
+      "source": "unknown: tools cost MISSING in inputs §8"
+     },
+     "production_per_month": {
+      "low": 100,
+      "high": 600,
+      "source": "unknown: production cost MISSING in inputs §8"
+     }
+    },
+    "seo": {
+     "articles_per_month": 2,
+     "hours_per_article": {
+      "low": 4,
+      "high": 12,
+      "source": "unknown: hours per comparison page not researched"
+     },
+     "ramp": {
+      "mid_month": {
+       "low": 7,
+       "high": 10,
+       "source": "raw/04-market-channels.json SEO row: ramp 9-12 months"
+      },
+      "steepness": 0.6
+     },
+     "ctr_by_position": {
+      "3": {
+       "low": 0.008,
+       "high": 0.058,
+       "source": "benchmarks/channels.md First Page Sage 2026-09-22, with/without AI answer"
+      },
+      "10": {
+       "low": 0.001,
+       "high": 0.005,
+       "source": "benchmarks/channels.md First Page Sage 2026-09-22"
+      }
+     },
+     "keywords": [
+      {
+       "term": "supabase vs neon",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 3,
+       "volume": {
+        "low": 100,
+        "high": 1000,
+        "source": "unknown: keyword volume MISSING (04-F2, no Keyword Planner)"
+       }
+      },
+      {
+       "term": "supabase alternatives",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 10,
+       "volume": {
+        "low": 200,
+        "high": 2000,
+        "source": "unknown: keyword volume MISSING (04-F2)"
+       }
+      }
+     ]
+    },
+    "downside": {
+     "seo_click_loss": {
+      "low": 0.345,
+      "high": 0.58,
+      "source": "04-market S8 Ahrefs 2026-02-04"
+     },
+     "source": "04-market S8"
+    }
+   },
+   "stop_rules": []
+  },
+  {
+   "id": "bolder-1-84d",
+   "kind": "mixed",
+   "label": "Four-channel split over 84 days",
+   "paid": {
+    "label": "Developer native-led mix, longer",
+    "buying": "cpc",
+    "team": {
+     "hours_per_week": {
+      "low": 2,
+      "high": 6,
+      "source": "06-strategy.json data.organic.hours_per_week (assumption)"
+     }
+    },
+    "mix": [
+     {
+      "id": "native",
+      "channel": "Developer native (EthicalAds, daily.dev)",
+      "buying": "cpm",
+      "budget": 12000,
+      "days": 84,
+      "assumptions": {
+       "cpm": {
+        "low": 3.1,
+        "high": 60,
+        "source": "04-F102 raw/04-market-channels.json native (S1, S2); ethicalads.io Q4 2026 $3.10 floor",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.0012,
+        "high": 0.015,
+        "source": "04-F102 EthicalAds 0.12% (S2), daily.dev 0.8-1.5% (S1)",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "reddit",
+      "channel": "Reddit Ads",
+      "buying": "cpc",
+      "budget": 9000,
+      "days": 84,
+      "assumptions": {
+       "cpc": {
+        "low": 0.44,
+        "high": 3.11,
+        "source": "04-F102 raw/04-market-channels.json Reddit (S1, S2)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.003,
+        "high": 0.012,
+        "source": "raw/04-market-channels.json Reddit (S1, S2)",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "newsletters",
+      "channel": "Developer newsletters",
+      "buying": "cpm",
+      "budget": 3000,
+      "days": 84,
+      "probe": true,
+      "assumptions": {
+       "cpm": {
+        "low": 35,
+        "high": 150,
+        "source": "04-F104 raw/04-market-channels.json newsletters (S1, S3)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.008,
+        "high": 0.05,
+        "source": "benchmarks/channels.md: daily.dev 0.8-1.5%, GrowthSpree 3-5%",
+        "us_based": true,
+        "market_factor": 1.0
+       }
+      },
+      "stop_rules": []
+     },
+     {
+      "id": "google",
+      "channel": "Google Search non-brand (vs/alternatives probe)",
+      "buying": "cpc",
+      "budget": 1000,
+      "days": 84,
+      "probe": true,
+      "assumptions": {
+       "cpc": {
+        "low": 2,
+        "high": 30,
+        "source": "raw/04-market-channels.json Google (S1)",
+        "us_based": true,
+        "market_factor": 1.0
+       },
+       "ctr": {
+        "low": 0.02,
+        "high": 0.08,
+        "source": "unknown: no Google Search CTR for hosted-Postgres terms (04-F106)"
+       }
+      },
+      "stop_rules": []
+     }
+    ],
+    "stop_rules": []
+   },
+   "organic": {
+    "label": "Comparison pages (SEO)",
+    "channel": "seo",
+    "months": 12,
+    "costs": {
+     "tools_per_month": {
+      "low": 100,
+      "high": 400,
+      "source": "unknown: tools cost MISSING in inputs §8"
+     },
+     "production_per_month": {
+      "low": 100,
+      "high": 600,
+      "source": "unknown: production cost MISSING in inputs §8"
+     }
+    },
+    "seo": {
+     "articles_per_month": 2,
+     "hours_per_article": {
+      "low": 4,
+      "high": 12,
+      "source": "unknown: hours per comparison page not researched"
+     },
+     "ramp": {
+      "mid_month": {
+       "low": 7,
+       "high": 10,
+       "source": "raw/04-market-channels.json SEO row: ramp 9-12 months"
+      },
+      "steepness": 0.6
+     },
+     "ctr_by_position": {
+      "3": {
+       "low": 0.008,
+       "high": 0.058,
+       "source": "benchmarks/channels.md First Page Sage 2026-09-22, with/without AI answer"
+      },
+      "10": {
+       "low": 0.001,
+       "high": 0.005,
+       "source": "benchmarks/channels.md First Page Sage 2026-09-22"
+      }
+     },
+     "keywords": [
+      {
+       "term": "supabase vs neon",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 3,
+       "volume": {
+        "low": 100,
+        "high": 1000,
+        "source": "unknown: keyword volume MISSING (04-F2, no Keyword Planner)"
+       }
+      },
+      {
+       "term": "supabase alternatives",
+       "intent": "solution",
+       "position_now": null,
+       "position_target": 10,
+       "volume": {
+        "low": 200,
+        "high": 2000,
+        "source": "unknown: keyword volume MISSING (04-F2)"
+       }
+      }
+     ]
+    },
+    "downside": {
+     "seo_click_loss": {
+      "low": 0.345,
+      "high": 0.58,
+      "source": "04-market S8 Ahrefs 2026-02-04"
+     },
+     "source": "04-market S8"
+    }
+   },
+   "stop_rules": []
+  }
+ ],
+ "drafted_by": "cl-plan from raw/06a-challenge-balance-1-out.json (S3): the media planner edits and owns this file (V88)",
+ "drafted_from": "raw/06a-challenge-balance-1-out.json"
+}

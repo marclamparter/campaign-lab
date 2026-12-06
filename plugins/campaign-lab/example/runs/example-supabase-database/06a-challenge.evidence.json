@@ -1,0 +1,47 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06a-challenge",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T14:30:00+00:00",
+  "findings": [
+    {"id": "06a-F1",
+     "text": "40% of the plan's paid budget sits on Google ($7,000, 28%) and LinkedIn ($3,000, 12%), the channels with the highest derived cost per MQL in this run: Google $1,250-$10,000, LinkedIn $1,000-$6,667, native $625-$5,000 (raw/04-market-channels.json cost_per_mql, derived from cost per lead / 3-8%). Cost per lead: native and newsletters $50-$150, LinkedIn $80-$200, Google $100-$300 per trial, Reddit $150-$800 (vendor figures, US not stated). Code flags Google non-brand and LinkedIn each over 1.5 times the target per MQL. Google learning needs about 30 conversions in 30 days (S9 row); at $7,000 and $100-$300 per trial that is 23-70 trials. The plan's own balance.unknown.how names 'a 2-week $1,000 Google probe'. LinkedIn reaches 'engineering leads and CTOs; developers less so' (04-market channels), while 06-D1 targets backend developers.",
+     "label": "inferred",
+     "evidence": [],
+     "upstream": ["04-F101", "04-F102", "04-F103", "06-D1", "06-D2"],
+     "section": "Contradictions: budget"},
+    {"id": "06a-F2",
+     "text": "channel_why: 'Reddit is where backend developers discuss database choice and gives the cheapest clicks in the research', based_on 06-F1 and 04-F3. 04-F3 is 'Recurring buyer pains: free-tier pausing, egress caps, connection limits on serverless, RLS defaults, bill surprises' and says nothing about where developers talk. 04-market summary: 'quotes come from reviews and blogs, not Reddit (none surfaced)'; its gaps list Reddit threads as: public data only. The Reddit row in raw/04-market-channels.json does say 'Cheapest developer clicks in the sources' (CPC $0.44-$3.11), so the click half holds, but its cost per lead $150-$800 is the highest of the developer channels (04-F102). 06-F1 says fit 4-5 channels are cheapest per lead at $50-$150, which covers native and newsletters, not Reddit. The plan makes Reddit the main channel because it alone clears the 15-MQL floor in the balance, which follows from its low CPC input, not from a cost-per-lead finding.",
+     "label": "observed",
+     "evidence": [],
+     "upstream": ["04-F3", "04-F102", "06-F1", "06-D2"],
+     "section": "Contradictions: reasoning (channel_why)"},
+    {"id": "06a-F3",
+     "text": "message_why: 'One backend-developer review names serverless connection caps; the brand's own line is full Postgres with no compromises', based_on 04-F3 and P3. The quote 'serverless runtimes can hit that cap quickly' sits in 04-market buyer_language with source S4 'Supabase reviews (G2, Trustpilot, DEV)', alongside '$25 per project per month can be steep' and free-tier pausing. It is a pain buyers report about Supabase. The message opens on it and then says 'no compromises', so it raises an objection Supabase itself carries. P3 ('a full Postgres database with no compromises') is supported.",
+     "label": "observed",
+     "evidence": [],
+     "upstream": ["04-F3", "P3"],
+     "section": "Contradictions: reasoning (message_why)"},
+    {"id": "06a-F4",
+     "text": "The hook 'Full Postgres, no compromises. Start free.' uses P3 and P5 and no customer proof. 05-brand P14 ('moved 3.3 million users off Firebase with two engineers', status current) and the cost proofs P10-P13 go unused. 04-F1: search intent clusters on 'Supabase alternatives' and 'X vs Y' (Neon, PlanetScale, Firebase); 01-F3: Appwrite pitches itself as an alternative to Firebase or Supabase. hook_why's line (own claim plus free start for a self-serve buyer) is supported by P3, P5 and 06-F2; this is a proof the hook does not use, not a reasoning error. Bolder-1 leads with P14. No CTR lift for the hook is sourced, so the balance models only the channel change.",
+     "label": "inferred",
+     "evidence": [],
+     "upstream": ["04-F1", "01-F3", "P14", "P10", "P11", "P12", "P13"],
+     "section": "Options: bolder-1 hook"}
+  ],
+  "options_detail": {
+    "bolder-1": {
+      "split": {"native": 12000, "reddit": 9000, "newsletters": 3000, "google": 1000, "linkedin": 0},
+      "why": "Moves Google's $6,000 and LinkedIn's $3,000 to native (lowest derived cost per MQL, 04-F103) and Reddit (cheapest clicks, fit 4); newsletters stay at their only priced capacity (DevOps'ish $3,000 per 30 days, 04-F104); Google keeps the $1,000 probe the plan names for the unknown CTR.",
+      "cost_per_result": "Native developer platforms $625-$5,000 per MQL, derived ($50-$150 per qualified lead / 3-8% sign-up-to-paid proxy), vendor source daily.dev 2026-10-29 (04-F103, 04-F102).",
+      "risk": "Native figures come from a vendor that sells the ads; EthicalAds CTR about 0.12%; US share of the 35M monthly impressions is not stated; EthicalAds $1,000 minimum buy is met.",
+      "balance_input": "raw/06a-challenge-balance-1.json"
+    }
+  },
+  "not_challenged": [
+    "Offer (free plan, Start for free): no finding in this run points to an offer buyers compare instead; the comparison-page funnel was balanced by the strategist (36% vs 71%).",
+    "CTA 'Start for free' matches 05-brand ctas.",
+    "Timing 56 days before PGConf.dev (04-F5): supported."
+  ],
+  "decisions": ["06a-D1"]
+}

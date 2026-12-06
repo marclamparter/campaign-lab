@@ -52,7 +52,7 @@ def probe(extra, widths=(400,), run=None):
 class Labels(unittest.TestCase):
     def test_V50_one_function_builds_every_label(self):
         runs = lab_map.read_runs(PROJECT)
-        self.assertEqual(len(runs), 4)
+        self.assertEqual(len(runs), 5)
         for r in runs:
             self.assertRegex(r["short_name"], LABEL, r)
         self.assertIn("Example · Perplexity Search API (lead gen, quick)", [r["short_name"] for r in runs])

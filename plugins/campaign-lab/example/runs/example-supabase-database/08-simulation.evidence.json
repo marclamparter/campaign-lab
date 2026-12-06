@@ -1,0 +1,84 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "08-simulation",
+ "run": "runs/example-supabase-database",
+ "written": "2026-12-06T22:03:11+01:00",
+ "findings": [
+  {
+   "id": "08s-F1",
+   "text": "Four channels, 56 days (paid part, 56 days): $375 per MQL at P50 ($123–$998, P10–P90); about 58 MQLs at P50.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "cost_per_mql",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Options compared"
+  },
+  {
+   "id": "08s-F2",
+   "text": "77% chance to stay under $650; the 70% level is $563.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "prob_under_ceiling",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Ceiling check"
+  },
+  {
+   "id": "08s-F3",
+   "text": "paid.native.cpm moves the P50 by 1044 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  },
+  {
+   "id": "08s-F4",
+   "text": "paid.reddit.cpc moves the P50 by 1129 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  },
+  {
+   "id": "08s-F5",
+   "text": "paid.native.ctr moves the P50 by -780 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  }
+ ],
+ "decisions": []
+}

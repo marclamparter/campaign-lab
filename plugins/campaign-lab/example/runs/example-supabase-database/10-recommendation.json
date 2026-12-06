@@ -1,0 +1,256 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "10-recommendation",
+ "agent": "campaign-lab",
+ "run": "runs/example-supabase-database",
+ "company": "supabase",
+ "product": "database",
+ "mode": "mixed",
+ "status": "complete",
+ "headline": "Run option A: $25,000 over 56 days on developer channels; 77% chance under $650 per MQL, about 58 MQLs at P50.",
+ "evidence": "runs/example-supabase-database/10-recommendation.evidence.json",
+ "inputs": [
+  "06-strategy",
+  "07-copy",
+  "08-media-plan",
+  "08-simulation",
+  "09-monitor"
+ ],
+ "summary": [
+  "Option A (bolder-1): native $12,000, Reddit $9,000, developer newsletters $3,000 and Google non-brand $1,000 as probes, from 2027-02-25 for 56 days ($446 a day).",
+  "Audience: US backend developers at software, SaaS and AI startups choosing a hosted Postgres; offer Start for free (existing free plan, ungated); hook: the Firebase migration case.",
+  "Paid result: about 58 MQLs at P50 (P10-P90 18-183), $375 per MQL (P10-P90 $123-$998), 77% chance under $650.",
+  "Organic over 12 months adds about 0 MQLs at P50 (no keyword volumes); combined cost per MQL $757 at P50 on the total-cost basis, 43% under $650.",
+  "Scale if the test passes: step up to $69,400 over 3 months or hold $40,200, released only under $650 per MQL with 15+ MQLs per channel."
+ ],
+ "key_findings": [
+  {
+   "id": "10-F1",
+   "text": "Option A: 77% chance under $650 per MQL, about 58 MQLs at P50 (18-183), $375 per MQL at P50.",
+   "based_on": [
+    "08-simulation"
+   ]
+  },
+  {
+   "id": "10-F2",
+   "text": "Organic over 12 months adds about 0 MQLs at P50: no keyword volumes; combined total-cost basis $757 per MQL at P50.",
+   "based_on": [
+    "08-simulation",
+    "04-F2"
+   ]
+  },
+  {
+   "id": "10-F3",
+   "text": "Native CPM and Reddit CPC drive the result most; native CTR is only a vendor snippet.",
+   "based_on": [
+    "08-media-plan",
+    "08-simulation"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "10-D1",
+   "text": "Run option A, $25,000 over 56 days from 2027-02-25.",
+   "why": "Picked at checkpoint 3; passes 70% under $650 and keeps two probe channels to learn from."
+  },
+  {
+   "id": "10-D2",
+   "text": "Keep newsletters and Google as probes; drop a probe with 0 sign-ups at day 28.",
+   "why": "Both under the 15-MQL floor; their inputs are unknown."
+  }
+ ],
+ "gaps": [],
+ "data": {
+  "goal": "growth",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "option": "bolder-1",
+  "channel": "Native (EthicalAds, daily.dev), Reddit Ads, developer newsletters, Google non-brand",
+  "budget": {
+   "total": 25000,
+   "daily": 446,
+   "days": 56,
+   "currency": "USD"
+  },
+  "expected": {
+   "mqls": {
+    "p10": 18.0,
+    "p50": 58.0,
+    "p90": 183
+   },
+   "cost_per_mql": {
+    "p10": 123,
+    "p50": 375,
+    "p90": 998
+   }
+  },
+  "passes_ceiling": true,
+  "deal_breakeven": {
+   "status": "missing",
+   "missing_inputs": [
+    "deal_value",
+    "gross_margin"
+   ],
+   "formula": {
+    "gross_profit_per_deal": "deal value x gross margin",
+    "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+    "deal_value_for_one_deal": "campaign cost / gross margin"
+   },
+   "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+   "cost_basis": "total_cost",
+   "campaign_cost": {
+    "p50": 42505,
+    "p90": 60215
+   },
+   "deal_value": "not found",
+   "gross_margin": "not found",
+   "gross_profit_per_deal": "not found",
+   "deals_exact": "not found",
+   "deals_to_break_even": "not found",
+   "deal_value_for_one_deal": "not found"
+  },
+  "top_sensitivities": [
+   "paid.native.cpm (P50 cost_per_mql moves $263 to $1,306 across its low-high decile)",
+   "paid.reddit.cpc (P50 cost_per_mql moves $322 to $1,451 across its low-high decile)",
+   "paid.native.ctr (P50 cost_per_mql moves $1,248 to $468 across its low-high decile)"
+  ],
+  "stop_rules": [
+   "Pause native if cost_per_mql > $1,300 from day 21 for 5 days",
+   "Pause reddit if cost_per_mql > $1,300 from day 21 for 5 days",
+   "Pause newsletters if cost_per_mql > $1,300 from day 28 for 5 days",
+   "Pause google if cost_per_mql > $1,300 from day 30 for 5 days"
+  ],
+  "trigger_points": [
+   "Day 25 (P50): native-cpl triggers in 38% of runs: pause (bolder-1/paid/native).",
+   "Day 25 (P50): reddit-cpl triggers in 16% of runs: pause (bolder-1/paid/reddit).",
+   "Day 32 (P50): news-spend triggers in 51% of runs: pause (bolder-1/paid/newsletters).",
+   "Day 34 (P50): google-cpl triggers in 72% of runs: pause (bolder-1/paid/google)."
+  ],
+  "to_confirm": [
+   "01-competitors: default: segments inferred, inputs table empty, to confirm",
+   "01-competitors: Bash guard blocked cl-time; time budget not checked",
+   "02-content: default: score uses owned blog only; shared and earned not scored, to confirm",
+   "02-content: Bash guard blocked cl-time; time budget not checked",
+   "03-ads: LinkedIn Ad Library returned 404, Meta Ad Library returned 403, and Google Ads Transparency showed no counts; no competitor ad was read.",
+   "03-ads: cl-time was blocked by the tool guard; time budget not checked.",
+   "04-market: From public Google search data. Connect Google Ads Keyword Planner API for more depth. Keyword list not written to raw/04-keywords.csv (shell unavailable).",
+   "04-market: not found: Reddit threads, Google Trends index, ranking position, competitor organic presence, CTR for positions 2-10 (see benchmarks/channels.md).",
+   "05-brand: Competitor line pending: 01-competitors.json not found.",
+   "05-brand: From public LinkedIn/X/Reddit/YouTube data. Connect the matching tool for more depth.",
+   "06-strategy: Ideas bank is empty: no earlier ideas to reuse or set aside.",
+   "06-strategy: Playbook not read in full within the 9-minute budget; learnings.md read in full.",
+   "06a-challenge: 02-content and 03-ads not read in detail within the turn budget; the strategy reports competitor ads unreadable (03-F1 to 03-F3).",
+   "06a-challenge: Ideas bank is empty.",
+   "07-copy: Playbook, learnings, 04-market and output-format not read: Bash is blocked for this agent and only a few files were read; code checks (cl-check-step, cl-time) n",
+   "07-copy: Ideas bank empty; no banked hook considered.",
+   "07-verify: Checkpoint 3 update: F3, F4, F5, F7 and F8 dropped because the user accepted untagged free wording; their IDs are not reused.",
+   "07-verify: Fetches: 3 of 8 in the first pass; no web lookups in this update. cl-check-step not run by verifier.",
+   "08-media-plan: Native CTR is a vendor claim (daily.dev), only a search snippet seen; confirm with the daily.dev rate card.",
+   "08-media-plan: Reddit CPC from agency blogs seen as snippets; no official figure."
+  ],
+  "drafted_by": "scripts/sim_files.py --recommendation (X3): numbers from the step files",
+  "audience": "US backend developers at software, SaaS and AI startups (2-200 staff, default) choosing a hosted Postgres",
+  "offer": "Start for free: existing free plan (500 MB Postgres), ungated",
+  "target_cost_per_mql": {
+   "low": 563,
+   "high": 650,
+   "status": "assumption"
+  },
+  "target_kept": null,
+  "cheaper_options": [
+   {
+    "option": "native-reddit",
+    "why": "P50 $352 vs $375 at the same 77% chance; option A keeps $4,000 on newsletters and Google as probes to learn whether they work, and the user picked A at checkpoint 3."
+   }
+  ],
+  "scale_budget": {
+   "step_up": 69400,
+   "hold": 40200,
+   "months": 3,
+   "gates": [
+    "under $650 per MQL at P50 over the last 28 days",
+    "15+ MQLs per channel",
+    "sign-up quality accepted"
+   ]
+  },
+  "checkpoints": {
+   "1": {
+    "decision": "Approve",
+    "showings": 1
+   },
+   "2": {
+    "decision": "bolder-1: Developer native first, migration hook",
+    "showings": 1
+   },
+   "3": {
+    "decision": "Approve with changes: option A (bolder-1)",
+    "showings": 1
+   }
+  },
+  "rating": null,
+  "story": {
+   "research": {
+    "findings": [
+     {
+      "text": "Buyers search 'Supabase alternatives' and 'X vs Y' comparisons with Neon, PlanetScale and Firebase.",
+      "based_on": [
+       "04-F1"
+      ]
+     },
+     {
+      "text": "No database-specific cost per MQL exists; niche developer tools run $150-500.",
+      "based_on": [
+       "04-F4"
+      ]
+     },
+     {
+      "text": "Database is the flagship: free plan 500 MB, Pro from $25/month.",
+      "based_on": [
+       "05-F2"
+      ]
+     }
+    ],
+    "partial": "All five research steps were partial: competitor ad libraries blocked or empty, no public keyword-volume source, shared channels and four rivals not scored."
+   },
+   "copy": {
+    "recommend": {
+     "for_option": "bolder-1",
+     "piece": "variant A",
+     "languages": {
+      "main": "en-US",
+      "second": null
+     },
+     "main": {
+      "headline": "Moved 3.3 million users off Firebase with two engineers {P14}",
+      "body": "The Free plan includes a 500 MB database {P5}. Pro - from $25/month {P6}.",
+      "cta": "Start for free {P5}"
+     },
+     "second": null
+    },
+    "based_on": [
+     "07-copy",
+     "10-D1"
+    ]
+   }
+  }
+ },
+ "written": "2026-12-06T22:04:20+01:00",
+ "key_numbers": {
+  "cost_per_mql": {
+   "p10": 123,
+   "p50": 375,
+   "p90": 998,
+   "type": "simulated",
+   "source": "08-simulation.json"
+  },
+  "mqls": {
+   "p10": 18.0,
+   "p50": 58.0,
+   "p90": 183,
+   "type": "simulated",
+   "source": "08-simulation.json"
+  }
+ }
+}

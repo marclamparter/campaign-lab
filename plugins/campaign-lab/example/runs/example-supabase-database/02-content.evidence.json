@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "02-content",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T12:30:00+00:00",
+  "findings": [
+    {"id": "02-F1", "text": "Neon blog: 8 posts 2026-11-25 to 2026-12-04.", "label": "observed", "evidence": [{"source": "S3", "quote": "Every app needs an MCP server, and you can build it with Neon", "quote_by": "vendor"}, {"source": "S3", "quote": "We're lowering egress prices", "quote_by": "vendor"}], "upstream": [], "section": "Owned"},
+    {"id": "02-F2", "text": "PlanetScale blog: 8 posts 2026-11-03 to 2026-12-02, Neki and Postgres engineering.", "label": "observed", "evidence": [{"source": "S4", "quote": "Why you shouldn't do application-level sharding", "quote_by": "vendor"}, {"source": "S4", "quote": "PlanetScale ranks #24 in Deloitte's Technology Fast 500", "quote_by": "vendor"}], "upstream": [], "section": "Owned"},
+    {"id": "02-F3", "text": "Appwrite blog: 8 posts 2026-12-02 to 2026-12-05, launch-week spike.", "label": "observed", "evidence": [{"source": "S5", "quote": "Announcing joins and aggregations in TablesDB", "quote_by": "vendor"}, {"source": "S5", "quote": "Introducing Appwrite Zero", "quote_by": "vendor"}], "upstream": [], "section": "Owned"},
+    {"id": "02-F4", "text": "GitHub stars and last push per repo, pulled 2026-12-06; no star history without GITHUB_TOKEN.", "label": "observed", "evidence": [{"source": "S1", "quote": "stars 23472, last_push 2026-08-31", "quote_by": "none"}, {"source": "S2", "quote": "stars 58921, last_push 2026-12-06", "quote_by": "none"}], "upstream": [], "section": "Community"},
+    {"id": "02-F5", "text": "Trade coverage of Lakebase and PlanetScale Postgres; search results, article bodies not read.", "label": "observed", "evidence": [{"source": "S7", "quote": "Databricks launches PostgreSQL Lakebase to aid AI developers", "quote_by": "editorial", "snippet_unverified": true}, {"source": "S6", "quote": "planetscale metal postgres", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Earned"},
+    {"id": "02-F6", "text": "Gap reading: rivals' posts are engineering, agent and product-launch led; no all-in-one open source Postgres backend or beginner how-to seen in titles.", "label": "inferred", "evidence": [], "upstream": ["01-F1", "01-F3"], "section": "Content gaps"}
+  ],
+  "decisions": ["02-D1"]
+}

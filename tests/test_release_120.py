@@ -261,20 +261,20 @@ class ShortSetup(unittest.TestCase):
     def test_V154_2_one_time_figure_from_effort_levels(self):
         import lab_map
         runs, mins = lab_map.read_effort(read_p("reference", "effort-levels.md"))
-        self.assertEqual((mins["quick"], mins["full"]), (20, 70))
-        want = "Quick run (~%d min) or Full run (~%d min)?" % (mins["quick"], mins["full"])
+        self.assertEqual((mins["quick"], mins["full"]), (30, 60))  # V158: the purpose's limits
+        want = "Quick run (under %d min) or Full run (under %d min)?" % (mins["quick"], mins["full"])
         self.assertEqual(self.q("run size")["title"], want)
         readme = read_p("..", "..", "README.md")
-        self.assertIn("| **Quick** | about %d minutes |" % mins["quick"], readme)
-        self.assertIn("| **Full** | about %d minutes |" % mins["full"], readme)
+        self.assertIn("| **Quick** | under %d minutes |" % mins["quick"], readme)
+        self.assertIn("| **Full** | under %d minutes |" % mins["full"], readme)
         rules = read_p("reference", "rules.md")
-        self.assertIn("quick ~%d min" % mins["quick"], rules)
-        self.assertIn("full ~%d min" % mins["full"], rules)
+        self.assertIn("quick under %d min" % mins["quick"], rules)
+        self.assertIn("full under %d min" % mins["full"], rules)
         lab = lab_map.load(PLUGIN)
-        self.assertIn("full run about %d min" % mins["full"], lab_map.dataset(lab)[0]["dashboard"].get("time_value", "")
+        self.assertIn("full run under %d min" % mins["full"], lab_map.dataset(lab)[0]["dashboard"].get("time_value", "")
                       or json.dumps(lab_map.dataset(lab)[0]))
         for f in (("skills", "run", "SKILL.md"), ("reference", "rules.md"), ("reference", "questions.json"), ("..", "..", "README.md")):
-            self.assertNotRegex(read_p(*f), r"(?i)(full|first) run[^.|]{0,40}\b(32|40)\b ?min", f)
+            self.assertNotRegex(read_p(*f), r"(?i)(full|first|quick) run[^.|]{0,40}(~|about )\d+ ?min", f)
 
     def test_V154_3_connections_buttons_and_examples(self):
         c = self.q("connections")
@@ -334,6 +334,14 @@ class ToolListsMatchTheGuard(unittest.TestCase):
         self.assertIn("A blocked tool is never retried (V155)", read_p("reference", "output-format.md"))
 
 
+class ShownAsPrinted(unittest.TestCase):
+    def test_V156_code_built_lines_are_never_reworded(self):
+        self.assertIn("paste its lines exactly as printed (V156", read_p("skills", "run", "SKILL.md"))
+        msg = check_step.paid_result_problems.__code__.co_consts
+        self.assertTrue(any("never reworded" in str(c) for c in msg))
+        self.assertIn("V156", read_p("reference", "rules.md"))
+
+
 class WrapUpAndMustRead(Run):
     def setUp(self):
         super().setUp()
@@ -355,7 +363,15 @@ class WrapUpAndMustRead(Run):
         ctx = out["hookSpecificOutput"]["additionalContext"]
         self.assertIn("learnings.md", ctx)
         self.assertIn("playbook.md", ctx)
-        self.assertEqual(self.hook({"hook_event_name": "SubagentStart", "agent_type": "campaign-lab:copywriter"}), "")
+        self.assertEqual(self.hook({"hook_event_name": "SubagentStart", "agent_type": "campaign-lab:verifier"}), "")
+
+    def test_V157_copywriter_gets_playbook_learnings_and_market(self):
+        open(os.path.join(self.root, "learnings.md"), "w").close()
+        self.write("04-market.json", {})
+        out = json.loads(self.hook({"hook_event_name": "SubagentStart", "agent_type": "campaign-lab:copywriter"}))
+        ctx = out["hookSpecificOutput"]["additionalContext"]
+        for f in ("learnings.md", "playbook.md", "04-market.json"):
+            self.assertIn(f, ctx)
 
 
 class Timing(Run):
@@ -397,3 +413,40 @@ class SpeedGuard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PageFixes(unittest.TestCase):
+    """V159-V161: the run's currency on the page, formats next to their channels, the brand file's proof points,
+    the focus in the Objective box."""
+
+    @classmethod
+    def setUpClass(cls):
+        import _lab
+        _lab.build()
+        import lab_map
+        d = os.path.join(_lab.PROJECT, "dashboard", "data")
+        fronts = {r["cl_run"]: r for r in json.load(open(os.path.join(d, "front.json"), encoding="utf-8"))}
+        rail = json.load(open(os.path.join(d, "rail.json"), encoding="utf-8"))
+        cls.by = {}
+        for x in lab_map.read_runs(_lab.PROJECT):
+            name = x["folder"].split("example-", 1)[-1]
+            cls.by[name] = (fronts[x["n"]], {r.get("lab"): r for r in rail if r["cl_run"] == x["n"]})
+
+    def test_V159_one_money_formatter_with_the_runs_currency(self):
+        for f in ("v4.js", "v7.js"):
+            code = re.sub(r"//[^\n]*|/\*.*?\*/", "", read_p("dashboard", "v7-publish", f), flags=re.S)
+            self.assertNotIn("€", code, f)  # every amount goes through window.clMoney
+        self.assertIn("window.clMoney = function (v, cur, short)", read_p("dashboard", "v7-publish", "app.js"))
+        self.assertEqual(self.by["harvey-command-center"][0]["currency"], "USD")
+        self.assertEqual(self.by["supabase-database"][0]["currency"], "USD")
+
+    def test_V160_each_format_next_to_its_channel(self):
+        self.assertEqual(self.by["supabase-database"][0]["formats"],
+                         ["Native ads (EthicalAds, daily.dev)", "Promoted posts (Reddit)",
+                          "Newsletter sponsorships (Developer newsletters)", "Search ads (Google)"])
+        self.assertEqual(self.by["harvey-command-center"][0]["formats"],
+                         ["Lead Gen Form ads (LinkedIn)", "Search ads (Google)", "Newsletter placement (Newsletter)"])
+        self.assertEqual(self.by["supabase-database"][0]["campaign_focus"], "Focus: research decides")
+
+    def test_V161_brand_proof_points_from_the_brand_file(self):
+        self.assertTrue(self.by["harvey-command-center"][1]["05-brand"]["found"].startswith("12 proof points"))

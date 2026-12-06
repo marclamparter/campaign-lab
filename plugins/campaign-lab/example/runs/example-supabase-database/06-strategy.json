@@ -1,0 +1,94 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "06-strategy",
+  "agent": "strategist",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T14:15:00+00:00",
+  "status": "partial",
+  "headline": "$25,000 over 56 days, native-led developer mix to Start for free: 60 MQLs at P50, 71% chance under $650 per MQL.",
+  "evidence": "runs/example-supabase-database/06-strategy.evidence.json",
+  "inputs": ["01-competitors", "02-content", "03-ads", "04-market", "05-brand"],
+  "summary": [
+    "Growth: US backend developers choosing hosted Postgres, against the Serverless Postgres segment (Neon, PlanetScale, Prisma Postgres).",
+    "Checkpoint 2 adopted the challenger's bolder-1: paid $25,000 from 2027-02-25 for 56 days, EthicalAds/daily.dev 48%, Reddit 36%, developer newsletters 12%, Google non-brand 4% (probe); LinkedIn dropped. Organic: two comparison pages a month for 12 months.",
+    "Hook leads with the Firebase migration proof (P14). Funnel unchanged: ad straight to Start for free, ungated. Balanced at 5,000 runs: 71% chance under $650 per MQL (target set by code), 60 MQLs at P50, P50 $417.",
+    "Native and Reddit clear the 15-MQL floor; newsletters and Google are probes. Lead-to-MQL is a 3-8% free-to-paid proxy, likely below the real activation rate."
+  ],
+  "key_findings": [
+    {"id": "06-F1", "text": "Developer channels scored fit 4-5 are the cheapest per lead found ($50-150 native and newsletters vs $80-200 LinkedIn, $100-300 Google per trial).", "label": "proxy"},
+    {"id": "06-F2", "text": "Backend developers have a voice in the research: connection limits on serverless, RLS, $25 per project pricing.", "label": "observed"},
+    {"id": "06-F3", "text": "Serverless Postgres rivals sell branching and scale; checked pages did not stress an all-in-one open source backend (one inference).", "label": "inferred"},
+    {"id": "06-F5", "text": "Competitor paid activity is unknown (ad libraries blocked), so no open paid lane is assumed.", "label": "inferred"},
+    {"id": "06-F6", "text": "Adopted balance (bolder-1): 71% under $650, 60 MQLs P50, cost per MQL P50 $417; the first plan gave 71% under $810 with 44 MQLs.", "label": "simulated"}
+  ],
+  "key_numbers": {
+    "chance": {"value": 0.7104, "unit": "share of runs", "source": "raw/06a-challenge-balance-1-out.json", "type": "simulated"},
+    "target": {"value": 650, "unit": "USD per MQL", "source": "raw/06a-challenge-balance-1-out.json", "type": "simulated"}
+  },
+  "decisions": [
+    {"id": "06-D1", "decision": "Speak to the US backend developer at startups and SaaS teams.", "why": "The role has quotes in 04-market buyer_language; the brand's audience is developers and small teams.", "based_on": ["04-F3", "06-F2"], "alternatives": ["engineering lead / CTO on LinkedIn"]},
+    {"id": "06-D2", "decision": "Checkpoint 2: native 48%, Reddit 36%, newsletters 12%, Google 4% probe, no LinkedIn (bolder-1).", "why": "The first split put 40% on the two dearest channels per MQL; the user picked the challenger's native-led mix, which reaches 71% at a lower target.", "based_on": ["06-F1", "06a-F1", "06-F6"], "alternatives": ["first plan: Reddit-led five-channel mix"]},
+    {"id": "06-D3", "decision": "Funnel: straight to Start for free (exists), not a comparison page first.", "why": "Self-serve reaches 71% at $810; the open comparison page 36% with 23 MQLs.", "based_on": ["06-F6"], "alternatives": ["open comparison page, then sign-up"]},
+    {"id": "06-D4", "decision": "Target cost per MQL $810, set by the balance.", "why": "Setup left the target to research; vendor ranges conflict ($150-500 vs derived $625-10,000).", "based_on": ["04-F4", "06-F6"], "alternatives": []},
+    {"id": "06-D5", "decision": "Organic: two comparison pages a month (vs Neon, alternatives) for 12 months.", "why": "Intent clusters on alternatives and vs searches; judged on leading indicators, not the ceiling.", "based_on": ["04-F1", "06-F4"], "alternatives": ["Reddit and HN posting (who can post unknown)"]}
+  ],
+  "data": {
+    "product": "database",
+    "positioning_used": {"positioning": "Supabase Database gives you a full Postgres database with no compromises.", "usp": "Full, open source Postgres with a free start and a platform around it (inferred)", "proof_strength": "mixed", "source": "companies/supabase/brand.md#database"},
+    "goal": "growth",
+    "audience": {"industry": "Software, SaaS and AI startups", "company_size": "2-200 staff (default)", "countries": ["US"], "role": "backend developer"},
+    "message": "Developers weighing alternatives can move to a full Postgres database with no compromises: one customer moved 3.3 million users off Firebase with two engineers. 40+ extensions, free to start, Pro from $25/month.",
+    "proof_points": ["P14", "P3", "P4", "P5", "P6"],
+    "channel": "Developer native ads on EthicalAds/daily.dev (main) and Reddit Ads, plus probes on developer newsletters and Google non-brand search",
+    "format": "Native text ads, promoted posts written like a post, newsletter sponsorships, search ads",
+    "channels": ["EthicalAds", "daily.dev", "Reddit", "Developer newsletters", "Google"],
+    "formats": ["Native ads", "Promoted posts", "Newsletter sponsorships", "Search ads"],
+    "channel_mix": {"pick": "Native 48% + Reddit 36% + newsletters 12% + Google 4%", "why": "Checkpoint 2 picked bolder-1: budget moves to the developer channels with the lowest cost per lead; native and Reddit clear the 15-MQL floor, newsletters and Google stay probes.", "weighed": [{"mix": "Plan: Reddit + native + Google 28% + newsletters + LinkedIn 12%", "why_not": "40% on the two dearest channels per MQL (06a-F1, 04-F103)."}, {"mix": "Sponsored articles", "why_not": "04-market lists none priced."}]},
+    "hook": "Moved 3.3 million users off Firebase with two engineers. Full Postgres, start free.",
+    "cta": "Start for free",
+    "offer": "Free plan: 500 MB Postgres database (exists)",
+    "timing": {"start": "2027-02-25", "days": 56, "why": "Google needs about 30 days to learn; ends 2027-04-21, before PGConf.dev (May 11); no holidays in window."},
+    "gap": "Serverless Postgres rivals sell branching and scale; full open source Postgres in one platform is not their lead message (inferred).",
+    "competitor_segment": {"segment": "Serverless Postgres", "competitors": ["Neon", "PlanetScale", "Prisma Postgres"], "based_on": ["01-F1", "01-F2", "02-F6"]},
+    "success": [{"metric": "cost per MQL", "target": {"low": 417, "high": 650}}, {"metric": "MQLs (P50)", "target": {"low": 60, "high": 60}}],
+    "ab_test": {"variable": "hook", "metric": "ctr"},
+    "target_cost_per_mql": {"low": 417, "high": 650, "currency": "USD", "source": "raw/06a-challenge-balance-1-out.json", "status": "assumption"},
+    "budget_flag": {"small": true, "why": "Newsletters and Google stay under 15 MQLs at $25,000; research gives 3-40 MQLs at this budget.", "based_on": ["04-F4", "06-F6"]},
+    "alternative": "The original plan: Reddit-led five-channel mix with Google 28% and LinkedIn 12% (71% under $810, 44 MQLs).",
+    "message_why": {"text": "Search intent clusters on alternatives and X vs Y comparisons; the brand's own proof is a customer migration off Firebase and full Postgres with no compromises.", "based_on": ["04-F1", "P14", "P3"]},
+    "hook_why": {"text": "Leads with a migration proof point that matches the alternatives intent, then the product claim and a free start for a self-serve developer buyer.", "based_on": ["P14", "04-F1", "P5"]},
+    "offer_gating": {"gated": false, "why": "The free plan sign-up is the lead; no form beyond sign-up.", "other": "A comparison page first halves MQLs at the same target (36% vs 71%).", "based_on": ["06-D3", "06-F6"]},
+    "channel_why": {"text": "Native developer networks and newsletters reach developers at $50-150 per lead, the lowest in the research; Reddit has the cheapest clicks but the dearest cost per lead ($150-800), so it is the second part, not the lead.", "based_on": ["06-F1", "06a-F2"], "vs_cheaper": "Google ($100-300 per trial) costs more than native and newsletters ($50-150 per lead) and Reddit clicks ($0.44-3.11); it stays a $1,000 probe only because it catches alternatives and vs searches (04-F1)."},
+    "channels_rejected": [{"channel": "Other scored channels", "why_not": "04-market scored X 2, Meta 1, review sites 2; YouTube, podcasts and events scored 3 but have no price, so not balanced.", "based_on": ["04-F101", "04-F106"]}],
+    "balance": {"source": "raw/06a-challenge-balance-1-out.json", "metric": "cost_per_mql", "target": 650, "target_set": 650,
+                "chance": 0.7104, "target_at_70": 641, "volume": 60, "reaches": true,
+                "changes": [{"lever": "target", "part": null, "from": 2000, "to": 650, "why": "Checkpoint 2 adopted bolder-1; Setup left the target to research, so the pick's 70% level rounded up", "source": "raw/06a-challenge-balance-1-out.json"}],
+                "blocked": null, "choices": [{"id": "approve", "recommended": true}]},
+    "funnels": [
+      {"id": "self-serve", "shape": "self-serve trial", "offer": "Start for free (free plan)", "status": "exists", "chance": 0.71, "volume": 44, "cost_per_result_p50": 568, "source": "raw/06-strategy-balance.json"},
+      {"id": "open-compare", "shape": "open page then request", "offer": "Supabase vs Neon/PlanetScale page, then Start for free", "status": "to create", "chance": 0.36, "volume": 23, "cost_per_result_p50": 1087, "source": "raw/06-strategy-balance.json"}],
+    "copy_pieces": ["ad-a", "ad-b", "landing", "offer", "seo-supabase-vs-neon", "seo-supabase-alternatives"],
+    "organic": {"months": 12, "hours_per_week": {"low": 2, "high": 6}, "accounts": [], "seo": {"articles_per_month": 2},
+                "support": "Paid Reddit and Google probes show which comparison angles convert before pages are written (inferred, 04-F1)."}
+  },
+  "gaps": [
+    "Ideas bank is empty: no earlier ideas to reuse or set aside.",
+    "Playbook not read in full within the 9-minute budget; learnings.md read in full.",
+    "Gated demo funnel not tested: Supabase has no demo offer (brand CTA patterns).",
+    "default: lead-to-MQL 3-8% (free-to-paid proxy) for activation within 14 days, likely low; to confirm from product analytics.",
+    "No capacity for native, Reddit, Google or LinkedIn: held at their shares.",
+    "Google CTR, SEO volumes, hourly rate, tools and page hours are unknown ranges; Google runs as a probe.",
+    "Competitor ads unreadable (03-F1 to 03-F3): paid share of voice unknown next to the chosen channels.",
+    "Budget looks small: newsletters and Google under the 15-MQL floor; kept as probes.",
+    "data.funnels rows are from the first balance (at $810, first split); the adopted bolder-1 balance has no funnel rows, so the comparison-page funnel is not re-balanced at $650.",
+    "The hook change has no sourced CTR lift; the adopted balance reflects the channel change only (06a-challenge gaps).",
+    "Organic is judged on leading indicators; AI answers may cut clicks 34.5-58% (04-market S8).",
+    "default: company size 2-200 staff and work-email filter; who can post is unknown, so no social accounts; to confirm."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Balance output", "url": null, "internal": true, "published": "2026-12-06", "accessed": "2026-12-06"}
+  ]
+}

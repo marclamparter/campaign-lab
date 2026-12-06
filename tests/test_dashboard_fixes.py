@@ -66,7 +66,7 @@ class Built(unittest.TestCase):
     def test_D3_labels_and_card_follow_the_chosen_option(self):
         f = self.ds("kuka", "front")
         self.assertEqual(f["channels"], ["LinkedIn", "Google"])
-        self.assertEqual(f["formats"], ["Single image ads", "Search ads"])
+        self.assertEqual(f["formats"], ["Single image ads (LinkedIn)", "Search ads (Google)"])  # V160: each next to its channel
         chosen = [o for o in self.ds("kuka", "v3_options") if o["chosen"]][0]
         self.assertNotIn("Sponsored", chosen["short"])
         self.assertEqual(self.ds("claude", "front")["channels"], ["Google", "LinkedIn", "SEO"])  # V53: every channel the option runs
@@ -201,14 +201,13 @@ class PageCode(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_D5_money_under_20_keeps_one_decimal(self):
-        for f, fn in (("v7.js", "eur"), ("v4.js", "money")):
-            src = read(PAGE, f)
-            m = re.search(r"(?:var %s = function \(v\) \{.*?\};|function %s\(v\) \{.*?\n)" % (fn, fn), src)
-            self.assertTrue(m, f)
-            code = m.group(0).replace("var %s =" % fn, "var %s =" % fn)
-            out = subprocess.run(["node", "-e", code + "\nconsole.log([%s(11.76), %s(12), %s(341), %s(22500)].join('|'))" % ((fn,) * 4)],
-                                 capture_output=True, text=True).stdout.strip()
-            self.assertEqual(out, "€11.8|€12|€341|€22,500", f)
+        # V159: the one formatter (app.js window.clMoney), in the run's currency; € when a run has none
+        src = read(PAGE, "app.js")
+        sign = re.search(r"var SIGN = \{[^}]*\};", src).group(0)
+        fns = re.search(r"window\.clSign = .*?\n  window\.clMoney = function \(v, cur, short\) \{.*?\n  \};", src, re.S).group(0)
+        js = "var window = {};\n" + sign + "\n" + fns + "\nvar m = window.clMoney;\nconsole.log([m(11.76), m(12), m(341), m(22500), m(341, 'USD'), m(25000, 'USD', true)].join('|'))"
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True).stdout.strip()
+        self.assertEqual(out, "€11.8|€12|€341|€22,500|$341|$25k")
 
     def test_D6_plugin_footer(self):
         js = read(PAGE, "v7.js")

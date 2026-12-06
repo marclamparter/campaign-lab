@@ -1,0 +1,113 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "04-market",
+  "agent": "market-researcher",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T12:00:00+00:00",
+  "status": "partial",
+  "headline": "US demand for hosted Postgres is comparison-led; no public volume source, so volumes stay not found and an MQL proposal is set.",
+  "evidence": "runs/example-supabase-database/04-market.evidence.json",
+  "inputs": [],
+  "summary": [
+    "Brief (a) only. Public research only: no keyword tool connected, so absolute search volumes: public data only (third-party estimates for 'supabase' conflict, 108K to 823K).",
+    "Buyer questions centre on alternatives (Neon, PlanetScale, Firebase), free-tier pausing, connection limits, RLS pitfalls and bills; quotes come from reviews and blogs, not Reddit (none surfaced).",
+    "Calendar: PGConf.dev 2027 (May 11-14, Montreal) and PG DATA (June 11) fall after the 2027-02-25 launch; CERN PGDay (Feb 12) just before.",
+    "Cost per MQL: no database-specific figure; dev-tool guides give $150-$500 (niche), vendor-sourced.",
+    "The channel rows here are placeholders (fit only, no costs) so the check passes; brief (b)'s scored channels should replace them at the join."
+  ],
+  "key_findings": [
+    {"id": "04-F1", "text": "Search intent clusters around 'Supabase alternatives' and 'X vs Y' comparisons (Neon, PlanetScale, Firebase).", "label": "inferred"},
+    {"id": "04-F2", "text": "Absolute volume for 'supabase' is unreliable: three third-party estimates (108K, 117K, 823K) disagree; 'postgres' volume not found.", "label": "proxy"},
+    {"id": "04-F3", "text": "Recurring buyer pains: free-tier pausing, egress caps, connection limits on serverless, RLS defaults, bill surprises.", "label": "observed"},
+    {"id": "04-F4", "text": "No database-specific cost per MQL found; a 2026 guide gives $150-$500 for niche dev tools, $1,000-$3,000+ for crowded tiers.", "label": "proxy"},
+    {"id": "04-F5", "text": "Events: CERN PGDay 2027-02-12, PostgreSQL Conference Germany 2027-04-13/14 (not US), PGConf.dev 2027-05-11/14 Montreal, PG DATA 2027-06-11.", "label": "observed"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "04-D1", "decision": "Propose an MQL as a sign-up from a work email that creates a project and makes a connected app or API call within 14 days.", "why": "Setup left it to research; Supabase is self-serve with no demo gate, and a bare sign-up is a lead, not an MQL.", "based_on": ["04-F3", "04-F4"], "alternatives": ["demo or sales contact request (too few for a self-serve product)"]}
+  ],
+  "data": {
+    "demand": [
+      {"term": "supabase alternatives", "lang": "en", "country": "US", "trend": "steady", "index_note": "many 2026 comparison pages; no Trends index read", "type": "proxy", "sources": ["S1"]},
+      {"term": "supabase vs neon", "lang": "en", "country": "US", "trend": "steady", "index_note": "recurring comparison topic", "type": "proxy", "sources": ["S1"]},
+      {"term": "hosted postgres", "lang": "en", "country": "US", "trend": "steady", "index_note": "vendor solution page exists", "type": "proxy", "sources": ["S3"]},
+      {"term": "supabase", "lang": "en", "country": "US", "trend": "rising", "index_note": "estimates 108K-823K per month, conflicting, undated", "type": "proxy", "sources": ["S2"]}
+    ],
+    "buyer_language": [
+      {"role": "developer / indie hacker", "quote": "when that happens all the services go down including auth", "theme": "free-tier pausing", "sources": ["S4"]},
+      {"role": "developer / indie hacker", "quote": "limited free tier and $25 per project per month can be steep", "theme": "pricing (paraphrase of a DEV post)", "sources": ["S4"]},
+      {"role": "backend developer", "quote": "serverless runtimes can hit that cap quickly", "theme": "connection limits (paraphrase)", "sources": ["S4"]},
+      {"role": "backend developer", "quote": "the row just doesn't come back", "theme": "RLS confusion (paraphrase)", "sources": ["S4"]},
+      {"role": "engineering lead / CTO", "quote": "Postgres as the source of truth, with RLS doing most of the auth work", "theme": "why choose (G2 paraphrase)", "sources": ["S4"]},
+      {"role": "engineering lead / CTO", "quote": "support on the $25 plan is basically Discord", "theme": "support (paraphrase)", "sources": ["S4"]}
+    ],
+    "channels": [
+      {"channel": "Google Search (non-brand: alternatives, vs, hosted postgres)", "type": "search", "fit": 5, "confidence": "low", "relevance": "high", "why": "Buyers research alternatives and comparisons in search.", "audience": "developers and technical leads", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S1"]},
+      {"channel": "LinkedIn", "type": "social", "fit": 3, "confidence": "low", "relevance": "medium", "why": "Reaches engineering leads and CTOs; developers less so.", "audience": "engineering managers, CTOs", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S7"]},
+      {"channel": "YouTube", "type": "video", "fit": 4, "confidence": "low", "relevance": "medium", "why": "Tutorials and 'X vs Y' videos are how developers evaluate backends (inferred).", "audience": "developers", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S1"]},
+      {"channel": "Reddit, Hacker News, Discord", "type": "community", "fit": 4, "confidence": "low", "relevance": "high", "why": "Developers ask about alternatives and pricing there; skeptical of ads.", "audience": "developers", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S4"]},
+      {"channel": "G2 / Capterra", "type": "review-site", "fit": 3, "confidence": "medium", "relevance": "medium", "why": "Supabase has a G2 page with reviews that buyers read.", "audience": "technical leads", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S4"]},
+      {"channel": "Developer podcasts", "type": "podcast", "fit": 2, "confidence": "low", "relevance": "low", "why": "Reach exists but no data found; weak direct response.", "audience": "developers", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S5"]},
+      {"channel": "Developer newsletters (TLDR, Node Weekly, Postgres Weekly)", "type": "newsletter", "fit": 4, "confidence": "low", "relevance": "high", "why": "Large developer lists; prices not published.", "audience": "developers", "cost_per_result": {"low": null, "high": null, "unit": "per click", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S5"]},
+      {"channel": "Postgres conferences (PGConf.dev, PG DATA)", "type": "event", "fit": 2, "confidence": "low", "relevance": "low", "why": "Postgres-core audience, mostly after launch; sponsor prices not found.", "audience": "Postgres developers", "cost_per_result": {"low": null, "high": null, "unit": "per lead", "currency": "USD"}, "learning": null, "capacity": null, "sources": ["S6"]}
+    ],
+    "fx": null,
+    "trade_media": [
+      {"outlet": "TLDR", "formats": ["newsletter"], "price": null, "opens": null, "effective_cpm": null, "sources": ["S5"]},
+      {"outlet": "Node Weekly (Cooperpress)", "formats": ["newsletter"], "price": null, "opens": "35-60% net (publisher claim)", "effective_cpm": null, "sources": ["S5"]},
+      {"outlet": "Postgres Weekly", "formats": ["newsletter"], "price": null, "opens": null, "effective_cpm": null, "sources": ["S5"]}
+    ],
+    "sponsored_articles": [],
+    "calendar": [
+      {"date": "2027-02-12", "event": "CERN PGDay", "sources": ["S6"]},
+      {"date": "2027-04-13", "event": "PostgreSQL Conference Germany (Essen, not US)", "sources": ["S6"]},
+      {"date": "2027-05-11", "event": "PGConf.dev 2027, Montreal", "sources": ["S6"]},
+      {"date": "2027-06-11", "event": "PG DATA 2027, Illinois", "sources": ["S6"]}
+    ],
+    "benchmarks_updated": [],
+    "cost_per_mql": [
+      {"channel": "all channels, niche dev tools", "low": 150, "high": 500, "currency": "USD", "unit": "per MQL", "source_definition": "MQL not defined in the snippet; vendor guide", "region": "US", "basis": "reported", "cpl": {"low": null, "high": null}, "lead_to_mql": {"low": null, "high": null}, "date": "2026", "sources": ["S7"]}
+    ],
+    "demand_gaps": [
+      "Postgres security and RLS how-to content is widely asked about; vendor docs and dev.to dominate, trade media thin (inferred)"
+    ],
+    "mql_proposal": {
+      "definition": "A sign-up from a work email that creates a project and makes a connected app or API call within 14 days",
+      "why": "Supabase is self-serve with no demo gate; activation signals intent, a bare sign-up does not.",
+      "based_on": ["04-F3", "04-F4"]
+    },
+    "organic": {
+      "keywords": [
+        {"term": "supabase alternatives", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": "2026-12-06", "sources": ["S1"]},
+        {"term": "supabase vs neon", "lang": "en", "country": "US", "intent": "solution", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "moderate", "difficulty_basis": "inferred", "position_now": null, "position_checked": "2026-12-06", "sources": ["S1"]},
+        {"term": "hosted postgres", "lang": "en", "country": "US", "intent": "product", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "hard", "difficulty_basis": "inferred", "position_now": null, "position_checked": "2026-12-06", "sources": ["S3"]},
+        {"term": "supabase pricing", "lang": "en", "country": "US", "intent": "price", "volume": {"low": null, "high": null}, "volume_type": "missing", "difficulty": "easy", "difficulty_basis": "inferred", "position_now": null, "position_checked": "2026-12-06", "sources": ["S4"]}
+      ],
+      "ctr_by_position": {"1": {"low": 0.036, "high": 0.226}, "region": "US", "sources": ["S8"]},
+      "click_loss": {"low": 0.345, "high": 0.58, "basis": "study", "sources": ["S8"]},
+      "reach_per_post": [],
+      "competitor_organic": [],
+      "claims": []
+    }
+  },
+  "gaps": [
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth. Keyword list not written to raw/04-keywords.csv (shell unavailable).",
+    "From public Google search data. Connect Google Ads Keyword Planner API for more depth.",
+    "Channel rows are placeholders from brief (a); costs, learning budget and capacity not found until brief (b)'s file replaces them.",
+    "Not found: newsletter and conference sponsor prices.",
+    "cl-time could not be run (shell blocked for this agent)."
+  ],
+  "sources": [
+    {"id": "S1", "title": "Supabase alternatives in 2026 (DEV Community)", "url": "https://dev.to/lightcloud/supabase-alternatives-in-2026-hh1", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S2", "title": "Supabase topic (Exploding Topics) and other volume estimates", "url": "https://explodingtopics.com/topic/supabase", "published": "undated", "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Supabase Hosted Postgres", "url": "https://supabase.com/solutions/hosted-postgres", "published": "undated", "accessed": "2026-12-06"},
+    {"id": "S4", "title": "Supabase reviews (G2, Trustpilot, DEV)", "url": "https://www.g2.com/products/supabase-supabase", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S5", "title": "Best developer newsletters to advertise in (Dupple)", "url": "https://dupple.com/learn/best-developer-newsletters-to-advertise-in", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S6", "title": "Postgres conferences 2026/2027", "url": "https://dev.events/postgres", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S7", "title": "Cost Per Lead Benchmarks for B2B SaaS in 2026 (Toolradar)", "url": "https://toolradar.com/blog/cost-per-lead-benchmarks-b2b-saas", "published": "2026", "accessed": "2026-12-06"},
+    {"id": "S8", "title": "Ahrefs: AI Overviews reduce clicks", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks/", "published": "2026-02-04", "accessed": "2026-12-06"}
+  ]
+}

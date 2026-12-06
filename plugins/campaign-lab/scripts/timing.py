@@ -300,7 +300,7 @@ def hook(stdin):
         if act:
             heartbeat(act[1])  # E5: agents' calls too, so a sleep inside an agent pass shows as a gap
         if ev == "SubagentStart" and act:
-            return must_read(root, call.get("agent_type") or "")
+            return must_read(root, call.get("agent_type") or "", act[1])
         if ev == "SubagentStop" and act:
             return subagent_stop(act[1], call.get("agent_type") or "")
         if ev == "Stop" and act and not call.get("stop_hook_active") and wrap_up_due(act[1]):
@@ -358,20 +358,23 @@ def hook(stdin):
     return 0
 
 
-MUST_READ = ("strategist",)  # V147: agents that always get learnings.md and the playbook, by code
+MUST_READ = {"strategist": [], "copywriter": ["04-market.json"]}  # V147, V157: learnings.md, the playbook, and these run files
 
 
-def must_read(root, kind):
-    """V147: the strategist's context gets the project's learnings.md and the playbook (the project's own, else the
-    plugin's) as must-read files, whatever the coordinator's brief says (SubagentStart additionalContext)."""
-    if kind.split(":", 1)[-1] not in MUST_READ:
+def must_read(root, kind, run=None):
+    """V147, V157: the strategist's and copywriter's context gets the project's learnings.md, the playbook (the
+    project's own, else the plugin's) and the run files in MUST_READ as must-read paths, whatever the brief says
+    (SubagentStart additionalContext)."""
+    agent = kind.split(":", 1)[-1]
+    if agent not in MUST_READ:
         return 0
     plugin = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     book = os.path.join(root, "playbook.md")
     files = [os.path.join(root, "learnings.md"), book if os.path.exists(book) else os.path.join(plugin, "reference", "playbook.md")]
+    files += [os.path.join(run, f) for f in MUST_READ[agent] if run]
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SubagentStart", "additionalContext":
-          "Must read before you plan (rules.md, V147): %s. Follow what they say worked, don't repeat a failed test, "
-          "and cite the entries you used in decisions." % " and ".join(f for f in files if os.path.exists(f))}}))
+          "Must read with the Read tool before you start (rules.md, V147, V157): %s. Follow what they say worked, don't "
+          "repeat a failed test, and cite the entries you used in decisions." % ", ".join(f for f in files if os.path.exists(f))}}))
     return 0
 
 

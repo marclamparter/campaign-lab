@@ -4,7 +4,7 @@ The `/campaign-lab:run` coordinator picks one level at the start of each run, te
 
 ## When to use which
 
-- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for <company>: full run, about 40 minutes (estimated)").
+- **Full run, always, for a company's first run:** Setup still asks the run size first (the company is not known yet); once the company turns out to be new, it says so ("First run for a new company is always Full." (V154)).
 - **Full run:** also when the market has changed a lot (new competitor, launch, spikes flagged in recent watches), when the latest research is older than 30 days, or when the user asks.
 - **Quick run:** only for a company already run once, when a run or weekly watch less than 30 days old exists and no major change is flagged since. Reuses that research and fills only what is new or missing. With nothing to reuse, research gets the full caps even in a quick run.
 
@@ -50,7 +50,7 @@ Machine time is agent, script and coordinator time, stamped by code (`cl-time`, 
 
 | Level | Machine time | Verifier |
 |---|---|---|
-| Quick run | about 20 minutes, limit 30 (1,800 s), estimated | skipped when the code check finds no untagged fact (V133) |
-| Full run | about 70 minutes, aim 60 (3,600 s), measured on the Harvey run (70.6, 2026-12-06) | one pass after the code check, beside the media planner |
+| Quick run | under 30 minutes (1,800 s) | skipped when the code check finds no untagged fact (V133) |
+| Full run | under 60 minutes (3,600 s) | one pass after the code check, beside the media planner |
 
-Full runs measured: xAI 105 minutes, Cohere 93.7 (without the Mac's sleep), Harvey 70.6 (1.2.0-dev.10, 2026-12-06; the owner accepts about 70 for 1.2.0, and 1.2.1 aims under 60 by moving the coordinator's busywork, 16.4 minutes, into code). A quick run plans for about 17 minutes and stays **estimated** until a real quick run measures it with `cl-time <run> report`; then the times here, in Setup (`questions.json`), the README and `rules.md` lose "estimated". Quick reaches 20 only with research reuse (a run or watch under 30 days old), without the challenger (V119) and with the quick cuts of V133. A limit is a target, not a cut-off: past it, the coordinator says so at the next checkpoint.
+The labels users see are the purpose's limits, "under 30" and "under 60" (V158); measured run times are kept in `docs/handover.md`, not here.

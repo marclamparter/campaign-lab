@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T12:00:00+00:00",
+  "findings": [
+    {"id": "01-F1", "text": "Neon positions as a complete backend from Databricks on Lakebase Postgres.", "label": "observed", "evidence": [{"source": "S2", "quote": "a complete backend from Databricks, built on Lakebase Postgres", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Competitor list"},
+    {"id": "01-F2", "text": "PlanetScale sells Postgres from $5/month and sharded Postgres (Neki).", "label": "observed", "evidence": [{"source": "S3", "quote": "The world's fastest and most scalable cloud databases", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Competitor list"},
+    {"id": "01-F3", "text": "Appwrite pitches as an alternative to Firebase or Supabase and offers managed PostgreSQL.", "label": "observed", "evidence": [{"source": "S5", "quote": "open-source backend platform for web, mobile, and AI apps", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Competitor list"},
+    {"id": "01-F4", "text": "Prisma Postgres targets TypeScript and AI developers with a free tier.", "label": "observed", "evidence": [{"source": "S4", "quote": "Managed Postgres that deploys alongside your TypeScript app", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Competitor list"},
+    {"id": "01-F5", "text": "Neon, Convex and Appwrite homepages carry instructions aimed at AI coding agents (not acted on; possible prompt injection at S2 and S7 noted as data only).", "label": "observed", "evidence": [{"source": "S2", "quote": "none (page text addressed to AI agents)", "quote_by": "none", "snippet_unverified": false}, {"source": "S7", "quote": "none (page text addressed to coding agents)", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Channels"},
+    {"id": "01-F6", "text": "Overview source lists 11 providers and is dated 2026-08-01; vendor type inferred from domain.", "label": "observed", "evidence": [{"source": "S9", "quote": "none", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Cross-check"}
+  ],
+  "decisions": ["01-D1", "01-D2"]
+}

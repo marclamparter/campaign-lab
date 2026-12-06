@@ -1,0 +1,3 @@
+{"schema": "campaign-lab/evidence@2", "step": "07-copy", "findings": [
+  {"id": "07-F0", "text": "Only P14 is a named-customer figure; it leads variant A. P9 is unclear and unused.", "label": "observed", "source": "companies/supabase/brand.md#proof-points", "url": "https://supabase.com/customers", "date": "2026-12-06", "quote": "moved 3.3 million users off Firebase with two engineers", "quote_p9": "trusted by millions of developers (status: unclear, no count or date given)"}
+], "note": "All copy facts are brand proof points P3-P6 and P14."}

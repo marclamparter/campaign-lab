@@ -1897,7 +1897,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     else:
         absent(f, "campaign_type", "no campaign type at Setup (run before Setup screens): the goal is shown")
     focus = str((st.get("setup") or {}).get("campaign_focus") or "")  # V144: level 2, optional
-    f["campaign_focus"] = focus if focus and focus.lower() != "none" else None
+    f["campaign_focus"] = ("Focus: " + ("research decides" if focus.lower() == "research" else focus)
+                           if focus and focus.lower() != "none" else None)  # V160: "Lead gen · Focus: research decides"
     if f["campaign_focus"]:
         derived(f, "campaign_focus", "state.json setup.campaign_focus (Setup's optional second level)")
     f["mode"] = run.get("mode")
@@ -1975,7 +1976,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                     fmts.append((sfm[i], name))
         # a channel the strategy names no format for: each format says its channel, so none reads as the other's
         f["channels"] = names
-        f["formats"] = [m if len(fmts) == len(names) else "%s (%s)" % (m, c) for m, c in fmts] or None
+        f["formats"] = ["%s (%s)" % (m, c) for m, c in fmts] or None  # V160: every format names its own channel
+        parts = [p.strip() for p in re.split(r"\s*\+\s*", och) if p.strip()]
+        if sfm and len(sfm) == len(parts):  # V160: one format per simulated part, in the plan's order
+            # shortcut: assumes the strategist lists formats in the media plan's part order; a check if that ever drifts
+            f["formats"] = ["%s (%s)" % (m, ", ".join([c for c in sch if re.search(re.escape(c), part, re.I)] or [part]))
+                            for m, part in zip(sfm, parts)]
         derived(f, "channels", "08-simulation.json options[chosen].channel (%s), named as in 06-strategy.json data.channels" % och)
     # Where the budget and the max cost came from (header "Budget" note): Setup (state.json setup.budget),
     # the budget choice at checkpoint 4, or the inputs file (the simulation's ceiling source).
@@ -2339,10 +2345,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
             r["chart_rows"] = len(market)
         elif step_file == "05-brand":
             d5 = data("05-brand")
-            if d5.get("proof_points") is not None or d5.get("offers") is not None:
-                found = "%d proof points, %d offers" % (len(d5.get("proof_points") or []),
-                                                        len(d5.get("offers") or []))
-                how_f = "counts of 05-brand.json data.proof_points and data.offers"
+            # V161: the brand file's proof-point table (P1, P2 …) is the count, as the copy check reads it (V85);
+            # else 05-brand.json's own list (proof_points, or proof_points_top in runs that keep the full list in brand.md)
+            pps = len(check_step.proof_points(b.run_dir, st)) or len(d5.get("proof_points") or d5.get("proof_points_top") or [])
+            if pps or d5.get("proof_points") is not None or d5.get("offers") is not None:
+                found = "%d proof points, %d offers" % (pps, len(d5.get("offers") or []))
+                how_f = "proof points in the company's brand.md table (else 05-brand.json), offers in 05-brand.json"
             pb = (steps_by_key.get("05-brand") or {}).get("product_brand") or {}
             if pb.get("positioning"):
                 suggest, how_s = pb["positioning"], "the campaign product's positioning in 05-brand.json"

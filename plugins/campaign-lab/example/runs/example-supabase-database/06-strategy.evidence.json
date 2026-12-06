@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "06-strategy",
+  "run": "runs/example-supabase-database",
+  "written": "2026-12-06T14:10:00+00:00",
+  "findings": [
+    {"id": "06-F1", "text": "The developer channels scored fit 4-5 (newsletters, native developer networks, Reddit, Google non-brand) are the cheapest per lead the research found ($50-150 newsletters and native vs $80-200 LinkedIn, $100-300 Google per trial, $150-800 Reddit; vendor figures).", "label": "proxy", "upstream": ["04-F101", "04-F102"], "section": "Channels"},
+    {"id": "06-F2", "text": "Buyer voice exists for developers and backend developers (free-tier pausing, connection limits, RLS, $25 per project price), and for engineering leads (Postgres as source of truth, support on Pro). The campaign speaks to the backend developer.", "label": "observed", "upstream": ["04-F3"], "section": "Audience"},
+    {"id": "06-F3", "text": "Serverless Postgres rivals (Neon, PlanetScale, Prisma Postgres) lead on branching and scale; pages checked did not stress an all-in-one open source backend (one research inference from homepages and blog indexes).", "label": "inferred", "upstream": ["01-F1", "01-F2", "01-F4", "02-F6"], "section": "Gap"},
+    {"id": "06-F4", "text": "Search intent clusters around alternatives and X vs Y comparisons; keyword volumes: public data only (no Keyword Planner), so SEO volumes in the balance input are unknown ranges.", "label": "inferred", "upstream": ["04-F1", "04-F2"], "section": "Organic"},
+    {"id": "06-F5", "text": "Competitor paid activity is unknown (all three ad libraries blocked or unreadable), so no open or crowded paid lane is assumed.", "label": "inferred", "upstream": ["03-F4"], "section": "Gap"},
+    {"id": "06-F6", "text": "Adopted balance (bolder-1, checkpoint 2): 71% under $650, 60 MQLs P50, cost per MQL P50 $417 (raw/06a-challenge-balance-1-out.json); first plan 71% under $810, 44 MQLs (raw/06-strategy-balance.json).", "label": "simulated", "upstream": ["06a-F1", "06a-F2", "06a-F4"], "section": "Balance"}
+  ],
+  "decisions": ["06-D1", "06-D2", "06-D3", "06-D4", "06-D5"]
+}

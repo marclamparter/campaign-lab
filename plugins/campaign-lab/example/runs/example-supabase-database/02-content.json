@@ -1,0 +1,70 @@
+{
+  "schema": "campaign-lab/step@2",
+  "step": "02-content",
+  "agent": "content-analyst",
+  "run": "runs/example-supabase-database",
+  "company": "supabase",
+  "product": "database",
+  "mode": "mixed",
+  "written": "2026-12-06T12:30:00+00:00",
+  "status": "partial",
+  "headline": "Neon, PlanetScale and Appwrite publish weekly on owned blogs; four rivals are unscored, and shared channels were not read.",
+  "evidence": "runs/example-supabase-database/02-content.evidence.json",
+  "inputs": ["01-competitors"],
+  "summary": [
+    "Scored 3 of 7 competitors, owned channel only (blog index, one day). The other 4 (Prisma Postgres, Firebase, Convex, Aurora) have no score: not checked in the time budget.",
+    "Neon is loudest (about 8 posts in 10 days), PlanetScale steady (8 in 30 days, deep Neki/Postgres engineering), Appwrite spiking (8 posts in 4 days, a launch week).",
+    "Scores are a proxy for effort, from blog index titles, not read posts.",
+    "GitHub: Appwrite 58.9k stars, Prisma 47.8k, Neon 23.5k, Convex 12.8k; Supabase 115.9k (P8)."
+  ],
+  "key_findings": [
+    {"id": "02-F1", "text": "Neon blog: 8 posts between 2026-11-25 and 2026-12-04, themes agents, MCP, egress pricing, Lakebase read replicas.", "label": "observed"},
+    {"id": "02-F2", "text": "PlanetScale blog: 8 posts between 2026-11-03 and 2026-12-02, mostly engineering on Neki and Postgres sharding, plus Insights Agent.", "label": "observed"},
+    {"id": "02-F3", "text": "Appwrite blog: 8 posts between 2026-12-02 and 2026-12-05 (TablesDB joins, benchmarks, Monitors, Reviews, Zero): a launch-week spike.", "label": "observed"},
+    {"id": "02-F4", "text": "GitHub stars: Appwrite 58,921, Prisma ORM 47,826, Neon 23,472, Convex 12,837, Firebase JS SDK 5,165; Neon last push 2026-08-31, others within days.", "label": "observed"},
+    {"id": "02-F5", "text": "Trade-media pickup centres on Databricks/Neon Lakebase (TechTarget, InfoQ) and PlanetScale Postgres (InfoQ); no other competitor checked for earned.", "label": "observed"},
+    {"id": "02-F6", "text": "No gap found on AI-agent content from Neon and Appwrite; PlanetScale posts are database-engineering first, with little on all-in-one backend or beginner how-to.", "label": "inferred"}
+  ],
+  "key_numbers": {},
+  "decisions": [
+    {"id": "02-D1", "decision": "Scored only competitors whose blog index was read; left others unscored instead of zero.", "why": "Time budget could not be checked (cl-time blocked); a missing channel is not zero effort.", "based_on": ["02-F1", "02-F2", "02-F3"], "alternatives": ["Score all 7 from homepages"]}
+  ],
+  "data": {
+    "competitors": [
+      {"name": "Neon", "segment": "Serverless Postgres", "score": 15.8, "trend": 0, "spike": false, "channels": [{"channel": "Blog (owned)", "top_topics": ["AI agents", "MCP", "pricing", "Lakebase"], "sources": ["S3"]}], "community": {"github": "neondatabase/neon 23.5k stars, 1.2k forks", "huggingface": "none found"}},
+      {"name": "PlanetScale", "segment": "Serverless Postgres", "score": 12.7, "trend": 0, "spike": false, "channels": [{"channel": "Blog (owned)", "top_topics": ["Neki sharded Postgres", "failover", "Insights Agent", "Heroku migration"], "sources": ["S4"]}, {"channel": "Earned", "top_topics": ["Postgres GA", "Deloitte Fast 500 #24"], "sources": ["S4", "S6"]}], "community": {"github": "planetscale/vitess 305 stars (Neki not open source yet)", "huggingface": "none found"}},
+      {"name": "Prisma Postgres", "segment": "Serverless Postgres", "score": null, "trend": 0, "spike": false, "channels": [], "community": {"github": "prisma/orm 47.8k stars", "huggingface": "none found"}},
+      {"name": "Appwrite", "segment": "Backend platforms", "score": 11.4, "trend": 1, "spike": true, "channels": [{"channel": "Blog (owned)", "top_topics": ["TablesDB", "monitoring", "AI code review", "security"], "sources": ["S5"]}], "community": {"github": "appwrite/appwrite 58.9k stars, 5.9k forks", "huggingface": "none found"}},
+      {"name": "Firebase", "segment": "Backend platforms", "score": null, "trend": 0, "spike": false, "channels": [], "community": {"github": "firebase-js-sdk 5.2k stars", "huggingface": "none found"}},
+      {"name": "Convex", "segment": "Backend platforms", "score": null, "trend": 0, "spike": false, "channels": [], "community": {"github": "convex-backend 12.8k stars", "huggingface": "none found"}},
+      {"name": "Amazon Aurora Serverless", "segment": "Hyperscaler managed Postgres", "score": null, "trend": 0, "spike": false, "channels": [], "community": {"github": "none found", "huggingface": "none found"}}
+    ],
+    "score_note": "log2(1+V) x Q + T, owned blog only. V from blog index (Neon about 20/month scaled, PlanetScale 8, Appwrite 8 lower bound). Q from titles: 3.6, 4.0, 3.6. Proxy for effort, not results.",
+    "content_gaps": [
+      {"segment": "Serverless Postgres", "gap": "All-in-one open source Postgres backend (auth, storage, functions) and beginner how-to; rivals write engineering and agent posts.", "sources": ["S3", "S4"]},
+      {"segment": "Backend platforms", "gap": "Postgres-specific depth (extensions, SQL, RLS) and migration-from-Firebase proof; Appwrite focuses on its own TablesDB.", "sources": ["S5"]},
+      {"segment": "Hyperscaler managed Postgres", "gap": "Unsegmented evidence: Aurora not checked, no gap claimed.", "sources": []}
+    ],
+    "plan_implications": [
+      {"text": "Neon and Appwrite publish heavily on AI agents and MCP; avoid competing on volume there, lead with full-Postgres and cost-saving proof (P3, P10-P14).", "based_on": ["02-F1", "02-F3"]},
+      {"text": "Aim content at the all-in-one open source Postgres angle against serverless Postgres rivals, whose posts are engineering-led.", "based_on": ["02-F2", "02-F6"]},
+      {"text": "Appwrite and Prisma have GitHub scale; Supabase leads at 115.9k stars, so lean on open source as a proof point.", "based_on": ["02-F4"]}
+    ]
+  },
+  "gaps": [
+    "default: score uses owned blog only; shared and earned not scored, to confirm",
+    "Bash guard blocked cl-time; time budget not checked",
+    "From public LinkedIn, YouTube, X and Reddit data. Connect the social listening tool RV1 names for more depth; shared channels were not read.",
+    "Prisma Postgres, Firebase, Convex and Aurora not scored: blogs not read in the time budget",
+    "Stars are a single snapshot (history needs GITHUB_TOKEN); Hugging Face not checked"
+  ],
+  "sources": [
+    {"id": "S1", "title": "GitHub neondatabase/neon (cl-teardown adoption)", "url": "https://github.com/neondatabase/neon", "published": null, "accessed": "2026-12-06"},
+    {"id": "S2", "title": "GitHub appwrite/appwrite (cl-teardown adoption)", "url": "https://github.com/appwrite/appwrite", "published": null, "accessed": "2026-12-06"},
+    {"id": "S3", "title": "Neon blog", "url": "https://neon.com/blog", "published": null, "accessed": "2026-12-06"},
+    {"id": "S4", "title": "PlanetScale blog", "url": "https://planetscale.com/blog", "published": null, "accessed": "2026-12-06"},
+    {"id": "S5", "title": "Appwrite blog", "url": "https://appwrite.io/blog", "published": null, "accessed": "2026-12-06"},
+    {"id": "S6", "title": "InfoQ: PlanetScale Metal and Postgres", "url": "https://infoq.com/news/2025/10/planetscale-metal-postgres", "published": "2025-10-01", "accessed": "2026-12-06"},
+    {"id": "S7", "title": "TechTarget: Databricks launches PostgreSQL Lakebase", "url": "https://www.techtarget.com/data-technologies/news/366638723/Databricks-launches-PostgreSQL-Lakebase-to-aid-AI-developers", "published": null, "accessed": "2026-12-06"}
+  ]
+}

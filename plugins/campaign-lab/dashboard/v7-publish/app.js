@@ -821,6 +821,15 @@ function runData(id) {
 
   var NS = "http://www.w3.org/2000/svg";
   var SIGN = { EUR: "€", USD: "$", GBP: "£" };
+  /* V159: the one money formatter for the page (app.js, v4.js, v7.js): the run's own currency (front.currency),
+     € for older runs without one; under 20 keeps one decimal (D5); short: 12.5k. */
+  window.clSign = function (cur) { return SIGN[cur] || (cur ? cur + " " : "€"); };
+  window.clMoney = function (v, cur, short) {
+    if (v === null || v === undefined || v === "" || isNaN(v)) return "—";
+    var s = window.clSign(cur);
+    if (short && v >= 1000) return s + (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k";
+    return s + (Math.abs(v) < 20 && Math.round(v) !== v ? (Math.round(v * 10) / 10).toFixed(1) : Math.round(v).toLocaleString("en-US"));
+  };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var C = { ink: "var(--cl-ink)", muted: "var(--cl-muted)", grid: "var(--cl-grid)", bar: "var(--cl-bar)",
             acc: "var(--cl-accent)", soft: "var(--cl-soft)", band: "var(--cl-band)", panel: "var(--cl-panel)" };
@@ -828,7 +837,7 @@ function runData(id) {
   function money(v, cur) {
     if (v === null || v === undefined || v === "") return "";
     var n = typeof v === "number" ? v.toLocaleString("en-US") : String(v);
-    return SIGN[cur] ? SIGN[cur] + n : (cur ? cur + " " : "") + n;
+    return window.clSign(cur) + n;
   }
 
   function day(s) {
