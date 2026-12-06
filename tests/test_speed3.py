@@ -101,7 +101,7 @@ class Budgets(unittest.TestCase):
             self.assertLessEqual(b["08-media-plan"], 6)
             self.assertLessEqual(b["07-verify"], 2)
         f = timing.BUDGETS["full"]
-        self.assertLessEqual(f["06-strategy"] + f["06a-challenge"], 8)
+        self.assertLessEqual(f["06-strategy"] + f["06a-challenge"], 12)  # V140: strategist 9 (was 8 in all)
         self.assertLessEqual(f["04-market-channels"], 12)  # S8: the channels brief beside the market brief
         effort = read("reference", "effort-levels.md")
         self.assertRegex(effort, r"(?m)^\| Full run \| target 40 minutes, limit 60 .*estimated")

@@ -254,6 +254,18 @@
    "plain": "A copy piece has no proof point from the strategy. Answer 'fine as a mock-up' or 'add proof'."
   },
   {
+   "id": "copy-one-proof",
+   "level": "soft",
+   "match": "uses only one proof point",
+   "plain": "The copy leans on a single proof point. Answer 'fine as a mock-up' or 'use more proof'."
+  },
+  {
+   "id": "strategy-unread-step",
+   "level": "soft",
+   "match": "cites no finding from",
+   "plain": "The plan uses nothing from one research step. Answer 'fine' or 'look again'."
+  },
+  {
    "id": "over-budget",
    "level": "soft",
    "match": "over its time budget",

@@ -849,6 +849,20 @@ def quality_problems(run, step, doc, st):
             if body and not any(TAG.search(str(f.get("main") or "")) for f in fields):
                 p.append("FIX: 07-copy.json piece %r cites no proof point, though the strategy lists some: tag one that "
                          "fits, {P#} or a finding (rules.md, V138)." % piece.get("id"))
+    if step == "07-copy":
+        pts = (_load(run, "06-strategy.json").get("data") or {}).get("proof_points") or []
+        used = set(TAG.findall(json.dumps(d.get("copy") or {})))
+        if len(pts) >= 2 and len(used) == 1:
+            p.append("FIX: 07-copy.json uses only one proof point (%s) of the %d the strategy lists: spread them where "
+                     "they fit (rules.md, V140)." % (next(iter(used)), len(pts)))
+    if step == "06-strategy":
+        text = json.dumps(doc)
+        for f in sorted(os.listdir(run)):
+            m = re.match(r"(0[1-5])-[a-z-]+\.json$", f)
+            seen = r"\b%s-F\d+" % m.group(1) + (r"|\bP\d+\b" if m and m.group(1) == "05" else "") if m else ""
+            if m and not re.search(seen, text):  # brand's proof points (P#) count as reading it
+                p.append("FIX: 06-strategy.json cites no finding from %s: read it and use what changes a decision "
+                         "(rules.md, V140)." % f)
     return p
 
 

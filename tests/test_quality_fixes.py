@@ -209,10 +209,10 @@ class CopyProof(Run):
 class Strategist(unittest.TestCase):
     """V139 (Q5) and V135, V136 in the agent files."""
 
-    def test_V139_five_minutes(self):
-        self.assertEqual(timing.BUDGETS["full"]["06-strategy"], 5)
+    def test_V140_nine_minutes_full_five_quick(self):
+        self.assertEqual(timing.BUDGETS["full"]["06-strategy"], 9)
         self.assertEqual(timing.BUDGETS["quick"]["06-strategy"], 5)
-        self.assertRegex(read("reference", "effort-levels.md"), r"(?m)^\| strategist \| 5 / .*\| 5 / ")
+        self.assertRegex(read("reference", "effort-levels.md"), r"(?m)^\| strategist \| 9 / .*\| 5 / ")
 
     def test_V135_V139_strategist_relies_on_the_one_call(self):
         s = read("agents", "strategist.md")
@@ -258,3 +258,33 @@ class ReplayTwoFixes(unittest.TestCase):
                 {"topic": "currency", "question": "Currency?", "answer": "$ (recommended)"}]}, f)
         self.assertEqual(checkpoint_summary.ctx(run)[2], "USD")
         shutil.rmtree(run, True)
+
+
+class ReadingChecks(unittest.TestCase):
+    """V140: the strategy cites every research step; the copy spreads its proof points (soft flags)."""
+
+    def _run(self, files):
+        run = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, run, True)
+        for name, doc in files.items():
+            with open(os.path.join(run, name), "w") as f:
+                json.dump(doc, f)
+        return run
+
+    def test_strategy_flags_a_research_step_it_never_cites(self):
+        run = self._run({"01-competitors.json": {}, "02-content.json": {}, "05-brand.json": {}})
+        doc = {"data": {"why": "From 01-F3 and P4."}}
+        p = check_step.quality_problems(run, "06-strategy", doc, {"mode": "paid"})
+        self.assertEqual([x for x in p if "no finding" in x],
+                         ["FIX: 06-strategy.json cites no finding from 02-content.json: read it and use what changes a "
+                          "decision (rules.md, V140)."])
+        self.assertEqual(check_step.classify(p[0])["level"], "soft")
+
+    def test_copy_flags_a_single_proof_point(self):
+        run = self._run({"06-strategy.json": {"data": {"proof_points": ["P1", "P4", "P9"]}}})
+        one = {"data": {"copy": {"pieces": [{"id": "a", "fields": [{"label": "Body", "main": "Runs on-prem {P4}"}]}]}}}
+        two = {"data": {"copy": {"pieces": [{"id": "a", "fields": [{"label": "Body", "main": "On-prem {P4}, fast {P1}"}]}]}}}
+        p = [x for x in check_step.quality_problems(run, "07-copy", one, {"mode": "paid"}) if "only one" in x]
+        self.assertEqual(len(p), 1)
+        self.assertEqual(check_step.classify(p[0])["level"], "soft")
+        self.assertEqual([x for x in check_step.quality_problems(run, "07-copy", two, {"mode": "paid"}) if "only one" in x], [])

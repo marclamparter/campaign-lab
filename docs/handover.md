@@ -4,7 +4,7 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 
 ## Start here
 
-**Version and branch.** Branch `plan-balancing`, plugin version **1.2.0-dev.9** (`plugins/campaign-lab/.claude-plugin/plugin.json`). Nothing on this branch is pushed or released. Main holds **v1.1.8** (tag `campaign-lab--v1.1.8`), and the Claude artifact "Campaign Lab v7" holds that same build (`docs/artifact.json`). 1.2.0 is released only on the owner's yes.
+**Version and branch.** Branch `plan-balancing`, plugin version **1.2.0-dev.10** (`plugins/campaign-lab/.claude-plugin/plugin.json`). Nothing on this branch is pushed or released. Main holds **v1.1.8** (tag `campaign-lab--v1.1.8`), and the Claude artifact "Campaign Lab v7" holds that same build (`docs/artifact.json`). 1.2.0 is released only on the owner's yes.
 
 **Commits on `plan-balancing` since main (oldest first):**
 
@@ -20,7 +20,8 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 | b0db8b9 | **1.2.0-dev.7**: per-step budgets, numbers by code, one repair per step, the pre-write check, sleep left out of the timer, every Setup question asked, the new purpose (V121–V134) |
 | 58b18f2 | The handover for a fresh session |
 | 6890baa | **1.2.0-dev.8**: the four quality drops fixed (V135–V139), page tests stable |
-| (this commit) | **1.2.0-dev.9**: fixes from the replays (cl-plan path, unsourced numbers labelled, checkpoint currency, `gated_why` in words), this handover |
+| 1a66063 | **1.2.0-dev.9**: fixes from the replays (cl-plan path, unsourced numbers labelled, checkpoint currency, `gated_why` in words) |
+| (this commit) | **1.2.0-dev.10**: the strategist on Opus with 9 minutes; soft flags for an uncited research step and single-proof copy (V140); this handover |
 
 **Purpose** (owner's shortened wording with three additions, approved 2026-12-06; the same text heads `CLAUDE.md`, `skills/run/SKILL.md` and `rules.md`):
 > Campaign Lab is a lean campaign simulator for planning before budget is committed. It informs five decisions: channel mix, budget, KPI targets, funnel (how attention turns into the key metric), and offer and messaging (from how competitors advertise and where the audience can be reached), with the likely cost and outcome of each path. Checkpoint 1 reviews the research and key metrics. At checkpoints 2 and 3 the user compares a few options side by side, each with its channel mix, funnel, budget and forecast range, and chooses. The run ends with one recommendation. The forecast is directional, not a guarantee. Copy is a mock-up: angle, keywords, one call to action. Cut or keep light any step that doesn't change one of the five decisions. Quick under 30 minutes, Full under 60. This purpose judges every rule and step.
@@ -35,9 +36,9 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 | Cohere Full (1.2.0-dev.6), 2026-12-05 | **93.7 min** without a 373.5 min lid-closed sleep (`cl-time` said 467.2) | Strategy 24.7 (3 passes), media plan 25.2 (3 passes), coordinator alone 20.0, copy 13.9, market 13.0 |
 | Replay of three Cohere passes on 1.2.0-dev.7, same briefs, 2026-12-06 | strategist **9.0** (was 10.4 + 7.1 retry), copywriter **6.7** (was 13.5), media planner **7.8** (was 12.7 + 5.1) | Output tokens about halved; no retry needed; no hard FIX lines |
 
-### Budgets (1.2.0-dev.9, all estimated until a real run measures them)
+### Budgets (1.2.0-dev.10, all estimated until a real run measures them)
 
-Stage targets (V122, V139): research wave 12 min at most, strategy plus challenge 8 (strategist 5: not met, see the quality check), copy 6, media plan 6, verifier 2, coordinator alone 5, simulation and recommendation by code. **Full: target 40, limit 60. Quick: target 20, limit 30.** Per-agent minutes, caps, turns and effort are in `reference/effort-levels.md` (kept equal to `BUDGETS` in `scripts/timing.py` by a test). Quick cuts (a) main-language copy only and (b) no verifier when the code check finds no untagged fact are approved and built (V133).
+Stage targets (V122, V139): research wave 12 min at most, strategy plus challenge 12 (strategist 9 on Opus, medium effort; Quick strategist 5; V140), copy 6, media plan 6, verifier 2, coordinator alone 5, simulation and recommendation by code. **Full: target 40, limit 60. Quick: target 20, limit 30.** Per-agent minutes, caps, turns and effort are in `reference/effort-levels.md` (kept equal to `BUDGETS` in `scripts/timing.py` by a test). Quick cuts (a) main-language copy only and (b) no verifier when the code check finds no untagged fact are approved and built (V133).
 
 ### Quality check: replays on the Cohere inputs (2026-12-06)
 
@@ -70,13 +71,13 @@ The strategist, copywriter and media planner were re-run with the Cohere run's b
 | Strategist (Opus, low) | – | 8.8, and it picked gated although its own numbers favoured the open page | – |
 | Strategist (Sonnet, medium) | – | 12.0, with 2 funnels and an 8 KB file | – |
 
-**The strategist's 5-minute budget can't be met without losing quality.** Low effort saves only one minute and weakens the reasoning; Sonnet is slower. The balance call with every funnel (30–90 s) and the reading of five research files are a fixed cost. The proposal, waiting for the owner, is to keep Opus at medium effort and set the strategist's budget to 9 minutes. Strategy plus challenge becomes about 12 minutes, and Full lands at about 35–44 minutes, still under 50.
+**The strategist's 5-minute budget can't be met without losing quality.** Low effort saves only one minute and weakens the reasoning; Sonnet is slower. The balance call with every funnel (30–90 s) and the reading of five research files are a fixed cost. **Decided 2026-12-06 (V140):** Opus at medium effort with a 9-minute budget. Strategy plus challenge is about 12 minutes, and Full lands at about 35–44 minutes, still under 50.
 
 ### Open fixes and known limits
 
-1. **The strategist's budget (owner's decision):** 9 minutes on Opus medium (proposed), or keep 5 and accept that it reads as over budget.
-2. **Copy proof breadth:** pieces cite mostly P4. A wider spread (P1, competitor findings for comparison pages) is not enforced; the soft flags show the untagged comparisons.
-3. **Must-read files:** in one replay the strategist listed its inputs but didn't open `02-content.json` and `05-brand.json`, and still reported "complete". Nothing checks this in code.
+1. **The strategist's budget:** decided, 9 minutes on Opus medium (V140).
+2. **Copy proof breadth:** a soft flag now names copy that uses only one proof point when the strategy lists several (V140). The copywriter is not forced to spread them.
+3. **Must-read files:** in one replay the strategist didn't open `02-content.json` and `05-brand.json`. A soft flag now names any research step the strategy cites no finding from (V140; brand's `P#` proof points count). On those replay files it named exactly the two unread steps.
 4. **Parallel market briefs:** the market researcher's two briefs need the coordinator to stamp both ends (`cl-time end`), because the SubagentStop hook can't tell them apart.
 5. **Checkpoint stamps** assume the question waits after Setup map one to one onto checkpoint showings (`scripts/run_state.py`).
 6. **The plugin-edit guard** (E6) recognises common Bash write forms only.

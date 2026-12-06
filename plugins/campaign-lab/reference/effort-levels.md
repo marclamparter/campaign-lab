@@ -22,7 +22,7 @@ The time budget (minutes) is what each agent plans for (V94): `cl-time <run> lef
 | market researcher | 6 / 25 / 40 / 50 | 4 / 10 / 15 / 18 | One brief: focus terms for this campaign; benchmarks only if older than 6 months | default |
 | market researcher, channels brief | 6 / 25 / 40 / 50 | none: one brief | Full runs only, beside the market brief (V125) | default |
 | brand auditor | 6 / 15 / 40 / 50 | 3 / 5 / 12 / 12 | Changes since the brand file's last update | default |
-| strategist | 5 / – / – / 30 | 5 / – / – / 30 | Same job (V139) | medium |
+| strategist | 9 / – / – / 30 | 5 / – / – / 30 | Same job (V139, V140) | medium |
 | challenger | 3 / – / – / 15 | none (V119) | Quick runs have no challenger | medium |
 | copywriter | 6 / – / 5 / 20 | 4 / – / 5 / 20 | Main language only; the second language is added at the final step (V133) | low |
 | verifier | 2 / – / 8 / 10 | 2 / – / 8 / 10 | One pass after the code check (V87); skipped when the code check finds no untagged fact (V133) | default |
@@ -31,7 +31,7 @@ The time budget (minutes) is what each agent plans for (V94): `cl-time <run> lef
 
 **Effort** is the agent file's `effort:` field (V124; "default" means none, the model's own). Research agents keep their room (efficiency rule 4); only the writing steps think less. **Turns** are `maxTurns` in the agent file, enforced by Claude Code (probe, 2026-12-06): the measured need plus 50% where a step ran out (strategist 27 calls in 20 turns, media planner 41 in 35, challenger 13 in 10).
 
-**Stages** (the owner's targets, 2026-12-06, V122): research wave at most 12 minutes (the scout, then content beside ads; the market researcher as two briefs in a full run), strategy and challenge 8, copy 6, media plan 6, verifier 2, the coordinator's own time 5.
+**Stages** (the owner's targets, 2026-12-06, V122): research wave at most 12 minutes (the scout, then content beside ads; the market researcher as two briefs in a full run), strategy and challenge 12 (strategist 9, V140), copy 6, media plan 6, verifier 2, the coordinator's own time 5.
 
 ## Simulation runs
 
