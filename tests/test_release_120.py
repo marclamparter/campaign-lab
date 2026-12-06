@@ -450,3 +450,32 @@ class PageFixes(unittest.TestCase):
 
     def test_V161_brand_proof_points_from_the_brand_file(self):
         self.assertTrue(self.by["harvey-command-center"][1]["05-brand"]["found"].startswith("12 proof points"))
+
+
+class OpenDashboard(unittest.TestCase):
+    """V163: the wrap-up opens the dashboard and prints its link; the link only when opening fails."""
+
+    def make(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cl_make", os.path.join(PLUGIN, "dashboard", "v7-publish", "make.py"))
+        m = importlib.util.module_from_spec(spec)
+        import _lab
+        with mock.patch.dict(os.environ, {"CLAUDE_PROJECT_DIR": _lab.PROJECT}):
+            spec.loader.exec_module(m)
+        return m
+
+    def test_V163_open_per_platform_and_link_only_on_failure(self):
+        m = self.make()
+        calls = []
+        ok = lambda cmd, **kw: (calls.append(cmd), mock.Mock(returncode=0))[1]
+        for plat, first in (("darwin", "open"), ("linux", "xdg-open"), ("win32", "cmd")):
+            with mock.patch.object(m.sys, "platform", plat), mock.patch.object(m.subprocess, "run", ok):
+                lines = m.open_lines("/p/dashboard/preview.html")
+            self.assertEqual(calls[-1][0], first)
+            self.assertEqual(lines, ["Dashboard: file:///p/dashboard/preview.html", "Your dashboard is open in your browser."])
+        self.assertEqual(calls[-1][:4], ["cmd", "/c", "start", ""])
+        with mock.patch.object(m.subprocess, "run", side_effect=OSError("no browser")):
+            self.assertEqual(m.open_lines("/p/dashboard/preview.html"), ["Dashboard: file:///p/dashboard/preview.html"])
+        with mock.patch.object(m.subprocess, "run", lambda cmd, **kw: mock.Mock(returncode=1)):
+            self.assertEqual(len(m.open_lines("/p/dashboard/preview.html")), 1)
+        self.assertIn("cl-dashboard --open", read_p("skills", "run", "reference.md"))

@@ -28,6 +28,24 @@ OUT = os.path.join(PROJECT, "dashboard")
 RUNS = {r["n"]: r["folder"] for r in lab_map.read_runs(PROJECT)}
 
 
+OPENED = "Your dashboard is open in your browser."
+
+
+def open_page(path):
+    """V163: the page in the default browser (macOS open, Linux xdg-open, Windows start); False when that fails."""
+    cmd = {"darwin": ["open", path], "win32": ["cmd", "/c", "start", "", path]}.get(sys.platform, ["xdg-open", path])
+    try:
+        return subprocess.run(cmd, capture_output=True, timeout=20).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def open_lines(path):
+    """The wrap-up's lines (pasted as printed, V156): the clickable link, and the one line when the browser opened."""
+    link = "file://" + os.path.abspath(path)
+    return ["Dashboard: " + link] + ([OPENED] if open_page(path) else [])
+
+
 def main():
     page = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
     if not RUNS:
@@ -74,6 +92,8 @@ def main():
             raise SystemExit("Overlap test failed:\n" + "\n".join(fails))
     else:
         print("Overlap test skipped: Chrome not found")
+    if "--open" in sys.argv[1:]:  # V163: the wrap-up opens it
+        print("\n".join(open_lines(os.path.join(OUT, "preview.html"))))
 
 
 def write_preview(page, combined):
