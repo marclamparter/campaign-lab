@@ -12,9 +12,11 @@ It works for any company. The plugin holds the rules, agents and scripts; your c
 
 > **Quick start**, in Claude Code (on the dashboard, "install" in the "/ install first, then run" bar shows these same three steps):
 >
-> 1. `/plugin marketplace add marclamparter/campaign-lab`
-> 2. `/plugin install campaign-lab@campaign-lab`, then restart Claude Code
+> 1. `Install the Campaign Lab plugin: run claude plugin marketplace add marclamparter/campaign-lab, then claude plugin install campaign-lab@campaign-lab.` Paste this into Claude Code.
+> 2. Restart Claude Code.
 > 3. `/campaign-lab:run` in a folder for your Campaign Lab project. The first time, it sets up the folder for you.
+>
+> Or type it yourself: `/plugin marketplace add marclamparter/campaign-lab`, then `/plugin install campaign-lab@campaign-lab`.
 >
 > Then answer the Setup screens. At each of the 3 checkpoints, **Approve**, pick **Change an earlier answer**, or type your changes. You can press **Esc** or ask a question at any time. The full install, with the marketing plugin and the terminal commands, is below.
 

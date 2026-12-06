@@ -29,8 +29,8 @@ class Source(unittest.TestCase):
     def test_V67_lab_map_steps_are_the_readme_quick_start(self):
         steps = lab_map.load(PLUGIN)["dashboard"]["install"]
         readme = readme_steps()
-        self.assertEqual(len(readme), 3)
-        self.assertEqual([s["cmd"] for s in steps], [c for c, _ in readme])  # word for word, in order
+        self.assertEqual(len(steps), 3)
+        self.assertEqual([s["cmd"] for s in steps if s.get("cmd")], [c for c, _ in readme])  # word for word, in order (V162: restart has no command)
         for s, (_, rest) in zip(steps, readme):  # "then restart Claude Code" where the README says it
             if s.get("then"):
                 self.assertIn(s["then"], rest)
@@ -42,7 +42,7 @@ class Source(unittest.TestCase):
 PAGE = """(async function(){var sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 var q=function(x){return document.querySelector(x)},vis=function(e){return !!e&&getComputedStyle(e).display!=='none'&&e.offsetParent!==null};
 var steps=function(){return [].map.call(document.querySelectorAll('#co-q .co-step'),function(li){return {n:li.querySelector('.co-n').textContent,
-cmd:li.querySelector('code').textContent,copy:li.querySelector('[data-cmd]').getAttribute('data-cmd')}})};
+cmd:li.querySelector('code')?li.querySelector('code').textContent:null,copy:li.querySelector('[data-cmd]')?li.querySelector('[data-cmd]').getAttribute('data-cmd'):null}})};
 var bar=[].map.call(document.querySelectorAll('#co .co-bar button'),function(b){var c=getComputedStyle(b),h=getComputedStyle(b,'::after');
 return {text:b.textContent,cls:b.className,bg:c.backgroundColor,border:c.borderTopWidth,line:c.borderTopColor,cursor:c.cursor,size:c.fontSize}});
 var pills=[].map.call(document.querySelectorAll('.v6-more .v6-pill'),function(b){var c=getComputedStyle(b);return {bg:c.backgroundColor,border:c.borderTopWidth,line:c.borderTopColor,weight:c.fontWeight}});
@@ -79,7 +79,7 @@ class Page(unittest.TestCase):
                 time.sleep(.25)
             got = ev(PAGE)
             with self.subTest(width=w):
-                want = [{"n": "%d." % (i + 1), "cmd": x["cmd"], "copy": x["cmd"]} for i, x in enumerate(steps)]
+                want = [{"n": "%d." % (i + 1), "cmd": x.get("cmd"), "copy": x.get("cmd")} for i, x in enumerate(steps)]  # V162: restart has none
                 # V70 collapsed: a calm full-width bar, "/ install first, then run", the two words with hairline outlines, no fill
                 words = ["/", "install", "first, then", "run"]
                 self.assertEqual([x["text"] for x in got["bar"]], ["install", "run"])

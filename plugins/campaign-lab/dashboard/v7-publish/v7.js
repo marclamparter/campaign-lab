@@ -271,9 +271,9 @@
   function stepsHtml(list, from) {
     return '<ol class="co-steps-l">' + list.map(function (s, i) {
       return '<li class="co-step"><span class="co-n">' + (from + i + 1) + '.</span><span class="co-sl"><span class="co-lab">' + esc(s.label) +
-        (s.then ? ' · <em>' + esc(s.then) + '</em>' : '') + '</span><code>' + esc(s.cmd) + '</code></span>' +
-        '<button type="button" class="co-copy co-cmd" data-cmd="' + esc(s.cmd) + '" aria-label="Copy ' + esc(s.cmd) + '" title="Copy">' + COPY_SVG + '</button></li>';
-    }).join("") + '</ol>';
+        (s.then ? ' · <em>' + esc(s.then) + '</em>' : '') + '</span>' + (s.cmd ? '<code>' + esc(s.cmd) + '</code>' : '') + '</span>' +
+        (s.cmd ? '<button type="button" class="co-copy co-cmd" data-cmd="' + esc(s.cmd) + '" aria-label="Copy ' + esc(s.cmd) + '" title="Copy">' + COPY_SVG + '</button>' : '') + '</li>';
+    }).join("") + '</ol>' + (from === 0 && (lab().dashboard || {}).install_alt ? '<p class="co-alt">' + esc(lab().dashboard.install_alt) + '</p>' : '');  // V162: a step may have no command
   }
   function runRow() {
     var r = steps()[steps().length - 1] || { label: "Start a run", cmd: RUN };
