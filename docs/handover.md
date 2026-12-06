@@ -23,7 +23,7 @@ From the xAI full run (105 min of machine time against a 32-minute estimate): `d
 
 ## The Cohere Full run (1.2.0-dev.6, 2026-12-05) and the plan for the next round
 
-**Status: plan only, waiting for the owner's yes. Nothing below is built.** Checked against every earlier lesson (rules.md, docs/research, learnings.md, run notes); the first draft broke several and was changed. The run lives in the Campaign Lab project (`~/Desktop/campaign-lab-work/runs/2026-12-05-cohere-run`), not in this repo.
+**Status: the owner said yes to S1–S8, E1–E8 and Quick cuts (a) and (b) on 2026-12-06; the probes are done; the per-step budgets below wait for the owner's look before building.** Checked against every earlier lesson (rules.md, docs/research, learnings.md, run notes); the first draft broke several and was changed. The run lives in the Campaign Lab project (`~/Desktop/campaign-lab-work/runs/2026-12-05-cohere-run`), not in this repo.
 
 ### What was measured
 
@@ -84,20 +84,42 @@ All new times stay labelled "estimated" in `questions.json`, the README, `effort
 | E7 | Checkpoint 3 showed about 90 MQL, the final simulation about 83. | Both are right: 83 is the paid part in 42 days; 90 adds organic over 12 months. V99 (paid result first) is not enforced at checkpoint 3. Enforce it: the paid number for the window, organic on its own line "12-month forecast, not confirmed". The stale split in the final summary came from a typed option label: labels are built by code from the mix. | V99 | Hard check: checkpoint 3's MQL P50 equals the chosen paid P50 in `08-simulation`; test |
 | E8 | All ad libraries were blocked for all 8 competitors. | Chrome was already the rule (rules.md:132) and was tried: in xAI, 57 Chrome calls left LinkedIn unreadable and got only domain counts from Google. Claude Design ran out of turns on browser reads. RV1 keeps ad libraries to counts only. So: (1) stop after the first block per library, not per competitor (new, saves time); (2) use Chrome only for the Google Ads Transparency Center domain counts, which worked; (3) an optional paid connection for a search API with a Transparency Center endpoint (e.g. SerpApi, to be verified). The Meta Ad Library API is dropped: outside the EU it covers political and issue ads only, little use for B2B. | rules.md:132, RV1, learnings (browser turns) | Ads-analyst order in its agent file; test that a block is recorded once per library |
 
-### Probes before building (each one decides a fix)
+### Probe results (2026-12-06, a small test plugin and `claude -p`)
 
-1. Is `maxTurns` enforced for plugin agents, and how are turns counted? (S1)
-2. Is `effort:` in plugin agent frontmatter honoured? (S4)
-3. Does a failing PreToolUse hook block (`onFailure`)? (S5)
-4. Does the SubagentStop hook carry the agent type, so it knows which step ended? (S6)
+1. **`maxTurns` is enforced** for plugin agents: an agent with `maxTurns: 3` stopped after 3 of 10 asked-for calls. A turn is one model message, and one message can hold several tool calls. That is why Cohere's strategist made 27 calls under a limit of 20 and still ran out.
+2. **`effort:` is honoured** in plugin agent frontmatter. On the same planning prompt with Sonnet, `low` used 731 output tokens in 11 s and `high` used 1,894 in 23 s. That is one sample, so treat it as a direction.
+3. **A failing PreToolUse hook does not block**, even with `onFailure: block` (exit 1 let the Write through). A check only blocks with an explicit deny (exit 2 or `permissionDecision: deny`), which is how `guard_write.py` already works. S5 uses deny only.
+4. **SubagentStart and SubagentStop carry `agent_type` and `agent_id`**, but **SubagentStop did not fire when the agent hit its turn limit**. So the hook can stamp `end` for normal ends, and the coordinator's `cl-time end` stays only as the fallback after a turn-limit notice.
+
+### Per-step budgets, now vs target (owner's targets, 2026-12-06)
+
+Goal: efficiency, not more features. Something is added only if it replaces something slower or keeps the run safe and working. The rule for every step: numbers live in files written by code, and judgement lives in agent files. A checkpoint change to numbers then needs no agent pass, and the KUKA lesson still holds because the file holding the split is updated, by code, before the next step.
+
+"Now" is the Cohere Full run's machine time per stage, without the sleep (the stages add up to 93.7).
+
+| Stage | Now | Target | What it does that changes none of the five decisions → cut, or move to code | How it hits the target |
+|---|---|---|---|---|
+| **Research wave** (5 agents in parallel, then the merge) | 13.0 + merge 3.7 | **12 max** (plan 9) | Competitors: `cross_check` prose, `also_seen`, social recency → cut; sources as id + URL only. Content: one-day volume/quality snapshots → cut; homepage history (teardowns) → weekly watch only; keep content gaps and plan implications. Ads: one attempt per library, not per competitor (E8); `trade_media` is also in market → kept once, in market. Market: holidays (also at Setup) → kept once, at Setup. Brand: detail on product lines not chosen (3.5 KB) → only the chosen product; `channels` (same as competitors) → cut. | Market researcher split into two parallel briefs (S8), with full caps kept. Step files under the 8 KB flag. Copywriter-style trims don't apply here: Full keeps every check. The merge runs by `cl-merge` (it exists); the coordinator only reads its output. |
+| **Strategy + challenge** (including the checkpoint-2 update) | 37.3 (strategy 10.9 + retry 7.3, challenger 4.7 + retry 2.1, checkpoint pass 7.1, gaps) | **8** | Strategy: `stop_rules` and `assumptions` (the media planner owns them) → cut; `channels_rejected` (market already scores channels) → one line naming the scoring; `to_confirm` → code collects it from every file's `gaps`; organic plan (1.6 KB) → 3 lines; the split's numbers → the balance output written by `cl-simulate` (exists). Challenger: `reasoning` prose (its contradictions say it) → cut; options written as balance-input changes only. | One strategist pass at `effort: medium`, about 4 min, with turn limit 30 and the file written after the first usable result (S1). Challenger at `medium`, about 2.5 min. Checkpoint 2: the bolder pick runs by code; the strategist is resumed (Edit only, about 1.5 min) only when the hook or channel reasoning changes. |
+| **Copy** | 13.9 | **6** | `hook_why`, `cta_why`, `hypothesis` → one line together; `variants` → one alternate headline per piece; `claims` list → built by code from the `{P7}` tags. Kept in Full: every piece (V110), the second language, form fields and offer (V85). | Copywriter at `effort: low` (probe: about half the time). A per-piece shape: headline, alternate, at most 2 body lines, call to action; landing page 5 lines. |
+| **Media plan** (including the checkpoint-3 update) | 26.6 (13.3 + retry 5.3 + checkpoint pass 8.0) | **6** | Option results, `costs`, `assumptions` and `assumption_gaps` repeat the simulation input → code writes them into `08-simulation.json` (code owns it); `summary`, `key_findings` and `decisions` (4.3 KB) → 3 lines; `segment_check`, `connections` → cut. | `cl-plan` drafts the simulation input from the balance and the planner edits it (S3). The planner writes only judgement: stop rules, learning budgets, scale steps, and the sources of the top 3 inputs (V89, kept). `effort: medium`. Checkpoint 3: `cl-simulate --rebalance` (code only); the media plan has no numbers to update, so there is no pass. |
+| **Coordinator alone** | 20.0 (Setup 4.4, merge and checkpoint 1 prep, 35 clock stamps, 49 `state.json` edits, 36 ad-hoc reads, 18 `inputs.md` edits) | **5** | Clock stamps → SubagentStop hook. `state.json` edits → `cl-state`. Checkpoint summaries and ad-hoc reads → `cl-checkpoint`. `inputs.md` edits after Setup → `cl-state setup`, which writes them from `setup_answers` (18 edits become 1 call). Holidays: about 6 WebSearch calls → one search per country, at most. | Each of the 224 tool calls was a model turn; target is about 50. Briefs keep their four parts at about 1,500 characters (V102). |
+| **Verify, simulation, recommendation** | 3.0 + 4.7 | **3** | Recommendation: everything except the 3-line story (budget, channel, expected, stop rules, trigger points, sensitivities, break-even, to-confirm) → drafted by code from the step files (X3). | Verifier: Haiku, V87 scope kept, about 2 min. Simulation by `cl-simfiles` (exists, 0.2 min). Recommendation: code draft plus the coordinator's story, about 0.5 min. |
+| **Total, Full** | **93.7** | **≤ 40** | | Critical path: research 9 + strategy 8 + max(copy 6 then verify 2, media 6) 8 + simulation and recommendation 1 + coordinator 5 ≈ **31 min planned**, **40 at the targets' upper ends**. Both estimated until a real run measures them. |
+| **Total, Quick** | – | **< 25** | Quick cuts (a) and (b), approved 2026-12-06: copy in the main language only (the second language is added at the final step), and no verifier when the code check finds no untagged fact. No challenger (V119). Research reuse. | Research 5 + strategy 4 + copy 4 beside media 4 + simulation and recommendation 1 + coordinator 3 ≈ **17 min planned**, estimated. |
+
+The fixes S1–S8 and E1–E8 above stay as written (the owner's yes, 2026-12-06), with these changes:
+- E8 drops the paid search-API connection (a new feature that doesn't replace anything slower).
+- S2 and S3 move the media plan's numbers into code-owned files instead of having the planner rewrite them.
+- E4 and S6 share `cl-state`.
 
 ### Purpose
 
-The owner will paste a shortened purpose. Give an opinion first (is it better than the current one), and apply it only after the owner's yes.
+The owner's shortened purpose (2026-12-06) is better: half the length, and the five decisions are named, so "cut or keep light any step that doesn't change one of the five decisions" is a test every step can be checked against. It loses three things worth keeping, about a dozen words: what the funnel is, what an option shows, and where offer and messaging come from (without that, competitor and ads research have no stated reason to exist). Proposed wording and the owner's answer are in the conversation; apply only after the owner's yes.
 
 ### Build order after the yes
 
-The probes first, then E6 (stop runs editing the plugin), S1, S6, S5, S2, S3, S7, S4, S8, then E1–E5, E7, E8. Bump the dev version on every commit and run `tools/test_affected.py` before each one. Before/after plan quality on the Cohere inputs for S3, S4 and S7. Then one real Full run (and Quick if time), measured with `cl-time <run> report`, before the 1.2.0 release.
+Probes done (above). Then E6 (stop runs editing the plugin), S1, S6, S5, S2, S3, S7, S4, S8, then E1–E5, E7, E8. Bump the dev version on every commit and run `tools/test_affected.py` before each one. Before/after plan quality on the Cohere inputs for S3, S4 and S7. Then one real Full run (and Quick if time), measured with `cl-time <run> report`, before the 1.2.0 release.
 
 ## Next
 
