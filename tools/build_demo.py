@@ -32,6 +32,26 @@ def stamp(page, v):
     return page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="campaign-lab-version" content="%s">' % v, 1)
 
 
+URL = "https://marclamparter.github.io/campaign-lab/demo/"
+SOCIAL = [  # the link preview LinkedIn, X, Facebook, WhatsApp and Slack show; og.png sits beside the page
+    ("property", "og:title", "Campaign Lab: plan your campaign before you spend"),
+    ("property", "og:description", "Free, open-source B2B campaign simulator for Claude Code. Channel mix, budget, KPIs, funnel, offer."),
+    ("property", "og:image", URL + "og.png"),
+    ("property", "og:image:width", "1200"),
+    ("property", "og:image:height", "630"),
+    ("property", "og:url", URL),
+    ("property", "og:type", "website"),
+    ("name", "twitter:card", "summary_large_image"),
+]
+
+
+def social(page):
+    """The page with the link-preview tags in its head (tests/test_demo.py checks them)."""
+    page = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>', "", page)
+    tags = "".join('<meta %s="%s" content="%s">' % t for t in SOCIAL)
+    return page.replace("</title>", "</title>" + tags, 1)
+
+
 def build():
     v = version()
     tmp = os.path.realpath(tempfile.mkdtemp(prefix="cl-demo-"))
@@ -51,7 +71,7 @@ def build():
     hit = LOCAL.search(page) or (tmp in page and tmp)
     if hit:
         raise SystemExit("demo not written: the page holds a local path (%s)" % (hit.group(0) if hasattr(hit, "group") else hit))
-    page = stamp(page, v)
+    page = social(stamp(page, v))
     if 'content="%s"' % v not in page:
         raise SystemExit("demo not written: could not stamp the version")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -35,6 +35,21 @@ class Demo(unittest.TestCase):
         self.assertIsNone(build_demo.LOCAL.search(self.page))
         self.assertTrue(os.path.exists(os.path.join(REPO, "docs", ".nojekyll")))
 
+    def test_V9_link_preview(self):
+        """LinkedIn, X, Facebook, WhatsApp and Slack read og:title, og:description and og:image (build_demo.social)."""
+        tags = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[\w:]+)" content="([^"]*)">', self.page.split("</head>")[0]))
+        for k in ("og:title", "og:description", "og:image"):
+            self.assertTrue(tags.get(k), "the demo has no %s: run python3 tools/build_demo.py" % k)
+        img = tags["og:image"]
+        site = "https://marclamparter.github.io/campaign-lab/"
+        self.assertTrue(img.startswith(site), "og:image must be an absolute https URL on the Pages site: %s" % img)
+        path = os.path.join(REPO, "docs", *img[len(site):].split("/"))
+        self.assertTrue(os.path.isfile(path), "og:image points at a file that doesn't exist: %s" % img)
+        with open(path, "rb") as f:
+            head = f.read(24)
+        self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n", "og:image is not a PNG")
+        self.assertEqual((int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")), (1200, 630))
+
     def test_V9_readme_links_the_demo(self):
         top = open(os.path.join(REPO, "README.md"), encoding="utf-8").read().split("## Install")[0]
         self.assertIn("https://marclamparter.github.io/campaign-lab/demo/", top)
