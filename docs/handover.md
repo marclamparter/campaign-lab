@@ -4,7 +4,7 @@ For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugi
 
 ## Start here
 
-**Version and branch.** **1.2.4 is released** (2026-12-09: the Architecture as one flow with categories on hover, Setup as checkpoint 0, V164; the regroup of commit 0478e8c reverted; any regroup now needs a mockup and the owner's yes). **1.2.3** (2026-12-07; patches: install by pasting one line into Claude Code, then a new session, V162; the wrap-up opens the dashboard, V163). **1.2.0** (same day): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
+**Version and branch.** **1.2.5 is released** (2026-12-09: a test that every image a README links to is in the repository; releases push only main and the tag, `tools/push_release.py`). **1.2.4** (2026-12-09: the Architecture as one flow with categories on hover, Setup as checkpoint 0, V164; the regroup of commit 0478e8c reverted; any regroup now needs a mockup and the owner's yes). **1.2.3** (2026-12-07; patches: install by pasting one line into Claude Code, then a new session, V162; the wrap-up opens the dashboard, V163). **1.2.0** (same day): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
 
 **Commits on `plan-balancing` since main (oldest first):**
 
@@ -135,6 +135,11 @@ Per `CLAUDE.md`:
 3. Run the full suite with `python3 -m pytest`. The artifact digest test runs at release (V63). Then run `claude plugin validate plugins/campaign-lab`.
 4. Republish the artifact "Campaign Lab v7": run `python3 tools/publish_artifact.py prepare <dir>`, upload, read it back, then `record campaign-lab--v1.2.0 <dir> <live-dir>`, and commit `docs/artifact.json`. If this fails, stop: never push.
 5. Commit, tag `campaign-lab--v1.2.0`, and push main and the tag. Merge `plan-balancing` into main first.
+
+## Parked
+
+- **Architecture dialog fit at 1440×900.** Since 1.2.4 the picture fits a 1440×900 window, but the dialog ends just below the bottom edge, so the small "Details" fold needs a short scroll. Parked 2026-12-09 at the owner's request; a fix changes the layout, so it needs a mockup and the owner's yes first.
+- **README Architecture image: the diagram alone.** `docs/architecture.png` should show only the Architecture picture (no dashboard behind the dialog), at 2× so it reads sharply on GitHub. `tools/screenshots.py` takes it today as the open dialog over the page at 1×. Parked 2026-12-09 at the owner's request.
 
 ## Approved architecture layouts
 

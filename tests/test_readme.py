@@ -75,6 +75,28 @@ class Readme(unittest.TestCase):
         self.assertFalse(re.findall(rb"tEXt|iTXt|zTXt", data), "no text metadata in the PNG")
 
 
+class ReadmeImagesInTheRepo(unittest.TestCase):
+    """Every image a README links to is in the repository (tracked by git, staged counts), so GitHub can show it."""
+
+    def test_every_linked_image_is_tracked(self):
+        import subprocess
+        tracked = set(subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True, check=True).stdout.split("\n"))
+        readmes = sorted(f for f in tracked if os.path.basename(f).lower() == "readme.md")
+        self.assertIn("README.md", readmes)
+        missing, seen = [], 0
+        for f in readmes:
+            text = read(REPO, f)
+            for src in re.findall(r"!\[[^\]]*\]\(([^)\s]+)[^)]*\)", text) + re.findall(r"<img[^>]+src=[\"']([^\"']+)", text):
+                if re.match(r"[a-z]+:|//|#", src):
+                    continue  # a web image or an anchor: not a repository file
+                seen += 1
+                path = os.path.normpath(os.path.join(os.path.dirname(f), src.split("?")[0].split("#")[0]))
+                if path not in tracked or not os.path.isfile(os.path.join(REPO, path)):
+                    missing.append("%s links %s" % (f, src))
+        self.assertGreaterEqual(seen, 2)  # the dashboard and the Architecture screenshots at least
+        self.assertEqual(missing, [], "add the image to the repository (git add) or fix the link")
+
+
 class ReadmeMatchesTheBuild(unittest.TestCase):
     """V72: every release retakes the screenshots from the built demo and checks the README's text against it."""
     DEMO = os.path.join(REPO, "docs", "demo", "index.html")
