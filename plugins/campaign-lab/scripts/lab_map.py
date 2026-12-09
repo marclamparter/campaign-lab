@@ -17,6 +17,7 @@ Usage: python3 scripts/lab_map.py [project-root]   prints the lab map as JSON (c
 build_dashboard.py imports load() and writes it as the `lab` dataset.
 """
 import glob
+import itertools
 import json
 import os
 import re
@@ -334,6 +335,7 @@ def arrow(cx, y1, y2):
 
 
 LINE, SOFT, MUTED, INK, GREEN = "#DDE3DC", "#AAB5AE", "#66766F", "#1C2B26", "#2E6B57"
+CP_INK, CP_SOFT = "#1F4D3D", "#4E7565"  # text on a green checkpoint bar: title, its short line
 
 
 def wrap(s, width, px=6.1):
@@ -360,155 +362,187 @@ def chip_rows(skills, width):
     return out
 
 
+def categories(lab):
+    """V164: each Architecture item's category (lab map, architecture.categories): a category runs from its `from` item
+    up to the next category's, in run order. Only the hover shows them; the picture has no category titles."""
+    cats = lab["architecture"].get("categories") or fail("lab map architecture has no categories")
+    keys = ["setup"] + [it["key"] for c in lab["columns"] for it in c["items"]]
+    starts = {c["from"]: c for c in cats}
+    for c in cats:
+        if c["from"] not in keys:
+            fail("architecture category %s starts at %s, which is not an Architecture item" % (c["name"], c["from"]))
+    if keys[0] not in starts:
+        fail("the first architecture category must start at setup")
+    out, cur = {}, None
+    for k in keys:
+        cur = starts.get(k, cur)
+        out[k] = cur
+    return out
+
+
 def svg(lab):
     """The Architecture picture, drawn from the lab map: columns, arrows, dashed script boxes, green checkpoint bars.
     Dashboard style (V14): serif headings, thin light lines, green only for checkpoints, skill chips under each agent."""
     A, block = lab["architecture"], lab["block"]
     fill = lambda s: s.format(**lab["placeholders"])
     out = ['<rect width="1200" height="{H}" fill="#FAFBF9"/>',
-           text(40, 50, A["title"], 30, INK, family=SERIF, extra='letter-spacing="-.2"').replace(' >', '>'),
-           # the coordinator as one slim line
-           '<rect x="40" y="76" width="1120" height="34" rx="6" fill="#FFFFFF" stroke="%s" stroke-width=".75"/>' % LINE,
-           text(56, 97, "Coordinator", 10.5, MUTED, "600", extra=CAPS),
-           text(150, 97.5, A["coordinator"], 13, INK, "600"),
-           text(372, 97, A["coordinator_summary"], 11.5, MUTED),
-           # Setup: neutral (green is for checkpoints); clickable like a checkpoint
-           '<rect x="40" y="122" width="1120" height="38" rx="6" fill="#F0F3EF"/>',
-           text(56, 146, "Setup", 13, INK, "600"),
-           text(110, 145.5, lab["setup_summary"], 11.5, MUTED),
-           text(1144, 146, A["you_decide"], 12, INK, "600", "end"),
-           '<rect x="40" y="122" width="1120" height="38" fill="transparent" data-cp="0" role="button" tabindex="0" aria-label="Setup: its questions" style="cursor:pointer"/>',
-           '<g>']
+           text(40, 36, A["title"], 22, INK, family=SERIF),
+           # Setup is checkpoint 0: the same green bar, its short line below; the coordinator is told in its pop-up (V164)
+           '<rect x="40" y="52" width="1120" height="58" rx="6" fill="#D9E8DF"/>',
+           '<rect x="40" y="52" width="3" height="58" fill="%s"/>' % GREEN,
+           text(56, 76, A["setup"], 13, CP_INK, "600"),
+           text(56, 94, A["setup_line"], 11.5, CP_SOFT),
+           text(1144, 76, A["you_decide"], 12, CP_INK, "600", "end"),
+           '<rect x="40" y="52" width="1120" height="58" fill="transparent" data-cp="0" role="button" tabindex="0" aria-label="Setup: its questions" style="cursor:pointer"/>']
     cps = {c["n"]: c for c in lab["checkpoints"]}
-    W, cols = 340, lab["columns"]
-    for ci, col in enumerate(cols):  # phase headings first
-        x = 40 + 390 * ci
-        out += [text(x, 206, str(col["phase"]["n"]), 22, MUTED, family=SERIF),
-                text(x + 20, 206, col["phase"]["name"], 22, INK, family=SERIF),
-                '<line x1="%d" y1="218" x2="%d" y2="218" stroke="%s" stroke-width=".75"/>' % (x, x + W, LINE)]
-    bottoms, links = [], []
-    for ci, col in enumerate(cols):
-        x = 40 + 390 * ci
-        y, prev, first_mid, last_mid, wave, loop = 218, None, None, None, None, None
-        held, loop_mids = [], []  # inside a loop, its arrows are drawn after its last box, with the rework line
+    W = 340
+    cat_of = categories(lab)
 
-        def end_loop():
-            nonlocal y, prev, held, loop_mids
-            lp = block["loops"][loop]
-            out.extend(held)
-            if len(loop_mids) > 1:
-                right, a, z = x + 296, loop_mids[0], loop_mids[-1]
-                mid = (a + z) // 2 if (a + z) % 2 == 0 else (a + z) / 2.0
-                out.append('<path d="M%d,%d H%d V%d H%d" fill="none" stroke="%s" stroke-width=".75" stroke-dasharray="3 3" marker-end="url(#arch-ah)"/>'
-                           % (right, z, right + 22, a, right, SOFT))
-                # V14: the rework label stays inside the column (x + 330 < x + W), so a stacked column never cuts it
-                out.append(text(right + 34, mid, lp["back"], 10.5, MUTED, "500", "middle",
-                                extra='transform="rotate(90 %d %s)"' % (right + 34, num(mid))).replace('" >', '">'))
-            out.append(text(x, y + 22, lp["note"], 11.5, MUTED))
-            y, prev, held, loop_mids = y + 22, "note", [], []
+    def draw(cols):
+        """The columns, no headings: (svg parts, bottoms, links between columns, each item's box for the hover)."""
+        out, zones = [], []
+        bottoms, links = [], []
+        for ci, col in enumerate(cols):
+            x = 40 + 390 * ci
+            y, prev, first_mid, last_mid, wave, loop = 126, None, None, None, None, None
+            held, loop_mids = [], []  # inside a loop, its arrows are drawn after its last box, with the rework line
 
-        for it in col["items"]:
-            k, in_loop = it["kind"], it.get("loop")
-            if loop and in_loop != loop:
-                end_loop()
-            label = None  # a new wave or loop starts with a small grey label, no arrow
-            if it.get("wave") and it["wave"] != wave:
-                label = block["waves"][str(it["wave"])]
-            if in_loop and in_loop != loop:
-                label = block["loops"][in_loop]["label"]
-            arrow_at = None
-            if label:
-                base = 240 if prev is None else y + (30 if prev == "agent" else 34)
-                out.append(text(x, base, label, 11.5, MUTED, "500"))
-                top = base + 10
-            elif prev is None:
-                top = 250
-            elif k == "subscript":
-                top = y + 8
-            elif prev == "agent" and wave and it.get("wave") == wave:
-                top = y + 8  # same wave: side by side in time, no arrow
-            elif prev == "note":
-                top, arrow_at = y + 28, y + 13
-            elif prev == "subscript":
-                top, arrow_at = y + 16, y + 3
-            elif in_loop and in_loop == loop:
-                top, arrow_at = y + 32, y + 3
-            else:
-                top, arrow_at = y + 24, y + 3
-            w = 296 if in_loop else W
-            cx = x + w / 2.0
-            if arrow_at is not None:
-                (held if in_loop and in_loop == loop else out).append(arrow(x + W / 2.0 if prev == "note" else cx, arrow_at, top - 3))
-            chips = chip_rows(it.get("skills") or [], w - 28) if k == "agent" else []
-            extra = (max(r for r, *_ in chips) + 1) * 20 + 4 if chips else 0
-            details = it.get("details") or []  # V14: lines that belong to a box (the wrap-up's files) sit inside it
-            summ = wrap(fill(it.get("summary") or ""), w - 28) if k in ("agent", "coordinator") else []
-            more = 15 * (len(summ) - 1) if summ else 0  # V55: every summary line inside its card
-            h = {"agent": 58 + extra + more, "coordinator": 58 + more + (18 * len(details) + 4 if details else 0), "script": 38, "subscript": 50,
-                 "checkpoint": 44}.get(k) or \
-                fail("flow item %s has an unknown kind %s" % (it.get("key"), k))
-            if k in ("agent", "coordinator"):
-                out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="#FFFFFF" stroke="%s" stroke-width=".75"/>' % (x, top, w, h, LINE))
-                out.append(text(x + 14, top + 17, "Agent" if k == "agent" else "Coordinator", 10.5, MUTED, "600", extra=CAPS))
-                if k == "agent" and it.get("model"):
-                    out.append(text(x + w - 14, top + 17, it["model"], 10.5, MUTED, anchor="end"))
-                out.append(text(x + 14, top + 35, it.get("label") or it["name"], 13.5, INK, "600"))
-                for li, line in enumerate(summ):
-                    out.append(text(x + 14, top + 50 + 15 * li, line, 11.5, MUTED))
-                if k == "agent":  # a click opens the agent's back end (v7.js, "v7-agent"); the chips sit above this layer
-                    out.append('<rect x="%d" y="%d" width="%d" height="%d" fill="transparent" data-agent="%s" role="button" tabindex="0" '
-                               'aria-label="%s: back end" style="cursor:pointer"/>' % (x, top, w, h, escape(it["name"]), escape(it.get("label") or it["name"])))
-                    for r, ox, sk, cw in chips:  # V14: skill chips, outline style; a click shows what the skill does
-                        cy = top + 62 + more + 20 * r
-                        out.append('<g class="arch-chip" data-skill="%s" role="button" tabindex="0" aria-label="Skill %s" style="cursor:pointer">'
-                                   '<rect x="%d" y="%d" width="%d" height="16" rx="8" fill="#FFFFFF" stroke="%s" stroke-width=".75"/>%s</g>'
-                                   % (escape(sk), escape(sk), x + 14 + ox, cy, cw, SOFT, text(x + 14 + ox + 7, cy + 11.5, sk, 10, MUTED)))
-            elif k == "script":
-                out.append('<rect x="%d" y="%d" width="%d" height="38" rx="6" fill="none" stroke="%s" stroke-width=".75" stroke-dasharray="3 3"/>' % (x, top, w, SOFT))
-                out.append(text(x + 14, top + 23.0, "Script", 10.5, MUTED, "600", extra=CAPS))
-                out.append(text(x + 66, top + 23.5, it["name"], 12.5, INK, "600"))
-            elif k == "subscript":
-                out.append('<path d="M%d,%d V%d H%d" fill="none" stroke="%s" stroke-width=".75"/>' % (x + 14, y, top + 25, x + 28, LINE))
-                out.append('<rect x="%d" y="%d" width="%d" height="50" rx="6" fill="none" stroke="%s" stroke-width=".75" stroke-dasharray="3 3"/>' % (x + 28, top, W - 28, SOFT))
-                out.append(text(x + 42, top + 19.0, "Script", 10.5, MUTED, "600", extra=CAPS))
-                out.append(text(x + 94, top + 19.5, it["name"], 12.5, INK, "600"))
-                out.append(text(x + 42, top + 39.0, fill(it.get("summary") or ""), 11.5, MUTED))
-            else:
-                c = cps.get(it["n"]) or fail("flow names checkpoint %s, which has no heading in SKILL.md" % it["n"])
-                out.append('<rect x="%d" y="%d" width="%d" height="44" rx="6" fill="#D9E8DF"/>' % (x, top, w))
-                out.append('<rect x="%d" y="%d" width="3" height="44" fill="%s"/>' % (x, top, GREEN))
-                out.append(text(x + 16, top + 26.5, "Checkpoint %d · %s" % (c["n"], c["short"]), 13, "#1F4D3D", "600"))
-                out.append(text(x + w - 16, top + 26.5, A["you_decide"], 12, "#1F4D3D", "600", "end"))
-                out.append('<rect x="%d" y="%d" width="%d" height="44" fill="transparent" data-cp="%d" role="button" tabindex="0" '
-                           'aria-label="Checkpoint %d: its questions" style="cursor:pointer"/>' % (x, top, w, c["n"], c["n"]))
-            if first_mid is None:
-                first_mid = top + 29
-            last_mid = top + h // 2 if k != "agent" else top + 29
-            if in_loop:
-                loop_mids.append(top + 29)
-            y = top + h
-            for di, d in enumerate(details):  # inside the box, under its summary
-                dy = top + 72 + more + 18 * di
-                if any(p.startswith("**") for p in d):
-                    spans = "".join('<tspan font-weight="600">%s</tspan>' % escape(p.strip("*"), False) if p.startswith("**")
-                                    else '<tspan fill="%s">%s</tspan>' % (MUTED, escape(p, False)) for p in d)
-                    out.append('<text x="%d" y="%d" font-family="%s" font-size="12" fill="%s">%s</text>' % (x + 14, dy, SANS, INK, spans))
+            def end_loop():
+                nonlocal y, prev, held, loop_mids
+                lp = block["loops"][loop]
+                out.extend(held)
+                if len(loop_mids) > 1:
+                    right, a, z = x + 296, loop_mids[0], loop_mids[-1]
+                    mid = (a + z) // 2 if (a + z) % 2 == 0 else (a + z) / 2.0
+                    out.append('<path d="M%d,%d H%d V%d H%d" fill="none" stroke="%s" stroke-width=".75" stroke-dasharray="3 3" marker-end="url(#arch-ah)"/>'
+                               % (right, z, right + 22, a, right, SOFT))
+                    # V14: the rework label stays inside the column (x + 330 < x + W), so a stacked column never cuts it
+                    out.append(text(right + 34, mid, lp["back"], 10.5, MUTED, "500", "middle",
+                                    extra='transform="rotate(90 %d %s)"' % (right + 34, num(mid))).replace('" >', '">'))
+                out.append(text(x, y + 22, lp["note"], 11.5, MUTED))
+                y, prev, held, loop_mids = y + 22, "note", [], []
+
+            for it in col:
+                k, in_loop = it["kind"], it.get("loop")
+                if loop and in_loop != loop:
+                    end_loop()
+                label = None  # a new wave or loop starts with a small grey label, no arrow
+                if it.get("wave") and it["wave"] != wave:
+                    label = block["waves"][str(it["wave"])]
+                if in_loop and in_loop != loop:
+                    label = block["loops"][in_loop]["label"]
+                arrow_at = None
+                if label:
+                    base = 148 if prev is None else y + (30 if prev == "agent" else 34)
+                    out.append(text(x, base, label, 11.5, MUTED, "500"))
+                    top = base + 10
+                elif prev is None:
+                    top = 158
+                elif k == "subscript":
+                    top = y + 8
+                elif prev == "agent" and wave and it.get("wave") == wave:
+                    top = y + 8  # same wave: side by side in time, no arrow
+                elif prev == "note":
+                    top, arrow_at = y + 28, y + 13
+                elif prev == "subscript":
+                    top, arrow_at = y + 16, y + 3
+                elif in_loop and in_loop == loop:
+                    top, arrow_at = y + 32, y + 3
                 else:
-                    out.append(text(x + 14, dy, "".join(d), 11.5, MUTED))
-            wave = it.get("wave") if k == "agent" else None
-            loop = in_loop
-            prev = k
-        if loop:
-            end_loop()
-        bottoms.append(y)
-        links.append((x, last_mid, first_mid))
-    for (x, mid, _), (_, _, nxt) in zip(links, links[1:]):  # between columns; hidden when the columns stack
-        out.append('<path class="arch-link" d="M%d,%s H%d V%d H%d" fill="none" stroke="%s" stroke-width=".75" marker-end="url(#arch-ah)"/>'
-                   % (x + W, num(mid), x + W + 25, nxt, x + W + 47, SOFT))
+                    top, arrow_at = y + 24, y + 3
+                w = 296 if in_loop else W
+                cx = x + w / 2.0
+                if arrow_at is not None:
+                    (held if in_loop and in_loop == loop else out).append(arrow(x + W / 2.0 if prev == "note" else cx, arrow_at, top - 3))
+                chips = chip_rows(it.get("skills") or [], w - 28) if k == "agent" else []
+                extra = (max(r for r, *_ in chips) + 1) * 20 + 4 if chips else 0
+                details = it.get("details") or []  # V14: lines that belong to a box (the wrap-up's files) sit inside it
+                summ = wrap(fill(it.get("summary") or ""), w - 28) if k in ("agent", "coordinator") else []
+                more = 15 * (len(summ) - 1) if summ else 0  # V55: every summary line inside its card
+                h = {"agent": 58 + extra + more, "coordinator": 58 + more + (18 * len(details) + 4 if details else 0), "script": 38, "subscript": 50,
+                     "checkpoint": 58}.get(k) or \
+                    fail("flow item %s has an unknown kind %s" % (it.get("key"), k))
+                if k in ("agent", "coordinator"):
+                    out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="#FFFFFF" stroke="%s" stroke-width=".75"/>' % (x, top, w, h, LINE))
+                    out.append(text(x + 14, top + 17, "Agent" if k == "agent" else "Coordinator", 10.5, MUTED, "600", extra=CAPS))
+                    if k == "agent" and it.get("model"):
+                        out.append(text(x + w - 14, top + 17, it["model"], 10.5, MUTED, anchor="end"))
+                    out.append(text(x + 14, top + 35, it.get("label") or it["name"], 13.5, INK, "600"))
+                    for li, line in enumerate(summ):
+                        out.append(text(x + 14, top + 50 + 15 * li, line, 11.5, MUTED))
+                    if k == "agent":  # a click opens the agent's back end (v7.js, "v7-agent"); the chips sit above this layer
+                        out.append('<rect x="%d" y="%d" width="%d" height="%d" fill="transparent" data-agent="%s" role="button" tabindex="0" '
+                                   'aria-label="%s: back end" style="cursor:pointer"/>' % (x, top, w, h, escape(it["name"]), escape(it.get("label") or it["name"])))
+                        for r, ox, sk, cw in chips:  # V14: skill chips, outline style; a click shows what the skill does
+                            cy = top + 62 + more + 20 * r
+                            out.append('<g class="arch-chip" data-skill="%s" role="button" tabindex="0" aria-label="Skill %s" style="cursor:pointer">'
+                                       '<rect x="%d" y="%d" width="%d" height="16" rx="8" fill="#FFFFFF" stroke="%s" stroke-width=".75"/>%s</g>'
+                                       % (escape(sk), escape(sk), x + 14 + ox, cy, cw, SOFT, text(x + 14 + ox + 7, cy + 11.5, sk, 10, MUTED)))
+                elif k == "script":
+                    out.append('<rect x="%d" y="%d" width="%d" height="38" rx="6" fill="none" stroke="%s" stroke-width=".75" stroke-dasharray="3 3"/>' % (x, top, w, SOFT))
+                    out.append(text(x + 14, top + 23.0, "Script", 10.5, MUTED, "600", extra=CAPS))
+                    out.append(text(x + 66, top + 23.5, it["name"], 12.5, INK, "600"))
+                elif k == "subscript":
+                    out.append('<path d="M%d,%d V%d H%d" fill="none" stroke="%s" stroke-width=".75"/>' % (x + 14, y, top + 25, x + 28, LINE))
+                    out.append('<rect x="%d" y="%d" width="%d" height="50" rx="6" fill="none" stroke="%s" stroke-width=".75" stroke-dasharray="3 3"/>' % (x + 28, top, W - 28, SOFT))
+                    out.append(text(x + 42, top + 19.0, "Script", 10.5, MUTED, "600", extra=CAPS))
+                    out.append(text(x + 94, top + 19.5, it["name"], 12.5, INK, "600"))
+                    out.append(text(x + 42, top + 39.0, fill(it.get("summary") or ""), 11.5, MUTED))
+                else:
+                    c = cps.get(it["n"]) or fail("flow names checkpoint %s, which has no heading in SKILL.md" % it["n"])
+                    out.append('<rect x="%d" y="%d" width="%d" height="58" rx="6" fill="#D9E8DF"/>' % (x, top, w))
+                    out.append('<rect x="%d" y="%d" width="3" height="58" fill="%s"/>' % (x, top, GREEN))
+                    out.append(text(x + 16, top + 24, "Checkpoint %d · %s" % (c["n"], c["short"]), 13, CP_INK, "600"))
+                    out.append(text(x + w - 16, top + 24, A["you_decide"], 12, CP_INK, "600", "end"))
+                    out.append(text(x + 16, top + 42, A["checkpoint_lines"][str(c["n"])], 11.5, CP_SOFT))  # V164: says a click shows more
+                    out.append('<rect x="%d" y="%d" width="%d" height="58" fill="transparent" data-cp="%d" role="button" tabindex="0" '
+                               'aria-label="Checkpoint %d: its questions" style="cursor:pointer"/>' % (x, top, w, c["n"], c["n"]))
+                zones.append((it["key"], x + 28, top, W - 28, h) if k == "subscript" else (it["key"], x, top, w, h))
+                if first_mid is None:
+                    first_mid = top + 29
+                last_mid = top + h // 2 if k != "agent" else top + 29
+                if in_loop:
+                    loop_mids.append(top + 29)
+                y = top + h
+                for di, d in enumerate(details):  # inside the box, under its summary
+                    dy = top + 72 + more + 18 * di
+                    if any(p.startswith("**") for p in d):
+                        spans = "".join('<tspan font-weight="600">%s</tspan>' % escape(p.strip("*"), False) if p.startswith("**")
+                                        else '<tspan fill="%s">%s</tspan>' % (MUTED, escape(p, False)) for p in d)
+                        out.append('<text x="%d" y="%d" font-family="%s" font-size="12" fill="%s">%s</text>' % (x + 14, dy, SANS, INK, spans))
+                    else:
+                        out.append(text(x + 14, dy, "".join(d), 11.5, MUTED))
+                wave = it.get("wave") if k == "agent" else None
+                loop = in_loop
+                prev = k
+            if loop:
+                end_loop()
+            bottoms.append(y)
+            links.append((x, last_mid, first_mid))
+        for (x, mid, _), (_, _, nxt) in zip(links, links[1:]):  # between columns; hidden when the columns stack
+            out.append('<path class="arch-link" d="M%d,%s H%d V%d H%d" fill="none" stroke="%s" stroke-width=".75" marker-end="url(#arch-ah)"/>'
+                       % (x + W, num(mid), x + W + 25, nxt, x + W + 47, SOFT))
+        return out, bottoms, links, zones
+
+    # V164: no category titles; the items flow in run order through 3 columns, split where the columns come out most even
+    flat = [it for c in lab["columns"] for it in c["items"]]
+    ok = [i for i in range(1, len(flat)) if flat[i]["kind"] != "subscript"
+          and not (flat[i].get("wave") and flat[i].get("wave") == flat[i - 1].get("wave"))]
+    best = min(((max(r[1]), a, b, r) for a, b in itertools.combinations(ok, 2)
+                for r in [draw([flat[:a], flat[a:b], flat[b:]])]), key=lambda t: (t[0], t[1], t[2]))
+    parts, bottoms, links, zones = best[3]
+    out += ["<g>"] + parts
+    # the hover (app.js): over any box its category stays, the rest fades and the category's name shows top right
+    veil = ('<rect class="cat-veil" data-cat="%d" data-name="%s" x="%d" y="%d" width="%d" height="%d" rx="6" fill="#FAFBF9" opacity="0" '
+            'pointer-events="none" style="transition: opacity .15s"/>')
+    for k, x, y, w, h in [("setup", 42, 54, 1116, 54)] + zones:
+        c = cat_of[k]
+        out.append(veil % (c["n"], escape("%d  %s" % (c["n"], c["name"])), x - 2, y - 2, w + 4, h + 4))
+    out.append('<text class="cat-label" x="1160" y="36" text-anchor="end" font-family="%s" font-size="18" fill="%s" opacity="0" pointer-events="none"></text>' % (SERIF, MUTED))
     out.append("</g>")
     H = max(bottoms) + 30  # V14: models, time limits and source are in the page's Details fold, not in the picture
     # V10: on a narrow screen the columns stack; each column is this same picture cropped to the column
-    lab["_arch_crops"] = [(40 + 390 * ci - 1, 178, W + 4, bottoms[ci] - 178 + 14) for ci in range(len(cols))]
+    lab["_arch_crops"] = [(40 + 390 * ci - 1, 134, W + 4, bottoms[ci] - 134 + 14) for ci in range(len(bottoms))]
     head = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 %d" width="1200" height="%d" role="img" aria-label="%s">\n<defs>\n'
             '<marker id="arch-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L9,5 L1,8.5" fill="none" stroke="%s" stroke-width="1.2"/></marker>\n'
             '</defs>\n' % (H, H, escape(A["aria"]), SOFT))
@@ -520,7 +554,7 @@ def arch_columns(lab):
     full, out = lab["arch_svg"], []
     for ci, (x, y, w, h) in enumerate(lab["_arch_crops"]):
         col = re.sub(r'viewBox="0 0 1200 \d+" width="1200" height="\d+"', 'viewBox="%d %d %d %d" width="%d" height="%d"' % (x, y, w, h, w, h), full, count=1)
-        col = col.replace("arch-ah", "arch-ah-c%d" % ci).replace('aria-label="', 'aria-label="%s: ' % escape(lab["columns"][ci]["phase"]["name"]), 1)
+        col = col.replace("arch-ah", "arch-ah-c%d" % ci).replace('aria-label="', 'aria-label="Part %d of %d, ' % (ci + 1, len(lab["_arch_crops"])), 1)
         out.append(col)
     return out
 
@@ -623,6 +657,7 @@ def arch_text(lab):
     A, t = lab["architecture"], lab["time_limits"]
     return {"title": A["title"], "subtitle": A["subtitle"], "coordinator": A["coordinator"],
             "coordinator_summary": A["coordinator_summary"], "setup": A["setup"], "setup_summary": lab["setup_summary"],
+            "setup_line": A["setup_line"], "coordinator_note": A["coordinator_note"],
             "you_decide": A["you_decide"], "models": A["models"], "source": A["source"].format(**lab["placeholders"]),
             "time_label": A["time_label"], "time_value": ", ".join("%s run under %d min%s" % (k, t[k], " (estimated)" if k in (t.get("estimated") or []) else "")
                                      for k in ("quick", "full"))}  # V154: the one figure, from effort-levels.md

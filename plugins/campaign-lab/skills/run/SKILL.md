@@ -340,10 +340,17 @@ The one place for the run's shape that is not in an agent file. `${CLAUDE_PLUGIN
   "charts": {"competitors": "Activity score, last 90 days", "market": "Cost per MQL by channel", "options": "Cost per MQL by option",
              "floor": "MQLs against the playbook floor", "sweep": "If the lead-to-MQL rate differs", "copy": "Copy"},
   "architecture": {
-    "title": "Campaign Lab · How the simulation works", "aria": "Campaign Lab: how the simulation works",
+    "title": "Architecture", "aria": "Campaign Lab: how the simulation works",
     "subtitle": "A team of agents researches the market, competitors and the company's brand, decides on one small digital campaign, writes the copy, and simulates running it.",
     "coordinator": "The /campaign-lab:run skill", "coordinator_summary": "Starts every agent with a short brief, runs Setup and the three checkpoints with you and keeps track of the run.",
     "setup": "Setup", "you_decide": "You decide",
+    "setup_line": "The questions every run starts with · click to see them",
+    "checkpoint_lines": {"1": "Research facts and key metrics · click for details", "2": "Compare the options, pick one · click for details",
+                         "3": "Copy and budget, pick one · click for details"},
+    "coordinator_note": "Run by the coordinator (the /campaign-lab:run skill). It asks these questions, starts every agent with a short brief, runs the three checkpoints with you and keeps track of the run. Steps marked Coordinator are done by it, in code.",
+    "categories": [{"n": 1, "name": "Setup", "from": "setup"}, {"n": 2, "name": "Research", "from": "01-competitors"},
+                   {"n": 3, "name": "Strategy", "from": "06-strategy"}, {"n": 4, "name": "Content and media planning", "from": "07-copy"},
+                   {"n": 5, "name": "Simulation and recommendation", "from": "08-simulation"}],
     "models": "Models: Opus writes the strategy and copy, Sonnet researches and plans, Haiku checks.",
     "source": "Source: rules.md and the agent files, {date}.", "time_label": "Time limits, machine time only:"
   }

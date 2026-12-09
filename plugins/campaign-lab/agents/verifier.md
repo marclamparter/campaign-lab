@@ -3,7 +3,7 @@ name: verifier
 description: Campaign Lab step 7 check, one independent pass after the code check. Checks only what code can't - is each tagged proof point on its page, does untagged text imply a fact, does the second language drift, advertising and data-protection law - and gives each fail an exact fix. Writes 07-verify.json before checkpoint 3. Use only when the campaign-lab coordinator starts the verify step.
 tools: Read, Glob, Grep, Write, Edit, WebFetch, Bash, SubagentHandback
 model: haiku
-lab: {"step": 7, "phase": 3, "outputs": ["07-verify"], "summary": "One independent pass: facts on their page, law, wording"}
+lab: {"step": 7, "phase": 2, "outputs": ["07-verify"], "summary": "One independent pass: facts on their page, law, wording"}
 skills:
   - marketing:brand-review
 maxTurns: 10

@@ -374,7 +374,7 @@ class LayoutPolish(unittest.TestCase):
         lab = lab_map.load(PLUGIN)
         svg = lab["arch_svg"]
         self.assertEqual(svg.count('class="arch-chip"'), sum(len(a.get("skills") or []) for a in lab["agents"]))
-        self.assertEqual(svg.count("#2E6B57"), len(lab["checkpoints"]))  # green only for the checkpoint bars
+        self.assertEqual(svg.count("#2E6B57"), len(lab["checkpoints"]) + 1)  # green only for the checkpoint bars and Setup, checkpoint 0 (V164)
         self.assertIn('class="arch-link"', svg)
         self.assertNotIn(lab["architecture"]["models"], svg)  # in the Details fold, not the picture
         self.assertNotIn(lab["architecture"]["subtitle"], svg)  # the top is the title only

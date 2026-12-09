@@ -557,7 +557,7 @@
 
   /* V64: a checkpoint as the system defines it (questions.json): what it reviews, the question, its options and what each does */
   function archCp(L, list) {
-    if (cpAt === 0) return '<h2>Setup</h2><p class="sub">The questions Claude Code asks before a run starts.</p><h3>Questions asked</h3>' +
+    if (cpAt === 0) return '<h2>Setup</h2><p>' + esc((L.arch_text || {}).coordinator_note || "") + '</p><p class="sub">The questions Claude Code asks before a run starts.</p><h3>Questions asked</h3>' +  // V164
       list([].concat.apply([], screens().filter(function (s) { return !s[0].cp; })).map(function (q) { return esc(q.title); }));
     var c = (L.checkpoints || []).filter(function (x) { return x.n === cpAt; })[0] || {}, cq = L.checkpoint_q || {}, ab = (cq.about || {})[cpAt] || {};
     var approve = String((cq.approve || {})[cpAt] || "").replace("Budget option {pick}", "The media planner's pick");

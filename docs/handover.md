@@ -1,10 +1,10 @@
-# Handover: where the work stands (2026-12-06)
+# Handover: where the work stands (2026-12-09)
 
 For a new session picking this up with nothing else. Read `CLAUDE.md` and `plugins/campaign-lab/reference/rules.md` first. This file says where things stand, what is open and what to do next. The sections under "History" keep the details behind it.
 
 ## Start here
 
-**Version and branch.** **1.2.3 is released** (2026-12-07; patches: install by pasting one line into Claude Code, then a new session, V162; the wrap-up opens the dashboard, V163). **1.2.0** (same day): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
+**Version and branch.** **1.2.4 is released** (2026-12-09: the Architecture as one flow with categories on hover, Setup as checkpoint 0, V164; the regroup of commit 0478e8c reverted; any regroup now needs a mockup and the owner's yes). **1.2.3** (2026-12-07; patches: install by pasting one line into Claude Code, then a new session, V162; the wrap-up opens the dashboard, V163). **1.2.0** (same day): `plan-balancing` merged into main, tag `campaign-lab--v1.2.0`, the Claude artifact "Campaign Lab v7" republished and recorded in `docs/artifact.json` (V63, V74). Five shipped examples: Claude Design, KUKA, Perplexity, Harvey (frozen on 1.2.0-dev.10) and Supabase (frozen on 1.2.0-dev.18). Cohere was not shipped.
 
 **Commits on `plan-balancing` since main (oldest first):**
 
@@ -135,6 +135,13 @@ Per `CLAUDE.md`:
 3. Run the full suite with `python3 -m pytest`. The artifact digest test runs at release (V63). Then run `claude plugin validate plugins/campaign-lab`.
 4. Republish the artifact "Campaign Lab v7": run `python3 tools/publish_artifact.py prepare <dir>`, upload, read it back, then `record campaign-lab--v1.2.0 <dir> <live-dir>`, and commit `docs/artifact.json`. If this fails, stop: never push.
 5. Commit, tag `campaign-lab--v1.2.0`, and push main and the tag. Merge `plan-balancing` into main first.
+
+## Approved architecture layouts
+
+How the Architecture view is grouped: its column titles (none since V164) and its hover categories (lab map, `architecture.categories`). A change to how the architecture is structured or grouped needs a mockup and the owner's yes first (CLAUDE.md); add the approved layout here, newest last. `tests/test_architecture_approved.py` fails when the view differs from the newest entry.
+
+- 2026-12-09: 1 Research | 2 Decisions | 3 Simulation. Restored from v1.1.8 at the owner's request. Commit 0478e8c (1.2.0-dev.2) had renamed column 3 to "Copy" and moved the copywriter and verifier into it without approval.
+- 2026-12-09: no column titles; hover categories 1 Setup | 2 Research | 3 Strategy | 4 Content and media planning | 5 Simulation and recommendation. The owner picked mockup C (V164).
 
 ## History
 

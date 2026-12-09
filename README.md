@@ -91,9 +91,9 @@ Time counts machine time only, stamped by code; time waiting for you never count
 - **The simulation** (`cl-simulate`) is plain code: rates as Beta distributions, costs as log-normal, P10 / P50 / P90 over thousands of runs, with diminishing returns, ad fatigue and stop rules.
 - **Connections** ("add our HubSpot data", "send results to Slack", "exclude Meta") are saved in `companies/<company>/connections.md`. Claude connectors are the default; for an API key or webhook, Campaign Lab adds an empty line to `secrets.local.env` and **you** fill in the value (never in the chat). Check with `cl-connect status <company>`.
 
-![The Architecture view of one Campaign Lab run: the coordinator, Setup, the research, decision and simulation agents and the three checkpoints](docs/architecture.png)
+![The Architecture view of Campaign Lab: Setup, the research, strategy, copy and simulation steps and the three checkpoints, in run order](docs/architecture.png)
 
-On the dashboard, **Architecture** shows this picture. It is the system, the same for every run. Click an agent or skill to see its file as written: the front matter (role, model, tools, skills, turn limit) as a table, then the whole text, with a View on GitHub link. Click a checkpoint for what it reviews, the question and the options. What an agent found in a run is in that step's pop-up in the Simulation steps rail.
+On the dashboard, **Architecture** shows this picture. It is the system, the same for every run. Click an agent or skill to see its file as written: the front matter (role, model, tools, skills, turn limit) as a table, then the whole text, with a View on GitHub link. Click Setup for its questions and who runs the run, and a checkpoint for what it reviews, the question and the options. Hover over a box to see its category: Setup, Research, Strategy, Content and media planning, or Simulation and recommendation. What an agent found in a run is in that step's pop-up in the Simulation steps rail.
 
 ## Connect your tools
 

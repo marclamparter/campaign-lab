@@ -1043,9 +1043,26 @@ function runData(id) {
     var details = '<details class="arch-details"><summary>Details</summary><p>' + e(t.models) + '</p><p>' + e(t.time_label) + ' <b>' + e(t.time_value) + '</b></p><p class="arch-src">' + e(t.source) + '</p></details>';  // V14
     node.innerHTML = '<div class="arch-wide">' + s + '</div>' +  // the SVGs are built and escaped by scripts/lab_map.py
       '<div class="arch-narrow"><h3 class="cl-pop-t">' + e(t.title) + '</h3>' +
-      '<div class="arch-line"><span class="arch-k">Coordinator</span> <b>' + e(t.coordinator) + '</b> <span>' + e(t.coordinator_summary) + '</span></div>' +
-      '<div class="arch-line arch-setup" data-cp="0" role="button" tabindex="0"><b>Setup</b><em>' + e(t.you_decide) + '</em><span>' + e(t.setup_summary) + '</span></div>' +
+      '<div class="arch-line arch-setup" data-cp="0" role="button" tabindex="0"><b>' + e(t.setup) + '</b><em>' + e(t.you_decide) + '</em><span>' + e(t.setup_line) + '</span></div>' +
       cols.map(function (c) { return '<div class="arch-col">' + c + '</div>'; }).join("") + '</div>' + details;
+    // V164: over (or focused on) any box, its category stays, the rest fades and the category's name shows top right; nothing moves
+    var wide = node.querySelector(".arch-wide svg");
+    if (!wide) return;
+    var veils = [].slice.call(wide.querySelectorAll(".cat-veil")), label = wide.querySelector(".cat-label"), cur = null;
+    var set = function (v) {
+      var c = v ? v.getAttribute("data-cat") : null;
+      if (c === cur) return;
+      cur = c;
+      veils.forEach(function (x) { x.setAttribute("opacity", c && x.getAttribute("data-cat") !== c ? ".62" : "0"); });
+      if (label) { label.textContent = v ? v.getAttribute("data-name") : ""; label.setAttribute("opacity", v ? "1" : "0"); }
+    };
+    var at = function (px, py) {
+      return veils.filter(function (x) { var r = x.getBoundingClientRect(); return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; })[0] || null;
+    };
+    wide.addEventListener("mousemove", function (ev) { set(at(ev.clientX, ev.clientY)); });
+    wide.addEventListener("mouseleave", function () { set(null); });
+    wide.addEventListener("focusin", function (ev) { var r = ev.target.getBoundingClientRect(); set(at(r.left + r.width / 2, r.top + r.height / 2)); });
+    wide.addEventListener("focusout", function () { set(null); });
   });
   drawing("run-options", ["lab"], function (D, node) {
     var runs = labRow(D).runs || [], r = curRun();
