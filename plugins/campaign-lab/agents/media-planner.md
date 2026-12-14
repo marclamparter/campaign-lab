@@ -51,6 +51,8 @@ When the brief's mode is `organic` or `mixed`, also read playbook §6a and secti
 - **Plan options instead of budget options:** 2–3 organic options that differ in cadence, accounts and months (e.g. company page only; page plus one founder; plus 2 SEO articles a month), hours per week within the hours available, months 6–12 (never beyond 24). The first option is the smallest that can show a result.
 - **Mixed:** the paid part carries team hours too, so paid cost per MQL includes the team's time like organic does; the paid result is the result (V99).
 
+**MQLs on an awareness run (V174).** When the brief's key metrics include MQLs or cost per MQL on an awareness run, write `data.visitor_to_mql`: `{"click_to_lead": {"low", "high", "source"}, "lead_to_mql": {"low", "high", "source"}}` (rates as fractions), from this run's research where it has them. Without them, leave it out: code uses the playbook's default (§6), labelled "estimate". Code estimates MQLs and cost per MQL from the simulated new visitors; never write those numbers yourself.
+
 ## Rules
 
 - **One exchange rate per run (V23).** Money from sources in another currency is converted with the run's one rate, `state.json` → `fx`; cite it as `fx`. Never divide € by $.

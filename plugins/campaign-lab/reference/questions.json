@@ -224,7 +224,8 @@
       "label": "Change an earlier answer",
       "description": "Pick the answer to change; it is asked again"
      }
-    ]
+    ],
+    "also_when_metric": "MQLs"
    }
   ],
   [

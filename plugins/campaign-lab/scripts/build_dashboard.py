@@ -1607,7 +1607,7 @@ def campaign_product(b, run, docs, inputs):
 
 MONEY_CTX = re.compile(r"cost per MQL|per MQL|cost per lead|\bCPL\b|\bspend|budget|price|ceiling|\bcap\b", re.I)
 NOT_MONEY = (r"clicks|runs|MQLs?|days?|ads|matches|%|h\b|hours|followers|repos|subscribers|pageviews|views|K\b|k\b|"
-             r"leads|impressions|keywords|posts|words|characters|chars|people|employees|seats|visits|visitors|deals")
+             r"leads|impressions|keywords|posts|words|characters|chars|people|employees|seats|visits|visitors|deals|reached|reach")
 
 
 def money_eur(t):
@@ -1773,7 +1773,8 @@ def assumption_label(name, names="", lead="lead"):
     lead: the run's word for a lead (V25: sign-up)."""
     if "." in name:  # a part's input, e.g. paid.cpc or linkedin-uk.click_to_lead -> "Cost per click (paid)"
         part, name = name.split(".", 1)
-        known = {"linkedin": "LinkedIn", "google": "Google", "uk": "UK", "us": "US", "eu": "EU", "seo": "SEO"}
+        known = {"linkedin": "LinkedIn", "google": "Google", "uk": "UK", "us": "US", "eu": "EU", "seo": "SEO", "pr": "PR",
+                 "ai": "AI", "b2b": "B2B", "dach": "DACH", "api": "API"}  # V173: an acronym part stays an acronym ("PR", not "Pr")
         words = " ".join(known.get(w, w) for w in re.split(r"[-_ ]+", part) if w)
         real = re.search(r"(?<!\w)%s(?!\w)" % re.escape(words).replace(r"\ ", r"[\s_-]+"), names or "", re.I)
         words = real.group(0) if real else words[:1].upper() + words[1:]
@@ -1850,6 +1851,142 @@ def key_metrics(main, setup, word="lead"):
     return out
 
 
+FORMAT_CHANNEL = [  # V173: a format belongs to the channel that sells it, never to whichever channel sits at its index
+    (r"thought leader|sponsored content|lead gen form|conversation ad|inmail", "LinkedIn"),
+    (r"press release|wire", "pressetext"), (r"responsive search|search ad", "Google"),
+]
+
+
+def paired_formats(channels, formats, strategy, base):
+    """V173: each format named with its own channel. Start from the plan's order (one format per simulated part, V160);
+    a format that names a channel, or a kind only one channel sells (FORMAT_CHANNEL), takes that channel; then a plan
+    channel no format names joins the format the strategy's own text puts it with ("t3n sponsored post"), so a
+    channel never loses its format to its neighbour's."""
+    if not channels or not formats:
+        return None
+    out = []
+    for m, own in zip(formats, base):
+        sure = [c for c in channels if re.search(r"\b%s\b" % re.escape(c), m, re.I)] or \
+               [c for pat, ch in FORMAT_CHANNEL if re.search(pat, m, re.I) for c in channels if c.lower() == ch.lower()]
+        out.append(list(sure or own))
+    text = " ".join(str(strategy.get(k) or "") for k in ("channel", "format"))
+    named = {c for o in out for c in o}
+    for c in [c for c in channels if c not in named]:
+        for i, m in enumerate(formats):
+            kind = re.escape(m.split()[0].rstrip("s").lower())
+            if re.search(r"sponsor|article|advertorial", m, re.I):
+                kind = r"(?:%s|advertorial|sponsored|article)" % kind
+            if re.search(r"\b%s\b[^,;.]{0,40}\b%s|\b%s[^,;.]{0,40}\b%s\b" % (re.escape(c), kind, kind, re.escape(c)), text, re.I):
+                out[i].append(c)
+                break
+    return ["%s (%s)" % (m, ", ".join(o)) for m, o in zip(formats, out) if o]  # a format the chosen option doesn't run is left out
+
+
+# V174: the visitor-to-MQL default (playbook §6, "MQLs on an awareness run"): visitor to lead 1.1-1.9% (First Page Sage,
+# B2B conversion rates, 2025) times lead to MQL 19-41% (First Page Sage, lead-to-MQL by channel, 2025-08-01)
+MQL_DEFAULT = {"click_to_lead": {"low": 0.011, "high": 0.019, "source": "playbook default: First Page Sage B2B conversion rates, 2025"},
+               "lead_to_mql": {"low": 0.19, "high": 0.41, "source": "playbook default: First Page Sage lead-to-MQL by channel, 2025-08-01"}}
+
+
+DEFAULT_FREQUENCY = (1.2, 2.0)  # V175: impressions per person when a run simulated impressions but no reach (labelled)
+
+
+def reach_estimate(f, raw_opt):
+    """V175: an awareness run never leaves reach or frequency "—" when the simulation can say something. Reach = the
+    chosen option's paid channels' simulated reach added up (cl-simulate: LinkedIn from budget / CPM, a sponsored article
+    from its views per placement, PR from placements x reach per placement, each a range); overlap between channels is
+    not removed, so it is labelled an estimate. Frequency = impressions / reach. With impressions but no reach, reach =
+    impressions / DEFAULT_FREQUENCY (labelled). Nothing to go on: left as it is (the page shows "—")."""
+    paid = ((raw_opt.get("parts") or {}).get("paid") or raw_opt) if raw_opt else {}
+    mix = [m.get("results") or {} for m in paid.get("mix") or []] or [paid.get("results") or {}]
+    def tot(key):
+        vals = [(r.get(key) or {}) for r in mix if isinstance(r.get(key), dict)]
+        return {q: sum(v.get(q) or 0 for v in vals) for q in ("p10", "p50", "p90")} if vals else None
+    reach, imp = tot("reach"), tot("impressions")
+    basis = None
+    if f.get("reach_p50") is None and reach and reach["p50"]:
+        for q in reach:
+            f["reach_" + q] = int(round(reach[q]))
+        basis = "Estimate: each paid channel's simulated reach added up (%d channels; overlap between them not removed)" % len(mix)
+    elif f.get("reach_p50") is None and imp and imp["p50"]:
+        lo, hi = DEFAULT_FREQUENCY
+        f["reach_p10"], f["reach_p50"], f["reach_p90"] = int(imp["p10"] / hi), int(imp["p50"] / ((lo + hi) / 2)), int(imp["p90"] / lo)
+        basis = "Estimate: simulated impressions / a default frequency of %s–%s (no reach in the simulation)" % (lo, hi)
+    if basis:
+        f["reach_basis"] = basis
+        derived(f, "reach", basis)
+    if "frequency" in [str(k).lower() for k in f.get("key_metrics") or []] and imp and f.get("reach_p50"):
+        fq = sorted(imp[q] / f["reach_" + q] for q in ("p10", "p50", "p90") if f.get("reach_" + q))
+        if len(fq) == 3:
+            f["frequency_p10"], f["frequency_p50"], f["frequency_p90"] = [round(x, 2) for x in (fq[0], imp["p50"] / f["reach_p50"], fq[2])]
+            f["frequency_basis"] = "Estimate: simulated impressions / " + ("the estimated reach" if basis else "simulated reach")
+            derived(f, "frequency", f["frequency_basis"])
+
+
+PICKUP_DEFAULT = (1, 4)  # V176: dated earned items per press release when the PR plan gives no figure (labelled)
+
+
+def sov_estimate(f, content, strategy):
+    """V176: share of voice, estimated: the research baseline (02-content.json data.share_of_voice.counts: dated earned
+    items per company over its window) plus the PR plan's likely earned items (06-strategy.json data.pr_plan: releases x
+    pickup per release, the plan's figure else PICKUP_DEFAULT), while rivals keep their pace for the campaign's days.
+    P10 on the low pickup, P90 on the high; labelled. No baseline: nothing (the page shows a dash)."""
+    sov = content.get("share_of_voice") if isinstance(content.get("share_of_voice"), dict) else {}
+    counts = {k: v for k, v in (sov.get("counts") or {}).items() if isinstance(v, (int, float))}
+    name = str(f.get("company_name") or f.get("company") or "").lower()
+    own = next((v for k, v in counts.items() if k.lower() == name), None)
+    total = sum(counts.values())
+    if own is None or not total:
+        return
+    pr = strategy.get("pr_plan") if isinstance(strategy.get("pr_plan"), dict) else {}
+    releases = pr.get("releases") if isinstance(pr.get("releases"), (int, float)) else 0
+    pk = pr.get("pickup_per_release") if isinstance(pr.get("pickup_per_release"), dict) else {}
+    lo, hi = (pk.get("low"), pk.get("high")) if isinstance(pk.get("low"), (int, float)) else PICKUP_DEFAULT
+    days = f.get("days") if isinstance(f.get("days"), (int, float)) else 0
+    rivals = (total - own) * days / 365.0  # the rivals' usual pace over the campaign (the baseline is 12 months)
+    def share(add):
+        return round(100.0 * (own + add) / (total + add + rivals))
+    f["share_of_voice_p10"], f["share_of_voice_p50"], f["share_of_voice_p90"] = (
+        share(releases * lo), share(releases * (lo + hi) / 2.0), share(releases * hi))
+    f["share_of_voice_baseline"] = round(100.0 * own / total)
+    f["share_of_voice_basis"] = ("Estimate: baseline %d of %d dated earned items (%d%%, 02-content) plus %s release%s x %s–%s earned items each (%s), "
+                                 "rivals at their usual pace for %d days" % (own, total, f["share_of_voice_baseline"], releases or 0,
+                                 "" if releases == 1 else "s", lo, hi, "the PR plan" if pk else "default", days))
+    derived(f, "share_of_voice", f["share_of_voice_basis"])
+
+
+def mql_estimate(f, plan, budget):
+    """V174: an awareness run whose owner chose MQLs (or cost per MQL) gets them estimated, never "not simulated": new
+    visitors x click-to-lead x lead-to-MQL, from 08-media-plan.json data.visitor_to_mql (the run's research) else the
+    playbook default, labelled. P10 uses the low rates on P10 visitors, P90 the high rates on P90 visitors, P50 the mid
+    rates on P50 visitors. Written to the key-metric slugs (mqls_*, cost_per_mql_*) with their basis."""
+    km = [str(k).lower() for k in f.get("key_metrics") or []]
+    want = [k for k in ("mqls", "cost per mql") if k in km]
+    if not want or f.get("new_visitors_p50") is None:
+        return
+    vm = plan.get("visitor_to_mql") if isinstance(plan.get("visitor_to_mql"), dict) else {}
+    rates, srcs = {}, []
+    for k in ("click_to_lead", "lead_to_mql"):
+        r = vm.get(k) if isinstance(vm.get(k), dict) and isinstance(vm[k].get("low"), (int, float)) else MQL_DEFAULT[k]
+        rates[k] = (r["low"], (r["low"] + r["high"]) / 2, r.get("high", r["low"]))
+        pct = lambda v: ("%.1f" % (100 * v)).rstrip("0").rstrip(".")
+        srcs.append(("%s %s–%s%%" % ({"click_to_lead": "visitor-to-lead", "lead_to_mql": "lead-to-MQL"}[k], pct(r["low"]), pct(r.get("high", r["low"]))),
+                     r.get("source") or r.get("label") or "assumption"))
+    basis = "Estimate: new visitors × %s (%s)" % (" × ".join(a for a, _ in srcs), "; ".join(dict.fromkeys(b for _, b in srcs)))
+    qs = {"p10": (f.get("new_visitors_p10"), 0), "p50": (f.get("new_visitors_p50"), 1), "p90": (f.get("new_visitors_p90"), 2)}
+    mq = {q: (nv * rates["click_to_lead"][i] * rates["lead_to_mql"][i] if nv is not None else None) for q, (nv, i) in qs.items()}
+    if "mqls" in want:
+        for q, v in mq.items():
+            f["mqls_" + q] = round(v, 1) if v is not None else None
+        f["mqls_basis"] = basis
+        derived(f, "mqls", basis)
+    if "cost per mql" in want and budget:
+        for q, other in (("p10", "p90"), ("p50", "p50"), ("p90", "p10")):
+            f["cost_per_mql_" + q] = round(budget / mq[other]) if mq.get(other) else None
+        f["cost_per_mql_basis"] = basis + "; cost = budget / MQLs"
+        derived(f, "cost_per_mql", f["cost_per_mql_basis"])
+
+
 def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_options, sim_sens, sim_brk,
                 sim_sweep, competitors):
     """The front page (briefing, dashboard/mockups/c-briefing-v2.html): one `front` row with the
@@ -1881,6 +2018,9 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     else:
         missing(f, "company_name", "the run names no company")
     slug, name, how = campaign_product(b, run, docs, inputs)
+    checked = ((st.get("setup") or {}).get("product_check") or {}).get("name")
+    if name and checked and str(checked).lower() == str(name).lower() and checked != name:  # V173: "Drive, Rise", not "drive, rise"
+        name, how = checked, how + "; its case from state.json setup.product_check.name"
     f["product"], f["product_name"] = slug, name
     if name:
         derived(f, "product_name", how + ("; name from %s" % inputs["path"] if inputs.get("path") else ""))
@@ -1979,9 +2119,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         f["formats"] = ["%s (%s)" % (m, c) for m, c in fmts] or None  # V160: every format names its own channel
         parts = [p.strip() for p in re.split(r"\s*\+\s*", och) if p.strip()]
         if sfm and len(sfm) == len(parts):  # V160: one format per simulated part, in the plan's order
-            # shortcut: assumes the strategist lists formats in the media plan's part order; a check if that ever drifts
-            f["formats"] = ["%s (%s)" % (m, ", ".join([c for c in sch if re.search(re.escape(c), part, re.I)] or [part]))
-                            for m, part in zip(sfm, parts)]
+            base = [[c for c in sch if re.search(re.escape(c), part, re.I)] or [part] for part in parts]
+        else:  # the strategy's own index pairing, for the formats it has
+            base = [[c for m2, c in fmts if m2 == m] for m in sfm]
+        # V173: then each format takes its own channel where that is certain
+        f["formats"] = (paired_formats(names, sfm, data("06-strategy"), base)
+                        or f["formats"]) if sfm else f["formats"]
         derived(f, "channels", "08-simulation.json options[chosen].channel (%s), named as in 06-strategy.json data.channels" % och)
     # Where the budget and the max cost came from (header "Budget" note): Setup (state.json setup.budget),
     # the budget choice at checkpoint 4, or the inputs file (the simulation's ceiling source).
@@ -2149,6 +2292,9 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 missing(f, "cost_per_new_visitor_" + q, "no budget or new visitors")
         derived(f, "cost_per_new_visitor", "08-simulation.json results.cost_per_new_visitor of the chosen option "
                                            "(simulated), else budget / expected new visitors")
+        reach_estimate(f, raw_opt)
+        sov_estimate(f, data("02-content"), data("06-strategy"))
+        mql_estimate(f, data("08-media-plan"), f.get("budget_total"))
     # Lead-to-MQL rate where the chosen option's P50 cost per MQL crosses the ceiling, interpolated
     # between the two sweep points either side of it (08-simulation.json data.lead_to_mql_sweep).
     f["lead_to_mql_breakeven"] = None
@@ -2340,7 +2486,12 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                 suggest = "Within the %s ceiling at the low end: %s" % (sym(ceiling, cur), ", ".join(within))
                 how_s = ("channels in 04-market.json data.cost_per_mql whose low end is at or under the "
                          "ceiling; only %s figures are compared" % cur)
-            why_f = "no cost per MQL by channel in 04-market.json"
+            chans = [c for c in data("04-market").get("channels") or [] if isinstance(c, dict) and isinstance(c.get("fit"), (int, float))]
+            if found is None and chans:  # rail-found: an awareness run has no cost per MQL; the channels it scored
+                best = max(chans, key=lambda c: c["fit"])
+                found = "%d channels scored; best fit %s (%s of 5)" % (len(chans), best.get("channel") or best.get("name"), best["fit"])
+                how_f = "04-market.json data.channels: count and the highest fit"
+            why_f = "no cost per MQL or scored channel in 04-market.json"
             why_s = "no channel in %s at or under the ceiling, or no ceiling" % cur
             r["chart_rows"] = len(market)
         elif step_file == "05-brand":
@@ -2438,8 +2589,10 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
                     sym(chosen["cost_per_mql_p50"], cur),
                     "lowest" if chosen["cost_per_mql_p50"] == min(p50s) else "not the lowest", len(mains))
                 how_f = "chosen option's P50 cost per MQL against the other options in 08-simulation.json"
-            elif f.get("new_visitors_p50") is not None and f.get("reach_p50") is not None:
-                found = "%s reached, %s new visitors (P50)" % ("{:,}".format(f["reach_p50"]), f["new_visitors_p50"])
+            elif f.get("new_visitors_p50") is not None:  # rail-found: reach only when it was simulated
+                found = ("%s reached, " % "{:,}".format(f["reach_p50"]) if f.get("reach_p50") is not None else "") + \
+                    "{:,} new visitors (P50)".format(f["new_visitors_p50"]) + \
+                    (" at %s each" % sym(int(round(f["cost_per_new_visitor_p50"])), cur) if f.get("cost_per_new_visitor_p50") is not None else "")
                 how_f = AW_HOW
             suggest, how_s = rec.get("channel"), "10-recommendation.json data.channel"
             why_f, why_s = "chosen option not in the simulation", "no channel in 10-recommendation.json"

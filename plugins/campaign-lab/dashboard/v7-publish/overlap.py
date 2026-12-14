@@ -35,9 +35,10 @@ PROBE = r"""<script>setTimeout(function(){
  var lab=[].slice.call(document.querySelectorAll('[data-draw="v3-options"] svg text')).filter(function(t){return t.textContent.trim();}).map(function(t){return t.getBoundingClientRect();});
  var clash=0;for(var i=0;i<lab.length;i++)for(var j=i+1;j<lab.length;j++){var a=lab[i],b=lab[j];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)clash++;}
  var txt=document.body.innerText,mql=(txt.match(/[^\n]{0,40}\bMQLs?\b[^\n]{0,40}/g)||[]).slice(0,5);
+ var zero=(txt.match(/[^\n]{0,30}\babout 0\b[^\n]{0,30}/g)||[]).slice(0,3);
  var km=[].slice.call(document.querySelectorAll('[data-draw="v7-metrics"] .v6-cell .k')).map(function(e){return e.textContent.trim();});
  var hs=window.__hs||[],moved=hs.filter(function(r,i){return i&&r.join()!==hs[i-1].join();}).length;
- p.textContent=JSON.stringify({found:!!(tl&&rec),overlap:rec?Math.round(Math.max(0,chart-rec.top)):null,label_clash:clash,mql:mql,km:km,
+ p.textContent=JSON.stringify({found:!!(tl&&rec),overlap:rec?Math.round(Math.max(0,chart-rec.top)):null,label_clash:clash,mql:mql,km:km,zero:zero,
    shift:(window.__cls||[]).reduce(function(a,v){return a+v;},0),moved:moved,frames:hs.length});
  document.body.appendChild(p);
 },4500)</script></body>"""  # after the page shows (fonts, at most about 2 s) and has had time to move
@@ -174,12 +175,25 @@ def measure(path, run, w, h, awareness=False, wanted=()):
         return "run %s at %dx%d: the page never showed (still page-loading)" % (run, w, h)
     if d.get("label_clash"):
         return "run %s at %dx%d: %d option-chart labels overlap each other" % (run, w, h, d["label_clash"])
-    lost = [k for k in wanted if k.lower() not in {x.lower() for x in d.get("km") or []}]
-    if lost:
-        return "run %s at %dx%d: key metrics chosen but not shown: %s" % (run, w, h, ", ".join(lost))
     if awareness and d.get("mql"):
         return "run %s at %dx%d: an awareness page shows MQL: %s" % (run, w, h, " | ".join(d["mql"]))
     return None
+
+
+def guideline(path, run, wanted, w=1440, h=900):
+    """V165, V173 (a guideline, not a build check): what the page misses of the run's Setup choices and results: a
+    chosen key metric with no cell, or "about 0" where a value is missing. Only the release test calls it, on the
+    shipped examples (tests/test_polarise_fixes.py); nothing blocks a run or a build."""
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--window-size=%d,%d" % (w, h),
+           "--virtual-time-budget=8000", "--dump-dom", "file://%s?run=%s" % (path, run)]
+    dom = chrome(cmd)
+    m = re.search(r'<pre id="cl-overlap">(.*?)</pre>', dom or "")
+    if not m:
+        return ["run %s: page did not report" % run]
+    d = json.loads(m.group(1).replace("&quot;", '"'))
+    out = ["run %s: key metric chosen but not shown: %s" % (run, k) for k in wanted
+           if k.lower() not in {x.lower() for x in d.get("km") or []}]
+    return out + ["run %s: the page says \"about 0\": %s" % (run, z) for z in d.get("zero") or []]
 
 
 def check(preview=PREVIEW):

@@ -101,35 +101,52 @@ class LiveDigest(unittest.TestCase):
         rec = json.loads(read(REPO, "docs", "artifact.json"))
         self.assertEqual(rec.get("live", {}).get("digest"), rec["digest"], "record the artifact from a live read-back (V74)")
 
-    def test_V74_record_refuses_a_stale_artifact(self):
+    def test_V74_record_reads_the_artifact_back_itself(self):
+        """record downloads every upload from the artifact's frame host itself: a stale upload, a local host or a
+        read-back made of local copies fails; page files are read back in full or checked by the owner, with versions."""
         sys.path.insert(0, os.path.join(REPO, "tools"))
         import publish_artifact as pa
+        origin = "https://a9066b5b-d837-4c51-b3dc-70bda2b49e16.frame.claudeusercontent.com"
         with tempfile.TemporaryDirectory() as d:
             out, live, rec = os.path.join(d, "out"), os.path.join(d, "live"), os.path.join(d, "artifact.json")
-            for sub in ("out/data", "live/datasets", "live/blobs", "live/files"):
+            for sub in ("out/data", "live/files"):
                 os.makedirs(os.path.join(d, sub))
+            server, ids = {}, {}
             for i, name in enumerate(("front", "lab")):
                 body = json.dumps([{"n": i}])
                 open(os.path.join(out, "data", name + ".json"), "w").write(body)
-                open(os.path.join(live, "blobs", "b%d.json" % i), "w").write(body)
-                json.dump({"source": {"url": "/_blob/b%d" % i}}, open(os.path.join(live, "datasets", name + ".json"), "w"))
+                ids[name] = "%032x" % (i + 1)
+                server["%s/_blob/%s" % (origin, ids[name])] = body.encode()
             for f in pa.FILES:
                 json.dump({"text": read(pa.V7, f)}, open(os.path.join(live, "files", f + ".json"), "w"))
-            old = pa.RECORD
-            pa.RECORD = rec
+            versions = {f: {"version": 3, "updated": "2026-12-14T15:00:00Z"} for f in pa.FILES}
+
+            def spec(**kw):
+                p = os.path.join(d, "readback.json")
+                json.dump(dict({"origin": origin, "uploads": ids, "pages": {"read": os.path.join(live, "files")}}, **kw), open(p, "w"))
+                return p
+            old_rec, old_fetch = pa.RECORD, pa.fetch
+            pa.RECORD, pa.fetch = rec, lambda url: server[url]  # the artifact host, faked: what it serves
             try:
-                pa.record("campaign-lab--v9.9.9", out, live)  # live == build: recorded
+                pa.record("campaign-lab--v9.9.9", out, spec())  # the artifact holds the build: recorded
                 r = json.loads(read(rec))
                 self.assertEqual((r["digest"], r["live"]["digest"]), (pa.digest(os.path.join(out, "data")),) * 2)
-                open(os.path.join(live, "blobs", "b1.json"), "w").write("[]")  # the artifact holds older data
+                self.assertEqual(r["live"]["pages"], "read back in full")
+                pa.record("campaign-lab--v9.9.9", out, spec(pages={"checked": "every key metric shows", "versions": versions}))
+                self.assertEqual(json.loads(read(rec))["live"]["pages"]["versions"], versions)
+                for bad in (dict(pages={"checked": "", "versions": versions}),  # no owner check
+                            dict(pages={"checked": "looked", "versions": {"v7.js": versions["v7.js"]}}),  # not every page file
+                            dict(origin="http://localhost:8000"),  # a local server is not the artifact
+                            dict(origin="/tmp/live"),  # nor are local copies
+                            dict(uploads={"front": ids["front"]})):  # a dataset not read back
+                    with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                        pa.record("campaign-lab--v9.9.10", out, spec(**bad))
+                server["%s/_blob/%s" % (origin, ids["lab"])] = b"[]"  # the artifact holds older data
                 with self.assertRaises(SystemExit):
-                    pa.record("campaign-lab--v9.9.10", out, live)
+                    pa.record("campaign-lab--v9.9.10", out, spec())
                 self.assertEqual(json.loads(read(rec))["release"], "campaign-lab--v9.9.9")  # nothing written
-                os.remove(os.path.join(live, "blobs", "b1.json"))  # an upload not read back
-                with self.assertRaises(SystemExit):
-                    pa.record("campaign-lab--v9.9.10", out, live)
             finally:
-                pa.RECORD = old
+                pa.RECORD, pa.fetch = old_rec, old_fetch
 
 
 if __name__ == "__main__":

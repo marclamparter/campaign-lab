@@ -21,7 +21,7 @@ class OnePage(unittest.TestCase):
         self.assertEqual([d for d in sorted(os.listdir(os.path.join(ROOT, "dashboard"))) if not d.startswith(".")], ["v7-publish"])
         out = subprocess.run(["git", "grep", "-n", "dashboard/template\\|TEMPLATE_DIR", "--", "plugins", "tests", "tools"],
                              cwd=REPO, capture_output=True, text=True).stdout
-        self.assertEqual([l for l in out.splitlines() if not l.startswith(("tests/test_markdown.py", "plugins/campaign-lab/reference/rules.md"))], [])  # the rule names it as gone
+        self.assertEqual([l for l in out.splitlines() if not l.startswith(("tests/test_markdown.py", "plugins/campaign-lab/reference/rules"))], [])  # the rule names it as gone
 
 
 NODE_HARNESS = r"""

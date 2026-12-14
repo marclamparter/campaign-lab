@@ -40,6 +40,7 @@
   }
   var eur = function (v) { return window.clMoney(v, front().currency); };  // V159: the run's currency
   var num = function (v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); };
+  var dec = function (v) { return v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1); };  // V175: frequency, one decimal
 
   /* Key metrics (3 columns x 2 rows, Chance included); more than 6: a More button. */
   dash.draw("v7-basis", function (el) {  // mixed runs: every number is paid media; one note for paid + organic
@@ -52,35 +53,48 @@
   });
   dash.draw("v7-metrics", function (host) {
     var f = front(), o = rows("sim_options").filter(function (x) { return x.chosen && x.variant === "main"; })[0] || {};
-    var M = f.goal === "awareness" ? [
-      [metric("reach"), f.reach_p10, f.reach_p50, f.reach_p90, num],
+    var aw = f.goal === "awareness", pct = function (v) { return v == null ? "—" : Math.round(v) + "%"; };
+    var chosen = (f.key_metrics || []).map(function (k) { return String(k).toLowerCase(); });
+    // V176: up front, the metrics the campaign is built for (by objective), then every other chosen metric
+    var M = aw ? [
+      [metric("reach"), f.reach_p10, f.reach_p50, f.reach_p90, num, false, f.reach_basis],  // V175: an estimate says so
       [metric("new visitors"), f.new_visitors_p10, f.new_visitors_p50, f.new_visitors_p90, num],
       [metric("cost per new visitor"), f.cost_per_new_visitor_p10, f.cost_per_new_visitor_p50, f.cost_per_new_visitor_p90, eur, true]
-    ] : [
+    ].concat(f.share_of_voice_p50 != null || chosen.indexOf("share of voice") >= 0
+      ? [[metric("share of voice"), f.share_of_voice_p10, f.share_of_voice_p50, f.share_of_voice_p90, pct, false, f.share_of_voice_basis]] : []) : [
       [metric("MQLs"), f.mql_p10, f.mql_p50, f.mql_p90, num],
       [metric("cost per MQL"), f.cost_per_mql_p10, f.cost_per_mql_p50, f.cost_per_mql_p90, eur, true],
       [lw(metric("leads")), o.leads_p10, o.leads_p50, o.leads_p90, num],
       [lw(metric("cost per lead")), o.cpl_p10, o.cpl_p50, o.cpl_p90, eur]
     ];
-    // V165: every key metric the owner chose gets a cell; one the simulation has no range for says so
-    var drawn = M.map(function (m) { return String(m[0]).toLowerCase(); });
+    // V165: every key metric the owner chose gets a cell; one the simulation has no range for says so.
+    // V176: a chosen metric that is only an estimate and that the plan isn't built to drive (the other objective's
+    // metrics: MQLs on an awareness run with no gated offer) goes under "More", which says why.
+    var drawn = M.map(function (m) { return String(m[0]).toLowerCase(); }), later = [];
+    var otherGoal = aw ? /\b(mqls?|leads?|cost per (mql|lead))\b/ : /\b(reach|frequency|share of voice|new visitors|impressions)\b/;
     (f.key_metrics || []).forEach(function (k) {
       var key = String(k).toLowerCase(), slug = key.replace(/[^a-z0-9]+/g, "_");
       if (drawn.indexOf(key) >= 0) return;
       drawn.push(key);
-      M.push(f[slug + "_p50"] != null ? [esc(cap(k)), f[slug + "_p10"], f[slug + "_p50"], f[slug + "_p90"], num] : [esc(cap(k)), null, null, null, null]);
+      var cell = f[slug + "_p50"] != null ? [esc(cap(k)), f[slug + "_p10"], f[slug + "_p50"], f[slug + "_p90"], /^cost/.test(slug) ? eur : slug === "frequency" ? dec : /share/.test(slug) ? pct : num, false, f[slug + "_basis"]]
+                                          : [esc(cap(k)), null, null, null, null];
+      var built = aw && /mql/.test(key) && (f.offer_detail || {}).gated;
+      (cell[6] && otherGoal.test(key) && !built ? later : M).push(cell);
     });
-    var cells = M.map(function (m) {
+    var one = function (m) {
       if (!m[4] || m[2] == null) return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v muted">—</span><span class="s">no range in this run</span></div>';
-      return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v' + (m[5] ? " accent" : "") + '">' + m[4](m[2]) +
-             '</span><span class="s">' + m[4](m[1]) + '–' + m[4](m[3]) + '</span></div>';
-    });
+      // V174: an estimate says so, its basis on hover
+      return '<div class="v6-cell"' + (m[6] ? ' title="' + esc(m[6]) + '"' : '') + '><span class="k">' + m[0] + '</span><span class="v' + (m[5] ? " accent" : "") + '">' + m[4](m[2]) +
+             '</span><span class="s">' + m[4](m[1]) + '–' + m[4](m[3]) + (m[6] ? ' · estimate' : '') + '</span></div>';
+    };
+    var cells = M.map(one);
     cells.push(f.prob_under_ceiling_pct != null
       ? '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v">' + f.prob_under_ceiling_pct + '%</span><span class="s">of runs ≤ ' + eur(f.ceiling_value) + ' per ' + esc(f.max_cost_per || "MQL") + '</span></div>'
       : '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v muted">—</span><span class="s">not in the simulation</span></div>');
-    if (cells.length > 6) {
-      cells = cells.slice(0, 5).concat(cells.slice(5).map(function (c) { return c.replace('class="v6-cell"', 'class="v6-cell" data-extra'); }));
-      cells.push('<button type="button" class="v6-pill more" aria-expanded="false">More (' + (cells.length - 5) + ')</button>');
+    var moreLabel = function () { return "More (" + later.length + "): secondary, estimate"; };
+    if (later.length) {
+      cells = cells.concat(later.map(function (m) { return one(m).replace('class="v6-cell"', 'class="v6-cell" data-extra'); }));
+      cells.push('<button type="button" class="v6-pill more" aria-expanded="false">' + moreLabel() + '</button>');
     }
     host.classList.remove("open");
     host.innerHTML = cells.join("");
@@ -88,7 +102,7 @@
     if (more) more.onclick = function () {
       var on = host.classList.toggle("open");
       more.setAttribute("aria-expanded", on);
-      more.textContent = on ? "Less" : "More (" + host.querySelectorAll("[data-extra]").length + ")";
+      more.textContent = on ? "Less" : moreLabel();
     };
   });
 
@@ -173,7 +187,7 @@
   });
   dash.draw("v7-parts", function (host) {
     var f = front(), cal = rows("v3_calendar")[0] || {};
-    var about = function (v) { var p = Math.pow(10, Math.max(0, String(Math.round(v)).length - 3)); return (Math.round(v / p) * p).toLocaleString("en-US"); };
+    var about = function (v) { if (v == null || isNaN(v)) return null; var p = Math.pow(10, Math.max(0, String(Math.round(v)).length - 3)); return (Math.round(v / p) * p).toLocaleString("en-US"); };
     var plain = function (t) { return String(t || "").replace(/^Existing\s+/i, "").split(/\s+\(|,/)[0]; };
     var aw = f.goal === "awareness";
     // Channel and Format: only the strategist's fields (front.channels / front.formats), never guessed
@@ -190,15 +204,16 @@
       ["Total budget", eur(f.budget_total)],
       // the 3-month scale budget (media planner), only when the run has one
       f.scale_high ? ["Scale budget", (f.scale_low !== f.scale_high ? eur(f.scale_low) + "–" : "") + eur(f.scale_high) + " over " + esc(f.scale_months || 3) + " months if the test passes"] : null,
-      ["Expected", aw ? "about " + about(f.reach_p50) + " reached, " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"
-                      : "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each"],
+      // V173: a metric with no simulated value is left out (or "—"), never "about 0"
+      ["Expected", aw ? [about(f.reach_p50) && "about " + about(f.reach_p50) + " reached", about(f.new_visitors_p50) && "about " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"].filter(Boolean).join(", ") || "—"
+                      : about(f.mql_p50) ? "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each" : "—"],
       ["Confidence", f.prob_under_ceiling_pct == null ? (aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors" : "–")
                         : chanceLine(f)]
     ].filter(Boolean);
     // Copy, any format: its first line (the lead piece's headline, market version first); "more" opens all of it.
     // Then one field per other kind of copy (SEO, ...), same style: its first line and "more" for that kind.
     var st = rows("story").filter(function (x) { return x.key === "copy"; })[0] || {}, names = lab().copy_groups || {};
-    var line = function (ld) { ld = ld || {}; return String(ld.second || ld.main || "").split("\n").join(", "); };
+    var line = function (ld) { ld = ld || {}; return String(ld.main || ld.second || "").split("\n").join(", "); };  // V173: the main copy language
     var field = function (label, text, group, quote) {
       return [label, "<span class=\"v7-clamp\" title=\"" + esc(text) + "\">" + (quote ? "“" + esc(text) + "”" : esc(text)) + "</span>" +
                      "<button type=\"button\" class=\"v7-more\" data-group=\"" + esc(group || "") + "\">more</button>"];

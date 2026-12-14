@@ -192,6 +192,9 @@ def run_label(root, st, n):
     product = re.search(r"^\| %s \| ([^|]+?) \|" % re.escape(st.get("product") or "-"), text, re.M)
     company = company.group(1) if company else str(st.get("company") or "company not set").replace("-", " ").title()
     product = re.sub(r"\s*\(.*?\)", "", product.group(1)).strip() if product else str(st.get("product") or "").replace("-", " ")
+    checked = ((st.get("setup") or {}).get("product_check") or {}).get("name")
+    if checked and str(checked).lower() == product.lower():  # V173: the case Setup checked ("Drive, Rise")
+        product = str(checked)
     if not product.startswith(company + " "):  # "Perplexity Search API" already names its company
         product = (company + " " + product).strip()
     kind = ((st.get("setup") or {}).get("campaign_type") or "type not set").replace("_", " ")

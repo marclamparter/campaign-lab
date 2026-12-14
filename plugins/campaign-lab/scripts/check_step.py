@@ -781,7 +781,8 @@ def setup_problems(st):
     arguments settled is recorded with "(from the arguments)"); the lead question only where its goal applies."""
     goal = (st.get("setup") or {}).get("goal")
     want = [x["topic"] for s in json.load(open(QUESTIONS, encoding="utf-8"))["setup"] for x in s
-            if x.get("topic") and not (x.get("only") and x["only"] != goal)
+            if x.get("topic") and not (x.get("only") and x["only"] != goal and not (notes_run(st) and x.get("also_when_metric")
+                                                                                   and mqls_chosen(st)))
             and not (x["topic"] == "campaign focus" and version(st.get("plugin_version")) < WIDE_FROM)]  # V144 from dev.11
     have = {a.get("topic") for a in st.get("setup_answers") or [] if isinstance(a, dict) and str(a.get("answer") or "").strip()}
     miss = [w for i, w in enumerate(want) if w not in have and w not in want[:i]]
@@ -789,6 +790,12 @@ def setup_problems(st):
          "arguments settled: answer '<value> (from the arguments)') before checkpoint 1 (rules.md, V121)."
          % (", ".join(miss), "it" if len(miss) == 1 else "them")] if miss else []
     return p + share_of_voice_problems(st)
+
+
+def mqls_chosen(st):
+    """V174: the owner chose MQLs (or cost per MQL) as a key metric."""
+    return any(re.search(r"\bMQLs?\b", str(m.get("name") if isinstance(m, dict) else m), re.I)
+               for m in ((st.get("setup") or {}).get("metrics") or []) if not isinstance((st.get("setup") or {}).get("metrics"), str))
 
 
 def pr_run(st):
@@ -1203,7 +1210,7 @@ def check(run, step, need_report=False, text=None):
         if st.get(key) and isinstance(doc.get(key), str) and doc[key] != st[key]:
             problems.append("FIX: %s.json %s is %r; the run's is %r." % (step, key, doc[key], st[key]))
     goal = (st.get("setup") or {}).get("goal")
-    if goal == "awareness" and step in NO_MQL_STEPS and isinstance(doc.get("data"), dict):
+    if goal == "awareness" and step in NO_MQL_STEPS and isinstance(doc.get("data"), dict) and not (notes_run(st) and mqls_chosen(st)):
         for where in mql_fields(doc["data"]):
             problems.append("FIX: %s.json %s: an awareness run has no MQL fields or MQL gates; remove it "
                             "(the ceiling is per new visitor or per click; say the path to MQLs in words)." % (step, where))

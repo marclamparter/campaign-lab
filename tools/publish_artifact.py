@@ -11,20 +11,21 @@ data file (an uploaded JSON). Claude republishes it with the Artifact tools, fro
       (release, version, datasets, files, the run labels)
   python3 tools/publish_artifact.py dataset <old-doc.json> <blob-url> <dir>
       prints a dataset document: the old one (title, description kept) with the new upload, its release and runs
-  python3 tools/publish_artifact.py record <release> <dir> <live-dir>
+  python3 tools/publish_artifact.py record <release> <dir> <readback.json>
       writes docs/artifact.json after a republish: the artifact's title, the release and the digest of the payload in <dir>
-      (never its link), only when the live artifact holds that payload (V74). <live-dir> is the artifact read back after
-      the republish: <live-dir>/datasets/<name>.json and <live-dir>/files/<file>.json (its store's documents, as
-      ArtifactData list with out_dir saves them) and <live-dir>/blobs/<id>.json (each dataset's upload, as Artifact read saves it,
-      one asset id per call). Their digest must be the payload's, or nothing is written.
-      tests/test_artifact.py rebuilds the payload and fails when its digest, the live digest, the plugin version or the
-      latest release tag differs from that record: a push whose build is not on the artifact fails first
+      (never its link), only when the live artifact holds that payload (V74). This script reads the artifact back
+      itself: it downloads every dataset's upload from the artifact's public frame host (readback.json: origin and
+      {dataset: upload id}) and hashes it as the payload is hashed, so local copies can't pass. The page files are read
+      back in full (a folder of files/<file>.json) or checked by the owner on the live page, recorded with each page
+      file's version and update time. tests/test_artifact.py rebuilds the payload and fails when its digest, the live
+      digest, the plugin version or the latest release tag differs from that record
   python3 tools/publish_artifact.py checked "<what>"
       records a hand check of the published artifact the owner reported
 """
 import datetime
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -96,34 +97,69 @@ def digest(data_dir, page_dir=V7):
     return h.hexdigest()
 
 
-def live_digest(live):
-    """V74: the digest of what the artifact holds, read back: each dataset's uploaded file (by the blob id in its
-    document's source url) and each page file's text, hashed exactly as digest() hashes the payload."""
+ORIGIN = re.compile(r"^https://[0-9a-f-]{36}\.frame\.claudeusercontent\.com$")  # the artifact's public frame host
+
+
+def fetch(url):
+    """One upload's bytes from the artifact's public frame host (no sign-in needed: the artifact is public)."""
+    import urllib.request
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "campaign-lab-release-check"}), timeout=60) as r:
+        return r.read()
+
+
+def readback(spec, out):
+    """V74: the live artifact, read back by this script. spec (JSON) names:
+      origin   the artifact's frame host, https://<artifact id>.frame.claudeusercontent.com (no other host is read)
+      uploads  {dataset: upload id} as the artifact's dataset documents name them
+      pages    {"read": <dir of files/<file>.json read back in full>}  or  {"checked": "<what the owner checked on the
+               live page>", "versions": {file: {"version": n, "updated": "..."}}} for all five page files
+    Every upload is downloaded here, from the artifact, and hashed as the payload is: a read-back made of local copies
+    cannot pass. Returns (live digest, what was read)."""
     import hashlib
+    sp = json.load(open(spec, encoding="utf-8"))
+    origin = str(sp.get("origin") or "").rstrip("/")
+    if not ORIGIN.match(origin):
+        raise SystemExit("not recorded: the read-back origin must be the artifact's frame host "
+                         "(https://<artifact id>.frame.claudeusercontent.com), not %r" % origin)
+    names = sorted(f[:-5] for f in os.listdir(os.path.join(out, "data")) if f.endswith(".json"))
+    ups = sp.get("uploads") or {}
+    if sorted(ups) != names:
+        raise SystemExit("not recorded: the read-back names %d datasets, the build has %d" % (len(ups), len(names)))
     h = hashlib.sha256()
-    for n in sorted(f for f in os.listdir(os.path.join(live, "datasets")) if f.endswith(".json")):
-        url = json.load(open(os.path.join(live, "datasets", n), encoding="utf-8"))["source"]["url"]
-        blob = os.path.join(live, "blobs", url.rsplit("/", 1)[1] + ".json")
-        if not os.path.exists(blob):
-            raise SystemExit("not read back: dataset %s's upload (%s)" % (n[:-5], url))
-        h.update(b"data/" + n.encode() + b"\0" + open(blob, "rb").read() + b"\0")
+    for n in names:
+        if not re.fullmatch(r"[0-9a-f]{32}", str(ups[n])):
+            raise SystemExit("not recorded: %s's upload id %r is not an upload id" % (n, ups[n]))
+        body = fetch("%s/_blob/%s" % (origin, ups[n]))
+        h.update(b"data/" + (n + ".json").encode() + b"\0" + body + b"\0")
+    pages = sp.get("pages") or {}
+    if pages.get("read"):
+        texts = {f: json.load(open(os.path.join(pages["read"], f + ".json"), encoding="utf-8"))["text"] for f in FILES}
+        how = "read back in full"
+    else:
+        vers = pages.get("versions") or {}
+        if not str(pages.get("checked") or "").strip() or sorted(vers) != sorted(FILES) or not all(
+                isinstance(v, dict) and isinstance(v.get("version"), int) and v.get("updated") for v in vers.values()):
+            raise SystemExit("not recorded: the page files need a full read-back, or the owner's check of the live page "
+                             "with each page file's version and update time (%s)" % ", ".join(FILES))
+        texts = {f: open(os.path.join(V7, f), encoding="utf-8").read() for f in FILES}
+        how = {"checked": pages["checked"].strip(), "by": "the owner, on the live page", "versions": vers}
     for f in FILES:
-        text = json.load(open(os.path.join(live, "files", f + ".json"), encoding="utf-8"))["text"]
-        h.update(b"file/" + f.encode() + b"\0" + text.encode("utf-8") + b"\0")
-    return h.hexdigest()
+        h.update(b"file/" + f.encode() + b"\0" + texts[f].encode("utf-8") + b"\0")
+    return h.hexdigest(), {"data": "every upload downloaded from the artifact by tools/publish_artifact.py", "pages": how}
 
 
-def record(release, out, live):
+def record(release, out, spec):
     """After a republish (or after `prepare` shows the artifact already holds this build): the title, the release and
-    the payload's digest, once the live artifact read back has the same digest (V74). A hand check the owner reported
-    is kept until the payload changes."""
+    the payload's digest, once the live artifact read back by readback() has the same digest (V74). A hand check the
+    owner reported is kept until the payload changes."""
     old = json.load(open(RECORD, encoding="utf-8")) if os.path.exists(RECORD) else {}
-    d, ld = digest(os.path.join(out, "data")), live_digest(live)
+    d = digest(os.path.join(out, "data"))
+    ld, how = readback(spec, out)
     if ld != d:
         raise SystemExit("not recorded: the live artifact holds %s, this build is %s; republish it" % (ld[:12], d[:12]))
     rec = {"title": "Campaign Lab v7", "release": release,  # no link: the repo is public, the artifact's sharing is the owner's
            "published": old.get("published") if old.get("digest") == d else datetime.date.today().isoformat(), "digest": d,
-           "live": {"read": datetime.date.today().isoformat(), "digest": ld}}
+           "live": dict({"read": datetime.date.today().isoformat(), "digest": ld}, **how)}
     if old.get("digest") == d and old.get("checked"):
         rec["checked"] = old["checked"]
     json.dump(rec, open(RECORD, "w"), indent=1, ensure_ascii=False)

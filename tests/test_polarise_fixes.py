@@ -71,7 +71,8 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(overlap.awareness_runs(page), {"2"})
         self.assertEqual(overlap.key_metrics(page)["1"], ["Reach", "MQLs"])
 
-    def test_a_chosen_key_metric_left_off_the_grid_fails(self):
+    def test_a_chosen_key_metric_left_off_the_grid_is_a_guideline(self):
+        """V165 is a guideline: the build's own check (measure) passes; overlap.guideline reports it for the release test."""
         import overlap
         probe = {"found": True, "overlap": 0, "label_clash": 0, "mql": ["MQLs —"], "km": ["Reach", "MQLs"],
                  "shift": 0, "moved": 0, "frames": 5}
@@ -79,9 +80,10 @@ class Dashboard(unittest.TestCase):
         real = overlap.chrome
         overlap.chrome = lambda cmd, *a, **k: dom
         try:
-            self.assertIsNone(overlap.measure("/x.html", "1", 1440, 900, False, ["Reach", "MQLs"]))
-            msg = overlap.measure("/x.html", "1", 1440, 900, False, ["Reach", "MQLs", "Share of voice"])
-            self.assertIn("key metrics chosen but not shown: Share of voice", msg)
+            self.assertIsNone(overlap.measure("/x.html", "1", 1440, 900, False, ["Reach", "MQLs", "Share of voice"]))
+            self.assertEqual(overlap.guideline("/x.html", "1", ["Reach", "MQLs"]), [])
+            self.assertEqual(overlap.guideline("/x.html", "1", ["Reach", "Share of voice"]),
+                             ["run 1: key metric chosen but not shown: Share of voice"])
             self.assertIn("shows MQL", overlap.measure("/x.html", "2", 1440, 900, True, ["Reach"]))
         finally:
             overlap.chrome = real
@@ -298,3 +300,189 @@ class ShareOfVoice(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PageWords(unittest.TestCase):
+    """V173, from the owner's check of the Polarise dashboard."""
+
+    def test_formats_take_their_own_channel(self):
+        import build_dashboard as bd
+        strat = {"channel": "Earned-first PR (two pressetext DACH releases), heise advertorial, t3n sponsored post (probe), "
+                            "LinkedIn thought leadership ads", "format": "Press releases, sponsored articles, promoted posts"}
+        got = bd.paired_formats(["heise", "t3n", "pressetext", "LinkedIn"], ["Sponsored articles", "Thought Leader Ads", "Press releases"],
+                                strat, [["heise"], ["t3n"], ["pressetext"]])
+        self.assertEqual(got, ["Sponsored articles (heise, t3n)", "Thought Leader Ads (LinkedIn)", "Press releases (pressetext)"])
+        # a pairing with nothing certain to change stays as the plan's order gave it
+        self.assertEqual(bd.paired_formats(["TLDR AI"], ["Newsletter sponsorships", "Articles"], {"channel": "TLDR AI newsletter"},
+                                           [["TLDR AI"], []]), ["Newsletter sponsorships (TLDR AI)"])
+
+    def test_acronyms_and_product_case(self):
+        import build_dashboard as bd
+        import lab_map
+        self.assertEqual(bd.assumption_label("pr.ctr"), "Click-through rate (PR)")
+        st = {"company": "polarise", "product": "drive, rise", "setup": {"goal": "awareness", "product_check": {"name": "Drive, Rise"}}}
+        self.assertIn("Drive, Rise", lab_map.run_label("/nonexistent", st, "7"))
+
+    def test_no_about_zero_and_main_language_copy(self):
+        js = open(os.path.join(V7, "v7.js"), encoding="utf-8").read()
+        self.assertIn("if (v == null || isNaN(v)) return null;", js)  # about() of a missing value is never "0"
+        self.assertIn("String(ld.main || ld.second", js)  # the Recommendation's copy line: the main copy language
+        import overlap
+        probe = {"found": True, "overlap": 0, "label_clash": 0, "mql": [], "km": [], "zero": ["about 0 reached"],
+                 "shift": 0, "moved": 0, "frames": 5}
+        dom = '<pre id="cl-overlap">%s</pre>' % json.dumps(probe).replace('"', "&quot;")
+        real, overlap.chrome = overlap.chrome, lambda cmd, *a, **k: dom
+        try:
+            self.assertIn("about 0", " ".join(overlap.guideline("/x.html", "1", [])))
+            self.assertIsNone(overlap.measure("/x.html", "1", 1440, 900, False, []), "never a build check")
+        finally:
+            overlap.chrome = real
+
+
+class StepFoundAndEstimate(unittest.TestCase):
+    """V173 (every step that ran has a Found line; product case) and V174 (MQLs estimated) on a copy of the KUKA example."""
+
+    @classmethod
+    def setUpClass(cls):
+        import setup_project
+        cls.root = os.path.realpath(tempfile.mkdtemp(prefix="cl-polarise-kuka-"))
+        setup_project.setup(cls.root)
+        run = os.path.join(cls.root, "runs", "example-kuka-linear-units")
+        st = json.load(open(os.path.join(run, "state.json"), encoding="utf-8"))
+        prod = "Robot Periphery"  # the example's product is "Robot periphery": the case Setup checked wins
+        st["setup"] = dict(st.get("setup") or {}, product_check={"name": prod})
+        st["setup"]["metrics"] = list(st["setup"].get("metrics") or []) + [{"name": "MQLs", "simulated": False}]
+        save(st, run, "state.json")
+        m = json.load(open(os.path.join(run, "04-market.json"), encoding="utf-8"))
+        m["data"].pop("cost_per_mql", None)
+        m["data"]["channels"] = [{"channel": "LinkedIn", "fit": 4}, {"channel": "Trade press", "fit": 5}]
+        save(m, run, "04-market.json")
+        cls.out = os.path.join(cls.root, "out")
+        r = subprocess.run([sys.executable, os.path.join(SCRIPTS, "build_dashboard.py"), run, "--out", cls.out],
+                           capture_output=True, text=True, env=dict(os.environ, CLAUDE_PROJECT_DIR=cls.root))
+        assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+        cls.st, cls.prod = st, prod
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.root, ignore_errors=True)
+
+    def load(self, name):
+        d = json.load(open(os.path.join(self.out, name + ".json"), encoding="utf-8"))
+        return d
+
+    def test_V173_market_researcher_found_falls_back_to_scored_channels(self):
+        rail = {r["key"]: r for r in self.load("rail")}
+        self.assertEqual(rail["market-researcher"]["found"], "2 channels scored; best fit Trade press (5 of 5)")
+
+    def test_V173_product_keeps_its_checked_case(self):
+        f = self.load("front")
+        f = f[0] if isinstance(f, list) else f
+        self.assertEqual(f["product_name"], self.prod)
+
+    def test_V174_mqls_estimated_with_their_basis(self):
+        f = self.load("front")
+        f = f[0] if isinstance(f, list) else f
+        self.assertIn("MQLs", f["key_metrics"])
+        self.assertIsNotNone(f["mqls_p50"])
+        self.assertLessEqual(f["mqls_p10"], f["mqls_p50"])
+        self.assertLessEqual(f["mqls_p50"], f["mqls_p90"])
+        self.assertIn("playbook default", f["mqls_basis"])
+
+
+@unittest.skipUnless(os.path.exists(__import__("overlap").CHROME), "needs Chrome")
+class ShippedExamplesGuideline(unittest.TestCase):
+    """V165, V173 release test: every shipped example's page shows each key metric chosen at Setup and never "about 0"."""
+
+    def test_examples_show_what_was_chosen(self):
+        import overlap
+        r = _lab.build()
+        self.assertEqual(r.returncode, 0, r.stdout[-1500:] + r.stderr[-1500:])
+        preview = os.path.join(_lab.PROJECT, "dashboard", "preview.html")
+        page = open(preview, encoding="utf-8").read()
+        km = overlap.key_metrics(page)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "g.html")
+            open(path, "w", encoding="utf-8").write(page.replace("<head>", "<head>" + overlap.WATCH, 1).replace("</body>", overlap.PROBE, 1))
+            issues = [x for run in km if str(run).startswith("example") for x in overlap.guideline(path, run, km[run])]
+        self.assertEqual(issues, [])
+
+
+class ReachEstimate(unittest.TestCase):
+    """V175."""
+
+    def test_reach_and_frequency_from_the_simulated_channels(self):
+        import build_dashboard as bd
+        tri = lambda a, b, c: {"p10": a, "p50": b, "p90": c}
+        opt = {"parts": {"paid": {"mix": [{"results": {"reach": tri(100, 200, 400), "impressions": tri(110, 240, 520)}},
+                                          {"results": {"reach": tri(1000, 2000, 4000), "impressions": tri(1200, 2400, 5000)}}]}}}
+        f = {"key_metrics": ["Reach", "Frequency"], "reach_p50": None}
+        bd.reach_estimate(f, opt)
+        self.assertEqual((f["reach_p10"], f["reach_p50"], f["reach_p90"]), (1100, 2200, 4400))
+        self.assertEqual(f["frequency_p50"], round(2640 / 2200, 2))
+        self.assertIn("estimate", f["reach_basis"].lower())
+        g = {"key_metrics": ["Reach"], "reach_p50": None}
+        bd.reach_estimate(g, {"parts": {"paid": {"results": {"impressions": tri(1200, 1600, 2000)}}}})
+        self.assertEqual(g["reach_p50"], int(1600 / 1.6))
+        self.assertIn("default frequency", g["reach_basis"])
+        h = {"key_metrics": ["Reach"], "reach_p50": 5000}
+        bd.reach_estimate(h, opt)
+        self.assertEqual(h["reach_p50"], 5000, "a reach the run gives is kept")
+        self.assertEqual(bd.money_eur("176,083 reached, 698 new visitors (P50) at €34 each"),
+                         "176,083 reached, 698 new visitors (P50) at €34 each", "a reach is not money")
+        e = {"key_metrics": ["Reach"], "reach_p50": None}
+        bd.reach_estimate(e, {})
+        self.assertIsNone(e["reach_p50"], "nothing to go on: the page shows a dash, nothing fails")
+
+
+class ShareOfVoiceEstimate(unittest.TestCase):
+    """V176."""
+
+    def test_share_of_voice_from_baseline_and_pr_plan(self):
+        import build_dashboard as bd
+        content = {"share_of_voice": {"counts": {"Langdock": 5, "Mistral": 3, "Polarise": 2, "T-Systems": 1}}}
+        f = {"company_name": "Polarise", "days": 56}
+        bd.sov_estimate(f, content, {"pr_plan": {"releases": 2}})
+        rivals = 9 * 56 / 365.0
+        self.assertEqual(f["share_of_voice_p10"], round(100 * 4 / (11 + 2 + rivals)))
+        self.assertEqual(f["share_of_voice_p90"], round(100 * 10 / (11 + 8 + rivals)))
+        self.assertEqual(f["share_of_voice_baseline"], 18)
+        self.assertIn("default", f["share_of_voice_basis"])
+        g = {"company_name": "Polarise", "days": 56}
+        bd.sov_estimate(g, content, {"pr_plan": {"releases": 1, "pickup_per_release": {"low": 3, "high": 3}}})
+        self.assertEqual(g["share_of_voice_p50"], round(100 * 5 / (11 + 3 + rivals)))
+        h = {"company_name": "Polarise", "days": 56}
+        bd.sov_estimate(h, {}, {"pr_plan": {"releases": 2}})
+        self.assertNotIn("share_of_voice_p50", h, "no baseline: a dash, nothing fails")
+
+    def test_metric_order_follows_the_objective(self):
+        js = open(os.path.join(V7, "v7.js"), encoding="utf-8").read()
+        self.assertIn('"More (" + later.length + "): secondary, estimate"', js)
+        self.assertIn('metric("share of voice")', js)
+        self.assertIn("(f.offer_detail || {}).gated", js)  # MQLs on an awareness run with a gated offer stay up front
+
+
+class MqlEstimate(unittest.TestCase):
+    """V174."""
+
+    def test_estimate_from_the_run_rates(self):
+        import build_dashboard as bd
+        f = {"key_metrics": ["Reach", "MQLs", "Cost per MQL"], "new_visitors_p10": 100, "new_visitors_p50": 200, "new_visitors_p90": 400}
+        plan = {"visitor_to_mql": {"click_to_lead": {"low": .01, "high": .03, "source": "04-F2"},
+                                   "lead_to_mql": {"low": .2, "high": .4, "source": "04-F3"}}}
+        bd.mql_estimate(f, plan, 10000)
+        self.assertEqual((f["mqls_p10"], f["mqls_p50"], f["mqls_p90"]), (0.2, 1.2, 4.8))
+        self.assertEqual(f["cost_per_mql_p50"], round(10000 / 1.2))
+        self.assertIn("04-F2", f["mqls_basis"])
+        g = {"key_metrics": ["Reach"], "new_visitors_p50": 200}
+        bd.mql_estimate(g, plan, 10000)
+        self.assertNotIn("mqls_p50", g, "only a chosen metric is estimated")
+
+    def test_setup_and_media_plan_checks(self):
+        st = {"plugin_version": NEW, "setup": {"goal": "awareness", "metrics": [{"name": "reach"}, {"name": "MQLs"}]}, "setup_answers": []}
+        self.assertTrue(any("lead" in x for x in check_step.setup_problems(st)), "the lead question is asked")
+        plain = dict(st, setup={"goal": "awareness", "metrics": [{"name": "reach"}]})
+        self.assertFalse(any(" lead" in x or "lead," in x for x in check_step.setup_problems(plain)))
+        p = lambda d: check_step.polarise_problems("/nonexistent", "08-media-plan", {"data": d}, st)
+        self.assertEqual(p({}), [], "missing rates never fail a run: code uses the playbook default")
+        self.assertTrue(check_step.mqls_chosen(st))

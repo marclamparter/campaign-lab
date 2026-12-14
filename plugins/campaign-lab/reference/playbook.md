@@ -113,6 +113,8 @@ Every paid budget must pass two tests: the **ceiling** (the most we can pay per 
 - Benchmarks are ranges; flag US-based numbers and adjust for the company's markets (inputs file §5) where data exists.
 - Platform minimums and learning rules change: check current official guidance at the start of each run.
 
+**MQLs on an awareness run (V174).** When the owner picks MQLs or cost per MQL on an awareness run, they are estimated, never left "not simulated": new visitors × visitor-to-lead × lead-to-MQL, with the rates from this run's research (`08-media-plan.json` → `data.visitor_to_mql`, each a range with its source) or, without them, this default, labelled as such on the page: visitor-to-lead 1.1–1.9% (B2B form fills; [First Page Sage, B2B conversion rates](https://firstpagesage.com/reports/b2b-conversion-rates/), 2025) and lead-to-MQL 19–41% (by channel, 31% on average; [First Page Sage, lead-to-MQL benchmarks](https://firstpagesage.com/reports/lead-to-mql-conversion-rate-benchmarks/), 2025-08-01). Cost per MQL = the budget ÷ the estimated MQLs.
+
 ## 6a. Organic channel rules
 
 Apply in `organic` and `mixed` runs (the run's channel mode, chosen at the start). Organic means owned and shared channels the team works on itself: SEO content, the LinkedIn company page and personal profiles.
