@@ -1,14 +1,14 @@
 {
  "title": "Campaign Lab v7",
- "release": "campaign-lab--v1.2.6",
+ "release": "campaign-lab--v1.2.7",
  "published": "2026-12-14",
- "digest": "75f7d317d0e43312668db7b638e8e6f5f5b8943c370f0ed6b0d7add1cd33f992",
+ "digest": "a27b37c73f92c4a6175f877fa2d4d16a638f46449b3e2c39578ab2305ab6c096",
  "live": {
   "read": "2026-12-14",
-  "digest": "75f7d317d0e43312668db7b638e8e6f5f5b8943c370f0ed6b0d7add1cd33f992",
+  "digest": "a27b37c73f92c4a6175f877fa2d4d16a638f46449b3e2c39578ab2305ab6c096",
   "data": "every upload downloaded from the artifact by tools/publish_artifact.py",
   "pages": {
-   "checked": "Owner's hand check of the live page, 2026-12-14: KUKA (awareness) shows every chosen key metric; Frequency and CPM show \"—\" with \"no range in this run\"; Perplexity loads fine. Carried forward, with the owner's agreement, to the later v7.js edits (estimates, metric order, Recommendation lines), which the owner reviewed on the Polarise dashboard before the release.",
+   "checked": "Owner's hand check of the live artifact after the 1.2.7 republish, 2026-12-14: switching runs (KUKA, Perplexity) shows each run's own data; the page loads fine.",
    "by": "the owner, on the live page",
    "versions": {
     "index.html": {
@@ -16,12 +16,12 @@
      "updated": "2026-12-09T19:26:31.848872Z"
     },
     "app.js": {
-     "version": 14,
-     "updated": "2026-12-09T19:26:31.836819Z"
+     "version": 15,
+     "updated": "2026-12-14T18:36:16.316926Z"
     },
     "v4.js": {
-     "version": 16,
-     "updated": "2026-12-06T21:44:04.325187Z"
+     "version": 17,
+     "updated": "2026-12-14T18:36:16.711582Z"
     },
     "v7.js": {
      "version": 32,
