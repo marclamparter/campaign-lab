@@ -9,7 +9,11 @@
    "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-research.md", "reference/effort-levels.md", "reference/playbook.md"]},
   {"phase": "decisions", "steps": ["06-strategy", "06a-challenge", "06a-balance", "checkpoint-2"],
    "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-decisions.md", "reference/effort-levels.md", "reference/playbook.md"]},
-  {"phase": "simulation", "steps": ["07-copy", "07-verify", "08-media-plan", "checkpoint-3", "08-simulation", "09-monitor", "10-recommendation", "wrap-up"],
+  {"phase": "copy", "steps": ["07-copy", "07-verify"],
+   "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-copy.md", "reference/effort-levels.md", "reference/playbook.md"]},
+  {"phase": "plan", "steps": ["08-media-plan", "checkpoint-3"],
+   "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-plan.md", "reference/effort-levels.md", "reference/playbook.md"]},
+  {"phase": "simulation", "steps": ["08-simulation", "09-monitor", "10-recommendation", "wrap-up"],
    "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-simulation.md", "reference/effort-levels.md", "reference/playbook.md"]}
  ],
  "not_for_runs": ["reference/rules-dashboard.md", "reference/rules-dev.md"]

@@ -333,13 +333,13 @@ def note_claims(run, d, st, pps, claims):
         src, words = str((n or {}).get("id") or ""), str((n or {}).get("words") or "").strip()
         if not words or norm(words) not in norm(line):
             out.append("FIX: 07-copy.json %s: the proof note's words %r are not in the line: the note quotes the words "
-                       "the line uses (rules-simulation.md, V168)." % (where, words[:60]))
+                       "the line uses (rules-copy.md, V168)." % (where, words[:60]))
             continue
         if src.startswith("P") and lang != "en":
             quote = (local or {}).get(src)
             if not quote or quote.lower().startswith("none"):
                 out.append("FIX: 07-copy.json %s cites %s, but brand.md has no %s quote for it: use a proof point or "
-                           "finding with a %s quote, or say it without the fact (rules-simulation.md, V168, V169)."
+                           "finding with a %s quote, or say it without the fact (rules-copy.md, V168, V169)."
                            % (where, src, lang, lang))
                 continue
         else:
@@ -389,7 +389,7 @@ def copy_code_check(run, st, d):
         for m in TAG.finditer(t):
             if notes:
                 p.append(fix + "%s has the tag {%s} inside the line: put it in the field's proof note "
-                         "({\"id\": \"%s\", \"words\": ...}) beside the line (rules-simulation.md, V168)." % (where, m.group(1), m.group(1)))
+                         "({\"id\": \"%s\", \"words\": ...}) beside the line (rules-copy.md, V168)." % (where, m.group(1), m.group(1)))
             elif m.group(1) not in {c.get("source") for c in claims}:
                 p.append(fix + "%s tags {%s} with no claim in data.claims (rules.md, V85)." % (where, m.group(1)))
         main = where.endswith(".main") or where.startswith("offer")

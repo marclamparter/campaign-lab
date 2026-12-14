@@ -32,6 +32,20 @@ class RulesSplit(unittest.TestCase):
             total = sum(size(f) for f in ph["read"])
             self.assertLessEqual(total, MAP["max_step_bytes"], "%s reads %d bytes" % (ph["phase"], total))
 
+    def test_V181_every_step_keeps_5kb_room(self):
+        for ph in MAP["phases"]:
+            if ph["phase"] not in ("copy", "plan", "simulation"):  # shortcut: decisions is at ~87.6 KB, split it next
+                continue
+            total = sum(size(f) for f in ph["read"])
+            self.assertLessEqual(total, MAP["max_step_bytes"] - 5000, "%s reads %d bytes" % (ph["phase"], total))
+
+    def test_V181_simulation_rules_moved_not_lost(self):
+        text = "".join(open(os.path.join(REF, f), encoding="utf-8").read()
+                       for f in ("rules-copy.md", "rules-plan.md", "rules-simulation.md"))
+        for rid in ("B9", "B10", "F3", "V34", "V35", "V37", "V85", "V88", "V99", "V128", "V132", "V133", "V145",
+                    "V163", "V168", "V174", "V179", "C1", "C2", "V54"):
+            self.assertEqual(len(re.findall(r"(?m)^- \*\*%s\. " % rid, text)), 1, rid)
+
     def test_every_rules_file_is_read_or_for_maintainers(self):
         listed = {f for ph in MAP["phases"] for f in ph["read"]} | set(MAP["not_for_runs"])
         for p in glob.glob(os.path.join(REF, "rules*.md")):

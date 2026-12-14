@@ -299,6 +299,20 @@ class ShareOfVoice(unittest.TestCase):
         self.assertIn("share of voice (V171)", open(os.path.join(PLUGIN, "reference", "playbook.md")).read())
 
 
+class EnglishFirstEveryRun(unittest.TestCase):
+    """V180: Quick runs write the English master and each market version in the copy step, no pass after checkpoint 3."""
+
+    def test_quick_copy_is_english_first_in_one_pass(self):
+        import timing
+        cw = open(os.path.join(PLUGIN, "agents", "copywriter.md"), encoding="utf-8").read()
+        skill = open(os.path.join(PLUGIN, "skills", "run", "SKILL.md"), encoding="utf-8").read()
+        self.assertIn("Every run, Quick included (V180)", cw)
+        self.assertNotIn("after checkpoint 3 to add the second language", cw)
+        self.assertNotIn("the second language added after checkpoint 3", skill)
+        self.assertIn("V180", _lab.rules())
+        self.assertEqual(timing.BUDGETS["quick"]["07-copy"], 5)
+
+
 if __name__ == "__main__":
     unittest.main()
 

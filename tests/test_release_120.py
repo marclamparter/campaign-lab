@@ -403,7 +403,7 @@ class SpeedGuard(unittest.TestCase):
     CEILING = {"full": {"01-competitors": 4, "02-content": 6, "03-ads": 5, "04-market": 6, "04-market-channels": 6,
                         "05-brand": 6, "06-strategy": 9, "06a-challenge": 3, "07-copy": 6, "07-verify": 2, "08-media-plan": 6},
                "quick": {"01-competitors": 2, "02-content": 3, "03-ads": 3, "04-market": 4, "05-brand": 3, "06-strategy": 5,
-                         "06a-challenge": 3, "07-copy": 4, "07-verify": 2, "08-media-plan": 4}}
+                         "06a-challenge": 3, "07-copy": 5, "07-verify": 2, "08-media-plan": 4}}  # 07-copy 4->5: V180, owner's yes
 
     def test_no_step_budget_goes_up(self):
         for level, steps in timing.BUDGETS.items():

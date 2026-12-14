@@ -24,7 +24,7 @@ The time budget (minutes) is what each agent plans for (V94): `cl-time <run> lef
 | brand auditor | 6 / 15 / 40 / 50 | 3 / 5 / 12 / 12 | Changes since the brand file's last update | default |
 | strategist | 9 / – / – / 30 | 5 / – / – / 30 | Same job (V139, V140) | medium |
 | challenger | 3 / – / – / 15 | none (V119) | Quick runs have no challenger | medium |
-| copywriter | 6 / – / 5 / 20 | 4 / – / 5 / 20 | Main language only; the second language is added at the final step (V133) | low |
+| copywriter | 6 / – / 5 / 20 | 5 / – / 5 / 20 | English master first, each market version in the same pass (V180) | low |
 | verifier | 2 / – / 8 / 10 | 2 / – / 8 / 10 | One pass after the code check (V87); skipped when the code check finds no untagged fact (V133) | default |
 | media planner | 6 / 10 / 15 / 45 | 4 / 4 / 6 / 45 | Platform rules re-checked only if over 30 days old; sources of the top 3 inputs always (V89) | medium |
 | any narrow, retry or checkpoint pass | 3 / 0 / 0 | 3 / 0 / 0 | Writes only (V95) | |

@@ -16,7 +16,7 @@ Campaign Lab measures up to the **marketing qualified lead (MQL)**, as defined i
 
 Every run ends in a simple story management can follow in a minute: what we researched and found, the messaging we recommend and why, the copy and why, the channel and why, the budget and expected result, and the final recommendation with what to confirm before spending. Everything else sits one click deeper as evidence.
 
-Copy is written in the main language of the company's market (section 5 of the inputs file). If the inputs file names a second market language, the copywriter adds a market version next to every ad and landing-page text: written natively for that audience (not a literal translation), with the same angle, offer and claims, verified the same way, and a one-line note wherever it differs in meaning from the main version.
+Copy is written in English first, the master copy, in every run, Quick included (V179, V180). If the inputs file (section 5) names a market language, the copywriter adds a market version next to every ad and landing-page text in the same pass: written natively for that audience (not a literal translation), with the same offer and verified claims, verified the same way, and a one-line note wherever it differs from the English.
 
 Worked example: Anthropic, product Claude Design, US first, then UK, copy in English with no second language. See `companies/anthropic/` and the example run `runs/example-claude-design/`.
 
@@ -231,6 +231,8 @@ These rules are split so each step reads only what it needs; `must-read.json` li
 - `rules-setup.md`: Setup (checkpoint 0). The coordinator reads it before the Setup screens.
 - `rules-research.md`: Phase 1 — Research and checkpoint 1. The coordinator reads it before the research wave (steps 1–5) and checkpoint 1.
 - `rules-decisions.md`: Phase 2 — Decisions and checkpoint 2. The coordinator reads it before the strategy, the challenge and checkpoint 2.
-- `rules-simulation.md`: Phase 3 — Simulation, checkpoint 3 and wrap-up. The coordinator reads it before copy, the media plan, checkpoint 3, the recommendation and the wrap-up.
+- `rules-copy.md`: Phase 3 — Copy and the verifier. The coordinator reads it before copy and the verifier.
+- `rules-plan.md`: Phase 3 — Media plan and checkpoint 3. The coordinator reads it before the media plan and checkpoint 3.
+- `rules-simulation.md`: Phase 3 — Simulation, recommendation and wrap-up. The coordinator reads it before the simulation files, the recommendation and the wrap-up.
 - `rules-dashboard.md`: the dashboard. For the dashboard's code (`scripts/build_dashboard.py`, `dashboard/v7-publish/`). No run step reads it: the page is built by code.
 - `rules-dev.md`: maintainers. For changing and releasing the plugin. No run step reads it.
