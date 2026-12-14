@@ -40,7 +40,7 @@ Other types (App promotion, or the user's own) take the goal the user gives, or 
 
 Full metric list (`*` = not simulated yet: `cl-simulate` cannot model it; it is tracked as a target and reported as "not simulated yet", never given an estimated number):
 
-Setup offers only simulated metrics: a `*` metric is never in the recommended list (Setup screen 4), and is offered only once `cl-simulate` models it. One exception, **share of voice (V171):** an Awareness run, or any run with a PR focus or style, has share of voice in "Use these" by default, beside the simulated metrics and marked "tracked, not simulated": its baseline is the count of dated earned items for the company and the competitor set in the run's markets (02-content). Cost per new visitor is simulated per run since cl-simulate 1.5.
+Setup offers only simulated metrics: a `*` metric is never in the recommended list (Setup screen 4), and is offered only once `cl-simulate` models it. One exception, **share of voice (V171):** an Awareness run, or any run with a PR focus or style, has share of voice in "Use these" by default, beside the simulated metrics and marked "estimated": its baseline is the count of dated earned items for the company and the competitor set in the run's markets (02-content). Cost per new visitor is simulated per run since cl-simulate 1.5.
 
 - **Reach:** impressions, reach, frequency, CPM, video view rate*, share of voice*.
 - **Engagement:** CTR, CPC, engagement rate (organic accounts only; paid: not simulated yet), time on site*, new visitors, cost per new visitor.

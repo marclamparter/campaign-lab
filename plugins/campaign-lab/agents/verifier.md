@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Campaign Lab step 7 check, one independent pass after the code check. Checks only what code can't - is each noted proof point on its page, does unnoted text imply a fact, does the second language drift, advertising and data-protection law - and gives each fail an exact fix. Writes 07-verify.json before checkpoint 3. Use only when the campaign-lab coordinator starts the verify step.
+description: Campaign Lab step 7 check, one independent pass after the code check. Checks only what code can't - is each noted proof point on its page, does unnoted text imply a fact, do the market versions keep the English master's offer and claims, advertising and data-protection law - and gives each fail an exact fix. Writes 07-verify.json before checkpoint 3. Use only when the campaign-lab coordinator starts the verify step.
 tools: Read, Glob, Grep, Write, Edit, WebFetch, Bash, SubagentHandback
 model: haiku
 lab: {"step": 7, "phase": 2, "outputs": ["07-verify"], "summary": "One independent pass: facts on their page, law, wording"}
@@ -32,7 +32,7 @@ Your four checks, nothing else:
 
 1. **The source is on its page.** For each proof point `P#` the copy's notes use, open its own source (its URL in the brand file) and confirm the quoted words are there, in the line's language (V169). A research finding `NN-F#` was checked at its step: skip it.
 2. **Unnoted text implies no fact.** Read each line apart from its notes: a line that states or implies something checkable with no proof note ("the fastest", "trusted by teams", "no setup") is a `fail`. The content offer's title and outline count as copy.
-3. **Second language.** The same meaning as the main line and the same facts; no word of another language inside a line (V168).
+3. **Languages.** Each market version keeps the English master's offer and its verified claims, and makes no new claim (V179). Compare the offer and the claims, never words: market lines are meant to differ from the English (their own idioms, rhythm and tone), so that is never a fail; a new claim, a changed offer, a line that reads like a literal translation or the wrong address form (German: formal "Sie") is. No word of another language inside a line (V168).
 4. **Law and brand.** One CTA per asset, matched to the goal; A and B differ only in the test variable; the consent line on a form (data protection law from inputs §5, e.g. GDPR); no misleading claim or unfair competitor comparison (advertising law from inputs §5, e.g. the FTC Act, the UWG); tone, address form and terms from the brand file. The privacy URL, consent text and ad label come from inputs §5; a `[NEED: …]` for one is listed in `to_confirm`, never a rule fail on its own (RV3).
 
 ## Rules

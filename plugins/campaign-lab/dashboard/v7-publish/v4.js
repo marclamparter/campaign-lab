@@ -9,10 +9,9 @@ function firstRun() {
   if (typeof runs === "string") { try { runs = JSON.parse(runs); } catch (e) { runs = []; } }
   return String(r.default_run || ((runs || [])[0] || {}).n || "");  // the newest run (scripts/lab_map.py), set by the build
 }
-function curRun() {  // the asked-for run if it exists, else the default (a stale filter never blanks the page)
-  var p = (dash.params && dash.params()) || {}, d = dash.data("lab"), r = d.status === "ok" && Array.isArray(d.data) ? d.data[0] || {} : {}, runs = r.runs;
-  if (typeof runs === "string") { try { runs = JSON.parse(runs); } catch (e) { runs = []; } }
-  return String(p.run && (runs || []).some(function (x) { return String(x.n) === String(p.run); }) ? p.run : firstRun());
+function curRun() {  // V178: the asked-for run, never another run's data in its place; no run asked: the default
+  var p = (dash.params && dash.params()) || {};
+  return String(p.run || firstRun());
 }
 function runData(id) {
   var d = dash.data(id);

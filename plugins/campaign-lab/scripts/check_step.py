@@ -806,7 +806,7 @@ def pr_run(st):
 
 
 def share_of_voice_problems(st):
-    """V171: an awareness or PR run offers share of voice as a key metric by default (tracked, not simulated): it is in
+    """V171: an awareness or PR run offers share of voice as a key metric by default (estimated): it is in
     setup.metrics, or the key metrics answer says the owner dropped it."""
     if not notes_run(st) or not pr_run(st):
         return []
@@ -817,7 +817,7 @@ def share_of_voice_problems(st):
     if named or said or s.get("metrics") == "research":
         return []
     return ["FIX: Setup did not offer share of voice: an awareness or PR run has it in \"Use these\" by default, "
-            "tracked, not simulated (setup.metrics, simulated: false; rules-setup.md, V171)."]
+            "estimated (setup.metrics, simulated: false; rules-setup.md, V171)."]
 
 
 PAID_LINE = re.compile(r"Paid result, .*?\(option ([^)]+)\): about ([\d,]+) MQLs at P50")
@@ -921,10 +921,11 @@ def kinds_problems(d, name):
             "no audience is a row with fit 1 and why (rules.md, V141)." % (name, ", ".join(miss))] if miss else []
 
 
-def unknown_problems(cfg, name):
+def unknown_problems(cfg, name, path=None):
     """V142: a forecast input with no source is never a typed default: source 'unknown: <what is missing>', a range at
-    least WIDE times wide, and the paid part that carries it runs as a probe ("probe": true)."""
-    p = []
+    least WIDE times wide, and the paid part that carries it runs as a probe ("probe": true). V177: a narrower unknown
+    range is widened here, around its middle, and labelled; the file at `path` is written back. Never a stop."""
+    p, widened = [], []
 
     def walk(x, path, part):
         if isinstance(x, dict):
@@ -951,13 +952,24 @@ def unknown_problems(cfg, name):
             return
         lo, hi = (spec.get("value"), spec.get("value")) if "value" in spec else (spec.get("low"), spec.get("high"))
         if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo > 0 and hi < WIDE * lo:
-            p.append("FIX: %s %s is unknown, so its range must be wide: high at least %g times low (now %g-%g) "
-                     "(rules.md, V142)." % (name, where, WIDE, lo, hi))
+            mid = (lo * hi) ** 0.5  # the geometric middle: the widened range keeps its centre on a log scale
+            nlo, nhi = mid / WIDE ** 0.5, mid * WIDE ** 0.5
+            if hi <= 1 < nhi:  # a rate never goes past 100%
+                nlo, nhi = min(nlo, 1.0 / WIDE), 1.0
+            if isinstance(lo, int) and isinstance(hi, int) and nlo >= 10:
+                nlo, nhi = int(round(nlo)), int(round(nhi))
+            spec.pop("value", None)
+            spec.update(low=nlo, high=nhi, typed=[lo, hi])
+            spec["source"] = src + " (range widened by code to %gx around its middle, was %g-%g; V177)" % (WIDE, lo, hi)
+            widened.append(where)
         if part and not part[1].get("probe"):
             p.append("FIX: %s %s has an unknown input (%s): set \"probe\": true on it, so it runs as a probe "
                      "(rules.md, V142)." % (name, part[0].lstrip("."), where.rsplit(".", 1)[-1]))
 
     walk(cfg, "", None)
+    if widened and path:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(cfg, fh, indent=1, ensure_ascii=False)
     return p
 
 
@@ -1049,7 +1061,7 @@ def wide_problems(run, step, doc, st):
         src = str((d.get("balance") or {}).get("source") or "")
         for cand in (src.replace("-out.json", ".json"), src.replace(".json", "-input.json")):
             if cand != src and os.path.exists(os.path.join(run, cand)):
-                p += unknown_problems(_load(run, cand), cand)
+                p += unknown_problems(_load(run, cand), cand, os.path.join(run, cand))
                 break
     if step == "06-strategy":
         ev = os.path.join(run, "06-strategy.evidence.json")
@@ -1058,7 +1070,8 @@ def wide_problems(run, step, doc, st):
             p.append("FIX: 06-strategy.json cites neither learnings.md nor the playbook: name the entries the plan "
                      "follows or avoids in decisions (rules.md, V147).")
     if step == "08-media-plan" and st.get("mode") != "organic":
-        p += unknown_problems(_load(run, "raw", "08-sim-input.json"), "raw/08-sim-input.json")
+        p += unknown_problems(_load(run, "raw", "08-sim-input.json"), "raw/08-sim-input.json",
+                              os.path.join(run, "raw", "08-sim-input.json"))
         mv = moved(run, (st.get("setup") or {}).get("goal"))
         if mv and not str(d.get("changed_why") or "").strip():
             p.append("FIX: 08-media-plan.json: %s moved from checkpoint 2: add data.changed_why, one line on why "
@@ -1151,7 +1164,7 @@ def quality_problems(run, step, doc, st):
 
 ALLOWED_RUN_FILES = [r"state\.json", r"timing\.json", r"messages\.json", r"\d{2}[a-z]?-[a-z0-9-]+(\.evidence)?\.json",
                      r"raw/\d{2}[a-z]?-[a-z0-9-]+\.(json|csv)", r"raw/coord-[a-z0-9-]+\.json", r"raw/connections\.json",
-                     r"heartbeat\.log"]
+                     r"heartbeat\.log", r"dashboard/.+"]  # V178: cl-build's output; the dashboard reads it, never stray
 
 
 def stray_files(run):

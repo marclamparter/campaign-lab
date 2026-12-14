@@ -65,7 +65,9 @@ class NoInventedDefaults(unittest.TestCase):
         self.assertIn("has no source", check_step.unknown_problems(typed, "x")[0])
         narrow = {"options": [{"paid": {"mix": [part("g", {"low": 0.01, "high": 0.02, "source": "unknown: no CTR"})]}}]}
         msgs = " ".join(check_step.unknown_problems(narrow, "x"))
-        self.assertIn("must be wide", msgs)
+        self.assertNotIn("must be wide", msgs)  # V177: widened by code, never a stop
+        spec = narrow["options"][0]["paid"]["mix"][0]["assumptions"]["ctr"]
+        self.assertAlmostEqual(spec["high"] / spec["low"], 3.0, places=6)
         self.assertIn('"probe": true', msgs)
         for m in check_step.unknown_problems(narrow, "x"):
             self.assertEqual(check_step.classify(m)["id"], "unknown-input")

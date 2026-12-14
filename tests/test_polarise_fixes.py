@@ -6,6 +6,7 @@ test_rules_split.py."""
 import contextlib
 import io
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -486,3 +487,103 @@ class MqlEstimate(unittest.TestCase):
         p = lambda d: check_step.polarise_problems("/nonexistent", "08-media-plan", {"data": d}, st)
         self.assertEqual(p({}), [], "missing rates never fail a run: code uses the playbook default")
         self.assertTrue(check_step.mqls_chosen(st))
+
+
+class Patch127(unittest.TestCase):
+    """1.2.7: V177 (narrow unknown ranges widened by code) and V178 (no lost or borrowed run data; estimated wording)."""
+
+    def test_V178_run_dashboard_folder_is_a_run_file(self):
+        with tempfile.TemporaryDirectory() as run:
+            os.makedirs(os.path.join(run, "dashboard", "reports"))
+            open(os.path.join(run, "dashboard", "front.json"), "w").write("[]")
+            open(os.path.join(run, "dashboard", "reports", "01-competitors.md"), "w").write("x")
+            open(os.path.join(run, "scratch.tmp"), "w").write("x")
+            self.assertEqual([x for x in check_step.stray_files(run)], [
+                "FIX: scratch.tmp is not on the allowed list of run files (rules.md, V111)."])
+
+    def test_V178_a_new_run_never_renumbers_an_older_one(self):
+        import lab_map
+        with tempfile.TemporaryDirectory() as root:
+            for name in ("2026-12-14-polarise-run", "2026-12-14-polarise-run-2"):
+                save({"schema": "campaign-lab/state@2", "company": "polarise", "product": "drive",
+                      "setup": {"goal": "awareness"}}, root, "runs", name, "state.json")
+            got = {r["folder"]: r["n"] for r in lab_map.read_runs(root)}
+            self.assertEqual(got, {"runs/2026-12-14-polarise-run": "1", "runs/2026-12-14-polarise-run-2": "2"})
+
+    def test_V178_no_other_runs_data_on_a_missing_run(self):
+        for f in ("app.js", "v4.js"):
+            js = open(os.path.join(V7, f), encoding="utf-8").read()
+            self.assertIn("return String(p.run || firstRun());", js, f)
+
+    def test_V177_narrow_unknown_range_is_widened_never_a_stop(self):
+        cfg = {"options": [{"id": "a", "paid": {"mix": [{"id": "nl", "channel": "newsletter", "budget": 5800, "probe": True,
+               "assumptions": {"price_per_placement": {"low": 1000, "high": 1500, "source": "unknown: no rate card"}}}]}}]}
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "08-sim-input.json")
+            save(cfg, path)
+            p = check_step.unknown_problems(json.load(open(path)), "raw/08-sim-input.json", path)
+            self.assertEqual(p, [], "a narrow unknown range is no stop")
+            spec = json.load(open(path))["options"][0]["paid"]["mix"][0]["assumptions"]["price_per_placement"]
+            self.assertAlmostEqual(spec["high"] / spec["low"], 3.0, delta=0.01)
+            self.assertAlmostEqual((spec["low"] * spec["high"]) ** 0.5, (1000 * 1500) ** 0.5, delta=2)
+            self.assertEqual(spec["typed"], [1000, 1500])
+            self.assertIn("widened by code", spec["source"])
+
+    def test_V178_recommendation_report_shows_the_estimate(self):
+        import build_dashboard as bd
+        doc = {"data": {"metrics": [{"name": "share of voice", "value": "baseline 2 of 11; not simulated yet", "simulated": False},
+                                    {"name": "new visitors", "value": "698", "simulated": True}]}}
+        f = {"share_of_voice_p10": 28, "share_of_voice_p50": 40, "share_of_voice_p90": 49, "share_of_voice_basis": "Estimate: baseline"}
+        out = bd.estimated_metrics(doc, f)
+        self.assertEqual(out["data"]["metrics"][0]["value"], "28% / 40% / 49% (P10/P50/P90), estimate: baseline")
+        self.assertEqual(out["data"]["metrics"][0]["simulated"], "estimate")
+        self.assertIn("not simulated yet", doc["data"]["metrics"][0]["value"], "the run file is never rewritten")
+        self.assertIs(bd.estimated_metrics({"data": {"metrics": [doc["data"]["metrics"][1]]}}, f)["data"]["metrics"][0],
+                      doc["data"]["metrics"][1])
+
+    def test_V178_share_of_voice_said_estimated(self):
+        import checkpoint_summary as cs
+        self.assertTrue(cs.ESTIMATED.search("share of voice") and cs.ESTIMATED.search("MQLs"))
+        self.assertIn('marked "estimated"', open(os.path.join(PLUGIN, "skills", "run", "SKILL.md"), encoding="utf-8").read())
+        self.assertNotIn("tracked, not simulated", open(os.path.join(PLUGIN, "reference", "playbook.md"), encoding="utf-8").read())
+        p = check_step.share_of_voice_problems({"plugin_version": NEW, "setup": {"goal": "awareness", "metrics": [{"name": "reach"}]}})
+        self.assertIn("estimated", p[0])
+
+    def test_V178_share_of_voice_releases_from_the_pr_budget(self):
+        import build_dashboard as bd
+        f = {"company_name": "Polarise", "days": 56}
+        bd.sov_estimate(f, {"share_of_voice": {"counts": {"Polarise": 2, "Langdock": 9}}}, {"pr_plan": {}}, (1.0, 3.5))
+        self.assertLess(f["share_of_voice_p10"], f["share_of_voice_p90"])
+        self.assertIn("PR budget / price per placement", f["share_of_voice_basis"])
+
+    def test_V178_plural_channel_names_its_format(self):
+        import build_dashboard as bd
+        self.assertTrue(re.search(bd.name_re("Newsletters"), "Newsletter sends", re.I))
+        self.assertTrue(re.search(bd.name_re("EthicalAds"), "Developer native (EthicalAds, daily.dev)", re.I))
+        strat = {"channel": "heise advertorial and CIO/Computerwoche sponsored article (probes), heise/t3n newsletter sends"}
+        got = bd.paired_formats(["PR", "heise", "Newsletters", "Computerwoche", "LinkedIn"],
+                                ["Press release", "Sponsored articles", "Newsletter sends", "Sponsored content"], strat,
+                                [["PR"], ["heise"], ["Computerwoche"], ["Newsletters"]])
+        self.assertEqual(got, ["Press release (PR)", "Sponsored articles (heise, Computerwoche)",
+                               "Newsletter sends (Newsletters)", "Sponsored content (LinkedIn)"])
+
+
+class EnglishMaster(Copy):
+    """V179: English is the master copy; a market version is adapted, and may be worded differently without failing."""
+
+    def test_V179_adapted_market_version_passes(self):
+        d = {"language": "de", "second_language": "en",
+             "copy": {"pieces": [{"id": "A", "fields": [{"label": "Body",
+                      "main": "Kein Umstieg über Nacht: " + self.DE, "second": "Start this week. " + self.EN,
+                      "proof": [{"id": "P14", "words": self.DE}]}]}]},
+             "offer": {"title": "Souveränität ist Struktur", "outline": []}}
+        self.assertEqual(check_step.copy_code_check(self.run_dir, self.st, d), [])
+
+    def test_V179_agents_say_master_and_transcreation(self):
+        cw = open(os.path.join(PLUGIN, "agents", "copywriter.md"), encoding="utf-8").read()
+        vf = open(os.path.join(PLUGIN, "agents", "verifier.md"), encoding="utf-8").read()
+        self.assertIn("**English is the master copy (V179):**", cw)
+        self.assertIn('formal "Sie"', cw)
+        self.assertIn("Compare the offer and the claims, never words", vf)
+        self.assertIn("Keep only the same offer and the same verified claims; no new claims.", cw)
+        self.assertIn("native copywriter", cw)

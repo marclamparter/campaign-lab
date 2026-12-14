@@ -1857,6 +1857,12 @@ FORMAT_CHANNEL = [  # V173: a format belongs to the channel that sells it, never
 ]
 
 
+def name_re(c):
+    """V178: a channel's name as a word, or its singular ("Newsletters" names "Newsletter sends", "EthicalAds" itself)."""
+    alt = [re.escape(c)] + ([re.escape(c[:-1])] if len(c) > 4 and c.lower().endswith("s") else [])
+    return r"\b(?:%s)\b" % "|".join(alt)
+
+
 def paired_formats(channels, formats, strategy, base):
     """V173: each format named with its own channel. Start from the plan's order (one format per simulated part, V160);
     a format that names a channel, or a kind only one channel sells (FORMAT_CHANNEL), takes that channel; then a plan
@@ -1866,7 +1872,7 @@ def paired_formats(channels, formats, strategy, base):
         return None
     out = []
     for m, own in zip(formats, base):
-        sure = [c for c in channels if re.search(r"\b%s\b" % re.escape(c), m, re.I)] or \
+        sure = [c for c in channels if re.search(name_re(c), m, re.I)] or \
                [c for pat, ch in FORMAT_CHANNEL if re.search(pat, m, re.I) for c in channels if c.lower() == ch.lower()]
         out.append(list(sure or own))
     text = " ".join(str(strategy.get(k) or "") for k in ("channel", "format"))
@@ -1926,7 +1932,21 @@ def reach_estimate(f, raw_opt):
 PICKUP_DEFAULT = (1, 4)  # V176: dated earned items per press release when the PR plan gives no figure (labelled)
 
 
-def sov_estimate(f, content, strategy):
+def pr_placements(b, raw_opt):
+    """V178: (low, high) PR placements the chosen option buys: its PR part's budget / price per placement, from
+    raw/08-sim-input.json; None without a PR part with a price."""
+    cfg = b.load_json(os.path.join("raw", "08-sim-input.json")) or {}
+    opt = next((o for o in cfg.get("options") or [] if o.get("id") == (raw_opt or {}).get("id")), None) or {}
+    for m in ((opt.get("paid") or {}).get("mix") or []):
+        price = (m.get("assumptions") or {}).get("price_per_placement") or {}
+        if re.search(r"(?i)\bpr\b|press", "%s %s" % (m.get("id"), m.get("channel"))) and isinstance(m.get("budget"), (int, float)) \
+                and isinstance(price.get("low"), (int, float)) and price.get("low") > 0:
+            hi = price.get("high") if isinstance(price.get("high"), (int, float)) and price["high"] > 0 else price["low"]
+            return (m["budget"] / hi, m["budget"] / price["low"])
+    return None
+
+
+def sov_estimate(f, content, strategy, placements=None):
     """V176: share of voice, estimated: the research baseline (02-content.json data.share_of_voice.counts: dated earned
     items per company over its window) plus the PR plan's likely earned items (06-strategy.json data.pr_plan: releases x
     pickup per release, the plan's figure else PICKUP_DEFAULT), while rivals keep their pace for the campaign's days.
@@ -1940,6 +1960,10 @@ def sov_estimate(f, content, strategy):
         return
     pr = strategy.get("pr_plan") if isinstance(strategy.get("pr_plan"), dict) else {}
     releases = pr.get("releases") if isinstance(pr.get("releases"), (int, float)) else 0
+    rel_lo = rel_hi = releases
+    if not releases and placements:  # V178: no release count in the PR plan: the placements the PR budget buys
+        rel_lo, rel_hi = placements
+        releases = round((rel_lo + rel_hi) / 2.0, 1)
     pk = pr.get("pickup_per_release") if isinstance(pr.get("pickup_per_release"), dict) else {}
     lo, hi = (pk.get("low"), pk.get("high")) if isinstance(pk.get("low"), (int, float)) else PICKUP_DEFAULT
     days = f.get("days") if isinstance(f.get("days"), (int, float)) else 0
@@ -1947,12 +1971,36 @@ def sov_estimate(f, content, strategy):
     def share(add):
         return round(100.0 * (own + add) / (total + add + rivals))
     f["share_of_voice_p10"], f["share_of_voice_p50"], f["share_of_voice_p90"] = (
-        share(releases * lo), share(releases * (lo + hi) / 2.0), share(releases * hi))
+        share(rel_lo * lo), share(releases * (lo + hi) / 2.0), share(rel_hi * hi))
     f["share_of_voice_baseline"] = round(100.0 * own / total)
     f["share_of_voice_basis"] = ("Estimate: baseline %d of %d dated earned items (%d%%, 02-content) plus %s release%s x %s–%s earned items each (%s), "
-                                 "rivals at their usual pace for %d days" % (own, total, f["share_of_voice_baseline"], releases or 0,
-                                 "" if releases == 1 else "s", lo, hi, "the PR plan" if pk else "default", days))
+                                 "rivals at their usual pace for %d days" % (own, total, f["share_of_voice_baseline"],
+                                 ("%g" % releases) if rel_lo == rel_hi else "%g–%g" % (round(rel_lo, 1), round(rel_hi, 1)),
+                                 "" if releases == 1 and rel_lo == rel_hi else "s", lo, hi, "the PR plan" if pk else "default", days)
+                                 + ("" if pr.get("releases") else "; releases from the PR budget / price per placement" if placements else ""))
     derived(f, "share_of_voice", f["share_of_voice_basis"])
+
+
+def estimated_metrics(doc, f):
+    """V178: a recommendation metric the page estimates (reach, frequency, share of voice, MQLs, cost per MQL) is never
+    shown as "not simulated yet" or "not in this run's simulation output" in the report: its row gets the page's estimate
+    and basis. A copy of the doc (the run file is never rewritten); the doc itself when nothing changes."""
+    rows = ((doc.get("data") or {}).get("metrics") or [])
+    out, hit = [], False
+    for r in rows:
+        slug = re.sub(r"[^a-z0-9]+", "_", str((r or {}).get("name") or "").lower()) if isinstance(r, dict) else ""
+        slug = {"mqls": "mqls"}.get(slug, slug)
+        basis, p50 = f.get(slug + "_basis"), f.get(slug + "_p50")
+        if basis and p50 is not None and re.search(r"(?i)not simulated|not in this run", str(r.get("value"))):
+            unit = "%" if slug == "share_of_voice" else ""
+            fmt = lambda v: ("%.1f" % v if slug == "frequency" else "{:,}".format(int(round(v)))) + unit
+            r = dict(r, value="%s / %s / %s (P10/P50/P90), %s" % (fmt(f[slug + "_p10"]), fmt(p50), fmt(f[slug + "_p90"]),
+                                                                  basis[0].lower() + basis[1:]), simulated="estimate")
+            hit = True
+        out.append(r)
+    if not hit:
+        return doc
+    return dict(doc, data=dict(doc["data"], metrics=out))
 
 
 def mql_estimate(f, plan, budget):
@@ -2108,7 +2156,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     if och and f.get("channels"):  # a strategy without channels keeps "not in this run" (never guessed)
         sch, sfm, names, fmts = f.get("channels") or [], f.get("formats") or [], [], []
         for part in [p for p in re.split(r"\s*\+\s*", och) if p.strip()]:
-            i = next((i for i, c in enumerate(sch) if re.search(r"\b%s\b" % re.escape(c.split()[0]), part, re.I)), None)
+            hit = [i for i, c in enumerate(sch) if re.search(name_re(c.split()[0]), part, re.I)]
+            i = next((i for i in hit if sch[i] not in names), hit[0] if hit else None)  # V178: a channel not yet named first
             name = sch[i] if i is not None else part.strip()
             if name not in names:
                 names.append(name)
@@ -2293,7 +2342,7 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         derived(f, "cost_per_new_visitor", "08-simulation.json results.cost_per_new_visitor of the chosen option "
                                            "(simulated), else budget / expected new visitors")
         reach_estimate(f, raw_opt)
-        sov_estimate(f, data("02-content"), data("06-strategy"))
+        sov_estimate(f, data("02-content"), data("06-strategy"), pr_placements(b, raw_opt))
         mql_estimate(f, data("08-media-plan"), f.get("budget_total"))
     # Lead-to-MQL rate where the chosen option's P50 cost per MQL crosses the ceiling, interpolated
     # between the two sweep points either side of it (08-simulation.json data.lead_to_mql_sweep).
@@ -3496,6 +3545,11 @@ def build(run_dir, out_dir=None):
     front, rail, front_sens, market_cpm = build_front(
         b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_options, sim_sens, sim_brk, sim_sweep,
         competitors)
+    if reports.get("10-recommendation") and b.rendered.get("10-recommendation"):  # V178: the report says what the page shows
+        fixed = estimated_metrics(docs.get("10-recommendation") or {}, front[0])
+        if fixed is not docs.get("10-recommendation"):
+            ev = b.load_json(os.path.basename(fixed.get("evidence") or "10-recommendation.evidence.json"))
+            reports["10-recommendation"] = render.render_step(fixed, ev, b._wording)
     v3_options, v3_daily, v3_calendar = build_front_v3(b, docs, front[0], rail, story, sim_options, front_sens)
     faq = build_faq(b, st, docs, rec, front[0], sim_meta, sim_options)
 

@@ -10,6 +10,7 @@ Usage:  cl-checkpoint <run> <1|2|3>
 3  the paid result for the window first (V99, E7), organic on its own line ("12-month forecast, not confirmed"),
    one line per budget option, the copy's code-check flags and the verifier's verdict.
 """
+import re
 import json
 import os
 import sys
@@ -21,6 +22,8 @@ import timing  # noqa: E402
 RESEARCH = (("01-competitors", "Competitors"), ("02-content", "Content"), ("03-ads", "Ads"), ("04-market", "Market"),
             ("05-brand", "Brand"))
 
+
+ESTIMATED = re.compile(r"(?i)share of voice|\bMQLs?\b|reach|frequency")  # V178: the dashboard estimates these (V174-V176)
 
 def load(run, name):
     try:
@@ -75,7 +78,7 @@ def cp1(run, st, goal, cur, words):
             files.append(step + ".json")
             lines.append("%s: %s%s" % (label, d.get("headline"), "" if d.get("status") == "complete" else " (%s)" % d.get("status")))
     ms = (st.get("setup") or {}).get("metrics") or []
-    lines.append("Key metrics: " + (", ".join(m["name"] + ("" if m.get("simulated", True) else " (not simulated yet)")
+    lines.append("Key metrics: " + (", ".join(m["name"] + ("" if m.get("simulated", True) else " (estimated)" if ESTIMATED.search(str(m["name"])) else " (not simulated yet)")
                                                for m in ms) or "not set at Setup"))
     prop = ((load(run, "04-market.json") or {}).get("data") or {}).get("mql_proposal")
     if isinstance(prop, dict):

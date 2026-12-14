@@ -167,7 +167,8 @@ def read_runs(root):
         except ValueError:
             continue
     # an example's "example_order" keeps the older examples' numbers when a newer one sorts before them by name
-    for path, st in sorted(found, key=lambda x: (x[1].get("example_order", 0) if x[1].get("example") else 0, x[0])):
+    # V178: sorted by folder name ("x-run" before "x-run-2"), not the state file's path, whose "/" sorts after "-"
+    for path, st in sorted(found, key=lambda x: (x[1].get("example_order", 0) if x[1].get("example") else 0, os.path.dirname(x[0]))):
         if str(os.path.basename(os.path.dirname(path))).endswith("-watch"):
             continue
         if not st.get("example"):
