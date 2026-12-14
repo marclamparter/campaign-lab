@@ -1,14 +1,14 @@
 {
  "title": "Campaign Lab v7",
- "release": "campaign-lab--v1.2.7",
+ "release": "campaign-lab--v1.2.8",
  "published": "2026-12-14",
- "digest": "a27b37c73f92c4a6175f877fa2d4d16a638f46449b3e2c39578ab2305ab6c096",
+ "digest": "fcf01af49a0fb12e8726c17920384a543b101761ea9d2e79497e7dad0ab64182",
  "live": {
   "read": "2026-12-14",
-  "digest": "a27b37c73f92c4a6175f877fa2d4d16a638f46449b3e2c39578ab2305ab6c096",
+  "digest": "fcf01af49a0fb12e8726c17920384a543b101761ea9d2e79497e7dad0ab64182",
   "data": "every upload downloaded from the artifact by tools/publish_artifact.py",
   "pages": {
-   "checked": "Owner's hand check of the live artifact after the 1.2.7 republish, 2026-12-14: switching runs (KUKA, Perplexity) shows each run's own data; the page loads fine.",
+   "checked": "Owner's hand check of the live artifact after the 1.2.7 republish, 2026-12-14: switching runs (KUKA, Perplexity) shows each run's own data; the page loads fine. Owner confirmed 2026-12-14 that 1.2.8 changes no page file (same versions as checked for 1.2.7), so that check covers them.",
    "by": "the owner, on the live page",
    "versions": {
     "index.html": {
