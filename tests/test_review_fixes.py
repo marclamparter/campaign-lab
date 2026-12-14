@@ -1,5 +1,6 @@
 """Fixes RV1-RV5 from the review of all runs (rules.md, Research rules and "Run review fixes")."""
 import json
+import _lab  # noqa: E402
 import os
 import re
 import shutil
@@ -22,7 +23,7 @@ KUKA = os.path.join(PLUGIN, "example", "runs", "example-kuka-linear-units")
 
 class ReviewFixes(unittest.TestCase):
     def test_RV1_known_unreadable_pages_skipped(self):
-        rules = read("reference", "rules.md")
+        rules = _lab.rules()
         rv1 = rules[rules.index("**RV1."):].split("\n")[0]
         for page in ("LinkedIn company pages and posts", "YouTube channel pages", "X", "Reddit"):
             self.assertIn(page, rv1)

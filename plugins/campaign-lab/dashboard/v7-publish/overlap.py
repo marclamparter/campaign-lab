@@ -35,8 +35,9 @@ PROBE = r"""<script>setTimeout(function(){
  var lab=[].slice.call(document.querySelectorAll('[data-draw="v3-options"] svg text')).filter(function(t){return t.textContent.trim();}).map(function(t){return t.getBoundingClientRect();});
  var clash=0;for(var i=0;i<lab.length;i++)for(var j=i+1;j<lab.length;j++){var a=lab[i],b=lab[j];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)clash++;}
  var txt=document.body.innerText,mql=(txt.match(/[^\n]{0,40}\bMQLs?\b[^\n]{0,40}/g)||[]).slice(0,5);
+ var km=[].slice.call(document.querySelectorAll('[data-draw="v7-metrics"] .v6-cell .k')).map(function(e){return e.textContent.trim();});
  var hs=window.__hs||[],moved=hs.filter(function(r,i){return i&&r.join()!==hs[i-1].join();}).length;
- p.textContent=JSON.stringify({found:!!(tl&&rec),overlap:rec?Math.round(Math.max(0,chart-rec.top)):null,label_clash:clash,mql:mql,
+ p.textContent=JSON.stringify({found:!!(tl&&rec),overlap:rec?Math.round(Math.max(0,chart-rec.top)):null,label_clash:clash,mql:mql,km:km,
    shift:(window.__cls||[]).reduce(function(a,v){return a+v;},0),moved:moved,frames:hs.length});
  document.body.appendChild(p);
 },4500)</script></body>"""  # after the page shows (fonts, at most about 2 s) and has had time to move
@@ -53,8 +54,14 @@ def runs(page):
 
 
 def awareness_runs(page):
-    """Runs whose front row says goal awareness: their page may never show "MQL" (fix D7)."""
-    return {r.get("cl_run") for r in store(page).get("front") or [] if r.get("goal") == "awareness"}
+    """Awareness runs whose owner did not choose MQLs as a key metric: their page may never show "MQL" (D7, V165)."""
+    return {r.get("cl_run") for r in store(page).get("front") or [] if r.get("goal") == "awareness"
+            and not any(re.search(r"\bMQLs?\b", str(k), re.I) for k in r.get("key_metrics") or [])}
+
+
+def key_metrics(page):
+    """V165: run -> the key metrics its owner chose (front data); each needs a cell in the KPI grid."""
+    return {r.get("cl_run"): list(r.get("key_metrics") or []) for r in store(page).get("front") or []}
 
 
 def chrome(cmd, tries=2, timeout=None):
@@ -146,7 +153,7 @@ def phone(tmp, preview, run):
     return None
 
 
-def measure(path, run, w, h, awareness=False):
+def measure(path, run, w, h, awareness=False, wanted=()):
     """Returns a failure message, or None if the chart stays clear of the card."""
     cmd = [CHROME, "--headless=new", "--disable-gpu", "--window-size=%d,%d" % (w, h),
            "--virtual-time-budget=8000", "--dump-dom", "file://%s?run=%s" % (path, run)]
@@ -167,6 +174,9 @@ def measure(path, run, w, h, awareness=False):
         return "run %s at %dx%d: the page never showed (still page-loading)" % (run, w, h)
     if d.get("label_clash"):
         return "run %s at %dx%d: %d option-chart labels overlap each other" % (run, w, h, d["label_clash"])
+    lost = [k for k in wanted if k.lower() not in {x.lower() for x in d.get("km") or []}]
+    if lost:
+        return "run %s at %dx%d: key metrics chosen but not shown: %s" % (run, w, h, ", ".join(lost))
     if awareness and d.get("mql"):
         return "run %s at %dx%d: an awareness page shows MQL: %s" % (run, w, h, " | ".join(d["mql"]))
     return None
@@ -179,8 +189,8 @@ def check(preview=PREVIEW):
         path = os.path.join(tmp, "overlap.html")
         with open(path, "w", encoding="utf-8") as f:
             f.write(page.replace("<head>", "<head>" + WATCH, 1).replace("</body>", PROBE, 1))
-        aw = awareness_runs(page)
-        jobs = [(r, w, h, r in aw) for (w, h) in SIZES for r in runs(page)]
+        aw, km = awareness_runs(page), key_metrics(page)
+        jobs = [(r, w, h, r in aw, km.get(r) or ()) for (w, h) in SIZES for r in runs(page)]
         with ThreadPoolExecutor(max_workers=4) as pool:
             fails = list(pool.map(lambda j: measure(path, *j), jobs))
             fails += pool.map(lambda r: grow(tmp, os.path.abspath(preview), r), runs(page))

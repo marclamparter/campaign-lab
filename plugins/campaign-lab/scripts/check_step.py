@@ -240,6 +240,46 @@ def copy_texts(d):
 
 
 SLIM_FROM = (1, 2, 0, 7)  # V121-V133: the leaner run (Cohere review), runs from 1.2.0-dev.7 on
+POLARISE_FROM = (1, 2, 6, 0)  # V165-V172: the Polarise run fixes, runs from 1.2.6 on
+
+
+def notes_run(st):
+    return version((st or {}).get("plugin_version")) >= POLARISE_FROM
+
+
+def proof_notes(d):
+    """V168: (where, line, note) for every proof note beside a line of copy: a field's `proof` (its main line) and the
+    offer's `proof` (its title and outline). A note is {"id": "P14" | "04-F3", "words": the source's words in the line}."""
+    out = []
+    for piece in ((d.get("copy") or {}).get("pieces") or []):
+        for f in piece.get("fields") or [] if isinstance(piece, dict) else []:
+            if isinstance(f, dict):
+                for n in f.get("proof") or []:
+                    out.append(("%s.%s.main" % (piece.get("id"), f.get("label")), str(f.get("main") or ""), n))
+    o = d.get("offer") if isinstance(d.get("offer"), dict) else {}
+    for n in o.get("proof") or []:
+        out.append(("offer", " ".join([str(o.get("title") or "")] + [str(x) for x in o.get("outline") or []]), n))
+    return out
+
+
+def brand_quotes(run, st, lang):
+    """V169: {P#: its quote in the copy language} from the brand file's `Quote (<lang>)` column; None without one."""
+    project = os.path.dirname(os.path.dirname(os.path.abspath(run)))
+    try:
+        text = open(os.path.join(project, "companies", st.get("company") or "", "brand.md"), encoding="utf-8").read()
+    except OSError:
+        return None
+    col, out = None, {}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if col is None and cells and cells[0] == "ID":
+            col = next((i for i, c in enumerate(cells) if re.fullmatch(r"(?i)quote \(%s\)" % re.escape(lang), c)), None)
+            if col is None:
+                return None
+            continue
+        if col is not None and re.fullmatch(r"P\d+", cells[0] if cells else ""):
+            out.setdefault(cells[0], cells[col] if col < len(cells) else "")
+    return out if col is not None else None
 
 
 def copy_claims(run, d, st=None, pps=None):
@@ -255,6 +295,8 @@ def copy_claims(run, d, st=None, pps=None):
     if version(st.get("plugin_version")) < SLIM_FROM:
         return claims, []
     pps = proof_points(run, st) if pps is None else pps
+    if notes_run(st):
+        return note_claims(run, d, st, pps, claims)
     have, out = {(norm(c.get("text")), c.get("source")) for c in claims}, []
     for where, text in copy_texts(d):
         if not (where.endswith(".main") or where.startswith("offer")):
@@ -277,6 +319,41 @@ def copy_claims(run, d, st=None, pps=None):
             if (norm(c["text"]), src) not in have:
                 have.add((norm(c["text"]), src))
                 claims.append(c)
+    return claims, out
+
+
+def note_claims(run, d, st, pps, claims):
+    """V168 (runs from 1.2.6): claims come from the proof notes beside the lines, never from tags inside them. A note's
+    words are in its line and word for word in its source; in a copy language other than English a proof point is
+    quoted from the brand file's quote in that language (V169), so no English lands inside a German line."""
+    out, have = [], {(norm(c.get("text")), c.get("source")) for c in claims}
+    lang = str(d.get("language") or "en").lower()
+    local = brand_quotes(run, st, lang) if lang != "en" else None
+    for where, line, n in proof_notes(d):
+        src, words = str((n or {}).get("id") or ""), str((n or {}).get("words") or "").strip()
+        if not words or norm(words) not in norm(line):
+            out.append("FIX: 07-copy.json %s: the proof note's words %r are not in the line: the note quotes the words "
+                       "the line uses (rules-simulation.md, V168)." % (where, words[:60]))
+            continue
+        if src.startswith("P") and lang != "en":
+            quote = (local or {}).get(src)
+            if not quote or quote.lower().startswith("none"):
+                out.append("FIX: 07-copy.json %s cites %s, but brand.md has no %s quote for it: use a proof point or "
+                           "finding with a %s quote, or say it without the fact (rules-simulation.md, V168, V169)."
+                           % (where, src, lang, lang))
+                continue
+        else:
+            quote = pps.get(src) if src.startswith("P") else finding_text(run, src)
+        if quote is None:
+            claims.append({"text": words, "where": where, "source": src, "by": "code"})
+            continue
+        if norm(words) not in norm(quote):
+            out.append("FIX: 07-copy.json %s: the words %r are not word for word in %s%s: quote the source's words, "
+                       "don't paraphrase (rules.md, V85, V127)." % (where, words[:60], src, " (%s quote)" % lang if local else ""))
+            continue
+        if (norm(words), src) not in have:
+            have.add((norm(words), src))
+            claims.append({"text": words, "where": where, "source": src, "by": "code"})
     return claims, out
 
 
@@ -307,14 +384,20 @@ def copy_code_check(run, st, d):
                  .get("data", {}).get("competitors") or [] if isinstance(c, dict) and c.get("name")}
     except (OSError, ValueError):
         pass
+    notes = notes_run(st)
     for where, t in texts:
         for m in TAG.finditer(t):
-            if m.group(1) not in {c.get("source") for c in claims}:
+            if notes:
+                p.append(fix + "%s has the tag {%s} inside the line: put it in the field's proof note "
+                         "({\"id\": \"%s\", \"words\": ...}) beside the line (rules-simulation.md, V168)." % (where, m.group(1), m.group(1)))
+            elif m.group(1) not in {c.get("source") for c in claims}:
                 p.append(fix + "%s tags {%s} with no claim in data.claims (rules.md, V85)." % (where, m.group(1)))
         main = where.endswith(".main") or where.startswith("offer")
         rest = t
         for c in sorted(claims, key=lambda c: -len(str(c.get("text") or ""))):  # the tagged facts, cut out
             rest = re.sub(re.escape(str(c.get("text") or "")) + r"\s*\{%s\}" % re.escape(str(c.get("source"))), " ", rest, flags=re.I)
+            if notes and (c.get("where") == where or (c.get("where") == "offer" and where.startswith("offer"))):
+                rest = re.sub(re.escape(str(c.get("text") or "")), " ", rest, flags=re.I)  # V168: a noted fact
         rest = TAG.sub(" ", re.sub(r"\[(NEED|VISUAL)[^\]]*\]|https?://\S+", " ", rest))
         if main and re.search(r"\d", rest):
             p.append(fix + "%s has a number outside a tagged fact: %r (quote it from its source and tag it, or drop it; rules.md, V85)."
@@ -702,9 +785,32 @@ def setup_problems(st):
             and not (x["topic"] == "campaign focus" and version(st.get("plugin_version")) < WIDE_FROM)]  # V144 from dev.11
     have = {a.get("topic") for a in st.get("setup_answers") or [] if isinstance(a, dict) and str(a.get("answer") or "").strip()}
     miss = [w for i, w in enumerate(want) if w not in have and w not in want[:i]]
-    return ["FIX: Setup did not record %s in setup_answers: ask %s word for word from questions.json (a topic the "
-            "arguments settled: answer '<value> (from the arguments)') before checkpoint 1 (rules.md, V121)."
-            % (", ".join(miss), "it" if len(miss) == 1 else "them")] if miss else []
+    p = ["FIX: Setup did not record %s in setup_answers: ask %s word for word from questions.json (a topic the "
+         "arguments settled: answer '<value> (from the arguments)') before checkpoint 1 (rules.md, V121)."
+         % (", ".join(miss), "it" if len(miss) == 1 else "them")] if miss else []
+    return p + share_of_voice_problems(st)
+
+
+def pr_run(st):
+    """V171: an Awareness objective, or a PR focus or style (e.g. "PR led")."""
+    s = st.get("setup") or {}
+    return s.get("goal") == "awareness" or bool(re.search(r"\bPR\b|press|earned media",
+                                                         "%s %s" % (s.get("campaign_focus") or "", s.get("campaign_style") or "")))
+
+
+def share_of_voice_problems(st):
+    """V171: an awareness or PR run offers share of voice as a key metric by default (tracked, not simulated): it is in
+    setup.metrics, or the key metrics answer says the owner dropped it."""
+    if not notes_run(st) or not pr_run(st):
+        return []
+    s = st.get("setup") or {}
+    named = any("share of voice" in str(m.get("name") if isinstance(m, dict) else m).lower() for m in s.get("metrics") or [])
+    said = any(a.get("topic") == "key metrics" and "share of voice" in str(a.get("answer")).lower()
+               for a in st.get("setup_answers") or [] if isinstance(a, dict))
+    if named or said or s.get("metrics") == "research":
+        return []
+    return ["FIX: Setup did not offer share of voice: an awareness or PR run has it in \"Use these\" by default, "
+            "tracked, not simulated (setup.metrics, simulated: false; rules-setup.md, V171)."]
 
 
 PAID_LINE = re.compile(r"Paid result, .*?\(option ([^)]+)\): about ([\d,]+) MQLs at P50")
@@ -870,6 +976,63 @@ def moved(run, goal=None):
             if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a and abs(b - a) / abs(a) > MOVED]
 
 
+NO_DATA = re.compile(r"(?i)\bunpriced\b|\bno (?:public |known |listed |verified )?(?:price|pricing|rate card|cost|"
+                     r"audience|reach|readership|traffic|media data)\b|\b(?:price|pricing|audience|reach|readership)s? "
+                     r"(?:is |are )?(?:unverified|unknown|not public|missing|not found)\b")
+
+
+def polarise_problems(run, step, doc, st):
+    """V167-V171 for runs from 1.2.6 on (the Polarise run, 2026-12-14)."""
+    d, p = doc.get("data") or {}, []
+    if step == "06-strategy":
+        why_nots = [("channel_mix.weighed", str(w.get("why_not") or "")) for w in ((d.get("channel_mix") or {})
+                    .get("weighed") or [] if isinstance(d.get("channel_mix"), dict) else []) if isinstance(w, dict)]
+        why_nots += [("channels_rejected", "%s: %s" % (r.get("channel"), r.get("why_not")) if isinstance(r, dict) else str(r))
+                     for r in d.get("channels_rejected") or []]
+        for where, why in why_nots:
+            m = NO_DATA.search(why)
+            if m:
+                p.append("FIX: 06-strategy.json %s leaves a channel out for %r: missing price or audience data never "
+                         "drops a channel; keep it with a labelled estimate and its basis (rules-decisions.md, V167)."
+                         % (where, m.group(0)))
+        blob = json.dumps(d, ensure_ascii=False).lower()
+        for c in (_load(run, "04-market.json").get("data") or {}).get("channels") or []:
+            if not isinstance(c, dict) or not isinstance(c.get("fit"), (int, float)) or c["fit"] < 3:
+                continue
+            name = str(c.get("name") or c.get("channel") or "")
+            parts = [x.strip().lower() for x in re.split(r"[,;/()]| and ", name) if len(x.strip()) >= 3]
+            heads = [h for h in (re.split(r"[\s.]", x)[0] for x in parts) if len(h) >= 4]  # "heise online", "Golem.de"
+            if parts and not any(x in blob for x in parts + heads):
+                p.append("FIX: 06-strategy.json never names %s (fit %s in 04-market.json): every relevant channel, big "
+                         "outlets included, is in the plan, an option, the PR plan or channels_rejected with a reason "
+                         "(rules-decisions.md, V167)." % (name, c["fit"]))
+        bf = d.get("budget_flag") if isinstance(d.get("budget_flag"), dict) else {}
+        locked = ((st.get("setup") or {}).get("locks") or {}).get("budget") == "fixed"
+        big = d.get("bigger_option")
+        if bf.get("small") and not locked and not (isinstance(big, dict) and (
+                isinstance(big.get("budget"), (int, float)) and str(big.get("adds") or "").strip()
+                or str(big.get("none") or "").strip())):
+            p.append("FIX: 06-strategy.json flags the budget as small but shows no bigger option: add data.bigger_option "
+                     "{budget, adds, why, based_on} with its cost, or {none: why more would not serve the goal}; the "
+                     "budget is a guide (rules-decisions.md, V167).")
+    if step == "05-brand":
+        lang = str(d.get("copy_language") or "").lower()
+        if not lang:
+            p.append("FIX: 05-brand.json needs data.copy_language: the copy language of the run's markets (inputs "
+                     "section 5), e.g. \"de\" (rules-research.md, V169).")
+        elif lang != "en":
+            q = brand_quotes(run, st, lang)
+            if q is None:
+                p.append("FIX: brand.md's proof-point table needs a \"Quote (%s)\" column: each proof point's words in "
+                         "%s from the company's own page, or \"none: <why>\" (rules-research.md, V169)." % (lang, lang))
+            else:
+                empty = sorted((k for k, v in q.items() if not v.strip()), key=lambda k: int(k[1:]))
+                if empty:
+                    p.append("FIX: brand.md: %s %s no %s quote: write the words from the company's %s page, or "
+                             "\"none: <why>\" (rules-research.md, V169)." % (", ".join(empty), "has" if len(empty) == 1 else "have", lang, lang))
+    return p
+
+
 def wide_problems(run, step, doc, st):
     """V141-V143 for runs from WIDE_FROM on."""
     d, p = doc.get("data") or {}, []
@@ -959,12 +1122,12 @@ def quality_problems(run, step, doc, st):
             fields = [f for f in piece.get("fields") or [] if isinstance(f, dict)]
             body = any(re.search(r"(?i)body|text|description", str(f.get("label"))) and str(f.get("main") or "").strip()
                        for f in fields)
-            if body and not any(TAG.search(str(f.get("main") or "")) for f in fields):
+            if body and not any(TAG.search(str(f.get("main") or "")) or f.get("proof") for f in fields):
                 p.append("FIX: 07-copy.json piece %r cites no proof point, though the strategy lists some: tag one that "
                          "fits, {P#} or a finding (rules.md, V138)." % piece.get("id"))
     if step == "07-copy":
         pts = (_load(run, "06-strategy.json").get("data") or {}).get("proof_points") or []
-        used = set(TAG.findall(json.dumps(d.get("copy") or {})))
+        used = set(TAG.findall(json.dumps(d.get("copy") or {}))) | {str((n or {}).get("id")) for _, _, n in proof_notes(d)}
         if len(pts) >= 2 and len(used) == 1:
             p.append("FIX: 07-copy.json uses only one proof point (%s) of the %d the strategy lists: spread them where "
                      "they fit (rules.md, V140)." % (next(iter(used)), len(pts)))
@@ -1070,6 +1233,8 @@ def check(run, step, need_report=False, text=None):
             problems += quality_problems(run, step, doc, st)
         if version(st["plugin_version"]) >= WIDE_FROM:
             problems += wide_problems(run, step, doc, st)
+        if notes_run(st):
+            problems += polarise_problems(run, step, doc, st)
     ev = os.path.join(run, step + ".evidence.json")
     if os.path.exists(ev):
         try:

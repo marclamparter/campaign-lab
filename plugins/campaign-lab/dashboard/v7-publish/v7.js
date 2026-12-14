@@ -62,7 +62,16 @@
       [lw(metric("leads")), o.leads_p10, o.leads_p50, o.leads_p90, num],
       [lw(metric("cost per lead")), o.cpl_p10, o.cpl_p50, o.cpl_p90, eur]
     ];
+    // V165: every key metric the owner chose gets a cell; one the simulation has no range for says so
+    var drawn = M.map(function (m) { return String(m[0]).toLowerCase(); });
+    (f.key_metrics || []).forEach(function (k) {
+      var key = String(k).toLowerCase(), slug = key.replace(/[^a-z0-9]+/g, "_");
+      if (drawn.indexOf(key) >= 0) return;
+      drawn.push(key);
+      M.push(f[slug + "_p50"] != null ? [esc(cap(k)), f[slug + "_p10"], f[slug + "_p50"], f[slug + "_p90"], num] : [esc(cap(k)), null, null, null, null]);
+    });
     var cells = M.map(function (m) {
+      if (!m[4] || m[2] == null) return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v muted">—</span><span class="s">no range in this run</span></div>';
       return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v' + (m[5] ? " accent" : "") + '">' + m[4](m[2]) +
              '</span><span class="s">' + m[4](m[1]) + '–' + m[4](m[3]) + '</span></div>';
     });

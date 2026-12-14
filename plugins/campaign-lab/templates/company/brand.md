@@ -38,7 +38,7 @@ One section per product slug in the inputs file (`companies/<company>/inputs.md`
 
 ## Proof points
 
-Only these may be used as claims. Status: `current` = seen on a live company page this run; `dated` = older than the current generation or superseded; `unclear` = conflicting or unexplained. Product: the product slug the claim belongs to, or `all`.
+Only these may be used as claims. When the copy language is not English, add a `Quote (<language>)` column after `Exact quote` (e.g. `Quote (de)`): the same claim word for word from the company's own page in that language, or `none: <why>` (V169). Status: `current` = seen on a live company page this run; `dated` = older than the current generation or superseded; `unclear` = conflicting or unexplained. Product: the product slug the claim belongs to, or `all`.
 
 | ID | Product | Claim | Exact quote | Source | Date | Status |
 |---|---|---|---|---|---|---|

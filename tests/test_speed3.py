@@ -1,6 +1,7 @@
 """The leaner run from the Cohere review (rules.md V121-V134): Setup asks every question, budgets meet the owner's
 stage targets, agents carry their effort and turn limits, and the new checks (E2, E3, E7, S7, S8) stop or flag."""
 import json
+import _lab  # noqa: E402
 import os
 import re
 import shutil
@@ -64,7 +65,7 @@ class SetupScreens(unittest.TestCase):
         skill = read("skills", "run", "SKILL.md")
         self.assertIn('"Setup <n>:"', skill)  # V153: no total
         self.assertNotIn("Setup <n>/5", skill)
-        self.assertNotRegex(read("reference", "rules.md"), r"connections once|asked once at Setup")
+        self.assertNotRegex(_lab.rules(), r"connections once|asked once at Setup")
 
 
 class SetupCheck(Run):
@@ -129,7 +130,7 @@ class Agents(unittest.TestCase):
         self.assertIn("maxTurns: 30", self.front("strategist"))
         self.assertIn("maxTurns: 45", self.front("media-planner"))
         self.assertIn("effort: low", self.front("copywriter"))
-        self.assertIn("the media planner has 45 turns", read("reference", "rules.md"))  # V39 follows
+        self.assertIn("the media planner has 45 turns", _lab.rules())  # V39 follows
 
     def test_V123_every_agent_writes_early(self):
         for f in os.listdir(os.path.join(PLUGIN, "agents")):
@@ -230,7 +231,7 @@ class Docs(unittest.TestCase):
         for cmd in ("cl-state <run> step", "cl-state <run> checkpoint", "cl-checkpoint <run>", "cl-plan <run>",
                     "--rebalance", "SubagentStop", "SendMessage", "skipped", "1,500 characters"):
             self.assertIn(cmd, skill, cmd)
-        rules = read("reference", "rules.md")
+        rules = _lab.rules()
         for rid in range(121, 135):
             m = re.search(r"(?m)^- \*\*V%d\. .*$" % rid, rules)
             self.assertTrue(m, rid)

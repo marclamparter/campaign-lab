@@ -78,6 +78,30 @@ def open_passes(t):
     return [p for p in t.get("passes", []) if not p.get("ended")]
 
 
+def budget(run, p):
+    """Minutes for a pass: a first pass, or a checkpoint pass the owner asked more research in (V166), gets the
+    step's budget; narrow, retry and other checkpoint passes NARROW_BUDGET."""
+    if p.get("why") == "first" or p.get("user_requested"):
+        return BUDGETS.get(effort(run), BUDGETS["full"]).get(p["step"], 8)
+    return NARROW_BUDGET
+
+
+class locked:
+    """V172: one hook or command at a time changes the run's times (parallel agents' hooks fire together, and a lost
+    update left a pass open). The lock is on heartbeat.log, a file the run already has."""
+    def __init__(self, run):
+        self.run = run
+
+    def __enter__(self):
+        import fcntl
+        self.f = open(os.path.join(self.run, HEARTBEAT), "a")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *a):
+        self.f.close()  # closing releases the lock
+
+
 def close_wait(t, at):
     w = t.get("open_wait")
     if w:
@@ -168,7 +192,28 @@ def report(run, t=None):
                       for k, v in steps.items()}}
 
 
+def steps_of(step):
+    """The steps timed for the agent that owns `step` (V166, V172): one, or the market researcher's two briefs."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import guard_write
+    for agent in guard_write.ALLOWED_PATHS:
+        try:
+            mine = guard_write.agent_steps(agent)
+        except StopIteration:  # an agent with no step file of its own
+            continue
+        if step in mine:
+            return mine
+    return [step]
+
+
 def cmd(run, action, args):
+    if action != "begin" and os.path.isdir(run):
+        with locked(run):
+            return _cmd(run, action, args)
+    return _cmd(run, action, args)
+
+
+def _cmd(run, action, args):
     t = load(run)
     at = now()
     if action == "begin":
@@ -206,10 +251,23 @@ def cmd(run, action, args):
         if why == "retry" and any(p["step"] == step and p.get("why") in REPAIRS for p in t["passes"]):
             print("%s already had its one repair (V95): report it at the checkpoint instead" % step)
             return 1
+        asked = args[args.index("--user-requested") + 1].strip() if "--user-requested" in args[:-1] else None
+        if "--user-requested" in args and not asked:
+            print("timing: --user-requested needs the owner's words, quoted (V166)")
+            return 2
+        if asked:  # V166: one extra web research pass per agent, only when the owner asked for it at a checkpoint
+            if why != "checkpoint":
+                print("timing: --user-requested goes with --why checkpoint: the owner asks for more research at a checkpoint (V166)")
+                return 2
+            mine = steps_of(step)
+            if any(p["step"] in mine and p.get("user_requested") for p in t["passes"]):
+                print("%s already had its one user-requested research pass (V166): this pass writes from the files it has" % step)
+                return 1
         for p in open_passes(t):
             if p["step"] == step:
                 p["ended"] = at  # a pass never runs twice at once
-        t["passes"].append({"step": step, "why": why, "by": by, "started": at, "ended": None})
+        t["passes"].append(dict({"step": step, "why": why, "by": by, "started": at, "ended": None},
+                                **({"user_requested": asked} if asked else {})))
         close_wait(t, at)
     elif action == "end":
         step = args[0]
@@ -242,11 +300,11 @@ def cmd(run, action, args):
             print("timing: %s has not started" % step)
             return 1
         p = ps[-1]
-        budget = NARROW_BUDGET if p["why"] != "first" else BUDGETS.get(effort(run), BUDGETS["full"]).get(step, 8)
+        mins = budget(run, p)
         used = secs(p["started"], p.get("ended") or at) / 60
-        left = budget - used
-        print("%s: %.1f of %d min used, %.1f left.%s" % (step, used, budget, left,
-              " Hand in now: write your JSON with what you have, gaps in 'gaps'." if used >= 0.8 * budget else ""))
+        left = mins - used
+        print("%s: %.1f of %d min used, %.1f left.%s" % (step, used, mins, left,
+              " Hand in now: write your JSON with what you have, gaps in 'gaps'." if used >= 0.8 * mins else ""))
         return 0
     elif action == "report":
         r = report(run, t)
@@ -300,6 +358,7 @@ def hook(stdin):
         if act:
             heartbeat(act[1])  # E5: agents' calls too, so a sleep inside an agent pass shows as a gap
         if ev == "SubagentStart" and act:
+            subagent_start(act[1], call.get("agent_type") or "")
             return must_read(root, call.get("agent_type") or "", act[1])
         if ev == "SubagentStop" and act:
             return subagent_stop(act[1], call.get("agent_type") or "")
@@ -347,7 +406,10 @@ def hook(stdin):
         else:
             return 0
         if run:
-            save(run, t)
+            with locked(run):  # V172: this hook changes only the waits; keep passes an agent's hook closed meanwhile
+                fresh = load(run) or t
+                fresh["waits"], fresh["open_wait"] = t.get("waits", []), t.get("open_wait")
+                save(run, fresh)
         else:
             tmp = pend_path + ".tmp"
             with open(tmp, "w", encoding="utf-8") as f:
@@ -393,15 +455,47 @@ def wrap_up_due(run):
             and (steps.get("wrap-up") or {}).get("status") != "done")
 
 
-def subagent_stop(run, kind):
-    """S6: an agent's normal end stamps `end` for its step's open pass. It does not fire at a turn limit (probe), so the
-    coordinator's `cl-time end` stays as the fallback; ending an ended pass is a no-op."""
+def plugin_agent(kind):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off the path
     import guard_write
     agent = kind.split(":", 1)[1] if kind.startswith(guard_write.PLUGIN + ":") else ""
-    # the market researcher runs as two parallel briefs (V-S8): the hook can't tell which one ended, so the coordinator stamps both
-    if agent in guard_write.ALLOWED_PATHS and agent != "market-researcher":
-        cmd(run, "end", [guard_write.agent_step(agent)])
+    return agent if agent in guard_write.ALLOWED_PATHS else ""
+
+
+def subagent_start(run, kind):
+    """V172: count the agents of each kind that are running, so the last one to stop closes its steps' passes."""
+    agent = plugin_agent(kind)
+    if not agent:
+        return
+    with locked(run):
+        t = load(run)
+        if t:
+            t.setdefault("running", {})[agent] = t.get("running", {}).get(agent, 0) + 1
+            save(run, t)
+
+
+def subagent_stop(run, kind):
+    """S6, V172: an agent's end closes its steps' open passes when no other agent of its kind is still running (the
+    market researcher runs as two briefs, V125: the second to stop closes both). A pass left open blocked a checkpoint
+    rework's lookups for minutes in the Polarise run. The hook does not fire at a turn limit, so the coordinator's
+    `cl-time end` stays as the fallback; ending an ended pass is a no-op."""
+    agent = plugin_agent(kind)  # puts the scripts folder on the path first (-I)
+    if not agent:
+        return 0
+    import guard_write
+    with locked(run):
+        t = load(run)
+        if not t:
+            return 0
+        left = max(0, t.get("running", {}).get(agent, 1) - 1)
+        t.setdefault("running", {})[agent] = left
+        if not left:
+            at = now()
+            for p in open_passes(t):
+                if p["step"] in guard_write.agent_steps(agent) and p.get("by", "agent") == "agent":
+                    p["ended"] = at
+                    p["seconds"] = round(secs(p["started"], at))
+        save(run, t)
     return 0
 
 

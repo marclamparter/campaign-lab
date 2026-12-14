@@ -63,6 +63,7 @@ Use `customer-research` for mining buyer language (source guides, quote handling
 
 ## Rules
 
+- **Missing data never drops a channel (V167).** A channel with no public price or audience figure keeps its fit score and gets a labelled estimate with its basis (`"label": "estimate"`, what it rests on and its source, e.g. a rate card from a similar title). Score the big national and trade outlets of the run's markets every time, as earned targets or paid, whatever their price data.
 - Search trends: 12-month lookback. Every finding has a source link, date and short quote.
 - Most benchmarks are US-based: flag it, and adjust for the company's markets only where a source supports it.
 - No personal data: quote buyer words without user names or handles.

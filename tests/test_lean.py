@@ -102,7 +102,8 @@ class CopyCodeCheck(unittest.TestCase):
 
     def setUp(self):
         self.run = new_run("example-claude-design", "2026-12-04-lean-copy")
-        self.st = load(self.run, "state.json")
+        # in-line tags are the format of runs before 1.2.6; from 1.2.6 proof goes in a note (test_polarise_fixes.py, V168)
+        self.st = dict(load(self.run, "state.json"), plugin_version="1.2.5")
 
     def check(self, fields, claims, fixes=None):
         d = {"copy": {"pieces": [{"id": "A", "name": "Variant A", "fields": [{"label": "Body", "main": t, "second": None}

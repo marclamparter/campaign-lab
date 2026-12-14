@@ -51,7 +51,7 @@ class Dashboard(unittest.TestCase):
             self.assertRegex(r["short_name"], r"^Example · \S.* \(%s, (quick|full)\)$" % re.escape(kind), r)
             self.assertEqual(lab_map.run_label(PROJECT, st, r["n"]), r["short_name"])
         self.assertIn("Example · Perplexity Search API (lead gen, quick)", [r["short_name"] for r in ex])
-        self.assertIn('"<prefix> · <Company> <Product> (<objective>, quick|full)"', read(PLUGIN, "reference", "rules.md"))
+        self.assertIn('"<prefix> · <Company> <Product> (<objective>, quick|full)"', _lab.rules())
 
     def test_V24_definitions_with_the_key_metric_never_custom(self):
         f = row("front")[0]
@@ -258,7 +258,7 @@ class Agents(unittest.TestCase):
         self.assertTrue(wording.is_machine(inputs[0]))
 
     def test_proposals_and_parked_items_are_written_down(self):
-        rules = read(PLUGIN, "reference", "rules.md")
+        rules = _lab.rules()
         for doc in ("docs/challenger-checkpoint-mockup.md", "docs/run-time-analysis.md"):
             self.assertIn(doc, rules)
             self.assertTrue(os.path.exists(os.path.join(os.path.dirname(PLUGIN), "..", doc)))

@@ -294,6 +294,48 @@
    "level": "soft",
    "match": "cites neither learnings.md nor the playbook",
    "plain": "The strategy doesn't say which earlier lessons it used. Nothing to answer; check it repeats no failed test."
+  },
+  {
+   "id": "channel-dropped-no-data",
+   "level": "hard",
+   "match": "missing price or audience data never drops a channel",
+   "plain": "A channel was left out only because its price or audience was unknown. It goes back in with a labelled estimate; nothing to answer."
+  },
+  {
+   "id": "channel-not-considered",
+   "level": "hard",
+   "match": "every relevant channel, big outlets included",
+   "plain": "A channel the research scored as relevant was never weighed. It is added to the plan or its options; nothing to answer."
+  },
+  {
+   "id": "bigger-option",
+   "level": "hard",
+   "match": "shows no bigger option",
+   "plain": "The budget looks small and no bigger option was shown. One is added with its cost; nothing to answer."
+  },
+  {
+   "id": "copy-tag-in-line",
+   "level": "hard",
+   "match": "inside the line: put it in the field's proof note",
+   "plain": "A source tag sat inside a line of copy. It moves to a note beside the line; nothing to answer."
+  },
+  {
+   "id": "proof-note",
+   "level": "hard",
+   "match": "the proof note's words .* are not in the line|has no .{1,6} quote for it|not word for word in .* \\(.{1,6} quote\\)",
+   "plain": "A fact in the copy is not quoted from its source in the copy's language. It is quoted again; nothing to answer."
+  },
+  {
+   "id": "brand-local-quote",
+   "level": "hard",
+   "match": "needs data\\.copy_language|needs a \"Quote \\(|quote: write the words from the company",
+   "plain": "The brand file lacks proof-point quotes in the copy language. They are added from the company's own pages; nothing to answer."
+  },
+  {
+   "id": "share-of-voice",
+   "level": "hard",
+   "match": "Setup did not offer share of voice",
+   "plain": "Share of voice was not offered for an awareness or PR run. It is added as a tracked key metric; nothing to answer."
   }
  ]
 }

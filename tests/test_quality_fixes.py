@@ -2,6 +2,7 @@
 planner's unsourced changes kept at the sourced value, a channel's cost move flagged, copy without proof flagged, and
 the strategist's 5-minute budget."""
 import inspect
+import _lab  # noqa: E402
 import json
 import os
 import shutil
@@ -226,7 +227,7 @@ class Strategist(unittest.TestCase):
         self.assertIn("`cl-plan <run> --keep-sourced`", s)
 
     def test_rules_have_sources(self):
-        rules = read("reference", "rules.md")
+        rules = _lab.rules()
         for n, q in ((135, "Q1"), (136, "Q2"), (137, "Q3"), (138, "Q4"), (139, "Q5")):
             line = next(l for l in rules.splitlines() if l.startswith("- **V%d." % n))
             self.assertIn("Cohere replay 2026-12-06, %s" % q, line)

@@ -46,10 +46,25 @@ def open_lines(path):
     return ["Dashboard: " + link] + ([OPENED] if open_page(path) else [])
 
 
+def fail(reason, built=True):
+    """V165: a failed build or check never fails silently: the reason, and the page's path (built or not), then exit 1.
+    With --open a built page still opens, so the owner can look at it."""
+    page = os.path.join(OUT, "preview.html")
+    lines = ["Dashboard check failed: " + reason.rstrip()]
+    if built and os.path.exists(page):
+        lines += ["The page was built anyway: file://" + os.path.abspath(page)]
+        if "--open" in sys.argv[1:]:
+            lines += open_lines(page)[1:]
+    else:
+        lines += ["No page was built for this check. The folder it writes to: " + OUT]
+    print("\n".join(lines), flush=True)
+    raise SystemExit(1)
+
+
 def main():
     page = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
     if not RUNS:
-        raise SystemExit("no schema-2 runs in %s to show (run /campaign-lab:setup for the example)" % os.path.join(PROJECT, "runs"))
+        fail("no schema-2 runs in %s to show (run /campaign-lab:setup for the example)" % os.path.join(PROJECT, "runs"), built=False)
 
     runs = {}
     for n, run in RUNS.items():
@@ -58,12 +73,14 @@ def main():
                             os.path.join(PROJECT, run), "--out", out], capture_output=True, text=True,
                            env=dict(os.environ, CLAUDE_PROJECT_DIR=PROJECT))
         if r.returncode:
-            raise SystemExit("build_dashboard.py failed for %s:\n%s%s" % (run, r.stdout, r.stderr))
+            fail("build_dashboard.py failed for %s:\n%s%s" % (run, r.stdout[-3000:], r.stderr[-3000:]), built=False)
         man = json.load(open(os.path.join(out, "manifest.json"), encoding="utf-8"))
         runs[n] = {f["dataset"]: json.load(open(os.path.join(out, f["path"]), encoding="utf-8"))
                    for f in man["files"] if f["dataset"]}
     names = sorted(next(iter(runs.values())))
-    assert all(sorted(d) == names for d in runs.values()), "runs build different datasets"
+    odd = [n for n, d in runs.items() if sorted(d) != names]
+    if odd:
+        fail("runs build different datasets: %s" % ", ".join(odd), built=False)
 
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     combined = {}
@@ -80,7 +97,7 @@ def main():
     # The page writes no lab names itself: steps, agents, checkpoints, Setup and metrics come from the lab dataset.
     found = lab_map.hardcoded(lab_map.load(ROOT), HERE)
     if found:
-        raise SystemExit("Page check failed: draw these from the lab dataset (scripts/lab_map.py):\n" + "\n".join(found))
+        fail("page check: draw these from the lab dataset (scripts/lab_map.py):\n" + "\n".join(found))
     print("%d datasets for runs %s -> %s" % (len(names), ", ".join(RUNS), os.path.join(OUT, "preview.html")))
     # Overlap test after every build: chart vs Recommendation card, all runs, 1440x900, 1440x700, 1000px.
     import overlap
@@ -89,7 +106,7 @@ def main():
     elif os.path.exists(overlap.CHROME):
         fails = overlap.check(os.path.join(OUT, "preview.html"))
         if fails:
-            raise SystemExit("Overlap test failed:\n" + "\n".join(fails))
+            fail("overlap test:\n" + "\n".join(fails))
     else:
         print("Overlap test skipped: Chrome not found")
     if "--open" in sys.argv[1:]:  # V163: the wrap-up opens it

@@ -177,6 +177,14 @@ def agent_step(agent):
     return next(os.path.basename(p).split(".")[0] for p in ALLOWED_PATHS[agent] if p.startswith("runs/*/") and p.endswith(".json"))
 
 
+EXTRA_STEPS = {"market-researcher": ["04-market-channels"]}  # V125: its second brief is timed as its own step
+
+
+def agent_steps(agent):
+    """Every step whose passes are this agent's (V172): its step file's, plus a second brief's."""
+    return [agent_step(agent)] + EXTRA_STEPS.get(agent, [])
+
+
 PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_TOOLS = ("WebSearch", "WebFetch")
 CHROME = "mcp__claude-in-chrome__"
@@ -195,25 +203,31 @@ def agent_tools(agent):
 
 def web_closed(agent, root):
     """V95, V94: no web lookups in a narrow, retry or checkpoint pass, nor after 80% of a first pass's time budget:
-    those turns are for writing. Reads the run's code-stamped clock (timing.json)."""
+    those turns are for writing. V166: a checkpoint pass the owner asked for more research in (`--user-requested`)
+    searches like a first pass. Reads the run's code-stamped clock (timing.json); with two briefs open (V125) a
+    lookup is allowed when either pass allows it."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import timing
     act = timing.active_run(root)
     if not act:
         return None
-    step = agent_step(agent)
-    ps = [p for p in act[2].get("passes", []) if p.get("step") == step]
-    if not ps or ps[-1].get("ended"):
+    steps = agent_steps(agent)
+    live = [p for p in act[2].get("passes", []) if p.get("step") in steps and not p.get("ended")]
+    if not live:
         return None
-    p = ps[-1]
-    if p.get("why") != "first":
-        return ("no web lookups in a %s pass: use the files you have and write (rules.md, V95)." % p.get("why"))
-    budget = timing.BUDGETS.get(timing.effort(act[1]), timing.BUDGETS["full"]).get(step)
-    used = timing.secs(p["started"], timing.now()) / 60
-    if budget and used >= 0.8 * budget:
-        return ("time budget: %.1f of %d min used. Stop researching and write your JSON with what you have; "
-                "list what is left in 'gaps' (rules.md, V94)." % (used, budget))
-    return None
+    why = None
+    for p in reversed(live):
+        if p.get("why") != "first" and not p.get("user_requested"):
+            why = why or ("no web lookups in a %s pass: use the files you have and write (rules.md, V95)." % p.get("why"))
+            continue
+        budget = timing.budget(act[1], p)
+        used = timing.secs(p["started"], timing.now()) / 60
+        if budget and used >= 0.8 * budget:
+            why = why or ("time budget: %.1f of %d min used. Stop researching and write your JSON with what you have; "
+                          "list what is left in 'gaps' (rules.md, V94)." % (used, budget))
+            continue
+        return None
+    return why
 
 
 def guard_timing(call):

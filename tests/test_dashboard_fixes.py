@@ -220,7 +220,7 @@ class PageCode(unittest.TestCase):
         self.assertIn("an awareness page shows MQL", ov)
 
     def test_D_rules_exist(self):
-        rules = read(PLUGIN, "reference", "rules.md")
+        rules = _lab.rules()
         for fix in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"):
             self.assertRegex(rules, r"\*\*%s\." % fix, fix)
 

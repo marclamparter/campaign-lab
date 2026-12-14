@@ -219,7 +219,7 @@ class Prompts(unittest.TestCase):
                 self.assertIn(lesson.lower(), text.lower(), lesson)
 
     def test_E1_every_fix_has_a_rule(self):
-        rules = read(PLUGIN, "reference", "rules.md")
+        rules = _lab.rules()
         for fix in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "C", "E3", "F1", "F2", "F3", "S1", "S2", "P1", "P2", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "W1", "W2", "L1", "V9", "V10", "V11", "V12", "V13", "C1", "C2", "C3", "C4", "C5", "RV1", "RV2", "RV3", "RV4", "RV5", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21") + tuple("V%d" % i for i in range(22, 93)):
             self.assertRegex(rules, r"\*\*%s[ .]" % fix, fix)
 
@@ -478,7 +478,7 @@ class SetupFixes(unittest.TestCase):
         screen1 = skill.split("**Screen 1:", 1)[1].split("**Screen 2:", 1)[0]
         self.assertIn("never because the company might be new", screen1)
         self.assertNotRegex(screen1, r"skipped for a company's first run")
-        for text in (read(PLUGIN, "reference", "effort-levels.md"), read(PLUGIN, "reference", "rules.md")):
+        for text in (read(PLUGIN, "reference", "effort-levels.md"), _lab.rules()):
             self.assertNotRegex(text, r"skips the run-size question|first run is always full and not asked")
 
     def test_S2_no_file_paths_in_options(self):

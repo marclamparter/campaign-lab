@@ -1,0 +1,16 @@
+{
+ "about": "V170: what the coordinator reads before each step, paths in the plugin folder. The coordinator also reads learnings.md and the company's inputs file; agents read what their own file lists. tests/test_rules_split.py fails when a file or a step goes over its limit.",
+ "max_file_bytes": 40000,
+ "max_step_bytes": 90000,
+ "phases": [
+  {"phase": "setup", "steps": ["setup"],
+   "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-setup.md", "reference/effort-levels.md", "reference/playbook.md"]},
+  {"phase": "research", "steps": ["01-competitors", "02-content", "03-ads", "04-market", "04-market-channels", "05-brand", "inputs-merge", "checkpoint-1"],
+   "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-research.md", "reference/effort-levels.md", "reference/playbook.md"]},
+  {"phase": "decisions", "steps": ["06-strategy", "06a-challenge", "06a-balance", "checkpoint-2"],
+   "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-decisions.md", "reference/effort-levels.md", "reference/playbook.md"]},
+  {"phase": "simulation", "steps": ["07-copy", "07-verify", "08-media-plan", "checkpoint-3", "08-simulation", "09-monitor", "10-recommendation", "wrap-up"],
+   "read": ["reference/rules.md", "reference/rules-run.md", "reference/rules-simulation.md", "reference/effort-levels.md", "reference/playbook.md"]}
+ ],
+ "not_for_runs": ["reference/rules-dashboard.md", "reference/rules-dev.md"]
+}

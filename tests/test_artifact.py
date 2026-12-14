@@ -1,6 +1,7 @@
 """V63: every release republishes the Claude artifact "Campaign Lab v7" (rules.md, "Releases: the Claude artifact").
 docs/artifact.json records the release the artifact holds; it must be the plugin version and the latest release tag."""
 import json
+import _lab  # noqa: E402
 import os
 import re
 import subprocess
@@ -76,7 +77,7 @@ class Artifact(unittest.TestCase):
         claude = read(REPO, "CLAUDE.md")
         self.assertIn("republish the Claude artifact", claude)
         self.assertIn("Every push to GitHub", claude)
-        self.assertIn("**V63. Every push to GitHub republishes the Claude artifact, in the same step.**", read(PLUGIN, "reference", "rules.md"))
+        self.assertIn("**V63. Every push to GitHub republishes the Claude artifact, in the same step.**", _lab.rules())
         tool = read(REPO, "tools", "publish_artifact.py")
         self.assertNotRegex(tool, r"claude\.ai/artifact/\w+")
         # the dataset document keeps the old title and description and names its release

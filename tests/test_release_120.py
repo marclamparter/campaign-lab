@@ -2,6 +2,7 @@
 defaults, a why for numbers that move between checkpoints 2 and 3, the two-level campaign type, the wrap-up that
 starts by itself, minutes per pass and recorded sleeps, and the strategist's must-read files by code."""
 import io
+import _lab  # noqa: E402
 import re
 import json
 import os
@@ -241,8 +242,9 @@ class SetupOrder(unittest.TestCase):
 
     def test_V153_no_screen_total(self):
         self.assertIn('"Setup <n>:"', read_p("skills", "run", "SKILL.md"))
-        for f in (("skills", "run", "SKILL.md"), ("reference", "rules.md"), ("reference", "questions.json")):
+        for f in (("skills", "run", "SKILL.md"), ("reference", "questions.json")):
             self.assertNotIn("<total>", read_p(*f), f)
+        self.assertNotIn("<total>", _lab.rules())
 
 
 class ShortSetup(unittest.TestCase):
@@ -267,14 +269,14 @@ class ShortSetup(unittest.TestCase):
         readme = read_p("..", "..", "README.md")
         self.assertIn("| **Quick** | under %d minutes |" % mins["quick"], readme)
         self.assertIn("| **Full** | under %d minutes |" % mins["full"], readme)
-        rules = read_p("reference", "rules.md")
+        rules = _lab.rules()
         self.assertIn("quick under %d min" % mins["quick"], rules)
         self.assertIn("full under %d min" % mins["full"], rules)
         lab = lab_map.load(PLUGIN)
         self.assertIn("full run under %d min" % mins["full"], lab_map.dataset(lab)[0]["dashboard"].get("time_value", "")
                       or json.dumps(lab_map.dataset(lab)[0]))
-        for f in (("skills", "run", "SKILL.md"), ("reference", "rules.md"), ("reference", "questions.json"), ("..", "..", "README.md")):
-            self.assertNotRegex(read_p(*f), r"(?i)(full|first|quick) run[^.|]{0,40}(~|about )\d+ ?min", f)
+        for text in [read_p(*f) for f in (("skills", "run", "SKILL.md"), ("reference", "questions.json"), ("..", "..", "README.md"))] + [_lab.rules()]:
+            self.assertNotRegex(text, r"(?i)(full|first|quick) run[^.|]{0,40}(~|about )\d+ ?min")
 
     def test_V154_3_connections_buttons_and_examples(self):
         c = self.q("connections")
@@ -339,7 +341,7 @@ class ShownAsPrinted(unittest.TestCase):
         self.assertIn("paste its lines exactly as printed (V156", read_p("skills", "run", "SKILL.md"))
         msg = check_step.paid_result_problems.__code__.co_consts
         self.assertTrue(any("never reworded" in str(c) for c in msg))
-        self.assertIn("V156", read_p("reference", "rules.md"))
+        self.assertIn("V156", _lab.rules())
 
 
 class WrapUpAndMustRead(Run):

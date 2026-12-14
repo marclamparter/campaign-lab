@@ -62,3 +62,9 @@ def build(layout=False):
     _BUILT.clear()
     _BUILT[stamp] = (layout, r)
     return r
+
+
+def rules():
+    """Every rules file's text (V170: reference/rules.md and the per-phase rules-*.md), for tests that look for a rule."""
+    import glob
+    return "\n".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(PLUGIN, "reference", "rules*.md"))))

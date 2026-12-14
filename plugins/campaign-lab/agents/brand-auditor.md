@@ -85,7 +85,8 @@ You run in wave 1, at the same time as the competitor scout, which usually finis
    "vs_competitors": {"text": "...", "segment": "...", "label": "inferred", "based_on": ["01-competitors: <competitor names>, <date>"], "status": "done|pending"},
    "audience": "...", "core_messages": [{"message": "...", "proof_points": ["P3", "P10"]}],
    "proof_strength": "strong|mixed|weak", "proof_note": "one plain sentence", "last_checked": "2026-11-21"}],
- "proof_points": [{"id": "P1", "product": "<product slug>|all", "claim": "...", "quote": "...", "status": "current|dated|unclear", "sources": ["S1"]}],
+ "copy_language": "de",
+ "proof_points": [{"id": "P1", "product": "<product slug>|all", "claim": "...", "quote": "...", "quote_local": "<the words on the company's page in the copy language>|none: <why>", "status": "current|dated|unclear", "sources": ["S1"]}],
  "tone": {"address": "formal|informal", "traits": ["..."]}, "ctas": ["..."], "audiences": ["..."],
  "offers": [{"offer": "...", "type": "lead magnet|configurator|demo|rental|...", "product": "<product slug>|all", "link": "https://...", "gated": true, "last_seen": "2026-11-20", "status": "current", "language": "en", "language_gap": "to create: German version|null", "sources": ["S3"]}],
  "changes": ["..."], "inconsistencies": ["..."]}
@@ -96,4 +97,6 @@ You run in wave 1, at the same time as the competitor scout, which usually finis
 `offers`: add `"language": "<language code>"` for each offer or page, and `"language_gap": "to create: <what> in <copy language>"` when it is not in the copy language of the run's markets (inputs §5, or the language you observe for them). The coordinator lists these at checkpoint 1 as **to create**; the copywriter never presents such an offer as if it were in the copy language. `link` is the direct URL (it is the merge key); `gated` is `true`, `false` or `null` if unknown; `last_seen` is the date you saw it. Don't cut this list with `more_in_md`: the merge reads only the JSON.
 
 Give each proof point a stable ID (`P1`, `P2`, …) and keep IDs across runs; the copywriter and verifier cite them.
+
+**Proof points in the copy language (V169).** Write `data.copy_language`: the copy language of the run's markets (inputs §5, e.g. `"de"`). When it is not English, the brand file's proof-point table has a `Quote (<language>)` column (e.g. `Quote (de)`) after `Exact quote`: for each proof point, the same claim in the company's own words on its page in that language (its German site, press page or docs), word for word, or `none: <why>` (e.g. `none: no German page says it`). Never translate a quote yourself: the copywriter writes German lines only from these words, so no English lands inside them. `cl-check-step` fails a table without the column or a row with an empty cell.
 
