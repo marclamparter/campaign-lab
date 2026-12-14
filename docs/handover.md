@@ -138,6 +138,8 @@ Per `CLAUDE.md`:
 
 ## Parked
 
+- **Record step confirms unchanged pages by code (next patch).** When no page file changed since the last recorded release (same files and versions in the artifact), `tools/publish_artifact.py record` confirms that itself, with no hand check. Parked 2026-12-14 at the owner's request.
+- **Split the decisions-phase rules (next patch).** Strategy, challenge and checkpoint 2 load 87.6 KB of the 90 KB limit; move rules, unchanged, as 1.2.8 did for the simulation phase (V181), and extend the 5 KB room test to it. Parked 2026-12-14.
 - **Architecture dialog fit at 1440×900.** Since 1.2.4 the picture fits a 1440×900 window, but the dialog ends just below the bottom edge, so the small "Details" fold needs a short scroll. Parked 2026-12-09 at the owner's request; a fix changes the layout, so it needs a mockup and the owner's yes first.
 - **README Architecture image: the diagram alone.** `docs/architecture.png` should show only the Architecture picture (no dashboard behind the dialog), at 2× so it reads sharply on GitHub. `tools/screenshots.py` takes it today as the open dialog over the page at 1×. Parked 2026-12-09 at the owner's request.
 
