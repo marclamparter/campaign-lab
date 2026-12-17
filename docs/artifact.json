@@ -1,19 +1,19 @@
 {
  "title": "Campaign Lab v7",
- "release": "campaign-lab--v1.2.9",
+ "release": "campaign-lab--v1.2.10",
  "published": "2026-12-17",
- "digest": "9bb2f6c160783d0eeb363c76149cc974ca5aaf70bd23a9e6d626eca2a64b261e",
+ "digest": "2ba76830af656f727f640e162e7d229a71c5c1f3607333ba3d65a6cec72bc628",
  "live": {
   "read": "2026-12-17",
-  "digest": "9bb2f6c160783d0eeb363c76149cc974ca5aaf70bd23a9e6d626eca2a64b261e",
+  "digest": "2ba76830af656f727f640e162e7d229a71c5c1f3607333ba3d65a6cec72bc628",
   "data": "every upload downloaded from the artifact by tools/publish_artifact.py",
   "pages": {
-   "checked": "Owner's hand check of the live artifact after the 1.2.9 republish, 2026-12-17: the LangChain example loads its own data, share of voice 23%, option label \"TLDR AI $12,500 + Reddit $7,500\", the confidence line and the one-line Notes are right; KUKA and Perplexity load their own data.",
+   "checked": "Owner's hand check of the live artifact after the 1.2.10 republish, 2026-12-17: tagline on one line, Inputs tags and Budget right, '+N more' and Channel candidates boxes open below the row, small muted text, no repeats, nothing covered.",
    "by": "the owner, on the live page",
    "versions": {
     "index.html": {
-     "version": 21,
-     "updated": "2026-12-17T19:00:47.382864Z"
+     "version": 28,
+     "updated": "2026-12-17T21:21:13.388163Z"
     },
     "app.js": {
      "version": 15,
@@ -24,8 +24,8 @@
      "updated": "2026-12-14T18:36:16.711582Z"
     },
     "v7.js": {
-     "version": 39,
-     "updated": "2026-12-17T19:01:18.138663Z"
+     "version": 51,
+     "updated": "2026-12-17T21:21:47.024718Z"
     },
     "markdown.js": {
      "version": 6,
