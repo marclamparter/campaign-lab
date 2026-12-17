@@ -56,3 +56,9 @@ From the Polarise full run (2026-12-14, 1.2.5, an awareness run with a PR focus 
 From the LangChain run (2026-12-17). Tests: `tests/test_results_file.py`, `tests/test_langchain_fixes.py`.
 
 - **V186. Code joins the market briefs; agents may run their checks.** When `raw/04-market-channels.json` is newer than `04-market.json`, or `04-market.json` has no channels, `cl-check-step <run> 04-market` copies its data and findings in (a soft flag says so), never a stop. The guard reads the plugin's own command by its full path (`…/bin/cl-time`) as the command, and every agent may run `cl-check-step`. *Source:* the LangChain run: the join was skipped twice and four agents were blocked from `cl-time left` and `cl-check-step`.
+
+## Planning defaults (1.2.10)
+
+Tests: `tests/test_benchmarks.py`.
+
+- **V190. Planning defaults first; research only for gaps.** `reference/benchmark-defaults.json` holds one row per key metric, US and DACH (value, range, tier, weak flag, the sources it names, GAP where none is usable). The market researcher and the media planner read it before searching and search only for a GAP, a market or industry it doesn't cover, or a figure the decision turns on. Run research always wins. When a simulator input is still `unknown`, `cl-simulate` fills it from the defaults (runs from 1.2.10), labelled "benchmark default" with its tier and sources; money only in the source's currency; a range an owner kept at a checkpoint is never replaced. *Source:* the owner, 2026-12-17; figures from the verified benchmarks research of 2026-12-17.

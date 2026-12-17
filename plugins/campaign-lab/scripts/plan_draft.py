@@ -149,7 +149,8 @@ def _checked(d, name):
 
 def _sourced(spec):
     src = str((spec or {}).get("source") or "").strip()
-    return bool(src) and not src.lower().startswith(("assumption", "missing")) and bool(SOURCE_ID.search(src))
+    return bool(src) and not src.lower().startswith(("assumption", "missing")) and \
+        (bool(SOURCE_ID.search(src)) or src.startswith("benchmark default"))  # V190: a labelled planning default
 
 
 def unsourced_changes(run, fix=False):

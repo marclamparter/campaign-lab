@@ -1624,7 +1624,7 @@ def money_eur(t):
     return t
 
 
-def plain_line(t, sim_options, cur=None):
+def plain_line(t, sim_options, cur=None, f=None):
     """A result line in plain words: € not EUR, ranges with an en dash, option ids as their budget,
     simulation input names in words, finding IDs dropped."""
     t = re.sub(r"\bEUR\s?(?=\d)", "€", str(t))
@@ -1640,7 +1640,30 @@ def plain_line(t, sim_options, cur=None):
                           "cpc": "cost per click"}[m.group(1)], t)
     t = re.sub(r"\b([a-z]+(?:_[a-z]+)+)\b", lambda m: m.group(1).replace("_", " "), t)
     t = re.sub(r"\s*\((?:[0-9]{2}[a-z]?-[FD]\d+[,; ]*)+\)", "", t)
-    return money_eur(t).strip()
+    t = money_eur(t).strip()
+    return in_run_currency(t, cur, f or {})
+
+
+def in_run_currency(t, cur, f):
+    """V194: a step line says money in the run's currency. In a USD run a euro figure is converted with the run's own
+    recorded EUR/USD rate and keeps its original beside it ("≈$500–973 / €467–908"); the run's own budget written in
+    euros is the budget (its symbol only). No rate: left as written."""
+    if cur != "USD" or "€" not in t:
+        return t
+    rate, budget = f.get("fx_eur_usd"), f.get("budget_total")
+
+    def num(s):
+        return float(s.replace(",", ""))
+
+    def conv(m):
+        a, b = m.group(1), m.group(2)
+        if budget is not None and not b and abs(num(a) - float(budget)) < 0.5:
+            return "$" + a
+        if not rate:
+            return m.group(0)
+        fmt = lambda v: ("%.1f" % (num(v) * rate)) if num(v) * rate < 20 else "{:,}".format(int(round(num(v) * rate)))  # D5
+        return "≈$%s%s / %s" % (fmt(a), "–" + fmt(b) if b else "", m.group(0))
+    return re.sub(r"€\s?(\d[\d,]*(?:\.\d+)?)(?:\s?–\s?(\d[\d,]*(?:\.\d+)?))?", conv, t)
 
 
 # A line about the lab's own files or gaps, not a suggestion for the campaign (Suggest never shows one).
@@ -1745,10 +1768,10 @@ def key_results(texts, sim_options, f, first=(), found=None):
         n |= {"d:" + x for x in re.findall(r"\d{4}-\d{2}-\d{2}", t)}
         return w, n, set(re.findall(r"[a-z]+-to-[a-z]+", t.lower()))
     if found:
-        seen.append(sig(plain_line(found, sim_options, f.get("currency"))))  # never repeat the Found line
+        seen.append(sig(plain_line(found, sim_options, f.get("currency"), f)))  # never repeat the Found line
     for i, t in enumerate(list(first) + list(texts)):
         lead = i < len(first)  # lines built from the data: always kept
-        t = plain_line(t, sim_options, f.get("currency"))
+        t = plain_line(t, sim_options, f.get("currency"), f)
         if re.search(r"\b[A-Z]{1,2}\d{1,2}\b\s+\d+(?:/\d+)?", t) or (not lead and STALE.search(t)):
             continue  # field codes such as "D1 86/86"; stale "pending / not ready" lines
         if not lead and allowed is not None and (
@@ -2167,6 +2190,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
     bc = st.get("budget_choice") or {}
 
     f = {"key": "front", "currency": cur}
+    fx = ((docs.get("04-market") or {}).get("data") or {}).get("fx")  # V194: the run's own recorded rate, for euro figures in a USD run
+    f["fx_eur_usd"] = fx.get("rate") if isinstance(fx, dict) and fx.get("pair") == "EUR/USD" and isinstance(fx.get("rate"), (int, float)) else None
 
     # Header: company, product, goal, scope line.
     f["company"] = run.get("company")
@@ -2830,8 +2855,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
             if isinstance(suggest, str) and MQL_WORD.search(suggest):
                 rest = [x for x in alt if x != found]
                 suggest, how_s = (rest[0] if rest else None), "%s.json: next line without MQL (awareness run)" % step_file
-        r["found"] = plain_line(found, sim_options, f.get("currency")) if isinstance(found, str) else found  # text only; a structured value stays as it is
-        r["suggest"] = plain_line(suggest, sim_options, f.get("currency")) if isinstance(suggest, str) else suggest
+        r["found"] = plain_line(found, sim_options, f.get("currency"), f) if isinstance(found, str) else found  # text only; a structured value stays as it is
+        r["suggest"] = plain_line(suggest, sim_options, f.get("currency"), f) if isinstance(suggest, str) else suggest
         if found:
             derived(r, "found", how_f)
         else:

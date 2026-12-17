@@ -2,6 +2,20 @@
  "about": "Every cl-check-step condition, sorted by the purpose (rules.md, V104). HARD stops the step only for what is illegal, an invented fact or plain nonsense; everything else is SOFT: a flag with one plain line for the human, and the run keeps going. scripts/check_step.py reads the level and the plain line from here (each entry's 'match' is a regex on the FIX text); tests/test_focus.py fails when a FIX message in the code has no entry. Applies to runs from 1.2.0-dev.4 on; older runs keep every FIX as a stop.",
  "checks": [
   {
+   "id": "market-joined",
+   "level": "soft",
+   "match": "joined by code with raw/04-market-channels",
+   "rule": "V186",
+   "plain": "Code copied the channels research into the market file, as the two briefs should have. Nothing to answer."
+  },
+  {
+   "id": "mixed-bases",
+   "level": "soft",
+   "match": "mixes platform-counted and CRM-counted",
+   "rule": "V191",
+   "plain": "One option counts leads two ways (ad platform and CRM). Plan each part on one basis, or say which the plan uses."
+  },
+  {
    "id": "file-missing",
    "level": "hard",
    "match": "\\.json is missing: write it",

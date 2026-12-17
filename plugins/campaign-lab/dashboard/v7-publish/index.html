@@ -750,6 +750,14 @@
   .v8-tags { flex-wrap: wrap; gap: 4px; margin-top: 0; }
   .v8-tags span { font: 500 12px/1 var(--cl-sans); color: var(--cl-ink); background: var(--cl-band); border-radius: 99px; padding: 2px 8px; }
   .v8-tags em { font-size: 11px; }
+  /* V195: Inputs as tags; a longer piece sits behind one "+N more" tag that opens the full text (hover or click), never cut with "…" */
+  .v8-tags .v10-more { all: unset; display: inline-block; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; font: 500 12px/1.15 var(--cl-sans); color: var(--cl-green); background: var(--cl-band); border-radius: 10px; padding: 2px 8px; cursor: pointer; }
+  .v8-tags .v10-more:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 1px; }
+  .v8-tags > span:not(.v9-full) { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }  /* a tag wider than its cell wraps inside its pill, never cut */
+  .v4-f .v9-full { box-sizing: border-box; white-space: normal; }  /* its width includes its padding: never past the page */
+  .v8-cap .v8-tags { margin: 0; display: inline-flex; }
+  .cl-page .cl-front .v4-inputs .v8-tags { row-gap: 2px; }  /* V195: tags never make Inputs taller than text did */
+  .cl-page .cl-front .v4-inputs .w-budget .v8-cap { margin-top: 2px; }
   .cl-page .cl-front .v4-f.v8-tagged > input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }  /* the tags show it; the full text stays for readers and the hover drop-down */
   /* V8: narrow and phone. The title and the two buttons come first, then the step rail, then the rest of the page.
      The main column's wrappers step aside (display: contents) so the three can be ordered; the gaps match the wide layout. */
@@ -830,7 +838,7 @@
       <header class="v4-head" id="front-head">
         <div class="v4-titles">
           <h1 class="v4-h1">Campaign Lab</h1>
-          <p class="v7-tag">Simulate your campaign before you spend, to choose the best strategy and budget.</p>
+          <p class="v7-tag">Simulate your campaign before you spend.</p>
           <p class="v7-label">Inputs</p>
           <form class="v4-inputs" autocomplete="off">
             <div class="v4-row">
@@ -842,12 +850,12 @@
               <label class="v4-f w-time"><span>Time frame</span><input name="time" readonly tabindex="-1"><i class="v8-g v8-time" data-draw="v8-time" data-source="front" aria-hidden="true"></i></label>
             </div>
             <div class="v4-row">
-              <label class="v4-f w-type"><span>Objective</span><input name="type" readonly tabindex="-1"></label>
-              <label class="v4-f w-mode"><span>Mode</span><input name="mode" readonly tabindex="-1"></label>
+              <label class="v4-f w-type"><span>Objective</span><output class="v4-val v8-g v8-tags" aria-label="Objective" data-draw="v10-objective" data-source="front"></output></label>
+              <label class="v4-f w-mode"><span>Mode</span><output class="v4-val v8-g v8-tags" aria-label="Mode" data-draw="v10-mode" data-source="front"></output></label>
               <label class="v4-f w-metric"><span>Key metric</span><output class="v4-val v8-g v8-tags" aria-label="Key metric" data-draw="v7-metric" data-source="front"></output></label>
-              <label class="v4-f w-budget"><span>Budget <small class="v7-src" data-draw="v7-budget-src" data-source="front">—</small></span><output class="v4-val" aria-label="Budget" data-draw="v7-budget" data-source="front"></output><i class="v8-g v8-cap" data-draw="v8-cap" data-source="front" aria-hidden="true"></i></label>
-              <label class="v4-f w-aud"><span>Audience <small class="v7-src">(from research)</small></span><input aria-label="Audience" data-draw="v7-audience" data-source="front" readonly tabindex="-1"></label>
-              <label class="v4-f w-custom v8-empty"><span data-draw="v7-custom-label" data-source="front"></span><input aria-label="Custom and connected" data-draw="v7-custom" data-source="front" readonly tabindex="-1"></label>
+              <label class="v4-f w-budget"><span>Budget</span><output class="v4-val v8-g v8-tags" aria-label="Budget" data-draw="v7-budget" data-source="front"></output><i class="v8-g v8-cap" data-draw="v8-cap" data-source="front" aria-hidden="true"></i></label>
+              <label class="v4-f w-aud"><span>Audience <small class="v7-src">(from research)</small></span><output class="v4-val v8-g v8-tags" aria-label="Audience" data-draw="v7-audience" data-source="front"></output></label>
+              <label class="v4-f w-custom v8-empty"><span data-draw="v7-custom-label" data-source="front"></span><output class="v4-val v8-g v8-tags" aria-label="Custom and connected" data-draw="v7-custom" data-source="front"></output></label>
             </div>
           </form>
           <p class="v4-assume"><span class="v4-sdk">Inputs: stage 2, sent to Campaign Lab via SDK.</span> Assumptions: <span data-draw="fv" data-source="front" data-row="0" data-field="assumptions" data-fmt="join">—</span>. Simulated, not a forecast.</p>

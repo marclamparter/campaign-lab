@@ -1,0 +1,1204 @@
+{
+ "about": "Campaign Lab planning defaults (V190), from the verified benchmarks research of 2026-12-17. Rows: one per key metric, US and DACH, with the source tier (A survey with sample, B CRM-based, C platform or rate card, D vendor; W weak), how many sources the row names, and GAP where no usable figure exists. Fills: the subset code uses for a simulator input a run left unknown. Run research always wins; a filled input is labelled \"benchmark default\". Rates are fractions; money is filled only when the run's currency is the source's. Never mix bases (platform vs CRM leads, wage vs billing rate, open-rate methods).",
+ "checked": "2026-12-17",
+ "rows": [
+  {
+   "group": "Paid channels",
+   "metric": "Google Search CPC, B2B",
+   "us": {
+    "default": "$5.34 (non-brand)",
+    "range": "$5.34–9.76 (Dreamdata non-brand – Metadata brand + non-brand)",
+    "tier_source": "B W, Dreamdata; region not stated",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "B"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "Only Bravery €2.48 / €2.50–9.00 (D W, self-contradicting)",
+    "gap": true,
+    "sources_named": 0,
+    "weak": true,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Google Search CTR, B2B",
+   "us": {
+    "default": "4.04% (non-brand)",
+    "range": "4.04–6.33% (Dreamdata – Metadata)",
+    "tier_source": "B W, Dreamdata",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "B"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Google Search CPC, industrial",
+   "us": {
+    "default": "$5.87",
+    "range": "$5.16–5.87 (WebFX – LocaliQ)",
+    "tier_source": "D W, LocaliQ (counted for CPC only)",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Google click-to-lead, CRM-counted",
+   "us": {
+    "default": "1.90%",
+    "range": "—",
+    "tier_source": "B W, Metadata",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "B"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Google CPL, CRM-counted",
+   "us": {
+    "default": "$524",
+    "range": "—",
+    "tier_source": "B W, Metadata",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "B"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn CPM",
+   "us": {
+    "default": "$84.21",
+    "range": "$70.55–84.21 (ZenABM US & NA – Kiin US)",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 3,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "$38.94",
+    "range": "$38.94–57.54 (Kiin – ZenABM, n=19)",
+    "tier_source": "D, Kiin (n=141)",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn cost per landing-page click",
+   "us": {
+    "default": "$40.07",
+    "range": "—",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "$32.94",
+    "range": "—",
+    "tier_source": "D W, Kiin via Searchlab",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn CTR, landing-page clicks",
+   "us": {
+    "default": "0.22%",
+    "range": "—",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "0.09%",
+    "range": "— (all-clicks CTR 0.56%, ZenABM)",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn Lead Gen Form completion",
+   "us": {
+    "default": "7.8% (global panel)",
+    "range": "content 10.8%, demo 2.2%",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "8.8%",
+    "range": "—",
+    "tier_source": "D W, Kiin via Searchlab",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn CPL, Lead Gen Form content offer (platform-counted)",
+   "us": {
+    "default": "$210",
+    "range": "good $67 – median $164 (global)",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "$130",
+    "range": "—",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn CPL, Lead Gen Form demo request (platform-counted)",
+   "us": {
+    "default": "$376",
+    "range": "good $161 – median $350 (global)",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "LinkedIn frequency / fatigue (global)",
+   "us": {
+    "default": "9.48 per account per 90 days; landing-page CTR −10% after one audience pass",
+    "range": "—",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "same (global)",
+    "range": "—",
+    "tier_source": "D, Kiin",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Meta CPC / CTR / CPM, B2B",
+   "us": {
+    "default": "$1.95 / 0.79% / $15.50",
+    "range": "CPC $1.95–2.06 (Metadata – Refine)",
+    "tier_source": "D, Metadata (n=71), region not stated",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "Only Superads DE CPM ~12.79, CPC ~0.87 (D W, currency not stated, all advertisers)",
+    "gap": true,
+    "sources_named": 0,
+    "weak": true,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Meta CPL, B2B (basis unclear)",
+   "us": {
+    "default": "$145",
+    "range": "$120 retargeting – $166 prospecting",
+    "tier_source": "D, Metadata",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "YouTube CPV, B2B SaaS",
+   "us": {
+    "default": "$0.12",
+    "range": "$0.12–0.15 (prospecting – retargeting)",
+    "tier_source": "D W, Directive citing ROA",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "Only Bravery DE €0.015–0.08 (D W)",
+    "gap": true,
+    "sources_named": 0,
+    "weak": true,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "X CPM, B2B software",
+   "us": {
+    "default": "$12.50–15 (range only)",
+    "range": "—",
+    "tier_source": "D W, Affect Group",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Reddit CPC, lead gen",
+   "us": {
+    "default": "$2.05–4.50 (range only)",
+    "range": "CTR 0.4–0.95%",
+    "tier_source": "D W, Affect Group",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Paid channels",
+   "metric": "Developer ad network CPM",
+   "us": {
+    "default": "$5.25 (all developers, US and anglosphere)",
+    "range": "$5.25–8.00 (all developers – custom niche)",
+    "tier_source": "C, EthicalAds Q4 2026",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "$4.12 (all developers, Western Europe and English blend)",
+    "range": "$4.12–6.50",
+    "tier_source": "C, EthicalAds Q4 2026",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Visitor-to-lead (website)",
+   "us": {
+    "default": "1.8% visitor-to-MQL",
+    "range": "0.6–4.7% (bottom – top quartile)",
+    "tier_source": "D W, Visionary Marketing",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "1.9% website-to-lead (industrial)",
+    "range": "top quartile 7.3%",
+    "tier_source": "D, Brixon (n=478)",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Lead-to-MQL",
+   "us": {
+    "default": "28%",
+    "range": "25–28% (2025 – 2026 survey); FPS 19–41% by channel",
+    "tier_source": "A W, ICONIQ (n=147, region not stated, exec-reported)",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "24.3% (industrial)",
+    "range": "top performers 42.7%",
+    "tier_source": "D, Brixon",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "MQL-to-SQL",
+   "us": {
+    "default": "30%",
+    "range": "27–30% (2025 – 2026 survey); Visionary quartiles 5.2–28.4%",
+    "tier_source": "A W, ICONIQ (n=147)",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "27.8% (industrial)",
+    "range": "top performers 48.5%",
+    "tier_source": "D, Brixon",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "SQL-to-close (win rate)",
+   "us": {
+    "default": "28% SQL-to-closed-won",
+    "range": "19% (Ebsta, all opportunities) – 28%; marketing-sourced opportunities 27%",
+    "tier_source": "A W, ICONIQ (n=147)",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "19.3% proposal-to-close (industrial)",
+    "range": "top performers 38.7%",
+    "tier_source": "D, Brixon",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "D"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Sales cycle",
+   "us": {
+    "default": "19 weeks (H2 2025)",
+    "range": "6 weeks (ACV <$10k) – 24 weeks (ACV $100k+); Ebsta 91 days",
+    "tier_source": "A W, ICONIQ (n=157)",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP for the sales cycle. Germany buying cycle 11 months (buyer survey, ≥$25k purchases)",
+    "range": "—",
+    "tier_source": "A, 6sense (a different metric)",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": "A"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "New CAC ratio, B2B SaaS",
+   "us": {
+    "default": "$1.63 per $1 new ARR (2025)",
+    "range": "$1.63–2.00 (2025 – 2024); 4th quartile $2.82",
+    "tier_source": "A W, Aleph × Benchmarkit; Benchmarkit",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "CAC payback, B2B SaaS",
+   "us": {
+    "default": "16 months (CY2025)",
+    "range": "10 (25th pct) – 24+ (bottom quartile); Benchmarkit CY2024 median 18 (12–24), by ACV 8 (<$5k) – 24 ($50–250k)",
+    "tier_source": "A W, Aleph × Benchmarkit (n=198, newer and larger than Benchmarkit's n=148)",
+    "gap": false,
+    "sources_named": 3,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP. Nearest: Nordics 14.0 months",
+    "range": "—",
+    "tier_source": "A, Monterro (n=236, not DACH)",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": "A"
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "LTV:CAC, B2B SaaS",
+   "us": {
+    "default": "4.1x",
+    "range": "1.1x–7.8x (bottom – top quartile)",
+    "tier_source": "A W, Aleph × Benchmarkit",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Free-to-paid, self-serve",
+   "us": {
+    "default": "8%",
+    "range": "trial without card 4–6% (good) – 10–15% (great)",
+    "tier_source": "A W, ChartMogul (n=200); developer products 5% (OpenView 2023)",
+    "gap": false,
+    "sources_named": 2,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Blended cost per lead, CRM-stage (all channels)",
+   "us": {
+    "default": "$600 (mid-market/enterprise)",
+    "range": "$500 (SMB) – $800 (strategic)",
+    "tier_source": "A W, ICONIQ (n=143)",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Cost per opportunity",
+   "us": {
+    "default": "$8,000 (mid-market/enterprise)",
+    "range": "$6,300 (SMB) – $11,200 (strategic)",
+    "tier_source": "A W, ICONIQ (n=143)",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Demo-to-close / trial or POC-to-paid (sales-assisted)",
+   "us": {
+    "default": "38% / 50%",
+    "range": "—",
+    "tier_source": "A W, ICONIQ (n=147)",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "S&M expense, % of revenue (private SaaS)",
+   "us": {
+    "default": "37%",
+    "range": "VC-backed 45%, PE-backed 33%",
+    "tier_source": "A W, Benchmarkit 2025 (n=157)",
+    "gap": false,
+    "sources_named": 3,
+    "weak": true,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Funnel and unit economics",
+   "metric": "Marketing budget, % of revenue",
+   "us": {
+    "default": "7.7%",
+    "range": "—",
+    "tier_source": "A, Gartner (mostly $1B+ firms)",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "4.1% (digital industry)",
+    "range": "SMB 5.2% – large 2.4%",
+    "tier_source": "A, Bitkom",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "A"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Email open / click rate",
+   "us": {
+    "default": "44.49% / 2.14% (US and Canada)",
+    "range": "software 39.31% / 1.15%",
+    "tier_source": "C, MailerLite",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "24.1% / 3.3%",
+    "range": "manufacturing 27.4% open",
+    "tier_source": "C, Unic/Inxmail (1,022 senders). Never compare with US opens",
+    "gap": false,
+    "sources_named": 2,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Newsletter ad, per send",
+   "us": {
+    "default": "$1,500–2,000 per week (dev newsletters)",
+    "range": "—",
+    "tier_source": "C, Changelog (newsletter + podcast bundle), Laravel News (48k subscribers)",
+    "gap": false,
+    "sources_named": 3,
+    "weak": false,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "€1,000–2,200 (industrial)",
+    "range": "WEKA position 1 €2,990",
+    "tier_source": "C, Vogel and VDI rate cards",
+    "gap": false,
+    "sources_named": 3,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Newsletter ad CPM",
+   "us": {
+    "default": "GAP (TLDR and others publish no price)",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   },
+   "dach": {
+    "default": "€85 (B2B tech)",
+    "range": "—",
+    "tier_source": "C, heise",
+    "gap": false,
+    "sources_named": 0,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Sponsored article",
+   "us": {
+    "default": "$12,000+ per 90 days (InfoQ)",
+    "range": "—",
+    "tier_source": "C, InfoQ",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "€6,550–12,600 (industrial, VDI)",
+    "range": "€2,990 (WEKA) – €16,000 (heise)",
+    "tier_source": "C, rate cards",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Trade-media or syndication CPL, publisher-counted",
+   "us": {
+    "default": "$25–150",
+    "range": "—",
+    "tier_source": "D W, pay-per-lead newsletter placements",
+    "gap": false,
+    "sources_named": 0,
+    "weak": true,
+    "tier": "D"
+   },
+   "dach": {
+    "default": "€100 (heise whitepaper)",
+    "range": "about €50 (Vogel) – €155 (WEKA \"MQL\")",
+    "tier_source": "C, rate cards",
+    "gap": false,
+    "sources_named": 3,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Podcast CPM, host-read",
+   "us": {
+    "default": "$24–26",
+    "range": "business $30, tech $26",
+    "tier_source": "C W, Libsyn",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "€180",
+    "range": "€70–125 produced spots",
+    "tier_source": "C, heise",
+    "gap": false,
+    "sources_named": 0,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "PR wire release",
+   "us": {
+    "default": "$149 per release",
+    "range": "$49.95–149 per release by package (December offer)",
+    "tier_source": "C, EIN Presswire",
+    "gap": false,
+    "sources_named": 3,
+    "weak": false,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "€2,320 for 3 releases + native ads",
+    "range": "—",
+    "tier_source": "C, news aktuell ots",
+    "gap": false,
+    "sources_named": 0,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Trade-show booth per m²",
+   "us": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   },
+   "dach": {
+    "default": "€279–359 (automatica)",
+    "range": "—",
+    "tier_source": "C, Messe München",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "C"
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Webinar registrant-to-attendee",
+   "us": {
+    "default": "40% (region not stated)",
+    "range": "33% (2024) – 40% (2025)",
+    "tier_source": "C W, Goldcast",
+    "gap": false,
+    "sources_named": 1,
+    "weak": true,
+    "tier": "C"
+   },
+   "dach": {
+    "default": "GAP",
+    "range": "—",
+    "tier_source": "—",
+    "gap": true,
+    "sources_named": 0,
+    "weak": false,
+    "tier": null
+   }
+  },
+  {
+   "group": "Newsletters, media, PR, events, team",
+   "metric": "Team hourly rate",
+   "us": {
+    "default": "$79.70 (in-house marketing manager wage, not a billing rate)",
+    "range": "specialist $37.87",
+    "tier_source": "A, BLS",
+    "gap": false,
+    "sources_named": 1,
+    "weak": false,
+    "tier": "A"
+   },
+   "dach": {
+    "default": "€94 (freelance marketing)",
+    "range": "—",
+    "tier_source": "A, freelancermap (n=5,412)",
+    "gap": false,
+    "sources_named": 0,
+    "weak": false,
+    "tier": "A"
+   }
+  }
+ ],
+ "fills": [
+  {
+   "region": "us",
+   "channel": "google",
+   "key": "cpc",
+   "low": 5.34,
+   "high": 9.76,
+   "unit": "USD",
+   "tier": "B",
+   "weak": true,
+   "source": "Dreamdata (non-brand) – Metadata (brand + non-brand), region not stated",
+   "metric": "Google Search CPC, B2B",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "google",
+   "key": "ctr",
+   "low": 0.0404,
+   "high": 0.0633,
+   "unit": "rate",
+   "tier": "B",
+   "weak": true,
+   "source": "Dreamdata – Metadata",
+   "metric": "Google Search CTR, B2B",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "google",
+   "key": "click_to_lead",
+   "low": 0.019,
+   "high": 0.019,
+   "unit": "rate",
+   "tier": "B",
+   "weak": true,
+   "source": "Metadata",
+   "metric": "Google click-to-lead, CRM-counted",
+   "basis": "CRM",
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "linkedin",
+   "key": "cpm",
+   "low": 70.55,
+   "high": 84.21,
+   "unit": "USD",
+   "tier": "D",
+   "weak": false,
+   "source": "ZenABM US & NA – Kiin US",
+   "metric": "LinkedIn CPM",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "linkedin",
+   "key": "ctr",
+   "low": 0.0022,
+   "high": 0.0022,
+   "unit": "rate",
+   "tier": "D",
+   "weak": false,
+   "source": "Kiin",
+   "metric": "LinkedIn CTR, landing-page clicks",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "linkedin lead gen",
+   "key": "click_to_lead",
+   "low": 0.022,
+   "high": 0.108,
+   "unit": "rate",
+   "tier": "D",
+   "weak": false,
+   "source": "Kiin (demo 2.2% – content 10.8%)",
+   "metric": "LinkedIn Lead Gen Form completion",
+   "basis": "platform",
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "meta",
+   "key": "cpc",
+   "low": 1.95,
+   "high": 2.06,
+   "unit": "USD",
+   "tier": "D",
+   "weak": false,
+   "source": "Metadata – Refine Labs, region not stated",
+   "metric": "Meta CPC, B2B",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "meta",
+   "key": "ctr",
+   "low": 0.0079,
+   "high": 0.0079,
+   "unit": "rate",
+   "tier": "D",
+   "weak": false,
+   "source": "Metadata",
+   "metric": "Meta CTR, B2B",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "meta",
+   "key": "cpm",
+   "low": 15.5,
+   "high": 15.5,
+   "unit": "USD",
+   "tier": "D",
+   "weak": false,
+   "source": "Metadata",
+   "metric": "Meta CPM, B2B",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "reddit",
+   "key": "cpc",
+   "low": 2.05,
+   "high": 4.5,
+   "unit": "USD",
+   "tier": "D",
+   "weak": true,
+   "source": "Affect Group",
+   "metric": "Reddit CPC, lead gen",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "reddit",
+   "key": "ctr",
+   "low": 0.004,
+   "high": 0.0095,
+   "unit": "rate",
+   "tier": "D",
+   "weak": true,
+   "source": "Affect Group",
+   "metric": "Reddit CTR, lead gen",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "x",
+   "key": "cpm",
+   "low": 12.5,
+   "high": 15.0,
+   "unit": "USD",
+   "tier": "D",
+   "weak": true,
+   "source": "Affect Group",
+   "metric": "X CPM, B2B software",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "developer ad network",
+   "key": "cpm",
+   "low": 5.25,
+   "high": 8.0,
+   "unit": "USD",
+   "tier": "C",
+   "weak": false,
+   "source": "EthicalAds Q4 2026 (all developers – custom niche)",
+   "metric": "Developer ad network CPM",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "us",
+   "channel": "*",
+   "key": "lead_to_mql",
+   "low": 0.25,
+   "high": 0.28,
+   "unit": "rate",
+   "tier": "A",
+   "weak": true,
+   "source": "ICONIQ 2025 – 2026 survey (n=147)",
+   "metric": "Lead-to-MQL",
+   "basis": null,
+   "conflict": [
+    {
+     "source": "First Page Sage, by channel (always weak)",
+     "low": 0.19,
+     "high": 0.41
+    }
+   ]
+  },
+  {
+   "region": "dach",
+   "channel": "linkedin",
+   "key": "ctr",
+   "low": 0.0009,
+   "high": 0.0009,
+   "unit": "rate",
+   "tier": "D",
+   "weak": false,
+   "source": "Kiin",
+   "metric": "LinkedIn CTR, landing-page clicks",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "dach",
+   "channel": "linkedin lead gen",
+   "key": "click_to_lead",
+   "low": 0.088,
+   "high": 0.088,
+   "unit": "rate",
+   "tier": "D",
+   "weak": true,
+   "source": "Kiin via Searchlab",
+   "metric": "LinkedIn Lead Gen Form completion",
+   "basis": "platform",
+   "conflict": null
+  },
+  {
+   "region": "dach",
+   "channel": "linkedin",
+   "key": "cpm",
+   "low": 38.94,
+   "high": 57.54,
+   "unit": "USD",
+   "tier": "D",
+   "weak": false,
+   "source": "Kiin – ZenABM (n=19)",
+   "metric": "LinkedIn CPM",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "dach",
+   "channel": "developer ad network",
+   "key": "cpm",
+   "low": 4.12,
+   "high": 6.5,
+   "unit": "USD",
+   "tier": "C",
+   "weak": false,
+   "source": "EthicalAds Q4 2026",
+   "metric": "Developer ad network CPM",
+   "basis": null,
+   "conflict": null
+  },
+  {
+   "region": "dach",
+   "channel": "*",
+   "key": "lead_to_mql",
+   "low": 0.243,
+   "high": 0.243,
+   "unit": "rate",
+   "tier": "D",
+   "weak": false,
+   "source": "Brixon, DACH industrial (n=478)",
+   "metric": "Lead-to-MQL (industrial)",
+   "basis": null,
+   "conflict": null
+  }
+ ]
+}

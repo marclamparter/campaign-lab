@@ -113,10 +113,39 @@
   dash.draw("v7-custom-label", function (el) {
     var f = front(); el.textContent = [(f.custom || []).length && "Custom", (f.connected || []).length && "Connected"].filter(Boolean).join(" · ") || "Custom";
   });
-  dash.draw("v7-custom", function (inp) {
-    var f = front(), cu = (f.custom || []).join(" · "), co = (f.connected || []).join(" · "), box = inp.closest("label");
-    var c = cu && co ? cu + " · Connected: " + co : cu || co;
-    inp.value = c; inp.title = c; if (box) box.classList.toggle("v8-empty", !c);
+  /* V195: Inputs values as tags. A value splits on "·"; a piece of up to 4 words is a tag; longer pieces go behind one
+     "+N more" tag that opens the full text in the field's drop-down (hover, focus or click). A tag is never cut. */
+  function tagField(el, pieces, full, more) {
+    var box = el.closest("label"), short = [], long = [];
+    pieces.forEach(function (p) { p = String(p || "").trim(); if (p) (p.split(/\s+/).length <= 4 ? short : long).push(p); });
+    if (!short.length && long.length && !more) {  // never only "+N more": the first piece's opening phrase, the full text behind "+N more"
+      var lead = long[0].split(/\s*[,(\[]/)[0].trim().split(/\s+/).slice(0, 4).join(" ");
+      if (lead) short.push(lead);
+    }
+    var opens = more || (long.length ? "+" + long.length + " more" : "");
+    el.innerHTML = short.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") +
+      (opens ? '<button type="button" class="v10-more" aria-expanded="false">' + esc(opens) + "</button>" : "") +
+      (opens ? '<span class="v9-full" role="tooltip">' + esc(full) + "</span>" : "");
+    if (box) { box.classList.toggle("v9-cut", !!opens); box.classList.remove("v9-open"); }
+    var b = el.querySelector(".v10-more");
+    if (b) b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var on = box.classList.toggle("v9-open"); b.setAttribute("aria-expanded", on); };
+  }
+  dash.draw("v7-custom", function (el) {  // one tag per item, named by its label ("Channel candidates"), opening the full text
+    var f = front(), box = el.closest("label"), cu = f.custom || [], co = f.connected || [];
+    var full = cu.concat(co.length ? ["Connected: " + co.join(", ")] : []).join(" · ");
+    var names = cu.map(function (c) { var m = /^([^:]{1,40}):/.exec(String(c)); return m ? m[1] : String(c).split(/\s+/).slice(0, 3).join(" "); }).concat(co.length ? ["Connected"] : []);
+    if (box) box.classList.toggle("v8-empty", !full);
+    tagField(el, [], full, names.join(" · "));
+  });
+  dash.draw("v10-objective", function (el) {  // V195: the Setup type and its focus, each a tag
+    var f = front(), focus = String(f.campaign_focus || "").replace(/^Focus:\s*/i, "");
+    var type = f.campaign_type || (f.goal ? String(f.goal).charAt(0).toUpperCase() + String(f.goal).slice(1) : "");
+    tagField(el, [type, focus], [type, focus].filter(Boolean).join(" · "));
+  });
+  dash.draw("v10-mode", function (el) {
+    var m = String(front().mode || "").toLowerCase();
+    var w = { paid: "Paid", organic: "Organic", mixed: "Mixed: paid + organic", research: "Research decides" }[m] || (m ? m.charAt(0).toUpperCase() + m.slice(1) : "");
+    tagField(el, [w], w);
   });
   dash.draw("v7-region", function (inp) {  // Setup region; hidden for runs without one
     var r = front().region || "", box = inp.closest("label");
@@ -143,17 +172,19 @@
     if (cap == null || p50 == null || !(cap > 0)) { el.innerHTML = ""; return; }
     var top = Math.max(cap, p50) * 1.15, w = function (v) { return (v / top * 100).toFixed(1) + "%"; };
     el.title = "Expected " + eur(p50) + " per " + per + " (P50) against the " + eur(cap) + " cap";
-    el.innerHTML = '<span class="v8-bar"><b class="' + (p50 > cap ? "over" : "") + '" style="width:' + w(p50) + '"></b><s style="left:' + w(cap) + '"></s></span><em>P50 ' + esc(eur(p50)) + '</em>';  // the cap is in the value above; the tick marks it
+    el.innerHTML = '<span class="v8-bar"><b class="' + (p50 > cap ? "over" : "") + '" style="width:' + w(p50) + '"></b><s style="left:' + w(cap) + '"></s></span><span class="v8-tags"><span>P50 ' + esc(eur(p50)) + '</span></span>';  // V195: a tag  // the cap is in the value above; the tick marks it
   });
   dash.draw("v7-runtime", function (el) {  // V93: machine time from timing.json (waits for the user never count); empty without it
     var f = front();
     el.textContent = f.machine_minutes == null ? "" : " Machine time " + f.machine_minutes + " min (target " + f.target_minutes + ", " + (f.time_effort || "full") + " run).";
   });
   dash.draw("v7-region-src", function (el) { var s = front().region_source; el.textContent = s ? "(" + s + ")" : ""; });
-  dash.draw("v7-audience", function (inp) { var a = front().audience_short || front().audience || ""; inp.value = a; inp.title = a; });  // region shown in its own field  // full text on hover
-  dash.draw("v7-budget", function (el) {  // V77: the whole budget, wrapping to a second line, never cut
+  dash.draw("v7-audience", function (el) { var a = front().audience_short || front().audience || ""; tagField(el, a.split(/\s*·\s*/), a); });  // V195
+  dash.draw("v7-budget", function (el) {  // V195: tags "$25,000" and "$870/MQL"; a note behind "+1 more"
     var f = front();
-    el.textContent = f.budget_total == null ? "" : eur(f.budget_total) + (f.ceiling_value != null ? " · max " + eur(f.ceiling_value) + "/" + (f.max_cost_per || "MQL") : "") + (f.budget_note ? " · " + f.budget_note : "");
+    if (f.budget_total == null) { el.innerHTML = ""; return; }
+    var p = [eur(f.budget_total)].concat(f.ceiling_value != null ? [eur(f.ceiling_value) + "/" + (f.max_cost_per || "MQL")] : []);
+    tagField(el, p.concat(f.budget_note ? [f.budget_note] : []), p.concat(f.budget_note ? [f.budget_note] : []).join(" · "));
   });
   dash.draw("v7-budget-src", function (el) {
     var f = front(), a = f.budget_source, b = f.max_cost_source;
@@ -603,6 +634,7 @@
   /* Inputs are display only: a cut-off field shows its full text in a small drop-down on hover, focus or tap. */
   function markCut() {
     document.querySelectorAll(".v4-f").forEach(function (box) {
+      var rb = box.getBoundingClientRect(); box.classList.toggle("v9-right", rb.left + rb.width / 2 > innerWidth / 2);  // V195: tag fields too
       var el = box.querySelector("input, select"); if (!el) return;
       var text = el.tagName === "SELECT" ? ((el.selectedOptions || [])[0] || {}).textContent || "" : el.value;
       var cut = el.scrollWidth > el.clientWidth + 1, pop = box.querySelector(".v9-full");

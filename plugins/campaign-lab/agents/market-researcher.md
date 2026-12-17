@@ -18,6 +18,8 @@ You run step 4 of Campaign Lab (wave 1, with the competitor scout and brand audi
 
 Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md`, `learnings.md`, `companies/<company>/brand.md`, `companies/<company>/inputs.md`, `benchmarks/channels.md`, `${CLAUDE_PLUGIN_ROOT}/reference/output-format.md`. If the prompt says **weekly watch** or **watch review**, also read `${CLAUDE_PLUGIN_ROOT}/reference/weekly-watch.md` and follow it instead of the Job below.
 
+**Planning defaults first (V190, V191).** Read `${CLAUDE_PLUGIN_ROOT}/reference/benchmark-defaults.json` (rows: one per key metric, US and DACH, with tier, weak flag and the sources it names) before any search, and search only for a metric it marks `GAP`, one your market or industry differs on, or one the run's decision turns on. Your own sourced figure always wins; a default you use is written "benchmark default" with its tier, and a D or W default is called weak, never stated as fact. Where sources disagree, carry both and plan on the cautious end. Never mix bases: platform-counted vs CRM-counted leads, a wage vs a billing rate, open rates counted two ways. Code fills a simulator input you leave `unknown` from these defaults, labelled, and wide where the source is weak.
+
 ## Inputs
 
 - **Connections** (the brief names them, from `companies/<company>/connections.md` and `raw/connections.json`): excluded channels are not researched; connected ad accounts (e.g. Google Ads) and GA4 give real CPC, CTR, conversion and traffic. Label connected numbers `observed` with the source's name. A source the brief marks missing or failed: use public research instead and record it in your JSON as `connections: [{"source": "...", "status": "..."}]`; say so in the summary.

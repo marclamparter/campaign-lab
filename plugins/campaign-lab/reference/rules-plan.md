@@ -38,3 +38,9 @@ From the Cohere full run (2026-12-05, 1.2.0-dev.6): 93.7 minutes of machine time
 From the LangChain run (2026-12-17). Tests: `tests/test_results_file.py`, `tests/test_langchain_fixes.py`.
 
 - **V183. An unverified swap never moves the plan.** A top-3 input re-sourced from a page not opened (a snippet) keeps the plan on its earlier, sourced range; the unverified result goes in `08-media-plan.json` → `data.upside`, and checkpoint 3 prints it beside the plan ("Upside, unverified (not planned on)"). Narrow unknown ranges in the challenger's balance inputs are widened by code too (V177). Never a stop. *Source:* the LangChain run, 69% to 91% on a search snippet; the owner, 2026-12-17.
+
+## Planning defaults (1.2.10)
+
+Tests: `tests/test_benchmarks.py`.
+
+- **V191. Weak, disagreeing and mixed figures.** A tier-D or W default is labelled weak in the run, never stated as fact, and keeps a wide range: a single value or a range under 3x is widened on its cautious side (a cost higher, a rate lower), never narrower than its source. Where sources disagree (MQL-to-SQL: ICONIQ 30% vs Visionary 5–28%) both are carried and the range reaches the cautious end. Never mix bases: platform vs CRM leads, a wage vs a billing rate, open rates counted two ways; one option mixing lead bases is a soft flag. *Source:* the owner, 2026-12-17.

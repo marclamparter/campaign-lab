@@ -16,7 +16,7 @@ sys.path.insert(0, V7)
 import collide  # noqa: E402
 
 PAGE = open(os.path.join(V7, "index.html"), encoding="utf-8").read()
-TAG = "Simulate your campaign before you spend, to choose the best strategy and budget."
+TAG = "Simulate your campaign before you spend."
 
 
 def rule(selector):
@@ -55,7 +55,7 @@ return {label:fs(q('.v4-f > span')),value:fs(q('.v4-f input')),run:fs(q('#run-pi
  sw:document.documentElement.scrollWidth,iw:innerWidth,
  tags:[].map.call(document.querySelectorAll('.w-region .v8-tags span'),function(e){return e.textContent}),regionText:q('.w-region input').value,
  days:q('.v8-time em').textContent,line:!!q('.v8-time .v8-line'),gEm:fs(q('.v8-time em')),
- fill:q('.v8-cap b').getBoundingClientRect().width,tick:q('.v8-cap s').offsetLeft,cap:q('.v8-cap em').textContent}})()"""
+ fill:q('.v8-cap b').getBoundingClientRect().width,tick:q('.v8-cap s').offsetLeft,cap:q('.v8-cap .v8-tags span').textContent}})()"""
 
 
 @unittest.skipUnless(os.path.exists(collide.CHROME), "needs Chrome")
@@ -103,16 +103,18 @@ FIELDS = r"""[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter
  var el=b.querySelector('input, select, .v4-val'), p=b.querySelector('.v9-full'), r=b.getBoundingClientRect();
  var full=!el?'':el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.tagName==='INPUT'?el.value:el.textContent;
  return {i:i, field:b.querySelector('span').textContent.trim(), full:full, x:r.left+r.width/2, y:r.top+Math.min(r.height/2,12),
-  cut:!!el&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1), more:/\+\s*\d+\s*more/i.test(full+(p?p.textContent:'')),
-  pop:p?p.textContent:null}})"""
+  cut:!!el&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1), more:!!b.querySelector('.v10-more'),
+  tags:[...b.querySelectorAll('.v4-val > span:not(.v9-full)')].map(e=>e.textContent), pop:p?p.textContent:null,
+  tagfield:!!b.querySelector('.v4-val.v8-tags'), btn:(b.querySelector('.v10-more')||{}).textContent||'',
+  mx:(b.querySelector('.v10-more')||b).getBoundingClientRect().left+4, my:(b.querySelector('.v10-more')||b).getBoundingClientRect().top+4}})"""
 SHOWN = "(function(){var b=[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent!==null)[%d],p=b.querySelector('.v9-full');return !!p&&getComputedStyle(p).display!=='none'})()"
 
 
 @unittest.skipUnless(os.path.exists(collide.CHROME), "needs Chrome")
 class FullValues(unittest.TestCase):
     def test_V75_V76_V77_every_input_shows_its_whole_value(self):
-        """Desktop and phone, every example run: no "+N more" anywhere (Key metric lists every metric, wrapping), and a
-        field whose value is cut off opens its full text on hover and on tap."""
+        """Desktop and phone, every example run: Key metric lists every metric, wrapping (never "+N more"); a field whose
+        value is cut off, or that holds a "+N more" tag (V195), opens its full text on hover and on tap."""
         import browser
         _lab.build()
         url = "file://%s/dashboard/preview.html" % PROJECT
@@ -136,24 +138,33 @@ class FullValues(unittest.TestCase):
                         self.assertTrue(tags, tags)
                         self.assertEqual(len({x.lower() for x in tags}), len(tags), tags)
                         self.assertFalse([x for x in tags if " and " in x], tags)  # a combined label is split
-                    if w == 1440:
+                    if w == 1440:  # V195: tags never make Inputs taller than in 1.2.9 (152 px at 1440): the page never moves down
+                        self.assertLessEqual(t.ev("Math.round(document.querySelector('.v4-inputs').getBoundingClientRect().height)"), 152, run)  # 1.2.9's height
                         rows = t.ev("new Set([...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent).map(b=>Math.round(b.getBoundingClientRect().top))).size")
                         self.assertEqual(rows, 2, run)  # V76: Inputs fit in two rows
                         slot = t.ev("(function(){var q=function(s){return document.querySelector('.cl-front .v4-inputs '+s).getBoundingClientRect()},a=q('.w-aud'),b=q('.w-budget');return [Math.round(a.top-b.top),Math.round(a.left-b.right)]})()")
                         self.assertTrue(slot[0] == 0 and 0 <= slot[1] < 60, (run, "Audience is not the slot right of Budget", slot))  # V76
                     for f in fields:
                         with self.subTest(width=w, run=run, field=f["field"]):
-                            self.assertFalse(f["more"], f)
+                            if f["tagfield"] and (f["tags"] or f["btn"]):  # V195: at least one visible tag, never only "+N more"
+                                self.assertTrue(f["tags"] or not re.match(r"^\+\d+ more$", f["btn"]), f)
                             if f["field"] == "Key metric":
+                                self.assertFalse(f["more"], f)  # V76: every key metric shows, wrapping
                                 self.assertFalse(f["cut"], f)  # all of it in the field
                                 self.assertNotIn("+", f["full"])
                             if f["field"].startswith("Budget"):  # V77: the whole budget, wrapping, never cut
                                 self.assertFalse(f["cut"], f)
                                 self.assertFalse(f["full"].endswith(("…", "...")), f)
                                 self.assertEqual(t.ev("getComputedStyle(document.querySelector('.cl-front .w-budget .v4-val')).fontSize"), "13px")  # not shrunk
-                            if not f["cut"]:
+                            if not (f["cut"] or f["more"]):
                                 continue
-                            self.assertEqual(f["pop"], f["full"], f)  # the drop-down holds the whole value
+                            if f["more"]:  # V195: a "+N more" tag opens the whole value; the tags never cut a piece
+                                self.assertTrue(f["pop"], f)
+                                for tag in f["tags"]:
+                                    self.assertIn(tag.split(":")[0], f["pop"], f)
+                                    self.assertFalse(tag.endswith(("…", "...")), f)
+                            else:
+                                self.assertEqual(f["pop"], f["full"], f)  # the drop-down holds the whole value
                             self.assertFalse(t.ev(SHOWN % f["i"]))
                             mouse = lambda kind, **k: b.send("Input.dispatchMouseEvent", dict(type=kind, x=f["x"], y=f["y"], **k), t.s)
                             mouse("mouseMoved")  # hover
@@ -161,8 +172,9 @@ class FullValues(unittest.TestCase):
                             b.send("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 1, "y": 1}, t.s)
                             t.ev("document.querySelectorAll('.v9-open').forEach(e=>e.classList.remove('v9-open'))")
                             t.wait("!(%s)" % (SHOWN % f["i"]), 5)
+                            tap = (lambda kind, **k: b.send("Input.dispatchMouseEvent", dict(type=kind, x=f["mx"], y=f["my"], **k), t.s)) if f["more"] else mouse
                             for kind in ("mousePressed", "mouseReleased"):  # tap: a real press, so a label also clicks its input
-                                mouse(kind, button="left", clickCount=1)
+                                tap(kind, button="left", clickCount=1)
                             b.send("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 1, "y": 1}, t.s)  # no hover left: the tap alone holds it open
                             t.wait(SHOWN % f["i"], 5)
                             box = t.ev("(function(){var p=[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent!==null)[%d].querySelector('.v9-full').getBoundingClientRect();return [p.left,p.right,innerWidth]})()" % f["i"])

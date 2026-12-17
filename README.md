@@ -1,8 +1,10 @@
 # Campaign Lab
 
-**Simulate your campaign before you spend, to choose the best strategy and budget.**
+**Simulate your campaign before you spend.**
 
 **Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the six examples (Claude Design, KUKA, Perplexity Search API, Harvey Command Center, Supabase Database and LangChain LangSmith Platform), Architecture with the agent pop-ups, and a preview of the questions a run asks.
+
+**Benchmarks, no login:** the [planning defaults](https://marclamparter.github.io/campaign-lab/benchmarks/) runs start from (US and DACH, tier and weak flags) and the [verified review table](https://marclamparter.github.io/campaign-lab/benchmarks/review.html) behind them, each source linked, each with a Download CSV button.
 
 **A lean campaign simulator for Claude Code, as a plugin, for planning before budget is committed.** A team of AI agents researches how the market and competitors advertise and where the audience can be reached, then proposes a few options side by side, each with its channel mix, funnel, budget and forecast range, drafts mock-up copy (angle, keywords, one call to action) and simulates each option thousands of times. You choose at the checkpoints; the run ends with one recommendation for the chosen path. **Nothing is published and no money is spent.** The forecast is cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range: directional, not a guarantee, so refine and re-run. Quick runs take under 30 minutes, full runs under 60.
 

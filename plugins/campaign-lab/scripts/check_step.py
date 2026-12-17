@@ -985,7 +985,7 @@ def unknown_problems(cfg, name, path=None):
 
     def check(where, spec, part):
         src = str(spec.get("source") or "")
-        if SOURCE_ID.search(src):
+        if SOURCE_ID.search(src) or src.startswith("benchmark default"):  # V190: a labelled planning default is sourced
             return
         where = where.lstrip(".")
         if not src.lower().startswith("unknown"):
@@ -1013,6 +1013,17 @@ def unknown_problems(cfg, name, path=None):
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(cfg, fh, indent=1, ensure_ascii=False)
     return p
+
+
+def mixed_bases(cfg, name):
+    """V191: one option never mixes lead bases (platform-counted vs CRM-counted); a soft flag names it, never a stop."""
+    out = []
+    for o in (cfg or {}).get("options") or []:
+        text = json.dumps(o).lower()
+        if "platform-counted" in text and "crm-counted" in text:
+            out.append("flag: %s option %s mixes platform-counted and CRM-counted leads: plan each part on one basis "
+                       "(rules-plan.md, V191)." % (name, o.get("id")))
+    return out
 
 
 def moved(run, goal=None):
@@ -1122,6 +1133,7 @@ def wide_problems(run, step, doc, st):
     if step == "08-media-plan" and st.get("mode") != "organic":
         p += unknown_problems(_load(run, "raw", "08-sim-input.json"), "raw/08-sim-input.json",
                               os.path.join(run, "raw", "08-sim-input.json"))
+        p += mixed_bases(_load(run, "raw", "08-sim-input.json"), "raw/08-sim-input.json")
         mv = moved(run, (st.get("setup") or {}).get("goal"))
         if mv and not str(d.get("changed_why") or "").strip():
             p.append("FIX: 08-media-plan.json: %s moved from checkpoint 2: add data.changed_why, one line on why "

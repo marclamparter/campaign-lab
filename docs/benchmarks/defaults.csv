@@ -1,0 +1,43 @@
+Group,Metric,US default,US range,US tier and source,US sources named,US weak,DACH default,DACH range,DACH tier and source,DACH sources named,DACH weak
+Paid channels,"Google Search CPC, B2B",$5.34 (non-brand),$5.34–9.76 (Dreamdata non-brand – Metadata brand + non-brand),"B W, Dreamdata; region not stated",2,yes,GAP,—,"Only Bravery €2.48 / €2.50–9.00 (D W, self-contradicting)",0,yes
+Paid channels,"Google Search CTR, B2B",4.04% (non-brand),4.04–6.33% (Dreamdata – Metadata),"B W, Dreamdata",2,yes,GAP,—,—,0,no
+Paid channels,"Google Search CPC, industrial",$5.87,$5.16–5.87 (WebFX – LocaliQ),"D W, LocaliQ (counted for CPC only)",2,yes,GAP,—,—,0,no
+Paid channels,"Google click-to-lead, CRM-counted",1.90%,—,"B W, Metadata",1,yes,GAP,—,—,0,no
+Paid channels,"Google CPL, CRM-counted",$524,—,"B W, Metadata",1,yes,GAP,—,—,0,no
+Paid channels,LinkedIn CPM,$84.21,$70.55–84.21 (ZenABM US & NA – Kiin US),"D, Kiin",3,yes,$38.94,"$38.94–57.54 (Kiin – ZenABM, n=19)","D, Kiin (n=141)",2,yes
+Paid channels,LinkedIn cost per landing-page click,$40.07,—,"D, Kiin",1,yes,$32.94,—,"D W, Kiin via Searchlab",2,yes
+Paid channels,"LinkedIn CTR, landing-page clicks",0.22%,—,"D, Kiin",1,yes,0.09%,"— (all-clicks CTR 0.56%, ZenABM)","D, Kiin",2,yes
+Paid channels,LinkedIn Lead Gen Form completion,7.8% (global panel),"content 10.8%, demo 2.2%","D, Kiin",1,yes,8.8%,—,"D W, Kiin via Searchlab",2,yes
+Paid channels,"LinkedIn CPL, Lead Gen Form content offer (platform-counted)",$210,good $67 – median $164 (global),"D, Kiin",1,yes,$130,—,"D, Kiin",1,yes
+Paid channels,"LinkedIn CPL, Lead Gen Form demo request (platform-counted)",$376,good $161 – median $350 (global),"D, Kiin",1,yes,GAP,—,—,0,no
+Paid channels,LinkedIn frequency / fatigue (global),9.48 per account per 90 days; landing-page CTR −10% after one audience pass,—,"D, Kiin",1,yes,same (global),—,"D, Kiin",1,yes
+Paid channels,"Meta CPC / CTR / CPM, B2B",$1.95 / 0.79% / $15.50,CPC $1.95–2.06 (Metadata – Refine),"D, Metadata (n=71), region not stated",2,yes,GAP,—,"Only Superads DE CPM ~12.79, CPC ~0.87 (D W, currency not stated, all advertisers)",0,yes
+Paid channels,"Meta CPL, B2B (basis unclear)",$145,$120 retargeting – $166 prospecting,"D, Metadata",1,yes,GAP,—,—,0,no
+Paid channels,"YouTube CPV, B2B SaaS",$0.12,$0.12–0.15 (prospecting – retargeting),"D W, Directive citing ROA",2,yes,GAP,—,Only Bravery DE €0.015–0.08 (D W),0,yes
+Paid channels,"X CPM, B2B software",$12.50–15 (range only),—,"D W, Affect Group",2,yes,GAP,—,—,0,no
+Paid channels,"Reddit CPC, lead gen",$2.05–4.50 (range only),CTR 0.4–0.95%,"D W, Affect Group",2,yes,GAP,—,—,0,no
+Paid channels,Developer ad network CPM,"$5.25 (all developers, US and anglosphere)",$5.25–8.00 (all developers – custom niche),"C, EthicalAds Q4 2026",1,no,"$4.12 (all developers, Western Europe and English blend)",$4.12–6.50,"C, EthicalAds Q4 2026",1,no
+Funnel and unit economics,Visitor-to-lead (website),1.8% visitor-to-MQL,0.6–4.7% (bottom – top quartile),"D W, Visionary Marketing",2,yes,1.9% website-to-lead (industrial),top quartile 7.3%,"D, Brixon (n=478)",1,yes
+Funnel and unit economics,Lead-to-MQL,28%,25–28% (2025 – 2026 survey); FPS 19–41% by channel,"A W, ICONIQ (n=147, region not stated, exec-reported)",1,yes,24.3% (industrial),top performers 42.7%,"D, Brixon",1,yes
+Funnel and unit economics,MQL-to-SQL,30%,27–30% (2025 – 2026 survey); Visionary quartiles 5.2–28.4%,"A W, ICONIQ (n=147)",2,yes,27.8% (industrial),top performers 48.5%,"D, Brixon",1,yes
+Funnel and unit economics,SQL-to-close (win rate),28% SQL-to-closed-won,"19% (Ebsta, all opportunities) – 28%; marketing-sourced opportunities 27%","A W, ICONIQ (n=147)",2,yes,19.3% proposal-to-close (industrial),top performers 38.7%,"D, Brixon",1,yes
+Funnel and unit economics,Sales cycle,19 weeks (H2 2025),6 weeks (ACV <$10k) – 24 weeks (ACV $100k+); Ebsta 91 days,"A W, ICONIQ (n=157)",2,yes,"GAP for the sales cycle. Germany buying cycle 11 months (buyer survey, ≥$25k purchases)",—,"A, 6sense (a different metric)",0,no
+Funnel and unit economics,"New CAC ratio, B2B SaaS",$1.63 per $1 new ARR (2025),$1.63–2.00 (2025 – 2024); 4th quartile $2.82,"A W, Aleph × Benchmarkit; Benchmarkit",2,yes,GAP,—,—,0,no
+Funnel and unit economics,"CAC payback, B2B SaaS",16 months (CY2025),"10 (25th pct) – 24+ (bottom quartile); Benchmarkit CY2024 median 18 (12–24), by ACV 8 (<$5k) – 24 ($50–250k)","A W, Aleph × Benchmarkit (n=198, newer and larger than Benchmarkit's n=148)",3,yes,GAP. Nearest: Nordics 14.0 months,—,"A, Monterro (n=236, not DACH)",0,no
+Funnel and unit economics,"LTV:CAC, B2B SaaS",4.1x,1.1x–7.8x (bottom – top quartile),"A W, Aleph × Benchmarkit",1,yes,GAP,—,—,0,no
+Funnel and unit economics,"Free-to-paid, self-serve",8%,trial without card 4–6% (good) – 10–15% (great),"A W, ChartMogul (n=200); developer products 5% (OpenView 2023)",2,yes,GAP,—,—,0,no
+Funnel and unit economics,"Blended cost per lead, CRM-stage (all channels)",$600 (mid-market/enterprise),$500 (SMB) – $800 (strategic),"A W, ICONIQ (n=143)",1,yes,GAP,—,—,0,no
+Funnel and unit economics,Cost per opportunity,"$8,000 (mid-market/enterprise)","$6,300 (SMB) – $11,200 (strategic)","A W, ICONIQ (n=143)",1,yes,GAP,—,—,0,no
+Funnel and unit economics,Demo-to-close / trial or POC-to-paid (sales-assisted),38% / 50%,—,"A W, ICONIQ (n=147)",1,yes,GAP,—,—,0,no
+Funnel and unit economics,"S&M expense, % of revenue (private SaaS)",37%,"VC-backed 45%, PE-backed 33%","A W, Benchmarkit 2025 (n=157)",3,yes,GAP,—,—,0,no
+Funnel and unit economics,"Marketing budget, % of revenue",7.7%,—,"A, Gartner (mostly $1B+ firms)",1,no,4.1% (digital industry),SMB 5.2% – large 2.4%,"A, Bitkom",1,no
+"Newsletters, media, PR, events, team",Email open / click rate,44.49% / 2.14% (US and Canada),software 39.31% / 1.15%,"C, MailerLite",1,no,24.1% / 3.3%,manufacturing 27.4% open,"C, Unic/Inxmail (1,022 senders). Never compare with US opens",2,no
+"Newsletters, media, PR, events, team","Newsletter ad, per send","$1,500–2,000 per week (dev newsletters)",—,"C, Changelog (newsletter + podcast bundle), Laravel News (48k subscribers)",3,no,"€1,000–2,200 (industrial)","WEKA position 1 €2,990","C, Vogel and VDI rate cards",3,no
+"Newsletters, media, PR, events, team",Newsletter ad CPM,GAP (TLDR and others publish no price),—,—,0,no,€85 (B2B tech),—,"C, heise",0,no
+"Newsletters, media, PR, events, team",Sponsored article,"$12,000+ per 90 days (InfoQ)",—,"C, InfoQ",1,no,"€6,550–12,600 (industrial, VDI)","€2,990 (WEKA) – €16,000 (heise)","C, rate cards",1,no
+"Newsletters, media, PR, events, team","Trade-media or syndication CPL, publisher-counted",$25–150,—,"D W, pay-per-lead newsletter placements",0,yes,€100 (heise whitepaper),"about €50 (Vogel) – €155 (WEKA ""MQL"")","C, rate cards",3,no
+"Newsletters, media, PR, events, team","Podcast CPM, host-read",$24–26,"business $30, tech $26","C W, Libsyn",1,yes,€180,€70–125 produced spots,"C, heise",0,no
+"Newsletters, media, PR, events, team",PR wire release,$149 per release,$49.95–149 per release by package (December offer),"C, EIN Presswire",3,no,"€2,320 for 3 releases + native ads",—,"C, news aktuell ots",0,no
+"Newsletters, media, PR, events, team",Trade-show booth per m²,GAP,—,—,0,no,€279–359 (automatica),—,"C, Messe München",1,no
+"Newsletters, media, PR, events, team",Webinar registrant-to-attendee,40% (region not stated),33% (2024) – 40% (2025),"C W, Goldcast",1,yes,GAP,—,—,0,no
+"Newsletters, media, PR, events, team",Team hourly rate,"$79.70 (in-house marketing manager wage, not a billing rate)",specialist $37.87,"A, BLS",1,no,€94 (freelance marketing),—,"A, freelancermap (n=5,412)",0,no

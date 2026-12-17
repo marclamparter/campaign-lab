@@ -126,7 +126,7 @@ class CampaignType(unittest.TestCase):
 
     def test_V151_1_objective_everywhere(self):
         self.assertEqual(self.screen()[0]["chip"], "Objective")
-        self.assertIn("<span>Objective</span><input name=\"type\"", read_p("dashboard", "v7-publish", "index.html"))
+        self.assertIn("<span>Objective</span><output class=\"v4-val v8-g v8-tags\" aria-label=\"Objective\" data-draw=\"v10-objective\"", read_p("dashboard", "v7-publish", "index.html"))  # V195: tags
         self.assertIn('["Objective", f.campaign_type]', read_p("dashboard", "v7-publish", "v7.js"))  # old runs: new label, own value
         for f in (("agents", "strategist.md"), ("skills", "run", "SKILL.md"), ("..", "..", "README.md")):
             self.assertNotRegex(read_p(*f), r"(?i)campaign type", f)

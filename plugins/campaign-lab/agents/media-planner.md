@@ -18,6 +18,8 @@ You run the media plan in step 8, beside the copywriter (V86). The user picks on
 
 Read: `${CLAUDE_PLUGIN_ROOT}/reference/playbook.md` (§1 and **§6 in full**), `learnings.md`, `companies/<company>/inputs.md` (target cost per MQL, test budget range, cost per MQL by channel, any confirmed deal values), `benchmarks/channels.md`, `${CLAUDE_PLUGIN_ROOT}/reference/output-format.md`.
 
+**Planning defaults first (V190, V191).** Read `${CLAUDE_PLUGIN_ROOT}/reference/benchmark-defaults.json` (rows: one per key metric, US and DACH, with tier, weak flag and the sources it names) before any search, and search only for a metric it marks `GAP`, one your market or industry differs on, or one the run's decision turns on. Your own sourced figure always wins; a default you use is written "benchmark default" with its tier, and a D or W default is called weak, never stated as fact. Where sources disagree, carry both and plan on the cautious end. Never mix bases: platform-counted vs CRM-counted leads, a wage vs a billing rate, open rates counted two ways. Code fills a simulator input you leave `unknown` from these defaults, labelled, and wide where the source is weak.
+
 ## Inputs
 
 - **Connections** (the brief names them, from `companies/<company>/connections.md` and `raw/connections.json`): excluded channels are never planned; connected ad accounts give real costs in place of benchmarks. Label connected numbers `observed` with the source's name. A source the brief marks missing or failed: use public research instead and say so in one summary line (the statuses are already in `raw/connections.json`).

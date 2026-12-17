@@ -78,6 +78,8 @@ def build():
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(page)
     print("docs/demo/index.html rebuilt for %s (every example)" % v)
+    import build_benchmarks  # V193: the published benchmark pages and CSVs, rebuilt with every release
+    print("docs/benchmarks/: %s rebuilt" % ", ".join(sorted(build_benchmarks.build())))
 
 
 if __name__ == "__main__":

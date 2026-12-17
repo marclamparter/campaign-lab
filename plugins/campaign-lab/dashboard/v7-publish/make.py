@@ -111,6 +111,11 @@ def main():
         print("Overlap test skipped: Chrome not found")
     if "--open" in sys.argv[1:]:  # V163: the wrap-up opens it
         print("\n".join(open_lines(os.path.join(OUT, "preview.html"))))
+        import owner_loop  # V192: off unless the project holds the owner's setting; one line, never a stop
+        newest = RUNS.get(lab_map.default_run([{"n": n} for n in RUNS if not str(n).startswith("example")])) if RUNS else None
+        line = owner_loop.run(PROJECT, os.path.join(PROJECT, newest)) if newest else None
+        if line:
+            print(line)
 
 
 def write_preview(page, combined):

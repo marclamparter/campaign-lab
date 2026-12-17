@@ -2370,6 +2370,11 @@ def main(argv=None):
         if a.runs < MIN_RUNS:
             raise InputError(f"--runs must be at least {MIN_RUNS}.")
         moved = None
+        import benchmarks  # V190: a run's unknown inputs get the labelled planning default first (runs from 1.2.10)
+        filled = benchmarks.fill_file(a.input)
+        if filled:
+            print("benchmark defaults filled %d unknown input%s (labelled \"benchmark default\"; run research always wins): %s"
+                  % (len(filled), "" if len(filled) == 1 else "s", ", ".join(sorted({k for _, k, _ in filled}))))
         if a.rebalance:
             spec = a.rebalance.strip()
             changes = json.loads(spec) if spec.startswith("{") else json.load(open(spec, encoding="utf-8"))
