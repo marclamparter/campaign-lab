@@ -106,6 +106,7 @@ FIELDS = r"""[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter
   cut:!!el&&(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1), more:!!b.querySelector('.v10-more'),
   tags:[...b.querySelectorAll('.v4-val > span:not(.v9-full)')].map(e=>e.textContent), pop:p?p.textContent:null,
   tagfield:!!b.querySelector('.v4-val.v8-tags'), btn:(b.querySelector('.v10-more')||{}).textContent||'',
+  items:p?[...p.children].map(e=>e.textContent):[],
   mx:(b.querySelector('.v10-more')||b).getBoundingClientRect().left+4, my:(b.querySelector('.v10-more')||b).getBoundingClientRect().top+4}})"""
 SHOWN = "(function(){var b=[...document.querySelectorAll('.cl-front .v4-inputs .v4-f')].filter(b=>b.offsetParent!==null)[%d],p=b.querySelector('.v9-full');return !!p&&getComputedStyle(p).display!=='none'})()"
 
@@ -158,11 +159,12 @@ class FullValues(unittest.TestCase):
                                 self.assertEqual(t.ev("getComputedStyle(document.querySelector('.cl-front .w-budget .v4-val')).fontSize"), "13px")  # not shrunk
                             if not (f["cut"] or f["more"]):
                                 continue
-                            if f["more"]:  # V195: a "+N more" tag opens the whole value; the tags never cut a piece
+                            if f["more"]:  # V195: the pill opens the 1.2.9 drop-down with only the hidden text, never a visible tag again
                                 self.assertTrue(f["pop"], f)
                                 for tag in f["tags"]:
-                                    self.assertIn(tag.split(":")[0], f["pop"], f)
                                     self.assertFalse(tag.endswith(("…", "...")), f)
+                                    self.assertNotIn(tag, f["items"], f)
+                                self.assertFalse([i for i in f["items"] if re.match(r"^[^:]{1,40}:\s", i) and f["btn"] and i.startswith(f["btn"])], f)
                             else:
                                 self.assertEqual(f["pop"], f["full"], f)  # the drop-down holds the whole value
                             self.assertFalse(t.ev(SHOWN % f["i"]))

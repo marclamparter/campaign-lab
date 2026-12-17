@@ -115,37 +115,37 @@
   });
   /* V195: Inputs values as tags. A value splits on "·"; a piece of up to 4 words is a tag; longer pieces go behind one
      "+N more" tag that opens the full text in the field's drop-down (hover, focus or click). A tag is never cut. */
-  function tagField(el, pieces, full, more) {
-    var box = el.closest("label"), short = [], long = [];
+  function tagField(el, pieces, hidden, more) {
+    // V195: the tags show what fits; a "+N more" (or named) pill opens the 1.2.9 drop-down with only what is hidden
+    var short = [], long = [];
     pieces.forEach(function (p) { p = String(p || "").trim(); if (p) (p.split(/\s+/).length <= 4 ? short : long).push(p); });
-    if (!short.length && long.length && !more) {  // never only "+N more": the first piece's opening phrase, the full text behind "+N more"
-      var lead = long[0].split(/\s*[,(\[]/)[0].trim().split(/\s+/).slice(0, 4).join(" ");
-      if (lead) short.push(lead);
+    var title = {};
+    if (!short.length && long.length && !more) {  // never only "+N more": the first piece's opening phrase, its full text on hover
+      var first = long.shift(), lead = first.split(/\s*[,(\[]/)[0].trim().split(/\s+/).slice(0, 4).join(" ");
+      if (lead) { short.push(lead); title[lead] = first; }
     }
-    var opens = more || (long.length ? "+" + long.length + " more" : "");
-    el.innerHTML = short.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") +
-      (opens ? '<button type="button" class="v10-more" aria-expanded="false">' + esc(opens) + "</button>" : "") +
-      (opens ? '<span class="v9-full" role="tooltip">' + esc(full) + "</span>" : "");
-    if (box) { box.classList.toggle("v9-cut", !!opens); box.classList.remove("v9-open"); }
-    var b = el.querySelector(".v10-more");
-    if (b) b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var on = box.classList.toggle("v9-open"); b.setAttribute("aria-expanded", on); };
+    var rest = hidden || long, opens = more || (long.length ? "+" + long.length + " more" : "");  // only the hidden pieces
+    el.innerHTML = short.map(function (p) { return "<span" + (title[p] ? ' title="' + esc(title[p]) + '"' : "") + ">" + esc(p) + "</span>"; }).join("") +
+      (opens && rest.length ? '<button type="button" class="v10-more" aria-expanded="false">' + esc(opens) + "</button>" : "");
+    el.setAttribute("data-more", JSON.stringify(opens && rest.length ? rest : []));  // markCut puts it in the field's drop-down
   }
   dash.draw("v7-custom", function (el) {  // one tag per item, named by its label ("Channel candidates"), opening the full text
     var f = front(), box = el.closest("label"), cu = f.custom || [], co = f.connected || [];
     var full = cu.concat(co.length ? ["Connected: " + co.join(", ")] : []).join(" · ");
     var names = cu.map(function (c) { var m = /^([^:]{1,40}):/.exec(String(c)); return m ? m[1] : String(c).split(/\s+/).slice(0, 3).join(" "); }).concat(co.length ? ["Connected"] : []);
     if (box) box.classList.toggle("v8-empty", !full);
-    tagField(el, [], full, names.join(" · "));
+    var bare = function (c) { return String(c).replace(/^[^:]{1,40}:\s*/, ""); };  // no "Channel candidates:" prefix: the pill says it
+    tagField(el, [], cu.map(bare).concat(co.length ? [co.join(", ")] : []), names.join(" · "));
   });
   dash.draw("v10-objective", function (el) {  // V195: the Setup type and its focus, each a tag
     var f = front(), focus = String(f.campaign_focus || "").replace(/^Focus:\s*/i, "");
     var type = f.campaign_type || (f.goal ? String(f.goal).charAt(0).toUpperCase() + String(f.goal).slice(1) : "");
-    tagField(el, [type, focus], [type, focus].filter(Boolean).join(" · "));
+    tagField(el, [type, focus]);
   });
   dash.draw("v10-mode", function (el) {
     var m = String(front().mode || "").toLowerCase();
     var w = { paid: "Paid", organic: "Organic", mixed: "Mixed: paid + organic", research: "Research decides" }[m] || (m ? m.charAt(0).toUpperCase() + m.slice(1) : "");
-    tagField(el, [w], w);
+    tagField(el, [w]);
   });
   dash.draw("v7-region", function (inp) {  // Setup region; hidden for runs without one
     var r = front().region || "", box = inp.closest("label");
@@ -179,12 +179,12 @@
     el.textContent = f.machine_minutes == null ? "" : " Machine time " + f.machine_minutes + " min (target " + f.target_minutes + ", " + (f.time_effort || "full") + " run).";
   });
   dash.draw("v7-region-src", function (el) { var s = front().region_source; el.textContent = s ? "(" + s + ")" : ""; });
-  dash.draw("v7-audience", function (el) { var a = front().audience_short || front().audience || ""; tagField(el, a.split(/\s*·\s*/), a); });  // V195
+  dash.draw("v7-audience", function (el) { var a = front().audience_short || front().audience || ""; tagField(el, a.split(/\s*·\s*/)); });  // V195
   dash.draw("v7-budget", function (el) {  // V195: tags "$25,000" and "$870/MQL"; a note behind "+1 more"
     var f = front();
     if (f.budget_total == null) { el.innerHTML = ""; return; }
     var p = [eur(f.budget_total)].concat(f.ceiling_value != null ? [eur(f.ceiling_value) + "/" + (f.max_cost_per || "MQL")] : []);
-    tagField(el, p.concat(f.budget_note ? [f.budget_note] : []), p.concat(f.budget_note ? [f.budget_note] : []).join(" · "));
+    tagField(el, p.concat(f.budget_note ? [f.budget_note] : []));
   });
   dash.draw("v7-budget-src", function (el) {
     var f = front(), a = f.budget_source, b = f.max_cost_source;
@@ -635,6 +635,20 @@
   function markCut() {
     document.querySelectorAll(".v4-f").forEach(function (box) {
       var rb = box.getBoundingClientRect(); box.classList.toggle("v9-right", rb.left + rb.width / 2 > innerWidth / 2);  // V195: tag fields too
+      var tf = box.querySelector(".v4-val[data-more]");
+      if (tf) {  // V195: a tag field's "+N more": the same drop-down, only the hidden pieces, one per line
+        var hid = []; try { hid = JSON.parse(tf.getAttribute("data-more") || "[]"); } catch (e) { hid = []; }
+        var dd = box.querySelector(":scope > .v9-full");
+        box.classList.toggle("v9-cut", hid.length > 0);
+        if (!hid.length) { if (dd) dd.remove(); box.classList.remove("v9-open"); return; }
+        if (!dd) { dd = document.createElement("div"); dd.className = "v9-full"; dd.setAttribute("role", "tooltip"); box.appendChild(dd); }
+        dd.replaceChildren.apply(dd, hid.map(function (x) { var d = document.createElement("div"); d.textContent = x; return d; }));
+        var rowBottom = [].reduce.call(document.querySelectorAll(".v4-inputs .v4-f"), function (m, x) {  // V195: open below the whole row
+          var r = x.getBoundingClientRect(); return x.offsetParent && Math.abs(r.top - rb.top) < 4 ? Math.max(m, r.bottom) : m;
+        }, rb.bottom);
+        dd.style.top = Math.round(rowBottom - rb.top + 6) + "px";
+        return;
+      }
       var el = box.querySelector("input, select"); if (!el) return;
       var text = el.tagName === "SELECT" ? ((el.selectedOptions || [])[0] || {}).textContent || "" : el.value;
       var cut = el.scrollWidth > el.clientWidth + 1, pop = box.querySelector(".v9-full");
@@ -650,7 +664,13 @@
     var box = e.target.closest && e.target.closest(".v4-f.v9-cut");
     document.querySelectorAll(".v4-f.v9-open").forEach(function (b) { if (b !== box) b.classList.remove("v9-open"); });
     // a tap on the label (Region's tags) would also click its input: one toggle, not two (V75)
-    if (box && box.querySelector("input")) { e.preventDefault(); box.classList.toggle("v9-open"); }
+    if (box && (box.querySelector("input") || (e.target.closest && e.target.closest(".v10-more")))) {  // V195: the pill opens it too
+      e.preventDefault(); box.classList.toggle("v9-open");
+      var m = box.querySelector(".v10-more"); if (m) m.setAttribute("aria-expanded", box.classList.contains("v9-open"));
+    }
+  });
+  document.addEventListener("keydown", function (e) {  // V195: Escape closes an open drop-down
+    if (e.key === "Escape") document.querySelectorAll(".v4-f.v9-open").forEach(function (b) { b.classList.remove("v9-open"); });
   });
   dash.onData(function () { requestAnimationFrame(function () { requestAnimationFrame(markCut); }); });
   addEventListener("resize", function () { requestAnimationFrame(markCut); });

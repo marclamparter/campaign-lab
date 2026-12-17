@@ -753,8 +753,10 @@
   /* V195: Inputs as tags; a longer piece sits behind one "+N more" tag that opens the full text (hover or click), never cut with "…" */
   .v8-tags .v10-more { all: unset; display: inline-block; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; font: 500 12px/1.15 var(--cl-sans); color: var(--cl-green); background: var(--cl-band); border-radius: 10px; padding: 2px 8px; cursor: pointer; }
   .v8-tags .v10-more:focus-visible { outline: 2px solid var(--cl-green); outline-offset: 1px; }
-  .v8-tags > span:not(.v9-full) { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }  /* a tag wider than its cell wraps inside its pill, never cut */
+  .v8-tags > span { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }  /* a tag wider than its cell wraps inside its pill, never cut */
   .v4-f .v9-full { box-sizing: border-box; white-space: normal; }  /* its width includes its padding: never past the page */
+  .v9-full > div + div { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--cl-grid); }  /* V195: one hidden piece per line */
+  .v4-f:has(> .v4-val[data-more]) > .v9-full { width: max-content; max-width: min(380px, calc(100vw - 32px)); font-size: 12px; line-height: 1.4; color: var(--cl-muted); }  /* long hidden text: wider, never past the page; small and muted like the 1.2.9 tooltip */
   .v8-cap .v8-tags { margin: 0; display: inline-flex; }
   .cl-page .cl-front .v4-inputs .v8-tags { row-gap: 2px; }  /* V195: tags never make Inputs taller than text did */
   .cl-page .cl-front .v4-inputs .w-budget .v8-cap { margin-top: 2px; }
@@ -771,7 +773,7 @@
     .cl-front > .cl-rail { order: 4; align-self: stretch; }  /* full width: its one-line rows never widen the page */
     .cl-page .cl-front .v4-titles > .v7-tag { order: 1; margin: 10px 16px 0 !important; font-size: 19px; }
     .cl-page .cl-front .v4-titles > :is(.v7-label, .v4-inputs) { order: 3; }  /* V68: on phones, Inputs come first */
-    .cl-page .cl-front .v4-titles > .v4-inputs { margin-bottom: 22px !important; }
+    .cl-page .cl-front .v4-titles > .v4-inputs { margin-bottom: 36px !important; }  /* V195: a little more room above the steps box */
     .cl-page .cl-front .v4-titles > .v7-label { margin-top: 22px; }
     .cl-page .cl-front .cl-main.v4 > :not(dialog), .cl-page .cl-front .v4-titles > :not(.v4-h1) { margin-left: 16px !important; margin-right: 16px !important; }  /* V11: one margin for every section */
     .cl-main.v4 > :last-child { margin-bottom: 24px; }
