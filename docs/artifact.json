@@ -1,19 +1,19 @@
 {
  "title": "Campaign Lab v7",
- "release": "campaign-lab--v1.2.8",
- "published": "2026-12-14",
- "digest": "fcf01af49a0fb12e8726c17920384a543b101761ea9d2e79497e7dad0ab64182",
+ "release": "campaign-lab--v1.2.9",
+ "published": "2026-12-17",
+ "digest": "9bb2f6c160783d0eeb363c76149cc974ca5aaf70bd23a9e6d626eca2a64b261e",
  "live": {
-  "read": "2026-12-14",
-  "digest": "fcf01af49a0fb12e8726c17920384a543b101761ea9d2e79497e7dad0ab64182",
+  "read": "2026-12-17",
+  "digest": "9bb2f6c160783d0eeb363c76149cc974ca5aaf70bd23a9e6d626eca2a64b261e",
   "data": "every upload downloaded from the artifact by tools/publish_artifact.py",
   "pages": {
-   "checked": "Owner's hand check of the live artifact after the 1.2.7 republish, 2026-12-14: switching runs (KUKA, Perplexity) shows each run's own data; the page loads fine. Owner confirmed 2026-12-14 that 1.2.8 changes no page file (same versions as checked for 1.2.7), so that check covers them.",
+   "checked": "Owner's hand check of the live artifact after the 1.2.9 republish, 2026-12-17: the LangChain example loads its own data, share of voice 23%, option label \"TLDR AI $12,500 + Reddit $7,500\", the confidence line and the one-line Notes are right; KUKA and Perplexity load their own data.",
    "by": "the owner, on the live page",
    "versions": {
     "index.html": {
-     "version": 20,
-     "updated": "2026-12-09T19:26:31.848872Z"
+     "version": 21,
+     "updated": "2026-12-17T19:00:47.382864Z"
     },
     "app.js": {
      "version": 15,
@@ -24,8 +24,8 @@
      "updated": "2026-12-14T18:36:16.711582Z"
     },
     "v7.js": {
-     "version": 32,
-     "updated": "2026-12-14T16:35:22.324484Z"
+     "version": 39,
+     "updated": "2026-12-17T19:01:18.138663Z"
     },
     "markdown.js": {
      "version": 6,
