@@ -1,0 +1,27 @@
+{"schema":"campaign-lab/evidence@1","step":"06a-challenge","run":"runs/example-langchain-langsmith-platform","written":"2026-12-17T17:20:00+01:00",
+"findings":[
+{"id":"06a-F1","text":"Hook '12% trust them to catch regressions' overstates 04-F1 ('only 12% are very confident they detect quality regressions'); vendor survey not named in the hook.","label":"observed","upstream":["04-F1"],"section":"Reasoning check"},
+{"id":"06a-F2","text":"channel_why 'rivals hold no slots there' is contradicted by 02-F7 (Arize, Braintrust slots at AIEWF 2026) and a 2024 Latent Space Braintrust episode (02-content S7); 03-F4 covers sponsorship only.","label":"observed","upstream":["02-F7","03-F4"],"section":"Reasoning check"},
+{"id":"06a-F3","text":"Reddit ($9,000, 36%) is fit 3, confidence low, not read (04-market gaps); TechCrunch paid is fit 4, priced $5,000-7,500 per campaign (04-market S12, dated).","label":"observed","upstream":["04-F102","02-F6"],"section":"Channels"},
+{"id":"06a-F4","text":"Survey figures behind the gated report are already public (04-market S1) and covered by KDnuggets, dev.to, Towards AI (04-market backlinks).","label":"observed","upstream":["04-F1","02-F6"],"section":"Offer"},
+{"id":"06a-F5","text":"Gated 83% vs open 71% comes only from unsourced funnel ranges (gated click_to_lead x lead_to_mql 0.05-0.2 each vs 0.015-0.06 x 0.15-0.45); plan headline 71%/42 MQLs describes the open page.","label":"inferred","upstream":["06-F1","04-F1"],"section":"Gated vs open"},
+{"id":"06a-F6","text":"TLDR AI $13,000 against $3,000-18,000 per placement (04-F102) can buy zero sends at the high end, the same risk the plan cites to reject TLDR-only.","label":"inferred","upstream":["04-F102"],"section":"Budget"}],
+"decisions":["06a-D1"],
+"checks":[
+{"plan_line":"message_why","based_on":["04-F1","04-F4"],"result":"supported","note":"04-F1 87%/12% very confident; 04-market buyer_language S5 'without semantic evals, you can't really explain or improve behavior.'"},
+{"plan_line":"message","based_on":["P2","P3","P9"],"result":"supported","note":"P2 framework agnostic, P3 '7K+ active LangSmith customers', P9 'Run evals before and after shipping' (05-brand)."},
+{"plan_line":"hook","based_on":["04-F1"],"result":"contradicted","note":"04-F1: 'only 12% are very confident they detect quality regressions'. Hook: '12% trust them to catch regressions'."},
+{"plan_line":"hook_why","based_on":["04-F1","P9"],"result":"contradicted","note":"Says the hook states figures as survey results; the hook text names no survey. P9 is unrelated to the survey figures."},
+{"plan_line":"channel_why","based_on":["04-F102","04-F103","03-F4","03-F1"],"result":"partly contradicted","note":"Fit 5 for TLDR AI, HN, GitHub, Latent Space is correct (04-market). 'Rivals hold no slots there': 03-F4 is sponsorship of Latent Space and AIEWF only; 02-F7 says Arize and Braintrust held AIEWF 2026 slots; 02-content S7 is a Braintrust Latent Space episode (2024-10-11)."}],
+"quotes":[
+{"file":"04-market.json","where":"channels Reddit","text":"fit 3, confidence low, 'Skeptical technical buyers', cross-industry CPC $3.11, learning min_budget 2800 days 24 (S13 estimate)"},
+{"file":"04-market.json","where":"gaps","text":"From public social data. Connect LinkedIn Community Management API for more depth."},
+{"file":"04-market.json","where":"channels TechCrunch","text":"TechCrunch (earned; paid), fit 4, 'Launch news venue, 73% US', EUR 4,668-7,002 per campaign, third-party kit, may be dated (S12)"},
+{"file":"04-market.json","where":"seo.backlinks","text":"KDnuggets 'covers the survey'; dev.to, Towards AI 'articles on the survey' (S1)"},
+{"file":"04-market.json","where":"sources S1","text":"State of Agent Engineering (vendor), https://langchain.com/state-of-agent-engineering, published 2026-12"},
+{"file":"02-content.json","where":"02-F7","text":"Arize and Braintrust held slots at AI Engineer World's Fair 2026; Datadog not found there."},
+{"file":"04-market.json","where":"04-F102","text":"TLDR AI: about 1.1M subscribers, 47% open, price unpublished; third-party claims EUR 2,801-16,806 per placement."},
+{"file":"04-market.json","where":"buyer_language S5","text":"collect traces, and then YOU need to look at them and analyze them"},
+{"file":"raw/06-strategy-balance-input.json","where":"balance.option","text":"open-page; report-gated click_to_lead 0.05-0.2 and lead_to_mql 0.05-0.2, all 'unknown'"}],
+"option_math":{"bolder-1":"TLDR 10,000 + TechCrunch 7,500 + DevOps'ish 4,500 (6 x $750) + Reddit 3,000 = 25,000; Reddit above 04-market learning min EUR 2,800 (~$3,000).","bolder-2":"Plan split unchanged (13,000/9,000/3,000); self-serve funnel ranges copied from the plan's self-serve option."},
+"fx":"EUR/USD 1.0711 (ECB 2026-12-17, 04-market fx)"}

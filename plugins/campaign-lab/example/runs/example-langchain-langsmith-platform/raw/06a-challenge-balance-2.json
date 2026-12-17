@@ -1,0 +1,46 @@
+{
+  "goal": "growth", "mode": "mixed", "currency": "USD",
+  "ceiling": {"cost_per_mql": 973},
+  "hourly_rate": {"low": 50, "high": 150, "source": "unknown: inputs §8 hourly rate MISSING"},
+  "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+  "options": [
+    {"id": "bolder-2", "kind": "mixed", "label": "Open eval regression kit on GitHub + Show HN, straight to free Developer sign-up",
+     "paid": {"label": "TLDR AI + Reddit + DevOps'ish", "budget": 25000, "days": 42, "mix": [
+       {"id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 13000, "days": 42, "probe": true, "assumptions": {
+         "price_per_placement": {"low": 3000, "high": 18000, "source": "04-F102 third-party claim EUR 2,801-16,806 x 1.0711"},
+         "impressions_per_placement": {"low": 170000, "high": 520000, "source": "unknown: opens per placement; 04-F102 vendor ceiling"},
+         "ctr": {"low": 0.001, "high": 0.004, "source": "unknown: TLDR AI click rate"},
+         "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+         "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}}},
+       {"id": "reddit", "channel": "reddit", "buying": "cpc", "budget": 9000, "days": 42, "probe": true, "assumptions": {
+         "cpc": {"low": 2, "high": 8, "source": "unknown: Reddit tech CPC; 04-market row cross-industry $3.11 (S10)"},
+         "ctr": {"low": 0.002, "high": 0.008, "source": "unknown: Reddit CTR for dev audiences"},
+         "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+         "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}}},
+       {"id": "devopsish", "channel": "devopsish", "buying": "flat", "budget": 3000, "days": 42, "probe": true, "assumptions": {
+         "price_per_placement": {"low": 750, "high": 800, "source": "04-market DevOps'ish $750/week observed (S10)"},
+         "impressions_per_placement": {"low": 5000, "high": 20000, "source": "unknown: DevOps'ish opens per send"},
+         "ctr": {"low": 0.002, "high": 0.01, "source": "unknown: DevOps'ish click rate"},
+         "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+         "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}}}]},
+     "organic": {"label": "Earned: GitHub repo, Show HN, press, Latent Space", "months": 6,
+       "costs": {"tools_per_month": {"low": 100, "high": 500, "source": "unknown: inputs §8 tools MISSING"},
+                 "production_per_month": {"low": 500, "high": 2000, "source": "unknown: inputs §8 production MISSING"}},
+       "other_hours_per_week": {"low": 1, "high": 4, "source": "unknown: inputs §8 hours MISSING"},
+       "backlinks": {"links_per_month": 2,
+         "referral_visits_per_link": {"low": 100, "high": 1500, "source": "unknown: referral visits per earned piece or HN post"},
+         "hours_per_link": {"low": 4, "high": 16, "source": "unknown: PR hours per placement"}},
+       "assumptions": {"click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to sign-up"},
+                       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to MQL"}}}}
+  ],
+  "balance": {
+    "option": "bolder-2", "metric": "cost_per_mql",
+    "locks": {"budget": "fixed", "target": false, "days": false},
+    "capacity": {
+      "devopsish": {"spend": {"low": 4500, "high": 4800}, "days": 42, "source": "04-market DevOps'ish $750/week observed (S10) x 6 weekly sends"}
+    },
+    "must_use": [],
+    "days": {"min": 28, "max": 70, "source": "Setup launch 2027-02-25, no holidays; 04-market Reddit learning 24 days"},
+    "unknown": {"part": "tldr-ai", "assumption": "price_per_placement", "how": "ask TLDR for the AI rate card (04-F102)"}
+  }
+}

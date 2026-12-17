@@ -30,14 +30,19 @@
   /* V78, V83: the card's Confidence. At 70% or more: the plan's own chance. Under 70% on the owner's target (given at
      Setup or kept at a checkpoint): "Won't be hit", once, here only, with the 70% target. Under 70% on a target the run
      set (a run made before balancing): the chance and the 70% target, no label. */
-  function chanceLine(f) {
-    var per = " per " + esc(f.max_cost_per || "MQL"), low = f.prob_under_ceiling_pct < 70 && f.target_at_70 != null;
-    if (low && f.target_kept)
-      return "Won't be hit at " + eur(f.ceiling_value) + " (" + esc(f.prob_under_ceiling_pct) + "%)"
-        + (/checkpoint/.test(f.target_kept) ? ", kept at " + esc(f.target_kept) : "") + ". 70% target: " + eur(f.target_at_70);
-    return "<b>" + esc(f.prob_under_ceiling_pct) + "%</b> chance to stay under " + eur(f.ceiling_value) + per
-      + (low ? ". 70% target: " + eur(f.target_at_70) : "");
+  function notesField(items) {  // V182: the card's Notes: at most three short items, the rest behind "more"
+    items = items || [];
+    if (!items.length) return "";
+    var shown = items.slice(0, 3).map(esc).join(" · "), rest = items.slice(3), label = "more (" + rest.length + ")";
+    return "<div data-k=\"Notes\" class=\"v8-note\" style=\"grid-column: 1 / -1\"><dt>Notes</dt><dd style=\"font-size: 12px; color: var(--cl-muted)\">" + shown +
+      (rest.length ? " <button type=\"button\" class=\"v8-note-more\" aria-expanded=\"false\" data-label=\"" + label + "\">" + label + "</button>" +
+                     "<span class=\"v8-note-rest\" hidden> · " + rest.map(esc).join(" · ") + "</span>" : "") + "</dd></div>";
   }
+  function chanceLine(f) {  // V182: the results file's sentence ("69% chance of staying under $870 per MQL"); the 70% target sits in the card note
+    var c = (f.results || {}).confidence || "";
+    return esc(c).replace(/^(\d+%)/, "<b>$1</b>");
+  }
+
   var eur = function (v) { return window.clMoney(v, front().currency); };  // V159: the run's currency
   var num = function (v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); };
   var dec = function (v) { return v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1); };  // V175: frequency, one decimal
@@ -52,43 +57,25 @@
     if (t) el.title = t; else el.removeAttribute("title");
   });
   dash.draw("v7-metrics", function (host) {
-    var f = front(), o = rows("sim_options").filter(function (x) { return x.chosen && x.variant === "main"; })[0] || {};
-    var aw = f.goal === "awareness", pct = function (v) { return v == null ? "—" : Math.round(v) + "%"; };
-    var chosen = (f.key_metrics || []).map(function (k) { return String(k).toLowerCase(); });
-    // V176: up front, the metrics the campaign is built for (by objective), then every other chosen metric
-    var M = aw ? [
-      [metric("reach"), f.reach_p10, f.reach_p50, f.reach_p90, num, false, f.reach_basis],  // V175: an estimate says so
-      [metric("new visitors"), f.new_visitors_p10, f.new_visitors_p50, f.new_visitors_p90, num],
-      [metric("cost per new visitor"), f.cost_per_new_visitor_p10, f.cost_per_new_visitor_p50, f.cost_per_new_visitor_p90, eur, true]
-    ].concat(f.share_of_voice_p50 != null || chosen.indexOf("share of voice") >= 0
-      ? [[metric("share of voice"), f.share_of_voice_p10, f.share_of_voice_p50, f.share_of_voice_p90, pct, false, f.share_of_voice_basis]] : []) : [
-      [metric("MQLs"), f.mql_p10, f.mql_p50, f.mql_p90, num],
-      [metric("cost per MQL"), f.cost_per_mql_p10, f.cost_per_mql_p50, f.cost_per_mql_p90, eur, true],
-      [lw(metric("leads")), o.leads_p10, o.leads_p50, o.leads_p90, num],
-      [lw(metric("cost per lead")), o.cpl_p10, o.cpl_p50, o.cpl_p90, eur]
-    ];
-    // V165: every key metric the owner chose gets a cell; one the simulation has no range for says so.
-    // V176: a chosen metric that is only an estimate and that the plan isn't built to drive (the other objective's
-    // metrics: MQLs on an awareness run with no gated offer) goes under "More", which says why.
-    var drawn = M.map(function (m) { return String(m[0]).toLowerCase(); }), later = [];
-    var otherGoal = aw ? /\b(mqls?|leads?|cost per (mql|lead))\b/ : /\b(reach|frequency|share of voice|new visitors|impressions)\b/;
-    (f.key_metrics || []).forEach(function (k) {
-      var key = String(k).toLowerCase(), slug = key.replace(/[^a-z0-9]+/g, "_");
-      if (drawn.indexOf(key) >= 0) return;
-      drawn.push(key);
-      var cell = f[slug + "_p50"] != null ? [esc(cap(k)), f[slug + "_p10"], f[slug + "_p50"], f[slug + "_p90"], /^cost/.test(slug) ? eur : slug === "frequency" ? dec : /share/.test(slug) ? pct : num, false, f[slug + "_basis"]]
-                                          : [esc(cap(k)), null, null, null, null];
-      var built = aw && /mql/.test(key) && (f.offer_detail || {}).gated;
-      (cell[6] && otherGoal.test(key) && !built ? later : M).push(cell);
+    // V182: the cells come only from the run's results file (front.results, scripts/build_dashboard.py results_doc):
+    // every chosen metric with its range or labelled estimate, unit and currency; "more" ones go under More.
+    var f = front(), R = f.results || {}, later = [], M = [];
+    var pct = function (v) { return v == null ? "—" : Math.round(v) + "%"; };
+    var fmt = { money: eur, percent: pct, decimal: dec, count: num };
+    (R.metrics || []).forEach(function (r) {
+      var label = lw(metric(r.key));  // V25: the run's own word for a lead
+      var cell = r.status === "none" ? [esc(label), null, null, null, null, false, null, r.basis]
+                                     : [esc(label), r.p10, r.p50, r.p90, fmt[r.unit] || num, r.unit === "money" && /mql|new visitor/.test(r.key), r.status === "estimate" ? r.basis : null];
+      (r.place === "more" ? later : M).push(cell);
     });
     var one = function (m) {
-      if (!m[4] || m[2] == null) return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v muted">—</span><span class="s">no range in this run</span></div>';
+      if (!m[4] || m[2] == null) return '<div class="v6-cell"><span class="k">' + m[0] + '</span><span class="v muted">—</span><span class="s">' + esc(m[7] || "no range in this run") + '</span></div>';
       // V174: an estimate says so, its basis on hover
       return '<div class="v6-cell"' + (m[6] ? ' title="' + esc(m[6]) + '"' : '') + '><span class="k">' + m[0] + '</span><span class="v' + (m[5] ? " accent" : "") + '">' + m[4](m[2]) +
-             '</span><span class="s">' + m[4](m[1]) + '–' + m[4](m[3]) + (m[6] ? ' · estimate' : '') + '</span></div>';
+             '</span><span class="s">' + (m[1] === m[3] ? m[4](m[1]) : m[4](m[1]) + '–' + m[4](m[3])) + (m[6] ? ' · estimate' : '') + '</span></div>';
     };
     var cells = M.map(one);
-    cells.push(f.prob_under_ceiling_pct != null
+    cells.push(R.chance_pct != null
       ? '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v">' + f.prob_under_ceiling_pct + '%</span><span class="s">of runs ≤ ' + eur(f.ceiling_value) + ' per ' + esc(f.max_cost_per || "MQL") + '</span></div>'
       : '<div class="v6-cell"><span class="k">Chance under ceiling</span><span class="v muted">—</span><span class="s">not in the simulation</span></div>');
     var moreLabel = function () { return "More (" + later.length + "): secondary, estimate"; };
@@ -232,7 +219,12 @@
     host.innerHTML = parts.map(function (p, i) {
       var span = extras && i >= parts.length - wide ? " style=\"grid-column: span 2\"" : "";
       return "<div data-k=\"" + esc(p[0]) + "\"" + (extras && i === row2 ? " class=\"v8-row2\"" : "") + span + "><dt>" + esc(p[0]) + "</dt><dd>" + p[1] + "</dd></div>";
-    }).join("");
+    }).join("") + notesField(f.card_notes);  // V182: plain-English notes, three shown, the rest behind "more"
+    var nm = host.querySelector(".v8-note-more");
+    if (nm) nm.onclick = function () {
+      var rest = host.querySelector(".v8-note-rest"), on = rest.hidden;
+      rest.hidden = !on; nm.setAttribute("aria-expanded", on); nm.textContent = on ? "less" : nm.getAttribute("data-label");
+    };
     host.querySelectorAll(".v7-more:not([popovertarget])").forEach(function (b) {
       b.onclick = function () { if (window.openCopy) window.openCopy(b.getAttribute("data-group") || null); };
     });

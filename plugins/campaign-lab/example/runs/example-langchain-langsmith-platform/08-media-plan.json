@@ -1,0 +1,54 @@
+{
+ "schema": "campaign-lab/step@2",
+ "step": "08-media-plan",
+ "agent": "media-planner",
+ "run": "runs/example-langchain-langsmith-platform",
+ "company": "langchain",
+ "product": "langsmith-platform",
+ "mode": "mixed",
+ "written": "2026-12-17T12:00:00+00:00",
+ "status": "complete",
+ "headline": "Pick (TLDR AI $16,000 + Reddit probe $9,000) has a 69% chance of staying under $870 per MQL on the cautious Reddit cost.",
+ "evidence": "runs/example-langchain-langsmith-platform/08-media-plan.evidence.json",
+ "inputs": ["06-strategy", "04-market"],
+ "summary": [
+  "Three mixed options, none above $25,000, on the cautious Reddit cost per click ($2-8, owner). Paid-only cost per MQL against the $870 ceiling: pick 69% (P50 $610, about 40 MQLs), lean $20,000 72% (P50 $588), 56-day 70% (P50 $595). Blended with earned (estimate) the pick is P50 $231.",
+  "The result rests on Reddit (about $429 per MQL at P50 in the pick); TLDR AI alone is about $1,143 (over the ceiling), kept to buy a confirmed placement per the owner's note. DevOps'ish is dropped.",
+  "TLDR AI publishes no price (price per placement stays unknown, 3x wide); Reddit is judged only after its learning phase."],
+ "gaps": ["Reddit learning-phase spend and days not checked", "inputs §8 hours, tools, hourly rate not found", "deal value and margin: connect HubSpot for your deal values"],
+ "data": {
+  "channel": "TLDR AI + Reddit ads (probe) + earned (GitHub kit, Show HN, TechCrunch, VentureBeat, The Information, Latent Space, AI Engineer World's Fair talk)",
+  "learning": [
+   {"channel": "Reddit", "min_budget": 0, "days": 0, "source": "unknown: Reddit learning-phase spend and days not checked; judge Reddit only after its first 14 days and the first 15 MQLs (floor)"},
+   {"channel": "TLDR AI", "min_budget": 0, "days": 0, "source": "n/a: flat placements, no optimisation phase"}
+  ],
+  "options": [
+   {"id": "bolder-2-lean", "name": "Lean $20,000", "total": 20000, "days": 42, "recommended": false,
+    "why": "TLDR AI $12,500 + Reddit $7,500: fewer TLDR dollars, so one placement is bought only if its price is under $12,500; Reddit still a probe.",
+    "stop_rules": ["Reddit: pause if cost per MQL stays over $1,740 for 5 days after day 21", "TLDR AI: flag if cost per MQL over $1,740 after day 28"]},
+   {"id": "bolder-2", "name": "Pick: $25,000, 42 days", "total": 25000, "days": 42, "recommended": true,
+    "why": "TLDR AI $16,000 buys at least one placement at prices up to $16,000; Reddit $9,000 as a probe judged after its learning phase; DevOps'ish dropped.",
+    "stop_rules": ["Reddit: pause if cost per MQL stays over $1,740 (2x ceiling) for 5 days after day 21", "TLDR AI: flag if cost per MQL over $1,740 after day 28", "Stop all paid if no MQL by day 21"]},
+   {"id": "bolder-2-long", "name": "Same budget, 56 days", "total": 25000, "days": 56, "recommended": false,
+    "why": "Same split spread over 56 days (+33%): slower Reddit spend and more time past learning; MQLs barely move.",
+    "stop_rules": ["Reddit: pause if cost per MQL stays over $1,740 for 5 days after day 21", "TLDR AI: flag if cost per MQL over $1,740 after day 28"]}
+  ],
+  "input_checks": [
+   {"assumption": "reddit.cpc", "source": "Affect Group", "url": "https://affectgroup.com/blog/reddit-ads-ctr-and-cpc-in-the-us-weak-average-and-optimal-benchmarks/", "quote": "average range $1.30-$2.90, optimal $0.60-$1.30", "accessed": "2026-12-17", "result": "fail", "note": "Draft $2-8 sat above published ranges; vendor blogs only, no official figure", "resourced": "kept cautious at checkpoint 3: $2-8 (owner); $0.60-3.10 shown only as an unverified upside"},
+   {"assumption": "tldr-ai.price_per_placement", "source": "TLDR", "url": "https://advertise.tldr.tech/", "quote": "Pricing depends on which newsletters you run in, the placement type", "accessed": "2026-12-17", "result": "unknown", "note": "No price listed; request the rate card. Open rate 47%, 1.15M subs support the impressions ceiling.", "resourced": null},
+   {"assumption": "reddit.lead_to_mql", "source": "none", "url": "", "quote": "", "accessed": "2026-12-17", "result": "unknown", "note": "No public source; pin down with the first 14 days of sign-ups reaching 1,000+ traces", "resourced": null}
+  ],
+  "scale_budget": {"months": 3, "scenarios": [
+   {"id": "bolder-2", "months": [10000, 13000, 16900], "total": 39900}
+  ], "gates": [
+   "Step 1 (+30% a month, to $13,000): Reddit cost per MQL under $870 and at least 15 MQLs from Reddit",
+   "Step 2 (+30%, to $16,900): cost per MQL still under $870 for the month and sales accepts the lead quality",
+   "TLDR AI repeat only if its cost per MQL falls under $870 or press coverage lands; capacity: public data only (Reddit audience size not sourced)"
+  ]},
+  "balance": {"target_kept": "Owner kept $870 as the ceiling and the cautious Reddit cost per click. The pick reaches 69% under $870 (70% level $893), just under 70%; lean 72% and 56-day 70% pass. No rebalance, no new option.", "chance": {"bolder-2": 0.69, "bolder-2-lean": 0.72, "bolder-2-long": 0.70}},
+  "upside": {"label": "upside, unverified", "reddit_cpc": {"low": 0.6, "high": 3.1}, "source": "Affect Group Q4 2026 search snippet, page not opened", "result": "91% under $870, about 84 MQLs, $298 cost per MQL at P50 (pick)"},
+  "reference_target": {"cost_per_mql_paid": 350, "label": "dev-tool benchmark, unsourced; $870 stays the ceiling, no blocking check"},
+  "blended_cost_per_mql_estimate": {"bolder-2": "paid+earned P50 $231 (P10 $59, P90 $749)", "bolder-2-lean": "P50 $216", "bolder-2-long": "P50 $231", "label": "estimate"},
+  "changed_why": "Reddit CPC kept at the cautious $2-8 (owner, checkpoint 3), not the $0.60-3.10 snippet; the pick is back at 69% under $870 and about 40 MQLs, $610 P50. Deal value unknown, so the ceiling is a gap."
+ }
+}

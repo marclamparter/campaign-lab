@@ -57,3 +57,9 @@ From the Polarise run (2026-12-14). Tests: `tests/test_polarise_fixes.py`.
 Tests: `tests/test_polarise_fixes.py`.
 
 - **V180. Every run writes the English master first, Quick included.** The copywriter writes the English copy, then each market version natively in the same copy pass, before checkpoint 3 (V179); no second-language pass after checkpoint 3. The copy step stays lean: short pieces (V127), the market version only for the fields of V85, the Quick copy budget 5 minutes (was 4). *Source:* the owner, 2026-12-14.
+
+## The LangChain run fixes (1.2.9)
+
+From the LangChain run (2026-12-17). Tests: `tests/test_results_file.py`, `tests/test_langchain_fixes.py`.
+
+- **V185. Copy is a placeholder; the verifier checks facts and claims only.** Angle, hook, keywords, one CTA; the strategist lists few copy pieces (ad A, ad B, landing, offer, at most one more the channel needs). The verifier fails only an unsupported or implied fact, a changed offer or new claim in a market version, and a misleading claim or comparison; tone, wording and phrasing are never a fail, so there is no creative rework round. *Source:* the owner, 2026-12-17.

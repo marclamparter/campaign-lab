@@ -514,6 +514,31 @@ def draft_recommendation(run):
     return doc
 
 
+def write_results(run):
+    """V182: the final step writes the run's one results file (10-results.json, schema campaign-lab/results@1) by code:
+    every chosen metric with its range or labelled estimate, unit, currency and a confidence sentence, as the dashboard
+    shows it. Never stops the run: on any error it says so in one line and the dashboard builds the file itself."""
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    try:
+        import build_dashboard
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            build_dashboard.build(run, os.path.join(tmp, "d"))
+        front = json.load(open(os.path.join(tmp, "d", "front.json"), encoding="utf-8"))[0]
+        res = front.get("results")
+        if not isinstance(res, dict):
+            raise ValueError("no results in the build")
+        save(res, run, "10-results.json")
+        return "10-results written: " + (res.get("confidence") or "%d metrics" % len(res.get("metrics") or []))
+    except (Exception, SystemExit) as e:  # never a stop (V104): the dashboard builds the results itself
+        return "10-results not written (%s); the dashboard builds it from the run's files" % str(e)[:120]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Write 08-simulation and 09-monitor from cl-simulate (L6).")
     ap.add_argument("run")
@@ -526,6 +551,7 @@ def main(argv=None):
         doc = draft_recommendation(a.run)
         print("10-recommendation drafted: " + doc["headline"])
         print("write the story: headline, summary, data.story (the numbers are filled)")
+        print(write_results(a.run))
         return 0
     if not a.chosen:
         ap.error("--chosen is required (or --recommendation)")

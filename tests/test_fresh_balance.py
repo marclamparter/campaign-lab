@@ -201,14 +201,16 @@ class FreshTightTarget(unittest.TestCase):
                 t.close()
         keep, page = seen[KEEP]
         pct = front(KEEP)["prob_under_ceiling_pct"]
-        self.assertTrue(keep.startswith("Won't be hit at €900 (%d%%), kept at checkpoint 2. 70%% target: €" % pct), keep)
-        self.assertEqual(page.count("Won't be hit"), 1, "said once, on the card")
+        # V182 (owner, 2026-12-17): the card says the chance plainly; the 70% target goes in the card's Notes line, once
+        self.assertEqual(keep, "%d%% chance of staying under €900 per MQL" % pct)
+        self.assertEqual(page.count("For a 70% chance: €"), 1, "said once, in the card's Notes")
+        self.assertNotIn("Won't be hit", page)
         take, page = seen[TAKE]
         t = d[TAKE]["target"]
-        self.assertRegex(take, r"^\d+% chance to stay under €" + format(int(t), ",") + " per MQL$")
+        self.assertRegex(take, r"^\d+% chance of staying under €" + format(int(t), ",") + " per MQL$")
         self.assertGreaterEqual(int(take.split("%")[0]), 70)
         self.assertNotIn("Won't be hit", page)
-        self.assertNotIn("70% target", page)
+        self.assertNotIn("For a 70% chance", page)
 
 
 if __name__ == "__main__":

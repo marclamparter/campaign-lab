@@ -1,0 +1,159 @@
+{
+ "goal": "growth",
+ "mode": "mixed",
+ "currency": "USD",
+ "ceiling": {"cost_per_mql": 870.0},
+ "hourly_rate": {"low": 50, "high": 150, "source": "unknown: inputs §8 hourly rate MISSING"},
+ "deal_breakeven": {"deal_value": "MISSING", "gross_margin": "MISSING"},
+ "options": [
+  {
+   "id": "bolder-2-lean",
+   "kind": "mixed",
+   "label": "Lean: TLDR AI + Reddit probe, 80% of budget",
+   "paid": {
+    "label": "TLDR AI + Reddit",
+    "mix": [
+     {
+      "id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 12500, "days": 42, "probe": true,
+      "assumptions": {
+       "price_per_placement": {"low": 3000, "high": 18000, "source": "04-F102 third-party claim EUR 2,801-16,806 x 1.0711; advertise.tldr.tech lists no price (checked 2026-12-17)"},
+       "impressions_per_placement": {"low": 170000, "high": 520000, "source": "unknown: opens per placement (advertise.tldr.tech shows 1.15M subs, 47% open rate, about 540k ceiling; low end not sourced)"},
+       "ctr": {"low": 0.001, "high": 0.004, "source": "unknown: TLDR AI click rate"},
+       "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}
+      },
+      "stop_rules": [{"id": "tldr-cpmql-flag", "metric": "cost_per_mql", "op": ">", "threshold": 1740, "after_day": 28, "for_days": 5, "action": "flag"}]
+     },
+     {
+      "id": "reddit", "channel": "reddit", "buying": "cpc", "budget": 7500, "days": 42, "probe": true,
+      "assumptions": {
+       "cpc": {"low": 2, "high": 8, "source": "unknown: no Reddit CPC source for US dev audiences; cautious range kept at checkpoint 3 (owner)"},
+       "ctr": {"low": 0.002, "high": 0.008, "source": "unknown: Reddit CTR for dev audiences"},
+       "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}
+      },
+      "stop_rules": [{"id": "reddit-cpmql-pause", "metric": "cost_per_mql", "op": ">", "threshold": 1740, "after_day": 21, "for_days": 5, "action": "pause"}]
+     }
+    ]
+   },
+   "organic": {
+    "label": "Earned: GitHub repo, Show HN, press, Latent Space",
+    "months": 6,
+    "costs": {
+     "tools_per_month": {"low": 100, "high": 500, "source": "unknown: inputs §8 tools MISSING"},
+     "production_per_month": {"low": 500, "high": 2000, "source": "unknown: inputs §8 production MISSING"}
+    },
+    "other_hours_per_week": {"low": 1, "high": 4, "source": "unknown: inputs §8 hours MISSING"},
+    "backlinks": {
+     "links_per_month": 2,
+     "referral_visits_per_link": {"low": 100, "high": 1500, "source": "unknown: referral visits per earned piece or HN post"},
+     "hours_per_link": {"low": 4, "high": 16, "source": "unknown: PR hours per placement"}
+    },
+    "assumptions": {
+     "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to sign-up"},
+     "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to MQL"}
+    }
+   }
+  },
+  {
+   "id": "bolder-2",
+   "kind": "mixed",
+   "label": "Pick: TLDR AI + Reddit probe, full $25,000",
+   "paid": {
+    "label": "TLDR AI + Reddit",
+    "mix": [
+     {
+      "id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 16000, "days": 42, "probe": true,
+      "assumptions": {
+       "price_per_placement": {"low": 3000, "high": 18000, "source": "04-F102 third-party claim EUR 2,801-16,806 x 1.0711; advertise.tldr.tech lists no price (checked 2026-12-17)"},
+       "impressions_per_placement": {"low": 170000, "high": 520000, "source": "unknown: opens per placement (advertise.tldr.tech shows 1.15M subs, 47% open rate, about 540k ceiling; low end not sourced)"},
+       "ctr": {"low": 0.001, "high": 0.004, "source": "unknown: TLDR AI click rate"},
+       "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}
+      },
+      "stop_rules": [{"id": "tldr-cpmql-flag", "metric": "cost_per_mql", "op": ">", "threshold": 1740, "after_day": 28, "for_days": 5, "action": "flag"}]
+     },
+     {
+      "id": "reddit", "channel": "reddit", "buying": "cpc", "budget": 9000, "days": 42, "probe": true,
+      "assumptions": {
+       "cpc": {"low": 2, "high": 8, "source": "unknown: no Reddit CPC source for US dev audiences; cautious range kept at checkpoint 3 (owner)"},
+       "ctr": {"low": 0.002, "high": 0.008, "source": "unknown: Reddit CTR for dev audiences"},
+       "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}
+      },
+      "stop_rules": [{"id": "reddit-cpmql-pause", "metric": "cost_per_mql", "op": ">", "threshold": 1740, "after_day": 21, "for_days": 5, "action": "pause"}]
+     }
+    ]
+   },
+   "organic": {
+    "label": "Earned: GitHub repo, Show HN, press, Latent Space",
+    "months": 6,
+    "costs": {
+     "tools_per_month": {"low": 100, "high": 500, "source": "unknown: inputs §8 tools MISSING"},
+     "production_per_month": {"low": 500, "high": 2000, "source": "unknown: inputs §8 production MISSING"}
+    },
+    "other_hours_per_week": {"low": 1, "high": 4, "source": "unknown: inputs §8 hours MISSING"},
+    "backlinks": {
+     "links_per_month": 2,
+     "referral_visits_per_link": {"low": 100, "high": 1500, "source": "unknown: referral visits per earned piece or HN post"},
+     "hours_per_link": {"low": 4, "high": 16, "source": "unknown: PR hours per placement"}
+    },
+    "assumptions": {
+     "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to sign-up"},
+     "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to MQL"}
+    }
+   }
+  },
+  {
+   "id": "bolder-2-long",
+   "kind": "mixed",
+   "label": "Longer: same $25,000 over 56 days",
+   "paid": {
+    "label": "TLDR AI + Reddit, 56 days",
+    "mix": [
+     {
+      "id": "reddit", "channel": "reddit", "buying": "cpc", "budget": 9000, "days": 56, "probe": true,
+      "assumptions": {
+       "cpc": {"low": 2, "high": 8, "source": "unknown: no Reddit CPC source for US dev audiences; cautious range kept at checkpoint 3 (owner)"},
+       "ctr": {"low": 0.002, "high": 0.008, "source": "unknown: Reddit CTR for dev audiences"},
+       "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}
+      },
+      "stop_rules": [{"id": "reddit-cpmql-pause", "metric": "cost_per_mql", "op": ">", "threshold": 1740, "after_day": 21, "for_days": 5, "action": "pause"}]
+     },
+     {
+      "id": "tldr-ai", "channel": "tldr-ai", "buying": "flat", "budget": 16000, "days": 56, "probe": true,
+      "assumptions": {
+       "price_per_placement": {"low": 3000, "high": 18000, "source": "04-F102 third-party claim EUR 2,801-16,806 x 1.0711; advertise.tldr.tech lists no price (checked 2026-12-17)"},
+       "impressions_per_placement": {"low": 170000, "high": 520000, "source": "unknown: opens per placement (advertise.tldr.tech shows 1.15M subs, 47% open rate, about 540k ceiling; low end not sourced)"},
+       "ctr": {"low": 0.001, "high": 0.004, "source": "unknown: TLDR AI click rate"},
+       "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to work-email sign-up"},
+       "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to 1,000+ traces in 14 days"}
+      },
+      "stop_rules": [{"id": "tldr-cpmql-flag", "metric": "cost_per_mql", "op": ">", "threshold": 1740, "after_day": 28, "for_days": 5, "action": "flag"}]
+     }
+    ]
+   },
+   "organic": {
+    "label": "Earned: GitHub repo, Show HN, press, Latent Space",
+    "months": 6,
+    "costs": {
+     "tools_per_month": {"low": 100, "high": 500, "source": "unknown: inputs §8 tools MISSING"},
+     "production_per_month": {"low": 500, "high": 2000, "source": "unknown: inputs §8 production MISSING"}
+    },
+    "other_hours_per_week": {"low": 1, "high": 4, "source": "unknown: inputs §8 hours MISSING"},
+    "backlinks": {
+     "links_per_month": 2,
+     "referral_visits_per_link": {"low": 100, "high": 1500, "source": "unknown: referral visits per earned piece or HN post"},
+     "hours_per_link": {"low": 4, "high": 16, "source": "unknown: PR hours per placement"}
+    },
+    "assumptions": {
+     "click_to_lead": {"low": 0.02, "high": 0.08, "source": "unknown: click to sign-up"},
+     "lead_to_mql": {"low": 0.1, "high": 0.35, "source": "unknown: sign-up to MQL"}
+    }
+   }
+  }
+ ],
+ "drafted_by": "cl-plan from raw/06a-challenge-balance-2-out.json (S3), edited by media planner (V88)",
+ "drafted_from": "raw/06a-challenge-balance-2-out.json"
+}

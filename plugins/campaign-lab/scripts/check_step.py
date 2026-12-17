@@ -714,6 +714,8 @@ def focus_problems(run, step, doc, st, kb=None):
     """V96-V112: size, audience coverage, channels, funnels, copy pieces, key findings in evidence."""
     d, p = doc.get("data") or {}, []
     kb = os.path.getsize(os.path.join(run, step + ".json")) / 1024.0 if kb is None else kb
+    if (st or {}).get("example"):  # V148: a frozen example passed this in its own run; its shipped copy (example
+        kb = 0                     # paths, plain wording) is never resized. Users' runs are checked as before.
     if kb > SIZE_KB[1]:
         p.append("FIX: %s.json is %d KB: keep it about 6 KB, only what the next step reads; long lists and detail go "
                  "to the evidence file (rules.md, V96)." % (step, kb))
@@ -730,10 +732,15 @@ def focus_problems(run, step, doc, st, kb=None):
         except (OSError, ValueError):
             pass
     part = os.path.join(run, "raw", "04-market-channels.json")
-    if step == "04-market" and not d.get("channels") and version(st.get("plugin_version")) >= SLIM_FROM \
-            and os.path.exists(part):
-        p.append("FIX: 04-market.json has no data.channels, but the channels brief wrote raw/04-market-channels.json: "
-                 "copy its data into 04-market.json and its findings into 04-market.evidence.json, unchanged (rules.md, V125).")
+    if step == "04-market" and version(st.get("plugin_version")) >= SLIM_FROM and os.path.exists(part) and \
+            (not d.get("channels") or os.path.getmtime(part) > os.path.getmtime(os.path.join(run, "04-market.json"))):
+        joined = join_market(run)  # V186: code joins the two briefs (the agents skipped it twice); never a stop
+        if joined:
+            p.append("flag: 04-market.json joined by code with raw/04-market-channels.json (%s) (rules.md, V186)." % joined)
+            d = (_load(run, "04-market.json").get("data") or {})
+        elif not d.get("channels"):  # code could not join (no file on disk, or a dashboard build): the agent's own join
+            p.append("FIX: 04-market.json has no data.channels, but the channels brief wrote raw/04-market-channels.json: "
+                     "copy its data into 04-market.json and its findings into 04-market.evidence.json, unchanged (rules.md, V125).")
     elif step == "04-market" and version(st.get("plugin_version")) < WIDE_FROM:  # V141 replaces it
         kinds = {str(c.get("type") or c.get("kind") or "").lower() for c in d.get("channels") or [] if isinstance(c, dict)}
         kinds.discard("")
@@ -921,6 +928,41 @@ def kinds_problems(d, name):
             "no audience is a row with fit 1 and why (rules.md, V141)." % (name, ", ".join(miss))] if miss else []
 
 
+WRITE_FIXES = True  # code's own fixes (V177 widening, V186 join) write to the run; a dashboard build turns this off
+
+
+def join_market(run):
+    """V186: copy raw/04-market-channels.json's data keys into 04-market.json's data and its findings into
+    04-market.evidence.json (new ids only), unchanged. Returns what was joined, or None."""
+    try:
+        part = _load(run, "raw", "04-market-channels.json")
+        main_p = os.path.join(run, "04-market.json")
+        main = json.load(open(main_p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    pd = part.get("data") if isinstance(part.get("data"), dict) else {}
+    if not pd or not isinstance(main, dict) or not WRITE_FIXES:
+        return None
+    main.setdefault("data", {}).update(pd)
+    with open(main_p, "w", encoding="utf-8") as fh:
+        json.dump(main, fh, indent=1, ensure_ascii=False)
+    added = 0
+    ev_p = os.path.join(run, "04-market.evidence.json")
+    if part.get("findings") and os.path.exists(ev_p):
+        try:
+            ev = json.load(open(ev_p, encoding="utf-8"))
+            have = {f.get("id") for f in ev.get("findings") or [] if isinstance(f, dict)}
+            new = [f for f in part["findings"] if isinstance(f, dict) and f.get("id") not in have]
+            if new:
+                ev.setdefault("findings", []).extend(new)
+                added = len(new)
+                with open(ev_p, "w", encoding="utf-8") as fh:
+                    json.dump(ev, fh, indent=1, ensure_ascii=False)
+        except (OSError, ValueError):
+            pass
+    return "%s; %d finding%s" % (", ".join(sorted(pd)), added, "" if added == 1 else "s")
+
+
 def unknown_problems(cfg, name, path=None):
     """V142: a forecast input with no source is never a typed default: source 'unknown: <what is missing>', a range at
     least WIDE times wide, and the paid part that carries it runs as a probe ("probe": true). V177: a narrower unknown
@@ -967,7 +1009,7 @@ def unknown_problems(cfg, name, path=None):
                      "(rules.md, V142)." % (name, part[0].lstrip("."), where.rsplit(".", 1)[-1]))
 
     walk(cfg, "", None)
-    if widened and path:
+    if widened and path and WRITE_FIXES:
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(cfg, fh, indent=1, ensure_ascii=False)
     return p
@@ -1063,6 +1105,14 @@ def wide_problems(run, step, doc, st):
             if cand != src and os.path.exists(os.path.join(run, cand)):
                 p += unknown_problems(_load(run, cand), cand, os.path.join(run, cand))
                 break
+    if step == "06a-challenge":  # V183: widen narrow unknown ranges in each bolder option's balance input; never a stop
+        import glob
+        for cand in sorted(glob.glob(os.path.join(run, "raw", "06a-challenge-balance-*.json"))):
+            if not cand.endswith("-out.json"):
+                try:
+                    unknown_problems(_load(run, os.path.relpath(cand, run)), os.path.relpath(cand, run), cand)
+                except (OSError, ValueError):
+                    pass
     if step == "06-strategy":
         ev = os.path.join(run, "06-strategy.evidence.json")
         text = json.dumps(doc) + (open(ev, encoding="utf-8").read() if os.path.exists(ev) else "")

@@ -168,6 +168,9 @@ def cp3(run, st, goal, cur, words):
         lines.append("Changed since checkpoint 2: %s. Why: %s" % (
             "; ".join("%s %s → %s" % ({vol: words[0], metric: "cost per " + words[1]}.get(w, w), fmt(w, a), fmt(w, b))
                       for w, a, b in mv), mp.get("changed_why") or "not given yet"))
+    up = mp.get("upside") if isinstance(mp.get("upside"), dict) else {}
+    if up.get("result"):  # V183: an unverified figure is shown beside the plan, never planned on
+        lines.append("Upside, unverified (not planned on): %s. Source: %s" % (up["result"], up.get("source") or "not given"))
     probes = [simulate._part_id(p, i) for c in cfg.get("options") or [] if c.get("id") == pick
               for i, p in enumerate(simulate._paid_parts(c)[1]) if p.get("probe")]
     if probes:

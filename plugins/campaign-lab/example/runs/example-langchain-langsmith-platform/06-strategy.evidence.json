@@ -1,0 +1,20 @@
+{"step":"06-strategy","run":"runs/example-langchain-langsmith-platform",
+"findings":[
+{"id":"06-F1","quote":"funnel report-gated: 83% at 870.0, 58.0 mql, cost per result P50 431; funnel open-page: 71% at 870.0, 42.0 mql, P50 595; funnel self-serve: 70% at 870.0, 43.0 mql, P50 581","source":"raw/06-strategy-balance.json"},
+{"id":"06-F2","quote":"tldr-ai: 52% ($13,000) buys about 11 MQLs; devopsish: 12% ($3,000) buys about 2 MQLs; under the 15 needed to judge it","source":"raw/06-strategy-balance.json"}],
+"checkpoint_2":{"pick":"bolder-2 with owner fixes","quote":"[bolder-2] Balanced split · mixed · budget 25000.0, 42 days; cost_per_mql: P50 610 (P10 234 – P90 1667) · chance under 870.0: 69% · target_at_70 893; mql: P50 41.0 (P10 15.0 – P90 107); channel tldr-ai: mql P50 13.0, cost_per_mql P50 1143; channel reddit: mql P50 21.0, cost_per_mql P50 429","source":"raw/08-sim-output.json"},
+"offer_comparison":[
+{"offer":"Open eval-regression kit on GitHub + open benchmark page (same survey data, no form)","fit":"high: public data suits press and HN; free sign-up exists (P10)","picked":true},
+{"offer":"Gated eval benchmark report (87%/12% survey)","fit":"medium: survey already public; gating weakens the press story","picked":false},
+{"offer":"Webinar (Hands-on Labs exists, Jan 13)","fit":"medium: existing asset, weak press hook, date before launch"},
+{"offer":"Free eval template or tool","fit":"medium-high: HN and GitHub fit; bundled into the report as a checklist"},
+{"offer":"Customer story (Klarna, Workday)","fit":"on hold: P13/P14 wording under check"}],
+"channel_shortlist":[
+{"channel":"Press: TechCrunch, VentureBeat, The Information","type":"earned (paid option)","price":"TechCrunch kit $5,000-7,500; others estimate $5,000-15,000 (04-market S12, estimate)","fit":4},
+{"channel":"Developer media: TLDR AI","type":"paid","price":"$3,000-18,000 per placement (third-party claim, 04-F102)","fit":5},
+{"channel":"Newsletters: DevOps'ish, Techpresso","type":"paid","price":"$750/week observed (S10)","fit":4},
+{"channel":"Newsletters/podcasts: Latent Space","type":"earned","price":"not sold","fit":5},
+{"channel":"Podcasts: Pragmatic Engineer, MLOps","type":"earned","price":"not found; estimate pending","fit":3},
+{"channel":"Hacker News","type":"earned","price":"free; team hours","fit":5},
+{"channel":"Reddit","type":"paid + organic","price":"CPC $3.11 cross-industry (S10); modelled $2-8 unknown","fit":3},
+{"channel":"AI conferences: AI Engineer World's Fair","type":"paid or earned talk","price":"$6,000-20,000 estimate (S15, S16)","fit":4}]}

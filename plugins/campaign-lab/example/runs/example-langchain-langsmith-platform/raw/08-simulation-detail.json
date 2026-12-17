@@ -1,0 +1,1342 @@
+{
+ "options": [
+  {
+   "id": "bolder-2-lean",
+   "label": "bolder-2-lean: tldr-ai $12,500 / reddit $7,500",
+   "channel": "tldr-ai + reddit",
+   "chosen": false,
+   "kind": "mixed",
+   "budget": 20000.0,
+   "days": 42,
+   "can_stop": false,
+   "results": {
+    "spend": {
+     "p10": 18571,
+     "p50": 20000,
+     "p90": 20000
+    },
+    "impressions": {
+     "p10": 490816,
+     "p50": 1036450,
+     "p90": 2250151
+    },
+    "clicks": {
+     "p10": 1669,
+     "p50": 3342,
+     "p90": 6536
+    },
+    "ctr": {
+     "p10": 0.00196,
+     "p50": 0.003237,
+     "p90": 0.005047
+    },
+    "cpc": {
+     "p10": 3.05,
+     "p50": 5.93,
+     "p90": 11.57
+    },
+    "leads": {
+     "p10": 68.0,
+     "p50": 159,
+     "p90": 356
+    },
+    "cpl": {
+     "p10": 55.87,
+     "p50": 124,
+     "p90": 288
+    },
+    "mql": {
+     "p10": 12.0,
+     "p50": 34.0,
+     "p90": 85.0
+    },
+    "cost_per_mql": {
+     "p10": 233,
+     "p50": 588,
+     "p90": 1542,
+     "undefined_share": 0.0008
+    },
+    "total_cost": {
+     "p10": 18571,
+     "p50": 20000,
+     "p90": 20000
+    }
+   },
+   "prob_under_ceiling": 0.7214,
+   "target_at_70": 855,
+   "passes_ceiling_p50": true,
+   "pipeline_view": null,
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 42187,
+     "p90": 58667
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   },
+   "months": 6,
+   "variants": [
+    {
+     "label": "without stop rules",
+     "results": {
+      "spend": {
+       "p10": 20000,
+       "p50": 20000,
+       "p90": 20000
+      },
+      "impressions": {
+       "p10": 508266,
+       "p50": 1054954,
+       "p90": 2261862
+      },
+      "clicks": {
+       "p10": 1768,
+       "p50": 3381,
+       "p90": 6532
+      },
+      "ctr": {
+       "p10": 0.001976,
+       "p50": 0.003252,
+       "p90": 0.005043
+      },
+      "cpc": {
+       "p10": 3.06,
+       "p50": 5.92,
+       "p90": 11.31
+      },
+      "leads": {
+       "p10": 70.0,
+       "p50": 161,
+       "p90": 357
+      },
+      "cpl": {
+       "p10": 56.01,
+       "p50": 124,
+       "p90": 286
+      },
+      "mql": {
+       "p10": 12.9,
+       "p50": 35.0,
+       "p90": 86.0
+      },
+      "cost_per_mql": {
+       "p10": 233,
+       "p50": 571,
+       "p90": 1538,
+       "undefined_share": 0.0004
+      },
+      "total_cost": {
+       "p10": 20000,
+       "p50": 20000,
+       "p90": 20000
+      }
+     },
+     "prob_under_ceiling": 0.7162
+    },
+    {
+     "label": "downside: downside: organic part in its downside scenario, paid part unchanged",
+     "results": {
+      "spend": {
+       "p10": 18571,
+       "p50": 20000,
+       "p90": 20000
+      },
+      "total_cost": {
+       "p10": 33187,
+       "p50": 42187,
+       "p90": 58667
+      },
+      "visits": {
+       "p10": 7932,
+       "p50": 20588,
+       "p90": 67393
+      },
+      "leads": {
+       "p10": 338,
+       "p50": 956,
+       "p90": 3527
+      },
+      "cpl": {
+       "p10": 12.05,
+       "p50": 45.58,
+       "p90": 133
+      },
+      "mql": {
+       "p10": 67.0,
+       "p50": 200,
+       "p90": 802
+      },
+      "cost_per_mql": {
+       "p10": 52.28,
+       "p50": 216,
+       "p90": 681
+      }
+     },
+     "prob_under_ceiling": 0.9402
+    }
+   ],
+   "parts": {
+    "paid": {
+     "results": {
+      "spend": {
+       "p10": 18571,
+       "p50": 20000,
+       "p90": 20000
+      },
+      "impressions": {
+       "p10": 490816,
+       "p50": 1036450,
+       "p90": 2250151
+      },
+      "clicks": {
+       "p10": 1669,
+       "p50": 3342,
+       "p90": 6536
+      },
+      "ctr": {
+       "p10": 0.00196,
+       "p50": 0.003237,
+       "p90": 0.005047
+      },
+      "cpc": {
+       "p10": 3.05,
+       "p50": 5.93,
+       "p90": 11.57
+      },
+      "leads": {
+       "p10": 68.0,
+       "p50": 159,
+       "p90": 356
+      },
+      "cpl": {
+       "p10": 55.87,
+       "p50": 124,
+       "p90": 288
+      },
+      "mql": {
+       "p10": 12.0,
+       "p50": 34.0,
+       "p90": 85.0
+      },
+      "cost_per_mql": {
+       "p10": 233,
+       "p50": 588,
+       "p90": 1542,
+       "undefined_share": 0.0008
+      },
+      "total_cost": {
+       "p10": 18571,
+       "p50": 20000,
+       "p90": 20000
+      }
+     },
+     "prob_under_ceiling": 0.7214
+    },
+    "organic": {
+     "results": {
+      "hours_per_week": {
+       "p10": 3.59,
+       "p50": 6.03,
+       "p90": 10.35
+      },
+      "total_cost": {
+       "p10": 13502,
+       "p50": 22447,
+       "p90": 38843
+      },
+      "impressions": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "visits": {
+       "p10": 4315,
+       "p50": 16544,
+       "p90": 63632
+      },
+      "leads": {
+       "p10": 169,
+       "p50": 752,
+       "p90": 3278
+      },
+      "cpl": {
+       "p10": 6.39,
+       "p50": 30.44,
+       "p90": 146
+      },
+      "mql": {
+       "p10": 29.0,
+       "p50": 153,
+       "p90": 757
+      },
+      "cost_per_mql": {
+       "p10": 27.56,
+       "p50": 149,
+       "p90": 849
+      }
+     },
+     "prob_under_ceiling": 0.903
+    }
+   },
+   "organic": {
+    "hours": {
+     "per_week": {
+      "p10": 3.59,
+      "p50": 6.03,
+      "p90": 10.35
+     },
+     "capacity_per_week": null
+    },
+    "month_under_ceiling": {
+     "ceiling": 870.0,
+     "share_ever_under": 0.9042,
+     "month": {
+      "p10": 1.0,
+      "p50": 1.0,
+      "p90": 3.0
+     }
+    },
+    "leading_indicators": {
+     "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+     "impressions": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 4315,
+      "p50": 16544,
+      "p90": 63632
+     }
+    },
+    "keywords": [],
+    "label": "Organic forecast, 6 months, not confirmed",
+    "results": {
+     "hours_per_week": {
+      "p10": 3.59,
+      "p50": 6.03,
+      "p90": 10.35
+     },
+     "total_cost": {
+      "p10": 13502,
+      "p50": 22447,
+      "p90": 38843
+     },
+     "impressions": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 4315,
+      "p50": 16544,
+      "p90": 63632
+     },
+     "leads": {
+      "p10": 169,
+      "p50": 752,
+      "p90": 3278
+     },
+     "cpl": {
+      "p10": 6.39,
+      "p50": 30.44,
+      "p90": 146
+     },
+     "mql": {
+      "p10": 29.0,
+      "p50": 153,
+      "p90": 757
+     },
+     "cost_per_mql": {
+      "p10": 27.56,
+      "p50": 149,
+      "p90": 849
+     }
+    },
+    "prob_under_ceiling": 0.903,
+    "target_at_70": 292
+   },
+   "combined": {
+    "label": "Paid + organic combined, organic forecast over 6 months, not confirmed",
+    "results": {
+     "spend": {
+      "p10": 18571,
+      "p50": 20000,
+      "p90": 20000
+     },
+     "total_cost": {
+      "p10": 33187,
+      "p50": 42187,
+      "p90": 58667
+     },
+     "visits": {
+      "p10": 7932,
+      "p50": 20588,
+      "p90": 67393
+     },
+     "leads": {
+      "p10": 338,
+      "p50": 956,
+      "p90": 3527
+     },
+     "cpl": {
+      "p10": 12.05,
+      "p50": 45.58,
+      "p90": 133
+     },
+     "mql": {
+      "p10": 67.0,
+      "p50": 200,
+      "p90": 802
+     },
+     "cost_per_mql": {
+      "p10": 52.28,
+      "p50": 216,
+      "p90": 681
+     }
+    },
+    "prob_under_ceiling": 0.9402,
+    "target_at_70": 356
+   }
+  },
+  {
+   "id": "bolder-2",
+   "label": "Pick: $25,000, 42 days",
+   "channel": "tldr-ai + reddit",
+   "chosen": true,
+   "kind": "mixed",
+   "budget": 25000.0,
+   "days": 42,
+   "can_stop": false,
+   "results": {
+    "spend": {
+     "p10": 22214,
+     "p50": 25000,
+     "p90": 25000
+    },
+    "impressions": {
+     "p10": 604131,
+     "p50": 1263432,
+     "p90": 2728815
+    },
+    "clicks": {
+     "p10": 2056,
+     "p50": 4060,
+     "p90": 8126
+    },
+    "ctr": {
+     "p10": 0.001977,
+     "p50": 0.00323,
+     "p90": 0.004996
+    },
+    "cpc": {
+     "p10": 3.06,
+     "p50": 6.09,
+     "p90": 11.79
+    },
+    "leads": {
+     "p10": 79.9,
+     "p50": 190,
+     "p90": 442
+    },
+    "cpl": {
+     "p10": 56.31,
+     "p50": 130,
+     "p90": 301
+    },
+    "mql": {
+     "p10": 15.0,
+     "p50": 40.0,
+     "p90": 105
+    },
+    "cost_per_mql": {
+     "p10": 238,
+     "p50": 610,
+     "p90": 1667,
+     "undefined_share": 0.0002
+    },
+    "total_cost": {
+     "p10": 22214,
+     "p50": 25000,
+     "p90": 25000
+    }
+   },
+   "prob_under_ceiling": 0.6858,
+   "target_at_70": 893,
+   "passes_ceiling_p50": true,
+   "pipeline_view": null,
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 47361,
+     "p90": 64188
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   },
+   "months": 6,
+   "variants": [
+    {
+     "label": "without stop rules",
+     "results": {
+      "spend": {
+       "p10": 25000,
+       "p50": 25000,
+       "p90": 25000
+      },
+      "impressions": {
+       "p10": 622059,
+       "p50": 1283450,
+       "p90": 2748868
+      },
+      "clicks": {
+       "p10": 2170,
+       "p50": 4128,
+       "p90": 8179
+      },
+      "ctr": {
+       "p10": 0.002006,
+       "p50": 0.003244,
+       "p90": 0.005017
+      },
+      "cpc": {
+       "p10": 3.06,
+       "p50": 6.06,
+       "p90": 11.52
+      },
+      "leads": {
+       "p10": 83.0,
+       "p50": 194,
+       "p90": 441
+      },
+      "cpl": {
+       "p10": 56.69,
+       "p50": 129,
+       "p90": 301
+      },
+      "mql": {
+       "p10": 15.0,
+       "p50": 41.0,
+       "p90": 107
+      },
+      "cost_per_mql": {
+       "p10": 234,
+       "p50": 610,
+       "p90": 1667
+      },
+      "total_cost": {
+       "p10": 25000,
+       "p50": 25000,
+       "p90": 25000
+      }
+     },
+     "prob_under_ceiling": 0.6868
+    },
+    {
+     "label": "downside: downside: organic part in its downside scenario, paid part unchanged",
+     "results": {
+      "spend": {
+       "p10": 22214,
+       "p50": 25000,
+       "p90": 25000
+      },
+      "total_cost": {
+       "p10": 38378,
+       "p50": 47361,
+       "p90": 64188
+      },
+      "visits": {
+       "p10": 8156,
+       "p50": 21278,
+       "p90": 69004
+      },
+      "leads": {
+       "p10": 349,
+       "p50": 990,
+       "p90": 3570
+      },
+      "cpl": {
+       "p10": 13.29,
+       "p50": 49.06,
+       "p90": 144
+      },
+      "mql": {
+       "p10": 68.0,
+       "p50": 212,
+       "p90": 788
+      },
+      "cost_per_mql": {
+       "p10": 58.7,
+       "p50": 231,
+       "p90": 749
+      }
+     },
+     "prob_under_ceiling": 0.927
+    }
+   ],
+   "parts": {
+    "paid": {
+     "results": {
+      "spend": {
+       "p10": 22214,
+       "p50": 25000,
+       "p90": 25000
+      },
+      "impressions": {
+       "p10": 604131,
+       "p50": 1263432,
+       "p90": 2728815
+      },
+      "clicks": {
+       "p10": 2056,
+       "p50": 4060,
+       "p90": 8126
+      },
+      "ctr": {
+       "p10": 0.001977,
+       "p50": 0.00323,
+       "p90": 0.004996
+      },
+      "cpc": {
+       "p10": 3.06,
+       "p50": 6.09,
+       "p90": 11.79
+      },
+      "leads": {
+       "p10": 79.9,
+       "p50": 190,
+       "p90": 442
+      },
+      "cpl": {
+       "p10": 56.31,
+       "p50": 130,
+       "p90": 301
+      },
+      "mql": {
+       "p10": 15.0,
+       "p50": 40.0,
+       "p90": 105
+      },
+      "cost_per_mql": {
+       "p10": 238,
+       "p50": 610,
+       "p90": 1667,
+       "undefined_share": 0.0002
+      },
+      "total_cost": {
+       "p10": 22214,
+       "p50": 25000,
+       "p90": 25000
+      }
+     },
+     "prob_under_ceiling": 0.6858
+    },
+    "organic": {
+     "results": {
+      "hours_per_week": {
+       "p10": 3.66,
+       "p50": 6.11,
+       "p90": 10.47
+      },
+      "total_cost": {
+       "p10": 13732,
+       "p50": 22639,
+       "p90": 39513
+      },
+      "impressions": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "visits": {
+       "p10": 4152,
+       "p50": 16042,
+       "p90": 63971
+      },
+      "leads": {
+       "p10": 158,
+       "p50": 729,
+       "p90": 3282
+      },
+      "cpl": {
+       "p10": 6.32,
+       "p50": 31.52,
+       "p90": 159
+      },
+      "mql": {
+       "p10": 28.0,
+       "p50": 151,
+       "p90": 725
+      },
+      "cost_per_mql": {
+       "p10": 27.95,
+       "p50": 153,
+       "p90": 922,
+       "undefined_share": 0.0004
+      }
+     },
+     "prob_under_ceiling": 0.894
+    }
+   },
+   "organic": {
+    "hours": {
+     "per_week": {
+      "p10": 3.66,
+      "p50": 6.11,
+      "p90": 10.47
+     },
+     "capacity_per_week": null
+    },
+    "month_under_ceiling": {
+     "ceiling": 870.0,
+     "share_ever_under": 0.8944,
+     "month": {
+      "p10": 1.0,
+      "p50": 1.0,
+      "p90": 4.0
+     }
+    },
+    "leading_indicators": {
+     "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+     "impressions": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 4152,
+      "p50": 16042,
+      "p90": 63971
+     }
+    },
+    "keywords": [],
+    "label": "Organic forecast, 6 months, not confirmed",
+    "results": {
+     "hours_per_week": {
+      "p10": 3.66,
+      "p50": 6.11,
+      "p90": 10.47
+     },
+     "total_cost": {
+      "p10": 13732,
+      "p50": 22639,
+      "p90": 39513
+     },
+     "impressions": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 4152,
+      "p50": 16042,
+      "p90": 63971
+     },
+     "leads": {
+      "p10": 158,
+      "p50": 729,
+      "p90": 3282
+     },
+     "cpl": {
+      "p10": 6.32,
+      "p50": 31.52,
+      "p90": 159
+     },
+     "mql": {
+      "p10": 28.0,
+      "p50": 151,
+      "p90": 725
+     },
+     "cost_per_mql": {
+      "p10": 27.95,
+      "p50": 153,
+      "p90": 922,
+      "undefined_share": 0.0004
+     }
+    },
+    "prob_under_ceiling": 0.894,
+    "target_at_70": 304
+   },
+   "combined": {
+    "label": "Paid + organic combined, organic forecast over 6 months, not confirmed",
+    "results": {
+     "spend": {
+      "p10": 22214,
+      "p50": 25000,
+      "p90": 25000
+     },
+     "total_cost": {
+      "p10": 38378,
+      "p50": 47361,
+      "p90": 64188
+     },
+     "visits": {
+      "p10": 8156,
+      "p50": 21278,
+      "p90": 69004
+     },
+     "leads": {
+      "p10": 349,
+      "p50": 990,
+      "p90": 3570
+     },
+     "cpl": {
+      "p10": 13.29,
+      "p50": 49.06,
+      "p90": 144
+     },
+     "mql": {
+      "p10": 68.0,
+      "p50": 212,
+      "p90": 788
+     },
+     "cost_per_mql": {
+      "p10": 58.7,
+      "p50": 231,
+      "p90": 749
+     }
+    },
+    "prob_under_ceiling": 0.927,
+    "target_at_70": 381
+   }
+  },
+  {
+   "id": "bolder-2-long",
+   "label": "Same budget, 56 days",
+   "channel": "reddit + tldr-ai",
+   "chosen": false,
+   "kind": "mixed",
+   "budget": 25000.0,
+   "days": 56,
+   "can_stop": false,
+   "results": {
+    "spend": {
+     "p10": 20179,
+     "p50": 25000,
+     "p90": 25000
+    },
+    "impressions": {
+     "p10": 595046,
+     "p50": 1277177,
+     "p90": 2820474
+    },
+    "clicks": {
+     "p10": 1974,
+     "p50": 4058,
+     "p90": 8341
+    },
+    "ctr": {
+     "p10": 0.001942,
+     "p50": 0.00322,
+     "p90": 0.004926
+    },
+    "cpc": {
+     "p10": 2.95,
+     "p50": 6.08,
+     "p90": 12.07
+    },
+    "leads": {
+     "p10": 77.0,
+     "p50": 195,
+     "p90": 449
+    },
+    "cpl": {
+     "p10": 55.19,
+     "p50": 126,
+     "p90": 305
+    },
+    "mql": {
+     "p10": 14.0,
+     "p50": 42.0,
+     "p90": 108
+    },
+    "cost_per_mql": {
+     "p10": 229,
+     "p50": 595,
+     "p90": 1667,
+     "undefined_share": 0.0002
+    },
+    "total_cost": {
+     "p10": 20179,
+     "p50": 25000,
+     "p90": 25000
+    }
+   },
+   "prob_under_ceiling": 0.6966,
+   "target_at_70": 893,
+   "passes_ceiling_p50": true,
+   "pipeline_view": null,
+   "deal_breakeven": {
+    "status": "missing",
+    "missing_inputs": [
+     "deal_value",
+     "gross_margin"
+    ],
+    "formula": {
+     "gross_profit_per_deal": "deal value x gross margin",
+     "deals_to_break_even": "campaign cost / (deal value x gross margin), rounded up to whole deals",
+     "deal_value_for_one_deal": "campaign cost / gross margin"
+    },
+    "note": "Break-even on gross profit, not revenue and not ROI: no win rate, no time to close, sales costs not counted. Deal value and gross margin are assumptions until the company confirms them.",
+    "cost_basis": "total_cost",
+    "campaign_cost": {
+     "p50": 46692,
+     "p90": 63595
+    },
+    "deal_value": "MISSING",
+    "gross_margin": "MISSING",
+    "gross_profit_per_deal": "MISSING",
+    "deals_exact": "MISSING",
+    "deals_to_break_even": "MISSING",
+    "deal_value_for_one_deal": "MISSING"
+   },
+   "months": 6,
+   "variants": [
+    {
+     "label": "without stop rules",
+     "results": {
+      "spend": {
+       "p10": 25000,
+       "p50": 25000,
+       "p90": 25000
+      },
+      "impressions": {
+       "p10": 629274,
+       "p50": 1304548,
+       "p90": 2843039
+      },
+      "clicks": {
+       "p10": 2157,
+       "p50": 4156,
+       "p90": 8400
+      },
+      "ctr": {
+       "p10": 0.001992,
+       "p50": 0.003268,
+       "p90": 0.004957
+      },
+      "cpc": {
+       "p10": 2.98,
+       "p50": 6.01,
+       "p90": 11.59
+      },
+      "leads": {
+       "p10": 85.0,
+       "p50": 197,
+       "p90": 449
+      },
+      "cpl": {
+       "p10": 55.68,
+       "p50": 127,
+       "p90": 294
+      },
+      "mql": {
+       "p10": 15.0,
+       "p50": 42.0,
+       "p90": 108
+      },
+      "cost_per_mql": {
+       "p10": 231,
+       "p50": 595,
+       "p90": 1667
+      },
+      "total_cost": {
+       "p10": 25000,
+       "p50": 25000,
+       "p90": 25000
+      }
+     },
+     "prob_under_ceiling": 0.6952
+    },
+    {
+     "label": "downside: downside: organic part in its downside scenario, paid part unchanged",
+     "results": {
+      "spend": {
+       "p10": 20179,
+       "p50": 25000,
+       "p90": 25000
+      },
+      "total_cost": {
+       "p10": 37512,
+       "p50": 46692,
+       "p90": 63595
+      },
+      "visits": {
+       "p10": 8316,
+       "p50": 21125,
+       "p90": 66010
+      },
+      "leads": {
+       "p10": 349,
+       "p50": 972,
+       "p90": 3406
+      },
+      "cpl": {
+       "p10": 13.92,
+       "p50": 48.75,
+       "p90": 141
+      },
+      "mql": {
+       "p10": 69.0,
+       "p50": 204,
+       "p90": 786
+      },
+      "cost_per_mql": {
+       "p10": 58.98,
+       "p50": 231,
+       "p90": 721
+      }
+     },
+     "prob_under_ceiling": 0.9328
+    }
+   ],
+   "parts": {
+    "paid": {
+     "results": {
+      "spend": {
+       "p10": 20179,
+       "p50": 25000,
+       "p90": 25000
+      },
+      "impressions": {
+       "p10": 595046,
+       "p50": 1277177,
+       "p90": 2820474
+      },
+      "clicks": {
+       "p10": 1974,
+       "p50": 4058,
+       "p90": 8341
+      },
+      "ctr": {
+       "p10": 0.001942,
+       "p50": 0.00322,
+       "p90": 0.004926
+      },
+      "cpc": {
+       "p10": 2.95,
+       "p50": 6.08,
+       "p90": 12.07
+      },
+      "leads": {
+       "p10": 77.0,
+       "p50": 195,
+       "p90": 449
+      },
+      "cpl": {
+       "p10": 55.19,
+       "p50": 126,
+       "p90": 305
+      },
+      "mql": {
+       "p10": 14.0,
+       "p50": 42.0,
+       "p90": 108
+      },
+      "cost_per_mql": {
+       "p10": 229,
+       "p50": 595,
+       "p90": 1667,
+       "undefined_share": 0.0002
+      },
+      "total_cost": {
+       "p10": 20179,
+       "p50": 25000,
+       "p90": 25000
+      }
+     },
+     "prob_under_ceiling": 0.6966
+    },
+    "organic": {
+     "results": {
+      "hours_per_week": {
+       "p10": 3.63,
+       "p50": 5.96,
+       "p90": 10.11
+      },
+      "total_cost": {
+       "p10": 13155,
+       "p50": 22221,
+       "p90": 39168
+      },
+      "impressions": {
+       "p10": 0.0,
+       "p50": 0.0,
+       "p90": 0.0
+      },
+      "visits": {
+       "p10": 4089,
+       "p50": 15936,
+       "p90": 61329
+      },
+      "leads": {
+       "p10": 155,
+       "p50": 715,
+       "p90": 3169
+      },
+      "cpl": {
+       "p10": 6.82,
+       "p50": 31.22,
+       "p90": 158
+      },
+      "mql": {
+       "p10": 27.0,
+       "p50": 146,
+       "p90": 732
+      },
+      "cost_per_mql": {
+       "p10": 28.89,
+       "p50": 155,
+       "p90": 893
+      }
+     },
+     "prob_under_ceiling": 0.8976
+    }
+   },
+   "organic": {
+    "hours": {
+     "per_week": {
+      "p10": 3.63,
+      "p50": 5.96,
+      "p90": 10.11
+     },
+     "capacity_per_week": null
+    },
+    "month_under_ceiling": {
+     "ceiling": 870.0,
+     "share_ever_under": 0.8994,
+     "month": {
+      "p10": 1.0,
+      "p50": 1.0,
+      "p90": 4.0
+     }
+    },
+    "leading_indicators": {
+     "note": "Leading indicators, not MQLs: use them only where MQLs can't be measured yet.",
+     "impressions": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 4089,
+      "p50": 15936,
+      "p90": 61329
+     }
+    },
+    "keywords": [],
+    "label": "Organic forecast, 6 months, not confirmed",
+    "results": {
+     "hours_per_week": {
+      "p10": 3.63,
+      "p50": 5.96,
+      "p90": 10.11
+     },
+     "total_cost": {
+      "p10": 13155,
+      "p50": 22221,
+      "p90": 39168
+     },
+     "impressions": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "visits": {
+      "p10": 4089,
+      "p50": 15936,
+      "p90": 61329
+     },
+     "leads": {
+      "p10": 155,
+      "p50": 715,
+      "p90": 3169
+     },
+     "cpl": {
+      "p10": 6.82,
+      "p50": 31.22,
+      "p90": 158
+     },
+     "mql": {
+      "p10": 27.0,
+      "p50": 146,
+      "p90": 732
+     },
+     "cost_per_mql": {
+      "p10": 28.89,
+      "p50": 155,
+      "p90": 893
+     }
+    },
+    "prob_under_ceiling": 0.8976,
+    "target_at_70": 311
+   },
+   "combined": {
+    "label": "Paid + organic combined, organic forecast over 6 months, not confirmed",
+    "results": {
+     "spend": {
+      "p10": 20179,
+      "p50": 25000,
+      "p90": 25000
+     },
+     "total_cost": {
+      "p10": 37512,
+      "p50": 46692,
+      "p90": 63595
+     },
+     "visits": {
+      "p10": 8316,
+      "p50": 21125,
+      "p90": 66010
+     },
+     "leads": {
+      "p10": 349,
+      "p50": 972,
+      "p90": 3406
+     },
+     "cpl": {
+      "p10": 13.92,
+      "p50": 48.75,
+      "p90": 141
+     },
+     "mql": {
+      "p10": 69.0,
+      "p50": 204,
+      "p90": 786
+     },
+     "cost_per_mql": {
+      "p10": 58.98,
+      "p50": 231,
+      "p90": 721
+     }
+    },
+    "prob_under_ceiling": 0.9328,
+    "target_at_70": 370
+   }
+  }
+ ],
+ "triggers": [],
+ "sensitivity": [
+  {
+   "option": "bolder-2-lean",
+   "assumption": "organic.backlinks.referral_visits_per_link",
+   "metric": "cost_per_mql",
+   "spearman": -0.757,
+   "swing_p50": -619,
+   "p50_at_low": 659,
+   "p50_at_high": 39.99,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2-lean",
+   "assumption": "organic.lead_to_mql",
+   "metric": "cost_per_mql",
+   "spearman": -0.367,
+   "swing_p50": -250,
+   "p50_at_low": 364,
+   "p50_at_high": 114,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2-lean",
+   "assumption": "organic.click_to_lead",
+   "metric": "cost_per_mql",
+   "spearman": -0.36,
+   "swing_p50": -283,
+   "p50_at_low": 401,
+   "p50_at_high": 117,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2",
+   "assumption": "organic.backlinks.referral_visits_per_link",
+   "metric": "cost_per_mql",
+   "spearman": -0.779,
+   "swing_p50": -672,
+   "p50_at_low": 720,
+   "p50_at_high": 47.92,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2",
+   "assumption": "organic.click_to_lead",
+   "metric": "cost_per_mql",
+   "spearman": -0.359,
+   "swing_p50": -333,
+   "p50_at_low": 455,
+   "p50_at_high": 122,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2",
+   "assumption": "organic.lead_to_mql",
+   "metric": "cost_per_mql",
+   "spearman": -0.335,
+   "swing_p50": -279,
+   "p50_at_low": 423,
+   "p50_at_high": 144,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2-long",
+   "assumption": "organic.backlinks.referral_visits_per_link",
+   "metric": "cost_per_mql",
+   "spearman": -0.768,
+   "swing_p50": -587,
+   "p50_at_low": 634,
+   "p50_at_high": 47.11,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2-long",
+   "assumption": "organic.click_to_lead",
+   "metric": "cost_per_mql",
+   "spearman": -0.343,
+   "swing_p50": -307,
+   "p50_at_low": 435,
+   "p50_at_high": 127,
+   "unit": "USD"
+  },
+  {
+   "option": "bolder-2-long",
+   "assumption": "organic.lead_to_mql",
+   "metric": "cost_per_mql",
+   "spearman": -0.335,
+   "swing_p50": -264,
+   "p50_at_low": 405,
+   "p50_at_high": 142,
+   "unit": "USD"
+  }
+ ]
+}

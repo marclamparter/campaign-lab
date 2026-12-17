@@ -44,7 +44,7 @@ def row(name):
 class Dashboard(unittest.TestCase):
     def test_V22_every_example_label_follows_the_pattern(self):
         ex = [r for r in lab_map.read_runs(PROJECT) if str(r["n"]).startswith("example")]
-        self.assertEqual(len(ex), 5)
+        self.assertEqual(len(ex), 6)  # six examples from 1.2.9
         for r in ex:
             st = json.load(open(os.path.join(PROJECT, r["folder"], "state.json"), encoding="utf-8"))
             kind = st["setup"]["campaign_type"].replace("_", " ")
@@ -249,10 +249,12 @@ class Agents(unittest.TestCase):
         import glob
         import simulate
         inputs = sorted(glob.glob(os.path.join(PLUGIN, "example", "runs", "*", "raw", "08-sim-input*.json")))
-        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 5)
+        self.assertEqual(len({p.split(os.sep)[-3] for p in inputs}), 6)  # six examples from 1.2.9
         for p in inputs:
             out = simulate.run(p, runs=1000, seed=42)
             self.assertTrue(out["options"], p)
+            if p.endswith("-nostop.json") and not os.path.exists(p.replace("08-sim-input", "08-sim-output")):
+                continue  # cl-simfiles saves the no-stop input only and uses its results in memory (sim_files.py)
             shipped = json.loads(read(p.replace("08-sim-input", "08-sim-output")))
             self.assertEqual([o["id"] for o in out["options"]], [o["id"] for o in shipped["options"]], p)
         self.assertTrue(wording.is_machine(inputs[0]))

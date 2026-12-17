@@ -1,0 +1,130 @@
+{
+ "options": [
+  {
+   "id": "bolder-2-lean",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-bolder-2-lean.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "tldr-cpmql-flag",
+     "rule": "cost_per_mql > 1740 for 5 day(s) from day 28",
+     "action": "flag",
+     "share_triggered": 0.3868,
+     "trigger_day": {
+      "p10": 32.0,
+      "p50": 32.0,
+      "p90": 32.0
+     }
+    },
+    {
+     "id": "reddit-cpmql-pause",
+     "rule": "cost_per_mql > 1740 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.1066,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 34.0
+     }
+    }
+   ],
+   "fatigue": [],
+   "ab": null,
+   "actions": [
+    {
+     "day": 25,
+     "action": "Day 25 (P50): reddit-cpmql-pause triggers in 11% of runs: pause (bolder-2-lean/paid/reddit)."
+    },
+    {
+     "day": 32,
+     "action": "Day 32 (P50): tldr-cpmql-flag triggers in 39% of runs: flag (bolder-2-lean/paid/tldr-ai)."
+    }
+   ]
+  },
+  {
+   "id": "bolder-2",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-bolder-2.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "tldr-cpmql-flag",
+     "rule": "cost_per_mql > 1740 for 5 day(s) from day 28",
+     "action": "flag",
+     "share_triggered": 0.3966,
+     "trigger_day": {
+      "p10": 32.0,
+      "p50": 32.0,
+      "p90": 32.0
+     }
+    },
+    {
+     "id": "reddit-cpmql-pause",
+     "rule": "cost_per_mql > 1740 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.1134,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 29.0
+     }
+    }
+   ],
+   "fatigue": [],
+   "ab": null,
+   "actions": [
+    {
+     "day": 25,
+     "action": "Day 25 (P50): reddit-cpmql-pause triggers in 11% of runs: pause (bolder-2/paid/reddit)."
+    },
+    {
+     "day": 32,
+     "action": "Day 32 (P50): tldr-cpmql-flag triggers in 40% of runs: flag (bolder-2/paid/tldr-ai)."
+    }
+   ]
+  },
+  {
+   "id": "bolder-2-long",
+   "kind": "paid",
+   "daily_file": "raw/09-daily-bolder-2-long.json",
+   "parts_daily_files": {},
+   "stop_rules": [
+    {
+     "id": "reddit-cpmql-pause",
+     "rule": "cost_per_mql > 1740 for 5 day(s) from day 21",
+     "action": "pause",
+     "share_triggered": 0.1328,
+     "trigger_day": {
+      "p10": 25.0,
+      "p50": 25.0,
+      "p90": 37.0
+     }
+    },
+    {
+     "id": "tldr-cpmql-flag",
+     "rule": "cost_per_mql > 1740 for 5 day(s) from day 28",
+     "action": "flag",
+     "share_triggered": 0.4176,
+     "trigger_day": {
+      "p10": 32.0,
+      "p50": 32.0,
+      "p90": 35.0
+     }
+    }
+   ],
+   "fatigue": [],
+   "ab": null,
+   "actions": [
+    {
+     "day": 25,
+     "action": "Day 25 (P50): reddit-cpmql-pause triggers in 13% of runs: pause (bolder-2-long/paid/reddit)."
+    },
+    {
+     "day": 32,
+     "action": "Day 32 (P50): tldr-cpmql-flag triggers in 42% of runs: flag (bolder-2-long/paid/tldr-ai)."
+    }
+   ]
+  }
+ ]
+}

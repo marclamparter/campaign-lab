@@ -1,0 +1,84 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "08-simulation",
+ "run": "runs/example-langchain-langsmith-platform",
+ "written": "2026-12-17T17:10:45+01:00",
+ "findings": [
+  {
+   "id": "08s-F1",
+   "text": "Pick: $25,000, 42 days (paid part, 42 days): $610 per MQL at P50 ($238–$1,667, P10–P90); about 40 MQLs at P50.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "cost_per_mql",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Options compared"
+  },
+  {
+   "id": "08s-F2",
+   "text": "69% chance to stay under $870; the 70% level is $893.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "prob_under_ceiling",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Ceiling check"
+  },
+  {
+   "id": "08s-F3",
+   "text": "organic.backlinks.referral_visits_per_link moves the P50 by -672 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  },
+  {
+   "id": "08s-F4",
+   "text": "organic.click_to_lead moves the P50 by -333 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  },
+  {
+   "id": "08s-F5",
+   "text": "organic.lead_to_mql moves the P50 by -279 between its low and high decile.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "sensitivity",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [],
+   "section": "Sensitivity"
+  }
+ ],
+ "decisions": []
+}

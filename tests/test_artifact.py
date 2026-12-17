@@ -151,3 +151,34 @@ class LiveDigest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnchangedPages(unittest.TestCase):
+    """V187: the record step confirms unchanged page files by code (same live versions, no git change since the last
+    recorded release); anything else still needs a read-back or the owner's check."""
+
+    def setUp(self):
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import publish_artifact
+        self.pa = publish_artifact
+        self.v = {f: {"version": 1, "updated": "2026-12-01T00:00:00Z"} for f in publish_artifact.FILES}
+        self.old = {"release": "campaign-lab--v1.2.8", "live": {"pages": {"versions": self.v, "checked": "owner check"}}}
+
+    def test_same_versions_and_no_git_change_pass(self):
+        from unittest import mock
+        with mock.patch.object(self.pa.subprocess, "run", return_value=mock.Mock(returncode=0)):
+            texts, how = self.pa.unchanged_pages(dict(self.v), self.old)
+        self.assertEqual(sorted(texts), sorted(self.pa.FILES))
+        self.assertEqual(how["unchanged_since"], "campaign-lab--v1.2.8")
+        self.assertEqual(how["carried"], {"checked": "owner check"})
+
+    def test_other_versions_or_a_changed_file_fail(self):
+        from unittest import mock
+        moved = dict(self.v, **{"v7.js": {"version": 2, "updated": "2026-12-02T00:00:00Z"}})
+        with self.assertRaises(SystemExit):
+            self.pa.unchanged_pages(moved, self.old)
+        with mock.patch.object(self.pa.subprocess, "run", return_value=mock.Mock(returncode=1)):
+            with self.assertRaises(SystemExit):
+                self.pa.unchanged_pages(dict(self.v), self.old)
+        with self.assertRaises(SystemExit):
+            self.pa.unchanged_pages(dict(self.v), {"release": "x", "live": {"pages": "read back in full"}})

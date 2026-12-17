@@ -87,6 +87,7 @@ def clause(c, rows, failed=False):
     if any(r["public"] and not r["public"].startswith("Connect") and r["re"].search(c) for r in rows):  # a public stand-in exists
         c = INLINE_MISSING.sub(sub, c)
     c = re.sub(r"\bMISSING\b", "not found", c)  # W2: never the word MISSING
+    c = re.sub(r"^(\W*)Missing\s+(?=[a-z])", r"\1No ", c)  # W2: "Missing prices or audience data: ..." -> "No prices ..."
     return c
 
 

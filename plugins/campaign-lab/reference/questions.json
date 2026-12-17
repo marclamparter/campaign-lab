@@ -165,6 +165,21 @@
     ]
    },
    {
+    "chip": "Channels",
+    "topic": "channels",
+    "title": "Channels the campaign must use?",
+    "hint": "Other: name them.",
+    "options": [
+     {
+      "label": "Let research decide"
+     },
+     {
+      "label": "The channels we use today",
+      "description": "{current_channels}"
+     }
+    ]
+   },
+   {
     "chip": "Duration",
     "topic": "duration",
     "title": "Campaign duration?",
@@ -233,7 +248,7 @@
     "chip": "Currency",
     "topic": "currency",
     "title": "Currency?",
-    "hint": "Other: any currency.",
+    "hint": "The default follows the region. Other: any currency.",
     "options": [
      {
       "label": "{currency_default} (recommended)"
@@ -241,7 +256,27 @@
      {
       "label": "{currency_other}"
      }
-    ]
+    ],
+    "default_by_region": {
+     "US": "USD",
+     "USA": "USD",
+     "United States": "USD",
+     "North America": "USD",
+     "Canada": "CAD",
+     "UK": "GBP",
+     "United Kingdom": "GBP",
+     "Switzerland": "CHF",
+     "DACH": "EUR",
+     "Germany": "EUR",
+     "Austria": "EUR",
+     "France": "EUR",
+     "Netherlands": "EUR",
+     "Spain": "EUR",
+     "Italy": "EUR",
+     "Europe": "EUR",
+     "EU": "EUR",
+     "Eurozone": "EUR"
+    }
    },
    {
     "chip": "Budget",
@@ -273,21 +308,6 @@
      },
      {
       "label": "Let research decide"
-     }
-    ]
-   },
-   {
-    "chip": "Channels",
-    "topic": "channels",
-    "title": "Channels the campaign must use?",
-    "hint": "Other: name them.",
-    "options": [
-     {
-      "label": "Let research decide"
-     },
-     {
-      "label": "The channels we use today",
-      "description": "{current_channels}"
      },
      {
       "label": "Change an earlier answer",

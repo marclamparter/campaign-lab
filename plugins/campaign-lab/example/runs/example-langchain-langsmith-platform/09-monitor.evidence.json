@@ -1,0 +1,60 @@
+{
+ "schema": "campaign-lab/evidence@1",
+ "step": "09-monitor",
+ "run": "runs/example-langchain-langsmith-platform",
+ "written": "2026-12-17T17:10:45+01:00",
+ "findings": [
+  {
+   "id": "09-F1",
+   "text": "Day 25 (P50): reddit-cpmql-pause triggers in 11% of runs: pause (bolder-2/paid/reddit).",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F2",
+   "text": "Stop rules: 2 of 2 can fire; most often tldr-cpmql-flag, in 40% of runs.",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  },
+  {
+   "id": "09-F3",
+   "text": "By day 42: about 40 MQLs at P50 (15–105).",
+   "label": "simulated",
+   "evidence": [
+    {
+     "source": "S1",
+     "quote": "per_day",
+     "quote_by": "none",
+     "snippet_unverified": false
+    }
+   ],
+   "upstream": [
+    "08s-F1"
+   ],
+   "section": "Chosen option: day by day"
+  }
+ ],
+ "decisions": []
+}

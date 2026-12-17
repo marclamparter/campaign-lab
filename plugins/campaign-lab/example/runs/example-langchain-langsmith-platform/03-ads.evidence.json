@@ -1,0 +1,8 @@
+{"schema":"campaign-lab/evidence@1","step":"03-ads","run":"runs/example-langchain-langsmith-platform","written":"2026-12-17T12:10:00+01:00",
+"findings":[
+{"id":"03-F1","text":"Braintrust has about 200 ads in Google Ads Transparency (US).","label":"observed","evidence":[{"source":"S1","quote":"~200 ads","quote_by":"none","snippet_unverified":false}],"upstream":[],"section":"Google"},
+{"id":"03-F2","text":"Arize has 55 ads in Google Ads Transparency (US).","label":"observed","evidence":[{"source":"S1","quote":"55 ads","quote_by":"none","snippet_unverified":false}],"upstream":[],"section":"Google"},
+{"id":"03-F3","text":"No ad count shown for langfuse.com.","label":"observed","evidence":[{"source":"S1","quote":"","quote_by":"none","snippet_unverified":false}],"upstream":[],"section":"Google"},
+{"id":"03-F4","text":"No rival sponsorship of Latent Space or AI Engineer World's Fair found.","label":"inferred","evidence":[{"source":"S2","quote":"Microsoft as the presenting sponsor","quote_by":"editorial","snippet_unverified":true}],"upstream":[],"section":"Sponsorships"},
+{"id":"03-F5","text":"Ad count is a proxy; copy and run length not read.","label":"proxy","evidence":[],"upstream":[],"section":"Method"}],
+"decisions":["03-D1"]}

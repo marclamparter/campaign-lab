@@ -499,7 +499,7 @@ class Examples(unittest.TestCase):
         self.assertEqual(ex["runs/example-claude-design"]["short_name"], "Example · Anthropic Claude Design (lead gen, full)")
         self.assertEqual(ex["runs/example-kuka-linear-units"]["short_name"], "Example · KUKA Robot periphery (awareness, full)")
         self.assertEqual(ex["runs/example-perplexity-search-api"]["short_name"], "Example · Perplexity Search API (lead gen, quick)")
-        self.assertEqual(len({r["n"] for r in ex.values()}), 5)
+        self.assertEqual(len({r["n"] for r in ex.values()}), 6)
         self.assertEqual(lab_map.default_run([{"n": "example"}, {"n": "example-2"}]), "example")
         self.assertEqual(lab_map.default_run([{"n": "example"}, {"n": "example-2"}, {"n": "1"}]), "1")
 

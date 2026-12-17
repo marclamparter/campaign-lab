@@ -91,8 +91,10 @@ class Dashboard(unittest.TestCase):
 
     def test_the_grid_draws_every_key_metric(self):
         js = open(os.path.join(V7, "v7.js"), encoding="utf-8").read()
-        self.assertIn("(f.key_metrics || []).forEach", js)
+        self.assertIn("(R.metrics || []).forEach", js)  # V182: the cells come from the results file
         self.assertIn("no range in this run", js)
+        bd = open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read()
+        self.assertIn('for k in f.get("key_metrics") or []:', bd[bd.index("def results_doc"):])
 
     def test_a_failed_check_prints_the_path_and_the_reason(self):
         import make
@@ -473,8 +475,9 @@ class ShareOfVoiceEstimate(unittest.TestCase):
     def test_metric_order_follows_the_objective(self):
         js = open(os.path.join(V7, "v7.js"), encoding="utf-8").read()
         self.assertIn('"More (" + later.length + "): secondary, estimate"', js)
-        self.assertIn('metric("share of voice")', js)
-        self.assertIn("(f.offer_detail || {}).gated", js)  # MQLs on an awareness run with a gated offer stay up front
+        bd = open(os.path.join(PLUGIN, "scripts", "build_dashboard.py"), encoding="utf-8").read()  # V182: the order lives in results_doc
+        self.assertIn('("share of voice", "percent")', bd)
+        self.assertIn('(f.get("offer_detail") or {}).get("gated")', bd)  # MQLs on an awareness run with a gated offer stay up front
 
 
 class MqlEstimate(unittest.TestCase):

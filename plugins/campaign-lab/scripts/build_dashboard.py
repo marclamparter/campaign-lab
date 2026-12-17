@@ -1624,7 +1624,7 @@ def money_eur(t):
     return t
 
 
-def plain_line(t, sim_options):
+def plain_line(t, sim_options, cur=None):
     """A result line in plain words: € not EUR, ranges with an en dash, option ids as their budget,
     simulation input names in words, finding IDs dropped."""
     t = re.sub(r"\bEUR\s?(?=\d)", "€", str(t))
@@ -1632,7 +1632,7 @@ def plain_line(t, sim_options):
     for o in sim_options:
         oid = o.get("option")
         if o.get("variant") == "main" and oid and "-" in oid and o.get("budget"):
-            name = "the €{:,} option".format(int(o["budget"]))
+            name = "the %s option" % sym(int(o["budget"]), cur or "EUR")  # V182: the run's own currency
             t = re.sub(r"\b(?:the )?option %s\b" % re.escape(oid), name, t)
             t = re.sub(r"\b%s\b" % re.escape(oid), name, t)
     t = re.sub(r"\b(click_to_lead|lead_to_mql|cpc)\b",
@@ -1745,10 +1745,10 @@ def key_results(texts, sim_options, f, first=(), found=None):
         n |= {"d:" + x for x in re.findall(r"\d{4}-\d{2}-\d{2}", t)}
         return w, n, set(re.findall(r"[a-z]+-to-[a-z]+", t.lower()))
     if found:
-        seen.append(sig(plain_line(found, sim_options)))  # never repeat the Found line
+        seen.append(sig(plain_line(found, sim_options, f.get("currency"))))  # never repeat the Found line
     for i, t in enumerate(list(first) + list(texts)):
         lead = i < len(first)  # lines built from the data: always kept
-        t = plain_line(t, sim_options)
+        t = plain_line(t, sim_options, f.get("currency"))
         if re.search(r"\b[A-Z]{1,2}\d{1,2}\b\s+\d+(?:/\d+)?", t) or (not lead and STALE.search(t)):
             continue  # field codes such as "D1 86/86"; stale "pending / not ready" lines
         if not lead and allowed is not None and (
@@ -1954,6 +1954,11 @@ def sov_estimate(f, content, strategy, placements=None):
     sov = content.get("share_of_voice") if isinstance(content.get("share_of_voice"), dict) else {}
     counts = {k: v for k, v in (sov.get("counts") or {}).items() if isinstance(v, (int, float))}
     name = str(f.get("company_name") or f.get("company") or "").lower()
+    if not counts:  # V182: no share_of_voice block: each company's own earned_items_12m in 02-content's competitor rows
+        for x in content.get("competitors") or []:
+            if isinstance(x, dict) and isinstance(x.get("earned_items_12m"), (int, float)):
+                own_row = x.get("segment") == "own" or "(own)" in str(x.get("name"))
+                counts[name if own_row else str(x.get("name"))] = x["earned_items_12m"]
     own = next((v for k, v in counts.items() if k.lower() == name), None)
     total = sum(counts.values())
     if own is None or not total:
@@ -1979,6 +1984,115 @@ def sov_estimate(f, content, strategy, placements=None):
                                  "" if releases == 1 and rel_lo == rel_hi else "s", lo, hi, "the PR plan" if pk else "default", days)
                                  + ("" if pr.get("releases") else "; releases from the PR budget / price per placement" if placements else ""))
     derived(f, "share_of_voice", f["share_of_voice_basis"])
+
+
+RESULTS_SCHEMA = "campaign-lab/results@1"
+OBJECTIVE_METRICS = {  # V182: the metrics each objective is built for, in the order the page shows them
+    "awareness": [("reach", "count"), ("new visitors", "count"), ("cost per new visitor", "money"), ("share of voice", "percent")],
+    "growth": [("mqls", "count"), ("cost per mql", "money"), ("leads", "count"), ("cost per lead", "money")],
+}
+OTHER_GOAL = {"awareness": r"\b(mqls?|leads?|cost per (mql|lead))\b",
+              "growth": r"\b(reach|frequency|share of voice|new visitors|impressions)\b"}
+
+
+def results_doc(f, sim_options):
+    """V182: the run's one results file: every chosen metric with its P10/P50/P90 or a labelled estimate, its unit and
+    currency, where the page shows it ("main", or "more" for an estimate of the other objective's metric), and a plain
+    confidence sentence. The page's key-metric cells read only this. Built from the run's saved files, so old runs get it."""
+    aw = f.get("goal") == "awareness"
+    cur = f.get("currency") or "EUR"
+    o = next((x for x in sim_options if x.get("chosen") and x.get("variant") == "main"), {}) or {}
+    src = {"leads": ("leads", o), "cost per lead": ("cpl", o), "mqls": ("mql", f), "cost per mql": ("cost_per_mql", f)}
+    word = str(f.get("lead_word") or "lead").lower()  # V25: the run's own word for a lead ("sign-ups")
+    named = {"leads": word + "s", "cost per lead": "cost per " + word}
+    src.update({named["leads"]: src["leads"], named["cost per lead"]: src["cost per lead"]})
+
+    def row(key, unit, place="main"):
+        slug, base = src.get(key, (re.sub(r"[^a-z0-9]+", "_", key), f))
+        vals = [base.get("%s_%s" % (slug, q)) for q in ("p10", "p50", "p90")]
+        basis = f.get(slug + "_basis") if base is f else None
+        own = re.sub(r"[^a-z0-9]+", "_", key)
+        if vals[1] is None and own != slug:  # an estimate under the metric's own name (V174: mqls_p50 on an awareness run)
+            slug, base = own, f
+            vals, basis = [f.get("%s_%s" % (own, q)) for q in ("p10", "p50", "p90")], f.get(own + "_basis")
+        status = "none" if vals[1] is None else "estimate" if basis else "simulated"
+        r = {"key": key, "unit": unit, "currency": cur if unit == "money" else None, "p10": vals[0], "p50": vals[1],
+             "p90": vals[2], "status": status, "basis": basis, "place": place}
+        if status == "none":
+            r["p10"] = r["p90"] = None
+            r["basis"] = "no range in this run"
+        return r
+
+    def unit_of(key):
+        return ("money" if key.startswith("cost") else "decimal" if key == "frequency"
+                else "percent" if "share" in key else "count")
+    rows, seen = [], set()
+    for key, unit in OBJECTIVE_METRICS["awareness" if aw else "growth"]:
+        key = named.get(key, key)
+        if key == "share of voice" and f.get("share_of_voice_p50") is None and \
+                "share of voice" not in [str(k).lower() for k in f.get("key_metrics") or []]:
+            continue
+        rows.append(row(key, unit))
+        seen.add(key)
+    for k in f.get("key_metrics") or []:
+        key = str(k).lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        r = row(key, unit_of(key))
+        built = (aw and "mql" in key and (f.get("offer_detail") or {}).get("gated")) or \
+                (key == "share of voice" and re.search(r"(?i)\bPR\b", str(f.get("campaign_focus") or "")))  # V182: PR-led runs show it up front
+        if r["status"] == "estimate" and re.search(OTHER_GOAL["awareness" if aw else "growth"], key) and not built:
+            r["place"] = "more"
+        rows.append(r)
+    pct, ceiling = f.get("prob_under_ceiling_pct"), f.get("ceiling_value")
+    per = f.get("max_cost_per") or "MQL"
+    if pct is not None and ceiling is not None:
+        conf = "%d%% chance of staying under %s per %s" % (pct, sym(ceiling, cur), per)
+    elif aw and f.get("new_visitors_p10") is not None:
+        conf = "Likely %s to %s new visitors" % ("{:,}".format(round(f["new_visitors_p10"])), "{:,}".format(round(f["new_visitors_p90"])))
+    else:
+        conf = None
+    return {"schema": RESULTS_SCHEMA, "currency": cur, "metrics": rows, "chance_pct": pct, "ceiling": ceiling,
+            "per": per, "confidence": conf}
+
+
+NOTE_MARKERS = re.compile(r"\[NEED|\b[\w./-]+\.(?:md|json)\b|§|script limit|\(pick\)|\bMISSING\b", re.I)
+
+
+def plain_note(s, limit=110):
+    """V182: one Notes item in plain English: no file names, section refs, [NEED …] markers or internal phrases; the
+    first clause only, at most `limit` characters, cut on a word."""
+    s = re.sub(r"\s*\([^)]*(?:\.md|\.json|§|script limit|\bpick\b)[^)]*\)", "", str(s))
+    s = re.sub(r"\[NEED[^\]]*\]?", "", s)
+    s = re.sub(r"\b[\w./-]+\.(?:md|json)\b|§\s*\d*", "", s)
+    s = re.sub(r"\s+", " ", s.split(";")[0]).strip(" ,.;:-")
+    if len(s) > limit:
+        s = s[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "…"
+    return s[:1].upper() + s[1:] if s else s
+
+
+def card_note(f, rec_data):
+    """V182: the Notes items under the front card, plain English, most useful first: the upside (unverified), the cost
+    per result for a 70% chance, the reference target, then the gaps. The page shows three; the rest sit behind "more"."""
+    cur = f.get("currency") or "EUR"
+    per = f.get("max_cost_per") or "MQL"
+    items = []
+    up = rec_data.get("upside") if isinstance(rec_data.get("upside"), dict) else {}
+    if up.get("result"):
+        u = plain_note(up["result"], 90)
+        items.append("Upside, not verified: " + u[:1].lower() + u[1:])
+    pct, t70 = f.get("prob_under_ceiling_pct"), f.get("target_at_70")
+    if pct is not None and pct < 70 and t70 is not None:
+        items.append("For a 70%% chance: %s per %s" % (sym(t70, cur), per))
+    ref = rec_data.get("reference_target") if isinstance(rec_data.get("reference_target"), dict) else {}
+    if isinstance(ref.get("cost_per_mql"), (int, float)) and isinstance(ref.get("chance"), (int, float)):
+        items.append("At a %s target: %d%% chance" % (sym(ref["cost_per_mql"], cur), round(100 * ref["chance"])))
+    for g in rec_data.get("gaps") or []:
+        g = plain_note(g)
+        if g and not g.lower().startswith("from public"):  # W1 connect lines live on the step cards
+            items.append(g)
+    return items or None
 
 
 def estimated_metrics(doc, f):
@@ -2344,6 +2458,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
         reach_estimate(f, raw_opt)
         sov_estimate(f, data("02-content"), data("06-strategy"), pr_placements(b, raw_opt))
         mql_estimate(f, data("08-media-plan"), f.get("budget_total"))
+    elif "share of voice" in [str(k).lower() for k in f.get("key_metrics") or []]:  # V182: chosen on a growth run too
+        sov_estimate(f, data("02-content"), data("06-strategy"))
     # Lead-to-MQL rate where the chosen option's P50 cost per MQL crosses the ceiling, interpolated
     # between the two sweep points either side of it (08-simulation.json data.lead_to_mql_sweep).
     f["lead_to_mql_breakeven"] = None
@@ -2714,8 +2830,8 @@ def build_front(b, st, run, docs, steps_by_key, rec, story, sim_meta, sim_option
             if isinstance(suggest, str) and MQL_WORD.search(suggest):
                 rest = [x for x in alt if x != found]
                 suggest, how_s = (rest[0] if rest else None), "%s.json: next line without MQL (awareness run)" % step_file
-        r["found"] = plain_line(found, sim_options) if isinstance(found, str) else found  # text only; a structured value stays as it is
-        r["suggest"] = plain_line(suggest, sim_options) if isinstance(suggest, str) else suggest
+        r["found"] = plain_line(found, sim_options, f.get("currency")) if isinstance(found, str) else found  # text only; a structured value stays as it is
+        r["suggest"] = plain_line(suggest, sim_options, f.get("currency")) if isinstance(suggest, str) else suggest
         if found:
             derived(r, "found", how_f)
         else:
@@ -2833,6 +2949,21 @@ FAQ_RULE_ROI = ("To show ROI: confirmed deal value and gross margin (inputs file
                 "plus win rates from MQL to SQL, opportunity and deal for the pipeline view.")
 
 
+def channel_slug(c):
+    return re.sub(r"[^a-z0-9]+", "-", str(c).lower()).strip("-")
+
+
+def plan_names(label, channels):
+    """V182: an option label names channels as the plan does ("TLDR AI $12,500 + Reddit $7,500"), never by their ids
+    ("tldr-ai $12,500 / reddit $7,500")."""
+    hit = False
+    for c in sorted([c for c in channels or [] if isinstance(c, str)], key=len, reverse=True):
+        slug = channel_slug(c)
+        if slug and slug != c and re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(slug), label):
+            label, hit = re.sub(r"(?<![\w-])%s(?![\w-])" % re.escape(slug), c, label), True
+    return re.sub(r"\s/\s", " + ", label) if hit else label
+
+
 def build_front_v3(b, docs, f, rail, story, sim_options, front_sens):
     """The v7 front page's own datasets: v3_options (cost per MQL, or per new visitor for awareness,
     by option), v3_daily (spend and MQLs added up day by day, the chosen option's
@@ -2859,8 +2990,13 @@ def build_front_v3(b, docs, f, rail, story, sim_options, front_sens):
             c = {q: base.get("cost_per_mql_" + q) for q in ("p10", "p50", "p90")}
             o = dict(o, prob_under_ceiling=base.get("prob_under_ceiling"))
         label = o.get("label") or o["id"]
+        label = re.sub(r"^%s:\s*" % re.escape(str(o["id"])), "", label) or label  # V182: "bolder-2-lean: tldr-ai ..." drops its id
+        label = plan_names(label, data("06-strategy").get("channels"))
         # "EUR 5,200 LinkedIn lead gen" reads "LinkedIn lead gen €5,200"
         short = re.sub(r"^(?:EUR|€)\s?([\d,.]+)\s+(.+)$", r"\2 €\1", re.split(r",\s| \(", label)[0].strip())
+        if re.match(r"(?i)^same (budget|mix|channels?)$", short) and o.get("budget") is not None:  # V182: never a bare "Same budget"
+            short = "%s over %s days" % (sym(o["budget"], f.get("currency")), o.get("days")) if o.get("days") else \
+                    "%s, %s" % (sym(o["budget"], f.get("currency")), short.lower())
         row = {"key": o["id"], "short": short, "label": label, "chosen": bool(o.get("chosen")),
                "p10": c.get("p10"), "p50": c.get("p50"), "p90": c.get("p90"),
                "under_pct": int(round(100 * o["prob_under_ceiling"])) if o.get("prob_under_ceiling") is not None else None,
@@ -3477,7 +3613,11 @@ def precheck(b, st):
         return  # older runs keep their own shape and are read as they are
     done = [k for k in STEP_FILES if ((st.get("steps") or {}).get(k) or {}).get("status") == "done"]
     need_report = check_step.version(st.get("plugin_version")) < RENDER_FROM  # newer runs: the builder renders it
-    fixes = [p for k in done for p in check_step.check(b.run_dir, k, need_report=need_report)[0] if "is missing" in p]
+    was, check_step.WRITE_FIXES = check_step.WRITE_FIXES, False  # V186: a build only reads the run, never fixes it
+    try:
+        fixes = [p for k in done for p in check_step.check(b.run_dir, k, need_report=need_report)[0] if "is missing" in p]
+    finally:
+        check_step.WRITE_FIXES = was
     fixes += ["%s names runs/%s, which is not in runs/: write it as plain text, not a path" % (", ".join(sorted(f)[:3]), r)
               for r, f in sorted(missing_run_refs(b).items())]
     if fixes:
@@ -3550,6 +3690,10 @@ def build(run_dir, out_dir=None):
         if fixed is not docs.get("10-recommendation"):
             ev = b.load_json(os.path.basename(fixed.get("evidence") or "10-recommendation.evidence.json"))
             reports["10-recommendation"] = render.render_step(fixed, ev, b._wording)
+    own = b.load_json("10-results.json")  # V182: the final step's file; old runs: built here from their saved files
+    front[0]["results"] = own if isinstance(own, dict) and own.get("schema") == RESULTS_SCHEMA else results_doc(front[0], sim_options)
+    rdoc = docs.get("10-recommendation") or {}
+    front[0]["card_notes"] = card_note(front[0], dict(rdoc.get("data") or {}, gaps=rdoc.get("gaps")))
     v3_options, v3_daily, v3_calendar = build_front_v3(b, docs, front[0], rail, story, sim_options, front_sens)
     faq = build_faq(b, st, docs, rec, front[0], sim_meta, sim_options)
 

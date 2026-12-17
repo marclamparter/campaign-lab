@@ -61,7 +61,7 @@ Plugin (`${CLAUDE_PLUGIN_ROOT}`, read-only):
 ├── templates/company/   ← empty inputs, brand, ideas and connections file
 ├── templates/project/   ← learnings.md and benchmarks/channels.md for a new project
 ├── dashboard/           ← page template and the v7 page
-└── example/             ← the five examples (companies/, runs/example-*)
+└── example/             ← the six examples (companies/, runs/example-*)
 ```
 
 Project (the working folder, set up by `/campaign-lab:run` on first use, or `/campaign-lab:setup`):
@@ -230,7 +230,8 @@ These rules are split so each step reads only what it needs; `must-read.json` li
 - `rules-run.md`: every step of a run. The coordinator reads it with `rules.md` at the start of every run: briefs, passes, checks, times, wording.
 - `rules-setup.md`: Setup (checkpoint 0). The coordinator reads it before the Setup screens.
 - `rules-research.md`: Phase 1 — Research and checkpoint 1. The coordinator reads it before the research wave (steps 1–5) and checkpoint 1.
-- `rules-decisions.md`: Phase 2 — Decisions and checkpoint 2. The coordinator reads it before the strategy, the challenge and checkpoint 2.
+- `rules-decisions.md`: Phase 2 — Decisions: the strategy. The coordinator reads it before the strategy.
+- `rules-challenge.md`: Phase 2 — The challenge and checkpoint 2. The coordinator reads it before the challenge, the bolder options' balance and checkpoint 2.
 - `rules-copy.md`: Phase 3 — Copy and the verifier. The coordinator reads it before copy and the verifier.
 - `rules-plan.md`: Phase 3 — Media plan and checkpoint 3. The coordinator reads it before the media plan and checkpoint 3.
 - `rules-simulation.md`: Phase 3 — Simulation, recommendation and wrap-up. The coordinator reads it before the simulation files, the recommendation and the wrap-up.

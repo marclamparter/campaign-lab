@@ -1,0 +1,134 @@
+{
+ "metric": "cost_per_mql",
+ "bar": 0.7,
+ "target": 973.0,
+ "locks": {
+  "budget": "fixed",
+  "target": false,
+  "days": false
+ },
+ "must_use": [],
+ "start": {
+  "budget": 25000,
+  "days": 42,
+  "parts": [
+   {
+    "part": "tldr-ai",
+    "channel": "tldr-ai",
+    "share": 0.52,
+    "budget": 13000,
+    "results_p50": 11.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "reddit",
+    "channel": "reddit",
+    "share": 0.36,
+    "budget": 9000,
+    "results_p50": 21.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "devopsish",
+    "channel": "devopsish",
+    "share": 0.12,
+    "budget": 3000,
+    "results_p50": 2.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": 4500,
+    "capacity_source": "04-market DevOps'ish $750/week observed (S10) x 6 weekly sends",
+    "capacity_range": {
+     "low": 4500,
+     "high": 4800
+    }
+   }
+  ],
+  "chance": 0.7564,
+  "target_at_70": 862,
+  "p50": 610,
+  "volume": 41.0,
+  "volume_metric": "mql"
+ },
+ "plans_tried": 10,
+ "runs": 5000,
+ "seed": 42,
+ "pick": {
+  "budget": 25000,
+  "days": 42,
+  "parts": [
+   {
+    "part": "tldr-ai",
+    "channel": "tldr-ai",
+    "share": 0.52,
+    "budget": 13000,
+    "results_p50": 11.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "reddit",
+    "channel": "reddit",
+    "share": 0.36,
+    "budget": 9000,
+    "results_p50": 21.0,
+    "results_metric": "mql",
+    "under_floor": false,
+    "capacity": null,
+    "capacity_source": "none researched: held at the plan's share"
+   },
+   {
+    "part": "devopsish",
+    "channel": "devopsish",
+    "share": 0.12,
+    "budget": 3000,
+    "results_p50": 2.0,
+    "results_metric": "mql",
+    "under_floor": true,
+    "capacity": 4500,
+    "capacity_source": "04-market DevOps'ish $750/week observed (S10) x 6 weekly sends",
+    "capacity_range": {
+     "low": 4500,
+     "high": 4800
+    }
+   }
+  ],
+  "chance": 0.7054,
+  "target_at_70": 862,
+  "p50": 610,
+  "volume": 41.0,
+  "volume_metric": "mql"
+ },
+ "target_set": 870.0,
+ "reaches": true,
+ "changes": [
+  {
+   "lever": "target",
+   "from": 973.0,
+   "to": 870.0,
+   "chance_before": 0.7564
+  }
+ ],
+ "blocked": null,
+ "alternatives": [],
+ "choices": [
+  {
+   "id": "approve",
+   "recommended": true,
+   "chance": 0.7054
+  }
+ ],
+ "floor": 15,
+ "flags": [
+  "tldr-ai: 52% ($13,000) buys about 11 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe.",
+  "devopsish: 12% ($3,000) buys about 2 MQLs; under the 15 needed to judge it. Drop it or keep it as a probe."
+ ]
+}

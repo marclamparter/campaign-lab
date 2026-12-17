@@ -218,6 +218,20 @@ def write_checkpoint(run, st, n, what, extra, budget):
     return s
 
 
+def currency_default(region, own=None):
+    """V189: Setup's currency default follows the region answered on screen 1 (questions.json, the currency question's
+    default_by_region: US -> USD, UK -> GBP, DACH -> EUR ...); a region it doesn't name keeps the company's own currency,
+    else EUR. Returns (default, the other option offered)."""
+    qs = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference",
+                                     "questions.json"), encoding="utf-8"))
+    table = next((x.get("default_by_region") or {} for scr in qs["setup"] for x in scr if x.get("topic") == "currency"), {})
+    r = str(region or "").strip().lower()
+    hit = next((v for k, v in sorted(table.items(), key=lambda kv: -len(kv[0]))
+                if r == k.lower() or re.search(r"\b%s\b" % re.escape(k.lower()), r)), None)
+    d = hit or own or "EUR"
+    return d, ("EUR" if d != "EUR" else "USD")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Write the run's state by code (S6, E4).")
     ap.add_argument("run")

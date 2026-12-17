@@ -8,21 +8,24 @@ Last updated: 2026-11-20 (first fill, market researcher)
 
 | Channel | Metric | Range | Region | Industry | Source (date) | Note |
 |---|---|---|---|---|---|---|
-| LinkedIn | CPC | $4.80–7.90 | US | Manufacturing | Webtonic citing Ryze AI, $47M / 874 campaigns (2026-07-31, upd. 2026-10-09) [S1] | Other cited: $4.00–7.00, median $5.75 |
 | LinkedIn | CPM | $27–40 | US | Manufacturing | Webtonic citing AdLibrary (2026-07-31) [S1] | Sample not stated |
 | LinkedIn | CTR | 0.52–0.78% | US | Manufacturing | Webtonic citing Ryze AI (2026-07-31) [S1] | Document Ads median 0.62% |
-| LinkedIn | CPL | $84–125 (median ~$100) | US | Manufacturing | Webtonic citing Ryze AI (2026-07-31) [S1] | Other cited: $60–150; $50 median for gated offers |
 | LinkedIn | Lead Gen Form conv. | 10–18% of clicks | US | Manufacturing | Webtonic (2026-07-31) [S1] | Conservative agency data 6–10% |
 | LinkedIn | CPQL (cost per qualified lead) | $400–1,200 | US | Manufacturing | Webtonic citing papaverAI (2026-07-31) [S1] | Not the same as MQL: see 04-market.md |
 | LinkedIn | CPM | $50–80 | EU (UK, DE, FR, NL), broad B2B | not industrial | Smarketers 2026 benchmark, search snippet only [S11] | Low confidence: page not fetched. DACH is reported as the dearest EU market |
 | LinkedIn | CPC | €4–5 | EU | SaaS | Pettauer, citing Perfomato (2026-02-01) [S10] | Not industrial. NA comparison $8–12 |
 | Google Search | CPC | $4.28–7.70 (avg $5.70) | US | Industrial | Webtonic citing LOCALiQ 2025 (2026) [S2] | Search snippet, primary not seen |
 | Google Search | CPL | ~$86 | US | Industrial | Webtonic citing LOCALiQ 2025 [S2] | |
-| Google Search | Conversion rate | 0.5–1.3% (MDMPPC) vs 7.17% (LOCALiQ) | US | Manufacturing | Webtonic [S2] | Sources conflict strongly; plan with the low end |
+| Google Search | CTR | 1.30% (MDMPPC) | US | Manufacturing | Webtonic [S2] | The source gives MDMPPC's 1.30% as a CTR (checked 2026-12-17) |
+| Google Search | Conversion rate | 0.50% (MDMPPC) vs 7.17% (LOCALiQ) | US | Manufacturing | Webtonic [S2] | Sources conflict strongly; plan with the low end |
 | Google Search | CPC | $5.16 avg; industrial $5.26; heavy industrial $8–12 | US | Manufacturing | WebFX (2025-09-10) [S3] | Page internally inconsistent on one value |
 | Google Search | CPC | €2–5 | EU | B2B keywords, generic | Search result summary, source not verified [S27] | No DE/DACH industrial or "Cobot" CPC found: MISSING. Use Keyword Planner |
 | Manufacturing, all channels | CPL (B2B) | $103 aerospace / $294 automotive / $333 industrial / $779 construction | US | Manufacturing | WebFX (2025-09-10) [S3] | Website conversion rate industrial 1.32% |
 | Google Display, Meta, X, Reddit, YouTube | CPC, CPM, CTR, CPL | MISSING | | | | No industrial-specific public data found in this run; fill in a later run |
+
+Removed 2026-12-17: LinkedIn manufacturing CPC $4.80–7.90 and CPL $84–125 (Ryze AI withdrew those ranges because it could not document them).
+
+**Toolradar** (toolradar.com, "cost per lead benchmarks B2B SaaS"): its LinkedIn, Meta, Reddit and X ranges are **cost per MQL**, as the page labels them. Use them as cost per MQL, never as cost per lead or sign-up (checked 2026-12-17).
 
 ## Awareness benchmarks (added 2026-11-23)
 

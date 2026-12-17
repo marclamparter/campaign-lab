@@ -40,3 +40,9 @@ From the Cohere full run (2026-12-05, 1.2.0-dev.6): 93.7 minutes of machine time
 From the Polarise run (2026-12-14). Tests: `tests/test_polarise_fixes.py`.
 
 - **V174. A chosen key metric is estimated whenever it can be.** Awareness run with MQLs or cost per MQL chosen: Setup asks the lead question; the media planner records `data.visitor_to_mql` (sourced ranges) when research has them, else code uses the playbook default (§6); code estimates MQLs = new visitors × both rates and cost per MQL = budget ÷ MQLs, labelled "estimate" (V175, V176). Never fails a check; such a run may carry MQL fields. *Source:* the owner, 2026-12-14.
+
+## The LangChain run fixes (1.2.9)
+
+From the LangChain run (2026-12-17). Tests: `tests/test_results_file.py`, `tests/test_langchain_fixes.py`.
+
+- **V182. One results file.** The final step's `cl-simfiles <run> --recommendation` writes `10-results.json` by code (every chosen metric with its range or labelled estimate, unit, currency and a confidence sentence, about a second); the dashboard's key metrics read only it, and builds it from the saved files for an older run. Never a stop. *Source:* the owner, 2026-12-17.

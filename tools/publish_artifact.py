@@ -27,6 +27,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,12 +108,13 @@ def fetch(url):
         return r.read()
 
 
-def readback(spec, out):
+def readback(spec, out, old=None):
     """V74: the live artifact, read back by this script. spec (JSON) names:
       origin   the artifact's frame host, https://<artifact id>.frame.claudeusercontent.com (no other host is read)
       uploads  {dataset: upload id} as the artifact's dataset documents name them
       pages    {"read": <dir of files/<file>.json read back in full>}  or  {"checked": "<what the owner checked on the
-               live page>", "versions": {file: {"version": n, "updated": "..."}}} for all five page files
+               live page>", "versions": {file: {"version": n, "updated": "..."}}} for all five page files  or
+               {"unchanged": true, "versions": {...}}: no page file changed since the last recorded release (V187)
     Every upload is downloaded here, from the artifact, and hashed as the payload is: a read-back made of local copies
     cannot pass. Returns (live digest, what was read)."""
     import hashlib
@@ -132,7 +134,9 @@ def readback(spec, out):
         body = fetch("%s/_blob/%s" % (origin, ups[n]))
         h.update(b"data/" + (n + ".json").encode() + b"\0" + body + b"\0")
     pages = sp.get("pages") or {}
-    if pages.get("read"):
+    if pages.get("unchanged"):
+        texts, how = unchanged_pages(pages.get("versions") or {}, old or {})
+    elif pages.get("read"):
         texts = {f: json.load(open(os.path.join(pages["read"], f + ".json"), encoding="utf-8"))["text"] for f in FILES}
         how = "read back in full"
     else:
@@ -148,13 +152,33 @@ def readback(spec, out):
     return h.hexdigest(), {"data": "every upload downloaded from the artifact by tools/publish_artifact.py", "pages": how}
 
 
+def unchanged_pages(vers, old):
+    """V187: the page files need no new hand check when code confirms nothing changed since the last recorded release:
+    the live versions and update times are the ones that release recorded, and git shows no change to the five page
+    files since its tag. The earlier check or read-back carries over, named."""
+    prev = ((old.get("live") or {}).get("pages")) if isinstance((old.get("live") or {}).get("pages"), dict) else {}
+    if not old.get("release") or not prev.get("versions"):
+        raise SystemExit("not recorded: the last record has no page versions to compare; read the pages back or check them")
+    if vers != prev["versions"]:
+        raise SystemExit("not recorded: the live page versions differ from %s's; read the pages back or check them"
+                         % old["release"])
+    r = subprocess.run(["git", "diff", "--quiet", old["release"], "--"] + [os.path.relpath(os.path.join(V7, f), REPO)
+                       for f in FILES], cwd=REPO)
+    if r.returncode != 0:
+        raise SystemExit("not recorded: a page file changed since %s; read the pages back or check them" % old["release"])
+    texts = {f: open(os.path.join(V7, f), encoding="utf-8").read() for f in FILES}
+    carried = {k: prev[k] for k in ("checked", "by", "carried") if k in prev}
+    return texts, {"unchanged_since": old["release"], "by": "code: same live versions, no git change to the page files",
+                   "versions": vers, "carried": carried}
+
+
 def record(release, out, spec):
     """After a republish (or after `prepare` shows the artifact already holds this build): the title, the release and
     the payload's digest, once the live artifact read back by readback() has the same digest (V74). A hand check the
     owner reported is kept until the payload changes."""
     old = json.load(open(RECORD, encoding="utf-8")) if os.path.exists(RECORD) else {}
     d = digest(os.path.join(out, "data"))
-    ld, how = readback(spec, out)
+    ld, how = readback(spec, out, old)
     if ld != d:
         raise SystemExit("not recorded: the live artifact holds %s, this build is %s; republish it" % (ld[:12], d[:12]))
     rec = {"title": "Campaign Lab v7", "release": release,  # no link: the repo is public, the artifact's sharing is the owner's

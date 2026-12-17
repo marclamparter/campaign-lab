@@ -71,6 +71,19 @@ PLUGIN = "campaign-lab"  # plugin name: agent_type prefix and agent-memory folde
 PROTECTED = [["companies", "_template"]]  # no agent writes here, whatever its patterns say
 
 
+def own_command(cmd):
+    """V186: the plugin's own command called by its full path ("/…/bin/cl-time …", quoted or not) reads as "cl-time …",
+    so the allow-list matches the form agents use."""
+    m = re.match(r"""^(?:"([^"]*)/bin/(cl-[a-z-]+)"|'([^']*)/bin/(cl-[a-z-]+)'|(\S*)/bin/(cl-[a-z-]+))(?=\s|$)""", cmd)
+    if not m:
+        return cmd
+    root = next(g for g in (m.group(1), m.group(3), m.group(5)) if g is not None)
+    ours = os.environ.get("CLAUDE_PLUGIN_ROOT")
+    if (os.path.realpath(root) != os.path.realpath(ours)) if ours else ("campaign-lab" not in root):
+        return cmd  # another folder's bin: not the plugin's own command
+    return (m.group(2) or m.group(4) or m.group(6)) + cmd[m.end():]
+
+
 def block(msg):
     print(f"guard_write: blocked. {msg} Don't retry this call: note what you couldn't do in 'gaps' and go on "
           f"(rules.md, V155).", file=sys.stderr)
@@ -136,9 +149,11 @@ def main():
         if why:
             block(why)
     if tool == "Bash":
-        cmd = (args.get("command") or "").strip()
+        cmd = own_command((args.get("command") or "").strip())
         if cmd.startswith(TIME) and not SHELL_META.search(cmd) and cmd.split()[2:3] == ["left"]:
             sys.exit(0)
+        if cmd.startswith(CHECK) and not SHELL_META.search(cmd):
+            sys.exit(0)  # V186: every agent may check its own file (read-only apart from code's own fixes)
         prefixes = ALLOWED_COMMANDS.get(agent, [])
         if not any(cmd.startswith(p) for p in prefixes):
             block(f"{agent} may only run: cl-time <run> left <step>"

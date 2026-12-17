@@ -1,0 +1,32 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "04-market",
+  "run": "runs/example-langchain-langsmith-platform",
+  "written": "2026-12-17T12:00:00+01:00",
+  "findings": [
+    {"id": "04-F1", "text": "87% of teams run evals; only 12% very confident they detect quality regressions; 31% use production data to catch them.", "label": "observed", "evidence": [
+      {"source": "S1", "quote": "Only 12% are very confident that they can detect quality regressions in production.", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S1", "quote": "87% of teams now run evals (up from 71% last year)", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Demand"},
+    {"id": "04-F2", "text": "Observability is widespread (89% in 2026 edition); evals lag.", "label": "observed", "evidence": [
+      {"source": "S1", "quote": "Evals and observability takes the most time post-production.", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Demand"},
+    {"id": "04-F3", "text": "Search results for LangSmith terms are dominated by comparison pages; Langfuse acquired by ClickHouse (Jan 2026, per one secondary source).", "label": "observed", "evidence": [
+      {"source": "S3", "quote": "The best LangSmith alternatives & competitors, compared", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Competitors"},
+    {"id": "04-F4", "text": "Buyer words: tool sprawl, which vs why, semantic evals, token cost.", "label": "observed", "evidence": [
+      {"source": "S5", "quote": "Tired of stitching together Datadog + LangSmith (or similar)", "quote_by": "vendor", "snippet_unverified": false},
+      {"source": "S5", "quote": "without semantic evals, you can't really explain or improve behavior.", "quote_by": "buyer", "snippet_unverified": false}], "upstream": [], "section": "Buyer language"},
+    {"id": "04-F5", "text": "Security and compliance is the most-cited blocker (33%).", "label": "observed", "evidence": [
+      {"source": "S1", "quote": "Security and compliance is the most-cited blocker, at 33%.", "quote_by": "vendor", "snippet_unverified": false}], "upstream": [], "section": "Demand"},
+    {"id": "04-F6", "text": "Only keyword proxy found: 'ai observability' 590 a month, CPC $46.82.", "label": "proxy", "evidence": [
+      {"source": "S4", "quote": "590 volume with a $46.82 CPC", "quote_by": "analyst", "snippet_unverified": true}], "upstream": [], "section": "SEO"},
+    {"id": "04-F7", "text": "Langfuse-authored comparison says LangSmith bills seats on invitation; ten people $390 a month (competitor claim, search summary).", "label": "inferred", "evidence": [
+      {"source": "S3", "quote": "none", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Competitors"}
+    ,
+    {"id": "04-F101", "text": "Public research only: no rate card found for TechCrunch branded content, The Information, VentureBeat, Hacker News or the AI Engineer World's Fair; those rows keep their fit with labelled estimates.", "label": "observed", "evidence": [], "upstream": [], "section": "Channels"},
+    {"id": "04-F102", "text": "TLDR AI is the best-fitting paid dev newsletter (about 1.1M subscribers, 47% open) but its price is not published; third-party claims run $3,000-$18,000 (EUR 2,801-16,806) per placement, up to two thirds of the EUR 25,000 budget.", "label": "proxy", "evidence": [{"source": "S11", "quote": "none", "quote_by": "vendor", "snippet_unverified": true}, {"source": "S14", "quote": "none", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Channels"},
+    {"id": "04-F103", "text": "Latent Space (about 200K subscribers) sells no ads and works with PR teams about a month before announcements: an earned PR target, fits a PR-led plan.", "label": "observed", "evidence": [{"source": "S13", "quote": "none", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Channels"},
+    {"id": "04-F104", "text": "Competitors get coverage in tech and funding press (Braintrust $80M Series B, Feb 2026; Langfuse acquired by ClickHouse, Jan 2026); no competitor ad or podcast sponsorship found.", "label": "observed", "evidence": [{"source": "S19", "quote": "none", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Channels"},
+    {"id": "04-F105", "text": "Generic US B2B SaaS CPL (EUR 168-327) gives derived cost per MQL of EUR 467-908; the run's trace-based MQL is stricter, so these are cross-checks only. A EUR 25,000 budget buys roughly 28-53 such MQLs.", "label": "proxy", "evidence": [{"source": "S18", "quote": "none", "quote_by": "none", "snippet_unverified": false}], "upstream": [], "section": "Cost per MQL"},
+    {"id": "04-F106", "text": "Developer ad networks are cheap (CPM $3.10-8.00, CTR about 0.12%) but low-fit for a launch; Meta fit 1.", "label": "observed", "evidence": [{"source": "S10", "quote": "none", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Channels"}
+  ],
+  "decisions": ["04-D1", "04-D2"]
+}

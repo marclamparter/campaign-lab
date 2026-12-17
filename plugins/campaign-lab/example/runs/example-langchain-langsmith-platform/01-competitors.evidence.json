@@ -1,0 +1,15 @@
+{
+  "schema": "campaign-lab/evidence@1",
+  "step": "01-competitors",
+  "run": "runs/example-langchain-langsmith-platform",
+  "written": "2026-12-17T12:00:00+01:00",
+  "findings": [
+    {"id": "01-F1", "text": "Gartner Peer Insights category lists LangSmith, Braintrust, Langfuse, Maxim, Opik, Pydantic Logfire, Microsoft Foundry.", "label": "observed", "evidence": [{"source": "S2", "quote": "Pydantic Logfire, Microsoft Foundry, LangSmith, Maxim, Opik, Braintrust, Langfuse", "quote_by": "analyst", "snippet_unverified": true}], "upstream": [], "section": "Cross-check"},
+    {"id": "01-F2", "text": "Braintrust $80M Series B, ICONIQ, $800M valuation, 2026-02-17.", "label": "observed", "evidence": [{"source": "S4", "quote": "Braintrust lands $80M funding round to become the observability layer for AI", "quote_by": "editorial", "snippet_unverified": true}], "upstream": [], "section": "Earned"},
+    {"id": "01-F3", "text": "Langfuse acquired by ClickHouse, Jan 2026; kept open-source licence.", "label": "observed", "evidence": [{"source": "S5", "quote": "Langfuse was acquired by ClickHouse", "quote_by": "analyst", "snippet_unverified": true}], "upstream": [], "section": "Earned"},
+    {"id": "01-F4", "text": "AgentCore supports LangGraph, LangChain, LlamaIndex, CrewAI, Strands Agents.", "label": "observed", "evidence": [{"source": "S7", "quote": "supports LangGraph, LangChain, LlamaIndex, CrewAI, Strands", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Deployment"},
+    {"id": "01-F5", "text": "Arize and PostHog publish LangSmith-alternatives comparison pages.", "label": "inferred", "evidence": [{"source": "S1", "quote": "Best LangSmith alternatives at a glance", "quote_by": "vendor", "snippet_unverified": true}], "upstream": [], "section": "Owned"},
+    {"id": "01-F6", "text": "Search for TechCrunch/VentureBeat coverage of rivals returned none; not observed, not absent.", "label": "inferred", "evidence": [], "upstream": [], "section": "Earned"}
+  ],
+  "decisions": ["01-D1"]
+}

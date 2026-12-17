@@ -1,0 +1,5 @@
+{"schema":"campaign-lab/evidence@1","step":"07-copy","run":"runs/example-langchain-langsmith-platform","written":"2026-12-17T18:10:00+01:00",
+"findings":[
+{"id":"07-F1","text":"Hook A quotes the survey word for word, survey named.","label":"observed","evidence":[{"source":"04-F1","quote":"Only 12% are very confident that they can detect quality regressions in production.","quote_by":"vendor","snippet_unverified":false}],"upstream":["04-F1"],"section":"Hook"},
+{"id":"07-F2","text":"Klarna (P13) and Workday (P14) left out of this copy.","label":"observed","evidence":[],"upstream":["P13","P14"],"section":"Proof"}],
+"decisions":["07-D1"]}

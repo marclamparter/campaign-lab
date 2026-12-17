@@ -50,3 +50,9 @@ Tests: `tests/test_content_offer.py` and `tests/test_channels.py`, names startin
 From the Polarise full run (2026-12-14, 1.2.5, an awareness run with a PR focus in DACH). Each fix is a rule, a code check and a test (`tests/test_polarise_fixes.py`).
 
 - **V169. The brand auditor records each proof point in the copy language.** `05-brand.json` → `data.copy_language` (inputs §5); when it is not English, the brand file's proof-point table has a `Quote (<language>)` column with each claim word for word from the company's own page in that language, or `none: <why>`, never a translation. `cl-check-step` fails a table without the column or with an empty cell. *Source:* the Polarise run (2026-12-14, 1.2.5), owner's decision 2026-12-14.
+
+## The LangChain run fixes (1.2.9)
+
+From the LangChain run (2026-12-17). Tests: `tests/test_results_file.py`, `tests/test_langchain_fixes.py`.
+
+- **V186. Code joins the market briefs; agents may run their checks.** When `raw/04-market-channels.json` is newer than `04-market.json`, or `04-market.json` has no channels, `cl-check-step <run> 04-market` copies its data and findings in (a soft flag says so), never a stop. The guard reads the plugin's own command by its full path (`…/bin/cl-time`) as the command, and every agent may run `cl-check-step`. *Source:* the LangChain run: the join was skipped twice and four agents were blocked from `cl-time left` and `cl-check-step`.

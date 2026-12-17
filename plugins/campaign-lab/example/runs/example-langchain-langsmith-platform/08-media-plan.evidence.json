@@ -1,0 +1,8 @@
+{
+ "step": "08-media-plan",
+ "evidence": [
+  {"id": "E1", "url": "https://advertise.tldr.tech/", "accessed": "2026-12-17", "quote": "47% open rate", "note": "TLDR AI 1.15M subs; no price, no click rate listed"},
+  {"id": "E2", "url": "https://affectgroup.com/blog/reddit-ads-ctr-and-cpc-in-the-us-weak-average-and-optimal-benchmarks/", "accessed": "2026-12-17", "quote": "average $1.30-$2.90, optimal $0.60-$1.30", "note": "via search summary, page not opened; Stackmatix tech/SaaS $0.50-2.00 also seen"}
+ ],
+ "sim": {"file": "raw/08-media-plan-sim.json", "runs": 5000, "chance_under_870": {"bolder-2-lean": 0.92, "bolder-2": 0.91, "bolder-2-long": 0.90}}
+}

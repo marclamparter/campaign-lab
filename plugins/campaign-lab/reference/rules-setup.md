@@ -60,3 +60,7 @@ From the Cohere full run (2026-12-05, 1.2.0-dev.6): 93.7 minutes of machine time
 From the Polarise full run (2026-12-14, 1.2.5, an awareness run with a PR focus in DACH). Each fix is a rule, a code check and a test (`tests/test_polarise_fixes.py`).
 
 - **V171. Awareness and PR runs offer share of voice by default.** An Awareness objective, or a focus or style that is PR, puts share of voice in "Use these" at the key metrics screen, beside the simulated metrics, marked "estimated" (`simulated: false`, `suggested: true`; playbook §2a). Its baseline is the dated earned items for the company and the competitor set (02-content). The Setup check fails an awareness or PR run whose metrics neither have it nor record that the owner dropped it. *Source:* the Polarise run (2026-12-14, 1.2.5), share of voice was the campaign's own focus but was only added at checkpoint 1; owner's decision 2026-12-14.
+
+## The LangChain run fixes (1.2.9)
+
+- **V189. Channels right after the mode; the currency follows the region.** Setup screen 4 asks paid, organic or mixed, then the channels, then duration and launch; screen 6 asks currency, budget and max cost. The currency's default follows the region from screen 1 (`questions.json`, `default_by_region`: US → USD, UK → GBP, DACH → EUR, Switzerland → CHF; otherwise the company's own), and the owner can still change it. *Source:* the owner's approved mockup, 2026-12-17.

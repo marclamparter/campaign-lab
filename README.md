@@ -2,7 +2,7 @@
 
 **Simulate your campaign before you spend, to choose the best strategy and budget.**
 
-**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the five examples (Claude Design, KUKA, Perplexity Search API, Harvey Command Center and Supabase Database), Architecture with the agent pop-ups, and a preview of the questions a run asks.
+**Live demo, no login:** [marclamparter.github.io/campaign-lab/demo](https://marclamparter.github.io/campaign-lab/demo/) — the dashboard with the six examples (Claude Design, KUKA, Perplexity Search API, Harvey Command Center, Supabase Database and LangChain LangSmith Platform), Architecture with the agent pop-ups, and a preview of the questions a run asks.
 
 **A lean campaign simulator for Claude Code, as a plugin, for planning before budget is committed.** A team of AI agents researches how the market and competitors advertise and where the audience can be reached, then proposes a few options side by side, each with its channel mix, funnel, budget and forecast range, drafts mock-up copy (angle, keywords, one call to action) and simulates each option thousands of times. You choose at the checkpoints; the run ends with one recommendation for the chosen path. **Nothing is published and no money is spent.** The forecast is cost per marketing qualified lead (MQL) for lead gen, reach and cost per new visitor for awareness, always as a range: directional, not a guarantee, so refine and re-run. Quick runs take under 30 minutes, full runs under 60.
 
@@ -59,15 +59,16 @@ On the dashboard, "Run in Claude Code" copies `/campaign-lab:run`, for you to pa
 
 ## Try the examples
 
-Setup copies five finished example runs into your project:
+Setup copies six finished example runs into your project:
 
 - **Anthropic, Claude Design** (lead gen, US first then UK, mixed paid and organic): `runs/example-claude-design/`, company folder `companies/anthropic/`.
 - **KUKA, robot linear units** (awareness, DACH, paid LinkedIn and Google Search): `runs/example-kuka-linear-units/`, company folder `companies/kuka/`. It shows how an awareness run differs: no MQL fields, a ceiling per new visitor, CPM and reach targets.
 - **Perplexity, Search API** (lead gen, US, mixed: TLDR AI newsletter and Reddit ads plus organic comparison pages): `runs/example-perplexity-search-api/`, company folder `companies/perplexity/`. A lead is an API sign-up; an MQL is a sign-up that buys credits.
 - **Harvey, Command Center** (lead gen, US law firms, mixed: LinkedIn, Google Search and a trade newsletter around a gated benchmark report): `runs/example-harvey-command-center/`, company folder `companies/harvey/`. A real Full run on 1.2.0-dev.10.
 - **Supabase, Database** (lead gen, US developers, mixed): `runs/example-supabase-database/`, company folder `companies/supabase/`. A real Full run on 1.2.0-dev.18 with the two-level objective (focus left to research).
+- **LangChain, LangSmith Platform** (lead gen, US AI engineers, mixed: a PR-led eval kit with TLDR AI newsletter ads and Reddit): `runs/example-langchain-langsmith-platform/`, company folder `companies/langchain/`. A real Full run on 1.2.8, with share of voice estimated and an unverified upside shown beside the plan.
 
-Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen, full)", "Example · KUKA Robot periphery (awareness, full)", "Example · Perplexity Search API (lead gen, quick)", "Example · Harvey Command Center (lead gen, full)" and "Example · Supabase Database (lead gen, full)"; your own runs are added as "1 · <Company> <Product> (<type>, quick|full)", 2, 3 ….
+Start with any run's `10-recommendation.md`, or type `/campaign-lab:dashboard`: the Run dropdown shows "Example · Anthropic Claude Design (lead gen, full)", "Example · KUKA Robot periphery (awareness, full)", "Example · Perplexity Search API (lead gen, quick)", "Example · Harvey Command Center (lead gen, full)", "Example · Supabase Database (lead gen, full)" and "Example · LangChain LangSmith Platform (lead gen, full)"; your own runs are added as "1 · <Company> <Product> (<type>, quick|full)", 2, 3 ….
 
 ## A run
 
@@ -108,7 +109,7 @@ To go deeper, connect the tool the step names: for example Google Ads Keyword Pl
 | `companies/<company>/`: inputs, brand file, idea bank, connections | `reference/rules.md` (with the per-phase `rules-*.md`) and `reference/playbook.md`: the rules every run follows |
 | `runs/<date>-<company>-<name>/`: one file per step, `10-recommendation` first | `agents/`, `skills/`: the 10 agents, the coordinator and the copied marketing skills |
 | `learnings.md`, `benchmarks/channels.md`: grow with every run | `scripts/`, `bin/`, `hooks/`: plain code, the `cl-*` commands and the guards |
-| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the five examples (Claude Design, KUKA, Perplexity Search API, Harvey Command Center, Supabase Database) |
+| `dashboard/preview.html`: built by `/campaign-lab:dashboard` | `example/`: the six examples (Claude Design, KUKA, Perplexity Search API, Harvey Command Center, Supabase Database, LangChain LangSmith Platform) |
 
 Your project's `.gitignore` keeps company folders, runs, keys and the built dashboard out of git. To change the playbook for one project, put your own `playbook.md` in the project folder: it wins over the plugin's.
 

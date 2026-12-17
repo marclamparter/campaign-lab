@@ -1,0 +1,295 @@
+{
+ "schema": "campaign-lab/timing@1",
+ "started": "2026-12-17T15:43:44+01:00",
+ "ended": "2026-12-17T17:20:48+01:00",
+ "passes": [
+  {
+   "step": "01-competitors",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T15:56:56+01:00",
+   "ended": "2026-12-17T15:59:26+01:00",
+   "seconds": 150
+  },
+  {
+   "step": "04-market",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T15:56:56+01:00",
+   "ended": "2026-12-17T15:59:56+01:00",
+   "seconds": 180
+  },
+  {
+   "step": "04-market-channels",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T15:56:56+01:00",
+   "ended": "2026-12-17T15:59:56+01:00",
+   "seconds": 180
+  },
+  {
+   "step": "05-brand",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T15:56:56+01:00",
+   "ended": "2026-12-17T15:59:36+01:00",
+   "seconds": 160
+  },
+  {
+   "step": "02-content",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T15:59:34+01:00",
+   "ended": "2026-12-17T16:01:37+01:00",
+   "seconds": 123
+  },
+  {
+   "step": "03-ads",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T15:59:34+01:00",
+   "ended": "2026-12-17T16:00:51+01:00",
+   "seconds": 77
+  },
+  {
+   "step": "05-brand",
+   "why": "narrow",
+   "by": "agent",
+   "started": "2026-12-17T15:59:50+01:00",
+   "ended": "2026-12-17T16:00:15+01:00",
+   "seconds": 25
+  },
+  {
+   "step": "04-market",
+   "why": "retry",
+   "by": "agent",
+   "started": "2026-12-17T16:00:05+01:00",
+   "ended": "2026-12-17T16:02:00+01:00",
+   "seconds": 115
+  },
+  {
+   "step": "inputs-merge",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T16:02:10+01:00",
+   "ended": "2026-12-17T16:02:33+01:00",
+   "seconds": 23
+  },
+  {
+   "step": "checkpoint-1",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T16:02:41+01:00",
+   "ended": "2026-12-17T16:43:51+01:00",
+   "seconds": 2470
+  },
+  {
+   "step": "06-strategy",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T16:43:59+01:00",
+   "ended": "2026-12-17T16:47:25+01:00",
+   "seconds": 206
+  },
+  {
+   "step": "05-brand",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-17T16:43:59+01:00",
+   "ended": "2026-12-17T16:45:00+01:00",
+   "user_requested": "Check the exact Klarna and Workday wording before it goes into copy.",
+   "seconds": 61
+  },
+  {
+   "step": "06a-challenge",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T16:47:33+01:00",
+   "ended": "2026-12-17T16:50:06+01:00",
+   "seconds": 153
+  },
+  {
+   "step": "06a-balance",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T16:50:11+01:00",
+   "ended": "2026-12-17T16:50:33+01:00",
+   "seconds": 22
+  },
+  {
+   "step": "checkpoint-2",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T16:50:38+01:00",
+   "ended": "2026-12-17T16:55:32+01:00",
+   "seconds": 294
+  },
+  {
+   "step": "06-strategy",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-17T16:55:32+01:00",
+   "ended": "2026-12-17T16:57:20+01:00",
+   "seconds": 108
+  },
+  {
+   "step": "07-copy",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T16:57:32+01:00",
+   "ended": "2026-12-17T16:59:34+01:00",
+   "seconds": 122
+  },
+  {
+   "step": "08-media-plan",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T16:57:32+01:00",
+   "ended": "2026-12-17T16:59:24+01:00",
+   "seconds": 112
+  },
+  {
+   "step": "08-media-plan",
+   "why": "retry",
+   "by": "agent",
+   "started": "2026-12-17T16:59:29+01:00",
+   "ended": "2026-12-17T16:59:52+01:00",
+   "seconds": 23
+  },
+  {
+   "step": "07-verify",
+   "why": "first",
+   "by": "agent",
+   "started": "2026-12-17T16:59:40+01:00",
+   "ended": "2026-12-17T17:01:25+01:00",
+   "seconds": 105
+  },
+  {
+   "step": "07-copy",
+   "why": "narrow",
+   "by": "agent",
+   "started": "2026-12-17T17:01:42+01:00",
+   "ended": "2026-12-17T17:01:59+01:00",
+   "seconds": 17
+  },
+  {
+   "step": "checkpoint-3",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T17:02:08+01:00",
+   "ended": "2026-12-17T17:09:40+01:00",
+   "seconds": 452
+  },
+  {
+   "step": "08-media-plan",
+   "why": "checkpoint",
+   "by": "agent",
+   "started": "2026-12-17T17:09:40+01:00",
+   "ended": "2026-12-17T17:10:10+01:00",
+   "seconds": 30
+  },
+  {
+   "step": "08-simulation",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T17:10:41+01:00",
+   "ended": "2026-12-17T17:10:45+01:00",
+   "seconds": 4
+  },
+  {
+   "step": "10-recommendation",
+   "why": "first",
+   "by": "coordinator",
+   "started": "2026-12-17T17:10:50+01:00",
+   "ended": "2026-12-17T17:11:19+01:00",
+   "seconds": 29
+  }
+ ],
+ "waits": [
+  {
+   "what": "question",
+   "started": "2026-12-17T15:43:58+01:00",
+   "ended": "2026-12-17T15:50:12+01:00",
+   "seconds": 374
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T15:50:16+01:00",
+   "ended": "2026-12-17T15:50:44+01:00",
+   "seconds": 28
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T15:50:50+01:00",
+   "ended": "2026-12-17T15:51:55+01:00",
+   "seconds": 65
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T15:51:59+01:00",
+   "ended": "2026-12-17T15:52:37+01:00",
+   "seconds": 38
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T15:52:41+01:00",
+   "ended": "2026-12-17T15:53:36+01:00",
+   "seconds": 55
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T15:53:43+01:00",
+   "ended": "2026-12-17T15:55:34+01:00",
+   "seconds": 111
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T15:55:38+01:00",
+   "ended": "2026-12-17T15:56:12+01:00",
+   "seconds": 34
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T16:03:09+01:00",
+   "ended": "2026-12-17T16:43:28+01:00",
+   "seconds": 2419
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T16:51:10+01:00",
+   "ended": "2026-12-17T16:55:06+01:00",
+   "seconds": 236
+  },
+  {
+   "what": "chat",
+   "started": "2026-12-17T17:01:36+01:00",
+   "ended": "2026-12-17T17:01:40+01:00",
+   "seconds": 4
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T17:02:55+01:00",
+   "ended": "2026-12-17T17:09:26+01:00",
+   "seconds": 391
+  },
+  {
+   "what": "question",
+   "started": "2026-12-17T17:11:28+01:00",
+   "ended": "2026-12-17T17:17:53+01:00",
+   "seconds": 385
+  }
+ ],
+ "open_wait": null,
+ "running": {
+  "competitor-scout": 0,
+  "market-researcher": 0,
+  "brand-auditor": 0,
+  "content-analyst": 0,
+  "ads-analyst": 0,
+  "strategist": 0,
+  "challenger": 0,
+  "copywriter": 0,
+  "media-planner": 0,
+  "verifier": 0
+ }
+}
