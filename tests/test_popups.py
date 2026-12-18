@@ -87,16 +87,15 @@ class Popups(unittest.TestCase):
                 cases = [(x, pill(x), True) for x in PILLS]
                 cases += [("more %d" % i, "[...document.querySelectorAll('.v7-more')].filter(e=>e.offsetParent)[%d]" % i, True) for i in range(8)]
                 cases += [("+N more", "[...document.querySelectorAll('.v4-inputs .v10-more')].filter(e=>e.offsetParent)[0]", False)]
+                t = self.load(run, w, h)  # one page per run and size; each pop-up is closed before the next opens
                 for name, js, bottom in cases:
-                    t = self.load(run, w, h)
                     if not t.ev("!!(%s)" % js):
-                        t.close()
                         continue
-                    if bottom:
-                        t.ev("scrollTo(0, document.documentElement.scrollHeight)")
-                        time.sleep(.2)
+                    t.ev("scrollTo(0, %s)" % ("document.documentElement.scrollHeight" if bottom else "0"))
+                    time.sleep(.2)
                     still, box = self.click(t, js)
-                    t.close()
+                    t.ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))")
+                    self.assertIsNone(t.ev(OPEN), "%s %s stayed open" % (run, name))
                     with self.subTest(run=run, popup=name, width=w):
                         self.assertTrue(still, "opening it moved the page")
                         self.assertTrue(box, "nothing opened")
@@ -106,6 +105,7 @@ class Popups(unittest.TestCase):
                         self.assertFalse(INTERNAL.findall(box["text"]), box["text"][:300])
                         if name == "Fallback":
                             self.assertNotIn("none", box["text"].replace("No fallback in this run", ""))
+                t.close()
 
     def test_V196_step_card_text_is_for_people(self):
         for run in self.runs:

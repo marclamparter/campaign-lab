@@ -211,6 +211,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     await frame(); await sleep(250);
     // the page redraws its charts after a resize through timers and a ResizeObserver, which needs a rendered frame;
     // on a busy machine that frame comes late, so run the same redraws now (twice: the first can resize a box)
+    closeAll();  // the page closes an open box on resize (tests/test_front_bar.py); that event can come late too
     for (var pass = 0; pass < 2; pass++) { redraw(); await frame(); }
     var sw = doc.documentElement.scrollWidth;  // no sideways scroll either
     if (sw > w + 1 && !seen['scroll' + w]) { seen['scroll' + w] = 1; fails.push({ w: w, layer: 'page', a: 'page width ' + sw + 'px', b: 'window ' + w + 'px', px: [sw - w, 0] }); }

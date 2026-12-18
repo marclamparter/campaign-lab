@@ -94,8 +94,8 @@ function runData(id) {
     return String(t == null ? "" : t).replace(/\[NEED:?\s*([^\]]*)\]/g, function (m, a) { return a.trim() ? "(still to find: " + a.trim() + ")" : "(still to find)"; })
       .replace(/^\s*\d\d[a-z]?-[a-z][a-z-]*(\.json|\.md)?:\s*/i, "").replace(/\s*\((?:inputs(?: file)?\s*§\s*\d+|launch hold [^)]*)\)/gi, "")
       .replace(/\s*\(\d\d[a-z]?-[A-Z]+\d+\)/g, "").replace(/(?:companies\/[\w-]+\/)?\binputs(?:\.md| file)?\s*§\s*\d+/gi, "the inputs file").replace(/\s*\bS\d+\s*§\s*\d+/g, "").replace(/\s*§\s*\d+/g, "")
-      .replace(/\b(\d\d[a-z]?-[a-z]+(?:-[a-z]+)*)(?:\.json|\.md)?(?:\s+gaps\[\d+\])?/g, function (m, k) { return STEPS[k] || k.replace(/^\d\d[a-z]?-/, "").replace(/-/g, " "); })
-      .replace(/\s*\((?:P(?!10\b|50\b|90\b)\d{1,3}(?:,\s*)?)+\)/g, "").replace(/\s{2,}/g, " ").trim();
+      .replace(/(?<![\w-])(\d\d[a-z]?-[a-z]+(?:-[a-z]+)*)(?:\.json|\.md)?(?:\s+gaps\[\d+\])?/g, function (m, k) { return STEPS[k] || k.replace(/^\d\d[a-z]?-/, "").replace(/-/g, " "); })
+      .replace(/\s*\((?:[PV](?!10\b|50\b|90\b)\d{1,3}(?:,\s*(?:dated)?)?)+\)/g, "").replace(/\b\d\d[a-z]?-[FD]\d+\b/g, "the finding").replace(/\s{2,}/g, " ").trim();
   }
   function pf(v) { return people(fmt(v)); }
   function plist(items) { return el("ul", null, (items || []).map(function (t) { return el("li", { text: pf(t) }); })); }
@@ -345,9 +345,10 @@ function runData(id) {
     var fields = v.fields || [];
     var hl = fields.filter(function (f) { return /^headline/i.test(f.label) && !/\n/.test(f.main || ""); })[0];
     var cta = fields.filter(function (f) { return /^cta$/i.test(f.label); })[0];
-    var name = recommended ? "Runs with the chosen option: " + fmt(v.id) : fmt(v.name || v.id);
-    var ad = el("div", { class: "d-ad", lang: (second ? langs.second : langs.main) || null }, [
-      el("div", { class: "tag", text: name + (code ? " · " + code + (second ? " market version" : " main market") : "") })]);
+    var letter = /^(?:ad|variant)[-_ ]([a-z])$/i.exec(v.name || v.id || "");  // V196: a file's own piece name (seo-measure-…) is never shown
+    var name = recommended ? "Runs with the chosen option" : letter ? "Variant " + letter[1].toUpperCase() : /^(?:[a-z0-9]+|\w+(?:[-_]\w+)+)$/.test(v.name || "x") ? "" : v.name;
+    var tag = [name, code ? code + (second ? " market version" : " main market") : ""].filter(Boolean).join(" · ");
+    var ad = el("div", { class: "d-ad", lang: (second ? langs.second : langs.main) || null }, tag ? [el("div", { class: "tag", text: tag })] : []);
     if (hl) ad.appendChild(text(hl) ? el("div", { class: "hl", text: text(hl) }) : el("div", { class: "hl", text: fmt(null) }));
     fields.forEach(function (f) {
       if (f === hl || f === cta) return;

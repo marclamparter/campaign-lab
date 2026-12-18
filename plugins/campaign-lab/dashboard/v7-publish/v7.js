@@ -40,8 +40,8 @@
   function people(t) {
     return need(t).replace(/^\s*\d\d[a-z]?-[a-z][a-z-]*(\.json|\.md)?:\s*/i, "").replace(/\s*\((?:inputs(?: file)?\s*§\s*\d+|launch hold [^)]*)\)/gi, "")
       .replace(/\s*\(\d\d[a-z]?-[A-Z]+\d+\)/g, "").replace(/(?:companies\/[\w-]+\/)?\binputs(?:\.md| file)?\s*§\s*\d+/gi, "the inputs file").replace(/\s*\bS\d+\s*§\s*\d+/g, "").replace(/\s*§\s*\d+/g, "")
-      .replace(/\b(\d\d[a-z]?-[a-z]+(?:-[a-z]+)*)(?:\.json|\.md)?(?:\s+gaps\[\d+\])?/g, function (m, k) { return STEPS[k] || k.replace(/^\d\d[a-z]?-/, "").replace(/-/g, " "); })
-      .replace(/\s*\((?:P(?!10\b|50\b|90\b)\d{1,3}(?:,\s*)?)+\)/g, "").replace(/\s{2,}/g, " ").trim();
+      .replace(/(?<![\w-])(\d\d[a-z]?-[a-z]+(?:-[a-z]+)*)(?:\.json|\.md)?(?:\s+gaps\[\d+\])?/g, function (m, k) { return STEPS[k] || k.replace(/^\d\d[a-z]?-/, "").replace(/-/g, " "); })
+      .replace(/\s*\((?:[PV](?!10\b|50\b|90\b)\d{1,3}(?:,\s*(?:dated)?)?)+\)/g, "").replace(/\b\d\d[a-z]?-[FD]\d+\b/g, "the finding").replace(/\s{2,}/g, " ").trim();
   }
   function gatedWhy(o) {  // "Ungated because the lead is …": the reason without a repeated "Ungated (recommended)." and starting in lower case
     var w = people(o.gated_why).replace(/^\s*(un)?gated\b(\s*\([^)]*\))?\s*[.:,-]?\s*/i, "").replace(/^chosen\b/i, "it was chosen").trim();
@@ -181,7 +181,7 @@
   dash.draw("v10-objective", function (el) {  // V195: the Setup type and its focus, each a tag
     var f = front(), focus = String(f.campaign_focus || "").replace(/^Focus:\s*/i, "");
     var type = f.campaign_type || (f.goal ? String(f.goal).charAt(0).toUpperCase() + String(f.goal).slice(1) : "");
-    tagField(el, [type, focus]);
+    tagField(el, [type, /^research decides$/i.test(focus) ? "" : focus]);  // not a choice: no tag
   });
   dash.draw("v10-mode", function (el) {
     var m = String(front().mode || "").toLowerCase();
@@ -335,7 +335,10 @@
 
   /* V196: the small boxes under the Recommendation: Only if, Fallback, Break-even, Confirm, Notes */
   var lines = function (a) { return a.map(function (x) { return "<div>" + x + "</div>"; }).join(""); };
-  dash.draw("v11-onlyif", function (el) { var c = front().conditions || []; el.innerHTML = lines(c.length ? c.map(function (x) { return esc(people(x)); }) : ["No conditions in this run"]); });
+  // a run can file forecast notes and gaps under conditions, and its own tool gaps under to_confirm: each pill shows only its own kind
+  var NOTE = /^(?:main forecast|blended|tighter|upside|gaps?|notes?)\b/i;
+  var OWN = /^0[1-5][a-z]?-|^07-verify|^[\w-]+:\s*from public|\b(?:bash|shell|cl-[a-z-]+|ideas bank|playbook|learnings|balance|summary|hook [A-Z]|turn (?:budget|limit)|\d+-minute|fetch(?:es|ed)|not (?:read|opened)|funnel rows)\b/i;
+  dash.draw("v11-onlyif", function (el) { var c = (front().conditions || []).filter(function (x) { return !NOTE.test(x); }); el.innerHTML = lines(c.length ? c.map(function (x) { return esc(people(x)); }) : ["No conditions in this run"]); });
   dash.draw("v11-fallback", function (el) {
     var f = front(), aw = f.goal === "awareness";
     if (!f.fallback) { el.innerHTML = lines(["No fallback in this run"]); return; }
@@ -351,8 +354,9 @@
       : (f.goal === "awareness" ? "Deal value and gross margin are not in this run." : "Connect HubSpot for your deal values.") + " Campaign cost " + esc(eur(f.budget_total || 0)) + "."]);
   });
   dash.draw("v11-confirm", function (el) {
-    var c = front().confirm || [];
-    el.innerHTML = lines(c.length ? ["<b>Settle before spending</b>"].concat(c.map(function (x) { return esc(people(x)); })) : ["Nothing to settle in this run"]);
+    var st = rows("story").filter(function (x) { return x.key === "final"; })[0] || {};  // the whole list; front holds its first five
+    var c = (Array.isArray(st.confirm) && st.confirm.length ? st.confirm : front().confirm || []).filter(function (x) { return !OWN.test(x); }).slice(0, 5);
+    el.innerHTML = lines(c.length ? ["<b>Settle before spending</b>"].concat(c.map(function (x) { return esc(capf(people(x).replace(/^default:\s*/i, ""))); })) : ["Nothing to settle in this run"]);
   });
   dash.draw("v11-notes", function (el) { el.innerHTML = lines((front().card_notes || []).map(function (x) { return esc(people(x)); })); });
   dash.onData(function () { var n = (front().card_notes || []).length; document.querySelectorAll(".v11-notes-pw").forEach(function (w) { w.hidden = !n; }); });
@@ -592,7 +596,7 @@
     redraw();
     var inp = document.querySelector('#co-q .co-opt[data-i="' + i + '"][aria-selected="true"] .co-other input'); if (inp) inp.focus();
   }
-  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end, #co-endp").forEach(function (e) { e.hidden = true; }); redraw(); if (getComputedStyle(co).position === "static") co.scrollIntoView({ block: "end", behavior: "smooth" }); }
+  function open() { co.classList.add("open"); co.classList.remove("min"); document.querySelectorAll("#co-end, #co-endp").forEach(function (e) { e.hidden = true; }); redraw(); }
   function preview() {  // plugin mode: open the preview, from the start once it has ended
     var end = document.getElementById("co-endp");
     if (!co.classList.contains("open") && (!co.classList.contains("min") || (end && !end.hidden))) { ans = {}; at = [0, 0]; inst = steps().length > 0; }

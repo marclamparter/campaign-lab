@@ -858,6 +858,18 @@
   .co-btn { font-size: 12.5px; padding: 4px 12px; border-color: color-mix(in srgb, var(--cl-ink) 14%, transparent); }
   .co-btn.primary { background: color-mix(in srgb, var(--cl-green) 84%, #fff); border-color: transparent; color: #fff; }
   .co-btn.primary:hover { background: var(--cl-green); }
+  /* V196: the install bar floats at the bottom of the window at every width; its panel unfolds upward over the page */
+  html { scroll-padding-bottom: 76px; }  /* what is scrolled or tabbed to never stops behind the bar */
+  .cl-page .cl-front .cl-main.v4 { padding-bottom: 16px; } @media (min-width: 1181px) { .cl-main.v4 { overflow: clip; } }  /* hidden would stop sticky */
+  .cl-page .cl-front .cl-main.v4 > .co { position: sticky; bottom: 16px; left: auto; transform: none; box-sizing: border-box; width: min(940px, 100%); height: var(--co-h, 40px);
+    flex: none; align-self: center; margin: auto 0 0 !important; display: flex; flex-direction: column; justify-content: flex-end; }
+  .cl-page .cl-front .cl-main.v4 > .co > * { flex: none; }
+  .co.bar:not(.open) .co-card { box-shadow: 0 4px 16px rgba(28,43,38,.10); }
+  .co .co-q { max-height: calc(100vh - 110px); overflow: auto; }
+  .co-note { align-self: center; padding: 3px 10px; border-radius: 8px; background: var(--cl-panel); }  /* readable over the page */
+  @container (max-width: 960px) { .cl-page .cl-front .cl-main.v4 > .co { width: calc(100% - 32px); margin: 16px 16px 16px !important; } }
+  .v6-timeline { flex: 0 0 auto; }  /* V196: a tall window never opens a gap between the chart and the Recommendation */
+  .v7-tag { margin-top: -5px; }  /* the header buttons set the title row's height: the tagline moves up instead */
 </style>
 <div class="cl-page" id="cl-page">
   <div class="cl-front" id="front">
@@ -929,7 +941,7 @@
           <span class="v11-pw"><button type="button" class="v6-pill" aria-expanded="false">Only if</button><div class="v11-box" role="tooltip" data-draw="v11-onlyif" data-source="front"></div></span>
           <span class="v11-pw"><button type="button" class="v6-pill" aria-expanded="false">Fallback</button><div class="v11-box" role="tooltip" data-draw="v11-fallback" data-source="front"></div></span>
           <span class="v11-pw"><button type="button" class="v6-pill" aria-expanded="false">Break-even</button><div class="v11-box" role="tooltip" data-draw="v11-breakeven" data-source="front"></div></span>
-          <span class="v11-pw"><button type="button" class="v6-pill" id="open-confirm" aria-expanded="false">Confirm</button><div class="v11-box" role="tooltip" data-draw="v11-confirm" data-source="front"></div></span>
+          <span class="v11-pw"><button type="button" class="v6-pill" id="open-confirm" aria-expanded="false">Confirm</button><div class="v11-box" role="tooltip" data-draw="v11-confirm" data-source="front story"></div></span>
           <span class="v11-pw v11-notes-pw" hidden><button type="button" class="v6-pill" aria-expanded="false">Notes</button><div class="v11-box" role="tooltip" data-draw="v11-notes" data-source="front"></div></span>
         </div>
       </section>
