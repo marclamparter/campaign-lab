@@ -847,27 +847,40 @@
   [data-draw="v3-options"] { overflow: visible; } .v11-ceil { position: absolute; right: 0; top: -15px; font: 600 10px/1.2 var(--cl-sans); color: var(--cl-ink); white-space: nowrap; } .v11-ceil.v11-in { position: static; text-align: right; margin: 0 0 2px; }
   /* V196: the install panel: same spot, unfolds upward, round on all four corners, lighter and quieter; the main button stays filled */
   .co-card { overflow: hidden; }
-  .co.open .co-card { border-radius: 14px; border-color: color-mix(in srgb, var(--cl-ink) 8%, transparent); box-shadow: 0 12px 32px rgba(28,43,38,.08); }
-  .co.open .co-q { padding: 14px 18px 10px; border-bottom: 0; }
+  .co.open .co-q { border-bottom: 0; }
   .co-chip { background: transparent; padding: 0; font: 600 10.5px/1 var(--cl-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cl-muted); }
   .co-title { font: 500 14px/1.35 var(--cl-sans); } .co-hint { font-size: 12px; margin-bottom: 8px; }
   .co-q .co-step { padding: 6px 10px; } .co-lab { font-size: 11px; } .co-alt { font-size: 11.5px; }
-  .co-step code { font-size: 12px; color: color-mix(in srgb, var(--cl-ink) 75%, transparent); }
+  .co-step code { font-size: 12px; }
   .co-copy { opacity: .6; } .co-copy:hover, .co-copy:focus-visible { opacity: 1; }
-  .co-nav { background: var(--cl-panel); border-top: 1px solid color-mix(in srgb, var(--cl-ink) 6%, transparent); padding: 8px 18px 10px; }
-  .co-btn { font-size: 12.5px; padding: 4px 12px; border-color: color-mix(in srgb, var(--cl-ink) 14%, transparent); }
-  .co-btn.primary { background: color-mix(in srgb, var(--cl-green) 84%, #fff); border-color: transparent; color: #fff; }
-  .co-btn.primary:hover { background: var(--cl-green); }
-  /* V196: the install bar floats at the bottom of the window at every width; its panel unfolds upward over the page */
-  html { scroll-padding-bottom: 76px; }  /* what is scrolled or tabbed to never stops behind the bar */
-  .cl-page .cl-front .cl-main.v4 { padding-bottom: 16px; } @media (min-width: 1181px) { .cl-main.v4 { overflow: clip; } }  /* hidden would stop sticky */
-  .cl-page .cl-front .cl-main.v4 > .co { position: sticky; bottom: 16px; left: auto; transform: none; box-sizing: border-box; width: min(940px, 100%); height: var(--co-h, 40px);
-    flex: none; align-self: center; margin: auto 0 0 !important; display: flex; flex-direction: column; justify-content: flex-end; }
-  .cl-page .cl-front .cl-main.v4 > .co > * { flex: none; }
-  .co.bar:not(.open) .co-card { box-shadow: 0 4px 16px rgba(28,43,38,.10); }
-  .co .co-q { max-height: calc(100vh - 110px); overflow: auto; }
-  .co-note { align-self: center; padding: 3px 10px; border-radius: 8px; background: var(--cl-panel); }  /* readable over the page */
-  @container (max-width: 960px) { .cl-page .cl-front .cl-main.v4 > .co { width: calc(100% - 32px); margin: 16px 16px 16px !important; } }
+  .co-btn { font-size: 12.5px; }
+  /* V196: the bar sits under the Recommendation; on wide screens its panel unfolds upward over the page */
+  @media (min-width: 1181px) {
+    .cl-main.v4 { padding-bottom: 40px; }
+    .cl-page .cl-front .cl-main.v4 > .co { position: relative; left: auto; bottom: auto; transform: none; width: min(940px, 100%); height: var(--co-h, 40px); flex: none;
+      align-self: center; margin: 14px 0 0 !important; display: flex; flex-direction: column; justify-content: flex-end; }
+    .cl-page .cl-front .cl-main.v4 > .co > * { flex: none; }
+    .co-note { position: absolute; top: 100%; left: 0; right: 0; }
+  }
+  /* V196: the console is frosted glass: the page shows through the bar softly, through the open panel only barely */
+  .co .co-card, .co.bar:not(.open) .co-card { border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cl-ink) 8%, transparent); background: color-mix(in srgb, var(--cl-panel) 60%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 2px rgba(28,43,38,.03), 0 4px 14px rgba(28,43,38,.04); }
+  .co.open .co-card { background: color-mix(in srgb, var(--cl-panel) 91%, transparent); box-shadow: 0 1px 2px rgba(28,43,38,.03), 0 14px 40px rgba(28,43,38,.09); }
+  .co.open .co-q { padding: 18px 20px 12px; }
+  .co-bar { padding: 8px 16px 8px 18px; font-size: 12.5px; }
+  .co-link { font-size: 12.5px; border-radius: 8px; padding: 3px 10px; border-color: color-mix(in srgb, var(--cl-ink) 10%, transparent); }
+  .co-link:hover { border-color: color-mix(in srgb, var(--cl-green) 40%, transparent); }
+  .co-chip { font-weight: 500; } .co-title { font-size: 15px; }
+  .co-q .co-step { padding: 7px 10px; } .co-lab { font-weight: 400; } .co-alt { margin-left: 40px; } .co-lab em { font-weight: 500; }
+  .co-run { border-color: color-mix(in srgb, var(--cl-ink) 8%, transparent); background: color-mix(in srgb, var(--cl-ink) 2%, transparent); }
+  .co-q .co-step:hover, .co-opt:hover, .co-copy:hover, .co-min:hover { background: color-mix(in srgb, var(--cl-ink) 4%, transparent); }
+  .co-nav { margin: 10px -20px -12px; padding: 10px 20px 12px; background: transparent; border-top-color: color-mix(in srgb, var(--cl-ink) 5%, transparent); }
+  .co-btn { font-weight: 500; border-radius: 10px; padding: 5px 13px; background: transparent; border-color: color-mix(in srgb, var(--cl-ink) 10%, transparent); }
+  .co-btn:hover { border-color: color-mix(in srgb, var(--cl-green) 40%, transparent); }
+  .co-btn.primary { font-weight: 500; color: var(--cl-green); background: color-mix(in srgb, var(--cl-green) 9%, var(--cl-panel)); border: 1px solid color-mix(in srgb, var(--cl-green) 18%, transparent); border-radius: 10px; }
+  .co-btn.primary:hover { color: var(--cl-green); background: color-mix(in srgb, var(--cl-green) 15%, var(--cl-panel)); border-color: color-mix(in srgb, var(--cl-green) 30%, transparent); }
+  #open-arch, #open-howto { font-weight: 500; color: var(--cl-ink); background: var(--cl-panel); border: 1px solid color-mix(in srgb, var(--cl-ink) 12%, transparent); border-radius: 10px; }  /* a matching pair */
+  #open-arch:is(:hover, :focus-visible), #open-howto:is(:hover, :focus-visible) { color: var(--cl-green); border-color: color-mix(in srgb, var(--cl-green) 40%, transparent); }
   .v6-timeline { flex: 0 0 auto; }  /* V196: a tall window never opens a gap between the chart and the Recommendation */
   .v7-tag { margin-top: -5px; }  /* the header buttons set the title row's height: the tagline moves up instead */
 </style>

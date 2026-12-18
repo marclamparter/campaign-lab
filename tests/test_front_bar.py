@@ -1,5 +1,5 @@
-"""V196 on the front page, every example: the install bar floats at the bottom of the window, no gap above the
-Recommendation, each pill holds only its own content, copy cards carry no internal piece name."""
+"""V196 on the front page, every example: the install bar sits right under the Recommendation, frosted, no gap above the
+Recommendation, the two header buttons match, each pill holds only its own content, copy cards carry no internal piece name."""
 import re
 import time
 import unittest
@@ -15,31 +15,52 @@ class FrontBar(unittest.TestCase):
     tearDownClass = classmethod(P.Popups.tearDownClass.__func__)
     load = P.Popups.load
 
-    def test_V196_install_bar_floats_and_no_gap_above_the_recommendation(self):
-        """The bar sits at the bottom of the window wherever the page is scrolled; its panel opens in view, over the
-        page. The chart section never stretches in a tall window (Supabase showed it)."""
-        bar = "(function(){var r=document.querySelector('#co .co-card').getBoundingClientRect();return [r.top>=0&&r.bottom<=innerHeight, innerHeight-r.bottom, document.documentElement.scrollHeight]})()"
+    def test_V196_install_bar_sits_under_the_recommendation(self):
+        """The bar is part of the page, right under the Recommendation, and scrolls with it. Its panel opens upward over
+        the page on wide screens and in place on narrow ones. The chart section never stretches in a tall window."""
+        at = """(function(){var r=s=>document.querySelector(s).getBoundingClientRect(),c=r('#co .co-card'),v=r('#verdict');
+          return {under:c.top-v.bottom,bottom:c.bottom+scrollY,top:c.top,seen:c.top>=0&&c.bottom<=innerHeight,page:document.documentElement.scrollHeight}})()"""
         for w, h in ((1440, 900), (1440, 1300), (1920, 1400), (390, 844)):
             for run in self.runs:
                 t = self.load(run, w, h)
                 gap = t.ev("document.querySelector('#verdict').getBoundingClientRect().top-document.querySelector('#timeline .v3-tl').getBoundingClientRect().bottom")
-                got = []
-                for y in ("0", "document.documentElement.scrollHeight/2", "document.documentElement.scrollHeight"):
-                    t.ev("scrollTo(0, %s)" % y)
-                    time.sleep(.1)
-                    got.append(t.ev(bar))
-                t.ev("scrollTo(0,0);document.getElementById('co-install').click()")
+                top = t.ev(at)
+                t.ev("scrollTo(0, 1e6)")
+                time.sleep(.1)
+                end = t.ev(at)
+                t.ev("document.getElementById('co-install').click()")
                 time.sleep(.3)
-                opened = t.ev(bar)
-                end = t.ev("(function(){scrollTo(0,1e6);var c=document.querySelector('.v6-more').getBoundingClientRect(),o=document.getElementById('co').getBoundingClientRect();return o.top-c.bottom})()")
+                opened = t.ev(at)
+                wide = t.ev("document.documentElement.scrollWidth")
                 t.close()
                 with self.subTest(run=run, size=(w, h)):
                     self.assertLessEqual(gap, 16, "a gap between the chart and the Recommendation")
-                    for seen, below, _ in got:
-                        self.assertTrue(seen and below <= 24, got)
-                    self.assertTrue(opened[0], "the open panel reaches past the window")
-                    self.assertEqual(opened[2], got[0][2], "opening the panel changed the page height")
-                    self.assertGreaterEqual(end, 0, "at the page end the bar covers the Recommendation")
+                    self.assertTrue(0 < top["under"] <= 30, top)
+                    self.assertAlmostEqual(top["bottom"], end["bottom"], delta=1, msg="the bar moves with the window")
+                    self.assertTrue(end["seen"], end)
+                    self.assertLessEqual(wide, w)
+                    if w > 1180:
+                        self.assertEqual(opened["page"], end["page"], "opening the panel changed the page height")
+                        self.assertAlmostEqual(opened["bottom"], end["bottom"], delta=1)
+                        self.assertTrue(opened["seen"], "the open panel reaches past the window")
+                    else:
+                        self.assertGreater(opened["under"], 0, "the open panel covers the Recommendation")
+
+    def test_V196_frosted_console_and_matching_header_buttons(self):
+        look = "(function(s){var c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.color,c.fontWeight,c.fontSize,c.boxShadow]})"
+        glass = "(function(){var c=getComputedStyle(document.querySelector('#co .co-card'));return [c.backdropFilter, +(/\\/ ([\\d.]+)\\)/.exec(c.backgroundColor)||[0,1])[1]]})()"
+        for w in (1440, 390):
+            t = self.load(self.runs[0], w, 900)
+            self.addCleanup(t.close)
+            with self.subTest(width=w):
+                self.assertEqual(t.ev(look + "('#open-arch')"), t.ev(look + "('#open-howto')"))
+                blur, bar = t.ev(glass)
+                self.assertIn("blur(", blur)
+                t.ev("document.getElementById('co-install').click()")
+                time.sleep(.4)
+                panel = t.ev(glass)[1]
+                self.assertLess(bar, panel)
+                self.assertTrue(.88 <= panel < 1, "the open panel is only barely see-through")
 
     def test_V196_a_resize_closes_an_open_box(self):
         t = self.load(self.runs[0], 1440, 900)

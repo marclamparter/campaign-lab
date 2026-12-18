@@ -97,11 +97,11 @@ class Page(unittest.TestCase):
                 self.assertEqual([x["text"] for x in got["bar"]], ["install", "run"])
                 for x in got["bar"]:
                     self.assertEqual((x["cls"], x["bg"], x["border"], x["cursor"], x["size"]),
-                                     ("co-link", "rgba(0, 0, 0, 0)", "1px", "pointer", "13px"))
+                                     ("co-link", "rgba(0, 0, 0, 0)", "1px", "pointer", "12.5px"))
                 self.assertEqual(got["shown"], words)  # and nothing else: no run command, no note
                 self.assertGreaterEqual(got["coW"], min(900, .85 * got["iw"]))  # full width, not a floating pill
-                for x in got["pills"]:  # the recommendation's pills: the same hairline, lighter
-                    self.assertEqual((x["bg"], x["border"], x["line"], x["weight"]), ("rgba(0, 0, 0, 0)", "1px", got["bar"][0]["line"], "400"))
+                for x in got["pills"]:  # the recommendation's pills: a hairline, no fill (V196: the console's outline is lighter still)
+                    self.assertEqual((x["bg"], x["border"], x["weight"]), ("rgba(0, 0, 0, 0)", "1px", "400"))
                 self.assertTrue(got["inView"], got)
                 self.assertEqual(got["pop"], want)  # Install: the three steps, each with its own copy button
                 self.assertEqual(got["next"], "Already installed → Next")
