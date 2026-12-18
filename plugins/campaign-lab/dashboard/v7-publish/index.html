@@ -817,6 +817,47 @@
   .cl-pop-sub, .cl-dlg .cl-sub, .v7-cp .sub, .v7-agent .v7-a-sub { font-size: 13px; color: var(--cl-muted); margin: 0 0 12px; }
   .cl-pop-h, .cl-dlg .d-label, .v7-cp h3, .v7-agent dt { font: 600 11.5px/1.3 var(--cl-sans) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--cl-green) !important; margin: 14px 0 6px; }
   .cl-dlg .d-grid .d-label, .v7-agent dt { margin-top: 0; }
+  /* V196 (1.2.11): one pop-up system. Big card: every Recommendation "more" (the Simulation steps card). Small box: the
+     pills under the card (Only if, Fallback, Break-even, Confirm, Notes), like the "+N more" box: small muted text, below
+     its trigger or above it when there is no room, always on top of everything (the console included), page never moves. */
+  .v11-pw { position: relative; display: inline-block; }
+  .v11-box { display: none; position: absolute; top: calc(100% + 6px); left: -1px; z-index: 1000; width: max-content; max-width: min(380px, calc(100vw - 32px));
+    box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--cl-line); border-radius: 6px; background: var(--cl-panel); font: 12px/1.4 var(--cl-sans);
+    color: var(--cl-muted); box-shadow: 0 4px 12px rgba(0,0,0,.08); text-align: left; white-space: normal; overflow-wrap: anywhere; overflow-y: auto; overscroll-behavior: contain; }
+  .v11-box > div + div { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--cl-grid); }
+  .v11-box b { color: var(--cl-ink); font-weight: 600; }
+  .v11-pw.open > .v11-box { display: block; }
+  .v11-pw.up > .v11-box { top: auto; bottom: calc(100% + 6px); }
+  .v11-pw.v11-right > .v11-box { left: auto; right: -1px; }
+  .v6-pill[aria-expanded="true"] { border-color: var(--cl-green); color: var(--cl-green); }
+  .v4-f > .v9-full { z-index: 1000; }
+  .cl-tip { z-index: 1000; font-size: 12px; color: var(--cl-muted); border-color: var(--cl-line); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .v11-card .v11-sec { font: 600 11.5px/1.3 var(--cl-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--cl-green); margin: 16px 0 6px; }
+  .v11-card .v11-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-bottom: 1px solid var(--cl-line); padding-bottom: 16px; }
+  .v11-card .v11-grid .v11-sec { margin-top: 0; }
+  .v11-card p, .v11-card li { font-size: 14px; line-height: 1.5; margin: 0; }
+  .v11-card ol, .v11-card ul { margin: 0; padding-left: 20px; } .v11-card li + li { margin-top: 3px; }
+  .v11-card .v11-tag { display: inline-block; font: 500 12px/1 var(--cl-sans); background: var(--cl-band); border-radius: 99px; padding: 3px 8px; margin: 0 4px 4px 0; }
+  @media (max-width: 640px) { .v11-card .v11-grid { grid-template-columns: 1fr; gap: 10px; } }
+  /* V196: a Recommendation value stops at 3 lines (Copy, SEO, Organic at 2); a cut one gets "more" to the big card */
+  .v7-parts dd .v11-c3, .v7-parts dd .v7-clamp3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .v7-rec { padding: 10px 18px !important; } .v7-rec .v6-rec-k { margin-bottom: 6px; } .v7-parts { margin: 0 0 8px; } .v7-parts.v8-extras { row-gap: 4px; }
+  .v6-row { padding: 8px 0 6px; } .cl-page .cl-front .v6-timeline { margin-top: 8px !important; } .cl-page .cl-front .v6-rec { margin-top: 4px !important; }
+  /* V196: the options rows sit level with "What would change the answer"; the ceiling label on the title line */
+  [data-draw="v3-options"] { overflow: visible; } .v11-ceil { position: absolute; right: 0; top: -15px; font: 600 10px/1.2 var(--cl-sans); color: var(--cl-ink); white-space: nowrap; } .v11-ceil.v11-in { position: static; text-align: right; margin: 0 0 2px; }
+  /* V196: the install panel: same spot, unfolds upward, round on all four corners, lighter and quieter; the main button stays filled */
+  .co-card { overflow: hidden; }
+  .co.open .co-card { border-radius: 14px; border-color: color-mix(in srgb, var(--cl-ink) 8%, transparent); box-shadow: 0 12px 32px rgba(28,43,38,.08); }
+  .co.open .co-q { padding: 14px 18px 10px; border-bottom: 0; }
+  .co-chip { background: transparent; padding: 0; font: 600 10.5px/1 var(--cl-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cl-muted); }
+  .co-title { font: 500 14px/1.35 var(--cl-sans); } .co-hint { font-size: 12px; margin-bottom: 8px; }
+  .co-q .co-step { padding: 6px 10px; } .co-lab { font-size: 11px; } .co-alt { font-size: 11.5px; }
+  .co-step code { font-size: 12px; color: color-mix(in srgb, var(--cl-ink) 75%, transparent); }
+  .co-copy { opacity: .6; } .co-copy:hover, .co-copy:focus-visible { opacity: 1; }
+  .co-nav { background: var(--cl-panel); border-top: 1px solid color-mix(in srgb, var(--cl-ink) 6%, transparent); padding: 8px 18px 10px; }
+  .co-btn { font-size: 12.5px; padding: 4px 12px; border-color: color-mix(in srgb, var(--cl-ink) 14%, transparent); }
+  .co-btn.primary { background: color-mix(in srgb, var(--cl-green) 84%, #fff); border-color: transparent; color: #fff; }
+  .co-btn.primary:hover { background: var(--cl-green); }
 </style>
 <div class="cl-page" id="cl-page">
   <div class="cl-front" id="front">
@@ -885,20 +926,12 @@
         <p class="v6-rec-k" id="v6-rec-k">Recommendation</p>
         <dl class="v7-parts" id="v7-parts" data-draw="v7-parts" data-source="front story v3_calendar"></dl>
         <div class="v6-more">
-          <button type="button" class="v6-pill" popovertarget="pop-onlyif">Only if</button>
-          <button type="button" class="v6-pill" popovertarget="pop-fallback">Fallback</button>
-          <button type="button" class="v6-pill" popovertarget="pop-breakeven">Break-even</button>
-          <button type="button" class="v6-pill" id="open-confirm">Confirm</button>
+          <span class="v11-pw"><button type="button" class="v6-pill" aria-expanded="false">Only if</button><div class="v11-box" role="tooltip" data-draw="v11-onlyif" data-source="front"></div></span>
+          <span class="v11-pw"><button type="button" class="v6-pill" aria-expanded="false">Fallback</button><div class="v11-box" role="tooltip" data-draw="v11-fallback" data-source="front"></div></span>
+          <span class="v11-pw"><button type="button" class="v6-pill" aria-expanded="false">Break-even</button><div class="v11-box" role="tooltip" data-draw="v11-breakeven" data-source="front"></div></span>
+          <span class="v11-pw"><button type="button" class="v6-pill" id="open-confirm" aria-expanded="false">Confirm</button><div class="v11-box" role="tooltip" data-draw="v11-confirm" data-source="front"></div></span>
+          <span class="v11-pw v11-notes-pw" hidden><button type="button" class="v6-pill" aria-expanded="false">Notes</button><div class="v11-box" role="tooltip" data-draw="v11-notes" data-source="front"></div></span>
         </div>
-        <div class="v6-pop" id="pop-onlyif" popover><p class="th">Only if</p><ul data-draw="v4-conditions" data-source="front"></ul></div>
-        <div class="v6-pop" id="pop-offer" popover><div data-draw="v7-offer" data-source="front"></div></div>
-        <div class="v6-pop" id="pop-mix" popover><p class="th">Channel mix</p><div data-draw="v8-mix" data-source="front">—</div></div>
-        <div class="v6-pop" id="pop-fallback" popover><p class="th">Fallback</p>
-          <p class="name"><span data-draw="fv" data-source="front" data-row="0" data-field="fallback">—</span></p>
-          <p class="nums" data-goal="growth"><b>P50 <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_cost_per_mql_p50" data-fmt="money">—</span></b> per MQL · <b><span data-draw="fv" data-source="front" data-row="0" data-field="fallback_prob_pct" data-fmt="int">—</span>%</b> under the ceiling</p>
-          <p class="nums" data-goal="awareness" hidden><b>P50 <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_cost_per_new_visitor_p50" data-fmt="money">—</span></b> per new visitor · <b><span data-draw="fv" data-source="front" data-row="0" data-field="fallback_new_visitors_p50" data-fmt="int">—</span></b> new visitors</p>
-          <p class="sm"><span data-draw="fv" data-source="front" data-row="0" data-field="fallback_budget" data-fmt="money">—</span> over <span data-draw="fv" data-source="front" data-row="0" data-field="fallback_days" data-fmt="int">—</span> days</p></div>
-        <div class="v6-pop" id="pop-breakeven" popover><p class="th">Break-even</p><p class="formula">deals = cost ÷ (deal value × gross margin)</p><p class="sm" data-draw="v4-breakeven" data-source="front">—</p></div>
       </section>
 
       <details class="cl-faq" id="faq">
@@ -930,13 +963,10 @@
       </div>
 
 
-      <dialog class="cl-dlg v4-dlg" id="dlg-confirm" autofocus tabindex="-1" aria-labelledby="dlg-confirm-t">
+      <dialog class="cl-dlg v4-dlg v11-card" id="dlg-more" autofocus tabindex="-1" aria-labelledby="dlg-more-t">
         <button type="button" class="cl-close" aria-label="Close" data-close>×</button>
-        <h2 class="d-title" id="dlg-confirm-t">Confirm before spending</h2>
-        <p class="cl-sub"><span data-draw="v3-ticked" data-source="front">—</span>. Nothing is booked until these are settled; <span data-draw="fv" data-source="front" data-row="0" data-field="confirm_more" data-fmt="int">—</span> more are in the lab.</p>
-        <div class="v3-confirm v4-clist"><ul data-draw="v3-confirm" data-source="front"></ul></div>
-        <p class="v4-note">Ticks are saved only in this browser. <b>Not sent to Campaign Lab yet (stage 2).</b></p>
-        <div class="d-foot"><span class="d-src">From 10-recommendation, "Confirm before spending"</span><button type="button" class="d-link" data-close>Done</button></div>
+        <div data-draw="v11-more" data-source="front"></div>
+        <div class="d-foot"><span></span><button type="button" class="d-link" data-close>Done</button></div>
       </dialog>
 
       <dialog class="cl-dlg v4-dlg v4-arch" id="dlg-arch" autofocus tabindex="-1" aria-labelledby="dlg-arch-t">
@@ -987,7 +1017,6 @@
       <div class="d-folds-wrap"><p class="d-label">Full detail</p><div data-draw="d-folds" data-source="rail"></div></div>
       <ul class="d-list" data-draw="d-detail" data-source="rail"></ul>
       <div class="d-notes" data-draw="d-notes" data-source="rail"></div>
-      <div class="d-foot"><span class="d-src">Evidence: <span data-draw="d-files" data-source="rail">—</span></span></div>
     </dialog>
   </div>
 

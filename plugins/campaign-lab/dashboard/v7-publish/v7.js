@@ -16,6 +16,7 @@
   }
   function front() { return rows("front")[0] || {}; }
   function lab() { return rows("lab")[0] || {}; }
+  function capf(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   function cap(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1); }
   /* A metric's name as playbook §2a spells it (via the lab map), first letter capitalised. */
   // V25: a label says the run's own word for a lead ("Sign-ups", "Cost per sign-up" when a lead is a sign-up)
@@ -30,13 +31,24 @@
   /* V78, V83: the card's Confidence. At 70% or more: the plan's own chance. Under 70% on the owner's target (given at
      Setup or kept at a checkpoint): "Won't be hit", once, here only, with the 70% target. Under 70% on a target the run
      set (a run made before balancing): the chance and the 70% target, no label. */
-  function notesField(items) {  // V182: the card's Notes: at most three short items, the rest behind "more"
-    items = items || [];
-    if (!items.length) return "";
-    var shown = items.slice(0, 3).map(esc).join(" · "), rest = items.slice(3), label = "more (" + rest.length + ")";
-    return "<div data-k=\"Notes\" class=\"v8-note\" style=\"grid-column: 1 / -1\"><dt>Notes</dt><dd style=\"font-size: 12px; color: var(--cl-muted)\">" + shown +
-      (rest.length ? " <button type=\"button\" class=\"v8-note-more\" aria-expanded=\"false\" data-label=\"" + label + "\">" + label + "</button>" +
-                     "<span class=\"v8-note-rest\" hidden> · " + rest.map(esc).join(" · ") + "</span>" : "") + "</dd></div>";
+  /* V196: text for people in every pop-up: "[NEED: x]" reads "(still to find: x)"; no file names, proof IDs or section numbers */
+  function need(t) { return String(t == null ? "" : t).replace(/\[NEED:?\s*([^\]]*)\]/g, function (m, a) { return a.trim() ? "(still to find: " + a.trim() + ")" : "(still to find)"; }); }
+  var STEPS = { "01-competitors": "the competitor research", "02-content": "the content research", "03-ads": "the ad research", "04-market": "the market research",
+    "04-keywords": "the keyword research", "05-brand": "the brand audit", "06-strategy": "the strategy", "06a-challenge": "the challenge", "07-copy": "the copy",
+    "07-verify": "the copy check", "08-media-plan": "the media plan", "08-simulation": "the simulation", "09-monitor": "the monitor",
+    "10-recommendation": "the recommendation", "10-results": "the results" };
+  function people(t) {
+    return need(t).replace(/^\s*\d\d[a-z]?-[a-z][a-z-]*(\.json|\.md)?:\s*/i, "").replace(/\s*\((?:inputs(?: file)?\s*§\s*\d+|launch hold [^)]*)\)/gi, "")
+      .replace(/\s*\(\d\d[a-z]?-[A-Z]+\d+\)/g, "").replace(/(?:companies\/[\w-]+\/)?\binputs(?:\.md| file)?\s*§\s*\d+/gi, "the inputs file").replace(/\s*\bS\d+\s*§\s*\d+/g, "").replace(/\s*§\s*\d+/g, "")
+      .replace(/\b(\d\d[a-z]?-[a-z]+(?:-[a-z]+)*)(?:\.json|\.md)?(?:\s+gaps\[\d+\])?/g, function (m, k) { return STEPS[k] || k.replace(/^\d\d[a-z]?-/, "").replace(/-/g, " "); })
+      .replace(/\s*\((?:P(?!10\b|50\b|90\b)\d{1,3}(?:,\s*)?)+\)/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+  function gatedWhy(o) {  // "Ungated because the lead is …": the reason without a repeated "Ungated (recommended)." and starting in lower case
+    var w = people(o.gated_why).replace(/^\s*(un)?gated\b(\s*\([^)]*\))?\s*[.:,-]?\s*/i, "").replace(/^chosen\b/i, "it was chosen").trim();
+    // lower case after "because", unless the first word is a name from this run or the text is German (nouns keep their capital)
+    var f = front(), first = (w.split(/[\s:,;]/)[0] || "").replace(/['’]s$/, ""), names = [f.company_name, f.company, f.product_name].concat(f.channels || []).join(" ");
+    var german = /[äöüß]|\b(und|der|die|das|vor|einem|nicht)\b/i.test(w);
+    return /^[A-Z][a-z]+$/.test(first) && !german && names.indexOf(first) < 0 ? w.charAt(0).toLowerCase() + w.slice(1) : w;
   }
   function chanceLine(f) {  // V182: the results file's sentence ("69% chance of staying under $870 per MQL"); the 70% target sits in the card note
     var c = (f.results || {}).confidence || "";
@@ -118,15 +130,44 @@
   function tagField(el, pieces, hidden, more) {
     // V195: the tags show what fits; a "+N more" (or named) pill opens the 1.2.9 drop-down with only what is hidden
     var short = [], long = [];
-    pieces.forEach(function (p) { p = String(p || "").trim(); if (p) (p.split(/\s+/).length <= 4 ? short : long).push(p); });
+    var extra = [];  // V196: "50+ employees (assumption)" shows "50+ employees"; the whole text goes in the box
+    pieces.forEach(function (p) {
+      p = String(p || "").trim(); if (!p) return;
+      var m = /^(.*\S)\s*\(([^()]*)\)$/.exec(p);
+      if (m && m[1].split(/\s+/).length <= 4) { short.push(m[1]); extra.push(p); return; }
+      (p.split(/\s+/).length <= 4 ? short : long).push(p);
+    });
     var title = {};
     if (!short.length && long.length && !more) {  // never only "+N more": the first piece's opening phrase, its full text on hover
       var first = long.shift(), lead = first.split(/\s*[,(\[]/)[0].trim().split(/\s+/).slice(0, 4).join(" ");
       if (lead) { short.push(lead); title[lead] = first; }
     }
-    var rest = hidden || long, opens = more || (long.length ? "+" + long.length + " more" : "");  // only the hidden pieces
-    el.innerHTML = short.map(function (p) { return "<span" + (title[p] ? ' title="' + esc(title[p]) + '"' : "") + ">" + esc(p) + "</span>"; }).join("") +
-      (opens && rest.length ? '<button type="button" class="v10-more" aria-expanded="false">' + esc(opens) + "</button>" : "");
+    var rest = hidden || extra.concat(long), opens = more || (rest.length ? "+" + rest.length + " more" : "");  // only the hidden pieces
+    var draw = function () {
+      el.innerHTML = short.map(function (p) { return "<span" + (title[p] ? ' title="' + esc(title[p]) + '"' : "") + ">" + esc(p) + "</span>"; }).join("") +
+        (opens && rest.length ? '<button type="button" class="v10-more" aria-expanded="false">' + esc(opens) + "</button>" : "");
+    };
+    draw();
+    // V196: a tag never swells to two lines: one that would wrap goes into the box with the rest (one tag always stays)
+    var fat = [].filter.call(el.querySelectorAll(":scope > span"), function (x) { return x.offsetParent && x.getBoundingClientRect().height > 24; }).map(function (x) { return x.textContent; });
+    if (fat.length && short.length > fat.length && !more) {
+      short = short.filter(function (p) { return fat.indexOf(p) < 0; });
+      rest = rest.concat(fat.map(function (p) { return extra.filter(function (x) { return x.indexOf(p) === 0; })[0] || p; }).filter(function (p) { return rest.indexOf(p) < 0; }));
+      opens = "+" + rest.length + " more"; draw();
+    }
+    var one = el.querySelector(":scope > span");  // the one tag left still wraps: its opening words that fit, the whole text in the box
+    if (one && !more && one.offsetParent && one.getBoundingClientRect().height > 24) {
+      var whole = one.textContent, words = whole.split(/\s+/);
+      while (words.length > 1 && one.getBoundingClientRect().height > 24) { words.pop(); one.textContent = words.join(" "); }
+      if (words.join(" ") !== whole) {  // changed in place (P2: a drawing never writes a node it then replaces)
+        one.title = whole;
+        var src = extra.filter(function (x) { return x.indexOf(whole) === 0; })[0] || whole;
+        if (rest.indexOf(src) < 0) rest = [src].concat(rest);
+        opens = "+" + rest.length + " more";
+        var mb = el.querySelector(".v10-more");
+        if (mb) mb.textContent = opens; else el.insertAdjacentHTML("beforeend", '<button type="button" class="v10-more" aria-expanded="false">' + esc(opens) + "</button>");
+      }
+    }
     el.setAttribute("data-more", JSON.stringify(opens && rest.length ? rest : []));  // markCut puts it in the field's drop-down
   }
   dash.draw("v7-custom", function (el) {  // one tag per item, named by its label ("Channel candidates"), opening the full text
@@ -195,38 +236,39 @@
   dash.draw("v7-offer", function (el) {  // C3: the content offer the copywriter drafted (07-copy.json data.offer)
     var o = front().offer_detail;
     if (!o) { el.textContent = ""; return; }
-    var gated = o.gated ? "Gated" : "Ungated";
+    var gated = o.gated ? "Gated" : "Ungated", why = gatedWhy(o);
     el.innerHTML = '<div class="v7-offer"><p class="th">Content offer: ' + esc(o.title) + '</p>' +
       '<p>' + esc(String(o.format || "").charAt(0).toUpperCase() + String(o.format || "").slice(1)) + ' · ' + gated + (o.status === "to create" ? ' · <b>to create</b>' : ' · exists') + '</p>' +
-      (o.gated_why ? '<p>' + esc(gated) + ' because ' + esc(o.gated_why) + '</p>' : '') +
+      (why ? '<p>' + esc(gated) + ' because ' + esc(why) + '</p>' : '') +
       (o.gated && (o.form_fields || []).length ? '<p>Form fields: ' + esc(o.form_fields.join(", ")) + '</p>' : '') +
-      (o.lives_at ? '<p>Lives at: ' + esc(o.lives_at) + '</p>' : '') +
-      ((o.outline || []).length ? '<details><summary>Outline (' + o.outline.length + ')</summary><ol>' + o.outline.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></details>' : '') + '</div>';
+      (o.lives_at ? '<p>Lives at: ' + esc(need(o.lives_at)) + '</p>' : '') +
+      ((o.outline || []).length ? '<details><summary>Outline (' + o.outline.length + ')</summary><ol>' + o.outline.map(function (x) { return '<li>' + esc(people(x)) + '</li>'; }).join("") + '</ol></details>' : '') + '</div>';
   });
+  var full = {}, cardAt = null;  // V196: the full text of each Recommendation value, for its big card
   dash.draw("v7-parts", function (host) {
     var f = front(), cal = rows("v3_calendar")[0] || {};
     var about = function (v) { if (v == null || isNaN(v)) return null; var p = Math.pow(10, Math.max(0, String(Math.round(v)).length - 3)); return (Math.round(v / p) * p).toLocaleString("en-US"); };
     var plain = function (t) { return String(t || "").replace(/^Existing\s+/i, "").split(/\s+\(|,/)[0]; };
+    var c3 = function (html, title) { return "<span class=\"v11-c3\"" + (title ? " title=\"" + esc(title) + "\"" : "") + ">" + html + "</span>"; };  // V196: 3 lines at most
     var aw = f.goal === "awareness";
     // Channel and Format: only the strategist's fields (front.channels / front.formats), never guessed
     var platform = (f.channels || []).join(" + ") || "not in this run", format = (f.formats || []).join(" + ") || "not in this run";
     var parts = [
-      // a channel mix (e.g. LinkedIn + Sponsored articles): "more" opens the sites, prices and budget split
-      ["Channel", f.channel_mix ? "<span class=\"v7-clamp\" title=\"" + esc(platform) + "\">" + esc(platform) + "</span><button type=\"button\" class=\"v7-more\" popovertarget=\"pop-mix\">more</button>" : esc(platform)],
-      ["Format", esc(format)],
-      // a long offer stops at 3 lines (full text on hover), so the card never pushes into the timeline
-      // C3: with the copywriter's drafted offer, its title and a "more" with the details (outline in a fold)
-      ["Offer", f.offer_detail ? "<span class=\"v7-clamp v7-clamp3\" title=\"" + esc(f.offer_detail.title) + "\">" + esc(f.offer_detail.title) + "</span><button type=\"button\" class=\"v7-more\" popovertarget=\"pop-offer\">more</button>"
-                : "<span class=\"v7-clamp v7-clamp3\" title=\"" + esc(plain(f.offer)) + "\">" + esc(plain(f.offer)) + "</span>"],
-      ["Duration", esc(f.days) + " live days" + (cal.pause_from ? ", holiday pause" : "")],
+      // a channel mix (e.g. LinkedIn + Sponsored articles): "more" opens the sites, prices and budget split in the big card
+      ["Channel", c3(esc(platform), platform) + (f.channel_mix ? "<button type=\"button\" class=\"v7-more\" data-card=\"Channel\">more</button>" : "")],
+      ["Format", c3(esc(format), format)],
+      // C3: with the copywriter's drafted offer, its title and a "more" with the details (the big card)
+      ["Offer", f.offer_detail ? c3(esc(f.offer_detail.title), f.offer_detail.title) + "<button type=\"button\" class=\"v7-more\" data-card=\"Offer\">more</button>"
+                : c3(esc(plain(f.offer)), plain(f.offer))],
+      ["Duration", c3(esc(f.days) + " live days" + (cal.pause_from ? ", holiday pause" : ""))],
       ["Total budget", eur(f.budget_total)],
       // the 3-month scale budget (media planner), only when the run has one
-      f.scale_high ? ["Scale budget", (f.scale_low !== f.scale_high ? eur(f.scale_low) + "–" : "") + eur(f.scale_high) + " over " + esc(f.scale_months || 3) + " months if the test passes"] : null,
+      f.scale_high ? ["Scale budget", c3((f.scale_low !== f.scale_high ? eur(f.scale_low) + "–" : "") + eur(f.scale_high) + " over " + esc(f.scale_months || 3) + " months if the test passes")] : null,
       // V173: a metric with no simulated value is left out (or "—"), never "about 0"
-      ["Expected", aw ? [about(f.reach_p50) && "about " + about(f.reach_p50) + " reached", about(f.new_visitors_p50) && "about " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"].filter(Boolean).join(", ") || "—"
-                      : about(f.mql_p50) ? "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each" : "—"],
-      ["Confidence", f.prob_under_ceiling_pct == null ? (aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors" : "–")
-                        : chanceLine(f)]
+      ["Expected", c3(aw ? [about(f.reach_p50) && "about " + about(f.reach_p50) + " reached", about(f.new_visitors_p50) && "about " + about(f.new_visitors_p50) + " new visitors at about " + eur(f.cost_per_new_visitor_p50) + " each"].filter(Boolean).join(", ") || "—"
+                      : about(f.mql_p50) ? "about " + about(f.mql_p50) + " MQLs at about " + eur(f.cost_per_mql_p50) + " each" : "—")],
+      ["Confidence", c3(f.prob_under_ceiling_pct == null ? (aw ? "likely " + num(f.new_visitors_p10) + " to " + num(f.new_visitors_p90) + " new visitors" : "–")
+                        : chanceLine(f))]
     ].filter(Boolean);
     // Copy, any format: its first line (the lead piece's headline, market version first); "more" opens all of it.
     // Then one field per other kind of copy (SEO, ...), same style: its first line and "more" for that kind.
@@ -250,16 +292,98 @@
     host.innerHTML = parts.map(function (p, i) {
       var span = extras && i >= parts.length - wide ? " style=\"grid-column: span 2\"" : "";
       return "<div data-k=\"" + esc(p[0]) + "\"" + (extras && i === row2 ? " class=\"v8-row2\"" : "") + span + "><dt>" + esc(p[0]) + "</dt><dd>" + p[1] + "</dd></div>";
-    }).join("") + notesField(f.card_notes);  // V182: plain-English notes, three shown, the rest behind "more"
-    var nm = host.querySelector(".v8-note-more");
-    if (nm) nm.onclick = function () {
-      var rest = host.querySelector(".v8-note-rest"), on = rest.hidden;
-      rest.hidden = !on; nm.setAttribute("aria-expanded", on); nm.textContent = on ? "less" : nm.getAttribute("data-label");
-    };
-    host.querySelectorAll(".v7-more:not([popovertarget])").forEach(function (b) {
+    }).join("");  // V196: the card's notes sit behind the Notes pill
+    full = {};  // V196: a value cut at its line limit gets "more", which opens the big card with the whole text
+    host.querySelectorAll(":scope > div[data-k]").forEach(function (d) {
+      var k = d.getAttribute("data-k"), c = d.querySelector(".v11-c3"); if (!c) return;
+      full[k] = c.getAttribute("title") || c.textContent;
+      if (!d.querySelector(".v7-more") && c.scrollHeight > c.clientHeight + 1) d.querySelector("dd").insertAdjacentHTML("beforeend", "<button type=\"button\" class=\"v7-more\" data-card=\"" + esc(k) + "\">more</button>");
+    });
+    host.querySelectorAll(".v7-more:not([data-card])").forEach(function (b) {
       b.onclick = function () { if (window.openCopy) window.openCopy(b.getAttribute("data-group") || null); };
     });
   });
+
+  /* V196: the big card (the Simulation steps card) for a Recommendation value: the offer, the channel mix, or a value's whole text */
+  dash.draw("v11-more", function (el) {
+    var f = front(), k = cardAt, t = k, sub = "", body = "";
+    if (!k) { el.textContent = ""; return; }
+    var sec = function (h, html) { return html ? '<p class="v11-sec">' + esc(h) + '</p>' + html : ""; };
+    if (k === "Offer" && f.offer_detail) {
+      var o = f.offer_detail, g = o.gated ? "Gated" : "Ungated", why = gatedWhy(o);
+      t = "Content offer"; sub = o.title;
+      body = '<div class="v11-grid"><div>' + sec("Format", "<p>" + esc(capf(o.format || "—")) + "</p>") + '</div><div>' + sec("Access", "<p>" + g + "</p>") +
+        '</div><div>' + sec("Status", "<p>" + esc(capf(o.status || "exists")) + "</p>") + "</div></div>" +
+        sec("Why " + g.toLowerCase(), why ? "<p>" + g + " because " + esc(why) + "</p>" : "") +
+        sec("Form fields", o.gated && (o.form_fields || []).length ? "<p>" + o.form_fields.map(function (x) { return '<span class="v11-tag">' + esc(x) + "</span>"; }).join("") + "</p>" : "") +
+        sec("Lives at", o.lives_at ? "<p>" + esc(capf(need(o.lives_at))) + "</p>" : "") +
+        sec("Outline", (o.outline || []).length ? "<ol>" + o.outline.map(function (x) { return "<li>" + esc(people(x)) + "</li>"; }).join("") + "</ol>" : "");
+    } else if (k === "Channel" && f.channel_mix) {
+      var m = f.channel_mix, money = function (v, c) { return v == null ? "not in this run" : window.clMoney(v, c || f.currency); };
+      t = "Channel mix"; sub = (f.channels || []).join(" + ");
+      body = sec("Budget split", (m.split || []).length ? "<ul>" + m.split.map(function (x) { return "<li><b>" + esc(x.channel) + "</b>: " + money(x.budget) + (x.share != null ? " (" + Math.round(x.share * 100) + "%)" : "") + (x.why ? ". " + esc(people(x.why)) : "") + "</li>"; }).join("") + "</ul>" : "") +
+        sec("Sponsored sites", (m.sites || []).length ? "<ul>" + m.sites.map(function (x) { return "<li><b>" + esc(x.site) + "</b>: " + money(x.price, x.currency) + " per article · reach " + (x.reach == null ? "not in this run" : Math.round(x.reach).toLocaleString("en-US")) + (x.why ? ". " + esc(people(x.why)) : "") + "</li>"; }).join("") + "</ul>" : "");
+    } else body = "<p>" + esc(people(full[k] || "")) + "</p>";
+    el.innerHTML = '<h2 class="d-title" id="dlg-more-t">' + esc(t) + "</h2>" + (sub ? '<p class="cl-sub">' + esc(sub) + "</p>" : "") + body;
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".v7-more[data-card]"), d = document.getElementById("dlg-more"); if (!b || !d) return;
+    cardAt = b.getAttribute("data-card");
+    if (d.showModal && !d.open) { d.showModal(); d.focus(); }
+    dash.draw("v11-more");
+  });
+
+  /* V196: the small boxes under the Recommendation: Only if, Fallback, Break-even, Confirm, Notes */
+  var lines = function (a) { return a.map(function (x) { return "<div>" + x + "</div>"; }).join(""); };
+  dash.draw("v11-onlyif", function (el) { var c = front().conditions || []; el.innerHTML = lines(c.length ? c.map(function (x) { return esc(people(x)); }) : ["No conditions in this run"]); });
+  dash.draw("v11-fallback", function (el) {
+    var f = front(), aw = f.goal === "awareness";
+    if (!f.fallback) { el.innerHTML = lines(["No fallback in this run"]); return; }
+    var l = ["<b>" + esc(people(f.fallback)) + "</b>"];
+    if (!aw && f.fallback_cost_per_mql_p50 != null) l.push("P50 " + eur(f.fallback_cost_per_mql_p50) + " per MQL" + (f.fallback_prob_pct != null ? " · " + Math.round(f.fallback_prob_pct) + "% under the ceiling" : ""));
+    if (aw && f.fallback_cost_per_new_visitor_p50 != null) l.push("P50 " + eur(f.fallback_cost_per_new_visitor_p50) + " per new visitor" + (f.fallback_new_visitors_p50 != null ? " · " + num(f.fallback_new_visitors_p50) + " new visitors" : ""));
+    if (f.fallback_budget != null) l.push(eur(f.fallback_budget) + (f.fallback_days != null ? " over " + f.fallback_days + " days" : ""));
+    el.innerHTML = lines(l);
+  });
+  dash.draw("v11-breakeven", function (el) {
+    var f = front();
+    el.innerHTML = lines(["<b>deals = cost ÷ (deal value × gross margin)</b>", f.breakeven ? esc(people(f.breakeven))
+      : (f.goal === "awareness" ? "Deal value and gross margin are not in this run." : "Connect HubSpot for your deal values.") + " Campaign cost " + esc(eur(f.budget_total || 0)) + "."]);
+  });
+  dash.draw("v11-confirm", function (el) {
+    var c = front().confirm || [];
+    el.innerHTML = lines(c.length ? ["<b>Settle before spending</b>"].concat(c.map(function (x) { return esc(people(x)); })) : ["Nothing to settle in this run"]);
+  });
+  dash.draw("v11-notes", function (el) { el.innerHTML = lines((front().card_notes || []).map(function (x) { return esc(people(x)); })); });
+  dash.onData(function () { var n = (front().card_notes || []).length; document.querySelectorAll(".v11-notes-pw").forEach(function (w) { w.hidden = !n; }); });
+  function closeBoxes(keep) {
+    document.querySelectorAll(".v11-pw.open").forEach(function (w) {
+      if (w === keep) return; w.classList.remove("open", "up", "v11-right");
+      var x = w.querySelector(".v11-box"); if (x) { x.style.left = ""; x.style.maxHeight = ""; }
+      var b = w.querySelector(".v6-pill"); if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", function (e) {  // one box at a time; a click elsewhere closes it; never moves the page
+    var b = e.target.closest && e.target.closest(".v11-pw > .v6-pill"), w = b && b.parentNode;
+    if (e.target.closest && e.target.closest(".v11-box")) return;
+    closeBoxes(w); if (!w) return;
+    var on = !w.classList.contains("open");
+    w.classList.remove("up", "v11-right"); w.classList.toggle("open", on); b.setAttribute("aria-expanded", on);
+    if (!on) return;
+    var box = w.querySelector(".v11-box"); box.style.left = ""; box.style.maxHeight = "";
+    var r = box.getBoundingClientRect(), co = document.querySelector("#co .co-card"), c = co && co.offsetParent ? co.getBoundingClientRect() : null;
+    // V196: always inside the window: slid left or right as needed
+    var dx = r.right > innerWidth - 8 ? innerWidth - 8 - r.right : 0; if (r.left + dx < 8) dx = 8 - r.left;
+    if (dx) box.style.left = (dx - 1) + "px";
+    // V196: always on top and in view: above the trigger when there is no room below or the console bar is there; the taller side wins
+    var t = w.getBoundingClientRect(), below = innerHeight - t.bottom - 14, above = t.top - 14;
+    var blocked = r.bottom > innerHeight - 8 || (c && !(r.right < c.left || r.left > c.right || r.bottom < c.top || r.top > c.bottom));
+    if (blocked && (above >= r.height || above > below)) w.classList.add("up");
+    var room = w.classList.contains("up") ? above : Math.min(below, c && c.top > t.bottom ? c.top - t.bottom - 14 : below);
+    if (r.height > room) box.style.maxHeight = Math.max(80, room) + "px";  // a long box scrolls inside
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBoxes(null); });
+  addEventListener("resize", function () { closeBoxes(null); });  // a box placed for one window size never pokes out of another
 
   dash.onData(function () {
     var f = front();

@@ -225,8 +225,6 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var ticks = [0, 500, 1000, 1500, 2000].filter(function (t) { return t <= max; });
     while (ticks.length > 2 && x(ticks[1]) - x(ticks[0]) < 46) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });  // V52: labels 46 px apart, never touching
     var box = h("div", "cl-kv-list"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Cost per MQL range per option against the target and ceiling");
-    var top = strip(w, 14, "Ceiling"); add(top, "text", { x: Math.min(x(f.ceiling_value) + 4, w - 70), y: 10, fill: C.ink, "font-size": 10, "font-weight": 600 }, money(f.ceiling_value) + " ceiling");
-    box.appendChild(top);
     d.forEach(function (o, n) {
       var on = o.chosen === true, row = kv(o.short + (on ? " ✓" : ""), money(o.p50) + " · " + (o.under_pct == null ? "–" : o.under_pct + "%"), true, on ? "on" : "");
       var s = strip(w, 16, o.label), yb = 8;
@@ -241,7 +239,29 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var ax = strip(w, 14, "Scale");
     ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, window.clSign(front().currency) + t.toLocaleString("en-US")); });
     box.appendChild(ax); host.replaceChildren(box);
+    if (f.ceiling_value != null) {  // V196: on the title line; where the title leaves no room, above the rows as before
+      var ceil = h("div", "v11-ceil", money(f.ceiling_value) + " ceiling"); host.appendChild(ceil);
+      var k = host.parentNode.querySelector(".k"), kr = k && k.getBoundingClientRect(), cr = ceil.getBoundingClientRect(), tw = 0;
+      if (k) [].forEach.call(k.querySelectorAll("span"), function (x) { if (x.offsetParent) tw = Math.max(tw, x.getBoundingClientRect().right); });
+      if (kr && tw > cr.left - 8) { ceil.className = "v11-ceil v11-in"; box.insertBefore(ceil, box.firstChild); }
+    }
+    alignOptions(host);
   });
+  /* V196: each option's row sits level with the same row of "What would change the answer", so both columns line up */
+  function alignOptions(host) {
+    var o = host.querySelector(".cl-kv-list"), s = document.querySelector('[data-draw="v3-sens"] .cl-kv-list');
+    if (!o) return;
+    [].forEach.call(o.children, function (e) { e.style.margin = "0"; });
+    if (!s || Math.abs(s.getBoundingClientRect().top - o.getBoundingClientRect().top) > 60) { [].forEach.call(o.children, function (e) { e.style.margin = ""; }); return; }  // not side by side
+    var sk = s.querySelectorAll(":scope > .cl-kv"), sb = s.querySelectorAll(":scope > .cl-kv-bar");
+    [].forEach.call(o.querySelectorAll(":scope > .cl-kv"), function (r, i) {
+      if (!sk[i] || !sb[i]) return;
+      r.style.marginTop = Math.max(0, sk[i].getBoundingClientRect().top - r.getBoundingClientRect().top) + "px";
+      var st = r.nextElementSibling, bc = sb[i].getBoundingClientRect();
+      if (st) st.style.marginTop = Math.max(0, bc.top + bc.height / 2 - st.getBoundingClientRect().height / 2 - st.getBoundingClientRect().top) + "px";
+    });
+    var last = o.lastElementChild; if (last) last.style.marginTop = "4px";
+  }
 
   /* Awareness runs: options by cost per new visitor, no target or ceiling; one option gets a note. */
   function awarenessOptions(host, d) {
@@ -264,6 +284,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     var ax = strip(w, 14, "Scale");
     ticks.forEach(function (t) { add(ax, "text", { x: x(t), y: 11, "text-anchor": t ? "middle" : "start", fill: C.muted, "font-size": 10 }, window.clSign(front().currency) + t); });
     box.appendChild(ax); host.replaceChildren(box);
+    alignOptions(host);
   }
 
   /* ------------------------------------------------ sensitivity, compact */
@@ -285,6 +306,7 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
       var p = h("p", "v3-note", "For " + (d[0].option_label.split(",")[0]) + ". The ceiling fails below about " + Math.round(100 * f.lead_to_mql_breakeven) + "% lead-to-MQL (interpolated).");
       host.appendChild(p);
     }
+    setTimeout(function () { dash.draw("v3-options"); }, 0);  // V196: the options rows line up with these rows (after this drawing)
   });
 
   /* ------------------------------------------------ confirm before spending: ticks in this browser only */
@@ -418,7 +440,6 @@ window.runData = runData;  // v7.js reads the picked run too (each script has it
     dl.focus();  // V6: the dialog holds the focus on open, not its close button
     dl.querySelectorAll("[data-draw]").forEach(function (n) { dash.draw(n.getAttribute("data-draw")); });
   }
-  document.getElementById("open-confirm").addEventListener("click", function () { open("dlg-confirm"); });
   document.getElementById("open-arch").addEventListener("click", function () { open("dlg-arch"); });
   document.getElementById("open-howto").addEventListener("click", function () { open("dlg-howto"); });
   document.querySelectorAll(".v4-dlg").forEach(function (dl) {

@@ -182,6 +182,7 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
   var closeAll = function () {
     doc.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
     doc.querySelectorAll('[popover]').forEach(function (p) { try { p.hidePopover(); } catch (e) {} });
+    doc.querySelectorAll('.v11-pw.open').forEach(function (p) { p.classList.remove('open', 'up'); });
     var co = doc.getElementById('co'); if (co) co.classList.remove('open', 'min');
   };
   var click = function (sel) { var e = doc.querySelector(sel); if (e) e.dispatchEvent(new win.MouseEvent('click', { bubbles: true })); return !!e; };
@@ -192,11 +193,15 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
     ['architecture', function () { return click('#open-arch'); }],
     ['agent', function () { click('#open-arch'); return click('[data-agent]'); }],
     ['step', function () { return click('.cl-step'); }],
-    ['confirm', function () { return click('#open-confirm'); }],
+    ['offer', function () { return click('.v7-more[data-card="Offer"]'); }],
+    ['channel mix', function () { return click('.v7-more[data-card="Channel"]'); }],
     ['checkpoint', function () { return click('.cl-cp-row[data-cp="1"]'); }],
     ['setup', function () { return click('.cl-cp-row[data-cp="0"]'); }],
     ['skill', function () { click('#open-arch'); return click('[data-skill]'); }]
   ];
+  doc.querySelectorAll('.v11-pw > .v6-pill').forEach(function (b) {  // V196: the small boxes under the Recommendation
+    states.push(['box ' + b.textContent.trim(), function () { if (b.closest('[hidden]')) return false; b.dispatchEvent(new win.MouseEvent('click', { bubbles: true })); return true; }]);
+  });
   doc.querySelectorAll('[popover][id]').forEach(function (p) {
     states.push(['popover ' + p.id, function () { if (!p.textContent.trim()) return false; try { p.showPopover(); return true; } catch (e) { return false; } }]);  // an empty pop-up (e.g. no offer) never opens
   });
@@ -217,9 +222,9 @@ PROBE = r"""<!doctype html><html><body style="margin:0"><iframe id="f" src="%(sr
       if (name === 'page') { check('page', doc.body, 'dialog, [popover], .co', w); check('console', doc.getElementById('co') || doc.body, null, w); words('page', doc.body, w); margins(w); }
       else if (name === 'preview') { check('preview', doc.getElementById('co'), null, w); words('preview', doc.getElementById('co'), w); }
       else {
-        var top = doc.querySelectorAll('dialog[open]'), pop = doc.querySelector('[popover]:popover-open');
+        var top = doc.querySelectorAll('dialog[open]'), pop = doc.querySelector('[popover]:popover-open') || doc.querySelector('.v11-pw.open > .v11-box');
         var layer = pop || top[top.length - 1];
-        if (layer) { check(name, layer, null, w); words(name, layer, w); template(name, layer, w); }
+        if (layer) { check(name, layer, null, w); words(name, layer, w); if (!layer.classList.contains('v11-box')) template(name, layer, w); }  // V196: a small box has no title
       }
     }
   }

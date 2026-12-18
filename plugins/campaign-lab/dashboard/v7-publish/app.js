@@ -85,6 +85,21 @@ function runData(id) {
     return Object.keys(obj).map(function (k) { return enc(k) + "=" + enc(obj[k]); }).join("&");
   }
 
+  /* V196: text for people in every pop-up: "[NEED: x]" reads "(still to find: x)"; no file names, proof IDs or section numbers */
+  var STEPS = { "01-competitors": "the competitor research", "02-content": "the content research", "03-ads": "the ad research", "04-market": "the market research",
+    "04-keywords": "the keyword research", "05-brand": "the brand audit", "06-strategy": "the strategy", "06a-challenge": "the challenge", "07-copy": "the copy",
+    "07-verify": "the copy check", "08-media-plan": "the media plan", "08-simulation": "the simulation", "09-monitor": "the monitor",
+    "10-recommendation": "the recommendation", "10-results": "the results" };
+  function people(t) {
+    return String(t == null ? "" : t).replace(/\[NEED:?\s*([^\]]*)\]/g, function (m, a) { return a.trim() ? "(still to find: " + a.trim() + ")" : "(still to find)"; })
+      .replace(/^\s*\d\d[a-z]?-[a-z][a-z-]*(\.json|\.md)?:\s*/i, "").replace(/\s*\((?:inputs(?: file)?\s*§\s*\d+|launch hold [^)]*)\)/gi, "")
+      .replace(/\s*\(\d\d[a-z]?-[A-Z]+\d+\)/g, "").replace(/(?:companies\/[\w-]+\/)?\binputs(?:\.md| file)?\s*§\s*\d+/gi, "the inputs file").replace(/\s*\bS\d+\s*§\s*\d+/g, "").replace(/\s*§\s*\d+/g, "")
+      .replace(/\b(\d\d[a-z]?-[a-z]+(?:-[a-z]+)*)(?:\.json|\.md)?(?:\s+gaps\[\d+\])?/g, function (m, k) { return STEPS[k] || k.replace(/^\d\d[a-z]?-/, "").replace(/-/g, " "); })
+      .replace(/\s*\((?:P(?!10\b|50\b|90\b)\d{1,3}(?:,\s*)?)+\)/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+  function pf(v) { return people(fmt(v)); }
+  function plist(items) { return el("ul", null, (items || []).map(function (t) { return el("li", { text: pf(t) }); })); }
+
   function fmt(v) {
     if (v === null || v === undefined) return "";
     if (typeof v === "number") return Math.abs(v) < 1 && v !== 0 ? String(Math.round(v * 1000) / 1000) : v.toLocaleString("en-US");
@@ -326,7 +341,7 @@ function runData(id) {
     langs = langs || {};
     var second = ui.lang === "second" && langs.second;
     var code = String((second ? langs.second : langs.main) || "").toUpperCase();
-    var text = function (f) { return second ? f.second : f.main; };
+    var text = function (f) { var t = second ? f.second : f.main; return t == null ? t : people(t); };
     var fields = v.fields || [];
     var hl = fields.filter(function (f) { return /^headline/i.test(f.label) && !/\n/.test(f.main || ""); })[0];
     var cta = fields.filter(function (f) { return /^cta$/i.test(f.label); })[0];
@@ -960,7 +975,7 @@ function runData(id) {
   });
   drawing("d-results", ["rail"], function (D) {  // Key results: 3-5 plain lines (built in build_dashboard.py)
     var r = railRow(D, ui.rail);
-    return (r.key_results || r.results || []).map(function (t) { return el("li", { text: fmt(t) }); });
+    return (r.key_results || r.results || []).map(function (t) { return el("li", { text: pf(t) }); });
   });
   /* Full detail: everything the lab shows for the step's files, in folds that open in place (closed). */
   /* The lab's own tables, drawn into a fold of the step whose file they come from (the lab is gone). */
@@ -990,30 +1005,24 @@ function runData(id) {
       // the pop-up's own step needs no suffix; an attached one is named in plain words ("inputs-merge" -> "Inputs merge")
       var nm = st.replace(/^\d+[a-z]?-/, "").replace(/-/g, " "), who = st === steps[0] ? "" : " · " + nm.charAt(0).toUpperCase() + nm.slice(1);
       var sum = [v.headline].concat(v.summary || []).filter(Boolean);
-      if (sum.length) fold("Summary" + who, sum.length, list(sum));
+      if (sum.length) fold("Summary" + who, sum.length, plist(sum));
       if ((v.key_numbers || []).length) fold("Key numbers" + who, v.key_numbers.length, table("d-numbers-" + st, null, [
         { label: "Name", field: "name" }, { label: "Value", field: "value" }, { label: "Unit", field: "unit" },
         { label: "Type", field: "type" }, { label: "Source", field: "source" }], v.key_numbers));
       var fs = (D.findings || []).filter(function (x) { return x.step === st; });
       if (fs.length) fold("Findings" + who, fs.length, el("ul", null, fs.map(function (x) {
         var ev = (D.evidence || []).filter(function (e) { return e.step === st && e.finding === x.id && e.quote; });
-        return el("li", null, [x.id + ": " + x.text + ((x.sources || []).length ? " (" + x.sources.join(", ") + ")" : "")].concat(ev.map(function (e) {
+        return el("li", null, [people(x.text)].concat(ev.map(function (e) {
           return el("div", { class: "d-quote" }, ["“" + e.quote + "”" + (e.quote_by ? " (" + e.quote_by + ")" : "") + " · " + (e.title || e.source || "") +
             (e.published || e.accessed ? ", " + (e.published || e.accessed) : "") + (e.snippet_unverified ? ", snippet, unverified" : "")]); })));
       })));
-      if ((v.decisions || []).length) fold("Decisions" + who, v.decisions.length, list(v.decisions.map(function (x) {
-        return (x.id ? x.id + ": " : "") + x.decision + (x.why ? " Why: " + x.why : ""); })));
+      if ((v.decisions || []).length) fold("Decisions" + who, v.decisions.length, plist(v.decisions.map(function (x) {
+        return x.decision + (x.why ? " Why: " + x.why : ""); })));
       var src = (D.sources || []).filter(function (x) { return x.step === st; });
       if (src.length) fold("Sources" + who, src.length, el("ul", { class: "d-list" }, src.map(function (x) {
-        var t = x.id + " " + (x.title || x.url || "") + (x.published || x.accessed ? " (" + (x.published || x.accessed) + ")" : "");
+        var t = (x.title || x.url || "") + (x.published || x.accessed ? " (" + (x.published || x.accessed) + ")" : "");
         return el("li", null, [x.url && x.url_is_web ? el("a", { href: x.url, target: "_blank", rel: "noopener", text: t }) : t]);
       })));
-      var stt = v.state || {};
-      fold("Status" + who, null, list([["Agent", v.agent], ["Mode", v.mode], ["Written", v.written], ["Workflow status", stt.status],
-        ["Output status", stt.output], ["Verdict", stt.verdict], ["Attempts", stt.attempts], ["Note", stt.note],
-        ["Stale", stt.stale && (stt.stale.reason || JSON.stringify(stt.stale))], ["Built on", (v.inputs || []).join(", ")],
-        ["Sources", v.sources_count], ["Schema", v.schema]].filter(function (p) { return p[1] !== null && p[1] !== undefined && p[1] !== ""; })
-        .map(function (p) { return p[0] + ": " + p[1]; })));
       (FOLD_DRAWS[st] || []).forEach(function (fd) {
         fold(fd[0], null, el("div", { "data-draw": fd[1] }));
       });
@@ -1377,19 +1386,19 @@ function runData(id) {
 
   drawing("d-found", ["rail"], function (D, node) {
     where0(node); var r = railRow(D, ui.rail);
-    return isGap(r, "found") ? gap(r, "found") : document.createTextNode(fmt(r.found));
+    return isGap(r, "found") ? gap(r, "found") : document.createTextNode(pf(r.found));
   });
   drawing("d-suggest", ["rail"], function (D, node) {
     where0(node); var r = railRow(D, ui.rail);
-    return isGap(r, "suggest") ? gap(r, "suggest") : document.createTextNode(fmt(r.suggest));
+    return isGap(r, "suggest") ? gap(r, "suggest") : document.createTextNode(pf(r.suggest));
   });
   drawing("d-decided", ["rail"], function (D, node) {
     where0(node); var r = railRow(D, ui.rail);
     if (/^Checkpoint/.test(r.decided_by || "")) {
       return isGap(r, "decision") ? gap(r, "decision")
-        : document.createTextNode(fmt(r.decision) + " (" + r.decided_by + (r.rating !== null ? ", rated " + r.rating + " of 5" : "") + ")");
+        : document.createTextNode(pf(r.decision) + " (" + r.decided_by + (r.rating !== null ? ", rated " + r.rating + " of 5" : "") + ")");
     }
-    return [el("b", { text: fmt(r.decided_by) }), " · ", isGap(r, "decision") ? gap(r, "decision") : fmt(r.decision)];
+    return [el("b", { text: fmt(r.decided_by) }), " · ", isGap(r, "decision") ? gap(r, "decision") : pf(r.decision)];
   });
   drawing("d-product", ["rail"], function (D, node) {
     var p = railFile(D, "05-brand").product || {}, fld = node.getAttribute("data-field");
@@ -1421,9 +1430,9 @@ function runData(id) {
          { lw: 180, rh: 24, id: "rail", label: v.title });
     return undefined;
   });
-  var miss = function (t) { return el("li", { class: "d-miss", text: String(t).replace(/^(\s*MISSING:?\s*)+/i, "Not found: ") }); };
+  var miss = function (t) { return el("li", { class: "d-miss", text: people(String(t).replace(/^(\s*MISSING:?\s*)+/i, "Not found: ")) }); };
   drawing("d-detail", ["rail"], function (D) {
-    var r = railRow(D, ui.rail), items = (r.detail || []).map(function (t) { return /^\s*MISSING/i.test(t) ? miss(t) : el("li", { text: fmt(t) }); });
+    var r = railRow(D, ui.rail), items = (r.detail || []).map(function (t) { return /^\s*MISSING/i.test(t) ? miss(t) : el("li", { text: pf(t) }); });
     return items;
   });
   drawing("d-notes", ["rail"], function (D) {
@@ -1446,6 +1455,8 @@ function runData(id) {
     document.querySelectorAll(".cl-step").forEach(function (n) { n.classList.toggle("sel", n === btn); });
     dlg.querySelectorAll("[data-chart]").forEach(function (n) { n.hidden = n.getAttribute("data-chart") !== r.chart; });
     dlg.querySelectorAll(".d-results-wrap").forEach(function (n) { n.hidden = !(r.key_results || r.results || []).length || !!group; });
+    // V196: SEO, Organic or Copy "more" shows that copy only, under its own title: not the copywriter step's grid and detail
+    dlg.querySelectorAll(".d-grid, .d-folds-wrap, [data-draw=d-detail], [data-draw=d-notes], .d-offer").forEach(function (n) { if (!n.closest(".d-chart[data-chart=product]")) n.hidden = !!group; });
     if (!dlg.open) { dlg.showModal(); dlg.focus(); }  // V6: the dialog holds the focus, not its close button
     redraw(DIALOG_DRAWS);
   }

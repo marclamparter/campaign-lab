@@ -196,14 +196,14 @@ class FreshTightTarget(unittest.TestCase):
         for name in (KEEP, TAKE):
             t = b.tab(url + "?run=" + page_id(name), 1440, 900, ready)
             try:
-                seen[name] = (t.ev(conf), t.ev("document.body.innerText"))
+                seen[name] = (t.ev(conf), t.ev("document.body.innerText + '\\n' + [...document.querySelectorAll('.v11-box')].map(e=>e.textContent).join('\\n')"))  # V196: the notes are in the Notes box
             finally:
                 t.close()
         keep, page = seen[KEEP]
         pct = front(KEEP)["prob_under_ceiling_pct"]
         # V182 (owner, 2026-12-17): the card says the chance plainly; the 70% target goes in the card's Notes line, once
         self.assertEqual(keep, "%d%% chance of staying under €900 per MQL" % pct)
-        self.assertEqual(page.count("For a 70% chance: €"), 1, "said once, in the card's Notes")
+        self.assertEqual(page.count("For a 70% chance: €"), 1, "said once, in the Notes box")
         self.assertNotIn("Won't be hit", page)
         take, page = seen[TAKE]
         t = d[TAKE]["target"]

@@ -34,8 +34,8 @@ r=d.getBoundingClientRect(),tr=t?t.getBoundingClientRect():null;
 out.push({name:name,l:r.left,t:r.top,w:r.width,h:r.height,b:r.bottom,sh:d.scrollHeight,ch:d.clientHeight,title:tr&&[tr.top,tr.bottom],
 title_text:t&&t.textContent.trim().slice(0,40),vh:innerHeight,text:d.innerText})};
 var go=[['step',['.cl-step']],['architecture',['#open-arch']],['agent',['#open-arch','#dlg-arch [data-agent]']],
-['skill',['#open-arch','#dlg-arch [data-skill]']],['checkpoint',['#open-arch','#dlg-arch [data-cp]']],['confirm',['#open-confirm']]];
-for(var i=0;i<go.length;i++){close();await sl(100);for(var j=0;j<go[i][1].length;j++){click(go[i][1][j]);await sl(350)}m(go[i][0])}
+['skill',['#open-arch','#dlg-arch [data-skill]']],['checkpoint',['#open-arch','#dlg-arch [data-cp]']],['offer',['.v7-more[data-card="Offer"]']]];  // V196: Confirm is a small box now; the big card is a pop-up
+for(var i=0;i<go.length;i++){close();await sl(100);var ok=true;for(var j=0;j<go[i][1].length;j++){ok=click(go[i][1][j])&&ok;await sl(350)}if(ok)m(go[i][0])}
 close();return out})()"""
 
 # V66: the Architecture and every pop-up in it: a pop-up wider than its box, an element past its right edge, or an element

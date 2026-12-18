@@ -110,9 +110,9 @@ class ContentOffer(unittest.TestCase):
         self.assertIsNone([f for f in front if f["cl_run"] == "example"][0]["offer_detail"])  # C5: no offer, as before
         page = open(os.path.join(proj, "dashboard", "preview.html"), encoding="utf-8").read()
         probe = """<script>setTimeout(function(){
-          var more = document.querySelector('[popovertarget="pop-offer"]'); if (more) more.click();
-          var pop = document.getElementById('pop-offer'), out = {more: !!more, pop: pop.textContent,
-            fold: !!pop.querySelector('details summary'), items: pop.querySelectorAll('details li').length};
+          var more = document.querySelector('.v7-more[data-card="Offer"]'); if (more) more.click();  // V196: the big card
+          var pop = document.getElementById('dlg-more'), out = {more: !!more, pop: pop.innerText, open: pop.open,
+            items: pop.querySelectorAll('ol li').length}; pop.close();
           document.querySelector('.cl-step:nth-of-type(1)');
           var steps = [].slice.call(document.querySelectorAll('.cl-step')), cw = steps.filter(function(s){ return /Copywriter/.test(s.textContent); })[0];
           if (cw) cw.click();
@@ -127,9 +127,10 @@ class ContentOffer(unittest.TestCase):
         self.assertTrue(m, "probe did not run")
         d = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))
         self.assertTrue(d["more"], d)
-        self.assertIn("Content offer: Linear unit selection checklist", d["pop"])
-        self.assertIn("to create", d["pop"])
-        self.assertTrue(d["fold"] and d["items"] == 3, d)
+        self.assertTrue(d["open"], d)
+        self.assertRegex(d["pop"], r"Content offer\s+Linear unit selection checklist")
+        self.assertIn("To create", d["pop"])
+        self.assertEqual(d["items"], 3, d)
         self.assertIn("Content offer: Linear unit selection checklist", d["dialog"])
         fails = collide.check(os.path.join(proj, "dashboard", "preview.html"), "example-2", widths=[400, 1000, 1440])
         self.assertEqual(fails, [], "\n".join(fails))

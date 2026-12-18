@@ -101,7 +101,7 @@ class ResultsFile(unittest.TestCase):
                 self.assertNotRegex(item, r"\[|\]|\.md\b|§|script limit|\(pick\)", name)
                 self.assertLessEqual(len(item), 112, name)
         js = open(os.path.join(_lab.PLUGIN, "dashboard", "v7-publish", "v7.js"), encoding="utf-8").read()
-        self.assertIn("items.slice(0, 3)", js)
+        self.assertIn('dash.draw("v11-notes"', js)  # V196: the notes are behind the Notes pill
 
     def test_notes_clean_internal_markers(self):
         n = build_dashboard.plain_note("Consent text and privacy URL still not found (inputs.md §5); the landing form carries [NEED: url]")

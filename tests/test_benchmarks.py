@@ -169,7 +169,7 @@ class InputsAndCurrency(unittest.TestCase):
         self.assertIn('<select name="run" id="run-pick"', page, "Run stays a dropdown")
         js = open(os.path.join(PLUGIN, "dashboard", "v7-publish", "v7.js"), encoding="utf-8").read()
         self.assertIn("split(/\\s+/).length <= 4", js, "pieces up to 4 words are tags")
-        self.assertIn('"+" + long.length + " more"', js, "longer pieces behind one +N more tag")
+        self.assertIn('"+" + rest.length + " more"', js, "longer pieces behind one +N more tag")  # V196: with "(…)" notes and wrapping tags
         self.assertNotRegex(js[js.index("function tagField"):js.index('dash.draw("v7-custom"')], "text-overflow|…")
 
     def test_step_lines_use_the_run_currency(self):
