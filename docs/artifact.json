@@ -1,35 +1,35 @@
 {
  "title": "Campaign Lab v7",
- "release": "campaign-lab--v1.2.10",
- "published": "2026-12-17",
- "digest": "2ba76830af656f727f640e162e7d229a71c5c1f3607333ba3d65a6cec72bc628",
+ "release": "campaign-lab--v1.2.11",
+ "published": "2026-12-18",
+ "digest": "82ffa6f7cfeae850d7a3103f9476dd3d34d11a47d3e9f9e139b13d1c34cc0010",
  "live": {
-  "read": "2026-12-17",
-  "digest": "2ba76830af656f727f640e162e7d229a71c5c1f3607333ba3d65a6cec72bc628",
+  "read": "2026-12-18",
+  "digest": "82ffa6f7cfeae850d7a3103f9476dd3d34d11a47d3e9f9e139b13d1c34cc0010",
   "data": "every upload downloaded from the artifact by tools/publish_artifact.py",
   "pages": {
-   "checked": "Owner's hand check of the live artifact after the 1.2.10 republish, 2026-12-17: tagline on one line, Inputs tags and Budget right, '+N more' and Channel candidates boxes open below the row, small muted text, no repeats, nothing covered.",
+   "checked": "Owner's hand check of the live artifact after the last 1.2.11 republish, 2026-12-18, confirmed in their words: \"Live check done, record and push 1.2.11\" (asked to look at: matching header buttons, the frosted install bar under the Recommendation, its panel on desktop and phone, pop-ups on top).",
    "by": "the owner, on the live page",
    "versions": {
-    "index.html": {
-     "version": 28,
-     "updated": "2026-12-17T21:21:13.388163Z"
-    },
     "app.js": {
-     "version": 15,
-     "updated": "2026-12-14T18:36:16.316926Z"
+     "version": 26,
+     "updated": "2026-12-18T12:24:28.096588Z"
     },
-    "v4.js": {
-     "version": 17,
-     "updated": "2026-12-14T18:36:16.711582Z"
-    },
-    "v7.js": {
-     "version": 51,
-     "updated": "2026-12-17T21:21:47.024718Z"
+    "index.html": {
+     "version": 35,
+     "updated": "2026-12-18T14:39:06.507037Z"
     },
     "markdown.js": {
      "version": 6,
      "updated": "2026-12-06T21:44:04.317062Z"
+    },
+    "v4.js": {
+     "version": 22,
+     "updated": "2026-12-18T01:32:22.223959Z"
+    },
+    "v7.js": {
+     "version": 64,
+     "updated": "2026-12-18T12:24:29.88601Z"
     }
    }
   }
